@@ -2881,6 +2881,15 @@
     body.side-mini .side .novo { width: 36px !important; height: 36px !important; margin-bottom: 6px !important; }
     body.side-mini .nav-rod { padding-top: 6px; } body.side-mini .nav-eu .av { width: 32px; height: 32px; }
   }
+  /* v64 · editor de capa mais bonito e caixas de texto que crescem */
+  .capa-ed:not(.foto-ed):not(.perfil-ed) { align-items: flex-start !important; gap: 14px !important; }
+  .capa-ed:not(.foto-ed):not(.perfil-ed) #capaPrev > * { width: 96px !important; height: 144px !important; border-radius: 12px !important; box-shadow: 0 12px 24px -12px rgba(0,0,0,.45); }
+  .capa-ed:not(.foto-ed):not(.perfil-ed) .bts { display: grid !important; grid-template-columns: 1fr; gap: 6px !important; flex: 1; min-width: 0; }
+  .capa-ed .bts button { min-height: 0 !important; padding: 9px 12px !important; font-size: 13px !important; border-radius: 12px !important; justify-content: flex-start !important; text-align: left; width: 100%; }
+  .capa-ed .bts button svg.i { width: 16px; height: 16px; }
+  .capa-ed .bts button[data-a="capaTirar"] { color: var(--sub); border-style: dashed !important; }
+  .foto-ed .bts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; } .foto-ed .bts button { justify-content: center; }
+  #veu textarea { field-sizing: content; min-height: 84px; max-height: none; overflow: hidden; resize: none; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -3028,7 +3037,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '63', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '64', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3519,11 +3528,13 @@ function abrirVeu(html, cls = '') {
   const x = /class="cp-top"/.test(html) ? '' : `<button class="ibtn x-veu" data-a="fechar" aria-label="Fechar">${ic('x')}</button>`; // todo painel tem como fechar (tocar fora não fecha)
   const jaAberto = $('veu').classList.contains('aberto');
   $('veu').innerHTML = `<div class="painel ${cls} ${x ? 'com-x' : ''} ${jaAberto ? '' : 'sobe'}"><div class="faixa-topo"></div>${x}${html}</div>`;
-  const pnl = $('veu').firstChild; pnl.addEventListener('scroll', () => pnl.classList.toggle('rolou', pnl.scrollTop > 8), { passive: true });
+  const pnl = $('veu').firstChild; pnl.addEventListener('scroll', () => { pnl.classList.toggle('rolou', pnl.scrollTop > 8); if (pnl.scrollTop > 24 && innerWidth < 900 && !pnl.classList.contains('cheia') && pnl.scrollHeight > innerHeight * .9) pnl.classList.add('cheia'); }, { passive: true });
+  pnl.addEventListener('click', e => { if (innerWidth < 900 && e.clientY - pnl.getBoundingClientRect().top < 22 && !e.target.closest('button, a, input')) { pnl.classList.toggle('cheia'); vibrar(8); } });
   if (!jaAberto) $('veu').classList.add('entrando'), setTimeout(() => $('veu').classList.remove('entrando'), 450);
   $('veu').classList.add('aberto');
   document.body.classList.add('modal');
   $('veu').firstChild.scrollTop = 0;
+  requestAnimationFrame(() => { const pn = $('veu').querySelector('.painel'); if (pn && innerWidth < 900 && !pn.classList.contains('nota-painel') && pn.scrollHeight > innerHeight * .82) pn.classList.add('cheia'); });
 }
 function fecharVeuSilencioso() {
   E.sujo = false;
@@ -3555,6 +3566,7 @@ function voltarDoVeu() { if (veuNoHistorico) { veuNoHistorico = false; ignorarPo
 // Tocar fora do painel (ou no "voltar") não joga fora o que você digitou
 const marcaSujo = e => { if (e.target.closest && e.target.closest('#veu') && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.id !== 'busca' && !e.target.closest('.nt-ed')) E.sujo = true; };
 document.addEventListener('input', marcaSujo, true);
+document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA' && t.closest('#veu') && !CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }, true);
 document.addEventListener('change', marcaSujo, true);
 window.addEventListener('popstate', ev => {
   if (ignorarPop) { ignorarPop = false; return; }
@@ -3638,6 +3650,7 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     <div class="acoes">${excluir ? '<button class="btn perigo" data-a="formExcluir">Excluir</button>' : ''}
     <button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="formSalvar">Salvar</button></div>`, largo ? 'largo' : '');
   if (E.focoCampo) focoNaCapa();
+  if (!CSS.supports('field-sizing', 'content')) $('veu').querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(84, t.scrollHeight + 2) + 'px'; });
 }
 
 function lerForm(validar = true) {
