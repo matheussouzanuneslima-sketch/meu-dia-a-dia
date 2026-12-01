@@ -10,6 +10,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Meu Dia">
+<meta name="format-detection" content="telephone=no">
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -3502,6 +3507,13 @@
   .nb-bar.na-tab > button { display: none; }
   .so-offline { display: none; align-items: center; gap: 8px; background: color-mix(in srgb, var(--mut) 12%, var(--card)); color: var(--mut); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
   .so-offline svg { width: 16px; height: 16px; flex: none; } body.sem-rede .so-offline { display: flex; } .ch-off { margin: 0; border-radius: 0; }
+  /* iPhone: campo com letra menor que 16px faz o Safari dar zoom ao tocar */
+  @supports (-webkit-touch-callout: none) {
+    input, select, textarea, [contenteditable="true"] { font-size: max(16px, 1em) !important; }
+    input[type="date"], input[type="time"], input[type="month"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 44px; text-align: left; }
+    input::-webkit-date-and-time-value { text-align: left; }
+  }
+  .painel, .ch-msgs, .nb-menu, #navRes { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 </style>
 </head>
 <body>
@@ -3707,7 +3719,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '90', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '91', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4121,6 +4133,7 @@ function marcarFila() {
 }
 window.addEventListener('online', () => { document.body.classList.remove('sem-rede'); sincronizar(); });
 window.addEventListener('offline', () => document.body.classList.add('sem-rede'));
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(j => { if (!j) navigator.storage.persist(); }); } catch (e) {}
 if (!navigator.onLine) document.body.classList.add('sem-rede');
 let tCache = null;
 let cachePendente = false;
@@ -12527,7 +12540,7 @@ async function gravarAudio() {
   if (E.grav) return pararAudio(true);
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Este aparelho não grava áudio pelo navegador.', true);
   let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast('Libere o microfone para gravar áudio.', true); }
-  const tipo = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const tipo = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
   const rec = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 24000 }, tipo ? { mimeType: tipo } : {})), partes = [];
   E.grav = { rec, st, ini: Date.now(), partes, enviar: true }; rec.ondataavailable = e => e.data.size && partes.push(e.data);
   rec.onstop = () => { st.getTracks().forEach(t => t.stop()); const g = E.grav; E.grav = null; clearInterval(gravarAudio.t); const bar = $('chBar'); if (bar) bar.classList.remove('grav');
@@ -12767,6 +12780,7 @@ let AUDIO = null;
 function som(tipo) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO, t0 = a.currentTime;
   const nota = (f, ini, dur, vol = .12, onda = 'sine') => { const o = a.createOscillator(), g = a.createGain(); o.type = onda; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
   ({ ok: () => { nota(880, 0, .18); nota(1320, .08, .22); }, gota: () => { nota(1100, 0, .12, .1); nota(720, .05, .16, .08); }, aviso: () => { nota(660, 0, .25); nota(990, .18, .35); }, festa: () => { [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .3, .1)); } }[tipo] || (() => {}))(); } catch (e) {} }
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, function libera() { try { if (liga('Sons')) { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } } catch (e) {} document.removeEventListener(ev, libera, true); }, true));
 async function avisar(t, b) { som('aviso'); try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(t, { body: b, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [80, 40, 80] }); else new Notification(t, { body: b, icon: 'icone-192.png' }); } catch (e) {} }
 const AVISADOS = new Set();
 function agendarAvisos() {
