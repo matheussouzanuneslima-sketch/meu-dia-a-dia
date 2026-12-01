@@ -3476,6 +3476,11 @@
   .ch-ou { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 12px; font-weight: 700; margin: 14px 0 8px; } .ch-ou::before, .ch-ou::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .ch-codl { display: flex; gap: 8px; } .ch-codl input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 3px; font-weight: 800; }
   @media (hover: none) { .ibtn:hover svg.i, .x-veu:hover svg.i, .row:hover .tile, .tile:hover, .estrelas button:hover, .logo:hover i, .lk-c:hover .cover, .livro-e:hover .cover, .conq:hover, .ibtn:hover, .ibtn:hover svg, .card[data-a]:hover, .mt2:hover { transform: none !important; } }
+  .visuais.freq-pick { display: flex !important; flex-wrap: wrap; gap: 6px; } .freq-pick button { min-width: 0 !important; padding: 8px 14px !important; border-radius: 999px !important; }
+  .freq-pick .pv { display: none !important; } .freq-pick b { display: block !important; font-size: 13.5px; }
+  .visuais.emo-pick { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) !important; gap: 5px !important; }
+  .emo-pick button { height: 44px !important; min-height: 0 !important; padding: 0 !important; border-radius: 12px !important; display: grid !important; place-items: center; }
+  .emo-pick .pv { width: auto !important; height: auto !important; background: none !important; font-size: 21px !important; } .emo-pick .pv span { font-size: 21px !important; }
 </style>
 </head>
 <body>
@@ -3681,7 +3686,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '85', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '86', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5387,19 +5392,22 @@ function secaoHabitos(parte) {
       <div class="chips mini">${[['semana', 'Semana'], ['mes', 'Mês']].map(([k, l]) => `<button class="chip ${E.abaHab === k ? 'on' : ''}" data-a="abaHab" data-v="${k}">${l}</button>`).join('')}</div><div ${E.abaHab === 'semana' ? 'data-swipe="semHab" data-passo="7"' : 'data-swipe="mesHab"'}>${corpo}</div></div></div>`;
 }
 
+const EMOJIS_HAB = ['📖', '💪', '🏃', '💧', '🧘', '🙏', '🥗', '😴', '🦷', '💊', '🧠', '✍️', '🎸', '🗣️', '💰', '🧹', '🚭', '📵', '🌱', '⭐'];
+const FREQ_HAB = { 'Todo dia': '', '5x na semana': 5, '3x na semana': 3, '2x na semana': 2, '1x na semana': 1 };
 function abrirHabito(id) {
-  const h = T('Habitos').find(x => x.ID === id);
+  const h = T('Habitos').find(x => x.ID === id), ems = h && h.Icone && !EMOJIS_HAB.includes(h.Icone) ? [h.Icone].concat(EMOJIS_HAB) : EMOJIS_HAB;
+  const freq = Object.keys(FREQ_HAB).find(k => String(FREQ_HAB[k]) === String(h && num(h.MetaSemana) ? num(h.MetaSemana) : '')) || (h && num(h.MetaSemana) ? num(h.MetaSemana) + 'x na semana' : 'Todo dia');
   abrirForm({
     titulo: h ? 'Editar hábito' : 'Novo hábito',
-    campos: [{ k: 'Nome', l: 'Nome', obr: 1 }, { k: 'Icone', l: 'Ícone (emoji)', ph: '📖' },
-      { k: 'MetaSemana', l: 'Meta por semana', t: 'num', ph: 'Vazio = todo dia', ajuda: 'Ex.: 3 para “3 vezes por semana”. A sequência passa a contar semanas.' },
-      { k: 'MetaDia', l: 'Quantidade por dia (opcional)', t: 'num', ph: 'Vazio = só marcar feito', ajuda: 'Ex.: 2 para “2 L de água”, 10 para “10 páginas”. Conta como feito quando chega nesse número.' },
-      { k: 'Unidade', l: 'Unidade', ph: 'L, páginas, min, copos…' },
-      { k: 'Passo', l: 'Quanto soma cada toque no +', t: 'num', ph: 'Ex.: 0,5' },
-      { k: 'Ordem', l: 'Ordem', t: 'num' }, { k: 'Ativo', l: 'Ativo', t: 'bool' }],
-    valores: h || { Ativo: true, Ordem: T('Habitos').length + 1 },
-    salvar: o => { fecharVeu(); salvarItem('Habitos', o); },
-    excluir: h && (() => { fecharVeu(); excluirItem('Habitos', h.ID, 'Hábito excluído (para só pausar, desmarque “Ativo”)'); }),
+    campos: [{ k: 'Nome', l: 'Nome', obr: 1, ph: 'Ex.: Ler, Academia, Beber água' },
+      { k: 'Icone', l: 'Ícone', t: 'visual', op: ems, prev: e => `<span style="font-size:24px">${e}</span>`, cls: 'emo-pick', recolhe: 0 },
+      { k: 'Freq', l: 'Quantas vezes', t: 'visual', op: Object.keys(FREQ_HAB).includes(freq) ? Object.keys(FREQ_HAB) : Object.keys(FREQ_HAB).concat(freq), prev: () => '', cls: 'freq-pick', recolhe: 0 },
+      { k: 'MetaDia', l: 'Meta por dia (opcional)', t: 'num', ph: 'Ex.: 2', meia: 1 }, { k: 'Unidade', l: 'Unidade', ph: 'L, páginas…', meia: 1 }],
+    valores: Object.assign({ Icone: '', Freq: freq }, h || {}),
+    extras: h ? [{ txt: h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE' ? 'Retomar hábito' : 'Pausar hábito', fn: () => { fecharVeu(); const pausado = h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE'; salvarItem('Habitos', Object.assign({}, h, { Ativo: pausado }), pausado ? 'Hábito retomado ✓' : 'Hábito pausado (ele some da rotina até você retomar)'); } }] : [],
+    salvar: o => { const f = o.Freq; delete o.Freq; o.MetaSemana = f in FREQ_HAB ? FREQ_HAB[f] : num(f) || '';
+      fecharVeu(); salvarItem('Habitos', Object.assign({ Ativo: true, Ordem: T('Habitos').length + 1 }, h || {}, o)); },
+    excluir: h && (() => { fecharVeu(); excluirItem('Habitos', h.ID, 'Hábito excluído'); }),
   });
 }
 function abrirTarefa(id, escopo) {
