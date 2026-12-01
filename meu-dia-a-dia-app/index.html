@@ -3457,6 +3457,12 @@
   .gar-onda.o2 { display: none; }
   .gar-liq { transition: none; }
   .ini-desc { margin-top: 18px; clear: both; }
+  @media (hover: none) { .arrows-sw { display: none !important; } }
+  [data-desliza] { touch-action: pan-y; }
+  .sl-esq .fc-g, .sl-esq .cpq-g, .sl-esq.cpq-cal > :not(.mhead), .sl-esq .mhead b { animation: slEsq .28s ease both; }
+  .sl-dir .fc-g, .sl-dir .cpq-g, .sl-dir.cpq-cal > :not(.mhead), .sl-dir .mhead b { animation: slDir .28s ease both; }
+  @keyframes slEsq { from { opacity: .3; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+  @keyframes slDir { from { opacity: .3; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -3662,7 +3668,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '79', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '80', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4783,7 +4789,7 @@ function abrirFerias(id, pre) {
   E.ferMes = String(E.fer.Inicio || hojeIso()).slice(0, 7); E.ferPasso = E.fer.Inicio ? 0 : 0;
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${f ? 'Editar férias' : pre ? 'Férias do calendário' : 'Programar férias'}</b><button class="ibtn escuro" data-a="ferSalvar" aria-label="Salvar">${ic('check')}</button></div>
     <input type="hidden" id="ferIni" value="${esc(String(E.fer.Inicio).slice(0, 10))}">
-    <div class="fer-cal" id="ferCal"></div>
+    <div class="fer-cal" id="ferCal" data-desliza="ferMes"></div>
     <div class="cp-2"><div><label class="cp-l">Primeiro dia</label><div class="cp-in fer-v" id="ferVIni"></div></div><div><label class="cp-l">Último dia</label><div class="cp-in fer-v" id="ferVFim"></div></div></div>
     <label class="cp-l" for="ferDias">Quantos dias</label><div class="cp-ops" id="ferDiasOps"></div>
     <input class="cp-in" id="ferDias" inputmode="numeric" value="${num(E.fer.Dias) || ''}" style="margin-top:6px" placeholder="Outro número">
@@ -4800,7 +4806,7 @@ function abrirFerias(id, pre) {
 function calFerias() {
   const ym = E.ferMes, [a, m] = ym.split('-').map(Number), hoje = hojeIso();
   const dias = E.fer.Inicio && num(E.fer.Dias) ? diasDasFerias(E.fer) : [], conta = new Set(dias), ini = dias[0], fim = dias[dias.length - 1];
-  let h = `<div class="mhead"><b>${nomeMes(ym)}</b><div class="arrows"><button data-a="ferMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="ferMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
+  let h = `<div class="mhead"><b>${nomeMes(ym)}</b><div class="arrows arrows-sw"><button data-a="ferMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="ferMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
     <div class="fc-g">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('')}`;
   const pri = new Date(a, m - 1, 1).getDay();
   for (let i = 0; i < pri; i++) h += '<span></span>';
@@ -4886,7 +4892,7 @@ function pintarQuando() {
   const hoje = hojeIso(), dt = $('cpData').value || hoje, hr = $('cpHora').value, [a, m] = E.cpMes.split('-').map(Number);
   const ats = [['Hoje', hoje], ['Amanhã', somaDias(hoje, 1)], [maiuscula(SEMANA[paraDate(somaDias(hoje, 2)).getDay()].split('-')[0]), somaDias(hoje, 2)], ['+1 semana', somaDias(hoje, 7)]];
   let cal = `<div class="cpq-at">${ats.map(([l, k]) => `<button type="button" class="${dt === k ? 'on' : ''}" data-a="cpDia" data-d="${k}">${l}</button>`).join('')}</div>
-    <div class="cpq-cal"><div class="mhead"><b>${nomeMes(E.cpMes)}</b><div class="arrows"><button type="button" data-a="cpMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="cpMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
+    <div class="cpq-cal" data-desliza="cpMes"><div class="mhead"><b>${nomeMes(E.cpMes)}</b><div class="arrows arrows-sw"><button type="button" data-a="cpMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="cpMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
     <div class="fc-g">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('')}`;
   for (let i = 0; i < new Date(a, m - 1, 1).getDay(); i++) cal += '<span></span>';
   for (let d = 1; d <= diasNoMes(a, m); d++) {
@@ -9223,6 +9229,15 @@ async function sincronizar() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - ultimaSync > 60000) sincronizar(); });
 let puxar = null; // o puxar para atualizar foi removido (o app atualiza sozinho ao voltar para ele)
+// Calendários dentro dos painéis: arrastar para os lados troca o mês
+let deslMes = null;
+addEventListener('touchstart', e => { const c = e.touches.length === 1 && e.target.closest && e.target.closest('[data-desliza]'); deslMes = c ? { c, a: c.dataset.desliza, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+addEventListener('touchend', e => {
+  if (!deslMes) return; const d = deslMes; deslMes = null; const t = e.changedTouches[0], dx = t.clientX - d.x, dy = t.clientY - d.y;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4 || !ACOES[d.a]) return;
+  E.arrastou = Date.now(); vibrar(8); ACOES[d.a]({ n: dx < 0 ? 1 : -1 });
+  const c = document.querySelector(`[data-desliza="${d.a}"]`); if (c && !semMovimento()) { c.classList.remove('sl-esq', 'sl-dir'); void c.offsetWidth; c.classList.add(dx < 0 ? 'sl-esq' : 'sl-dir'); }
+}, { passive: true });
 // Deslizar para os lados troca de aba (só no celular, nas abas da barra de baixo)
 let desl = null;
 addEventListener('touchstart', e => {
