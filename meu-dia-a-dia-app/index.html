@@ -3488,6 +3488,18 @@
   .hab-mi { display: inline-grid; vertical-align: -3px; margin-right: 4px; font-style: normal; } .hab-mi svg { width: 16px; height: 16px; }
   .visuais.ic-pick:not(.fechado) .hic { background: none; width: auto; height: auto; }
   .visuais.ic-pick:not(.fechado) button.on { background: color-mix(in srgb, var(--pri) 12%, var(--card)) !important; border-color: var(--pri) !important; }
+  .nb-arq { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; background: color-mix(in srgb, var(--nt) 7%, transparent); border: 1px solid color-mix(in srgb, var(--nt) 14%, transparent); border-radius: 12px; padding: 8px 12px; margin: 4px 0; font-weight: 700; font-size: 14px; color: inherit; text-decoration: none; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pg2.vz small { color: var(--mut); font-size: 12px; padding: 6px 0 6px 28px; }
+  .pg2.pasta .pg2-mais { opacity: .7; }
+  .nb-tb td.fx { color: #2563eb; font-weight: 700; font-variant-numeric: tabular-nums; } .nb-tb td.fx-erro { color: #dc2626; }
+  .nb-tb tr.tot td { border-top: 2px solid color-mix(in srgb, var(--nt) 35%, transparent); font-weight: 800; }
+  .nb-tb td { min-width: 60px; }
+  .nb-bar.na-tab { overflow-x: auto; } .nb-bar.na-tab .nb-tbx { flex-wrap: nowrap; align-items: center; } .nb-tbx em { font-style: normal; font-size: 11.5px; font-weight: 800; color: color-mix(in srgb, var(--nt) 60%, transparent); white-space: nowrap; padding: 0 4px; }
+  .nb-tbx button { white-space: nowrap; }
+  .fx-aj { padding: 8px; font-size: 13.5px; } .fx-aj p { margin: 6px 0; color: var(--mut); } .fx-aj div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .fx-aj code { font: 700 13px ui-monospace, Menlo, monospace; color: #2563eb; } .fx-aj small { color: var(--mut); text-align: right; }
+  .fx-aj b { display: inline !important; } .fx-aj > b:first-child { display: block !important; font-size: 15px; }
+  .nb-bar.na-tab > button { display: none; }
 </style>
 </head>
 <body>
@@ -3693,7 +3705,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '87', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '89', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6884,19 +6896,30 @@ function telaNotas() {
   <div class="nt-abas">${['Todas', 'Fixadas', 'Listas', 'Ligadas', 'Esta semana'].map(a => `<button class="${(E.nAba || 'Todas') === a ? 'on' : ''}" data-a="notaAba" data-v="${a}">${a}</button>`).join('')}${E.nPasta ? `<button class="on pas" data-a="notaPasta" data-v="${esc(E.nPasta)}">${ic('folder')}${esc(E.nPasta)} ${ic('x')}</button>` : ''}</div>
   <div id="ntRes">${resultadosNotas()}</div>`}`;
 }
-function abrirPasta(nome) {
-  const ps = pastasNotas(), p = ps.find(x => x.n === nome);
+function abrirPasta(nome, pai) {
+  const ps = pastasNotas(), p = ps.find(x => x.n === nome), proib = new Set(p ? [p.n] : []);
+  let mudou = true; while (mudou) { mudou = false; ps.forEach(x => { if (x.p && proib.has(x.p) && !proib.has(x.n)) { proib.add(x.n); mudou = true; } }); }
   abrirForm({
-    titulo: p ? 'Editar pasta' : 'Nova pasta',
-    campos: [{ k: 'n', l: 'Nome da pasta', obr: 1, ph: 'Ex.: Faculdade' }, { k: 'c', l: 'Cor', t: 'sel', op: Object.keys(CORES_NOTA) }],
-    valores: p || { c: ['Azul', 'Coral', 'Verde', 'Lilás', 'Amarelo'][ps.length % 5] },
+    titulo: p ? 'Editar pasta' : pai ? `Nova pasta em “${pai}”` : 'Nova pasta',
+    campos: [{ k: 'n', l: 'Nome da pasta', obr: 1, ph: 'Ex.: Faculdade' }, { k: 'p', l: 'Dentro de', t: 'sel', op: ['Nenhuma (no início)'].concat(ps.filter(x => !proib.has(x.n)).map(x => x.n)) }, { k: 'c', l: 'Cor', t: 'sel', op: Object.keys(CORES_NOTA) }],
+    valores: Object.assign({ c: ['Azul', 'Coral', 'Verde', 'Lilás', 'Amarelo'][ps.length % 5] }, p || {}, { p: (p ? p.p : pai) || 'Nenhuma (no início)' }),
     salvar: o => { o.n = String(o.n).trim(); if (!o.n) return; if (ps.some(x => x.n === o.n && x !== p)) return toast('Já existe uma pasta com esse nome.', true);
-      const nova = p ? ps.map(x => x === p ? { n: o.n, c: o.c } : x) : ps.concat({ n: o.n, c: o.c });
-      fecharVeu(); salvarConfig({ PastasNotas: JSON.stringify(nova) }, p ? 'Pasta salva ✓' : 'Pasta criada ✓');
+      const dentro = o.p && !/^Nenhuma/.test(o.p) ? o.p : '', item = { n: o.n, c: o.c, p: dentro };
+      let nova = p ? ps.map(x => x === p ? item : x) : ps.concat(item);
+      if (p && p.n !== o.n) nova = nova.map(x => x.p === p.n ? Object.assign({}, x, { p: o.n }) : x);
+      fecharVeu(); E.nAb = Object.assign(E.nAb || {}, dentro ? { ['pasta:' + dentro]: 1 } : {}); salvarConfig({ PastasNotas: JSON.stringify(nova) }, p ? 'Pasta salva ✓' : 'Pasta criada ✓');
       if (p && p.n !== o.n) { const mud = T('Notas').filter(n => n.Pasta === p.n).map(n => Object.assign({}, n, { Pasta: o.n })); if (mud.length) salvarLista('Notas', mud, ''); if (E.nPasta === p.n) E.nPasta = o.n; } },
-    excluir: p && (() => { fecharVeu(); salvarConfig({ PastasNotas: JSON.stringify(ps.filter(x => x !== p)) }, 'Pasta apagada (as notas continuam)');
-      const mud = T('Notas').filter(n => n.Pasta === p.n).map(n => Object.assign({}, n, { Pasta: '' })); if (mud.length) salvarLista('Notas', mud, ''); if (E.nPasta === p.n) E.nPasta = ''; }),
+    excluir: p && (() => { fecharVeu(); salvarConfig({ PastasNotas: JSON.stringify(ps.filter(x => x !== p).map(x => x.p === p.n ? Object.assign({}, x, { p: p.p || '' }) : x)) }, 'Pasta apagada (o que tinha dentro subiu um nível)');
+      const mud = T('Notas').filter(n => n.Pasta === p.n).map(n => Object.assign({}, n, { Pasta: p.p || '' })); if (mud.length) salvarLista('Notas', mud, ''); if (E.nPasta === p.n) E.nPasta = ''; }),
   });
+}
+function caminhoPasta(nome) { const ps = pastasNotas(), out = [], vis = new Set(); let x = ps.find(p => p.n === nome); while (x && !vis.has(x.n)) { vis.add(x.n); out.unshift(x.n); x = ps.find(p => p.n === x.p); } return out.length ? out.join(' › ') : nome; }
+function menuPasta(nome) {
+  abrirVeu(`<h2>📁 ${esc(nome)}</h2><div class="nb-ops">
+    <button data-a="novaNotaPasta" data-v="${esc(nome)}">${ic('note')} Nova página nesta pasta</button>
+    <button data-a="novaSubpasta" data-v="${esc(nome)}">${ic('folder')} Nova pasta dentro desta</button>
+    <button data-a="editarPasta" data-v="${esc(nome)}">${ic('pen')} Renomear, mover ou mudar a cor</button></div>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
 }
 // Notas ligadas a uma coisa do app (Ref = "lugar:ID", "filme:ID", "livro:ID", "disc:Nome", "dia:AAAA-MM-DD", "meta:ID", "fin:AAAA-MM")
 function origemNota(n) {
@@ -8783,6 +8806,9 @@ const ACOES = {
   nbBloco: ({ v }) => inserirBloco(v),
   nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden) return fecharMenuNb(); E.nbSel = 0; abrirMenuNb(''); },
   nbTab: ({ v }) => nbTabela(v),
+  nbFxAjuda: () => { const m = $('nbMenu'); if (!m) return; m.innerHTML = `<div class="fx-aj"><b>Fórmulas nas tabelas</b><p>Comece a célula com <code>=</code>. As colunas são letras (A, B, C…) e as linhas são números (1, 2, 3…).</p>
+    ${[['=SOMA(B2:B5)', 'soma da B2 até a B5'], ['=MÉDIA(B2:B5)', 'média'], ['=MÁX(B2:B5)', 'maior valor'], ['=MÍN(B2:B5)', 'menor valor'], ['=CONT(B2:B5)', 'quantos números'], ['=B2*C2', 'conta com células'], ['=B2*10%', 'porcentagem']].map(([f, d]) => `<div><code>${f}</code><small>${d}</small></div>`).join('')}
+    <p>Toque em <b>Σ Total</b> para somar as colunas sozinho.</p></div>`; m.hidden = false; m.style.top = '90px'; },
   nbMenciona: ({ v, id, t }) => nbMenciona(v, id, t),
   gyCheckin: () => abrirCheckin(), gyCkFoto: () => ckFoto(), gyCkRot: ({ v }) => { E.ckRot = v; $('veu').querySelectorAll('[data-a="gyCkRot"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }, gyCkSalvar: () => salvarCheckin(),
   gyIniciar: ({ v }) => iniciarSessao(v), gyAbrirSessao: () => abrirSessao(),
@@ -8867,6 +8893,9 @@ const ACOES = {
   notaAba: ({ v }) => { E.nAba = v; render(); }, notaPasta: ({ v }) => { E.nPasta = E.nPasta === v ? '' : v; render(); },
   notaBuscar: () => { E.nBusca = !E.nBusca; if (!E.nBusca) E.qNota = ''; render(); if (E.nBusca && $('ntBusca')) $('ntBusca').focus(); },
   novaPasta: () => abrirPasta(null), editarPasta: ({ v }) => abrirPasta(v),
+  pastaMais: ({ v }) => menuPasta(v), novaSubpasta: ({ v }) => abrirPasta(null, v),
+  novaNotaPasta: ({ v }) => { fecharVeu(true); const antes = E.nPasta; E.nPasta = v; E.nAb = Object.assign(E.nAb || {}, { ['pasta:' + v]: 1 }); abrirNota(null); E.nPasta = antes; },
+  nbAbrirArq: ({ id }, el) => abrirArquivoNota(id, el),
   notaCor: ({ v }) => { E.nota.Cor = v; gravarNota(true); desenharNota(); },
   notaFixar: () => { E.nota.Fixa = E.nota.Fixa ? '' : 'sim'; gravarNota(true); desenharNota(); toast(E.nota.Fixa ? 'Nota fixada no topo' : 'Nota solta'); },
   notaLista: () => { const it = itensNota(E.nota); if (it.length) { if (it.some(x => String(x.t).trim())) { E.nota.Texto = [E.nota.Texto, it.filter(x => String(x.t).trim()).map(x => '- ' + x.t).join('\n')].filter(Boolean).join('\n'); } E.nota.Itens = []; gravarNota(true); desenharNota(); }
@@ -11924,15 +11953,15 @@ const MODELOS_NOTA = {
   Projeto: ['🚀', 'Noite', `<div class="nb-call"><span class="nb-ce" contenteditable="false">🎯</span><div class="nb-cc">Objetivo:</div></div><h3>Tarefas</h3>${ck()}${ck()}${ck()}<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt">Ideias</div></div><div class="nb-tgc"><p><br></p></div></div>`],
 };
 const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Título', 'Título grande', 'H1'], ['h2', 'Subtítulo', 'Título menor', 'H2'], ['check', 'Checklist', 'Lista de tarefas', '☑'], ['lista', 'Lista', 'Com marcadores', '•'],
-  ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', '💡'], ['cit', 'Citação', 'Trecho em destaque', '❝'], ['tab', 'Tabela', 'Linhas e colunas', '▦'],
-  ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', '🖼️'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', '📄'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'], ['data', 'Data de hoje', 'Escreve a data', '📅']];
+  ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', '💡'], ['cit', 'Citação', 'Trecho em destaque', '❝'], ['tab', 'Tabela', 'Com fórmulas, como planilha', '▦'],
+  ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', '🖼️'], ['arq', 'Arquivo', 'PDF, documento, planilha…', '📎'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', '📄'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'], ['data', 'Data de hoje', 'Escreve a data', '📅']];
 /** Só deixa o que o editor sabe mostrar (nada de scripts). */
 function limpaHtml(h) {
   const t = document.createElement('template'); t.innerHTML = String(h || '');
-  const OK = /^(P|BR|B|STRONG|I|EM|U|S|H2|H3|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|IMG|A|MARK)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade)$/;
+  const OK = /^(P|BR|B|STRONG|I|EM|U|S|H2|H3|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|IMG|A|MARK)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
   [...t.content.querySelectorAll('*')].forEach(el => {
     if (!OK.test(el.tagName)) { el.replaceWith(document.createTextNode(el.textContent)); return; }
-    [...el.attributes].forEach(a => { const n = a.name; if (n === 'class' || n === 'data-f' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
+    [...el.attributes].forEach(a => { const n = a.name; if (n === 'class' || n === 'data-f' || n === 'data-fx' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
   });
   return t.innerHTML;
 }
@@ -11954,11 +11983,13 @@ function paginasNotas() {
   const recentes = ns.slice().sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))).slice(0, 4), favs = ns.filter(n => n.Fav);
   const pasta = (nome, cor, lista, chave) => { const ab = (E.nAb || {})[chave];
     return `<div class="pg2 pasta" style="--n:0"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(chave)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${cor}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(chave)}">${esc(nome)} <small>${lista.length}</small></span></div>${ab ? lista.sort(ord).map(n => linhaPagina(n, 1)).join('') : ''}`; };
+  const pastaRec = (p, nv) => { const ch = 'pasta:' + p.n, ab = (E.nAb || {})[ch], subs = ps.filter(x => x.p === p.n && x.n !== p.n), lista = raiz.filter(n => n.Pasta === p.n);
+    return `<div class="pg2 pasta" style="--n:${nv}"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(ch)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${ab ? '📂' : '📁'}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(ch)}">${esc(p.n)} <small>${subs.length + lista.length}</small></span><button class="pg2-mais" data-a="pastaMais" data-v="${esc(p.n)}" aria-label="Opções da pasta">${ic('dots')}</button></div>${ab ? subs.map(x => pastaRec(x, nv + 1)).join('') + lista.sort(ord).map(n => linhaPagina(n, nv + 1)).join('') + (subs.length + lista.length ? '' : `<div class="pg2 vz" style="--n:${nv + 1}"><small>Pasta vazia</small></div>`) : ''}`; };
   const ps = pastasNotas(), soltas = raiz.filter(n => !n.Ref && (!n.Pasta || !ps.some(p => p.n === n.Pasta))).sort(ord), lig = raiz.filter(n => n.Ref && !n.Pasta);
   return `${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${CAPAS_NOTA[n.Capa] || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
     ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
-    <div class="card pg2-l">${ps.map(p => pasta(p.n, '📁', raiz.filter(n => n.Pasta === p.n), 'pasta:' + p.n)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
+    <div class="card pg2-l">${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
       <button class="pg2-nova" data-a="novaNota">${ic('plus')} Nova página</button></div>`;
 }
 // ---------- Editor ----------
@@ -11985,12 +12016,12 @@ function desenharNota(focar) {
     ${vazio ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
     ${salva ? `<div class="nb-subs"><small>Páginas dentro desta</small>${fs.map(f => `<button class="nb-sub" data-a="verNota" data-id="${esc(f.ID)}">${iconeNota(f)} ${esc(tituloNota(f))}</button>`).join('')}<button class="nb-sub nv" data-a="pgSub" data-id="${esc(n.ID)}">${ic('plus')} Nova página aqui</button></div>` : ''}
     <div class="nb-bar" id="nbBar"><button data-a="nbCmd" data-v="b" aria-label="Negrito"><b>B</b></button><button data-a="nbCmd" data-v="i" aria-label="Itálico"><i>I</i></button><button data-a="nbBloco" data-v="h1" aria-label="Título">H</button>
-      <button data-a="nbBloco" data-v="check" aria-label="Checklist">☑</button><button data-a="nbBloco" data-v="lista" aria-label="Lista">•</button><button data-a="nbBloco" data-v="call" aria-label="Destaque">💡</button><button data-a="nbBloco" data-v="img" aria-label="Imagem">🖼️</button>
-      <button data-a="nbBarra" aria-label="Mais blocos">/</button><span class="nb-tbx"><button data-a="nbTab" data-v="lin">+ linha</button><button data-a="nbTab" data-v="col">+ coluna</button></span></div>
+      <button data-a="nbBloco" data-v="check" aria-label="Checklist">☑</button><button data-a="nbBloco" data-v="lista" aria-label="Lista">•</button><button data-a="nbBloco" data-v="call" aria-label="Destaque">💡</button><button data-a="nbBloco" data-v="img" aria-label="Imagem">🖼️</button><button data-a="nbBloco" data-v="arq" aria-label="Arquivo">📎</button>
+      <button data-a="nbBarra" aria-label="Mais blocos">/</button><span class="nb-tbx"><em id="nbCel"></em><button data-a="nbTab" data-v="lin">+ linha</button><button data-a="nbTab" data-v="col">+ coluna</button><button data-a="nbTab" data-v="tlin">− linha</button><button data-a="nbTab" data-v="tcol">− coluna</button><button data-a="nbTab" data-v="tot">Σ Total</button><button data-a="nbFxAjuda">fx</button></span></div>
     <div id="nbMenu" class="nb-menu" hidden></div>
     <select id="ntPasta" hidden><option value="">Sem pasta</option>${ps.map(p => `<option ${n.Pasta === p.n ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}<option value="__nova">+ Nova pasta</option></select></div>`, 'medio nota-painel nb-painel');
   const pn = $('veu').querySelector('.painel'); if (pn) { pn.style.background = bg; pn.style.setProperty('--nt', tx); pn.style.setProperty('--nb', bg); pn.scrollTop = rolou; }
-  ligarDoc();
+  ligarDoc(); calcTabelas($('ntDoc'));
   if (focar === true && $('ntTit')) setTimeout(() => $('ntTit').focus(), 300);
   if (typeof focar === 'number') { const el = $('veu').querySelector(`[data-ni="${focar}"]`); if (el) el.focus(); }
 }
@@ -12015,9 +12046,10 @@ function inserirBloco(tipo) {
   const h = { texto: '<p><br></p>', h1: '<h2><br></h2>', h2: '<h3><br></h3>', check: ck(), lista: '<ul><li><br></li></ul>', num: '<ol><li><br></li></ol>', cit: '<blockquote><br></blockquote>', cod: '<pre class="nb-code"><br></pre>',
     tg: '<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt"><br></div></div><div class="nb-tgc"><p><br></p></div></div>',
     call: '<div class="nb-call"><span class="nb-ce" contenteditable="false">💡</span><div class="nb-cc"><br></div></div>', hr: '<hr><p><br></p>',
-    tab: `<table class="nb-tb"><tbody>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3)}</tbody></table><p><br></p>`,
+    tab: `<table class="nb-tb"><tbody><tr><td><b>Item</b></td><td><b>Valor</b></td><td><b>Obs.</b></td></tr>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3)}</tbody></table><p><br></p>`,
     data: `<p>${esc(semCurta(hojeIso()))}, ${fmt(hojeIso())}</p>` }[tipo];
   if (tipo === 'img') return nbImagem(b);
+  if (tipo === 'arq') return nbArquivo(b);
   if (tipo === 'sub') return nbSubpagina();
   if (tipo === 'men') return nbMencionar();
   if (!h) return;
@@ -12049,6 +12081,9 @@ function ligarDoc() {
     const m = $('nbMenu'); if (m && !m.hidden) { const bs = [...m.querySelectorAll('button')];
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); E.nbSel = (E.nbSel + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((x, i) => x.classList.toggle('on', i === E.nbSel)); return; }
       if (e.key === 'Enter') { e.preventDefault(); inserirBloco(bs[E.nbSel].dataset.v); return; } if (e.key === 'Escape') return fecharMenuNb(); }
+    const tdK = tdAtual(); if (tdK && (e.key === 'Enter' || e.key === 'Tab')) { e.preventDefault(); const tr = tdK.parentNode, i = tdK.cellIndex;
+      let alvo = e.key === 'Tab' ? (tdK.nextElementSibling || (tr.nextElementSibling && tr.nextElementSibling.cells[0])) : tr.nextElementSibling && tr.nextElementSibling.cells[i];
+      if (!alvo && e.key === 'Enter') { E.nbTd = tdK; nbTabela('lin'); return; } if (alvo) caretEm(alvo, true); else sairCelula(tdK); return; }
     if (e.key !== 'Enter' || e.shiftKey) return;
     const b = blocoAtual(); if (!b || !b.classList) return;
     if (b.classList.contains('nb-ck')) { e.preventDefault(); if (!b.textContent.trim()) { const p = document.createElement('p'); p.innerHTML = '<br>'; b.replaceWith(p); caretEm(p); } else { const t = document.createElement('template'); t.innerHTML = ck(); const n = t.content.firstChild; b.after(n); caretEm(n.querySelector('.nb-ct'), false); } salvarDoc(); }
@@ -12060,8 +12095,29 @@ function ligarDoc() {
     const ce = e.target.closest('.nb-ce'); if (ce) { const op = ['💡', '⚠️', '✅', '📌', '❓', '🔥', '🎯', '🌙']; ce.textContent = op[(op.indexOf(ce.textContent) + 1) % op.length]; salvarDoc(); }
   });
   const marcaTab = () => { const b = $('nbBar'), s = getSelection(); if (b) b.classList.toggle('na-tab', !!(s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest && s.anchorNode.parentElement.closest('#ntDoc td') || (s.anchorNode && s.anchorNode.nodeName === 'TD'))); };
-  if (!ligarDoc.sel) { ligarDoc.sel = 1; document.addEventListener('selectionchange', () => { marcaTab(); const s = getSelection(), dd = $('ntDoc'); if (dd && s.rangeCount && dd.contains(s.anchorNode)) E.nbUlt = s.getRangeAt(0).cloneRange(); }); }
+  if (!ligarDoc.sel) { ligarDoc.sel = 1; document.addEventListener('selectionchange', () => { marcaTab(); const s = getSelection(), dd = $('ntDoc'); if (dd && s.rangeCount && dd.contains(s.anchorNode)) E.nbUlt = s.getRangeAt(0).cloneRange(); const td = tdAtual(); if (td !== E.nbTdCur) { const ant = E.nbTdCur; E.nbTdCur = td; if (td) E.nbTd = td; if (ant) sairCelula(ant); if (td) entrarCelula(td); } }); }
   [$('nbBar'), $('nbMenu')].forEach(x => x && x.addEventListener('mousedown', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); }));
+}
+const tamArq = n => n >= 1048576 ? (n / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const icArq = nome => /\.pdf$/i.test(nome) ? '📕' : /\.(docx?|odt|rtf|txt)$/i.test(nome) ? '📄' : /\.(xlsx?|ods|csv)$/i.test(nome) ? '📊' : /\.(pptx?|odp)$/i.test(nome) ? '📽️' : /\.(mp3|m4a|ogg|wav)$/i.test(nome) ? '🎵' : /\.(zip|rar|7z)$/i.test(nome) ? '🗜️' : '📎';
+async function nbArquivo(b) {
+  if (!modoFirebase()) return toast('Arquivos funcionam entrando com a conta Google.', true);
+  const arq = await new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.onchange = () => ok(i.files[0] || null); i.click(); }); if (!arq) return;
+  if (arq.size > 650 * 1024) return toast(`Esse arquivo tem ${tamArq(arq.size)}. O limite é 650 KB por arquivo.`, true);
+  const dados = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(arq); });
+  const fid = 'a' + uid(); gravarFotoNuvem(fid, dados);
+  const d = $('ntDoc'); if (!d) return; const p = document.createElement('p'), a = document.createElement('a');
+  a.className = 'nb-arq'; a.setAttribute('contenteditable', 'false'); a.dataset.a = 'nbAbrirArq'; a.dataset.id = fid; a.dataset.f = fid;
+  a.textContent = `${icArq(arq.name)} ${arq.name} · ${tamArq(arq.size)}`; p.append(a, document.createTextNode(' '));
+  if (b && b.parentNode === d && !b.textContent.trim()) b.replaceWith(p); else if (b && b.parentNode === d) b.after(p); else d.append(p);
+  caretEm(p); salvarDoc(); toast('Arquivo anexado ✓');
+}
+async function abrirArquivoNota(id, el) {
+  let d = E.fotos[id]; if (!d) { toast('Abrindo o arquivo…'); try { d = await FB.lerFoto(PonteFB.uid(), id); if (d) E.fotos[id] = d; } catch (e) {} }
+  if (!d) return toast('Não deu para abrir esse arquivo agora. Confira a internet.', true);
+  const nome = (el && el.textContent || 'arquivo').replace(/^\S+\s/, '').replace(/\s·\s[\d.,]+\s[KM]B$/, '').trim() || 'arquivo';
+  const b = await (await fetch(d)).blob(), url = URL.createObjectURL(b), a = document.createElement('a');
+  a.href = url; if (!/^(image|application\/pdf|text)/.test(b.type)) a.download = nome; else a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 async function nbImagem(b) {
   const arq = await escolherFoto(); if (!arq) return; const d = $('ntDoc'); if (!d) return;
@@ -12098,12 +12154,51 @@ function nbMenciona(a, id, t) {
   const sp = document.createTextNode(' '); try { const r = s.getRangeAt(0); if (!d.contains(r.startContainer)) throw 0; r.insertNode(sp); r.insertNode(el); } catch (e) { const p = document.createElement('p'); p.append(el, sp); d.append(p); }
   const r2 = document.createRange(); r2.setStartAfter(sp); r2.collapse(true); s.removeAllRanges(); s.addRange(r2); salvarDoc();
 }
+// ---------- Tabelas com fórmulas (como planilha): =SOMA(B2:B5), =MÉDIA(...), =B2*C2 ----------
+const tdAtual = () => { const s = getSelection(), n = s.anchorNode; if (!n) return null; const el = n.nodeType === 1 ? n : n.parentElement; return el && el.closest ? el.closest('#ntDoc td') : null; };
+const letraCol = i => String.fromCharCode(65 + i);
+const nomeCelula = td => letraCol(td.cellIndex) + (td.parentNode.rowIndex + 1);
+function numCelula(td) {
+  if (!td) return 0; const t = String(td.dataset.fx ? td.dataset.val || '' : td.textContent).replace(/[R$\s]/g, '').replace(/%$/, '');
+  if (!t) return 0; const v = /,\d{1,}$/.test(t) || /\.\d{3}(,|$)/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t; const n = parseFloat(v); return isFinite(n) ? n : 0;
+}
+function calcFormula(fx, tb) {
+  const cel = ref => { const m = ref.toUpperCase().match(/^([A-Z])(\d+)$/); if (!m) return null; const r = tb.rows[+m[2] - 1]; return r ? r.cells[m[1].charCodeAt(0) - 65] : null; };
+  let e = String(fx).slice(1).toUpperCase().replace(/(\d),(\d)/g, '$1.$2').replace(/;/g, ',');
+  e = e.replace(/([A-Z])(\d+):([A-Z])(\d+)/g, (_, c1, r1, c2, r2) => { const vs = []; for (let r = Math.min(+r1, +r2); r <= Math.max(+r1, +r2); r++) for (let c = Math.min(c1.charCodeAt(0), c2.charCodeAt(0)); c <= Math.max(c1.charCodeAt(0), c2.charCodeAt(0)); c++) { const t = cel(String.fromCharCode(c) + r); if (t) vs.push(numCelula(t)); } return '[' + vs.join(',') + ']'; });
+  e = e.replace(/MÁX/g, 'MAX').replace(/MÍN/g, 'MIN').replace(/MÉDIA|MEDIA|AVERAGE/g, 'MED').replace(/\bSUM\b/g, 'SOMA').replace(/\bCOUNT\b|\bCONT\b/g, 'CONTA');
+  e = e.replace(/\b([A-Z])(\d+)\b/g, (m) => { const t = cel(m); return t ? '(' + numCelula(t) + ')' : '0'; });
+  if (!/^[\d\s.+\-*/(),%\[\]A-Z]*$/.test(e) || /[A-Z]/.test(e.replace(/SOMA|MED|MIN|MAX|CONTA/g, ''))) throw 0;
+  e = e.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+  const plano = a => a.flat(9).map(Number).filter(x => isFinite(x));
+  const f = new Function('SOMA', 'MED', 'MIN', 'MAX', 'CONTA', '"use strict";return (' + e + ');');
+  const r = f((...a) => plano(a).reduce((x, y) => x + y, 0), (...a) => { const p = plano(a); return p.length ? p.reduce((x, y) => x + y, 0) / p.length : 0; }, (...a) => Math.min(...plano(a)), (...a) => Math.max(...plano(a)), (...a) => plano(a).length);
+  if (typeof r !== 'number' || !isFinite(r)) throw 0; return r;
+}
+function calcTabelas(raiz) {
+  const ed = tdAtual();
+  (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td !== ed && /^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); } });
+  (raiz || document).querySelectorAll('table.nb-tb').forEach(tb => { for (let k = 0; k < 3; k++) tb.querySelectorAll('td[data-fx]').forEach(td => {
+    let v; try { v = calcFormula(td.dataset.fx, tb); td.dataset.val = String(v); td.classList.remove('fx-erro'); } catch (e) { td.dataset.val = ''; td.classList.add('fx-erro'); }
+    if (td !== ed) td.textContent = td.classList.contains('fx-erro') ? '#ERRO' : (Math.round(v * 100) / 100).toLocaleString('pt-BR', Number.isInteger(Math.round(v * 100) / 100) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }); });
+}
+function sairCelula(td) {
+  if (!td || !td.isConnected) return; const t = td.textContent.trim();
+  if (t.startsWith('=') && t.length > 1) { td.dataset.fx = t; td.classList.add('fx'); } else if (td.dataset.fx && t !== td.dataset.fx) { delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro'); }
+  calcTabelas($('ntDoc')); salvarDoc();
+}
+function entrarCelula(td) { if (td && td.dataset.fx) { td.textContent = td.dataset.fx; caretEm(td); } const i = $('nbCel'); if (i) i.textContent = td ? nomeCelula(td) + (td.dataset.fx ? ' · fórmula' : '') : ''; }
 function nbTabela(v) {
-  const s = getSelection(), td = s.anchorNode && (s.anchorNode.nodeName === 'TD' ? s.anchorNode : s.anchorNode.parentElement && s.anchorNode.parentElement.closest('td')); if (!td) return;
-  const tr = td.parentNode, tb = tr.parentNode;
-  if (v === 'lin') { const n = tr.cloneNode(true); n.querySelectorAll('td').forEach(c => c.innerHTML = '<br>'); tr.after(n); caretEm(n.firstChild, false); }
-  else { const i = [...tr.children].indexOf(td); tb.querySelectorAll('tr').forEach(r => { const c = document.createElement('td'); c.innerHTML = '<br>'; r.children[i].after(c); }); }
-  salvarDoc();
+  const td = tdAtual() || E.nbTd; if (!td || !td.isConnected) return; const tr = td.parentNode, tb = tr.closest('table'), i = td.cellIndex;
+  if (v === 'lin') { const n = tr.cloneNode(true); n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.className = ''; }); tr.after(n); caretEm(n.cells[i], false); }
+  else if (v === 'col') { tb.querySelectorAll('tr').forEach(r => { const c = document.createElement('td'); c.innerHTML = '<br>'; (r.cells[i] || r.lastChild).after(c); }); caretEm(tr.cells[i + 1], false); }
+  else if (v === 'tlin') { if (tb.rows.length > 1) { const prox = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); caretEm(prox.cells[Math.min(i, prox.cells.length - 1)], false); } }
+  else if (v === 'tcol') { if (tr.cells.length > 1) { tb.querySelectorAll('tr').forEach(r => r.cells[i] && r.cells[i].remove()); caretEm(tr.cells[Math.min(i, tr.cells.length - 1)], false); } }
+  else if (v === 'tot') { const n = tb.rows.length, cols = tb.rows[0].cells.length, r = document.createElement('tr'); r.className = 'tot';
+    for (let c = 0; c < cols; c++) { const d = document.createElement('td'); const temNum = [...tb.rows].slice(1).some(x => x.cells[c] && /\d/.test(x.cells[c].textContent) && !isNaN(numCelula(x.cells[c])) && numCelula(x.cells[c]) !== 0);
+      if (c && temNum) { d.dataset.fx = `=SOMA(${letraCol(c)}2:${letraCol(c)}${n})`; d.className = 'fx'; } else d.innerHTML = c ? '<br>' : '<b>Total</b>'; r.appendChild(d); }
+    tb.querySelector('tbody').appendChild(r); }
+  calcTabelas($('ntDoc')); salvarDoc();
 }
 function notaMaisOpcoes() {
   const n = E.nota; gravarNota(true);
@@ -12111,7 +12206,7 @@ function notaMaisOpcoes() {
   const ps = pastasNotas();
   E.nbVolta = n.ID;
   abrirVeu(`<h2>${esc(tituloNota(n))}</h2><div class="nb-op"><small>Cor do fundo</small><div class="nt-bar" style="position:static;border:0;padding:0">${cores}</div>
-    <small>Pasta</small><div class="chips">${['Sem pasta'].concat(ps.map(p => p.n)).map(p => `<button class="chip ${(n.Pasta || 'Sem pasta') === p ? 'on' : ''}" data-a="notaPastaSel" data-v="${esc(p)}">${esc(p)}</button>`).join('')}<button class="chip" data-a="novaPasta">+ pasta</button></div>
+    <small>Pasta</small><div class="chips">${['Sem pasta'].concat(ps.map(p => p.n)).map(p => `<button class="chip ${(n.Pasta || 'Sem pasta') === p ? 'on' : ''}" data-a="notaPastaSel" data-v="${esc(p)}">${esc(caminhoPasta(p))}</button>`).join('')}<button class="chip" data-a="novaPasta">+ pasta</button></div>
     <div class="nb-ops">
       <button data-a="notaFixar">${ic('pinf')} ${n.Fixa ? 'Desafixar do mural' : 'Fixar no mural'}</button>
       <button data-a="notaLista">${ic('list')} ${itensNota(n).length ? 'Tirar a lista simples' : 'Lista simples no topo'}</button>
