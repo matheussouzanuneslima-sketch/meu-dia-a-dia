@@ -2921,6 +2921,15 @@
   .painel > .x-veu { width: 32px !important; height: 32px !important; background: color-mix(in srgb, var(--tx) 6%, transparent) !important; border: 0 !important; box-shadow: none !important; color: var(--sub) !important; }
   .painel > .x-veu svg.i { width: 16px; height: 16px; }
   .painel.ficha-lugar > .x-veu, .painel.ficha-filme > .x-veu { background: rgba(0,0,0,.28) !important; color: rgba(255,255,255,.9) !important; }
+  /* v67 · Seu dia + Sua agenda num cartão só (compacto) */
+  .suaagenda.junto .dc-l { display: flex; align-items: center; gap: 10px; }
+  .dc-anel { width: 50px !important; height: 50px !important; flex: none; border-radius: 50%; background: conic-gradient(#f6b26b 0 var(--p), rgba(255,255,255,.14) 0) !important; display: grid; place-items: center; border: 0; padding: 0; }
+  .dc-anel span { width: 40px; height: 40px; border-radius: 50%; background: var(--escuro, #222); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #fff; }
+  .dc-faces { flex: 1; display: flex !important; justify-content: space-between; gap: 5px !important; }
+  .dc-faces button { flex: 1; max-width: 48px; height: 42px; border-radius: 13px; background: rgba(255,255,255,.08); border: 0; color: #fff; display: grid; place-items: center; }
+  .dc-faces button.on { background: #f6b26b; color: #1d2433; } .dc-faces svg.i { width: 21px; height: 21px; }
+  .dc-frase { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 0 12px; margin-bottom: 10px; font: inherit; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.82); border-bottom: 1px solid rgba(255,255,255,.12); }
+  @media (prefers-reduced-motion: no-preference) { .dc-faces button.on { animation: popIn .35s cubic-bezier(.2,1.6,.4,1); } }
 </style>
 </head>
 <body>
@@ -3082,7 +3091,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '66', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '67', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3489,10 +3498,12 @@ let tCache = null;
 let cachePendente = false;
 function gravarCache() {
   cachePendente = false;
-  if (E.codigos.length) ls.set(CACHE, {
-    codigos: E.codigos, registros: Object.entries(E.dias).map(([data, v]) => Object.assign({ data }, v)), folgas: E.folgas,
-    tabelas: E.t, prazoFolga: E.prazoFolga, codigoDaFolga: E.codigoDaFolga, frases: E.frases,
-  });
+  if (!E.codigos.length) return;
+  const dados = { codigos: E.codigos, registros: Object.entries(E.dias).map(([data, v]) => Object.assign({ data }, v)), folgas: E.folgas,
+    tabelas: E.t, prazoFolga: E.prazoFolga, codigoDaFolga: E.codigoDaFolga, frases: E.frases };
+  try { localStorage.setItem(CACHE, JSON.stringify(dados)); return; } catch (e) { /* passou do limite do aparelho: tenta sem as fotos grandes */ }
+  const leve = JSON.stringify(dados, (k, v) => typeof v === 'string' && v.length > 6000 && v.startsWith('data:') ? '' : v);
+  try { localStorage.setItem(CACHE, leve); } catch (e) { try { localStorage.removeItem(CACHE); } catch (e2) { /* sem armazenamento */ } }
 }
 function salvarCache(agora) {
   clearTimeout(tCache);
@@ -6629,9 +6640,18 @@ function ordemInicio() {
 }
 const ocultosInicio = () => String(cfg('InicioOcultos2', OCULTOS_PADRAO)).split(',').filter(Boolean);
 
+const juntarDiaAgenda = () => { const o = ocultosInicio(); return !o.includes('dia') && !o.includes('agenda'); };
+/** Seu dia em uma linha (círculo + carinhas) e a frase, para ir junto da agenda. */
+function diaCompacto() {
+  const hoje = hojeIso(), d = T('Diario').find(x => x.Data === hoje) || {}, h = num(d.Humor), pl = placarDoDia(), p = Math.round(pl.p * 100);
+  return `<div class="dc-l"><button class="anel dc-anel" style="--p:${p}%" data-a="ir" data-v="habitos" aria-label="${pl.ok} de ${pl.tot} feitos hoje"><span>${p}%</span></button>
+    <div class="faces dc-faces">${[1, 2, 3, 4, 5].map(n => `<button class="${h === n ? 'on' : ''}" data-a="humor" data-v="${n}" aria-label="${HUMOR[n].n}">${ic('f' + n)}</button>`).join('')}</div></div>
+    <button class="dc-frase" data-a="escreverDiario" data-d="${hoje}">“${esc(fraseDoDia())}”</button>`;
+}
 const CARTAO = {
   semana: () => faixaSemana(hojeIso(), 'agendaDia'),
   dia() {
+    if (juntarDiaAgenda()) return CARTAO.agenda(true);
     const hoje = hojeIso(), d = T('Diario').find(x => x.Data === hoje) || {}, h = num(d.Humor), pl = placarDoDia(), p = Math.round(pl.p * 100);
     return `<div class="seudia"><div class="l1">
       <button class="anel" style="--p:${p}%" data-a="ir" data-v="habitos" aria-label="${pl.ok} de ${pl.tot}: presença e hábitos de hoje"><span>${p}%<small>do dia</small></span></button>
@@ -6640,10 +6660,12 @@ const CARTAO = {
         <button class="res" data-a="escreverDiario" data-d="${hoje}">${h ? HUMOR[h].n + ' · ' : ''}${d.Texto ? 'ver o diário' : 'escrever no diário'}${ic('chev')}</button></div></div>
       <div class="frase">${ic('quote')}<p>${esc(fraseDoDia())}<small>FRASE DO DIA</small></p></div></div>`;
   },
-  agenda() {
+  agenda(junto) {
+    if (!junto && juntarDiaAgenda()) return '';
     const hoje = hojeIso(), prox = proximosAgenda(21, 3);
     const tag = n => n === 0 ? ['Hoje', 'r'] : n === 1 ? ['Amanhã', 'o'] : ['em ' + n + ' dias', n <= 3 ? 'o' : 'g'];
-    return `<div class="suaagenda"><div class="l1"><div><b>Sua agenda</b><p>Próximos compromissos</p></div><button class="ilu" data-a="ir" data-v="presenca" aria-label="Abrir a agenda">${ic('calendar')}</button></div>
+    const cab = junto ? diaCompacto() : `<div class="l1"><div><b>Sua agenda</b><p>Próximos compromissos</p></div><button class="ilu" data-a="ir" data-v="presenca" aria-label="Abrir a agenda">${ic('calendar')}</button></div>`;
+    return `<div class="suaagenda ${junto ? 'junto' : ''}">${cab}
       ${prox.map(({ k, i }) => { const [tt, tc] = tag(difDias(hoje, k));
         return `<div class="ag" data-a="agendaDia" data-d="${k}"><div class="d">${+k.slice(8)}<small>${SEM3[paraDate(k).getDay()]}</small></div>${tile(i.ic, i.cor)}
         <div class="t"><span>${esc(i.t)}</span><small>${i.h ? ic('clock') + i.h + (i.s ? ' · ' : '') : ''}${esc(i.s || '')}</small></div><span class="tg ${tc}">${tt}</span></div>`; }).join('') ||
@@ -6701,7 +6723,7 @@ function telaInicio() {
   const ola = FASES_CEU[faseDoCeu(hora)].ola;
   const ocultos = ocultosInicio();
   const cartoes = ordemInicio().filter(k => !ocultos.includes(k)).map(k => [k, CARTAO[k]()]).filter(c => c[1]);
-  const passos = !nome && cfg('PrimeirosPassos', '') !== 'ok' ? `<div class="card mb boas"><div class="sec">Primeiros passos <button class="lk" data-a="pularPassos">Pular</button></div>
+  const passos = !nome && cfg('PrimeirosPassos', '') !== 'ok' && !T('Config').length && ultimaSync ? `<div class="card mb boas"><div class="sec">Primeiros passos <button class="lk" data-a="pularPassos">Pular</button></div>
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
       <button class="btns" data-a="novoFixo">${ic('money')} Salário e contas fixas</button><button class="btns" data-a="ir" data-v="manual">${ic('book')} Como usar</button></div></div>` : '';
@@ -7834,7 +7856,7 @@ function equilibrarColunas() {
 }
 let _resizeT; addEventListener('resize', () => { clearTimeout(_resizeT); _resizeT = setTimeout(() => { if (!document.body.classList.contains('modal')) render(); }, 250); });
 
-const DESTAQUE = { inicio: '.ci-agenda .suaagenda', financeiro: '#fin-guardado', habitos: '.faixa', presenca: '#cal-ferias', treinos: '.tr-hoje' };
+const DESTAQUE = { inicio: '.ci-agenda .suaagenda, .ci-dia .suaagenda.junto', financeiro: '#fin-guardado', habitos: '.faixa', presenca: '#cal-ferias', treinos: '.tr-hoje' };
 /** Um cartão escuro por tela (mesmo estilo do saldo de Finanças). */
 function cartaoDestaque() {
   const e = DESTAQUE[E.tela] && document.querySelector('#main ' + DESTAQUE[E.tela]); if (!e) return;
