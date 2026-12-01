@@ -2930,6 +2930,85 @@
   .dc-faces button.on { background: #f6b26b; color: #1d2433; } .dc-faces svg.i { width: 21px; height: 21px; }
   .dc-frase { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 10px 0 12px; margin-bottom: 10px; font: inherit; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.82); border-bottom: 1px solid rgba(255,255,255,.12); }
   @media (prefers-reduced-motion: no-preference) { .dc-faces button.on { animation: popIn .35s cubic-bezier(.2,1.6,.4,1); } }
+  /* v68 · Lugares no computador: destaque do tamanho certo ao lado do Quero ir */
+  @media (min-width: 900px) {
+    #lgRes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; align-items: start; }
+    #lgRes > * { grid-column: 1 / -1; }
+    #lgRes > .sh2:first-child { grid-column: 1; grid-row: 1; }
+    #lgRes > .lg-foto { grid-column: 1; grid-row: 2; height: auto !important; aspect-ratio: 4 / 3.4; max-height: 520px; }
+    #lgRes > .lg-foto + .sh2 { grid-column: 2; grid-row: 1; }
+    #lgRes > .lg-foto ~ .lg-grade { grid-column: 2; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #lgRes > .lg-foto ~ .lg-grade .lg-c.lg-m .ft { height: 210px; }
+    .lg-grade { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; }
+    .lg-c.lg-m .ft { background-size: cover !important; }
+  }
+
+  /* =================== v68 · Temas prontos =================== */
+  .tp-op .tp-pv { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 62px; height: 46px; padding: 5px; border-radius: 11px; background: var(--d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .tp-op .tp-pv u { border-radius: 5px; } .tp-op .tp-pv u:nth-child(1) { grid-row: span 2; background: var(--a); } .tp-op .tp-pv u:nth-child(2) { background: var(--b); } .tp-op .tp-pv u:nth-child(3) { background: var(--c); }
+  .tp-op .tp-pv.nada { --a: #2b2522; --b: #c2410c; --c: #f5c9a8; --d: #f3eee7; }
+  .tp-op small { font-size: 10.5px; color: var(--sub); font-weight: 700; text-align: center; line-height: 1.2; } .tp-op .pv { gap: 4px; display: grid; justify-items: center; }
+  .visuais.tp-op.recolhe.fechado button.on .pv small { text-align: left; }
+  body.tp-on { --pri: var(--t-pri) !important; --sel: var(--t-pri) !important; --sel-tx: #fff !important; --acc: var(--t-pri); --acct: var(--t-pri); --acc2: color-mix(in srgb, var(--t-pri) 14%, var(--card));
+    --bg: var(--t-bg); --card: var(--t-card); --tx: var(--t-tx); --sub: var(--t-sub); --line: var(--t-line); --soft: var(--t-soft); --soft2: var(--t-soft); --tab: var(--t-soft); --inp: var(--t-line);
+    --escuro: var(--t-esc); --escuro2: var(--t-esc2); --escuro-tx: #fff; --lima: var(--t-lima); --lima-tx: var(--t-esc); --marrom: var(--t-pri); --laranja: var(--t-pri);
+    --pessego: color-mix(in srgb, var(--t-lima) 30%, var(--t-card)); --pessego2: var(--t-soft); --pessego-tx: var(--t-esc);
+    --p1: var(--t-esc); --p2: var(--t-pri); --p3: var(--t-lima); --p4: var(--t-bg); background: var(--t-bg) !important; color: var(--t-tx); }
+  body.tp-respiro { --t-bg: #F4EFE8; --t-card: #FBF8F3; --t-tx: #1F2A24; --t-sub: #7F8A83; --t-line: #E4E0D6; --t-soft: #ECE8DF; --t-pri: #5E7F6B; --t-esc: #2E4637; --t-esc2: #3C5847; --t-lima: #C9DDB8; }
+  body.tp-nevoadamanha { --t-bg: #EDF0EC; --t-card: #FAFBF8; --t-tx: #22393C; --t-sub: #6E8287; --t-line: #D9DFDA; --t-soft: #E3E8E3; --t-pri: #46707E; --t-esc: #22393C; --t-esc2: #2F4B50; --t-lima: #C6D1AE; }
+  body.tp-oasis { --t-bg: #F3EFE4; --t-card: #FBF9F2; --t-tx: #2C3B33; --t-sub: #858576; --t-line: #DEDACB; --t-soft: #EAE6D8; --t-pri: #52796C; --t-esc: #3B584B; --t-esc2: #4A6B5C; --t-lima: #D3D0B6; }
+  :root[data-theme="dark"] body.tp-respiro { --t-bg: #111714; --t-card: #19211D; --t-tx: #EDF2EE; --t-sub: #9AA69F; --t-line: #28322C; --t-soft: #222B26; --t-pri: #8FB39B; --t-esc: #1E2B24; --t-esc2: #27382F; --t-lima: #B9D6A6; }
+  :root[data-theme="dark"] body.tp-nevoadamanha { --t-bg: #0F1617; --t-card: #172123; --t-tx: #E8F0F0; --t-sub: #93A6AA; --t-line: #26333A; --t-soft: #1F2B2E; --t-pri: #7FA9B6; --t-esc: #1A2A2D; --t-esc2: #22383C; --t-lima: #BFCC9E; }
+  :root[data-theme="dark"] body.tp-oasis { --t-bg: #12160F; --t-card: #1B2019; --t-tx: #EFEEE6; --t-sub: #A3A595; --t-line: #2C3329; --t-soft: #242A21; --t-pri: #8DB3A3; --t-esc: #22302A; --t-esc2: #2C3E36; --t-lima: #CDC9A8; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body.tp-respiro { --t-bg: #111714; --t-card: #19211D; --t-tx: #EDF2EE; --t-sub: #9AA69F; --t-line: #28322C; --t-soft: #222B26; --t-pri: #8FB39B; --t-esc: #1E2B24; --t-esc2: #27382F; --t-lima: #B9D6A6; }
+    :root:not([data-theme="light"]) body.tp-nevoadamanha { --t-bg: #0F1617; --t-card: #172123; --t-tx: #E8F0F0; --t-sub: #93A6AA; --t-line: #26333A; --t-soft: #1F2B2E; --t-pri: #7FA9B6; --t-esc: #1A2A2D; --t-esc2: #22383C; --t-lima: #BFCC9E; }
+    :root:not([data-theme="light"]) body.tp-oasis { --t-bg: #12160F; --t-card: #1B2019; --t-tx: #EFEEE6; --t-sub: #A3A595; --t-line: #2C3329; --t-soft: #242A21; --t-pri: #8DB3A3; --t-esc: #22302A; --t-esc2: #2C3E36; --t-lima: #CDC9A8; }
+  }
+  body.tp-on .dest-esc, body.tp-on .seudia, body.tp-on .saldo2.escuro, body.tp-on .metas-topo { background: linear-gradient(150deg, var(--t-esc), var(--t-esc2)) !important; border: 0 !important; }
+  body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-lima) 40%, transparent), transparent 70%) !important; }
+  body.tp-on .dest-esc .sec, body.tp-on .dest-esc > .sec { color: var(--t-lima) !important; }
+  body.tp-on .fab, body.tp-on .side .novo, body.tp-on .btnp, body.tp-on .btn.pri, body.tp-on .chip.on { background: var(--t-pri) !important; color: #fff !important; border-color: var(--t-pri) !important; box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--t-pri) 70%, transparent) !important; }
+  body.tp-on .bnav button.on { background: var(--t-esc) !important; color: #fff !important; } body.tp-on .bnav { background: color-mix(in srgb, var(--t-card) 80%, transparent) !important; }
+  body.tp-on .ci-semana .semana button.on span, body.tp-on .ci-semana .semana button.hj span, body.tp-on .side .navi.on { background: var(--t-esc) !important; color: #fff !important; }
+  body.tp-on #cardCal .day.today .n, body.tp-on .ag-sem .today b { background: var(--t-pri) !important; box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--t-pri) 60%, transparent) !important; }
+  body.tp-on .seudia .anel, body.tp-on .dc-anel { background: conic-gradient(var(--t-lima) 0 var(--p), rgba(255,255,255,.14) 0) !important; } body.tp-on .dc-anel span, body.tp-on .seudia .anel span { background: var(--t-esc) !important; }
+  body.tp-on .dc-faces button.on, body.tp-on .seudia .faces button.on { background: var(--t-lima) !important; color: var(--t-esc) !important; }
+  body.tp-on .ops-ag button:first-child { background: var(--t-lima) !important; color: var(--t-esc) !important; }
+  body.tp-on .lk, body.tp-on .sh2 .lk, body.tp-on .bn-h .lk { color: var(--t-pri); }
+  body.tp-on .card, body.tp-on .lt-cd, body.tp-on .lg-inf, body.tp-on .kpi { box-shadow: 0 1px 2px rgba(30,45,35,.05), 0 8px 20px -14px rgba(30,45,35,.25) !important; }
+  body.tp-on .logo i { background: var(--t-pri) !important; }
+  body.tp-on .cabeca h1 .ola { color: var(--t-sub); opacity: 1; background: none; -webkit-text-fill-color: currentColor; }
+  body.tp-on .avatar:not([style*="url("]), body.tp-on .nav-eu .av:not([style*="url("]), body.tp-on .aj-eu .av:not([style*="url("]) { background: linear-gradient(135deg, var(--t-lima), var(--t-pri)) !important; color: var(--t-esc) !important; }
+  body.tp-on .rot .ck.on, body.tp-on .it.ok .ck { background: var(--t-pri) !important; border-color: var(--t-pri) !important; }
+
+  body.tp-dolcevita { --t-bg: #FDF1EF; --t-card: #FFFAF8; --t-tx: #3A1F27; --t-sub: #9C7A82; --t-line: #F3DCDD; --t-soft: #FAE6E6; --t-pri: #E91E63; --t-esc: #8E1F45; --t-esc2: #B8306A; --t-lima: #FFE08A; }
+  body.tp-laguna { --t-bg: #F3ECE0; --t-card: #FBF7EF; --t-tx: #4E3626; --t-sub: #9B8670; --t-line: #E5DACB; --t-soft: #ECE3D4; --t-pri: #D7653A; --t-esc: #4A5530; --t-esc2: #5D6A3D; --t-lima: #C8CF7A; }
+  body.tp-fiji { --t-bg: #F6F4EA; --t-card: #FDFBF2; --t-tx: #2F2A20; --t-sub: #8A8270; --t-line: #E6E2D2; --t-soft: #EFECDF; --t-pri: #59802C; --t-esc: #3E5A1F; --t-esc2: #59802C; --t-lima: #F5C71A; }
+  body.tp-havai { --t-bg: #FCF3E6; --t-card: #FFFAF2; --t-tx: #4A2417; --t-sub: #9C7B66; --t-line: #EEDCC5; --t-soft: #F7E9D6; --t-pri: #C9542A; --t-esc: #4E2416; --t-esc2: #6B3420; --t-lima: #FFD9A8; }
+  body.tp-terracota { --t-bg: #F7EEE4; --t-card: #FCF7F1; --t-tx: #3D2418; --t-sub: #9A7B6B; --t-line: #EAD9C8; --t-soft: #F1E3D5; --t-pri: #D06224; --t-esc: #AE431E; --t-esc2: #C55A2A; --t-lima: #EAC891; }
+  body.tp-deserto { --t-bg: #F5EDE3; --t-card: #FCF8F2; --t-tx: #1F3326; --t-sub: #8B8A7B; --t-line: #E8DECF; --t-soft: #EFE6DA; --t-pri: #EE7326; --t-esc: #233A2A; --t-esc2: #2F4B36; --t-lima: #F7A35E; }
+  body.tp-dolcevita { --k: #8E1F45; } body.tp-laguna { --k: #4A5530; } body.tp-fiji { --k: #3E5A1F; } body.tp-havai { --k: #4E2416; } body.tp-terracota { --k: #AE431E; } body.tp-deserto { --k: #233A2A; }
+  :root[data-theme="dark"] body.tp-gen { --t-bg: color-mix(in srgb, var(--k) 22%, #0d0e10); --t-card: color-mix(in srgb, var(--k) 24%, #17181b); --t-soft: color-mix(in srgb, var(--k) 28%, #202125); --t-line: color-mix(in srgb, var(--k) 32%, #2a2b30);
+    --t-tx: #F3EEE9; --t-sub: #A8A29C; --t-esc: color-mix(in srgb, var(--k) 55%, #121315); --t-esc2: color-mix(in srgb, var(--k) 70%, #1c1d20); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-gen { --t-bg: color-mix(in srgb, var(--k) 22%, #0d0e10); --t-card: color-mix(in srgb, var(--k) 24%, #17181b); --t-soft: color-mix(in srgb, var(--k) 28%, #202125); --t-line: color-mix(in srgb, var(--k) 32%, #2a2b30);
+    --t-tx: #F3EEE9; --t-sub: #A8A29C; --t-esc: color-mix(in srgb, var(--k) 55%, #121315); --t-esc2: color-mix(in srgb, var(--k) 70%, #1c1d20); } }
+  /* no escuro, todos os temas usam o grafite; só os destaques ficam na cor do tema */
+  :root[data-theme="dark"] body.tp-on.tp-on { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on.tp-on { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; } }
+  :root[data-theme="dark"] body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-pri) 35%, transparent), transparent 70%) !important; }
+  :root[data-theme="dark"] body.tp-on .bnav button.on, :root[data-theme="dark"] body.tp-on .ci-semana .semana button.on span, :root[data-theme="dark"] body.tp-on .ci-semana .semana button.hj span { background: var(--t-pri) !important; color: #fff !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-pri) 35%, transparent), transparent 70%) !important; } :root:not([data-theme="light"]) body.tp-on .bnav button.on { background: var(--t-pri) !important; color: #fff !important; } }
+  /* v69 · frases do dia */
+  .fr-hoje { margin-top: 10px; background: var(--escuro, #2b2522); color: #fff; border-radius: 18px; padding: 14px 16px; } .fr-hoje small { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; opacity: .6; } .fr-hoje p { margin: 4px 0 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .fr-modo { display: flex; background: var(--soft); border-radius: 14px; padding: 4px; margin-top: 12px; } .fr-modo button { flex: 1; border: 0; background: none; border-radius: 11px; padding: 9px; font: inherit; font-weight: 800; font-size: 13px; color: var(--sub); } .fr-modo button.on { background: var(--card); color: var(--tx); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .fr-add { display: flex; gap: 8px; margin-top: 12px; } .fr-add input { flex: 1; min-width: 0; } .fr-add .btnp { width: 46px; padding: 0; display: grid; place-items: center; }
+  .fr-abas { display: flex; gap: 18px; margin: 16px 2px 6px; } .fr-abas button { border: 0; background: none; padding: 0 0 4px; font: inherit; font-weight: 800; font-size: 13.5px; color: var(--sub); border-bottom: 2px solid transparent; } .fr-abas .on { color: var(--tx); border-color: var(--tx); }
+  .fr-it { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); } .fr-it p { flex: 1; margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+  .fr-it .fr-bt { display: flex; gap: 2px; } .fr-it .ibtn { width: 32px; height: 32px; background: none; border: 0; color: var(--sub); box-shadow: none; } .fr-it .ibtn svg.i { width: 16px; height: 16px; }
+  .fr-it.oc p { opacity: .4; text-decoration: line-through; } .fr-it.fx { background: color-mix(in srgb, var(--pri) 8%, transparent); border-radius: 12px; padding-left: 10px; } .fr-it.fx .ibtn:first-child { color: var(--pri); }
+  .fr-add input { height: 46px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 14px; font: inherit; font-size: 14px; color: var(--tx); outline: 0; } .fr-add input:focus { border-color: var(--pri); }
+  .fr-add .btnp { height: 46px; border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -3004,10 +3083,26 @@ const nomeMes = ym => { const [a, m] = ym.split('-').map(Number); return MESES[m
 const maiuscula = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
 const emDias = n => n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n < 0 ? plural(-n, 'dia atrás', 'dias atrás') : plural(n, 'dia', 'dias');
+const minhasFrases = () => String(cfg('MinhasFrases', '')).split('\n').concat(cfg('Frase', '')).map(f => String(f).trim()).filter((f, i, a) => f && a.indexOf(f) === i);
+function abrirFrases() {
+  const modo = cfg('FraseModo', 'Automática'), fixa = cfg('Frase', ''), minhas = minhasFrases(), ocultas = String(cfg('FrasesOcultas', '')).split('\n').filter(Boolean), aba = E.fraseAba || 'minhas';
+  const linha = (f, minha) => { const oc = !minha && ocultas.includes(f), fx = modo === 'Fixa' && f === fixa;
+    return `<div class="fr-it ${oc ? 'oc' : ''} ${fx ? 'fx' : ''}"><p>${esc(f)}</p><div class="fr-bt">
+      <button class="ibtn" data-a="fraseFixar" data-f="${esc(f)}" aria-label="Usar todo dia" title="Usar todo dia">${ic('pinf')}</button>
+      ${minha ? `<button class="ibtn" data-a="fraseApagar" data-f="${esc(f)}" aria-label="Apagar">${ic('trash')}</button>` : `<button class="ibtn" data-a="fraseOcultar" data-f="${esc(f)}" aria-label="${oc ? 'Voltar ao rodízio' : 'Tirar do rodízio'}">${ic(oc ? 'eye' : 'eyeoff')}</button>`}</div></div>`; };
+  const lista = aba === 'minhas' ? minhas : E.frases || [];
+  abrirVeu(`<h2>Frase do dia</h2>
+    <div class="fr-hoje"><small>HOJE</small><p>“${esc(fraseDoDia())}”</p></div>
+    <div class="fr-modo">${['Automática', 'Fixa'].map(m => `<button class="${modo === m ? 'on' : ''}" data-a="fraseModo" data-v="${m}">${m === 'Automática' ? 'Muda todo dia' : 'Sempre a mesma'}</button>`).join('')}</div>
+    <div class="fr-add"><input id="fraseNova" placeholder="Nova frase…" autocomplete="off" enterkeyhint="done"><button class="btnp" data-a="fraseNova">${ic('plus')}</button></div>
+    <div class="fr-abas"><button class="${aba === 'minhas' ? 'on' : ''}" data-a="fraseAba" data-v="minhas">Minhas · ${minhas.length}</button><button class="${aba === 'app' ? 'on' : ''}" data-a="fraseAba" data-v="app">Do app · ${(E.frases || []).length - ocultas.filter(o => (E.frases || []).includes(o)).length}</button></div>
+    <div class="fr-lista">${lista.length ? lista.map(f => linha(f, aba === 'minhas')).join('') : '<p class="nota">Nenhuma frase sua ainda.</p>'}</div>`, 'medio');
+}
 function fraseDoDia() {
   const minhas = String(cfg('MinhasFrases', '')).split('\n').concat(cfg('Frase', '')).map(f => String(f).trim()).filter(Boolean);
   if (cfg('FraseModo', 'Automática') === 'Fixa' && cfg('Frase', '')) return cfg('Frase');
-  const todas = (E.frases || []).concat(minhas);
+  const ocultas = String(cfg('FrasesOcultas', '')).split('\n').filter(Boolean);
+  const todas = (E.frases || []).filter(f => !ocultas.includes(f)).concat(minhas).filter((f, i, a) => a.indexOf(f) === i);
   if (!todas.length) return 'Toque para escrever sua frase.';
   const h = hojeIso();
   return todas[Math.floor(Date.UTC(+h.slice(0, 4), +h.slice(5, 7) - 1, +h.slice(8)) / 864e5) % todas.length];
@@ -3027,6 +3122,19 @@ const CORES_APP = {
   'Grafite': { acc: '#334155', accE: '#475569', g1: '#1e293b', g2: '#475569', tint: '#e2e8f0', txt: '#1e293b', tintE: 'rgba(148,163,184,.16)', txtE: '#cbd5e1' },
 };
 
+// Temas prontos: trocam todas as cores do app (fundo, cartões, textos, botões, destaque e modo escuro)
+const TEMAS_PRONTOS = {
+  'Nenhum': null,
+  'Respiro': { d: 'Sálvia e marfim, bem calmo', c: ['#2E4637', '#6B7F6E', '#A7B8A7', '#F4EFE8'] },
+  'Névoa da Manhã': { d: 'Verde pinho e azul de neblina', c: ['#22393C', '#46707E', '#AFBB98', '#EEF0EC'] },
+  'Oásis': { d: 'Verde ervas e leite de aveia', c: ['#3B584B', '#52796C', '#C3C0AA', '#F3EFE4'] },
+  'Dolce Vita': { d: 'Rosa, magenta e um sol amarelo', c: ['#8E1F45', '#E91E63', '#FFE08A', '#FDF1EF'] },
+  'Laguna': { d: 'Aperol, palmeira e linho', c: ['#4A5530', '#D7653A', '#C8CF7A', '#F3ECE0'] },
+  'Fiji': { d: 'Folha de palmeira e flor de pólen', c: ['#3E5A1F', '#59802C', '#F5C71A', '#F6F4EA'] },
+  'Havaí': { d: 'Tomate, mel e coco', c: ['#4E2416', '#C9542A', '#FFD9A8', '#FCF3E6'] },
+  'Terracota': { d: 'Barro, pimenta e areia', c: ['#AE431E', '#D06224', '#EAC891', '#F7EEE4'] },
+  'Deserto': { d: 'Laranja de cacto e verde escuro', c: ['#233A2A', '#EE7326', '#F7A35E', '#F5EDE3'] },
+};
 const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': 'Nunito', 'Poppins': 'Poppins', 'DM Sans': 'DM Sans', 'Quicksand': 'Quicksand', 'Manrope': 'Manrope',
   'Outfit': 'Outfit', 'Sora': 'Sora', 'Space Grotesk': 'Space Grotesk', 'Syne': 'Syne', 'Josefin Sans': 'Josefin Sans', 'Comfortaa': 'Comfortaa', 'Baloo 2': 'Baloo 2', 'Unbounded': 'Unbounded',
   'Lora (serifada)': 'Lora', 'Playfair Display': 'Playfair Display', 'Fraunces': 'Fraunces', 'Merriweather': 'Merriweather', 'DM Serif Display': 'DM Serif Display', 'Abril Fatface': 'Abril Fatface',
@@ -3055,6 +3163,11 @@ function aplicarLogo() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${c}"/><g transform="translate(14 14) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IC[logoIc()]}</g></svg>`;
   let ln = document.querySelector('link[rel="icon"]'); if (ln) ln.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
+function aplicarTemaPronto(previa) {
+  const n = previa || cfg('TemaPronto', 'Nenhum'); Object.keys(TEMAS_PRONTOS).forEach(k => document.body.classList.toggle('tp-' + semAcento(k).replace(/[^a-z]/g, ''), k === n && !!TEMAS_PRONTOS[k]));
+  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !['Respiro', 'Névoa da Manhã', 'Oásis'].includes(n));
+  const m = $('corTema'); if (m && TEMAS_PRONTOS[n]) requestAnimationFrame(() => { m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim(); });
+}
 function aplicarCor(previa) {
   const c = CORES_APP[previa || cfg('Cor', 'Caramelo')] || CORES_APP['Caramelo'], e = escuro(), st = document.documentElement.style;
   const pal = c.pal || [c.g1, c.acc, c.g2, c.tint]; pal.forEach((h, i) => st.setProperty('--p' + (i + 1), h)); document.body.classList.toggle('paleta', !!c.pal); document.body.dataset.cor = previa || cfg('Cor', 'Caramelo');
@@ -3066,7 +3179,7 @@ function aplicarCor(previa) {
   st.setProperty('--acct', e ? c.txtE : c.txt);
   const nome = previa || cfg('Cor', 'Caramelo'), pr = nome === 'Caramelo' ? (e ? '#e0703c' : '#c2410c') : (e ? c.txtE : c.acc);
   st.setProperty('--sel', pr); st.setProperty('--pri', pr); st.setProperty('--sel-tx', e && nome !== 'Caramelo' ? '#111' : '#fff');
-  try { aplicarFonte(); aplicarLogo(); } catch (er) {}
+  try { aplicarFonte(); aplicarLogo(); aplicarTemaPronto(); } catch (er) {}
 }
 
 function ring(p, cor = '#22c55e', trilho = 'var(--line)', texto = 'var(--tx)') {
@@ -3091,7 +3204,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '67', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '69', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6851,7 +6964,7 @@ function telaAjustesBase() {
 const telaInicialNome = () => Object.keys(TELA_INICIAL).find(k => TELA_INICIAL[k] === telaInicial()) || 'Início';
 function salvarConfig(pares, msg) {
   salvarLista('Config', Object.entries(pares).map(([Chave, Valor]) => ({ Chave, Valor: String(Valor) })), msg);
-  if ('Cor' in pares || 'Fonte' in pares || 'Logo' in pares || 'Vidro' in pares || 'VidroCartoes' in pares) aplicarCor();
+  if ('TemaPronto' in pares || 'Cor' in pares || 'Fonte' in pares || 'Logo' in pares || 'Vidro' in pares || 'VidroCartoes' in pares) aplicarCor();
 }
 function abrirConfig(grupo) {
   const simNao = v => v ? 'sim' : 'não';
@@ -6866,11 +6979,13 @@ function abrirConfig(grupo) {
   });
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
-    campos: [{ k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+    campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS), prev: o => { const t = TEMAS_PRONTOS[o];
+        return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i><small>${t.d}</small>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i><small>Usa a cor do app escolhida abaixo</small>`; } },
+      { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' }, { k: 'TelaInicial', l: 'Abrir o app em', t: 'sel', op: Object.keys(TELA_INICIAL) },
       { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
-    valores: { BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Automático'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), TelaInicial: telaInicialNome(), Tamanho: tamanhoAtual() },
+    valores: { TemaPronto: cfg('TemaPronto', 'Nenhum'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Automático'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), TelaInicial: telaInicialNome(), Tamanho: tamanhoAtual() },
     salvar: o => { fecharVeu(); ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho; salvarConfig(o, 'Aparência salva ✓'); aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
@@ -8054,14 +8169,13 @@ const ACOES = {
   tarefa: ({ id }) => { const t = T('Tarefas').find(x => x.ID === id); salvarItem('Tarefas', Object.assign({}, t, { Feito: !t.Feito }), ''); },
   novaTarefa: ({ escopo }) => abrirTarefa(null, escopo || 'semana'),
   editarTarefa: ({ id }) => abrirTarefa(id),
-  editarFrase: () => abrirForm({
-    titulo: 'Frase do dia', sub: 'No modo automático, a frase muda todo dia (também aparece no e-mail das 7h).',
-    campos: [{ k: 'FraseModo', l: 'Modo', t: 'sel', op: ['Automática', 'Fixa'] },
-      { k: 'Frase', l: 'Sua frase favorita', t: 'area', ajuda: 'No modo “Fixa”, aparece todo dia. No automático, entra no rodízio.' },
-      { k: 'MinhasFrases', l: 'Outras frases suas (uma por linha)', t: 'area', ajuda: 'Entram no rodízio junto com as ' + (E.frases || []).length + ' frases do app.' }],
-    valores: { FraseModo: cfg('FraseModo', 'Automática'), Frase: cfg('Frase', ''), MinhasFrases: cfg('MinhasFrases', '') },
-    salvar: o => { fecharVeu(); salvarConfig(o, 'Frases salvas ✓'); },
-  }),
+  editarFrase: () => abrirFrases(),
+  fraseModo: ({ v }) => { salvarConfig({ FraseModo: v }, ''); abrirFrases(); },
+  fraseFixar: ({ f }) => { vibrar(); salvarConfig({ Frase: f, FraseModo: 'Fixa' }, 'Frase fixada ✓'); abrirFrases(); },
+  fraseApagar: ({ f }) => { const m = minhasFrases().filter(x => x !== f); salvarConfig({ MinhasFrases: m.join('\n'), Frase: cfg('Frase', '') === f ? '' : cfg('Frase', '') }, 'Frase apagada'); abrirFrases(); },
+  fraseOcultar: ({ f }) => { const o = String(cfg('FrasesOcultas', '')).split('\n').filter(Boolean), tem = o.includes(f); salvarConfig({ FrasesOcultas: (tem ? o.filter(x => x !== f) : o.concat(f)).join('\n') }, tem ? 'Frase de volta ao rodízio' : 'Frase tirada do rodízio'); abrirFrases(); },
+  fraseNova: () => { const el = $('fraseNova'), t = el && el.value.trim(); if (!t) return el && el.focus(); const m = minhasFrases(); if (!m.includes(t)) m.unshift(t); salvarConfig({ MinhasFrases: m.join('\n') }, 'Frase adicionada ✓'); abrirFrases(); },
+  fraseAba: ({ v }) => { E.fraseAba = v; abrirFrases(); },
   // financeiro
   mesFin: ({ n }) => { E.mesFin = somaMes(E.mesFin, +n); render(); },
   novoLanc: () => abrirLanc(null), editarLanc: ({ id }) => abrirLanc(id),
@@ -8211,7 +8325,7 @@ const ACOES = {
     if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; }
     if (sel.includes(v)) sel = sel.filter(x => x !== v); else if (sel.length >= max) return toast(`Escolha no máximo ${max}. Tire uma antes.`); else sel.push(v);
     inp.value = sel.join(','); E.sujo = true; box.querySelectorAll('button').forEach(b => { const p = sel.indexOf(b.dataset.v); b.classList.toggle('on', p >= 0); const pv = b.querySelector('.pv'), em = pv.querySelector('em'); if (em) em.remove(); if (p >= 0) pv.insertAdjacentHTML('beforeend', `<em>${p + 1}</em>`); }); },
-  pickOp: ({ campo, v }, el) => { const box = el && el.closest('.recolhe');
+  pickOp: ({ campo, v }, el) => { if (campo === 'f_TemaPronto') { E.corPrevia = true; setTimeout(() => aplicarTemaPronto(v), 0); } const box = el && el.closest('.recolhe');
     if (box) { if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; } box.classList.add('fechado'); } if (campo === 'f_Fonte' && FONTES[v]) { E.corPrevia = true; aplicarFonte(v); } if (campo === 'f_Cor' && CORES_APP[v]) { E.corPrevia = true; aplicarCor(v); } if (campo === 'f_Vidro') { ['fosco', 'transparente', 'desfocado'].forEach(x => document.body.classList.toggle('vidro-' + x, semAcento(v) === x)); E.corPrevia = true; } if (campo === 'f_Tipo') { setTimeout(statusPorTipo, 0); setTimeout(camposPorTipoCartao, 0); } E.sujo = true; $(campo).value = v; document.querySelectorAll(`[data-a="pickOp"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
     if (campo === 'f_Cartao' && v && $('f_Pagamento') && !['Crédito', 'Débito'].includes($('f_Pagamento').value)) $('f_Pagamento').value = 'Crédito'; // escolheu o cartão: é no cartão
   },
@@ -8347,6 +8461,7 @@ document.addEventListener('input', e => {
   }
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'fraseNova') { e.preventDefault(); ACOES.fraseNova(); return; }
   if (e.key === 'Enter' && e.target.id === 'notaRapida') { e.preventDefault(); ACOES.notaRapida(); return; }
   if (E.nota && e.key === 'Enter' && e.target.dataset && e.target.dataset.ni !== undefined) { e.preventDefault(); const i = +e.target.dataset.ni + 1; E.nota.Itens.splice(i, 0, { t: '', ok: false }); desenharNota(i); }
 });
