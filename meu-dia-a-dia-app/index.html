@@ -2890,6 +2890,30 @@
   .capa-ed .bts button[data-a="capaTirar"] { color: var(--sub); border-style: dashed !important; }
   .foto-ed .bts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; } .foto-ed .bts button { justify-content: center; }
   #veu textarea { field-sizing: content; min-height: 84px; max-height: none; overflow: hidden; resize: none; line-height: 1.45; }
+  /* v65 · mais fontes; as de enfeite ficam nos títulos */
+  body.fonte-tit :is(h1, h2, h3, .cabeca h1, .top .hello b, .tsec b, .sh2 b, .sec, .gx h2, .lg-hero h2, .mg-hero h1, .fl2-tit, .fm-hero h2) { font-family: var(--fonte-tit) !important; letter-spacing: 0 !important; }
+  body.fonte-tit .cabeca h1 .h-mes { font-family: Urbanist, system-ui, sans-serif !important; }
+  .fonte-op em { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--pri); }
+  .visuais.recolhe.fechado { grid-template-columns: 1fr !important; } .visuais.recolhe.fechado button:not(.on) { display: none; }
+  .visuais.recolhe.fechado button.on { grid-template-columns: auto 1fr auto; justify-items: start; align-items: center; text-align: left; padding: 10px 14px; position: relative; }
+  .visuais.recolhe.fechado button.on .pv { display: flex; align-items: baseline; gap: 10px; min-height: 0; }
+  .visuais.recolhe.fechado button.on::after { content: 'Trocar'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 800; color: var(--pri); }
+  @media (prefers-reduced-motion: no-preference) { .visuais.recolhe:not(.fechado) button { animation: popIn .3s cubic-bezier(.2,1.4,.4,1) both; } }
+  /* v65 · escolhas recolhidas em todo lugar (mostra só a escolhida) */
+  .recolhe.fechado:not(.multi) > button:not(.on) { display: none; }
+  .visuais.recolhe.fechado:not(.multi) { grid-template-columns: 1fr !important; }
+  .visuais.recolhe.fechado:not(.multi) button.on { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; padding: 10px 70px 10px 12px; position: relative; text-align: left; }
+  .visuais.recolhe.fechado:not(.multi) button.on .pv { min-height: 0; flex-direction: row; display: flex; align-items: center; gap: 8px; }
+  .visuais.recolhe.fechado button.on::after, .paletas.recolhe.fechado button.on::after, .visuais.multi.recolhe.fechado::after { content: 'Trocar'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 800; color: var(--pri); }
+  .paletas.recolhe.fechado { grid-template-columns: 1fr; } .paletas.recolhe.fechado button.on { position: relative; padding-right: 70px; } .paletas.recolhe.fechado button.on em { right: 70px; }
+  .visuais.multi .pronto { display: none; } .visuais.multi:not(.fechado) .pronto { display: block; grid-column: 1 / -1; background: var(--tx); color: var(--card); border: 0; border-radius: 14px; padding: 11px; font: inherit; font-weight: 800; }
+  .visuais.multi.recolhe.fechado { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .visuais.multi.recolhe.fechado > button:not(.on):not(.pronto) { display: none !important; }
+  .visuais.multi.recolhe.fechado > button.on { display: grid !important; justify-items: center; padding: 10px 6px 9px !important; } .visuais.multi.recolhe.fechado > button.on::after { content: none !important; }
+  .visuais.multi.recolhe.fechado::after { position: static !important; transform: none !important; grid-column: 1 / -1; text-align: right; content: 'Toque para trocar' !important; }
+  .visuais.multi.recolhe.fechado > button.on { order: var(--o, 0); }
+  @media (prefers-reduced-motion: no-preference) { .recolhe:not(.fechado) > button { animation: popIn .3s cubic-bezier(.2,1.4,.4,1) both; } }
+  .visuais.multi.recolhe.fechado > button.on { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 6px; }
+  .visuais.multi.recolhe.fechado > button.on .pv { display: grid !important; min-height: 44px !important; } .visuais.multi.recolhe.fechado > button.on b { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -2987,14 +3011,28 @@ const CORES_APP = {
   'Grafite': { acc: '#334155', accE: '#475569', g1: '#1e293b', g2: '#475569', tint: '#e2e8f0', txt: '#1e293b', tintE: 'rgba(148,163,184,.16)', txtE: '#cbd5e1' },
 };
 
-const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': 'Nunito', 'Poppins': 'Poppins', 'DM Sans': 'DM Sans', 'Quicksand': 'Quicksand', 'Manrope': 'Manrope', 'Lora (serifada)': 'Lora' };
+const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': 'Nunito', 'Poppins': 'Poppins', 'DM Sans': 'DM Sans', 'Quicksand': 'Quicksand', 'Manrope': 'Manrope',
+  'Outfit': 'Outfit', 'Sora': 'Sora', 'Space Grotesk': 'Space Grotesk', 'Syne': 'Syne', 'Josefin Sans': 'Josefin Sans', 'Comfortaa': 'Comfortaa', 'Baloo 2': 'Baloo 2', 'Unbounded': 'Unbounded',
+  'Lora (serifada)': 'Lora', 'Playfair Display': 'Playfair Display', 'Fraunces': 'Fraunces', 'Merriweather': 'Merriweather', 'DM Serif Display': 'DM Serif Display', 'Abril Fatface': 'Abril Fatface',
+  'Bebas Neue': 'Bebas Neue', 'Archivo Black': 'Archivo Black', 'Righteous': 'Righteous', 'Lobster': 'Lobster',
+  'Dancing Script': 'Dancing Script', 'Pacifico': 'Pacifico', 'Caveat': 'Caveat', 'Satisfy': 'Satisfy', 'Kalam': 'Kalam', 'Patrick Hand': 'Patrick Hand', 'Permanent Marker': 'Permanent Marker' };
+// pesos que cada fonte tem no Google Fonts (pedir um peso que não existe quebra o carregamento)
+const PESOS_FONTE = { 'DM Serif Display': '400', 'Abril Fatface': '400', 'Bebas Neue': '400', 'Archivo Black': '400', 'Righteous': '400', 'Lobster': '400', 'Pacifico': '400', 'Satisfy': '400', 'Patrick Hand': '400', 'Permanent Marker': '400',
+  'Kalam': '400;700', 'Merriweather': '400;700;900', 'Dancing Script': '400;500;600;700', 'Caveat': '400;500;600;700', 'Lora': '400;500;600;700', 'Comfortaa': '400;500;600;700', 'Josefin Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700' };
+// fontes de enfeite: vão só nos títulos, o texto continua fácil de ler
+const FONTE_TITULO = ['DM Serif Display', 'Abril Fatface', 'Bebas Neue', 'Archivo Black', 'Righteous', 'Lobster', 'Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Unbounded'];
+const FONTE_TIPO = f => ['Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Lobster'].includes(f) ? 'Cursiva' : ['Lora', 'Playfair Display', 'Fraunces', 'Merriweather', 'DM Serif Display', 'Abril Fatface'].includes(f) ? 'Serifada' : ['Bebas Neue', 'Archivo Black', 'Righteous', 'Unbounded'].includes(f) ? 'Forte' : 'Moderna';
+const urlFonte = fs => 'https://fonts.googleapis.com/css2?' + fs.map(f => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@' + (PESOS_FONTE[f] || '400;500;600;700;800')).join('&') + '&display=swap';
 const LOGOS = { 'Check': 'check', 'Sol': 'sun', 'Lua': 'moon', 'Estrela': 'star', 'Coração': 'heart', 'Alvo': 'target', 'Livro': 'book', 'Sorriso': 'smile', 'Troféu': 'trophy', 'Calendário': 'calendar' };
 const logoIc = () => LOGOS[cfg('Logo', 'Check')] || 'check';
-function aplicarFonte() {
-  const nome = FONTES[cfg('Fonte', 'Urbanist (padrão)')] || 'Urbanist';
+function aplicarFonte(previa) {
+  const nome = FONTES[previa || cfg('Fonte', 'Urbanist (padrão)')] || 'Urbanist';
   if (nome !== 'Urbanist' && !document.getElementById('fonte-extra')) { const l = document.createElement('link'); l.id = 'fonte-extra'; l.rel = 'stylesheet'; document.head.appendChild(l); }
-  const l = document.getElementById('fonte-extra'); if (l && nome !== 'Urbanist') l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(nome)}:wght@400;500;600;700;800&display=swap`;
-  document.documentElement.style.setProperty('--fonte', `'${nome}', Urbanist, system-ui, Arial, sans-serif`);
+  const l = document.getElementById('fonte-extra'); if (l && nome !== 'Urbanist') l.href = urlFonte([nome]);
+  const tit = FONTE_TITULO.includes(nome);
+  document.documentElement.style.setProperty('--fonte', tit || nome === 'Urbanist' ? 'Urbanist, system-ui, Arial, sans-serif' : `'${nome}', Urbanist, system-ui, Arial, sans-serif`);
+  document.documentElement.style.setProperty('--fonte-tit', nome === 'Urbanist' ? 'inherit' : `'${nome}', Urbanist, system-ui, sans-serif`);
+  document.body && document.body.classList.toggle('fonte-tit', tit);
 }
 function aplicarLogo() {
   const c = getComputedStyle(document.documentElement).getPropertyValue('--sel').trim() || '#2b2522';
@@ -3037,7 +3075,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '64', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '65', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3596,11 +3634,11 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     const ajuda = c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : '';
     if (c.t === 'bool') return `<label class="check"><input type="checkbox" id="${id}" ${v ? 'checked' : ''}> ${c.l}</label>`;
     if (c.t === 'multi') { const sel = String(v).split(',').filter(Boolean);
-      return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(sel.join(','))}"><div class="visuais multi ${c.cls || ''}" data-max="${c.max || 99}">${c.op.map(([k, i, n]) => { const p = sel.indexOf(k);
-        return `<button type="button" class="${p >= 0 ? 'on' : ''}" data-a="pickMulti" data-campo="${id}" data-v="${esc(k)}"><span class="pv"><i>${ic(i)}</i>${p >= 0 ? `<em>${p + 1}</em>` : ''}</span><b>${esc(n)}</b></button>`; }).join('')}</div>${c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : ''}</div>`; }
+      return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(sel.join(','))}"><div class="visuais multi recolhe fechado ${c.cls || ''}" data-max="${c.max || 99}">${c.op.map(([k, i, n]) => { const p = sel.indexOf(k);
+        return `<button type="button" class="${p >= 0 ? 'on' : ''}" data-a="pickMulti" data-campo="${id}" data-v="${esc(k)}"><span class="pv"><i>${ic(i)}</i>${p >= 0 ? `<em>${p + 1}</em>` : ''}</span><b>${esc(n)}</b></button>`; }).join('')}<button type="button" class="pronto" data-a="multiPronto">Pronto</button></div>${c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : ''}</div>`; }
     if (c.t === 'visual') { const nome = o => (c.nomes && c.nomes[o]) || o;
-      return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="visuais ${c.cls || ''}">${c.op.map(o => `<button type="button" class="${String(o) === String(v) ? 'on' : ''}" data-a="pickOp" data-campo="${id}" data-v="${esc(o)}"><span class="pv">${c.prev(o)}</span><b>${esc(nome(o))}</b></button>`).join('')}</div>${c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : ''}</div>`; }
-    if (c.t === 'paleta') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="paletas">${Object.entries(CORES_APP).map(([n, k]) => { const pl = k.pal || [k.g1, k.acc, k.g2, k.tint];
+      return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="visuais ${c.cls || ''} ${c.recolhe === 0 ? '' : 'recolhe fechado'}">${c.op.map(o => `<button type="button" class="${String(o) === String(v) ? 'on' : ''}" data-a="pickOp" data-campo="${id}" data-v="${esc(o)}"><span class="pv">${c.prev(o)}</span><b>${esc(nome(o))}</b></button>`).join('')}</div>${c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : ''}</div>`; }
+    if (c.t === 'paleta') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="paletas recolhe fechado">${Object.entries(CORES_APP).map(([n, k]) => { const pl = k.pal || [k.g1, k.acc, k.g2, k.tint];
       return `<button type="button" class="${n === v ? 'on' : ''}" data-a="pickOp" data-campo="${id}" data-v="${esc(n)}"><span class="pl">${pl.map(h => `<i style="background:${h}"></i>`).join('')}</span><span class="gr" style="background:linear-gradient(90deg, ${pl.join(', ')})"></span><b>${esc(n)}</b>${k.pal ? '<em>nova</em>' : ''}</button>`; }).join('')}</div>${c.ajuda ? `<small class="dica-t">${c.ajuda}</small>` : ''}</div>`;
     if (c.t === 'cor') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="cores">${PALETA.map(h => `<button type="button" class="${h === v ? 'on' : ''}" style="background:${h}" data-a="pickCor" data-campo="${id}" data-v="${h}" aria-label="Cor ${h}"></button>`).join('')}</div>${ajuda}</div>`;
     if (c.t === 'estrelas') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="estrelas">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= num(v) ? 'on' : ''}" data-a="pickEstrela" data-campo="${id}" data-v="${n}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>${ajuda}</div>`;
@@ -6788,7 +6826,7 @@ function salvarConfig(pares, msg) {
 }
 function abrirConfig(grupo) {
   const simNao = v => v ? 'sim' : 'não';
-  if (grupo === 'aparencia' && !$('fontes-todas')) { const l = document.createElement('link'); l.id = 'fontes-todas'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + Object.values(FONTES).filter(f => f !== 'Urbanist').map(f => 'family=' + encodeURIComponent(f) + ':wght@700').join('&') + '&display=swap'; document.head.appendChild(l); }
+  if (grupo === 'aparencia' && !$('fontes-todas')) { const l = document.createElement('link'); l.id = 'fontes-todas'; l.rel = 'stylesheet'; l.href = urlFonte(Object.values(FONTES).filter(f => f !== 'Urbanist')); document.head.appendChild(l); }
   if (grupo === 'perfil') abrirForm({
     titulo: 'Você',
     campos: [{ k: 'FotoPerfil', l: '', t: 'capa', ic: 'user' }, { k: 'Nome', l: 'Nome' },
@@ -6800,7 +6838,7 @@ function abrirConfig(grupo) {
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
     campos: [{ k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: 'Automático segue o celular.', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
-      { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: 'Toque para ver a cor no app na hora. As paletas novas usam degradê no botão +, na barra de baixo e nos destaques.' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small>` },
+      { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: 'Toque para ver a cor no app na hora. As paletas novas usam degradê no botão +, na barra de baixo e nos destaques.' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: 'O número mostra a posição. O Mais fica sempre no fim.' }, { k: 'TelaInicial', l: 'Abrir o app em', t: 'sel', op: Object.keys(TELA_INICIAL) },
       { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
     valores: { BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Automático'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), TelaInicial: telaInicialNome(), Tamanho: tamanhoAtual() },
@@ -8139,10 +8177,13 @@ const ACOES = {
     salvarConfig(at === 'min' ? { Ceu: 'sim', CeuEstilo: 'Com sol e lua' } : at === 'sol' ? { Ceu: 'não', CeuEstilo: 'Com sol e lua' } : { Ceu: 'sim', CeuEstilo: 'Minimalista' }, at === 'min' ? 'Céu com sol e lua' : at === 'sol' ? 'Céu desligado' : 'Céu minimalista'); },
   tecRap: ({ v }) => { E.tec = String(v); E.sujo = true; pintarTeclado(true); },
   manGuia: ({ v }) => { E.guia = v || null; render(); window.scrollTo(0, 0); },
+  multiPronto: (d, el) => { const b = el.closest('.campo').querySelector('.multi'); if (b) b.classList.add('fechado'); },
   pickMulti: ({ campo, v }) => { const inp = $(campo), box = document.querySelector(`[data-campo="${campo}"]`).closest('.multi'), max = +box.dataset.max; let sel = inp.value.split(',').filter(Boolean);
+    if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; }
     if (sel.includes(v)) sel = sel.filter(x => x !== v); else if (sel.length >= max) return toast(`Escolha no máximo ${max}. Tire uma antes.`); else sel.push(v);
     inp.value = sel.join(','); E.sujo = true; box.querySelectorAll('button').forEach(b => { const p = sel.indexOf(b.dataset.v); b.classList.toggle('on', p >= 0); const pv = b.querySelector('.pv'), em = pv.querySelector('em'); if (em) em.remove(); if (p >= 0) pv.insertAdjacentHTML('beforeend', `<em>${p + 1}</em>`); }); },
-  pickOp: ({ campo, v }) => { if (campo === 'f_Fonte' && FONTES[v]) { E.corPrevia = true; document.documentElement.style.setProperty('--fonte', `'${FONTES[v]}'`); } if (campo === 'f_Cor' && CORES_APP[v]) { E.corPrevia = true; aplicarCor(v); } if (campo === 'f_Vidro') { ['fosco', 'transparente', 'desfocado'].forEach(x => document.body.classList.toggle('vidro-' + x, semAcento(v) === x)); E.corPrevia = true; } if (campo === 'f_Tipo') { setTimeout(statusPorTipo, 0); setTimeout(camposPorTipoCartao, 0); } E.sujo = true; $(campo).value = v; document.querySelectorAll(`[data-a="pickOp"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  pickOp: ({ campo, v }, el) => { const box = el && el.closest('.recolhe');
+    if (box) { if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; } box.classList.add('fechado'); } if (campo === 'f_Fonte' && FONTES[v]) { E.corPrevia = true; aplicarFonte(v); } if (campo === 'f_Cor' && CORES_APP[v]) { E.corPrevia = true; aplicarCor(v); } if (campo === 'f_Vidro') { ['fosco', 'transparente', 'desfocado'].forEach(x => document.body.classList.toggle('vidro-' + x, semAcento(v) === x)); E.corPrevia = true; } if (campo === 'f_Tipo') { setTimeout(statusPorTipo, 0); setTimeout(camposPorTipoCartao, 0); } E.sujo = true; $(campo).value = v; document.querySelectorAll(`[data-a="pickOp"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
     if (campo === 'f_Cartao' && v && $('f_Pagamento') && !['Crédito', 'Débito'].includes($('f_Pagamento').value)) $('f_Pagamento').value = 'Crédito'; // escolheu o cartão: é no cartão
   },
   pickCor: ({ campo, v }) => { E.sujo = true; $(campo).value = v; document.querySelectorAll(`[data-a="pickCor"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
