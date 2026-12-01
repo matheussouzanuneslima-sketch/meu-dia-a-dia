@@ -3475,6 +3475,7 @@
   .ch-pr > div { flex: 1; min-width: 0; } .ch-pr b { display: block; } .ch-pr small { color: var(--mut); font-size: 12px; } .ch-pr .av3 { width: 42px; height: 42px; font-size: 16px; } .ch-pr > svg { width: 18px; height: 18px; color: var(--mut); }
   .ch-ou { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 12px; font-weight: 700; margin: 14px 0 8px; } .ch-ou::before, .ch-ou::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .ch-codl { display: flex; gap: 8px; } .ch-codl input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 3px; font-weight: 800; }
+  @media (hover: none) { .ibtn:hover svg.i, .x-veu:hover svg.i, .row:hover .tile, .tile:hover, .estrelas button:hover, .logo:hover i, .lk-c:hover .cover, .livro-e:hover .cover, .conq:hover, .ibtn:hover, .ibtn:hover svg, .card[data-a]:hover, .mt2:hover { transform: none !important; } }
 </style>
 </head>
 <body>
@@ -3680,7 +3681,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '82', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '84', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9278,6 +9279,22 @@ const REGRAS_DESL = [
   ['.tr-serie', el => el.dataset.id, { dir: ['+ série', 'plus', '#2563eb', id => { const t = T('Treinos').find(x => x.ID === id); if (t) abrirTreino(null, t.Exercicio); }], esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Treinos', 'Série')] }],
   ['.est-curso', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Cursos', 'Curso')] }],
 ];
+// Deslizar para os lados troca de aba (só no celular, nas abas da barra de baixo)
+let desl = null;
+addEventListener('touchstart', e => {
+  desl = null; if (innerWidth >= 900 || e.touches.length !== 1 || $('veu').classList.contains('aberto')) return;
+  const t = e.target; if (!t.closest || !t.closest('#main') || t.closest('input, textarea, select, [data-swipe], [data-desliza], #calArrasto, #fin-resumo, .sw, .leaflet-container, canvas, .descarta')) return;
+  if (REGRAS_DESL.some(([sel]) => t.closest(sel))) return;
+  for (let el = t; el && el.id !== 'main'; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+  desl = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+}, { passive: true });
+addEventListener('touchend', e => {
+  if (!desl) return; const d = desl; desl = null; const c = e.changedTouches[0], dx = c.clientX - d.x, dy = c.clientY - d.y;
+  if (Math.abs(dx) < 80 || Math.abs(dy) > Math.abs(dx) * .45 || Date.now() - d.t > 700 || E.arrastou && Date.now() - E.arrastou < 450) return;
+  const abas = abasDaBarra().map(a => a[0]), i = abas.indexOf(E.tela); if (i < 0) return;
+  const n = abas[i + (dx < 0 ? 1 : -1)]; if (!n) return;
+  vibrar(8); document.body.dataset.desl = dx < 0 ? 'esq' : 'dir'; ACOES.ir({ v: n }); setTimeout(() => delete document.body.dataset.desl, 400);
+}, { passive: true });
 let dItem = null;
 addEventListener('touchstart', e => {
   dItem = null; if (e.touches.length !== 1 || !e.target.closest || e.target.closest('input, textarea, .sw, [data-desliza], [data-swipe]')) return;
