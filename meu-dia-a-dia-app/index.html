@@ -3500,6 +3500,8 @@
   .fx-aj code { font: 700 13px ui-monospace, Menlo, monospace; color: #2563eb; } .fx-aj small { color: var(--mut); text-align: right; }
   .fx-aj b { display: inline !important; } .fx-aj > b:first-child { display: block !important; font-size: 15px; }
   .nb-bar.na-tab > button { display: none; }
+  .so-offline { display: none; align-items: center; gap: 8px; background: color-mix(in srgb, var(--mut) 12%, var(--card)); color: var(--mut); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
+  .so-offline svg { width: 16px; height: 16px; flex: none; } body.sem-rede .so-offline { display: flex; } .ch-off { margin: 0; border-radius: 0; }
 </style>
 </head>
 <body>
@@ -3705,7 +3707,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '89', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '90', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4117,7 +4119,9 @@ function marcarFila() {
   document.body.classList.toggle('offline', n > 0);
   $('selo').textContent = n ? `Sem internet · ${plural(n, 'alteração guardada', 'alterações guardadas')} para enviar` : '';
 }
-window.addEventListener('online', () => sincronizar());
+window.addEventListener('online', () => { document.body.classList.remove('sem-rede'); sincronizar(); });
+window.addEventListener('offline', () => document.body.classList.add('sem-rede'));
+if (!navigator.onLine) document.body.classList.add('sem-rede');
 let tCache = null;
 let cachePendente = false;
 function gravarCache() {
@@ -6494,6 +6498,7 @@ const chaveFilme = r => palavras(r.Titulo).join(' ') + '|' + (r.Ano || '') + '|'
 async function buscarFilmeUI(id, mais) {
   const atual = mais ? E.filmeTemp : (lerForm(false) || {}), q = String(atual.Titulo || '').trim();
   if (!q) return toast('Escreva o nome do filme ou da série primeiro.', true);
+  if (!navigator.onLine) return toast('Sem internet agora. Preencha à mão e procure depois, se quiser.');
   if (!mais) { E.filmeTemp = atual; E.filmeId = id || null; E.fbPag = 0; E.fbVistos = new Set(); } else E.fbPag = (E.fbPag || 0) + 1;
   abrirVeu(`<h2>Procurando “${esc(q)}”…</h2><p class="nota">Buscando em português: pôster, ano e sinopse.</p>`);
   try {
@@ -6659,6 +6664,7 @@ const generoDeTexto = t => { const m = String(t || '').toLowerCase().match(/(fic
 function juntarVazios(atual, r, campos) { const o = Object.assign({}, atual); campos.forEach(k => { if ((o[k] === '' || o[k] == null) && r[k]) o[k] = r[k]; }); return o; }
 async function buscarLivroUI(id, atual) {
   if (!String(atual.Titulo || '').trim()) return toast('Escreva o nome do livro primeiro.', true);
+  if (!navigator.onLine) return toast('Sem internet agora. Preencha à mão e procure depois, se quiser.');
   toast('Procurando “' + atual.Titulo + '”…');
   try {
     const res = await buscarLivroNet(atual.Titulo, atual.Autor);
@@ -8962,6 +8968,7 @@ const ACOES = {
   galAdd: () => $('galArq').click(),
   galTirar: ({ f }) => { const g = E.gal; g.ids = g.ids.filter(x => x !== f); if (g.novas[f]) delete g.novas[f]; else g.remover.push(f); E.sujo = true; desenharGaleria(); },
   capaBuscar: async () => {
+    if (!navigator.onLine) return toast('Sem internet agora. Dá para usar uma foto do celular.');
     if (E.capaTipo === 'lugar') return buscarFotosLugar();
     if (E.capaTipo === 'filme') return buscarPosteres(false);
     const t = ($('f_Titulo') || {}).value || '', a = ($('f_Autor') || {}).value || '';
@@ -12222,6 +12229,7 @@ function notaEscolher(titulo, itens, acao) {
 // =====================================================================
 // v75 · Treinos estilo app de academia: check-in, sequência, rotinas e treino ao vivo
 // =====================================================================
+IC.wifi = '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/><path d="M3 3l18 18"/>';
 IC.fire = '<path d="M12 22c4 0 7-2.7 7-6.8 0-3.2-2-5.7-3.6-7.4-.4 1.8-1.4 3-2.6 3.4.3-3.4-1.2-6.6-4.3-9.2.2 3.7-1.6 6-3.2 8C4.3 11.3 5 13.6 5 15.2 5 19.3 8 22 12 22z"/>';
 IC.chat = '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/>';
 IC.mic = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>';
@@ -12410,6 +12418,7 @@ function telaConversas() {
   return `${cabeca('Conversas', '', `<button class="ibtn" data-a="chMeuCodigo" aria-label="Meu código">${ic('qr')}</button><button class="ibtn" data-a="chNova" aria-label="Nova conversa">${ic('plus')}</button>`)}
     ${E.chats.length ? `<label class="lg-busca">${ic('search')}<input id="chBusca" type="search" placeholder="Procurar conversa" value="${esc(E.chQ || '')}" autocomplete="off"></label>
     <div class="chips">${['Todas', 'Não lidas', 'Grupos'].map(x => `<button class="chip ${(E.chFiltro || 'Todas') === x ? 'on' : ''}" data-a="chFiltro" data-v="${x}">${x}${x === 'Não lidas' && E.chats.filter(naoLida).length ? ' ' + E.chats.filter(naoLida).length : ''}</button>`).join('')}<button class="chip" data-a="chGrupo">${ic('users')} Novo grupo</button></div>` : ''}
+    <div class="so-offline">${ic('wifi')} Sem internet: as conversas atualizam quando a conexão voltar.</div>
     <div class="card ch-l" id="chLista">${listaChats()}</div>`;
 }
 function abrirMeuCodigo() {
@@ -12430,6 +12439,7 @@ async function buscarPessoas(txt) {
   const el = $('chPesRes'); if (!el) return; const ws = semAcento(String(txt || '')).toLowerCase().split(/\s+/).filter(w => w.length >= 2);
   if (!ws.length) { el.innerHTML = '<p class="nota">Digite pelo menos 2 letras do nome de quem usa o Meu Dia.</p>'; return; }
   el.innerHTML = '<div class="ch-car"><i></i><i></i><i></i></div>';
+  if (!navigator.onLine) { el.innerHTML = '<p class="nota">Sem internet agora. A busca de pessoas volta quando conectar.</p>'; return; }
   let r = []; try { r = await FB.buscarPerfis(ws[0].slice(0, 15)); } catch (e) { el.innerHTML = '<p class="nota">Não deu para procurar agora. Confira a internet.</p>'; return; }
   if (!$('chPesRes')) return; const eu = meuUid();
   r = r.filter(p => p.uid !== eu && p.visivel !== false && ws.every(w => (p.prefixos || []).some(x => x === w.slice(0, 15)) || semAcento(p.nomeCompleto || p.nome || '').toLowerCase().includes(w)));
@@ -12446,6 +12456,7 @@ async function iniciarChatCom(p) {
 async function acharCodigo() {
   const c = String(($('chCod') || {}).value || '').trim().toUpperCase().replace(/^MEUDIA:/, ''); if (c.length < 4) return toast('Digite o código completo.', true);
   if (c === meuCodigo()) return toast('Esse é o seu código 😄', true);
+  if (!navigator.onLine) return toast('Sem internet agora. Tente quando conectar.');
   let p; try { p = await FB.acharCodigo(c); } catch (e) { return toast('Não deu para procurar agora. Confira a internet.', true); }
   if (!p) return toast('Ninguém com esse código. Confira as letras.', true);
   iniciarChatCom(p);
@@ -12467,6 +12478,7 @@ async function criarGrupo() {
 function abrirChat(id) {
   const c = E.chats.find(x => x.id === id) || { id, membros: [] }, i = infoChat(c); E.chatAberto = id; E.chatMsgs = []; E.chatLimite = 0;
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="ch-p"><div class="ch-h"><button class="ibtn" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button>${avatarChat(i.nome, i.foto, i.id)}<div><b>${esc(i.nome)}</b><small>${c.grupo ? plural((c.membros || []).length, 'pessoa', 'pessoas') : 'no Meu Dia'}</small></div></div>
+    <div class="so-offline ch-off">${ic('wifi')} Sem internet: o que você mandar sai quando a conexão voltar.</div>
     <div class="ch-msgs" id="chMsgs"><div class="ch-car"><i></i><i></i><i></i></div></div>
     <div class="ch-anx" id="chAnx" hidden>${[['foto', '🖼️', 'Foto', '#7c3aed'], ['livro', '📚', 'Livro', '#ea580c'], ['filme', '🎬', 'Filme', '#0891b2'], ['lugar', '📍', 'Lugar', '#16a34a'], ['nota', '📝', 'Nota', '#ca8a04']].map(([v, e, n, c]) => `<button data-a="chAnexo" data-v="${v}"><span style="background:${c}">${e}</span>${n}</button>`).join('')}</div>
     <div class="ch-bar" id="chBar"><button class="ibtn" data-a="chMais" aria-label="Anexar">${ic('plus')}</button><textarea id="chTxt" rows="1" placeholder="Mensagem" autocomplete="off"></textarea><button class="ch-env" id="chEnv" data-a="chEnviar" aria-label="Gravar áudio">${ic('mic')}</button></div></div>`, 'medio ch-painel');

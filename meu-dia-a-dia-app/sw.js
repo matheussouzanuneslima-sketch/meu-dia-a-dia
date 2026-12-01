@@ -1,6 +1,7 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v84';
+const VERSAO = 'mdd-v85';
+const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +10,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO).map(n => caches.delete(n))))
+    .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO && n !== IMAGENS).map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 
@@ -17,7 +18,17 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return; // chamadas à planilha (POST) vão direto para a internet
   const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/')); // fonte e o Firebase: guardados para abrir sem internet
-  if (url.origin !== location.origin && !fonte) return;
+  if (url.origin !== location.origin && !fonte) {
+    if (req.destination !== 'image' || !/^https:/.test(req.url)) return;
+    // Imagem de fora (capa de livro, pôster, foto): mostra a guardada na hora e atualiza por trás
+    e.respondWith(caches.open(IMAGENS).then(async cache => {
+      const guardada = await cache.match(req);
+      const daRede = fetch(req).then(async r => { if (r && (r.ok || r.type === 'opaque')) { await cache.put(req, r.clone()); const ks = await cache.keys(); if (ks.length > 400) await Promise.all(ks.slice(0, ks.length - 400).map(k => cache.delete(k))); } return r; }).catch(() => guardada || Response.error());
+      if (guardada) { e.waitUntil(daRede); return guardada; }
+      return daRede;
+    }));
+    return;
+  }
   // Abre na hora com o que está guardado e, em paralelo, busca a versão nova para a próxima abertura
   const chave = req.mode === 'navigate' ? 'index.html' : req;
   e.respondWith(caches.open(VERSAO).then(async cache => {
