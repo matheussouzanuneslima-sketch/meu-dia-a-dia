@@ -2994,8 +2994,8 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-gen { --t-bg: color-mix(in srgb, var(--k) 22%, #0d0e10); --t-card: color-mix(in srgb, var(--k) 24%, #17181b); --t-soft: color-mix(in srgb, var(--k) 28%, #202125); --t-line: color-mix(in srgb, var(--k) 32%, #2a2b30);
     --t-tx: #F3EEE9; --t-sub: #A8A29C; --t-esc: color-mix(in srgb, var(--k) 55%, #121315); --t-esc2: color-mix(in srgb, var(--k) 70%, #1c1d20); } }
   /* no escuro, todos os temas usam o grafite; só os destaques ficam na cor do tema */
-  :root[data-theme="dark"] body.tp-on.tp-on { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on.tp-on { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; } }
+  :root[data-theme="dark"] body.tp-on.tp-on:not(.tp-noite) { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on.tp-on:not(.tp-noite) { --t-bg: #0f1012; --t-card: #191a1d; --t-soft: #232428; --t-line: #2b2c31; --t-tx: #f3ede8; --t-sub: #a0a3aa; --t-esc: #1d1e22; --t-esc2: #2a2b30; } }
   :root[data-theme="dark"] body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-pri) 35%, transparent), transparent 70%) !important; }
   :root[data-theme="dark"] body.tp-on .bnav button.on, :root[data-theme="dark"] body.tp-on .ci-semana .semana button.on span, :root[data-theme="dark"] body.tp-on .ci-semana .semana button.hj span { background: var(--t-pri) !important; color: #fff !important; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-pri) 35%, transparent), transparent 70%) !important; } :root:not([data-theme="light"]) body.tp-on .bnav button.on { background: var(--t-pri) !important; color: #fff !important; } }
@@ -3009,6 +3009,119 @@
   .fr-it.oc p { opacity: .4; text-decoration: line-through; } .fr-it.fx { background: color-mix(in srgb, var(--pri) 8%, transparent); border-radius: 12px; padding-left: 10px; } .fr-it.fx .ibtn:first-child { color: var(--pri); }
   .fr-add input { height: 46px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 14px; font: inherit; font-size: 14px; color: var(--tx); outline: 0; } .fr-add input:focus { border-color: var(--pri); }
   .fr-add .btnp { height: 46px; border-radius: 14px; }
+  /* v70 · busca no próprio campo do menu */
+  .nav-busca input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; outline: 0; font: inherit; font-weight: 700; font-size: 13px; color: var(--tx); padding: 0 !important; box-shadow: none !important; height: 100%; }
+  .nav-busca:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pri) 45%, transparent); background: var(--card); }
+  #navRes { position: fixed; left: 276px; top: 64px; width: min(560px, calc(100vw - 320px)); max-height: calc(100vh - 100px); overflow: auto; z-index: 70; background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid var(--line); border-radius: 22px; padding: 10px 14px 14px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.45); opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; transition: opacity .2s, transform .25s cubic-bezier(.2,1,.3,1); }
+  #navRes.on { opacity: 1; transform: none; pointer-events: auto; }
+  /* v70 · menu aberto cabe inteiro na tela, sem rolar */
+  @media (min-width: 900px) {
+    .side { overflow: hidden !important; }
+    body:not(.side-mini) .side .navi { height: clamp(24px, calc((100vh - 300px) / 21), 38px) !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: clamp(12px, calc((100vh - 300px) / 21 * .42), 14px) !important; }
+    body:not(.side-mini) .nav-gr { padding-top: clamp(2px, calc((100vh - 700px) / 20), 10px) !important; padding-bottom: 0 !important; }
+    body:not(.side-mini) .side .logo { margin-bottom: clamp(4px, 1vh, 14px) !important; }
+    body:not(.side-mini) .nav-busca { height: clamp(30px, 4.4vh, 40px) !important; margin-bottom: clamp(4px, .8vh, 10px) !important; }
+    body:not(.side-mini) .side .novo { padding-top: clamp(6px, 1vh, 11px) !important; padding-bottom: clamp(6px, 1vh, 11px) !important; margin-bottom: clamp(4px, .8vh, 10px) !important; }
+    body:not(.side-mini) .nav-esp { height: clamp(2px, .6vh, 10px) !important; }
+    body.side-mini .side .navi .nb { display: none !important; }
+  }
+  @media (min-width: 900px) and (max-height: 720px) {
+    body:not(.side-mini) .nav-gr { display: none !important; }
+    body:not(.side-mini) .side .navi { height: 23px !important; font-size: 12px !important; } body:not(.side-mini) .side .navi svg.i { width: 15px; height: 15px; }
+    body:not(.side-mini) .side { padding-top: 10px !important; padding-bottom: 8px !important; }
+    body:not(.side-mini) .nav-rod { padding-top: 4px !important; } body:not(.side-mini) .nav-eu .av { width: 28px !important; height: 28px !important; } body:not(.side-mini) .nav-eu small { display: none; }
+  }
+
+  body.tp-azulmarinho { --t-bg: #EEF2F7; --t-card: #FBFCFE; --t-tx: #16223A; --t-sub: #6B7A90; --t-line: #DCE3EC; --t-soft: #E5EBF3; --t-pri: #1F4E8C; --t-esc: #13233F; --t-esc2: #1F3A66; --t-lima: #9CC3F0; --k: #13233F; }
+  body.tp-cereja { --t-bg: #FBF0F0; --t-card: #FFF9F9; --t-tx: #3A1418; --t-sub: #9C7378; --t-line: #F1D9DB; --t-soft: #F7E5E6; --t-pri: #C8102E; --t-esc: #5E0B17; --t-esc2: #8A1424; --t-lima: #FFC9C9; --k: #5E0B17; }
+  body.tp-cinzaurbano { --t-bg: #EEEFF1; --t-card: #FAFAFB; --t-tx: #1E2024; --t-sub: #7A7E86; --t-line: #DDDFE3; --t-soft: #E6E7EA; --t-pri: #3F4652; --t-esc: #1E2024; --t-esc2: #343840; --t-lima: #C9CDD4; --k: #1E2024; }
+  body.tp-meianoite.tp-on { --t-bg: #0B1220; --t-card: #121B2E; --t-tx: #EAF0FA; --t-sub: #93A0B8; --t-line: #233150; --t-soft: #1A2540; --t-pri: #4F8CFF; --t-esc: #101A30; --t-esc2: #1B2A4A; --t-lima: #8FB8FF; }
+  body.tp-vinho.tp-on { --t-bg: #140A0D; --t-card: #1E1115; --t-tx: #F6ECEE; --t-sub: #B39AA0; --t-line: #361E25; --t-soft: #2A171D; --t-pri: #D0344F; --t-esc: #2A0F16; --t-esc2: #45182A; --t-lima: #F3A6B5; }
+  body.tp-aco.tp-on { --t-bg: #101214; --t-card: #181B1F; --t-tx: #EEF1F4; --t-sub: #9AA3AD; --t-line: #2A2F35; --t-soft: #21252A; --t-pri: #6B8CAE; --t-esc: #171B20; --t-esc2: #232A32; --t-lima: #B8C7D6; }
+  body.tp-noite .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-pri) 40%, transparent), transparent 70%) !important; }
+  body.tp-noite .bnav button.on, body.tp-noite .ci-semana .semana button.on span, body.tp-noite .ci-semana .semana button.hj span { background: var(--t-pri) !important; color: #fff !important; }
+  body.tp-noite .card, body.tp-noite .dest-esc { box-shadow: 0 0 0 1px var(--t-line) !important; }
+  .tp-op .tp-pv { position: relative; } 
+
+  /* =================== v70 · compartilhar =================== */
+  .env-palco { perspective: 1000px; margin: 8px 0 12px; }
+  .env-card { position: relative; display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(150deg, #2b2522, color-mix(in srgb, #2b2522 72%, var(--pri, #c2410c))) !important; color: #fff; border-radius: 22px; padding: 14px; overflow: hidden; isolation: isolate; box-shadow: 0 24px 44px -24px rgba(0,0,0,.6); }
+  .env-card::before { content: ''; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--pri) 55%, transparent), transparent 70%); z-index: -1; }
+  .env-capa { flex: none; width: 92px; height: 136px; border-radius: 12px; background-size: cover; background-position: center; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 8px; font-weight: 800; font-size: 12px; box-shadow: 0 16px 28px -14px rgba(0,0,0,.7); }
+  .env-capa.lugar { width: 120px; height: 120px; } .env-capa .brilho { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 45%, transparent 60%); transform: translateX(-130%); }
+  .env-tx { flex: 1; min-width: 0; } .env-tx small { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: color-mix(in srgb, var(--pri) 45%, #fff); } .env-tx b { display: block; font-size: 18px; line-height: 1.2; margin: 3px 0; overflow-wrap: anywhere; }
+  .env-sub { display: block; font-size: 12px; opacity: .7; font-weight: 700; } .env-st { display: flex; gap: 2px; margin-top: 6px; color: #ffd36a; } .env-st i { opacity: .25; display: grid; } .env-st i.on { opacity: 1; } .env-st svg.i { width: 15px; height: 15px; fill: currentColor; }
+  .env-q { font-size: 13px; font-style: italic; opacity: .85; margin: 8px 0 0; line-height: 1.4; }
+  .env-nota { flex: none; width: 130px; min-height: 120px; border-radius: 14px; padding: 10px; font-size: 11.5px; } .env-nota b { display: block; font-size: 13px; margin-bottom: 4px; } .env-nota ul { list-style: none; padding: 0; margin: 0; } .env-nota p { margin: 4px 0 0; }
+  .env-card.t-nota .env-tx b { font-size: 16px; }
+  .env-opt { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 10px 2px; border-bottom: 1px solid var(--line); font: inherit; font-weight: 700; font-size: 13.5px; color: var(--tx); text-align: left; }
+  .env-opt > span { width: 32px; height: 32px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; } .env-opt svg.i { width: 16px; height: 16px; }
+  .env-opt .tg { margin-left: auto; width: 40px; height: 24px; border-radius: 999px; background: var(--line); position: relative; transition: background .25s; } .env-opt .tg::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .3s cubic-bezier(.2,1.4,.4,1); }
+  .env-opt .tg.on { background: #16a34a; } .env-opt .tg.on::after { transform: translateX(16px); }
+  .env-priv { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sub); margin: 10px 2px 4px; } .env-priv svg.i { width: 14px; height: 14px; }
+  .env-dest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 6px; }
+  .env-dest button { display: grid; justify-items: center; gap: 6px; border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 800; color: var(--tx); }
+  .env-dest i { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #fff; box-shadow: 0 12px 22px -12px rgba(0,0,0,.45); transition: transform .25s cubic-bezier(.2,1.5,.4,1); } .env-dest svg.i { width: 24px; height: 24px; }
+  .env-dest button:active i { transform: scale(.88); } .env-dest button.carregando i { animation: envGira 1s linear infinite; opacity: .7; }
+  @keyframes envGira { to { transform: rotate(360deg); } }
+  .env-de { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; padding-right: 40px; } .env-de .av, .env-rec .av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, #fdba74, #fb923c); color: #3b1d06; }
+  .env-de b { display: block; font-size: 15.5px; } .env-de small { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .env-onde { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; font-weight: 800; font-size: 12.5px; color: var(--sub); } .env-onde button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 800; color: var(--tx); } .env-onde button.on { background: var(--tx); color: var(--card); border-color: var(--tx); }
+  .env-carr { display: grid; gap: 10px; padding: 20px 0; } .env-carr i { display: block; height: 18px; border-radius: 9px; background: linear-gradient(90deg, var(--soft), var(--line), var(--soft)); background-size: 200% 100%; animation: envCarr 1.2s linear infinite; } .env-carr i:first-child { height: 140px; border-radius: 22px; } .env-carr i:last-child { width: 60%; }
+  @keyframes envCarr { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .env-rec { display: flex; gap: 10px; align-items: flex-start; background: color-mix(in srgb, var(--pri) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--pri) 22%, transparent); border-radius: 16px; padding: 10px 12px; margin: 10px 0; }
+  .env-rec .av { width: 32px; height: 32px; font-size: 13px; } .env-rec small { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--pri); } .env-rec p { margin: 2px 0 0; font-size: 13px; font-style: italic; color: var(--tx); }
+  .ficha-filme .env-rec { margin: 12px 0; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); } .ficha-filme .env-rec p { color: #ddd; }
+  #recPrev { width: 100%; max-width: 420px; text-align: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .env-card.entra { animation: envEntra .7s cubic-bezier(.2,1.2,.4,1) both; } .env-card.vira { animation: envVira .9s cubic-bezier(.2,1.1,.3,1) both; }
+    .env-card .brilho { animation: envBrilho 1.3s .5s ease-out both; } .env-card .env-st i.on { animation: estrelaPula .45s cubic-bezier(.2,1.8,.4,1) both; } .env-card .env-st i:nth-child(2) { animation-delay: .5s; } .env-card .env-st i:nth-child(3) { animation-delay: .58s; } .env-card .env-st i:nth-child(4) { animation-delay: .66s; } .env-card .env-st i:nth-child(5) { animation-delay: .74s; } .env-card .env-st i:nth-child(1) { animation-delay: .42s; }
+    .env-card.sai { animation: envSai .65s cubic-bezier(.5,0,.6,1) forwards; }
+    .env-dest button { animation: popIn .4s cubic-bezier(.2,1.5,.4,1) both; } .env-dest button:nth-child(2) { animation-delay: .06s; } .env-dest button:nth-child(3) { animation-delay: .12s; } .env-dest button:nth-child(4) { animation-delay: .18s; }
+  }
+  @keyframes envEntra { from { opacity: 0; transform: translateY(30px) rotateX(18deg) scale(.94); } }
+  @keyframes envVira { 0% { opacity: 0; transform: rotateY(-75deg) scale(.85); } 60% { opacity: 1; } }
+  @keyframes envBrilho { to { transform: translateX(130%); } }
+  @keyframes envSai { 30% { transform: scale(1.03); } to { opacity: 0; transform: translateY(120px) scale(.6) rotate(-6deg); } }
+  /* =================== v70 · acabamento profissional =================== */
+  :root { --sombra1: 0 1px 1px rgba(30,20,10,.03), 0 2px 4px rgba(30,20,10,.03), 0 8px 18px -6px rgba(30,20,10,.08), 0 22px 40px -24px rgba(30,20,10,.14); }
+  :root[data-theme="dark"] { --sombra1: 0 0 0 1px rgba(255,255,255,.05), 0 18px 36px -22px rgba(0,0,0,.7); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sombra1: 0 0 0 1px rgba(255,255,255,.05), 0 18px 36px -22px rgba(0,0,0,.7); } }
+  .card, .lt-cd, .lg-inf, .kpi, .quadro, .mg-c, .aj-eu, .aj-atal button, .rg, .rot .it, .tk, .cc-l, .fq, .nt-c { box-shadow: var(--sombra1) !important; }
+  /* botões principais com brilho sutil e profundidade */
+  .btnp, .btn.pri, .fab, .side .novo, .chip.on, .ops-ag button:first-child { background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px -12px color-mix(in srgb, var(--pri) 80%, transparent) !important; }
+  .fab { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 30px -12px color-mix(in srgb, var(--pri) 85%, transparent), 0 4px 10px -4px rgba(0,0,0,.25) !important; }
+  /* cabeçalhos com tipografia mais refinada */
+  .cabeca h1, .top .hello b { letter-spacing: -.035em !important; font-feature-settings: 'ss01', 'cv11'; }
+  .sec, .tsec b, .sh2 b { letter-spacing: -.01em; }
+  /* números alinhados */
+  .val, .v, .kpi b, .faixa b, .saldo2 .v, .cc-l .v b { font-variant-numeric: tabular-nums; }
+  /* entradas com foco elegante */
+  input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 18%, transparent) !important; border-color: color-mix(in srgb, var(--pri) 55%, var(--line)) !important; }
+  /* painéis entram com mola e o fundo desfoca */
+  #veu.aberto { -webkit-backdrop-filter: blur(6px) saturate(1.2); backdrop-filter: blur(6px) saturate(1.2); }
+  @media (prefers-reduced-motion: no-preference) {
+    /* troca de tela: o conteúdo desliza e aparece */
+    #main.chegou > * { animation: telaEntra .5s cubic-bezier(.2,.9,.25,1) both; }
+    #main.chegou > *:nth-child(2) { animation-delay: .04s; } #main.chegou > *:nth-child(3) { animation-delay: .08s; } #main.chegou > *:nth-child(4) { animation-delay: .12s; } #main.chegou > *:nth-child(n+5) { animation-delay: .16s; }
+    /* toque com resposta em tudo que é clicável */
+    .card[data-a], .lt-cd, .cc-l, .rot .it, .rg, .ag, .appi, .navi, .chip, .lg-c, .nt-c, .quadro, .mg-c, .bn-n, .fq { transition: transform .22s cubic-bezier(.2,1.4,.4,1), box-shadow .25s, background-color .2s; }
+    .card[data-a]:active, .lt-cd:active, .cc-l:active, .rot .it:active, .ag:active, .appi:active, .chip:active { transform: scale(.975); }
+    @media (hover: hover) { .card[data-a]:hover, .cc-l:hover, .ag:hover, .appi:hover { transform: translateY(-2px); } }
+    /* botões principais com brilho que passa de vez em quando */
+    .btn.pri, .btnp { position: relative; overflow: hidden; }
+    .btn.pri::after, .btnp::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); transform: translateX(-120%); animation: brilhoBotao 5s 1.5s ease-in-out infinite; pointer-events: none; }
+    /* aviso entra com mola */
+    .toast.on { animation: toastMola .55s cubic-bezier(.2,1.6,.4,1) !important; }
+    /* barra de baixo: pílula da aba aberta escorrega */
+    .bnav button.on { animation: pilula .45s cubic-bezier(.2,1.3,.4,1); }
+  }
+  @keyframes telaEntra { from { opacity: 0; transform: translateY(14px); filter: blur(3px); } }
+  @keyframes brilhoBotao { 0%, 75% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  @keyframes pilula { from { transform: scale(.85); opacity: .6; } }
+  .dc-anel span { background: color-mix(in srgb, var(--escuro, #222) 80%, #000) !important; }
+  body.tp-on .dc-anel span { background: color-mix(in srgb, var(--t-esc) 85%, #000) !important; }
 </style>
 </head>
 <body>
@@ -3134,6 +3247,12 @@ const TEMAS_PRONTOS = {
   'Havaí': { d: 'Tomate, mel e coco', c: ['#4E2416', '#C9542A', '#FFD9A8', '#FCF3E6'] },
   'Terracota': { d: 'Barro, pimenta e areia', c: ['#AE431E', '#D06224', '#EAC891', '#F7EEE4'] },
   'Deserto': { d: 'Laranja de cacto e verde escuro', c: ['#233A2A', '#EE7326', '#F7A35E', '#F5EDE3'] },
+  'Azul Marinho': { d: 'Azul profundo e céu claro', c: ['#13233F', '#1F4E8C', '#9CC3F0', '#EEF2F7'] },
+  'Cereja': { d: 'Vermelho cereja e rosa claro', c: ['#5E0B17', '#C8102E', '#FFC9C9', '#FBF0F0'] },
+  'Cinza Urbano': { d: 'Cinzas de cidade, bem sóbrio', c: ['#1E2024', '#3F4652', '#C9CDD4', '#EEEFF1'] },
+  'Meia-noite': { d: 'Sempre escuro, azul da noite', c: ['#0B1220', '#4F8CFF', '#8FB8FF', '#121B2E'], escuro: 1 },
+  'Vinho': { d: 'Sempre escuro, vermelho vinho', c: ['#140A0D', '#D0344F', '#F3A6B5', '#1E1115'], escuro: 1 },
+  'Aço': { d: 'Sempre escuro, cinza azulado', c: ['#101214', '#6B8CAE', '#B8C7D6', '#181B1F'], escuro: 1 },
 };
 const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': 'Nunito', 'Poppins': 'Poppins', 'DM Sans': 'DM Sans', 'Quicksand': 'Quicksand', 'Manrope': 'Manrope',
   'Outfit': 'Outfit', 'Sora': 'Sora', 'Space Grotesk': 'Space Grotesk', 'Syne': 'Syne', 'Josefin Sans': 'Josefin Sans', 'Comfortaa': 'Comfortaa', 'Baloo 2': 'Baloo 2', 'Unbounded': 'Unbounded',
@@ -3165,7 +3284,10 @@ function aplicarLogo() {
 }
 function aplicarTemaPronto(previa) {
   const n = previa || cfg('TemaPronto', 'Nenhum'); Object.keys(TEMAS_PRONTOS).forEach(k => document.body.classList.toggle('tp-' + semAcento(k).replace(/[^a-z]/g, ''), k === n && !!TEMAS_PRONTOS[k]));
-  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !['Respiro', 'Névoa da Manhã', 'Oásis'].includes(n));
+  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !TEMAS_PRONTOS[n].escuro && !['Respiro', 'Névoa da Manhã', 'Oásis'].includes(n));
+  const noite = !!(TEMAS_PRONTOS[n] && TEMAS_PRONTOS[n].escuro); document.body.classList.toggle('tp-noite', noite);
+  if (noite) document.documentElement.dataset.theme = 'dark'; else if (document.body.dataset.noiteAntes !== undefined) { const t = cfg('Tema', 'Automático'); if (t === 'Claro') document.documentElement.dataset.theme = 'light'; else if (t !== 'Escuro') delete document.documentElement.dataset.theme; }
+  if (noite) document.body.dataset.noiteAntes = '1'; else delete document.body.dataset.noiteAntes;
   const m = $('corTema'); if (m && TEMAS_PRONTOS[n]) requestAnimationFrame(() => { m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim(); });
 }
 function aplicarCor(previa) {
@@ -3204,7 +3326,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '69', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3367,6 +3489,8 @@ async function carregarFirebase() {
     gravarImagem(uid, id, d) { const ref = F.doc(db, 'users', uid, 'imagens', id); return d ? F.setDoc(ref, { d }) : F.deleteDoc(ref); },
     async lerFoto(uid, id) { const s = await F.getDoc(F.doc(db, 'users', uid, 'galeria', id)); return s.exists() ? s.data().d : ''; },
     gravarFoto(uid, id, d) { const ref = F.doc(db, 'users', uid, 'galeria', id); return d ? F.setDoc(ref, { d }) : F.deleteDoc(ref); },
+    async criarEnvio(d) { return (await F.addDoc(F.collection(db, 'envios'), d)).id; },
+    async lerEnvio(id) { const s = await F.getDoc(F.doc(db, 'envios', id)); return s.exists() ? s.data() : null; },
   };
 }
 const erroFb = e => toast('Não deu para salvar na nuvem: ' + (/permission/i.test(String(e && (e.code || e.message))) ? 'sem permissão (entre de novo)' : (e && e.message) || e), true);
@@ -5881,7 +6005,7 @@ function abrirFichaFilme(id) {
       ${poster(f, 'g')}<div class="tx"><div class="chips-f">${chips.map(c => `<span>${esc(c)}</span>`).join('')}</div><h2>${esc(f.Titulo)}</h2>${f.Diretor ? `<small>Direção: ${esc(f.Diretor)}</small>` : ''}
         <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="estrelaFilme" data-id="${esc(f.ID)}" data-v="${n}" class="${n <= num(f.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div></div>
     <div class="fm-body">${quadrinhos([f.Ano ? ['calendar', esc(f.Ano), 'ano'] : null, f.Duracao ? ['clock', esc(String(f.Duracao).replace(/min$/, 'm')), 'duração'] : serie && f.Temporadas ? ['tv', esc(f.Temporadas), 'temporadas'] : null,
-      ['star', num(f.Avaliacao) ? num(f.Avaliacao) + '/5' : '—', 'sua nota'], ['repeat', num(f.Vezes) || (f.Status === 'Visto' ? 1 : 0), 'vezes visto']], 'qd-esc')}<div class="fm-acoes">${acao}<button class="bt3" data-a="editarFilme" data-id="${esc(f.ID)}" aria-label="Editar">${ic('pen')}</button></div>
+      ['star', num(f.Avaliacao) ? num(f.Avaliacao) + '/5' : '—', 'sua nota'], ['repeat', num(f.Vezes) || (f.Status === 'Visto' ? 1 : 0), 'vezes visto']], 'qd-esc')}<div class="fm-acoes">${acao}<button class="bt3" data-a="compartilhar" data-t="filme" data-id="${esc(f.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="bt3" data-a="editarFilme" data-id="${esc(f.ID)}" aria-label="Editar">${ic('pen')}</button></div>${linhaRecomendado(f)}
       <p class="fm-st">${status}${f.Onde ? ` · em <b>${esc(f.Onde)}</b>` : ''}</p>
       ${f.Sinopse ? `<b class="fm-h">Sinopse</b>${texto(f.Sinopse)}` : ''}
       ${f.Resenha ? `<b class="fm-h">Minha opinião</b>${texto(f.Resenha)}` : ''}
@@ -5991,9 +6115,9 @@ function abrirFichaLivro(id) {
   const temSin = !!String(l.Sintese || '').trim(), temRes = !!String(l.Resenha || '').trim();
   const nome = String(cfg('Nome', '')).trim(), ini = nome ? esc(nome[0].toUpperCase()) : 'V';
   abrirVeu(`<div class="fl2">
-    <div class="fl2-capa">${capa(l)}<div class="fl2-acoes"><button class="ibtn" data-a="editarLivro" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div></div>
+    <div class="fl2-capa">${capa(l)}<div class="fl2-acoes"><button class="ibtn" data-a="editarLivro" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button><button class="ibtn" data-a="compartilhar" data-t="livro" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button></div></div>
     <div class="fl2-info">
-      <div class="fl2-tit" lang="pt-BR">${esc(l.Titulo)}</div>${l.Autor ? `<div class="fl2-aut">${esc(l.Autor)}</div>` : ''}
+      ${linhaRecomendado(l)}<div class="fl2-tit" lang="pt-BR">${esc(l.Titulo)}</div>${l.Autor ? `<div class="fl2-aut">${esc(l.Autor)}</div>` : ''}
       <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="estrelaLivro" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>
       <p class="fl2-ritmo">${ritmo}</p>
     </div>
@@ -6316,7 +6440,7 @@ function abrirFichaLugar(id) {
         <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
         <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div></div>
     <div class="lg-fb">
-    <div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
+    ${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
       ${linha('pin', esc([l.Categoria, l.Status].filter(Boolean).join(' · ')), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
       ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
     ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
@@ -6325,7 +6449,7 @@ function abrirFichaLugar(id) {
       ${fs.length ? `<div class="bn-row gal-row">${fs.map((u, k) => `<button class="gal-f" data-a="lgFotos" data-id="${esc(l.ID)}" style="--i:${k};background-image:url('${esc(u)}')" aria-label="Ver foto ${k + 1}"></button>`).join('')}</div>`
         : `<button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">Nenhuma foto.</button>`}</div></div>
     <div class="acoes lg-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
-      <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
+      <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
 }
 
 // ---------- Anotações (v59): pastas coloridas, notas em mural, listas de tarefas e cor por nota ----------
@@ -6421,7 +6545,7 @@ function desenharNota(focar) {
   const velho = $('veu').querySelector('.nota-painel'), rolou = velho ? velho.scrollTop : 0;
   const n = E.nota, [bg, tx] = corNota(n.Cor), ps = pastasNotas();
   abrirVeu(`<div class="nt-ed" style="--nb:${bg};--nt:${tx}">
-    <div class="nt-tb"><button class="ibtn ${n.Fixa ? 'on' : ''}" data-a="notaFixar" aria-label="Fixar">${ic('pinf')}</button>${T('Notas').some(x => x.ID === n.ID) ? `<button class="ibtn" data-a="notaApagar" aria-label="Apagar">${ic('trash')}</button>` : ''}</div>
+    <div class="nt-tb"><button class="ibtn ${n.Fixa ? 'on' : ''}" data-a="notaFixar" aria-label="Fixar">${ic('pinf')}</button>${T('Notas').some(x => x.ID === n.ID) ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button><button class="ibtn" data-a="notaApagar" aria-label="Apagar">${ic('trash')}</button>` : ''}</div>
     <input id="ntTit" class="nt-tit" placeholder="Título" value="${esc(n.Titulo || '')}" autocomplete="off">
     <div class="nt-meta" id="ntMeta">${esc(metaNota(n))}</div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar item">${ic('x')}</button></li>`).join('')}
@@ -6980,7 +7104,7 @@ function abrirConfig(grupo) {
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
     campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS), prev: o => { const t = TEMAS_PRONTOS[o];
-        return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i><small>${t.d}</small>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i><small>Usa a cor do app escolhida abaixo</small>`; } },
+        return t ? `${t.escuro ? '' : ''}<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i><small>${t.d}</small>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i><small>Usa a cor do app escolhida abaixo</small>`; } },
       { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' }, { k: 'TelaInicial', l: 'Abrir o app em', t: 'sel', op: Object.keys(TELA_INICIAL) },
@@ -7734,7 +7858,6 @@ function contadoresNav() {
     const comp = itensDoDia(hoje).filter(i => i.a === 'editarComp').length; if (comp) c.presenca = [comp, 'o'];
     const hab = habitosAtivos(); if (hab.length) { const f = hab.filter(h => feito(hoje, h.ID)).length; c.habitos = [f + '/' + hab.length, f === hab.length ? 'g' : 'n']; }
     const ent = T('Atividades').filter(a => a.Status !== 'Entregue' && a.Data && (a.Data < hoje || ate7(a.Data))).length; if (ent) c.estudos = [ent, 'r'];
-    const rem = T('Remedios').filter(r => estadoRemedio(r).alerta).length; if (rem) c.farmacia = [rem, 'r'];
     const dts = T('Datas').filter(x => ate7(proximaOcorrencia(x.Data))).length; if (dts) c.datas = [dts, 'p'];
   } catch (e) { /* sem dados ainda */ }
   return c;
@@ -7751,7 +7874,7 @@ function menuLateral() {
   };
   const tema = escuro() ? 'Escuro' : 'Claro', nome = String(cfg('Nome', '')).trim(), av = avatarHTML();
   return `<div class="logo"><i>${ic(logoIc())}</i><span class="tx">Meu Dia</span><button class="side-tog" data-a="navMini" aria-label="${mini ? 'Abrir menu' : 'Recolher menu'}">${ic(mini ? 'chev' : 'chevl')}</button></div>
-    <button class="nav-busca" data-a="busca" title="Buscar">${ic('search')}<span class="tx">Procurar…</span><kbd class="tx">/</kbd></button>
+    <label class="nav-busca" title="Buscar">${ic('search')}<input id="navBusca" class="tx" placeholder="Procurar…" autocomplete="off" value="${esc(E.qNav || '')}"><kbd class="tx">/</kbd></label>
     <button class="novo" data-a="rapidas" title="Adicionar">${ic('plus')}<span class="tx">Adicionar</span></button>
     ${NAV_TOPO.map(x => item(x)).join('')}${NAV_GRUPOS.map(g => `<div class="nav-gr"><span class="tx">${g[2]}</span></div>` + g[3].map(x => item(x)).join('')).join('')}<div class="nav-esp"></div>${NAV_FIM.filter(x => x[0] !== 'busca').map(x => item(x)).join('')}
     <div class="nav-rod"><button class="nav-eu" data-a="editarCfg" data-g="perfil" title="Seu perfil"><span class="av" style="${av.st}">${/url\(/.test(av.st) ? '' : av.html || esc((nome[0] || 'V').toUpperCase())}</span><span class="tx"><b>${esc(nome || 'Você')}</b><small>versão ${APP_VERSAO}</small></span></button>
@@ -8199,6 +8322,18 @@ const ACOES = {
   fCursos: ({ v }) => { E.fCursos = v; render(); }, novoCurso: () => abrirCurso(null), editarCurso: ({ id }) => abrirCurso(id),
   abaLeitura: ({ v }) => { E.abaLeitura = v; render(); },
   verLivro: ({ id }) => abrirFichaLivro(id),
+  compartilhar: ({ t, id }) => abrirCompartilhar(t, id),
+  notaCompartilhar: () => { const id = E.nota.ID; gravarNota(true); E.nota = null; E.notaVolta = null; fecharVeu(); setTimeout(() => abrirCompartilhar('nota', id), 380); },
+  envOpc: ({ k }) => { E.env[k] = !E.env[k]; abrirCompartilhar(E.env.tipo, E.env.id); },
+  envVia: async ({ v }, el) => { el.classList.add('carregando');
+    try { if (v === 'story') { await storyEnvio(montarEnvio(E.env.tipo, E.env.id, { nota: E.env.nota, com: E.env.com })); return; }
+      const link = await criarLinkEnvio(), d = montarEnvio(E.env.tipo, E.env.id, {}), t = TIPOS_ENVIO[E.env.tipo], txt = `${t.nome(d.item)} · ${meuNome()} te recomendou no Meu Dia`;
+      if (v === 'wpp') window.open('https://wa.me/?text=' + encodeURIComponent(txt + '\n' + link), '_blank');
+      else if (v === 'sis') await navigator.share({ title: t.nome(d.item), text: txt, url: link }).catch(() => {});
+      else { await navigator.clipboard.writeText(link).catch(() => {}); toast('Link copiado ✓'); }
+    } catch (e) { toast(e.message || 'Não deu certo agora', true); } finally { el.classList.remove('carregando'); } },
+  envOnde: ({ v }) => { E.recebido.onde = +v; $('veu').querySelectorAll('.env-onde button').forEach((b, k) => b.classList.toggle('on', k === +v)); },
+  envSalvar: () => salvarRecebido(),
   verFilme: ({ id }) => abrirFichaFilme(id), novoFilme: () => abrirFilme(null), editarFilme: ({ id }) => abrirFilme(id),
   abaFilmes: ({ v }) => { E.abaFilmes = v; render(); }, tipoFilmes: ({ v }) => { E.tipoFilmes = v; render(); },
   estrelaFilme: ({ id, v }) => { const f = T('Filmes').find(x => x.ID === id), n = num(f.Avaliacao) === +v ? '' : +v; salvarItem('Filmes', Object.assign({}, f, { Avaliacao: n }), ''); abrirFichaFilme(id); },
@@ -8283,7 +8418,7 @@ const ACOES = {
     } catch (e) { toast('Não deu para abrir os contatos: ' + e.message, true); }
   },
   dtExcluir: () => { const id = E.dt.ID; fecharVeu(); excluirItem('Datas', id, 'Data excluída'); },
-  busca: abrirBusca,
+  busca: () => { const nb = $('navBusca'); if (nb && nb.offsetParent && innerWidth >= 900 && !document.body.classList.contains('side-mini')) nb.focus(); else abrirBusca(); },
   personalizar: () => { E.pers = null; abrirPersonalizar(); },
   persVer: ({ k }) => { const o = E.pers.ocultos; const i = o.indexOf(k); if (i >= 0) o.splice(i, 1); else o.push(k); abrirPersonalizar(); },
   persMover: ({ i, n }) => { const a = E.pers.ordem, j = +i + +n; [a[+i], a[j]] = [a[j], a[+i]]; abrirPersonalizar(); },
@@ -8428,7 +8563,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'cxUrl' || e.target.id === 'cxChave')) { e.preventDefault(); conectar(); }
   if (e.key === 'Enter' && (e.target.id === 'rapidoTxt' || e.target.id === 'rapidoFin')) { e.preventDefault(); ACOES.rapidoLanc({ campo: e.target.id }); }
   if (e.key === 'Enter' && e.target.id === 'estRapido' && E.est) { e.preventDefault(); estRapido(E.est.disc, E.est.sem); }
-  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && E.codigos.length) { e.preventDefault(); abrirBusca(); }
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && E.codigos.length) { e.preventDefault(); const nb = $('navBusca'); if (nb && nb.offsetParent && innerWidth >= 900 && !document.body.classList.contains('side-mini')) nb.focus(); else abrirBusca(); }
 });
 document.addEventListener('change', e => {
   if (e.target.dataset && e.target.dataset.imp !== undefined) { E.importar[+e.target.dataset.imp].sel = e.target.checked; return desenharImportar(); }
@@ -8465,6 +8600,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'notaRapida') { e.preventDefault(); ACOES.notaRapida(); return; }
   if (E.nota && e.key === 'Enter' && e.target.dataset && e.target.dataset.ni !== undefined) { e.preventDefault(); const i = +e.target.dataset.ni + 1; E.nota.Itens.splice(i, 0, { t: '', ok: false }); desenharNota(i); }
 });
+document.addEventListener('input', e => {
+  if (e.target.id !== 'navBusca') return; E.qNav = e.target.value; let r = $('navRes');
+  if (!r) { r = document.createElement('div'); r.id = 'navRes'; document.body.appendChild(r); }
+  const q = e.target.value.trim(); r.classList.toggle('on', q.length >= 2); r.innerHTML = q.length >= 2 ? (buscar(q) || '<p class="nota">Nada encontrado.</p>') : '';
+});
+document.addEventListener('click', e => { const r = $('navRes'); if (r && r.classList.contains('on') && !e.target.closest('#navRes, .nav-busca')) { r.classList.remove('on'); } else if (r && e.target.closest('#navRes [data-a]')) setTimeout(() => r.classList.remove('on'), 50); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('navRes')) $('navRes').classList.remove('on'); });
 document.addEventListener('input', e => { if (e.target.id === 'busca') $('resBusca').innerHTML = buscar(e.target.value) || ''; });
 document.addEventListener('input', e => { if ((e.target.id === 'ferIni' || e.target.id === 'ferDias') && E.fer) pintarFerias(); });
 document.addEventListener('change', e => { if (e.target.id === 'cpHoraLivre' && E.comp) { $('cpHora').value = e.target.value; E.cpPer = null; pintarQuando(); } });
@@ -8511,12 +8653,14 @@ function aposCarregarFb(d) {
 }
 /** Entrada do app: conta Google (Firebase). A planilha fica como opção avançada. */
 function telaEntrar(erro) {
+  if (E.receber && FB && FB.lerEnvio) FB.lerEnvio(E.receber).then(d => { const el = $('recPrev'); if (el && d) el.innerHTML = cartaoEnvio(d, 'vira'); }).catch(() => {});
   document.body.classList.add('sem-nav');
   $('main').innerHTML = `<div class="conectar">
     <img class="logo-app" src="icone-192.png" alt="">
     <h1>Bem-vindo ao Meu Dia</h1>
     <p class="nota">Presença, hábitos, finanças, estudos e vida, num app só. Grátis, funciona sem internet e seus dados ficam guardados na sua conta: ninguém mais vê.</p>
     <button class="btnp entrar-g" data-a="entrarGoogle"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Entrar com Google</button>
+    ${E.receber ? '<div id="recPrev" class="env-palco"></div><p class="nota" style="margin:10px 0 0"><b>Entre para salvar no seu app.</b></p>' : ''}
     ${erro ? `<p class="nota" style="color:var(--r);font-weight:700;margin-top:10px">${esc(erro)}</p>` : ''}
     <p class="nota" style="margin-top:22px">Use a mesma conta no celular e no computador para ver tudo nos dois.</p>
     <button class="lk" data-a="modoPlanilha" style="margin-top:14px">Usar com uma planilha do Google (avançado)</button></div>`;
@@ -8713,6 +8857,7 @@ const voltarRolagem = () => { if (ondeSalvo && ondeSalvo.tela === E.tela && onde
 const telaInicial = () => TELA_INICIAL[cfg('TelaInicial', 'Início')] || { 'Presença': 'presenca', 'Calendário': 'presenca' }[cfg('TelaInicial', '')] || 'inicio';
 
 async function iniciar() {
+  { const m = location.hash.match(/^#r=([\w-]{6,40})$/); if (m) { E.receber = m[1]; history.replaceState(null, '', location.pathname + location.search); } }
   E.ocultar = !!ls.get('mdd_ocultar');
   aplicarTamanho();
   travaDisponivel().then(ok => { E.travaOk = ok; });
@@ -8778,7 +8923,104 @@ async function iniciar() {
   }
 }
 /** Atalhos do ícone (segure o ícone do app): ?abrir=gasto | presenca | diario */
+// =====================================================================
+// v70 · Compartilhar: manda filme, livro, lugar ou anotação por link; quem recebe salva no app dele
+// =====================================================================
+IC.share = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>';
+IC.link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>';
+IC.img = '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>';
+IC.wpp = '<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.4 2.1 4.2 4.5 4.6l1.2-1.2 1.8.8-.3 1.6c-3.6.4-7.6-3.4-7.3-7.1l1.6-.3.8 1.8z"/>';
+const TIPOS_ENVIO = {
+  filme: { tab: 'Filmes', nome: f => f.Titulo, campos: ['Titulo', 'Tipo', 'Ano', 'Genero', 'Duracao', 'Diretor', 'Sinopse', 'Capa', 'Temporadas'], com: 'Resenha', st: ['Quero ver', 'Visto'], rot: f => f.Tipo === 'Série' ? 'uma série' : 'um filme', ic: 'film' },
+  livro: { tab: 'Livros', nome: l => l.Titulo, campos: ['Titulo', 'Autor', 'Genero', 'Ano', 'Paginas', 'Sintese', 'Capa', 'Cor'], com: 'Resenha', st: ['Quero ler', 'Lido'], rot: () => 'um livro', ic: 'book' },
+  lugar: { tab: 'Lugares', nome: l => l.Nome, campos: ['Nome', 'Cidade', 'Categoria', 'Foto', 'Foco'], com: 'Obs', st: ['Quero ir', 'Visitado'], rot: () => 'um lugar', ic: 'pin' },
+  nota: { tab: 'Notas', nome: n => n.Titulo || 'Anotação', campos: ['Titulo', 'Texto', 'Itens', 'Cor'], com: '', st: [], rot: () => 'uma anotação', ic: 'note' },
+};
+const linkEnvio = id => location.origin + location.pathname + '#r=' + id;
+const meuNome = () => String(cfg('Nome', '')).trim().split(/\s+/)[0] || 'Alguém';
+function capaEnvio(tipo, o) { return tipo === 'lugar' ? o.Foto : tipo === 'nota' ? '' : o.Capa; }
+function cartaoEnvio(d, cls = '') {
+  const o = d.item || {}, t = TIPOS_ENVIO[d.tipo] || TIPOS_ENVIO.filme, cp = capaEnvio(d.tipo, o), n = num(d.nota);
+  const meio = d.tipo === 'nota' ? `<div class="env-nota" style="background:${corNota(o.Cor)[0]};color:${corNota(o.Cor)[1]}">${o.Titulo ? `<b>${esc(o.Titulo)}</b>` : ''}${itensNota(o).length ? `<ul>${itensNota(o).slice(0, 6).map(x => `<li>${x.ok ? '✓' : '·'} ${esc(x.t)}</li>`).join('')}</ul>` : ''}${o.Texto ? `<p>${esc(String(o.Texto).slice(0, 220))}</p>` : ''}</div>`
+    : `<div class="env-capa ${d.tipo}" style="${cp ? `background-image:url('${esc(cp)}')` : `background:linear-gradient(160deg,${o.Cor || '#d8a35d'},#2b170c)`}">${cp ? '' : `<span>${esc(t.nome(o))}</span>`}<i class="brilho"></i></div>`;
+  return `<div class="env-card ${cls} t-${d.tipo}">${meio}<div class="env-tx"><small>${esc((d.de || 'Alguém').toUpperCase())} RECOMENDA</small><b>${esc(t.nome(o))}</b>
+    <span class="env-sub">${esc([o.Autor, o.Cidade, o.Ano, o.Genero].filter(Boolean).slice(0, 2).join(' · '))}</span>
+    ${n ? `<span class="env-st">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'on' : ''}">${ic('star')}</i>`).join('')}</span>` : ''}
+    ${d.comentario ? `<p class="env-q">“${esc(d.comentario)}”</p>` : ''}</div></div>`;
+}
+function montarEnvio(tipo, id, opc) {
+  const t = TIPOS_ENVIO[tipo], o = T(t.tab).find(x => x.ID === id); if (!o) return null;
+  const item = {}; t.campos.forEach(k => { if (o[k] != null && o[k] !== '' && o[k] !== '@img') item[k] = o[k]; });
+  if (typeof item.Capa === 'string' && item.Capa.length > 700000) delete item.Capa;
+  if (typeof item.Foto === 'string' && item.Foto.length > 700000) delete item.Foto;
+  return { tipo, item, de: meuNome(), nota: opc.nota && num(o.Avaliacao) ? num(o.Avaliacao) : '', comentario: opc.com && t.com && o[t.com] ? String(o[t.com]).slice(0, 400) : '' };
+}
+function abrirCompartilhar(tipo, id) {
+  E.env = Object.assign({ tipo, id, nota: true, com: true, link: '' }, E.env && E.env.tipo === tipo && E.env.id === id ? E.env : {});
+  const t = TIPOS_ENVIO[tipo], o = T(t.tab).find(x => x.ID === id); if (!o) return;
+  const d = montarEnvio(tipo, id, { nota: E.env.nota, com: E.env.com }), temNota = !!num(o.Avaliacao), temCom = !!(t.com && o[t.com]);
+  const tg = (k, rot, i, on) => `<button class="env-opt" data-a="envOpc" data-k="${k}"><span>${ic(i)}</span>${rot}<i class="tg ${on ? 'on' : ''}"></i></button>`;
+  abrirVeu(`<h2>Compartilhar</h2><div class="env-palco">${cartaoEnvio(d, 'entra')}</div>
+    ${temNota ? tg('nota', 'Mandar minha nota', 'star', E.env.nota) : ''}${temCom ? tg('com', tipo === 'lugar' ? 'Mandar minhas observações' : 'Mandar meu comentário', 'quote', E.env.com) : ''}
+    <div class="env-priv">${ic('lock')} ${tipo === 'lugar' ? 'Gasto, data e fotos da viagem ficam só com você' : tipo === 'nota' ? 'Só esta anotação vai, nada mais' : 'Onde e quando você viu ficam só com você'}</div>
+    <div class="env-dest">
+      <button data-a="envVia" data-v="wpp"><i style="background:#25D366">${ic('wpp')}</i>WhatsApp</button>
+      <button data-a="envVia" data-v="link"><i style="background:var(--tx);color:var(--card)">${ic('link')}</i>Copiar link</button>
+      ${navigator.share ? `<button data-a="envVia" data-v="sis"><i style="background:var(--pri)">${ic('share')}</i>Outros apps</button>` : ''}
+      ${tipo !== 'nota' ? `<button data-a="envVia" data-v="story"><i style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">${ic('img')}</i>Story</button>` : ''}</div>`, 'medio env-painel');
+}
+async function criarLinkEnvio() {
+  if (E.env.link && E.env.linkDe === JSON.stringify([E.env.nota, E.env.com])) return E.env.link;
+  const d = montarEnvio(E.env.tipo, E.env.id, { nota: E.env.nota, com: E.env.com });
+  if (!modoFirebase() || !FB || !FB.criarEnvio) throw new Error('Compartilhar precisa da conta Google (Firebase).');
+  if (!navigator.onLine) throw new Error('Precisa de internet para criar o link.');
+  const u = FB.usuario(); d.deUid = u && u.uid; d.criado = Date.now();
+  const id = await FB.criarEnvio(d); E.env.link = linkEnvio(id); E.env.linkDe = JSON.stringify([E.env.nota, E.env.com]); return E.env.link;
+}
+async function storyEnvio(d) {
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d'), o = d.item, t = TIPOS_ENVIO[d.tipo];
+  const pri = getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#c2410c';
+  const gr = g.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#3b2416'); gr.addColorStop(1, '#120b07'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  const cp = capaEnvio(d.tipo, o), W = d.tipo === 'lugar' ? 820 : 560, H = d.tipo === 'lugar' ? 620 : 840, x = (1080 - W) / 2, y = 380;
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  if (cp) { try { const im = await new Promise((ok, er) => { const i = new Image(); if (!/^data:/.test(cp)) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = er; i.src = cp; });
+      g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 80; g.shadowOffsetY = 40; rr(x, y, W, H, 36); g.fillStyle = '#000'; g.fill(); g.restore();
+      g.save(); rr(x, y, W, H, 36); g.clip(); const k = Math.max(W / im.width, H / im.height); g.drawImage(im, x + (W - im.width * k) / 2, y + (H - im.height * k) / 2, im.width * k, im.height * k); g.restore(); } catch (e) { cv.__semCapa = 1; } }
+  g.textAlign = 'center'; g.fillStyle = '#f5c9a8'; g.font = '800 34px Urbanist, sans-serif'; g.fillText((d.tipo === 'lugar' ? 'QUERO TE LEVAR' : 'ASSISTI E RECOMENDO').replace('ASSISTI', d.tipo === 'livro' ? 'LI' : 'ASSISTI'), 540, 290);
+  g.fillStyle = '#fff'; g.font = '800 74px Urbanist, sans-serif'; const tit = t.nome(o); g.fillText(tit.length > 24 ? tit.slice(0, 23) + '…' : tit, 540, y + H + 130);
+  const n = num(d.nota); if (n) { g.font = '64px sans-serif'; g.fillStyle = '#ffd36a'; g.fillText('★'.repeat(n) + '☆'.repeat(5 - n), 540, y + H + 230); }
+  if (d.comentario) { g.fillStyle = 'rgba(255,255,255,.85)'; g.font = 'italic 600 40px Urbanist, sans-serif'; const pal = ('“' + d.comentario + '”').split(' '); let lin = '', yy = y + H + (n ? 320 : 230), cont = 0;
+    pal.forEach(p => { if (g.measureText(lin + p).width > 860 && cont < 3) { g.fillText(lin.trim(), 540, yy); yy += 56; lin = ''; cont++; } lin += p + ' '; }); if (cont < 4) g.fillText(lin.trim(), 540, yy); }
+  g.fillStyle = 'rgba(255,255,255,.14)'; rr(400, 1760, 280, 74, 37); g.fill(); g.fillStyle = '#fff'; g.font = '800 32px Urbanist, sans-serif'; g.fillText('✓ Meu Dia', 540, 1808);
+  const blob = await new Promise(ok => cv.toBlob(ok, 'image/png')), arq = new File([blob], 'meu-dia.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [arq] })) return navigator.share({ files: [arq] }).catch(() => {});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-dia.png'; a.click(); toast('Imagem baixada ✓');
+}
+// Receber
+async function abrirRecebido(id) {
+  abrirVeu(`<div class="env-carr"><i></i><i></i><i></i></div>`, 'medio env-painel');
+  let d; try { d = await FB.lerEnvio(id); } catch (e) { d = null; }
+  if (!d) { abrirVeu(`<h2>Link não encontrado</h2><p class="nota">Esse compartilhamento não existe mais ou o link está incompleto.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`); return; }
+  E.recebido = Object.assign({ id, onde: 0 }, d); const t = TIPOS_ENVIO[d.tipo];
+  abrirVeu(`<div class="env-de"><span class="av">${esc((d.de || 'A')[0].toUpperCase())}</span><div><b>${esc(d.de || 'Alguém')} te mandou ${t.rot(d.item)}</b><small>pelo Meu Dia</small></div></div>
+    <div class="env-palco">${cartaoEnvio(d, 'vira')}</div>
+    ${t.st.length ? `<div class="env-onde"><span>Salvar em</span>${t.st.map((s, k) => `<button class="${k ? '' : 'on'}" data-a="envOnde" data-v="${k}">${s}</button>`).join('')}</div>` : ''}
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Agora não</button><button class="btn pri env-salvar" data-a="envSalvar">${ic('plus')} Salvar no meu app</button></div>`, 'medio env-painel');
+}
+function salvarRecebido() {
+  const d = E.recebido; if (!d) return; const t = TIPOS_ENVIO[d.tipo], o = Object.assign({}, d.item, { ID: uid() });
+  if (t.st.length) o.Status = t.st[d.onde || 0];
+  if (d.tipo !== 'nota') { o.RecDe = d.de || ''; if (d.comentario) o.RecComent = d.comentario; if (d.nota) o.RecNota = d.nota; }
+  if (d.tipo === 'nota') { o.Atualizado = agoraIso(); o.Data = hojeIso(); }
+  const btn = $('veu').querySelector('.env-salvar'), card = $('veu').querySelector('.env-card');
+  if (card && !semMovimento()) { card.classList.add('sai'); const r = (btn || card).getBoundingClientRect(); brilhos(r.left + r.width / 2, r.top); }
+  setTimeout(() => { fecharVeu(); E.recebido = null; salvarItem(t.tab, o, `Salvo em ${t.st.length ? t.st[d.onde || 0] : 'Anotações'} ✓`);
+    ACOES.ir({ v: { Filmes: 'filmes', Livros: 'leitura', Lugares: 'lugares', Notas: 'notas' }[t.tab] }); }, semMovimento() ? 0 : 650);
+}
+function linhaRecomendado(o) { return o && o.RecDe ? `<div class="env-rec"><span class="av">${esc(o.RecDe[0].toUpperCase())}</span><div><small>RECOMENDADO POR ${esc(o.RecDe.toUpperCase())}${num(o.RecNota) ? ' · ' + '★'.repeat(num(o.RecNota)) : ''}</small>${o.RecComent ? `<p>“${esc(o.RecComent)}”</p>` : ''}</div></div>` : ''; }
+
 function abrirAtalho() {
+  if (E.receber) { const r = E.receber; E.receber = null; setTimeout(() => abrirRecebido(r), 400); }
   const q = new URLSearchParams(location.search), a = q.get('abrir'), texto = [q.get('titulo'), q.get('texto'), q.get('link')].filter(Boolean).join('\n');
   if ((!a && !texto) || !E.codigos.length) return;
   history.replaceState({ tela: E.tela }, '', location.pathname);
