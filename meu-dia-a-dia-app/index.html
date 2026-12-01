@@ -3469,6 +3469,12 @@
   .desl-fundo.pronto svg { transform: scale(1.25); }
   .desl-on > :not(.desl-fundo) { position: relative; z-index: 1; }
   .todo.desl-on, .pg2.desl-on, .ch2.desl-on, .ch-r.desl-on, .row.desl-on, .tr-serie.desl-on, .est-curso.desl-on { background: var(--card); }
+  .fab.gira svg.i { animation: none !important; } .fab, .fab svg { transform: none !important; }
+  .ch-pes { display: grid; gap: 4px; min-height: 60px; margin: 6px 0 4px; }
+  .ch-pr { display: flex; align-items: center; gap: 12px; border: 0; background: var(--bg); color: var(--tx); border-radius: 14px; padding: 8px 12px; font: inherit; text-align: left; }
+  .ch-pr > div { flex: 1; min-width: 0; } .ch-pr b { display: block; } .ch-pr small { color: var(--mut); font-size: 12px; } .ch-pr .av3 { width: 42px; height: 42px; font-size: 16px; } .ch-pr > svg { width: 18px; height: 18px; color: var(--mut); }
+  .ch-ou { display: flex; align-items: center; gap: 10px; color: var(--mut); font-size: 12px; font-weight: 700; margin: 14px 0 8px; } .ch-ou::before, .ch-ou::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .ch-codl { display: flex; gap: 8px; } .ch-codl input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 3px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -3674,7 +3680,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '81', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '82', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3841,6 +3847,7 @@ async function carregarFirebase() {
     async lerEnvio(id) { const s = await F.getDoc(F.doc(db, 'envios', id)); return s.exists() ? s.data() : null; },
     salvarPerfil: (uid, p) => F.setDoc(F.doc(db, 'perfis', uid), p, { merge: true }),
     async acharCodigo(c) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('codigo', '==', c), F.limit(1))); let r = null; q.forEach(d => { r = Object.assign({ uid: d.id }, d.data()); }); return r; },
+    async buscarPerfis(w) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('prefixos', 'array-contains', w), F.limit(25))); const r = []; q.forEach(d => r.push(Object.assign({ uid: d.id }, d.data()))); return r; },
     criarChat: (id, d) => F.setDoc(F.doc(db, 'chats', id), d, { merge: true }),
     ouvirChats: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'chats'), F.where('membros', 'array-contains', uid)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('chats', e)),
     ouvirMsgs: (id, cb) => F.onSnapshot(F.query(F.collection(db, 'chats', id, 'msgs'), F.orderBy('em'), F.limitToLast(150)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('msgs', e)),
@@ -4218,7 +4225,7 @@ function fecharVeu(trocandoTela) {
 let ignorarPop = false, veuNoHistorico = false;
 function voltarDoVeu() { if (veuNoHistorico) { veuNoHistorico = false; ignorarPop = true; history.back(); } }
 // Tocar fora do painel (ou no "voltar") não joga fora o que você digitou
-const marcaSujo = e => { if (e.target.closest && e.target.closest('#veu') && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.id !== 'busca' && !e.target.closest('.nt-ed, .gy-ao, .ch-p, .nb-menu') && !/^(chItBusca|nbMenBusca|chCod)$/.test(e.target.id)) E.sujo = true; };
+const marcaSujo = e => { if (e.target.closest && e.target.closest('#veu') && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.id !== 'busca' && !e.target.closest('.nt-ed, .gy-ao, .ch-p, .nb-menu') && !/^(chItBusca|nbMenBusca|chCod|chPessoa)$/.test(e.target.id)) E.sujo = true; };
 document.addEventListener('input', marcaSujo, true);
 document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA' && t.closest('#veu') && !CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }, true);
 document.addEventListener('change', marcaSujo, true);
@@ -8464,7 +8471,7 @@ function trocaDeTela() {
   if (semMovimento()) return;
   const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth; m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
   clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => m.classList.remove('chegou'), 1800);
-  const f = $('fab'); f.classList.remove('gira'); void f.offsetWidth; f.classList.add('gira');
+  
 }
 
 /** No computador: divide os cartões entre as duas colunas para não sobrar buraco embaixo de uma delas. */
@@ -8612,7 +8619,8 @@ const ACOES = {
     ['card', '#c2410c', 'Cartão', 'novoCartao'], ['list', '#d97706', 'Limite de categoria', 'novoOrcamento'], ['refresh', '#64748b', 'Importar extrato do banco', 'importar']].map(([i, c, n, a]) => `<button data-a="${a}">${tile(i, c)}${n}</button>`).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
   importar: () => abrirImportar(), confirmarImportar: () => confirmarImportar(),
-  rapidas: abrirRapidas,
+  rapidas: (o) => E.tela === 'conversas' && modoFirebase() ? abrirNovaConversa() : ACOES.rapidas0(o),
+  rapidas0: abrirRapidas,
   fechar: () => pedirFechar(),
   descartarSim: () => { E.sujo = false; fecharVeu(); },
   descartarNao: () => { const d = document.querySelector('#veu .descarta'); if (d) d.remove(); },
@@ -8763,6 +8771,8 @@ const ACOES = {
   gyCancelar: () => { if (!E.gyConf) { E.gyConf = 1; setTimeout(() => { E.gyConf = 0; }, 2500); return toast('Toque de novo na lixeira para descartar o treino.'); } ls.set(SESSAO_LS, null); clearInterval(abrirSessao.t); fecharVeu(); toast('Treino descartado'); },
   gyRotinas: () => abrirRotinas(), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', txt: '' }); desenharRotinas(); },
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
+  chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
+  chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
   chAbrir: ({ id }) => abrirChat(id), chNova: () => abrirNovaConversa(), chAchar: () => acharCodigo(), chMeuCodigo: () => abrirMeuCodigo(),
   chCopiar: ({ v }) => { try { navigator.clipboard.writeText(v); toast('Código copiado ✓'); } catch (e) { toast(v); } },
   chFiltro: ({ v }) => { E.chFiltro = v; render(); }, chGrupo: () => abrirNovoGrupo(), grpSel: ({ v }) => { E.grpSel[v] = !E.grpSel[v]; $('veu').querySelector(`[data-a="grpSel"][data-v="${CSS.escape(v)}"]`).classList.toggle('on', !!E.grpSel[v]); }, grpCriar: () => criarGrupo(),
@@ -12233,10 +12243,16 @@ const naoLida = c => c.ultima && c.ultima.de !== meuUid() && num(c.ultima.em) > 
 const previaMsg = m => !m ? '' : m.tipo === 'foto' ? '📷 Foto' : m.tipo === 'audio' ? `🎤 Áudio · ${fmtDur(m.dur)}` : m.tipo === 'item' ? `${({ livro: '📚', filme: '🎬', lugar: '📍', nota: '📝' })[m.env && m.env.tipo] || '📎'} ${esc(((m.env || {}).item || {}).Titulo || ((m.env || {}).item || {}).Nome || 'Item')}` : esc(m.x || '');
 const fmtDur = s => Math.floor(num(s) / 60) + ':' + pad2(Math.round(num(s) % 60));
 function horaMsg(t) { const d = new Date(num(t)), k = iso(d.getFullYear(), d.getMonth() + 1, d.getDate()), df = difDias(k, hojeIso()); return df === 0 ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : df === 1 ? 'Ontem' : df < 7 ? SEM3[d.getDay()][0] + SEM3[d.getDay()].slice(1).toLowerCase() : fmtCurto(k); }
+function perfilPublico() {
+  const nome = String(cfg('Nome', '')).trim() || meuNome() || 'Eu', ws = semAcento(nome).toLowerCase().split(/\s+/).filter(Boolean), pre = new Set();
+  ws.forEach(w => { for (let i = 2; i <= Math.min(w.length, 15); i++) pre.add(w.slice(0, i)); });
+  const vis = cfg('ChatVisivel', 'sim') !== 'não';
+  return { nome: meuNome() || 'Eu', nomeCompleto: nome, foto: String(cfg('Foto', '')).length < 60000 ? cfg('Foto', '') : '', codigo: meuCodigo(), visivel: vis, prefixos: vis ? [...pre].slice(0, 60) : [], em: Date.now() };
+}
 async function ligarConversas() {
   if (!modoFirebase() || !FB || !FB.ouvirChats) return false; const eu = meuUid(); if (!eu) return false;
   if (ligarConversas.uid === eu) return true; ligarConversas.uid = eu;
-  try { await FB.salvarPerfil(eu, { nome: meuNome() || 'Eu', foto: String(cfg('Foto', '')).length < 60000 ? cfg('Foto', '') : '', codigo: meuCodigo(), em: Date.now() }); } catch (e) {}
+  try { await FB.salvarPerfil(eu, perfilPublico()); } catch (e) {}
   FB.ouvirChats(eu, lista => {
     const antes = E.chats.filter(naoLida).length; E.chats = lista.sort((a, b) => num((b.ultima || {}).em || b.criado) - num((a.ultima || {}).em || a.criado));
     const agora = E.chats.filter(naoLida); if (agora.length > antes && (!E.chatAberto || !agora.some(c => c.id === E.chatAberto))) { som('gota'); const c = agora[0]; if (document.hidden) avisar(infoChat(c).nome, previaMsg(c.ultima)); }
@@ -12264,22 +12280,41 @@ function telaConversas() {
 }
 function abrirMeuCodigo() {
   const c = meuCodigo(); abrirVeu(`<h2>Seu código</h2><p class="nota">Quem tiver esse código (ou ler o QR) consegue conversar com você no app.</p>
-    <div class="ch-qr">${qrSvg('meudia:' + c)}<b>${esc(c)}</b></div><div class="acoes"><button class="btn sec2" data-a="chCopiar" data-v="${esc(c)}">Copiar código</button><button class="btn pri" data-a="chNova">Adicionar alguém</button></div>`, 'medio');
+    <div class="ch-qr">${qrSvg('meudia:' + c)}<b>${esc(c)}</b></div>
+    <button class="env-opt" data-a="chVisivel"><span>${ic('search')}</span>Aparecer quando procurarem meu nome<i class="tg ${cfg('ChatVisivel', 'sim') !== 'não' ? 'on' : ''}"></i></button><div class="acoes"><button class="btn sec2" data-a="chCopiar" data-v="${esc(c)}">Copiar código</button><button class="btn pri" data-a="chNova">Adicionar alguém</button></div>`, 'medio');
 }
 function qrSvg(t) { try { const q = QRGEN(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { return ''; } }
 function abrirNovaConversa() {
-  abrirVeu(`<h2>Nova conversa</h2><div class="campo">Código da pessoa<input id="chCod" placeholder="Ex.: A1B2C3" maxlength="12" autocomplete="off" style="text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:20px"></div>
-    <p class="nota">A pessoa encontra o código dela em Conversas → ícone do QR.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="chAchar">Procurar</button></div>`, 'medio');
-  setTimeout(() => { const i = $('chCod'); if (i) i.focus(); }, 300);
+  abrirVeu(`<h2>Nova conversa</h2><label class="lg-busca">${ic('search')}<input id="chPessoa" type="search" placeholder="Procurar pessoa pelo nome" autocomplete="off"></label>
+    <div id="chPesRes" class="ch-pes"><p class="nota">Digite pelo menos 2 letras do nome de quem usa o Meu Dia.</p></div>
+    <div class="ch-ou"><span>ou pelo código</span></div>
+    <div class="ch-codl"><input id="chCod" placeholder="A1B2C3" maxlength="12" autocomplete="off"><button class="btn pri" data-a="chAchar">Procurar</button></div>`, 'medio');
+  const q = $('chPessoa'); setTimeout(() => q && q.focus(), 300);
+  q.oninput = () => { clearTimeout(abrirNovaConversa.t); abrirNovaConversa.t = setTimeout(() => buscarPessoas(q.value), 350); };
+}
+async function buscarPessoas(txt) {
+  const el = $('chPesRes'); if (!el) return; const ws = semAcento(String(txt || '')).toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+  if (!ws.length) { el.innerHTML = '<p class="nota">Digite pelo menos 2 letras do nome de quem usa o Meu Dia.</p>'; return; }
+  el.innerHTML = '<div class="ch-car"><i></i><i></i><i></i></div>';
+  let r = []; try { r = await FB.buscarPerfis(ws[0].slice(0, 15)); } catch (e) { el.innerHTML = '<p class="nota">Não deu para procurar agora. Confira a internet.</p>'; return; }
+  if (!$('chPesRes')) return; const eu = meuUid();
+  r = r.filter(p => p.uid !== eu && p.visivel !== false && ws.every(w => (p.prefixos || []).some(x => x === w.slice(0, 15)) || semAcento(p.nomeCompleto || p.nome || '').toLowerCase().includes(w)));
+  E.pessoas = r;
+  el.innerHTML = r.length ? r.map(p => { const ja = E.chats.some(c => !c.grupo && (c.membros || []).includes(p.uid));
+    return `<button class="ch-pr" data-a="chCom" data-id="${esc(p.uid)}">${avatarChat(p.nome, p.foto, p.uid)}<div><b>${esc(p.nomeCompleto || p.nome)}</b><small>${ja ? 'Vocês já conversam' : 'Toque para conversar'}</small></div>${ic('chev')}</button>`; }).join('')
+    : '<p class="nota">Ninguém com esse nome. A pessoa precisa ter aberto as Conversas pelo menos uma vez, ou você pode usar o código dela.</p>';
+}
+async function iniciarChatCom(p) {
+  const eu = meuUid(), id = [eu, p.uid].sort().join('_');
+  try { await FB.criarChat(id, { membros: [eu, p.uid].sort(), nomes: { [eu]: meuNome() || 'Eu', [p.uid]: p.nome || 'Alguém' }, fotos: { [eu]: String(cfg('Foto', '')).length < 60000 ? cfg('Foto', '') : '', [p.uid]: p.foto || '' }, criado: Date.now() }); } catch (e) { return toast('Não deu para criar a conversa: ' + (e.message || e), true); }
+  fecharVeu(); setTimeout(() => abrirChat(id), 50);
 }
 async function acharCodigo() {
   const c = String(($('chCod') || {}).value || '').trim().toUpperCase().replace(/^MEUDIA:/, ''); if (c.length < 4) return toast('Digite o código completo.', true);
   if (c === meuCodigo()) return toast('Esse é o seu código 😄', true);
   let p; try { p = await FB.acharCodigo(c); } catch (e) { return toast('Não deu para procurar agora. Confira a internet.', true); }
   if (!p) return toast('Ninguém com esse código. Confira as letras.', true);
-  const eu = meuUid(), id = [eu, p.uid].sort().join('_');
-  try { await FB.criarChat(id, { membros: [eu, p.uid].sort(), nomes: { [eu]: meuNome() || 'Eu', [p.uid]: p.nome || 'Alguém' }, fotos: { [eu]: String(cfg('Foto', '')).length < 60000 ? cfg('Foto', '') : '', [p.uid]: p.foto || '' }, criado: Date.now() }); } catch (e) { return toast('Não deu para criar a conversa: ' + (e.message || e), true); }
-  fecharVeu(); setTimeout(() => abrirChat(id), 50);
+  iniciarChatCom(p);
 }
 function contatosChat() { const eu = meuUid(), m = {}; E.chats.filter(c => !c.grupo).forEach(c => { const i = infoChat(c); m[i.id] = i; }); return Object.values(m); }
 function abrirNovoGrupo() {
