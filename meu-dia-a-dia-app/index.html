@@ -3481,6 +3481,13 @@
   .visuais.emo-pick { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) !important; gap: 5px !important; }
   .emo-pick button { height: 44px !important; min-height: 0 !important; padding: 0 !important; border-radius: 12px !important; display: grid !important; place-items: center; }
   .emo-pick .pv { width: auto !important; height: auto !important; background: none !important; font-size: 21px !important; } .emo-pick .pv span { font-size: 21px !important; }
+  .ic-pick .hic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); } .ic-pick .hic svg { width: 19px; height: 19px; }
+  .visuais.ic-pick:not(.fechado) { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)) !important; gap: 6px !important; }
+  .visuais.ic-pick:not(.fechado) button { height: 48px; padding: 0 !important; display: grid !important; place-items: center; border-radius: 12px; } .visuais.ic-pick:not(.fechado) b { display: none !important; }
+  .visuais.ic-pick.fechado b { display: none !important; }
+  .hab-mi { display: inline-grid; vertical-align: -3px; margin-right: 4px; font-style: normal; } .hab-mi svg { width: 16px; height: 16px; }
+  .visuais.ic-pick:not(.fechado) .hic { background: none; width: auto; height: auto; }
+  .visuais.ic-pick:not(.fechado) button.on { background: color-mix(in srgb, var(--pri) 12%, var(--card)) !important; border-color: var(--pri) !important; }
 </style>
 </head>
 <body>
@@ -3686,7 +3693,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '86', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '87', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5315,7 +5322,7 @@ function abrirQtd(d, hid) {
   const h = habPorId(hid);
   E.qtd = { d, hid, v: qtdDe(d, hid) };
   const pintar = () => { $('qtdV').innerHTML = `${fmtQtd(E.qtd.v)}<small>de ${fmtQtd(metaDia(h))} ${esc(h.Unidade || '')}</small>`; };
-  abrirVeu(`<h2>${esc(h.Icone || '')} ${esc(h.Nome)}</h2><div class="sub">${d === hojeIso() ? 'Hoje' : fmt(d)} · meta de ${fmtQtd(metaDia(h))} ${esc(h.Unidade || '')} por dia</div>
+  abrirVeu(`<h2>${icHabTxt(h)} ${esc(h.Nome)}</h2><div class="sub">${d === hojeIso() ? 'Hoje' : fmt(d)} · meta de ${fmtQtd(metaDia(h))} ${esc(h.Unidade || '')} por dia</div>
     <div class="qtd-hab"><button data-a="qtdPasso" data-n="-1" aria-label="Menos">−</button><div class="v" id="qtdV"></div><button data-a="qtdPasso" data-n="1" aria-label="Mais">+</button></div>
     <div class="extras" style="justify-content:center"><button class="btns" data-a="qtdMeta">✓ Completar a meta</button><button class="btns" data-a="qtdZerar">Zerar</button></div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="qtdSalvar">Salvar</button></div>`);
@@ -5372,7 +5379,7 @@ function secaoHabitos(parte) {
     corpo = `<div class="mhead"><b style="font-size:14px">${fmtCurto(ini)} a ${fmtCurto(dias[6])}</b><div class="arrows so-pc"><button data-a="semHab" data-n="-7" aria-label="Semana anterior">‹</button><button data-a="semHab" data-n="7" aria-label="Próxima semana">›</button></div></div>
       ${hab.length ? `<div class="hab"><div></div>${dias.map(d => `<div class="h ${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}<br>${+d.slice(8)}</div>`).join('')}
       ${hab.map(h => { const meta = metaSemana(h);
-        return `<div class="n" data-a="editarHabito" data-id="${esc(h.ID)}">${esc(h.Icone || '')}<span>${esc(h.Nome)}</span><small>${meta ? feitosNaSemana(ini, h.ID) + '/' + meta : sequencia(h) + ' d'}</small></div>` +
+        return `<div class="n" data-a="editarHabito" data-id="${esc(h.ID)}">${icHabTxt(h)}<span>${esc(h.Nome)}</span><small>${meta ? feitosNaSemana(ini, h.ID) + '/' + meta : sequencia(h) + ' d'}</small></div>` +
         dias.map(d => { if (d > hoje) return '<div class="dot fut"></div>';
           const ok = feito(d, h.ID), q = metaDia(h) && !ok ? qtdDe(d, h.ID) : 0;
           return `<div class="dot ${ok ? 'y' : q ? 'meio' : ''} ${d === hoje ? 'hj' : ''}" data-a="hab" data-d="${d}" data-h="${esc(h.ID)}">${ok ? '✓' : q ? fmtQtd(q) : ''}</div>`; }).join(''); }).join('')}</div>
@@ -5384,7 +5391,7 @@ function secaoHabitos(parte) {
     corpo = `<div class="mhead"><b style="font-size:14px">${nomeMes(ym)}</b><div class="arrows so-pc"><button data-a="mesHab" data-n="-1" aria-label="Mês anterior">‹</button><button data-a="mesHab" data-n="1" aria-label="Próximo mês">›</button></div></div>
       ${hab.map(h => { const n = T('HabitosLog').filter(l => l.HabitoID === h.ID && String(l.Data).slice(0, 7) === ym && feitoLog(l)).length;
         const alvo = metaSemana(h) ? Math.round(metaSemana(h) * ate / 7) : ate;
-        return `<div style="margin-bottom:12px"><div class="lin"><span>${esc(h.Icone || '')} ${esc(h.Nome)}</span><span>${n}/${alvo} ${metaSemana(h) ? '(meta ' + metaSemana(h) + 'x/sem)' : 'dias'}</span></div>${bar(alvo ? n / alvo * 100 : 0, '#16a34a')}</div>`; }).join('') || '<div class="vazio">Nenhum hábito.</div>'}`;
+        return `<div style="margin-bottom:12px"><div class="lin"><span>${icHabTxt(h)} ${esc(h.Nome)}</span><span>${n}/${alvo} ${metaSemana(h) ? '(meta ' + metaSemana(h) + 'x/sem)' : 'dias'}</span></div>${bar(alvo ? n / alvo * 100 : 0, '#16a34a')}</div>`; }).join('') || '<div class="vazio">Nenhum hábito.</div>'}`;
   }
   const esc_ = E.abaTodo || 'semana', titulos = { semana: 'Da semana', mes: 'Do mês', ano: 'Metas do ano' };
   if (parte === 'todo') return `<div id="cal-todos" class="discreto" style="scroll-margin-top:60px">${listaTarefas(esc_, 'To-dos', `<div class="chips mini">${Object.entries(titulos).map(([k, l]) => `<button class="chip ${esc_ === k ? 'on' : ''}" data-a="abaTodo" data-v="${k}">${l}</button>`).join('')}</div>`)}</div>`;
@@ -5392,18 +5399,18 @@ function secaoHabitos(parte) {
       <div class="chips mini">${[['semana', 'Semana'], ['mes', 'Mês']].map(([k, l]) => `<button class="chip ${E.abaHab === k ? 'on' : ''}" data-a="abaHab" data-v="${k}">${l}</button>`).join('')}</div><div ${E.abaHab === 'semana' ? 'data-swipe="semHab" data-passo="7"' : 'data-swipe="mesHab"'}>${corpo}</div></div></div>`;
 }
 
-const EMOJIS_HAB = ['📖', '💪', '🏃', '💧', '🧘', '🙏', '🥗', '😴', '🦷', '💊', '🧠', '✍️', '🎸', '🗣️', '💰', '🧹', '🚭', '📵', '🌱', '⭐'];
+const ICONES_HAB = ['book', 'dumb', 'walk', 'drop', 'moon', 'pill', 'cap', 'lang', 'shield', 'apple', 'leaf', 'pen', 'heart', 'smile', 'piggy', 'sun', 'timer', 'fire', 'star', 'check'];
 const FREQ_HAB = { 'Todo dia': '', '5x na semana': 5, '3x na semana': 3, '2x na semana': 2, '1x na semana': 1 };
 function abrirHabito(id) {
-  const h = T('Habitos').find(x => x.ID === id), ems = h && h.Icone && !EMOJIS_HAB.includes(h.Icone) ? [h.Icone].concat(EMOJIS_HAB) : EMOJIS_HAB;
+  const h = T('Habitos').find(x => x.ID === id), icAtual = h ? iconeHab(h, 0)[0] : 'check', cor = h ? iconeHab(h, 0)[1] : 'var(--pri)';
   const freq = Object.keys(FREQ_HAB).find(k => String(FREQ_HAB[k]) === String(h && num(h.MetaSemana) ? num(h.MetaSemana) : '')) || (h && num(h.MetaSemana) ? num(h.MetaSemana) + 'x na semana' : 'Todo dia');
   abrirForm({
     titulo: h ? 'Editar hábito' : 'Novo hábito',
     campos: [{ k: 'Nome', l: 'Nome', obr: 1, ph: 'Ex.: Ler, Academia, Beber água' },
-      { k: 'Icone', l: 'Ícone', t: 'visual', op: ems, prev: e => `<span style="font-size:24px">${e}</span>`, cls: 'emo-pick', recolhe: 0 },
+      { k: 'Icone', l: 'Símbolo', t: 'visual', op: ICONES_HAB.includes(icAtual) ? ICONES_HAB : [icAtual].concat(ICONES_HAB), prev: i => `<span class="hic" style="--c:${cor}">${ic(i)}</span>`, cls: 'ic-pick' },
       { k: 'Freq', l: 'Quantas vezes', t: 'visual', op: Object.keys(FREQ_HAB).includes(freq) ? Object.keys(FREQ_HAB) : Object.keys(FREQ_HAB).concat(freq), prev: () => '', cls: 'freq-pick', recolhe: 0 },
-      { k: 'MetaDia', l: 'Meta por dia (opcional)', t: 'num', ph: 'Ex.: 2', meia: 1 }, { k: 'Unidade', l: 'Unidade', ph: 'L, páginas…', meia: 1 }],
-    valores: Object.assign({ Icone: '', Freq: freq }, h || {}),
+      { k: 'MetaDia', l: 'Quantidade por dia (opcional)', t: 'num', ph: 'Ex.: 2 (copos, páginas…)' }],
+    valores: Object.assign({}, h || {}, { Icone: icAtual, Freq: freq }),
     extras: h ? [{ txt: h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE' ? 'Retomar hábito' : 'Pausar hábito', fn: () => { fecharVeu(); const pausado = h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE'; salvarItem('Habitos', Object.assign({}, h, { Ativo: pausado }), pausado ? 'Hábito retomado ✓' : 'Hábito pausado (ele some da rotina até você retomar)'); } }] : [],
     salvar: o => { const f = o.Freq; delete o.Freq; o.MetaSemana = f in FREQ_HAB ? FREQ_HAB[f] : num(f) || '';
       fecharVeu(); salvarItem('Habitos', Object.assign({ Ativo: true, Ordem: T('Habitos').length + 1 }, h || {}, o)); },
@@ -7227,7 +7234,9 @@ function adiarAlerta(k) {
 const ICONE_HAB = [[/agua|beber/, 'drop', '#0284c7'], [/leit|\bler\b|livro|pagina/, 'book', '#3f7d1c'], [/devoc|orac|biblia|medita|reza/, 'shield', '#be185d'],
   [/calist|treino|academ|muscul|flex|gym/, 'dumb', '#c2410c'], [/camin|corr|bike|pedal|passo/, 'walk', '#a16207'], [/idioma|ingl|espanh|duolingo|franc|alem/, 'lang', '#6d28d9'],
   [/remed|vitamin|suplem/, 'pill', '#16a34a'], [/estud|curso|aula|revis/, 'cap', '#0d9488'], [/dorm|sono|acordar/, 'moon', '#4f46e5']];
+const icHabTxt = h => `<i class="hab-mi" style="color:${iconeHab(h, 0)[1]}">${ic(iconeHab(h, 0)[0])}</i>`;
 const iconeHab = (h, i) => { const n = semAcento(h.Nome).toLowerCase(), x = ICONE_HAB.find(([r]) => r.test(n));
+  if (h.Icone && IC[h.Icone]) { const y = ICONE_HAB.find(z => z[1] === h.Icone); return [h.Icone, y ? y[2] : x ? x[2] : ['#c2410c', '#0284c7', '#16a34a', '#7c3aed', '#be185d', '#a16207'][(i || 0) % 6]]; }
   return x ? [x[1], x[2]] : ['check', ['#c2410c', '#0284c7', '#16a34a', '#7c3aed', '#be185d', '#a16207'][i % 6]]; };
 function rotinaDeHoje(link = true) {
   const hoje = hojeIso(), hab = habitosAtivos(), feitos = hab.filter(h => feito(hoje, h.ID)).length;
