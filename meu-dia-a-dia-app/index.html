@@ -3191,6 +3191,10 @@
   .qr-c { background: var(--card); border-radius: 28px; padding: 22px; text-align: center; width: min(340px, 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); animation: popIn .45s cubic-bezier(.2,1.4,.4,1) both; }
   .qr-c small { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--pri); } .qr-c b { display: block; font-size: 19px; margin: 4px 0 14px; } .qr-c p { color: var(--sub); font-weight: 600; font-size: 13px; margin: 14px 0; } .qr-c .btn { width: 100%; }
   .qr-box { display: grid; place-items: center; background: #fff; border-radius: 20px; padding: 16px; margin: 0 auto; width: max-content; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); } .qr-box svg { display: block; width: 240px; height: 240px; } .qr-box svg path, .qr-box svg rect[fill='black'] { fill: #1a1410; }
+  /* botões do compartilhar: sem giro e sem pulo ao tocar, ícone sempre junto do nome */
+  .env-dest button, .env-dest button i { animation: none !important; transform: none !important; transition: none !important; }
+  .env-dest button { display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: auto !important; min-height: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  .env-dest button.carregando i { opacity: .55; }
 </style>
 </head>
 <body>
@@ -3396,7 +3400,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '72', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '73', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
