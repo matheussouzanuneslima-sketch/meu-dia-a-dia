@@ -3396,28 +3396,28 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '71', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '72', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
     const r = await fetch('index.html?v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('http ' + r.status);
     const txt = await r.text(), m = txt.match(/const APP_VERSAO = '(\d+)'/), nova = m ? m[1] : '';
-    if (nova && +nova <= +APP_VERSAO) return toast(`Você já está na versão mais nova (${APP_VERSAO}) ✓`);
+    if (nova && +nova <= +APP_VERSAO) return toast(`Você já está na versão mais nova (${VERSAO_NOME}) ✓`);
     if ('caches' in window) { // troca a cópia guardada no aparelho pela nova, para abrir já atualizado
       const ks = await caches.keys();
       await Promise.all(ks.filter(k => k.startsWith('mdd-')).map(k => caches.open(k).then(c => c.put('index.html', new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })))));
     }
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
     if (reg) await reg.update().catch(() => {});
-    toast('Atualizando para a versão ' + (nova || 'nova') + '…'); setTimeout(() => location.reload(), 700);
+    toast('Atualizando o app…'); setTimeout(() => location.reload(), 700);
   } catch (e) { toast(semRede(e) ? 'Sem internet para procurar atualização.' : 'Não deu para procurar agora: ' + e.message, true); }
 }
 const ponteVelha = () => !NO_GOOGLE && !modoFirebase() && E.ponte !== undefined && +(E.ponte || 0) < +PONTE_ESPERADA;
 function cardAtualizacoes() {
   if (NO_GOOGLE) return '';
   return `<div class="card" id="aj-atualizar"><div class="sec">Atualizações</div>
-    <div class="lin"><span>App</span><b>versão ${APP_VERSAO}</b></div>
+    <div class="lin"><span>App</span><b>versão ${VERSAO_NOME}</b></div>
     ${modoFirebase() ? '' : `<div class="lin" style="margin-top:6px"><span>Ponte da planilha</span><b>${E.ponte ? 'versão ' + esc(E.ponte) : E.ponte === undefined ? '…' : 'antiga'}</b></div>`}
     ${ponteVelha() ? `<div class="aviso o" style="margin-top:10px">A ponte da planilha está desatualizada: buscar imagens na internet e outras novidades não funcionam até você colar o código novo e fazer “Nova versão”.</div>` : ''}
     <div class="botoes"><button class="btnp" data-a="procurarAtualizacao">${ic('refresh')} Procurar atualização</button>
@@ -7965,7 +7965,7 @@ function menuLateral() {
     <label class="nav-busca" title="Buscar">${ic('search')}<input id="navBusca" class="tx" placeholder="Procurar…" autocomplete="off" value="${esc(E.qNav || '')}"><kbd class="tx">/</kbd></label>
     <button class="novo" data-a="rapidas" title="Adicionar">${ic('plus')}<span class="tx">Adicionar</span></button>
     ${NAV_TOPO.map(x => item(x)).join('')}${NAV_GRUPOS.map(g => `<div class="nav-gr"><span class="tx">${g[2]}</span></div>` + g[3].map(x => item(x)).join('')).join('')}<div class="nav-esp"></div>${NAV_FIM.filter(x => x[0] !== 'busca').map(x => item(x)).join('')}
-    <div class="nav-rod"><button class="nav-eu" data-a="editarCfg" data-g="perfil" title="Seu perfil"><span class="av" style="${av.st}">${/url\(/.test(av.st) ? '' : av.html || esc((nome[0] || 'V').toUpperCase())}</span><span class="tx"><b>${esc(nome || 'Você')}</b><small>versão ${APP_VERSAO}</small></span></button>
+    <div class="nav-rod"><button class="nav-eu" data-a="editarCfg" data-g="perfil" title="Seu perfil"><span class="av" style="${av.st}">${/url\(/.test(av.st) ? '' : av.html || esc((nome[0] || 'V').toUpperCase())}</span><span class="tx"><b>${esc(nome || 'Você')}</b><small>versão ${VERSAO_NOME}</small></span></button>
       <div class="nav-tema">${[['Claro', 'sun'], ['Escuro', 'moon']].map(([t, i]) => `<button class="${tema === t ? 'on' : ''}" data-a="temaRapido" data-v="${t}" title="Modo ${t.toLowerCase()}" aria-label="Modo ${t.toLowerCase()}">${ic(i)}</button>`).join('')}</div></div>`;
 }
 
