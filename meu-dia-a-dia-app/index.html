@@ -3456,6 +3456,7 @@
   .gar-onda { animation: none !important; will-change: auto; }
   .gar-onda.o2 { display: none; }
   .gar-liq { transition: none; }
+  .ini-desc { margin-top: 18px; clear: both; }
 </style>
 </head>
 <body>
@@ -3661,7 +3662,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '78', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '79', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4984,7 +4985,7 @@ function telaHabitos() {
   return `${cabeca('Hábitos', 'Rotina, semana e to-dos', ``)}
   <div class="faixa"><div><b>${feitos}/${hab.length}</b><small>Feitos hoje</small></div><div><b>${p == null ? '—' : Math.round(p * 100) + '%'}</b><small>Da semana</small></div>
     <div><b class="pos">${melhor && melhor.n ? melhor.n + (melhor.sem ? ' sem' : ' d') : '—'}</b><small>${melhor && melhor.n ? 'Seq. ' + esc(melhor.h.Nome) : 'Melhor sequência'}</small></div></div>
-  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}${blocoBem()}</div></div>`;
+  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
 }
 
 
@@ -7333,7 +7334,7 @@ function telaInicio() {
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
       <button class="btns" data-a="novoFixo">${ic('money')} Salário e contas fixas</button><button class="btns" data-a="ir" data-v="manual">${ic('book')} Como usar</button></div></div>` : '';
   return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="avatar" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
-  ${passos} <div class="inicio">${cartoes.map(([k, h]) => `<section class="ci ci-${k}">${h}</section>`).join('')}</div>`;
+  ${passos} <div class="inicio">${cartoes.map(([k, h]) => `<section class="ci ci-${k}">${h}</section>`).join('')}</div>${blocoBem() ? `<div class="ini-desc">${blocoBem()}</div>` : ''}`;
 }
 
 
