@@ -3448,6 +3448,14 @@
   @keyframes ondaX { to { transform: translateX(-50%); } }
   .gar b, .gar small { position: relative; z-index: 1; }
   .gar:has(.gar-liq[style*="height:5"], .gar-liq[style*="height:6"], .gar-liq[style*="height:7"], .gar-liq[style*="height:8"], .gar-liq[style*="height:9"], .gar-liq[style*="height:100"]) b, .gar:has(.gar-liq[style*="height:5"], .gar-liq[style*="height:6"], .gar-liq[style*="height:7"], .gar-liq[style*="height:8"], .gar-liq[style*="height:9"], .gar-liq[style*="height:100"]) small { color: #fff; }
+  /* garrafa à prova de Safari: sem animação dentro do vidro, cores simples */
+  .gar { background: #eef8fd !important; border-color: #9dd7f0 !important; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .gar::before { background: #9dd7f0 !important; }
+  :root[data-theme="dark"] .gar, body.tp-noite .gar { background: #13222b !important; border-color: #2b5b70 !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gar { background: #13222b !important; border-color: #2b5b70 !important; } }
+  .gar-onda { animation: none !important; will-change: auto; }
+  .gar-onda.o2 { display: none; }
+  .gar-liq { transition: none; }
 </style>
 </head>
 <body>
@@ -3653,7 +3661,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '76', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '77', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
