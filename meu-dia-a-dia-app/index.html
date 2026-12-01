@@ -3661,7 +3661,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '77', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '78', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12478,19 +12478,8 @@ function descobertas() {
   return out.sort((a, b) => b[2] - a[2]).slice(0, 5);
 }
 function blocoBem() {
-  const hoje = hojeIso(), d = diaBem(hoje), agua = num(d.Agua), meta = num(cfg('MetaAgua', 2000)) || 2000, p = Math.min(1, agua / meta), sono = num(d.Sono);
-  const sem = [...Array(7)].map((_, i) => somaDias(hoje, i - 6)), desc = descobertas();
-  const fmtS = h => Math.floor(h) + 'h' + (h % 1 ? pad2(Math.round(h % 1 * 60)) : '');
-  const CORES = ['#f59e0b', '#0ea5e9', '#8b5cf6', '#16a34a', '#ec4899'];
-  return `<div class="tsec"><b>Bem-estar</b></div>
-  <div class="card bm2"><div class="bm2-gar"><div class="gar">${p > 0 ? `<span class="gar-liq" style="height:${Math.max(8, p * 100)}%"><svg class="gar-onda" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z"/></svg><svg class="gar-onda o2" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z"/></svg></span>` : ''}<b>${(agua / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} L</b><small>de ${(meta / 1000).toLocaleString('pt-BR')} L</small></div></div>
-    <div class="bm2-d"><span class="bm2-t">${ic('drop')} Água hoje</span><p>${agua >= meta ? 'Meta batida! 💧' : `Faltam ${((meta - agua) / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} L`}</p>
-      <div class="bm2-b"><button data-a="aguaMenos" aria-label="Tirar um copo">−</button><button class="mais" data-a="aguaMais">+ 1 copo</button></div>
-      <div class="bm2-sem">${sem.map(k => { const v = num(diaBem(k).Agua); return `<i class="${v >= meta ? 'ok' : v ? 'meio' : ''}" title="${fmt(k)}"></i>`; }).join('')}</div></div></div>
-  <div class="card bm2s"><div class="bm2s-h"><span class="bm2-t">${ic('moon')} Sono</span><b>${sono ? fmtS(sono) : '—'}</b></div>
-    <div class="bm2s-h2">${[5, 6, 6.5, 7, 7.5, 8, 9].map(h => `<button class="${sono === h ? 'on' : ''}" data-a="sonoH" data-v="${h}">${fmtS(h)}</button>`).join('')}</div>
-    <div class="bm2s-g">${sem.map(k => { const v = num(diaBem(k).Sono); return `<div><i style="height:${v ? Math.max(12, Math.min(100, v / 9 * 100)) : 4}%" class="${v >= 7 ? 'ok' : ''}"></i><small>${SEM3[paraDate(k).getDay()][0]}</small></div>`; }).join('')}</div></div>
-  ${desc.length ? `<div class="tsec"><b>Descobertas</b></div><div class="dsc3">${desc.map(([e, t], k) => `<div class="dsc3-c" style="--c:${CORES[k % 5]}"><span>${e}</span><p>${t}</p></div>`).join('')}</div>` : ''}`;
+  const desc = descobertas(), CORES = ['#f59e0b', '#0ea5e9', '#8b5cf6', '#16a34a', '#ec4899'];
+  return desc.length ? `<div class="tsec"><b>Descobertas</b></div><div class="dsc3">${desc.map(([e, t], k) => `<div class="dsc3-c" style="--c:${CORES[k % 5]}"><span>${e}</span><p>${t}</p></div>`).join('')}</div>` : '';
 }
 function telaBem() { return `${cabeca('Bem-estar', '', '')}${blocoBem()}`; }
 // ---------- 12 · Mapa dos lugares ----------
