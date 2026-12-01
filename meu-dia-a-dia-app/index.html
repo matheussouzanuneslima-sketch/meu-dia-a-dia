@@ -3681,7 +3681,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '84', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '85', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8552,7 +8552,12 @@ document.addEventListener('pointerdown', e => {
 const ABAS_BARRA = () => [['inicio', 'home', 'Hoje']].concat(AREAS.filter(a => !['busca', 'ajustes', 'texto'].includes(a[0])).map(a => [a[0], a[1], a[2]]));
 function abasDaBarra() { const todas = ABAS_BARRA(), ks = String(cfg('BarraAbas', 'inicio,presenca,financeiro,habitos')).split(',').filter(k => todas.some(a => a[0] === k)).slice(0, 4);
   return (ks.length ? ks : ['inicio', 'presenca', 'financeiro', 'habitos']).map(k => todas.find(a => a[0] === k)); }
+// Animações de enfeite que repetiam para sempre gastavam bateria: agora tocam poucas vezes e param
+const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 'respiraFab', 'brilhoBotao']);
+function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
+setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  setTimeout(limitarAnimacoes, 300);
   setTimeout(lembrarOnde, 0);
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
   document.body.className = document.body.className.replace(/\bt-\S+/g, '').trim(); document.body.classList.add('t-' + E.tela);
