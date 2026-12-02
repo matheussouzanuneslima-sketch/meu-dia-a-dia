@@ -3793,6 +3793,20 @@
   #fgCalc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #fgCalc > div small { display: block; font-size: 11px; color: var(--sub); font-weight: 700; } #fgCalc > div b { font-size: 14.5px; } #fgCalc > .nota { grid-column: 1 / -1; }
   .fg-ch { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; font-weight: 700; font-size: 14px; } .fg-ch input { width: 20px; height: 20px; accent-color: var(--pri); }
   .fg-rh { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 4px; border: 1px dashed var(--line); background: none; color: var(--tx); border-radius: 14px; padding: 11px; font: inherit; font-weight: 700; } .fg-rh svg { width: 17px; height: 17px; }
+  /* Agenda: resumo fino, numa linha só */
+  .card.ag-um { padding: 12px 14px !important; gap: 8px !important; }
+  .card.ag-um .ag-res { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .card.ag-um .ag-res > div { padding: 0 8px !important; display: grid; gap: 0; } .card.ag-um .ag-res small { font-size: 11px !important; } .card.ag-um .ag-res b { font-size: 19px !important; line-height: 1.15; }
+  .card.ag-um .ag-prog { gap: 10px; font-size: 13px; } .card.ag-um .ag-prog b { font-size: 13px; } .card.ag-um .bar3 { height: 7px !important; }
+  .card.ag-um .ag-ano p { font-size: 12px !important; line-height: 1.35; color: var(--sub); }
+  @media (max-width: 420px) { .card.ag-um .ag-res > div { padding: 0 5px !important; } .card.ag-um .ag-res small { font-size: 10px !important; } .card.ag-um .ag-res b { font-size: 17px !important; } .card.ag-um .ag-ano p { font-size: 11.5px !important; } }
+  /* trilhas de estudo */
+  .trl { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+  .trl button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 14px; padding: 8px 12px; font: inherit; font-weight: 800; font-size: 13.5px; max-width: 100%; }
+  .trl button svg { width: 16px; height: 16px; flex: none; } .trl button.on { background: var(--tx); color: var(--card); border-color: var(--tx); } .trl .mais { border-style: dashed; color: var(--mut); } .trl .mais svg { width: 15px; height: 15px; }
+  .sem2 button { font-size: 12.5px; }
+  .visuais.trl-pick { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(140px, 46%), 1fr)); gap: 6px; } .trl-pick button { aspect-ratio: auto !important; display: flex !important; align-items: center !important; min-width: 0; padding: 9px 10px !important; flex-direction: row !important; justify-content: flex-start !important; gap: 8px; min-height: 0 !important; height: auto !important; text-align: left; } .trl-pick button .pv { height: auto !important; width: auto !important; min-height: 0 !important; display: flex; } .trl-pick button .pv svg { width: 20px; height: 20px; } .trl .mais, .sem2 .mais { margin-left: 0 !important; padding-left: 11px; padding-right: 11px; }
+  @media (max-width: 380px) { .trl button { padding: 7px 10px; font-size: 12.5px; } }
 </style>
 </head>
 <body>
@@ -4004,7 +4018,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '115', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '118', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5062,7 +5076,17 @@ const ehFerias = k => (E.porCodigo[(E.dias[k] || {}).codigo] || {}).categoria ==
 /** Feriado = nacional/local calculado ou dia marcado como FERI na agenda. */
 const ehFeriado = k => !!feriadoDe(k) || /^FERI/.test((E.dias[k] || {}).codigo || '');
 const diaUtilFerias = k => ![0, 6].includes(paraDate(k).getDay()) && !ehFeriado(k);
-const feriasCorridas = () => /^sim$/i.test(String(cfg('FeriasCorridas', 'não')).trim());
+const feriasCorridas = () => /^sim$/i.test(String(cfg('FeriasCorridas', 'sim')).trim()); // CLT: férias em dias corridos
+/** Muda o jeito de contar e refaz as marcas (FE) das férias agendadas no calendário. */
+async function remarcarFerias(corridas) {
+  const cod = codigoFerias(), ags = T('Ferias').filter(f => f.Status === 'Agendada'), limpa = [];
+  ags.forEach(f => { const ds = diasDasFerias(f); if (!ds.length) return; for (let k = ds[0], g = 0; k <= ds[ds.length - 1] && g < 400; k = somaDias(k, 1), g++) { const d = E.dias[k]; if (d && d.codigo === cod) limpa.push({ data: k, codigo: '', cobrindo: !!d.cobrindo, obs: d.obs || '', titulo: d.titulo || '' }); } });
+  if (limpa.length) await marcarDiasLocal(limpa);
+  salvarConfig({ FeriasCorridas: corridas ? 'sim' : 'não', FeriasModoCLT: '1' }, '');
+  for (const f of ags) { const o = Object.assign({}, f, { Volta: voltaDe(f.Inicio, num(f.Dias)) }); await salvarItem('Ferias', o, ''); await marcarFerias(o, true); }
+  return ags.length;
+}
+async function migrarFeriasCLT() { if (cfg('FeriasModoCLT', '') || !E.codigos || !E.codigos.length) return; const n = await remarcarFerias(true); if (n) toast('Férias recontadas em dias corridos, como manda a CLT ✓'); render(); }
 /** Os dias que as férias ocupam: só dias úteis (padrão) ou todos os dias corridos (Ajustes da agenda). */
 function diasDasFerias(f) {
   const out = [], n = Math.max(1, num(f.Dias));
@@ -6500,7 +6524,7 @@ function abrirAtividade(id, pre) {
     campos: [{ k: 'Titulo', l: 'Avaliação', obr: 1, ph: 'Ex.: Prova 1, Sprint 3' }, { k: 'Disciplina', l: 'Disciplina', obr: 1, sug: discs },
       { k: 'Tipo', l: 'Tipo', t: 'visual', op: Object.keys(TIPOS_AV), prev: t => `<span style="font-size:22px">${TIPOS_AV[t][0]}</span>`, cls: 'tipo-pick', recolhe: 0 }, { k: 'Data', l: 'Data de entrega', t: 'date', meia: 1 }, { k: 'Semestre', l: 'Semestre', t: 'num', meia: 1 },
       { k: 'Status', l: 'Status', t: 'sel', op: ['Pendente', 'Entregue'] }, { k: 'Nota', l: 'Nota', t: 'num', meia: 1 }, { k: 'Peso', l: 'Peso na média', t: 'num', meia: 1, ajuda: 'Ex.: trabalho 3, prova 5. Sem peso, vale 1.' }],
-    valores: a || Object.assign({ Status: 'Pendente', Tipo: 'Trabalho', Peso: 1, Semestre: facCfg().atual, Disciplina: discs[0] || '' }, pre || {}),
+    valores: a || Object.assign({ Status: 'Pendente', Tipo: 'Trabalho', Peso: 1, Semestre: facCfg().atual, Disciplina: discs[0] || '', Trilha: trilhaAtual() }, pre || {}),
     salvar: o => { fecharVeu(); salvarItem('Atividades', o); },
     excluir: a && (() => { fecharVeu(); excluirItem('Atividades', a.ID); }),
   });
@@ -6510,21 +6534,31 @@ function abrirAtividade(id, pre) {
 // Estudos (v42): faculdade → semestres → disciplinas → avaliações, e cursos
 // =====================================================================
 const CORES_DISC = ['#3f9f62', '#8d5fcf', '#4a7fd6', '#e0a326', '#d4568a', '#2f8f86', '#e0703c', '#5b6bd6'];
-const facCfg = () => ({ atual: Math.max(1, num(cfg('SemestreAtual', 1)) || 1), total: Math.max(1, num(cfg('TotalSemestres', 5)) || 5), min: num(String(cfg('MediaMin', 7)).replace(',', '.')) || 7 });
+// Trilhas de estudo: Faculdade, Ensino Médio, Curso, ENEM, Idioma… (o que já existia vira a trilha "fac")
+const TIPOS_TRILHA = { 'Faculdade': ['cap', 'semestre'], 'Ensino Médio': ['book', 'bimestre'], 'Fundamental': ['pen', 'bimestre'], 'Técnico': ['brief', 'modulo'], 'Pós / MBA': ['trophy', 'modulo'], 'ENEM / Concurso': ['target', 'modulo'], 'Idioma': ['lang', 'modulo'], 'Curso': ['laptop', 'modulo'] };
+const DIVS = { semestre: ['Semestre', 'Semestres', n => n + 'º sem'], bimestre: ['Bimestre', 'Bimestres', n => n + 'º bim'], trimestre: ['Trimestre', 'Trimestres', n => n + 'º tri'], ano: ['Ano', 'Anos', n => n + 'º ano'], modulo: ['Módulo', 'Módulos', n => 'Módulo ' + n] };
+function trilhaFac() { let x = {}; try { x = JSON.parse(cfg('TrilhaFac', '{}')) || {}; } catch (e) {} return { id: 'fac', tipo: x.tipo || 'Faculdade', div: x.div || 'semestre', nome: cfg('Curso', '') || x.tipo || 'Faculdade', atual: Math.max(1, num(cfg('SemestreAtual', 1)) || 1), total: Math.max(1, num(cfg('TotalSemestres', 5)) || 5), min: num(String(cfg('MediaMin', 7)).replace(',', '.')) || 7 }; }
+function trilhas() { let o = []; try { o = JSON.parse(cfg('Trilhas', '[]')); } catch (e) {} return [trilhaFac()].concat(Array.isArray(o) ? o.filter(t => t && t.id && t.id !== 'fac') : []); }
+const trilhaAtual = () => { const id = ls.get('mdd_trilha') || 'fac'; return trilhas().some(t => t.id === id) ? id : 'fac'; };
+const trilhaObj = () => trilhas().find(t => t.id === trilhaAtual()) || trilhaFac();
+const naTrilha = x => (x.Trilha || x.trilha || 'fac') === trilhaAtual();
+const rotPer = (n, t = trilhaObj()) => (DIVS[t.div] || DIVS.semestre)[2](n);
+const rotPerH = (n, t) => '<span>' + esc(rotPer(n, t)).replace('º', '<span class="ord">o</span>') + '</span>';
+const facCfg = () => { const t = trilhaObj(); return { atual: Math.max(1, num(t.atual) || 1), total: Math.max(1, num(t.total) || 1), min: num(String(t.min || 7).replace(',', '.')) || 7 }; };
 const discInfo = () => { try { const o = JSON.parse(cfg('Disciplinas', '{}')); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
 const semDe = a => num(a.Semestre) || facCfg().atual;
 const pesoDe = a => num(a.Peso) || 1;
 const fmtNota = v => v == null ? '—' : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
 function discsDoSem(s) {
   const info = discInfo(), nomes = new Set();
-  T('Atividades').forEach(a => { if (a.Disciplina && semDe(a) === s) nomes.add(a.Disciplina); });
-  Object.entries(info).forEach(([n, d]) => { if (num(d.semestre) === s) nomes.add(n); });
+  T('Atividades').forEach(a => { if (a.Disciplina && semDe(a) === s && naTrilha(a)) nomes.add(a.Disciplina); });
+  Object.entries(info).forEach(([n, d]) => { if (num(d.semestre) === s && naTrilha(d)) nomes.add(n); });
   return [...nomes].sort((a, b) => a.localeCompare(b));
 }
 function corDisc(nome) { const i = discInfo()[nome]; if (i && i.cor) return i.cor; const todas = [...new Set(T('Atividades').map(a => a.Disciplina).concat(Object.keys(discInfo())))].sort(); return CORES_DISC[Math.max(0, todas.indexOf(nome)) % CORES_DISC.length]; }
 /** Média ponderada pelos pesos e quanto falta tirar no que ainda não tem nota. */
 function resumoDisc(nome, s) {
-  const at = T('Atividades').filter(a => a.Disciplina === nome && semDe(a) === s).sort((a, b) => String(a.Data || '9').localeCompare(String(b.Data || '9')));
+  const at = T('Atividades').filter(a => a.Disciplina === nome && semDe(a) === s && naTrilha(a)).sort((a, b) => String(a.Data || '9').localeCompare(String(b.Data || '9')));
   const comNota = at.filter(temNota), semNota = at.filter(a => !temNota(a));
   const sp = comNota.reduce((x, a) => x + pesoDe(a), 0), snp = comNota.reduce((x, a) => x + num(a.Nota) * pesoDe(a), 0);
   const media = sp ? snp / sp : null, pp = semNota.reduce((x, a) => x + pesoDe(a), 0), min = facCfg().min;
@@ -6595,12 +6629,12 @@ function telaEstudosV42() {
   ${cartaoEntrega(proxEntrega())}
   <div class="tsec"><b>Semestres</b></div>
   ${Object.keys(porAno).sort((a, b) => b - a).map(ano => `<div class="est-ano">${ano}</div>${porAno[ano].map(s => { const r = rs[s], at = s === f.atual, ok = s < f.atual;
-    return `<button class="est-sem ${at ? 'atual' : ''}" data-a="estSem" data-s="${s}"><span class="n">${s}º</span><div class="t"><b>${s}º semestre</b><small>${at ? 'em andamento' : ok ? 'concluído' : 'a cursar'} · ${plural(r.ds.length, 'disciplina', 'disciplinas')}</small></div><div class="md">${fmtNota(r.media)}<small>${at ? 'parcial' : 'final'}</small></div>${ic('chev')}</button>`; }).join('')}`).join('')}
+    return `<button class="est-sem ${at ? 'atual' : ''}" data-a="estSem" data-s="${s}"><span class="n">${s}º</span><div class="t"><b>${rotPerH(s)}</b><small>${at ? 'em andamento' : ok ? 'concluído' : 'a cursar'} · ${plural(r.ds.length, 'disciplina', 'disciplinas')}</small></div><div class="md">${fmtNota(r.media)}<small>${at ? 'parcial' : 'final'}</small></div>${ic('chev')}</button>`; }).join('')}`).join('')}
   ${cursosEst()}`;
 }
 function telaSemestre(s) {
   const f = facCfg(), r = resumoSem(s), hoje = hojeIso();
-  return `<div class="est-topo"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1>${s}º semestre</h1><small>${anoDoSem(s)} · média ${s === f.atual ? 'parcial' : 'final'} ${fmtNota(r.media)}</small></div></div>
+  return `<div class="est-topo"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1>${rotPerH(s)}</h1><small>${anoDoSem(s)} · média ${s === f.atual ? 'parcial' : 'final'} ${fmtNota(r.media)}</small></div></div>
   ${cartaoEntrega(proxEntrega(a => semDe(a) === s))}
   <div class="tsec"><b>Disciplinas</b><button data-a="estNovaDisc" data-s="${s}">+ disciplina</button></div>
   ${r.ds.map(d => { const c = corDisc(d.nome), info = discInfo()[d.nome] || {};
@@ -6620,7 +6654,7 @@ function telaDisciplina(nome, s) {
   if (r.precisa != null) calc = r.precisa <= 0 ? `Você já garantiu a média ${fmtNota(f.min)} nesta matéria.` : r.precisa > 10 ? `Nem com 10 no que falta dá para chegar a ${fmtNota(f.min)}. Vale conversar com o professor.` : `Para fechar com média ${fmtNota(f.min)}, você precisa de <b>${fmtNota(r.precisa)}</b> em média no que falta.`;
   else if (r.fechada && r.media != null) calc = r.media >= f.min ? `Matéria fechada com ${fmtNota(r.media)}. Aprovado!` : `Matéria fechada com ${fmtNota(r.media)}, abaixo de ${fmtNota(f.min)}.`;
   const cp = capaDisc(nome);
-  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${esc(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span></div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1 style="color:#fff">${esc(nome)}</h1><small>${esc([s + 'º semestre', info.prof, info.hor].filter(Boolean).join(' · '))}</small></div><button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}" aria-label="Editar disciplina">${ic('pen')}</button></div>
+  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${esc(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span></div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1 style="color:#fff">${esc(nome)}</h1><small>${esc([rotPer(s), info.prof, info.hor].filter(Boolean).join(' · '))}</small></div><button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}" aria-label="Editar disciplina">${ic('pen')}</button></div>
   <div class="est-nums" style="--c:${c}"><div><small>MÉDIA</small><b>${fmtNota(r.media)}</b></div><div><small>ENTREGAS</small><b>${r.feitas}/${r.at.length}</b></div><div class="faltas"><small>FALTAS</small><span><button data-a="estFalta" data-d="${esc(nome)}" data-n="-1" aria-label="Menos uma falta">−</button><b>${num(info.faltas) || 0}</b><button data-a="estFalta" data-d="${esc(nome)}" data-n="1" aria-label="Mais uma falta">+</button></span></div></div>
   ${calc ? `<div class="est-calc" style="--c:${c}">${calc}</div>` : ''}
   <div class="card"><div class="sec">Avaliações <button class="lk" data-a="estNovaAv" data-d="${esc(nome)}" data-s="${s}">+ adicionar</button></div>
@@ -6647,7 +6681,7 @@ function abrirDisc(nome, s) {
     salvar: o => {
       const novo = String(o.Nome).trim(), sem = num(o.Semestre) || facCfg().atual, info = discInfo(), antes = info[nome] || {};
       if (nome && novo !== nome) { delete info[nome]; const muda = T('Atividades').filter(a => a.Disciplina === nome).map(a => Object.assign({}, a, { Disciplina: novo })); if (muda.length) salvarLista('Atividades', muda, ''); }
-      info[novo] = Object.assign({}, antes, { semestre: sem, prof: o.Prof, hor: o.Hor, cor: o.Cor, anot: o.Anot, emoji: o.Emoji || '' });
+      info[novo] = Object.assign({ trilha: trilhaAtual() }, antes, { semestre: sem, prof: o.Prof, hor: o.Hor, cor: o.Cor, anot: o.Anot, emoji: o.Emoji || '' });
       if (nome && num(antes.semestre || s) !== sem) { const muda = T('Atividades').filter(a => a.Disciplina === novo && semDe(a) === num(antes.semestre || s)).map(a => Object.assign({}, a, { Semestre: sem })); if (muda.length) salvarLista('Atividades', muda, ''); }
       const capas = {}; if ((o.Capa || '') !== (nome ? capaDisc(nome) : '')) capas['CapaDisc:' + novo] = o.Capa || ''; if (nome && novo !== nome && capaDisc(nome)) { capas['CapaDisc:' + novo] = o.Capa || capaDisc(nome); capas['CapaDisc:' + nome] = ''; }
       fecharVeu(); E.est = nome ? { v: 'disc', disc: novo, sem } : { v: 'geral', sem }; lembrarEst(); salvarConfig(Object.assign({ Disciplinas: JSON.stringify(info) }, capas), 'Disciplina salva ✓');
@@ -6658,7 +6692,7 @@ function abrirDisc(nome, s) {
 /** "prova 26/11 peso 5" → avaliação. */
 function estRapido(nome, s) {
   const el = $('estRapido'); let t = (el && el.value || '').trim(); if (!t) return el && el.focus();
-  const o = { ID: uid(), Disciplina: nome, Semestre: s, Status: 'Pendente', Peso: 1 };
+  const o = { ID: uid(), Disciplina: nome, Semestre: s, Status: 'Pendente', Peso: 1, Trilha: trilhaAtual() };
   t = t.replace(/\bpeso\s*(\d+([.,]\d+)?)/i, (_, p) => { o.Peso = num(p.replace(',', '.')); return ''; });
   t = t.replace(/\bnota\s*(\d+([.,]\d+)?)/i, (_, p) => { o.Nota = num(p.replace(',', '.')); o.Status = 'Entregue'; return ''; });
   t = t.replace(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/, (_, d, m, a) => { const y = a ? (a.length === 2 ? '20' + a : a) : hojeIso().slice(0, 4); o.Data = iso(+y, +m, +d); return ''; });
@@ -6672,7 +6706,7 @@ function estRapido(nome, s) {
 function abrirBoletim() {
   const f = facCfg(), sems = [...new Set(T('Atividades').map(semDe).concat([f.atual]))].sort((a, b) => a - b);
   const linhas = sems.map(s => { const r = resumoSem(s);
-    return `<div class="bol-sem"><div class="bol-h"><b>${s}º semestre</b><span>${anoDoSem(s)} · média ${fmtNota(r.media)}</span></div>
+    return `<div class="bol-sem"><div class="bol-h"><b>${rotPerH(s)}</b><span>${anoDoSem(s)} · média ${fmtNota(r.media)}</span></div>
       ${r.ds.map(d => { const st = d.media == null ? ['—', ''] : d.fechada ? (d.media >= f.min ? ['Aprovado', 'ok'] : ['Reprovado', 'rep']) : d.media >= f.min ? ['Na média', 'ok'] : ['Abaixo', 'rep'];
         const ns = d.at.filter(temNota).map(a => fmtNota(num(a.Nota)));
         return `<button class="bol-l" data-a="estDisc" data-d="${esc(d.nome)}" data-s="${s}"><i style="background:${corDisc(d.nome)}"></i><div class="t"><b>${esc(d.nome)}</b><small>${ns.length ? 'Notas: ' + ns.join(' · ') : 'Sem notas ainda'} · ${d.feitas}/${d.at.length} entregas${num((discInfo()[d.nome] || {}).faltas) ? ' · ' + plural(num(discInfo()[d.nome].faltas), 'falta', 'faltas') : ''}</small></div><div class="md">${fmtNota(d.media)}<span class="${st[1]}">${st[0]}</span></div></button>`; }).join('') || '<p class="nota">Nenhuma disciplina.</p>'}</div>`; }).join('');
@@ -7954,7 +7988,8 @@ function abrirConfig(grupo) {
     salvar: o => {
       fecharVeu(); E.prazoFolga = num(o.PrazoFolga) || 60;
       ['PrepararAuto', 'PrepararDom', 'PrepararSab', 'PrepararFer', 'FeriasCorridas'].forEach(k => o[k] = simNao(o[k]));
-      salvarConfig(o, 'Ajustes salvos ✓'); render();
+      const mudouModo = o.FeriasCorridas !== (feriasCorridas() ? 'sim' : 'não'); const novo = o.FeriasCorridas === 'sim'; delete o.FeriasCorridas;
+      salvarConfig(o, 'Ajustes salvos ✓'); if (mudouModo) remarcarFerias(novo).then(() => render()); render();
     },
   });
 }
@@ -8981,6 +9016,7 @@ const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 're
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  if (!render.migrouFerias && E.codigos && E.codigos.length && T('Config').length) { render.migrouFerias = true; setTimeout(migrarFeriasCLT, 2000); }
   setTimeout(limitarAnimacoes, 300);
   setTimeout(lembrarOnde, 0);
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
@@ -9172,10 +9208,12 @@ const ACOES = {
   compartilhar: ({ t, id }) => abrirCompartilhar(t, id),
   presencaTog: () => salvarConfig({ Presenca: usaPresenca() ? 'não' : 'sim' }, usaPresenca() ? 'Presença desligada' : 'Presença ligada ✓'),
   avisosCel: async () => { if (!('Notification' in window)) return toast('Este navegador não mostra avisos.', true); if (liga('AvisosCel') && Notification.permission === 'granted') { salvarConfig({ AvisosCel: 'não' }, 'Avisos desligados'); return; } const p = await Notification.requestPermission(); if (p !== 'granted') return toast('Permita os avisos nas configurações do celular.', true); salvarConfig({ AvisosCel: 'sim' }, 'Avisos ligados ✓'); avisar('Avisos ligados', 'Vou te lembrar dos compromissos, remédios e faturas.'); render(); },
+  estTrilha: ({ v }) => { ls.set('mdd_trilha', v); E.est = { v: 'geral', sem: facCfg().atual }; E.estTodas = false; render(); },
+  estNovaTrilha: () => abrirTrilha(null), estEditarTrilha: () => abrirTrilha(trilhaAtual()),
   estSemSel: ({ s }) => { E.est = { v: 'geral', sem: +s }; E.estTodas = false; lembrarEst(); render(); },
   estCursos: () => { E.est = { v: 'cursos', sem: E.est && E.est.sem }; render(); },
-  estMaisSem: () => { const n = Math.max(...semsEst()) + 1; E.est = { v: 'geral', sem: n }; salvarConfig({ TotalSemestres: n }, `${n}º semestre criado ✓`); },
-  estTornarAtual: ({ s }) => salvarConfig({ SemestreAtual: +s }, `Agora o ${s}º é o semestre atual ✓`),
+  estMaisSem: () => { const n = Math.max(...semsEst()) + 1, t = trilhaObj(); E.est = { v: 'geral', sem: n }; if (t.id === 'fac') salvarConfig({ TotalSemestres: n }, `${rotPer(n)} criado ✓`); else salvarConfig({ Trilhas: JSON.stringify(trilhas().filter(x => x.id !== 'fac').map(x => x.id === t.id ? Object.assign({}, x, { total: n }) : x)) }, `${rotPer(n)} criado ✓`); },
+  estTornarAtual: ({ s }) => { const t = trilhaObj(); if (t.id === 'fac') salvarConfig({ SemestreAtual: +s }, `Agora ${rotPer(+s)} é o atual ✓`); else salvarConfig({ Trilhas: JSON.stringify(trilhas().filter(x => x.id !== 'fac').map(x => x.id === t.id ? Object.assign({}, x, { atual: +s }) : x)) }, `Agora ${rotPer(+s)} é o atual ✓`); },
   estTodas: () => { E.estTodas = !E.estTodas; render(); },
   discPagina: ({ d }) => { const [e, c, h] = MODELOS_NOTA.Aula; abrirNota(null, 'disc:' + d); Object.assign(E.nota, { Titulo: 'Aula ' + fmtCurto(hojeIso()), Icone: emojiDisc(d) || e, Capa: c, Html: h, Texto: htmlParaTexto(h) }); desenharNota(true); },
   notaVista: ({ v }) => { E.nVista = v; render(); },
@@ -12317,7 +12355,7 @@ function emojiDisc(nome) {
 }
 const meshDe = c => `radial-gradient(at 15% 18%, color-mix(in srgb, ${c} 45%, #fff) 0, transparent 52%), radial-gradient(at 88% 10%, color-mix(in srgb, ${c} 60%, #fde68a) 0, transparent 48%), radial-gradient(at 80% 95%, color-mix(in srgb, ${c} 75%, #1e1b4b) 0, transparent 58%), radial-gradient(at 5% 100%, color-mix(in srgb, ${c} 55%, #f0abfc) 0, transparent 55%), ${c}`;
 function semsEst() {
-  const f = facCfg(), usados = T('Atividades').map(semDe).concat(Object.values(discInfo()).map(d => num(d.semestre) || 0));
+  const f = facCfg(), usados = T('Atividades').filter(naTrilha).map(semDe).concat(Object.values(discInfo()).filter(naTrilha).map(d => num(d.semestre) || 0));
   const max = Math.max(f.total, f.atual, ...usados, 1); return [...Array(max)].map((_, i) => i + 1);
 }
 function cardMateria(nome, s) {
@@ -12337,25 +12375,45 @@ function linhaChegando(a) {
 }
 function telaEstudos() {
   if (!E.est) entrarEstudos();
-  const f = facCfg(), v = E.est.v;
+  const f = facCfg(), v = E.est.v, tr = trilhaObj(), dv = DIVS[tr.div] || DIVS.semestre;
   if (v === 'disc' && E.est.disc) return telaDisciplina(E.est.disc, E.est.sem || f.atual);
-  const cursos = v === 'cursos', s = E.est.sem || f.atual, sems = semsEst();
-  const chips = `<div class="sem2">${sems.map(n => `<button class="${!cursos && n === s ? 'on' : ''}" data-a="estSemSel" data-s="${n}">${n}<span class="ord">o</span>${n === f.atual ? '<i></i>' : ''}</button>`).join('')}
-    <button class="${cursos ? 'on' : ''}" data-a="estCursos">${ic('laptop')} Cursos</button><button class="mais" data-a="estMaisSem">${ic('plus')} Semestre</button></div>`;
+  const cursos = v === 'cursos', s = Math.min(E.est.sem || f.atual, Math.max(...semsEst())), sems = semsEst();
+  const trl = `<div class="trl">${trilhas().map(t => `<button class="${!cursos && t.id === tr.id ? 'on' : ''}" data-a="estTrilha" data-v="${esc(t.id)}">${ic((TIPOS_TRILHA[t.tipo] || ['book'])[0])}${esc(t.nome || t.tipo)}</button>`).join('')}
+    <button class="${cursos ? 'on' : ''}" data-a="estCursos">${ic('laptop')}Cursos</button><button class="mais" data-a="estNovaTrilha" aria-label="Nova trilha">${ic('plus')}</button></div>`;
+  const chips = cursos ? '' : `<div class="sem2">${sems.map(n => `<button class="${n === s ? 'on' : ''}" data-a="estSemSel" data-s="${n}">${rotPerH(n, tr)}${n === f.atual ? '<i></i>' : ''}</button>`).join('')}
+    <button class="mais" data-a="estMaisSem" aria-label="Novo ${dv[0].toLowerCase()}">${ic('plus')}</button></div>`;
   const u = ultimoEst(), cont = u && u.v === 'disc' && u.disc && Date.now() - u.t < 7 * 86400e3 ? u : null;
-  const topo = `${cabeca('Estudos', esc(cfg('Curso', 'Faculdade e cursos')), `<button class="est-bol" data-a="estBoletim">${ic('list')}<span>Boletim</span></button><button class="ibtn ajuste" data-a="editarCfg" data-g="faculdade" aria-label="Ajustes da faculdade">${ic('gear')}</button>`)}${chips}`;
+  const topo = `${cabeca('Estudos', cursos ? 'Cursos livres' : esc(tr.nome || tr.tipo), `<button class="est-bol" data-a="estBoletim">${ic('list')}<span>Boletim</span></button>${cursos ? '' : `<button class="ibtn ajuste" data-a="estEditarTrilha" aria-label="Ajustes desta trilha">${ic('gear')}</button>`}`)}${trl}${chips}`;
   if (cursos) return topo + cursosEst();
   const r = resumoSem(s), hoje = hojeIso(), ym = hoje.slice(0, 7);
-  const pend = T('Atividades').filter(a => semDe(a) === s && a.Status !== 'Entregue').sort((a, b) => String(a.Data || '9').localeCompare(String(b.Data || '9')));
+  const pend = T('Atividades').filter(a => semDe(a) === s && naTrilha(a) && a.Status !== 'Entregue').sort((a, b) => String(a.Data || '9').localeCompare(String(b.Data || '9')));
   const doMes = pend.filter(a => String(a.Data || '').startsWith(ym)).length, mostra = E.estTodas ? pend : pend.slice(0, 5);
   return `${topo}
   ${cont && cont.sem === s ? `<button class="est-cont" data-a="estDisc" data-d="${esc(cont.disc)}" data-s="${cont.sem}">${ic('repeat')}<span>Continuar em <b>${esc(cont.disc)}</b></span>${ic('chev')}</button>` : ''}
   <div class="est3"><div><b>${fmtNota(r.media)}</b><small>Média ${s === f.atual ? 'parcial' : s < f.atual ? 'final' : ''}</small></div><div><b>${r.ds.length}</b><small>${r.ds.length === 1 ? 'Matéria' : 'Matérias'}</small></div><div><b>${pend.length}</b><small>Pendentes${doMes ? ` · ${doMes} no mês` : ''}</small></div></div>
-  ${s !== f.atual ? `<button class="est-at" data-a="estTornarAtual" data-s="${s}">${s < f.atual ? 'Semestre concluído' : 'Semestre futuro'} · tornar o semestre atual</button>` : ''}
+  ${s !== f.atual ? `<button class="est-at" data-a="estTornarAtual" data-s="${s}">${s < f.atual ? 'Já passou' : 'Ainda vai começar'} · tornar ${esc(rotPer(s, tr))} o atual</button>` : ''}
   <div class="tsec"><b>Chegando</b><button data-a="estNovaAv" data-s="${s}">+ avaliação</button></div>
-  ${pend.length ? `<div class="card ch2-l">${mostra.map(linhaChegando).join('')}${pend.length > 5 ? `<button class="ch2-mais" data-a="estTodas">${E.estTodas ? 'Mostrar menos' : `Ver todas · ${pend.length}`}</button>` : ''}</div>` : `<div class="card vazio">Nada pendente neste semestre 🎉</div>`}
+  ${pend.length ? `<div class="card ch2-l">${mostra.map(linhaChegando).join('')}${pend.length > 5 ? `<button class="ch2-mais" data-a="estTodas">${E.estTodas ? 'Mostrar menos' : `Ver todas · ${pend.length}`}</button>` : ''}</div>` : `<div class="card vazio">Nada pendente aqui</div>`}
   <div class="tsec"><b>Matérias</b><button data-a="estNovaDisc" data-s="${s}">+ matéria</button></div>
-  ${r.ds.length ? `<div class="mt2-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>` : `<button class="card vazio mt2-vazio" data-a="estNovaDisc" data-s="${s}">${ic('plus')} Adicionar a primeira matéria do ${s}º semestre</button>`}`;
+  ${r.ds.length ? `<div class="mt2-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>` : `<button class="card vazio mt2-vazio" data-a="estNovaDisc" data-s="${s}">${ic('plus')}<span>Adicionar a primeira matéria (${esc(rotPer(s, tr))})</span></button>`}`;
+}
+function abrirTrilha(id) {
+  const t = id ? trilhas().find(x => x.id === id) : null, ehFac = t && t.id === 'fac';
+  abrirForm({
+    titulo: t ? 'Editar trilha' : 'Nova trilha',
+    campos: [{ k: 'tipo', l: 'O que você estuda', t: 'visual', op: Object.keys(TIPOS_TRILHA), prev: k => ic(TIPOS_TRILHA[k][0]), cls: 'trl-pick', recolhe: 0 },
+      { k: 'nome', l: 'Nome', ph: 'Ex.: ADS, 2º ano, Inglês B1' },
+      { k: 'div', l: 'Como se divide', t: 'sel', op: Object.keys(DIVS), nomes: Object.fromEntries(Object.entries(DIVS).map(([k, v]) => [k, v[1]])) },
+      { k: 'total', l: 'Quantos no total', t: 'num', meia: 1 }, { k: 'atual', l: 'Em qual está agora', t: 'num', meia: 1 }, { k: 'min', l: 'Média para passar', t: 'num', meia: 1 }],
+    valores: t ? Object.assign({}, t) : { tipo: 'Ensino Médio', div: 'bimestre', total: 4, atual: 1, min: 6 },
+    salvar: o => { const div = DIVS[o.div] ? o.div : (TIPOS_TRILHA[o.tipo] || [, 'semestre'])[1], item = { tipo: o.tipo, nome: String(o.nome || '').trim() || o.tipo, div, total: Math.max(1, num(o.total) || 1), atual: Math.max(1, num(o.atual) || 1), min: num(String(o.min).replace(',', '.')) || 7 };
+      fecharVeu();
+      if (ehFac) { salvarConfig({ Curso: item.nome, SemestreAtual: item.atual, TotalSemestres: item.total, MediaMin: item.min, TrilhaFac: JSON.stringify({ tipo: item.tipo, div }) }, 'Trilha salva ✓'); return; }
+      const outras = trilhas().filter(x => x.id !== 'fac'), nid = t ? t.id : 't' + uid();
+      const lista = t ? outras.map(x => x.id === t.id ? Object.assign({ id: nid }, item) : x) : outras.concat(Object.assign({ id: nid }, item));
+      ls.set('mdd_trilha', nid); E.est = { v: 'geral', sem: item.atual }; salvarConfig({ Trilhas: JSON.stringify(lista) }, t ? 'Trilha salva ✓' : 'Trilha criada ✓'); },
+    excluir: t && !ehFac && (() => { fecharVeu(); ls.set('mdd_trilha', 'fac'); E.est = null; salvarConfig({ Trilhas: JSON.stringify(trilhas().filter(x => x.id !== 'fac' && x.id !== t.id)) }, 'Trilha apagada (as matérias e notas continuam guardadas)'); }),
+  });
 }
 
 // =====================================================================
