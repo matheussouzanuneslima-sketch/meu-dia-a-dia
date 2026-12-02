@@ -3754,6 +3754,11 @@
   .inst p { margin: 0; color: var(--sub); font-size: 14.5px; max-width: 380px; } .inst .acoes { width: 100%; margin-top: 10px; }
   .inst-passos { text-align: left; margin: 6px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; } .inst-sh { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, #0a84ff 15%, var(--card)); color: #0a84ff; font-size: 13px; }
   .versao { display: none !important; }
+  /* Ajustes no computador: cartões em duas colunas, sem espaço vazio */
+  @media (min-width: 1000px) { #main:has(.aj-eu) .grid.g2 { display: block !important; columns: 2 400px; column-gap: 14px; } #main:has(.aj-eu) .grid.g2 > .grid { display: contents !important; }
+    #main:has(.aj-eu) .grid.g2 .card { break-inside: avoid; margin: 0 0 14px !important; display: block; } }
+  .emo-tec { display: flex; gap: 8px; margin: 6px 0 10px; } .emo-tec input { flex: 1; min-width: 0; font-size: 16px; } .capa-foto { width: 100%; margin: 4px 0 10px; display: flex; gap: 8px; justify-content: center; align-items: center; } .capa-foto svg { width: 18px; height: 18px; }
+  .nb-capa { background-size: cover !important; background-position: center !important; }
 </style>
 </head>
 <body>
@@ -3963,7 +3968,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '108', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '110', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9091,9 +9096,14 @@ const ACOES = {
   notaFav: () => { E.nota.Fav = E.nota.Fav ? '' : 'sim'; gravarNota(true); desenharNota(); },
   notaMais: () => notaMaisOpcoes(),
   notaVoltar: () => desenharNota(),
-  notaIcone: () => notaEscolher('Ícone da página', EMOJIS_NOTA.map(e => [e, `<span>${e}</span>`]).concat([['', '<small>Sem ícone</small>']]), 'notaIconeSel'),
+  notaIcone: () => { notaEscolher('Ícone da página', EMOJIS_NOTA.map(e => [e, `<span>${e}</span>`]).concat([['', '<small>Sem ícone</small>']]), 'notaIconeSel');
+    $('veu').querySelector('h2').insertAdjacentHTML('afterend', `<div class="emo-tec"><input id="emoTec" inputmode="text" placeholder="Toque e escolha qualquer emoji do teclado" autocomplete="off" maxlength="16"><button class="btn pri" data-a="notaIconeTec">Usar</button></div>`);
+    const i = $('emoTec'); i.addEventListener('input', () => { const m = i.value.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u); if (m) { E.nota.Icone = m[0]; gravarNota(true); desenharNota(); } }); },
+  notaIconeTec: () => { const v = String(($('emoTec') || {}).value || '').trim(); if (!v) return toast('Escolha um emoji no teclado.', true); E.nota.Icone = [...v].slice(0, 2).join(''); gravarNota(true); desenharNota(); },
+  notaCapaFoto: async () => { if (!modoFirebase()) return toast('Capa com foto funciona entrando com a conta Google.', true); const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); }
+    const fid = 'nc' + uid(); gravarFotoNuvem(fid, d); E.nota.Capa = 'foto:' + fid; gravarNota(true); desenharNota(); },
   notaIconeSel: ({ v }) => { E.nota.Icone = v; gravarNota(true); desenharNota(); },
-  notaCapa: () => notaEscolher('Capa da página', Object.entries(CAPAS_NOTA).map(([k, g]) => [k, `<i style="background:${g}"></i><small>${k}</small>`]).concat([['', '<small>Sem capa</small>']]), 'notaCapaSel'),
+  notaCapa: () => { notaEscolher('Capa da página', Object.entries(CAPAS_NOTA).map(([k, g]) => [k, `<i style="background:${g}"></i><small>${k}</small>`]).concat([['', '<small>Sem capa</small>']]), 'notaCapaSel'); $('veu').querySelector('h2').insertAdjacentHTML('afterend', `<button class="btn sec2 capa-foto" data-a="notaCapaFoto">${ic('camera')} Usar uma foto como capa</button>`); },
   notaCapaSel: ({ v }) => { E.nota.Capa = v; gravarNota(true); desenharNota(); },
   notaModelo: ({ v }) => { const [e, c, h] = MODELOS_NOTA[v]; Object.assign(E.nota, { Icone: E.nota.Icone || e, Capa: E.nota.Capa || c, Html: h, Texto: htmlParaTexto(h), Titulo: E.nota.Titulo || v }); gravarNota(true); desenharNota(); },
   notaPastaSel: ({ v }) => { E.nota.Pasta = v === 'Sem pasta' ? '' : v; gravarNota(true); notaMaisOpcoes(); },
@@ -9365,7 +9375,7 @@ const ACOES = {
   instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch (e) {} },
   instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
-  instalarApp: () => perguntarInstalar(true),
+  instalarApp: () => pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Abrindo o Google…';
@@ -12309,7 +12319,7 @@ function paginasNotas() {
   const pastaRec = (p, nv) => { const ch = 'pasta:' + p.n, ab = (E.nAb || {})[ch], subs = ps.filter(x => x.p === p.n && x.n !== p.n), lista = raiz.filter(n => n.Pasta === p.n);
     return `<div class="pg2 pasta" style="--n:${nv}"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(ch)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${ab ? '📂' : '📁'}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(ch)}">${esc(p.n)} <small>${subs.length + lista.length}</small></span><button class="pg2-mais" data-a="pastaMais" data-v="${esc(p.n)}" aria-label="Opções da pasta">${ic('dots')}</button></div>${ab ? subs.map(x => pastaRec(x, nv + 1)).join('') + lista.sort(ord).map(n => linhaPagina(n, nv + 1)).join('') + (subs.length + lista.length ? '' : `<div class="pg2 vz" style="--n:${nv + 1}"><small>Pasta vazia</small></div>`) : ''}`; };
   const ps = pastasNotas(), soltas = raiz.filter(n => !n.Ref && (!n.Pasta || !ps.some(p => p.n === n.Pasta))).sort(ord), lig = raiz.filter(n => n.Ref && !n.Pasta);
-  return `${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${CAPAS_NOTA[n.Capa] || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
+  return `${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${capaNotaBg(n) || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
     ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
     <div class="card pg2-l">${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
@@ -12328,7 +12338,7 @@ function desenharNota(focar) {
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed" style="--nb:${bg};--nt:${tx}">
     <div class="nb-top"><div class="nb-cam">${cam.map(p => `<button data-a="verNota" data-id="${esc(p.ID)}">${p.Icone || '📄'} ${esc(tituloNota(p).slice(0, 18))}</button><span>›</span>`).join('')}<b>${esc((n.Titulo || 'Sem título').slice(0, 24))}</b></div>
       <div class="nb-acs"><button class="ibtn ${n.Fav ? 'on' : ''}" data-a="notaFav" aria-label="Favorito">${ic('star')}</button>${salva ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button>` : ''}<button class="ibtn" data-a="notaMais" aria-label="Mais opções">${ic('dots')}</button><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div></div>
-    ${n.Capa && CAPAS_NOTA[n.Capa] ? `<div class="nb-capa" style="background:${CAPAS_NOTA[n.Capa]}"><button data-a="notaCapa">Trocar capa</button></div>` : ''}
+    ${capaNotaBg(n) ? `<div class="nb-capa" style="background:${capaNotaBg(n)}"><button data-a="notaCapa">Trocar capa</button></div>` : ''}
     <div class="nb-cab ${n.Capa ? 'com-capa' : ''}">${n.Icone ? `<button class="nb-ico" data-a="notaIcone">${n.Icone}</button>` : ''}
       <div class="nb-add">${n.Icone ? '' : `<button data-a="notaIcone">☺ Ícone</button>`}${n.Capa ? '' : `<button data-a="notaCapa">▭ Capa</button>`}</div></div>
     <input id="ntTit" class="nt-tit" placeholder="Sem título" value="${esc(n.Titulo || '')}" autocomplete="off">
@@ -12539,6 +12549,8 @@ function notaMaisOpcoes() {
       ${T('Notas').some(x => x.ID === n.ID) ? `<button class="perigo" data-a="notaApagar">${ic('trash')} Apagar página</button>` : ''}</div></div>
     <div class="acoes"><button class="btn pri" data-a="notaVoltar">Voltar para a página</button></div>`, 'medio');
 }
+const capaNotaBg = n => { const c = String(n && n.Capa || ''); if (CAPAS_NOTA[c]) return CAPAS_NOTA[c];
+  if (c.startsWith('foto:')) { const f = c.slice(5); if (!E.fotos[f]) carregarFotos([f]); return E.fotos[f] ? `center / cover no-repeat url('${E.fotos[f]}')` : 'linear-gradient(120deg,#e7e5e4,#d6d3d1)'; } return ''; };
 function notaEscolher(titulo, itens, acao) {
   abrirVeu(`<h2>${titulo}</h2><div class="emo-g">${itens.map(([v, h]) => `<button data-a="${acao}" data-v="${esc(v)}">${h}</button>`).join('')}</div><div class="acoes"><button class="btn sec2" data-a="notaVoltar">Voltar</button></div>`, 'medio');
 }
@@ -12709,7 +12721,7 @@ function perfilPublico() {
   const vis = cfg('ChatVisivel', 'sim') !== 'não';
   return { nome: meuNome() || 'Eu', nomeCompleto: nome, foto: E.fotoMini || '', codigo: meuCodigo(), visivel: vis, prefixos: vis ? [...pre].slice(0, 60) : [], em: Date.now() };
 }
-function fotoMini() { const f = String(cfg('Foto', '')); if (!f) return Promise.resolve('');
+function fotoMini() { const f = String(cfg('FotoPerfil', '') || cfg('FotoPerfil', '')); if (!f) return Promise.resolve('');
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), k = Math.min(im.width, im.height);
     g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch (e) { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(''); im.src = f; }); }
 async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E.chats.flatMap(c => c.membros || []))].filter(u => u !== eu && !E.perfisChat[u]);
@@ -13593,7 +13605,7 @@ setInterval(tentarAtualizar, 5000);
 try { const v = sessionStorage.getItem('mdd_atualizou'); if (v) { sessionStorage.removeItem('mdd_atualizou'); setTimeout(() => toast('App atualizado ✓'), 1500); } } catch (e) {}
 // ---------- Instalar como aplicativo: pergunta no primeiro acesso ----------
 let pedidoInstalar = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; document.body.classList.add('pode-instalar'); if ($('veu').querySelector('.inst')) perguntarInstalar(true); });
 addEventListener('appinstalled', () => { ls.set('mdd_instalar', 'feito'); toast('Meu Dia instalado ✓'); });
 const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
