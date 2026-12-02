@@ -1946,7 +1946,7 @@
     #cardCal .day.nt .n, #cardCal .day.blank .n { color: #b3aaa2; }
     #cardCal .day.blank:not(.nt) .n { color: var(--tx); }
     #cardCal .day .evs { display: flex; gap: 2px; height: 5px; } #cardCal .day .evs i { width: 5px; height: 5px; border-radius: 50%; }
-    #cardCal .day.sel .n { background: var(--sel); color: var(--sel-tx); font-weight: 800; }
+    #cardCal .day.sel .n, #cardCal .day.blank.sel .n, #cardCal .day.nt.sel .n { background: var(--sel); color: var(--sel-tx); font-weight: 800; }
     #cardCal .day.today .n { background: linear-gradient(135deg, #f59e5b, #e0703c); color: #fff; font-weight: 800; box-shadow: 0 8px 18px -6px rgba(224,112,60,.7); }
     #cardCal .day.today .n::after, #cardCal .day.sel .n::after { display: none; }
     #cardCal .day.fplan .n { box-shadow: inset 0 0 0 1.5px #0d9488; }
@@ -3838,6 +3838,13 @@
   .nb-tb:not(.sem-ref) td:first-child::after { content: counter(nbl); top: 0; bottom: 0; right: calc(100% + 3px); width: 15px; border-radius: 4px; }
   @media (max-width: 400px) { .nb-bar > .nb-ins span { display: none; } .nb-bar > .nb-ins { padding: 0 12px !important; } .nb-bar > button small { font-size: 9.5px; } .nb-g { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); } }
   @media (max-width: 340px) { .nb-cols { grid-template-columns: 1fr; } }
+  /* v123 nota maior */
+  @media (min-width: 700px) { .painel.nb-painel { max-width: min(1040px, 94vw) !important; width: min(1040px, 94vw) !important; max-height: 94vh !important; min-height: min(760px, 94vh); display: flex; flex-direction: column; }
+    .painel.nb-painel > .nb-ed { flex: 1 0 auto; display: flex; flex-direction: column; } .painel.nb-painel > .nb-ed > #ntDoc { flex: 1 0 auto; } .painel.nb-painel > .nb-ed > .nb-bar { margin-top: auto; } }
+  .nb-cab:not(:has(*)) { min-height: 0; margin: 0; }
+  .lg-busca + .nt-vis { margin-top: 12px; } .nt-vis { margin-top: 2px; }
+  @media (min-width: 900px) { #main .lg-busca:has(#ntBusca) { max-width: 560px; } }
+  .nb-tb td.fx.fx-rot { color: inherit; } 
 </style>
 </head>
 <body>
@@ -4049,7 +4056,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '121', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '123', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5021,6 +5028,7 @@ function anotacoesMes(ym) {
   for (let d = 1; d <= diasNoMes(a, m); d++) {
     const k = iso(a, m, d), g = E.dias[k] || {}, fer = feriadoDe(k), cat = (E.porCodigo[g.codigo] || {}).categoria;
     if (g.codigo && naoTrabalha(g.codigo) && !g.titulo) continue; // sábado, domingo, segunda de folga: natural
+    if (cat === 'Férias' && fer && !g.titulo) { itens.push({ k, d, g: {}, fer }); continue; } // feriado dentro das férias: vale o feriado
     if (cat === 'Férias' && !g.titulo && !g.obs) continue; // férias entram numa linha só, abaixo
     if (g.titulo || g.obs || (fer && !g.codigo) || (g.codigo && cat !== 'Presença')) itens.push({ k, d, g, fer });
   }
@@ -5034,7 +5042,7 @@ function anotacoesMes(ym) {
       const obs = i.g.obs && i.g.obs !== i.fer ? String(i.g.obs).trim() : '', obsCurta = !i.g.titulo && obs.length <= 40 && !/\n/.test(obs) ? obs : '';
       const sig = i.g.codigo ? (E.porCodigo[i.g.codigo] || {}).descricao || i.g.codigo : '';
       const tit = i.g.titulo || obsCurta || sig || i.fer || 'Observação';
-      const sub = [maiuscula(SEMANA[paraDate(i.k).getDay()]), i.fer && tit !== i.fer ? i.fer : ''].filter(Boolean).map(esc).join(' · ');
+      const sub = [maiuscula(SEMANA[paraDate(i.k).getDay()]), i.fer && tit !== i.fer ? i.fer : !i.g.codigo && i.fer ? 'Feriado' : ''].filter(Boolean).map(esc).join(' · ');
       return `<div class="anot" data-a="abrirDia" data-d="${i.k}"><span class="dnum" style="background:${b};color:${t}">${i.d}</span>
       <div class="t"><b>${esc(tit)}</b><small>${sub}${obs && !obsCurta ? ' · ' + ic('text') : ''}</small></div></div>`; }).join('') || (aberto ? '<div class="vazio">Nada neste mês.</div>' : '')}</div>`;
 }
@@ -7333,7 +7341,7 @@ function resultadosNotas() {
 }
 function telaNotas() {
   const ps = pastasNotas(), ns = T('Notas'), cont = p => ns.filter(n => n.Pasta === p).length;
-  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="Procurar">${ic('search')}</button>`)}
+  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
   ${(E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas</b></div>
@@ -7415,7 +7423,7 @@ function desenharNotaV59(focar) {
   abrirVeu(`<div class="nt-ed" style="--nb:${bg};--nt:${tx}">
     <div class="nt-tb"><button class="ibtn ${n.Fixa ? 'on' : ''}" data-a="notaFixar" aria-label="Fixar">${ic('pinf')}</button>${T('Notas').some(x => x.ID === n.ID) ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button><button class="ibtn" data-a="notaApagar" aria-label="Apagar">${ic('trash')}</button>` : ''}</div>
     <input id="ntTit" class="nt-tit" placeholder="Título" value="${esc(n.Titulo || '')}" autocomplete="off">
-    <div class="nt-meta" id="ntMeta">${esc(metaNota(n))}</div>
+    <div class="nt-meta" id="ntMeta" hidden></div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar item">${ic('x')}</button></li>`).join('')}
       <li class="add"><button data-a="notaItem">${ic('plus')} Adicionar item</button></li></ul>` : ''}
     <textarea id="ntTxt" class="nt-txt" placeholder="${itensNota(n).length ? 'Observações' : 'Escreva aqui…'}">${esc(n.Texto || '')}</textarea>
@@ -12530,16 +12538,15 @@ function desenharNota(focar) {
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed" style="--nb:${bg};--nt:${tx}">
     <div class="nb-top"><div class="nb-cam">${cam.map(p => `<button data-a="verNota" data-id="${esc(p.ID)}">${p.Icone || '📄'} ${esc(tituloNota(p).slice(0, 18))}</button><span>›</span>`).join('')}<b>${esc((n.Titulo || 'Sem título').slice(0, 24))}</b></div>
       <div class="nb-acs"><button class="ibtn ${n.Fav ? 'on' : ''}" data-a="notaFav" aria-label="Favorito">${ic('star')}</button>${salva ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button>` : ''}<button class="ibtn" data-a="notaMais" aria-label="Mais opções">${ic('dots')}</button><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div></div>
-    ${capaNotaBg(n) ? `<div class="nb-capa" style="background:${capaNotaBg(n)}"><button data-a="notaCapa">Trocar capa</button></div>` : ''}
+    ${capaNotaBg(n) ? `<div class="nb-capa" style="background:${capaNotaBg(n)}"></div>` : ''}
     <div class="nb-cab ${n.Capa ? 'com-capa' : ''}">${n.Icone ? `<button class="nb-ico" data-a="notaIcone">${n.Icone}</button>` : ''}
-      <div class="nb-add">${n.Icone ? '' : `<button data-a="notaIcone">☺ Ícone</button>`}${n.Capa ? '' : `<button data-a="notaCapa">▭ Capa</button>`}</div></div>
+</div>
     <input id="ntTit" class="nt-tit" placeholder="Sem título" value="${esc(n.Titulo || '')}" autocomplete="off">
-    <div class="nt-meta" id="ntMeta">${esc(metaNota(n))}</div>
+    <div class="nt-meta" id="ntMeta" hidden></div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar">${ic('x')}</button></li>`).join('')}
       <li class="add"><button data-a="notaItem">${ic('plus')} Adicionar item</button></li></ul>` : ''}
     <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva aqui… As ferramentas ficam na barra embaixo.">${docNota(n)}</div>
     ${vazio ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
-    ${salva ? `<div class="nb-subs"><small>Páginas dentro desta</small>${fs.map(f => `<button class="nb-sub" data-a="verNota" data-id="${esc(f.ID)}">${iconeNota(f)} ${esc(tituloNota(f))}</button>`).join('')}<button class="nb-sub nv" data-a="pgSub" data-id="${esc(n.ID)}">${ic('plus')} Nova página aqui</button></div>` : ''}
     <div class="nb-bar" id="nbBar"><button class="nb-ins" data-a="nbBarra" aria-label="Inserir">${ic('plus')}<span>Inserir</span></button><i class="nb-sep"></i>
       <button data-a="nbPainel" data-v="texto" title="Texto"><span class="nb-gl">Aa</span><small>Texto</small></button><button data-a="nbPainel" data-v="cor" title="Cores"><span class="nb-gl nb-glc">A</span><small>Cores</small></button>
       <button data-a="nbPainel" data-v="par" title="Parágrafo">${ic('alL')}<small>Parágrafo</small></button><button class="nb-btab" data-a="nbPainel" data-v="tab" title="Tabela">${ic('tbl')}<small>Tabela<em id="nbCel"></em></small></button>
@@ -12770,13 +12777,14 @@ const FX = {
 Object.assign(FX, { SUM: FX.SOMA, AVERAGE: FX.MEDIA, COUNT: FX.CONT, COUNTA: FX['CONT.VALORES'], COUNTIF: FX['CONT.SE'], SUMIF: FX.SOMASE, AVERAGEIF: FX.MEDIASE, IF: FX.SE, AND: FX.E, OR: FX.OU, NOT: FX.NAO,
   ROUND: FX.ARRED, ROUNDUP: FX['ARREDONDAR.PARA.CIMA'], ROUNDDOWN: FX['ARREDONDAR.PARA.BAIXO'], SQRT: FX.RAIZ, POWER: FX.POTENCIA, MEDIAN: FX.MEDIANA, STDEV: FX.DESVPAD, LARGE: FX.MAIOR, SMALL: FX.MENOR,
   PRODUCT: FX.PRODUTO, CONCAT: FX.CONCATENAR, UPPER: FX.MAIUSCULA, LOWER: FX.MINUSCULA, LEN: FX['NUM.CARACT'], TODAY: FX.HOJE, CONTAR: FX.CONT, MED: FX.MEDIA });
-function calcFormula(fx, tb) {
+function calcFormula(fx, tb, eu) {
   const s = String(fx).replace(/^=/, ''), T = []; let p = 0, m;
   while (p < s.length) { const r = s.slice(p);
     if ((m = r.match(/^\s+/))) { p += m[0].length; continue; }
     if ((m = r.match(/^\d+(?:[.,]\d+)?/))) T.push(['n', parseFloat(m[0].replace(',', '.'))]);
     else if ((m = r.match(/^"((?:[^"]|"")*)"/))) T.push(['s', m[1].replace(/""/g, '"')]);
     else if ((m = r.match(/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.]*(?=\s*\()/))) T.push(['f', semAcento(m[0]).toUpperCase()]);
+    else if ((m = r.match(/^\$?([A-Za-z]):\$?([A-Za-z])(?![A-Za-z0-9(])/))) T.push(['r', m[1].toUpperCase().charCodeAt(0) - 65, 1, m[2].toUpperCase().charCodeAt(0) - 65, tb.rows.length, 'col']);
     else if ((m = r.match(/^\$?([A-Za-z])\$?(\d+)(?::\$?([A-Za-z])\$?(\d+))?(?![A-Za-z0-9])/))) T.push(['r', m[1].toUpperCase().charCodeAt(0) - 65, +m[2], m[3] ? m[3].toUpperCase().charCodeAt(0) - 65 : null, m[4] ? +m[4] : null]);
     else if ((m = r.match(/^[A-Za-zÀ-ÿ]+/))) { const w = semAcento(m[0]); if (w === 'verdadeiro' || w === 'true') T.push(['n', true]); else if (w === 'falso' || w === 'false') T.push(['n', false]); else throw '#NOME?'; }
     else if ((m = r.match(/^(<=|>=|<>|[-+*/^&=<>();,%])/))) T.push(['o', m[0]]);
@@ -12799,7 +12807,7 @@ function calcFormula(fx, tb) {
   const prim = () => { const t = T[q++]; if (!t) throw '#ERRO';
     if (t[0] === 'n' || t[0] === 's') return t[1];
     if (t[0] === 'r') { if (t[3] === null) return val(cel(t[1], t[2])); const out = [];
-      for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); if (x) out.push(val(x)); } return out; }
+      for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); if (x && x !== eu && !(t[5] && x.dataset.fx)) out.push(val(x)); } return out; }
     if (t[0] === 'f') { if (!op('(')) throw '#ERRO'; const args = [];
       if (!op(')')) { do { args.push(ve(';') || ve(',') || ve(')') ? '' : cmp()); } while (op(';') || op(',')); if (!op(')')) throw '#ERRO'; }
       const f = FX[t[1]]; if (!f) throw '#NOME?'; return f(args); }
@@ -12811,11 +12819,14 @@ function calcFormula(fx, tb) {
 const fmtFx = v => { const r = Math.round(v * 100) / 100; return r.toLocaleString('pt-BR', Number.isInteger(r) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 function calcTabelas(raiz) {
   const ed = tdAtual();
-  (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td !== ed && /^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); } });
+  (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td === ed) return;
+    if (/^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); return; }
+    const m = t.match(/^([^=]*\S)\s+(=\S.*)$/); if (m) { try { calcFormula(m[2], td.closest('table'), td); td.dataset.fx = t; td.classList.add('fx', 'fx-rot'); } catch (e) {} } }); // gambiarra: "Valor =SOMA(B:B)" 
   (raiz || document).querySelectorAll('table.nb-tb').forEach(tb => { for (let k = 0; k < 3; k++) tb.querySelectorAll('td[data-fx]').forEach(td => {
-    let v, erro = ''; try { v = calcFormula(td.dataset.fx, tb); } catch (e) { erro = typeof e === 'string' ? e : '#ERRO'; }
+    const rot = td.dataset.fx.match(/^([^=]*\S)\s+(=\S.*)$/), fxs = rot && !td.dataset.fx.startsWith('=') ? rot[2] : td.dataset.fx, pre = rot && !td.dataset.fx.startsWith('=') ? rot[1] + ' ' : '';
+    let v, erro = ''; try { v = calcFormula(fxs, tb, td); } catch (e) { erro = typeof e === 'string' ? e : '#ERRO'; }
     td.dataset.val = erro ? '' : typeof v === 'boolean' ? (v ? 'VERDADEIRO' : 'FALSO') : String(v); td.classList.toggle('fx-erro', !!erro);
-    if (td !== ed) td.textContent = erro || (typeof v === 'number' ? fmtFx(v) : td.dataset.val); }); });
+    if (td !== ed) td.textContent = pre + (erro || (typeof v === 'number' ? fmtFx(v) : td.dataset.val)); }); });
 }
 
 // ---------- Painéis da barra ----------
@@ -12950,7 +12961,7 @@ function nbF(k) {
 
 function sairCelula(td) {
   if (!td || !td.isConnected) return; const t = td.textContent.trim();
-  if (t.startsWith('=') && t.length > 1) { td.dataset.fx = t; td.classList.add('fx'); } else if (td.dataset.fx && t !== td.dataset.fx) { delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro'); }
+  if (t.startsWith('=') && t.length > 1) { td.dataset.fx = t; td.classList.add('fx'); } else if (td.dataset.fx && t !== td.dataset.fx) { delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro', 'fx-rot'); }
   calcTabelas($('ntDoc')); salvarDoc();
 }
 function entrarCelula(td) { if (td && td.dataset.fx) { td.textContent = td.dataset.fx; caretEm(td); } const i = $('nbCel'); if (i) i.textContent = td ? nomeCelula(td) + (td.dataset.fx ? ' · fórmula' : '') : ''; }
@@ -12974,6 +12985,8 @@ function notaMaisOpcoes() {
   abrirVeu(`<h2>${esc(tituloNota(n))}</h2><div class="nb-op"><small>Cor do fundo</small><div class="nt-bar" style="position:static;border:0;padding:0">${cores}</div>
     <small>Pasta</small><div class="chips">${['Sem pasta'].concat(ps.map(p => p.n)).map(p => `<button class="chip ${(n.Pasta || 'Sem pasta') === p ? 'on' : ''}" data-a="notaPastaSel" data-v="${esc(p)}">${esc(caminhoPasta(p))}</button>`).join('')}<button class="chip" data-a="novaPasta">+ pasta</button></div>
     <div class="nb-ops">
+      <button data-a="notaCapa">${ic('camera')} ${n.Capa ? 'Trocar a capa' : 'Colocar capa'}</button>
+      <button data-a="notaIcone">${ic('smile')} ${n.Icone ? 'Trocar o ícone' : 'Colocar ícone'}</button>
       <button data-a="notaFixar">${ic('pinf')} ${n.Fixa ? 'Desafixar do mural' : 'Fixar no mural'}</button>
       <button data-a="notaLista">${ic('list')} ${itensNota(n).length ? 'Tirar a lista simples' : 'Lista simples no topo'}</button>
       <button data-a="notaMover">${ic('folder')} Mover para dentro de outra página</button>
