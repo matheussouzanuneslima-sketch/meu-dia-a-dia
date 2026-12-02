@@ -1,6 +1,6 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v101';
+const VERSAO = 'mdd-v103';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
@@ -16,7 +16,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET') return; // chamadas à planilha (POST) vão direto para a internet
+  if (req.method !== 'GET') return;
+  if (url.searchParams.has('checar')) return; // o app conferindo se há versão nova: vai direto à internet // chamadas à planilha (POST) vão direto para a internet
   const fonte = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/')); // fonte e o Firebase: guardados para abrir sem internet
   if (url.origin !== location.origin && !fonte) {
     if (req.destination !== 'image' || !/^https:/.test(req.url)) return;

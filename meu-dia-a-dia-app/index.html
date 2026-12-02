@@ -3739,6 +3739,21 @@
   @media (max-width: 599px) { .painel.fx-painel h2.fx-tit { font-size: clamp(18px, 5.4vw, 23px) !important; } }
   @media (max-width: 420px) { .fx-acoes { flex-wrap: nowrap; } .fx-b1 { flex: 1 1 auto; min-width: 0; padding: 0 10px; white-space: nowrap; overflow: hidden; } .fx-b2 { padding: 0 10px; flex: none; } .fx-b3 { flex: none; } }
   @media (max-width: 420px) { .ops-ag { flex-wrap: wrap !important; overflow: visible !important; } .ops-ag button { flex: 1 1 auto; justify-content: center; } }
+  /* brilho dos botões pequenos: sombra curta, que não fica "cortada" num quadrado */
+  .chip.on, body.tp-on .chip.on, .chips button.on, .sem2 button.on, .nt-vis button.on, .xz-op button.on, .ops-ag button:first-child, body.tp-on .ops-ag button:first-child {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px -2px color-mix(in srgb, var(--pri) 55%, transparent) !important; }
+  .chips, .fm-filtros, .sem2 { overflow: visible !important; }
+  @media (max-width: 420px) { .fm-filtros { overflow: hidden !important; padding: 2px 2px 6px; margin: -2px -2px -6px; } }
+  /* Agenda: o resumo fica separado do calendário e com cor */
+  .card.ag-um { margin-bottom: 14px !important; border: 0 !important;
+    background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--pri) 16%, transparent), transparent 55%), radial-gradient(100% 120% at 100% 100%, color-mix(in srgb, #16a34a 14%, transparent), transparent 55%), color-mix(in srgb, var(--pri) 5%, var(--card)) !important; }
+  .card.ag-um .ag-res > div { border-right-color: color-mix(in srgb, var(--tx) 12%, transparent) !important; }
+  .card.ag-um .ag-res b { font-size: 22px; letter-spacing: -.3px; } .card.ag-um .ag-res small { font-weight: 700; }
+  .card.ag-um .bar3 { background: color-mix(in srgb, var(--tx) 9%, transparent) !important; }
+  .inst { text-align: center; display: grid; justify-items: center; gap: 6px; } .inst-ic { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 14px 30px -14px rgba(0,0,0,.45); margin: 6px 0 4px; }
+  .inst p { margin: 0; color: var(--sub); font-size: 14.5px; max-width: 380px; } .inst .acoes { width: 100%; margin-top: 10px; }
+  .inst-passos { text-align: left; margin: 6px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; } .inst-sh { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, #0a84ff 15%, var(--card)); color: #0a84ff; font-size: 13px; }
+  .versao { display: none !important; }
 </style>
 </head>
 <body>
@@ -3948,7 +3963,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '106', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '108', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3974,7 +3989,7 @@ function cardAtualizacoes() {
     ${ponteVelha() ? `<div class="aviso o" style="margin-top:10px">A ponte da planilha está desatualizada: buscar imagens na internet e outras novidades não funcionam até você colar o código novo e fazer “Nova versão”.</div>` : ''}
     <div class="botoes"><button class="btnp" data-a="procurarAtualizacao">${ic('refresh')} Procurar atualização</button>
       ${modoFirebase() ? '' : `<a class="btns" href="${PAGINA_CODIGO}" target="_blank" rel="noopener">${ic('text')} ${ponteVelha() ? 'Atualizar a ponte' : 'Código da ponte'}</a>`}
-      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button><button class="btns" data-a="privacidade">${ic('lock')} Privacidade</button></div>
+      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button><button class="btns" data-a="instalarApp">${ic('down')} Instalar app</button><button class="btns" data-a="privacidade">${ic('lock')} Privacidade</button></div>
     <p class="nota" style="margin-top:8px">${modoFirebase() ? 'Quem você convidar entra com a própria conta Google: cada um vê só os seus dados.' : 'Quem você convidar cria a própria planilha: cada um vê só os seus dados.'}</p></div>`;
 }
 function cardContaFb() {
@@ -4517,6 +4532,7 @@ function pedirFechar() {
   vibrar(10);
 }
 function fecharVeu(trocandoTela) {
+  if (E.temNova) setTimeout(tentarAtualizar, 600);
   if (E.chatAberto && E.chatParar) { E.chatParar(); E.chatParar = null; E.chatAberto = null; E.chatRolou = false; if (E.grav) pararAudio(false); if (audioChat) { audioChat.a.pause(); audioChat = null; } if (E.tela === 'conversas') setTimeout(render, 0); }
   if (E.corPrevia) { E.corPrevia = false; setTimeout(aplicarCor, 0); }
   if (E.nota) { gravarNota(true); E.nota = null; const v = E.notaVolta; E.notaVolta = null; if (v && trocandoTela !== true) setTimeout(v, 380); }
@@ -9346,6 +9362,10 @@ const ACOES = {
   texto: () => abrirTamanho(),
   olho: () => { E.ocultar = !E.ocultar; ls.set('mdd_ocultar', E.ocultar); vibrar(); render(); },
   atualizarVersao: () => location.reload(),
+  instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch (e) {} },
+  instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
+  instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
+  instalarApp: () => perguntarInstalar(true),
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Abrindo o Google…';
@@ -13552,12 +13572,44 @@ if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'nova-versao') avisarVersaoNova(); });
 }
-function avisarVersaoNova() {
-  if (document.querySelector('.versao')) return;
-  const d = document.createElement('div');
-  d.className = 'versao'; d.innerHTML = 'Nova versão do app disponível <button data-a="atualizarVersao">Atualizar</button>';
-  document.body.appendChild(d);
+// ---------- Atualiza sozinho: quando sai versão nova, troca na hora certa (nunca no meio de algo) ----------
+function avisarVersaoNova() { E.temNova = true; tentarAtualizar(); }
+const ocupado = () => $('veu').classList.contains('aberto') || E.sujo || (document.activeElement && (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable));
+function tentarAtualizar() {
+  if (!E.temNova) return;
+  if (document.hidden || !ocupado()) { try { sessionStorage.setItem('mdd_atualizou', APP_VERSAO); } catch (e) {} location.reload(); }
 }
+async function checarVersao() {
+  if (!/^https:|^http:\/\/localhost/.test(location.href) || !navigator.onLine || document.hidden) return;
+  try { const r = await fetch('index.html?checar=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const txt = await r.text(), m = txt.match(/APP_VERSAO = '(\d+)'/);
+    if (!m || +m[1] <= +APP_VERSAO) return;
+    const nomes = (await caches.keys()).filter(n => /^mdd-v/.test(n)); for (const n of nomes) { const c = await caches.open(n); const resp = () => new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); await c.put('index.html', resp()); await c.put('./', resp()); }
+    try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) reg.update(); } catch (e) {}
+    avisarVersaoNova(); } catch (e) {}
+}
+setInterval(checarVersao, 15 * 60 * 1000); setTimeout(checarVersao, 20000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) tentarAtualizar(); else checarVersao(); });
+setInterval(tentarAtualizar, 5000);
+try { const v = sessionStorage.getItem('mdd_atualizou'); if (v) { sessionStorage.removeItem('mdd_atualizou'); setTimeout(() => toast('App atualizado ✓'), 1500); } } catch (e) {}
+// ---------- Instalar como aplicativo: pergunta no primeiro acesso ----------
+let pedidoInstalar = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; });
+addEventListener('appinstalled', () => { ls.set('mdd_instalar', 'feito'); toast('Meu Dia instalado ✓'); });
+const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function perguntarInstalar(forcar) {
+  if (instalado()) return forcar && toast('O app já está instalado ✓');
+  const st = ls.get('mdd_instalar'); if (!forcar && (st === 'feito' || (st && st.ate && Date.now() < st.ate))) return;
+  if (!forcar && $('veu').classList.contains('aberto')) return setTimeout(() => perguntarInstalar(), 20000);
+  const ios = ehIphone(), pode = !!pedidoInstalar;
+  if (!forcar && !ios && !pode) return;
+  abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
+    <p>Ele vira um aplicativo no seu ${ios ? 'iPhone' : innerWidth < 900 ? 'celular' : 'computador'}: abre direto da tela inicial, em tela cheia, mais rápido e funciona sem internet.</p>
+    ${ios ? `<ol class="inst-passos"><li>Toque em <b>Compartilhar</b> <span class="inst-sh">⬆︎</span> na barra do Safari</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>`
+      : pode ? '' : `<p class="nota">No menu do navegador (⋮), escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>`}
+    <div class="acoes"><button class="btn sec2" data-a="instAgoraNao">Agora não</button>${!ios && pode ? `<button class="btn pri" data-a="instSim">${ic('down')} Instalar</button>` : `<button class="btn pri" data-a="instEntendi">Entendi</button>`}</div></div>`, 'medio');
+}
+setTimeout(() => { if (E.codigos && E.codigos.length !== undefined) perguntarInstalar(); }, 9000);
 </script>
 </body>
 </html>
