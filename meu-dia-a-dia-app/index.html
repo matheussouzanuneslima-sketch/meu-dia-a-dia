@@ -3768,6 +3768,31 @@
     background: var(--pri, #c2410c) !important; box-shadow: none !important; }
   body.tp-on #cardCal .day.today .n { background: var(--t-pri) !important; }
   #cardCal .day.today.sel .n { background: rgba(255,255,255,.24) !important; }
+  /* Anotações: começar rápido com modelos */
+  .mod-r { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; } .mod-r button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 14px; padding: 10px 14px; font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .mod-r button span { font-size: 17px; } .mod-r button:first-child { border-style: dashed; }
+  /* barra do editor: botões com nome */
+  .nb-bar { gap: 4px !important; align-items: stretch; } .nb-bar > button { flex: 1 1 0 !important; max-width: 76px !important; height: auto !important; min-height: 46px; display: grid !important; place-items: center; gap: 1px; padding: 5px 2px !important; }
+  .nb-bar > button small { font-size: 10.5px; font-weight: 700; opacity: .75; } .nb-bar > button svg { width: 18px; height: 18px; } .nb-gl { font-size: 17px; line-height: 1; font-weight: 800; }
+  .nb-bar > .nb-ins { flex: 0 0 auto !important; max-width: none !important; grid-auto-flow: column; gap: 6px; padding: 0 14px !important; border-radius: 14px !important; background: var(--nt) !important; color: var(--nb) !important; font-weight: 800; }
+  .nb-ins span { font-size: 14px; } .nb-sep { width: 1px; background: color-mix(in srgb, var(--nt) 15%, transparent); margin: 6px 2px; flex: none; }
+  .nb-bar.na-tab > button { display: none !important; } .nb-bar.na-tab .nb-ins { display: grid !important; }
+  .nb-menu.grade { left: 50%; top: auto !important; bottom: 90px; width: min(520px, calc(100vw - 24px)); max-height: 60vh; padding: 12px; }
+  .nb-menu.grade > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .nb-menu.grade button { display: grid !important; justify-items: center; text-align: center; gap: 6px; padding: 12px 6px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
+  .nb-menu.grade button span { width: 40px !important; height: 40px !important; font-size: 18px !important; } .nb-menu.grade button b { font-size: 12.5px; }
+  .nb-mt { display: block; font-size: 14px; margin: 2px 4px 10px; } .nb-dica { display: block; text-align: center; color: var(--mut); font-size: 11.5px; margin-top: 10px; }
+  .pg2-vz { margin: 2px 4px 10px; } .card.pg2-l[hidden] { display: none !important; }
+  /* folga no estilo das férias */
+  .fg-alvo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 6px; } .fg-alvo.um { grid-template-columns: 1fr; }
+  .fg-alvo button { text-align: left; border: 1.5px solid var(--line); background: var(--card); color: var(--tx); border-radius: 16px; padding: 10px 12px; font: inherit; display: grid; gap: 2px; }
+  .fg-alvo button small { font-size: 11px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: .4px; } .fg-alvo button b { font-size: 14px; }
+  .fg-alvo button.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 7%, var(--card)); } .fg-alvo .trabalhada small::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px dashed var(--pri); margin-right: 5px; vertical-align: -1px; }
+  .fg-alvo .folga small::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--pri); margin-right: 5px; vertical-align: -1px; }
+  #fgCal .fc-g button.fg-tr span { outline: 2px dashed var(--pri); outline-offset: -2px; border-radius: 10px; }
+  #fgCalc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #fgCalc > div small { display: block; font-size: 11px; color: var(--sub); font-weight: 700; } #fgCalc > div b { font-size: 14.5px; } #fgCalc > .nota { grid-column: 1 / -1; }
+  .fg-ch { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; font-weight: 700; font-size: 14px; } .fg-ch input { width: 20px; height: 20px; accent-color: var(--pri); }
+  .fg-rh { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 4px; border: 1px dashed var(--line); background: none; color: var(--tx); border-radius: 14px; padding: 11px; font: inherit; font-weight: 700; } .fg-rh svg { width: 17px; height: 17px; }
 </style>
 </head>
 <body>
@@ -3979,7 +4004,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '113', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '115', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5576,9 +5601,51 @@ function abrirEmailFolga(o, voltar) {
     <div class="acoes"><button class="btn sec2" data-a="voltarEmail">Voltar</button><button class="btn pri" data-a="copiarEmail">Copiar texto</button></div>`);
 }
 
+// Folga no estilo das férias: toque no calendário para marcar o dia trabalhado e o dia da folga
+const TIPOS_FOLGA = [['FOLGA COMPENSATÓRIA', 'Compensatória'], ['BANCO DE HORAS', 'Banco de horas'], ['DAY OFF', 'Day off']];
 function abrirFolga(id, valoresTemp) {
   const f = E.folgas.find(x => x.id === id);
-  abrirForm({
+  E.fg = Object.assign({ tipo: 'FOLGA COMPENSATÓRIA', trabalhada: '', folga: '', email: false, chamado: '', anotacoes: '' }, f ? Object.assign({}, f) : {}, valoresTemp || {});
+  E.fgId = id; E.fgAlvo = E.fg.tipo === 'FOLGA COMPENSATÓRIA' && !E.fg.trabalhada ? 'trabalhada' : 'folga';
+  E.fgMes = String(E.fg.folga || E.fg.trabalhada || hojeIso()).slice(0, 7);
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${f ? 'Editar folga' : 'Nova folga'}</b><button class="ibtn escuro" data-a="fgSalvar" aria-label="Salvar">${ic('check')}</button></div>
+    <label class="cp-l">Tipo</label><div class="cp-ops" id="fgTipo"></div>
+    <div class="fg-alvo" id="fgAlvo"></div>
+    <div class="fer-cal" id="fgCal" data-desliza="fgMes"></div>
+    <div class="fer-calc" id="fgCalc"></div>
+    <label class="fg-ch"><input type="checkbox" id="fgEmail" ${E.fg.email ? 'checked' : ''}> <span>Tem e-mail ou chamado</span></label>
+    <input class="cp-in" id="fgCham" value="${esc(E.fg.chamado || '')}" placeholder="Nº do chamado (ex.: HRREQ…)" ${E.fg.email ? '' : 'hidden'} autocomplete="off">
+    <label class="cp-l" for="fgObs">Anotações</label><textarea class="cp-in" id="fgObs" placeholder="Opcional">${esc(E.fg.anotacoes || '')}</textarea>
+    <button class="fg-rh" data-a="fgEmailRH">${ic('mail')} Escrever e-mail para o RH</button>
+    <button class="cp-salvar" data-a="fgSalvar">Salvar folga</button>
+    ${f ? '<button class="cp-excluir" data-a="fgExcluir">Excluir</button>' : ''}`);
+  $('fgEmail').addEventListener('change', e => { $('fgCham').hidden = !e.target.checked; if (e.target.checked) $('fgCham').focus(); });
+  pintarFolga();
+}
+function lerFolgaTela() { const g = E.fg; if ($('fgEmail')) { g.email = $('fgEmail').checked; g.chamado = $('fgCham').value.trim(); g.anotacoes = $('fgObs').value; } return g; }
+function pintarFolga() {
+  const g = E.fg, comp = g.tipo === 'FOLGA COMPENSATÓRIA', hoje = hojeIso();
+  if (!comp && E.fgAlvo === 'trabalhada') E.fgAlvo = 'folga';
+  $('fgTipo').innerHTML = TIPOS_FOLGA.map(([v, l]) => `<button class="${g.tipo === v ? 'on' : ''}" data-a="fgTipo" data-v="${v}">${l}</button>`).join('');
+  const caixa = (k, rot, v) => `<button class="${E.fgAlvo === k ? 'on' : ''} ${k}" data-a="fgAlvo" data-v="${k}"><small>${rot}</small><b>${v ? `${semCurta(v)}, ${fmtCurto(v)}` : 'Toque no calendário'}</b></button>`;
+  $('fgAlvo').innerHTML = (comp ? caixa('trabalhada', 'Dia trabalhado', g.trabalhada) : '') + caixa('folga', 'Dia da folga', g.folga);
+  $('fgAlvo').classList.toggle('um', !comp);
+  const ym = E.fgMes, [a, m] = ym.split('-').map(Number);
+  let h = `<div class="mhead"><b>${nomeMes(ym)}</b><div class="arrows arrows-sw"><button data-a="fgMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="fgMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
+    <div class="fc-g">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('')}`;
+  for (let i = 0, pri = new Date(a, m - 1, 1).getDay(); i < pri; i++) h += '<span></span>';
+  for (let d = 1; d <= diasNoMes(a, m); d++) { const k = iso(a, m, d);
+    h += `<button type="button" class="${[k === g.folga ? 'r ini fim' : '', k === g.trabalhada && comp ? 'fg-tr' : '', k === hoje ? 'hj' : '', ehFeriado(k) ? 'fer' : ''].filter(Boolean).join(' ')}" data-a="fgDia" data-d="${k}"><span>${d}</span></button>`; }
+  $('fgCal').innerHTML = h + '</div>';
+  let calc = '';
+  if (comp && g.trabalhada) { const lim = somaDias(g.trabalhada, E.prazoFolga || 60), falta = difDias(hoje, lim);
+    calc = `<div><small>Prazo para tirar</small><b>até ${fmt(lim)}</b></div><div><small>${g.folga ? 'Folga marcada' : falta >= 0 ? 'Faltam' : 'Venceu há'}</small><b>${g.folga ? (g.folga > lim ? '⚠️ depois do prazo' : '✓ dentro do prazo') : plural(Math.abs(falta), 'dia', 'dias')}</b></div>`; }
+  else if (g.folga) { const df = difDias(hoje, g.folga); calc = `<div><small>Folga</small><b>${semCurta(g.folga)}, ${fmt(g.folga)}</b></div><div><small>${df >= 0 ? 'Faltam' : 'Foi há'}</small><b>${df === 0 ? 'hoje' : plural(Math.abs(df), 'dia', 'dias')}</b></div>`; }
+  $('fgCalc').innerHTML = calc || `<span class="nota">${comp ? 'Toque no dia que você trabalhou e depois no dia da folga.' : 'Toque no dia da folga.'}</span>`;
+}
+function confFolga(id, valoresTemp) {
+  const f = E.folgas.find(x => x.id === id);
+  return ({
     titulo: f ? 'Editar folga' : 'Nova folga',
     campos: [
       { k: 'tipo', l: 'Tipo da folga', t: 'sel', op: ['FOLGA COMPENSATÓRIA', 'BANCO DE HORAS', 'DAY OFF'] },
@@ -9015,6 +9082,13 @@ const ACOES = {
   },
   ferSt: ({ v }) => { E.sujo = true; E.fer.Status = v; pintarFerias(); },
   ferSalvar: () => salvarFerias(),
+  fgTipo: ({ v }) => { lerFolgaTela(); E.fg.tipo = v; pintarFolga(); },
+  fgAlvo: ({ v }) => { E.fgAlvo = v; pintarFolga(); },
+  fgDia: ({ d }) => { lerFolgaTela(); E.fg[E.fgAlvo] = E.fg[E.fgAlvo] === d ? '' : d; vibrar(8); if (E.fgAlvo === 'trabalhada' && E.fg.trabalhada && !E.fg.folga) E.fgAlvo = 'folga'; pintarFolga(); },
+  fgMes: ({ n }) => { E.fgMes = somaMes(E.fgMes, +n); pintarFolga(); },
+  fgSalvar: () => { const o = Object.assign({}, lerFolgaTela()); confFolga(E.fgId).salvar(o); },
+  fgExcluir: () => { const c = confFolga(E.fgId); if (c.excluir) c.excluir(); },
+  fgEmailRH: () => { const o = Object.assign({}, lerFolgaTela()), id = E.fgId; abrirEmailFolga(o, () => abrirFolga(id, o)); },
   feriasDoCal: ({ d, n }) => abrirFerias(null, { Inicio: d, Dias: +n, Status: 'Agendada' }),
   feriasMais: () => { E.feriasMais = !E.feriasMais; render(); },
   ferExcluir: async () => { const f = E.ferAntes; fecharVeu(); if (f.Status === 'Agendada') await marcarFerias(f, false); excluirItem('Ferias', f.ID, 'Férias excluídas'); },
@@ -9119,6 +9193,7 @@ const ACOES = {
   notaIconeSel: ({ v }) => { E.nota.Icone = v; gravarNota(true); desenharNota(); },
   notaCapa: () => { notaEscolher('Capa da página', Object.entries(CAPAS_NOTA).map(([k, g]) => [k, `<i style="background:${g}"></i><small>${k}</small>`]).concat([['', '<small>Sem capa</small>']]), 'notaCapaSel'); $('veu').querySelector('h2').insertAdjacentHTML('afterend', `<button class="btn sec2 capa-foto" data-a="notaCapaFoto">${ic('camera')} Usar uma foto como capa</button>`); },
   notaCapaSel: ({ v }) => { E.nota.Capa = v; gravarNota(true); desenharNota(); },
+  notaNovaModelo: ({ v }) => { abrirNota(null); ACOES.notaModelo({ v }); setTimeout(() => { const t = $('ntTit'); if (t) { t.focus(); t.select(); } }, 300); },
   notaModelo: ({ v }) => { const [e, c, h] = MODELOS_NOTA[v]; Object.assign(E.nota, { Icone: E.nota.Icone || e, Capa: E.nota.Capa || c, Html: h, Texto: htmlParaTexto(h), Titulo: E.nota.Titulo || v }); gravarNota(true); desenharNota(); },
   notaPastaSel: ({ v }) => { E.nota.Pasta = v === 'Sem pasta' ? '' : v; gravarNota(true); notaMaisOpcoes(); },
   notaMover: () => { const n = E.nota, proibidos = new Set([n.ID]); let mudou = true; while (mudou) { mudou = false; T('Notas').forEach(x => { if (x.Pai && proibidos.has(x.Pai) && !proibidos.has(x.ID)) { proibidos.add(x.ID); mudou = true; } }); }
@@ -9127,7 +9202,7 @@ const ACOES = {
   notaDuplicar: () => { gravarNota(true); const c = Object.assign({}, E.nota, { ID: uid(), Titulo: (E.nota.Titulo || 'Página') + ' (cópia)', Atualizado: agoraIso() }); salvarItem('Notas', c, 'Duplicada ✓'); abrirNota(c.ID); },
   nbCmd: ({ v }) => { const d = $('ntDoc'); if (!d) return; d.focus(); const s = getSelection(); if (E.nbUlt && (!s.rangeCount || !d.contains(s.anchorNode))) { s.removeAllRanges(); s.addRange(E.nbUlt); } document.execCommand(v === 'b' ? 'bold' : 'italic'); salvarDoc(); },
   nbBloco: ({ v }) => inserirBloco(v),
-  nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden) return fecharMenuNb(); E.nbSel = 0; abrirMenuNb(''); },
+  nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden) return fecharMenuNb(); E.nbSel = 0; E.nbGrade = true; abrirMenuNb(''); },
   nbTab: ({ v }) => nbTabela(v),
   nbFxAjuda: () => { const m = $('nbMenu'); if (!m) return; m.innerHTML = `<div class="fx-aj"><b>Fórmulas nas tabelas</b><p>Comece a célula com <code>=</code>. As colunas são letras (A, B, C…) e as linhas são números (1, 2, 3…).</p>
     ${[['=SOMA(B2:B5)', 'soma da B2 até a B5'], ['=MÉDIA(B2:B5)', 'média'], ['=MÁX(B2:B5)', 'maior valor'], ['=MÍN(B2:B5)', 'menor valor'], ['=CONT(B2:B5)', 'quantos números'], ['=B2*C2', 'conta com células'], ['=B2*10%', 'porcentagem']].map(([f, d]) => `<div><code>${f}</code><small>${d}</small></div>`).join('')}
@@ -12333,10 +12408,11 @@ function paginasNotas() {
   const pastaRec = (p, nv) => { const ch = 'pasta:' + p.n, ab = (E.nAb || {})[ch], subs = ps.filter(x => x.p === p.n && x.n !== p.n), lista = raiz.filter(n => n.Pasta === p.n);
     return `<div class="pg2 pasta" style="--n:${nv}"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(ch)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${ab ? '📂' : '📁'}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(ch)}">${esc(p.n)} <small>${subs.length + lista.length}</small></span><button class="pg2-mais" data-a="pastaMais" data-v="${esc(p.n)}" aria-label="Opções da pasta">${ic('dots')}</button></div>${ab ? subs.map(x => pastaRec(x, nv + 1)).join('') + lista.sort(ord).map(n => linhaPagina(n, nv + 1)).join('') + (subs.length + lista.length ? '' : `<div class="pg2 vz" style="--n:${nv + 1}"><small>Pasta vazia</small></div>`) : ''}`; };
   const ps = pastasNotas(), soltas = raiz.filter(n => !n.Ref && (!n.Pasta || !ps.some(p => p.n === n.Pasta))).sort(ord), lig = raiz.filter(n => n.Ref && !n.Pasta);
-  return `${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${capaNotaBg(n) || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
+  const rapido = `<div class="sh2"><b>Começar rápido</b></div><div class="mod-r"><button data-a="novaNota"><span>📄</span>Em branco</button>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaNovaModelo" data-v="${esc(k)}"><span>${e}</span>${esc(k)}</button>`).join('')}</div>`;
+  return `${rapido}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${capaNotaBg(n) || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
     ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
-    <div class="card pg2-l">${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
+    ${ps.length || soltas.length || lig.length ? '' : '<p class="nota pg2-vz">Nenhuma página ainda. Comece por um modelo acima ou toque em + Adicionar.</p>'}<div class="card pg2-l" ${ps.length || soltas.length || lig.length ? '' : 'hidden'}>${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
       </div>`;
 }
 // ---------- Editor ----------
@@ -12359,12 +12435,13 @@ function desenharNota(focar) {
     <div class="nt-meta" id="ntMeta">${esc(metaNota(n))}</div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar">${ic('x')}</button></li>`).join('')}
       <li class="add"><button data-a="notaItem">${ic('plus')} Adicionar item</button></li></ul>` : ''}
-    <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva, ou digite / para escolher um bloco">${docNota(n)}</div>
+    <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva aqui… Para tabela, tarefas ou foto, use os botões embaixo.">${docNota(n)}</div>
     ${vazio ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
     ${salva ? `<div class="nb-subs"><small>Páginas dentro desta</small>${fs.map(f => `<button class="nb-sub" data-a="verNota" data-id="${esc(f.ID)}">${iconeNota(f)} ${esc(tituloNota(f))}</button>`).join('')}<button class="nb-sub nv" data-a="pgSub" data-id="${esc(n.ID)}">${ic('plus')} Nova página aqui</button></div>` : ''}
-    <div class="nb-bar" id="nbBar"><button data-a="nbCmd" data-v="b" aria-label="Negrito"><b>B</b></button><button data-a="nbCmd" data-v="i" aria-label="Itálico"><i>I</i></button><button data-a="nbBloco" data-v="h1" aria-label="Título">H</button>
-      <button data-a="nbBloco" data-v="check" aria-label="Checklist">☑</button><button data-a="nbBloco" data-v="lista" aria-label="Lista">•</button><button data-a="nbBloco" data-v="call" aria-label="Destaque">💡</button><button data-a="nbBloco" data-v="img" aria-label="Imagem">🖼️</button><button data-a="nbBloco" data-v="arq" aria-label="Arquivo">📎</button>
-      <button data-a="nbBarra" aria-label="Mais blocos">/</button><span class="nb-tbx"><em id="nbCel"></em><button data-a="nbTab" data-v="lin">+ linha</button><button data-a="nbTab" data-v="col">+ coluna</button><button data-a="nbTab" data-v="tlin">− linha</button><button data-a="nbTab" data-v="tcol">− coluna</button><button data-a="nbTab" data-v="tot">Σ Total</button><button data-a="nbFxAjuda">fx</button></span></div>
+    <div class="nb-bar" id="nbBar"><button class="nb-ins" data-a="nbBarra" aria-label="Inserir">${ic('plus')}<span>Inserir</span></button><i class="nb-sep"></i>
+      <button data-a="nbBloco" data-v="tab" aria-label="Tabela" title="Tabela"><span class="nb-gl">▦</span><small>Tabela</small></button><button data-a="nbBloco" data-v="check" aria-label="Checklist" title="Checklist"><span class="nb-gl">☑</span><small>Tarefas</small></button>
+      <button data-a="nbBloco" data-v="img" aria-label="Imagem" title="Imagem">${ic('camera')}<small>Foto</small></button><button data-a="nbBloco" data-v="h1" aria-label="Título" title="Título"><span class="nb-gl">H</span><small>Título</small></button>
+      <button data-a="nbCmd" data-v="b" aria-label="Negrito" title="Negrito"><span class="nb-gl"><b>B</b></span><small>Negrito</small></button><span class="nb-tbx"><em id="nbCel"></em><button data-a="nbTab" data-v="lin">+ linha</button><button data-a="nbTab" data-v="col">+ coluna</button><button data-a="nbTab" data-v="tlin">− linha</button><button data-a="nbTab" data-v="tcol">− coluna</button><button data-a="nbTab" data-v="tot">Σ Total</button><button data-a="nbFxAjuda">fx</button></span></div>
     <div id="nbMenu" class="nb-menu" hidden></div>
     <select id="ntPasta" hidden><option value="">Sem pasta</option>${ps.map(p => `<option ${n.Pasta === p.n ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}<option value="__nova">+ Nova pasta</option></select></div>`, 'medio nota-painel nb-painel');
   const pn = $('veu').querySelector('.painel'); if (pn) { pn.style.background = bg; pn.style.setProperty('--nt', tx); pn.style.setProperty('--nb', bg); pn.scrollTop = rolou; }
@@ -12406,10 +12483,14 @@ function inserirBloco(tipo) {
   caretEm(tipo === 'hr' ? novos[1] : alvo, false); fecharMenuNb(); salvarDoc();
 }
 function abrirMenuNb(filtro) {
+  if (!filtro && E.nbGrade) { E.nbGrade = false; const m = $('nbMenu'); if (!m) return; m.className = 'nb-menu grade';
+    m.innerHTML = `<b class="nb-mt">Inserir na página</b><div>${BLOCOS_NB.map(([k, n, d, e]) => `<button data-a="nbBloco" data-v="${k}"><span>${esc(e)}</span><b>${n}</b></button>`).join('')}</div><small class="nb-dica">Dica: no computador, digite / para abrir este menu.</small>`;
+    m.hidden = false; m.style.top = ''; return; }
+  { const m = $('nbMenu'); if (m) m.className = 'nb-menu'; }
   const m = $('nbMenu'); if (!m) return; const f = semAcento(filtro || '');
   const lista = BLOCOS_NB.filter(([k, n, d]) => !f || semAcento(n + ' ' + d + ' ' + k).includes(f)); if (!lista.length) return fecharMenuNb();
   E.nbSel = Math.min(E.nbSel || 0, lista.length - 1);
-  m.innerHTML = lista.map(([k, n, d, e], i) => `<button class="${i === E.nbSel ? 'on' : ''}" data-a="nbBloco" data-v="${k}"><span>${e}</span><div><b>${n}</b><small>${d}</small></div></button>`).join('');
+  m.innerHTML = lista.map(([k, n, d, e], i) => `<button class="${i === E.nbSel ? 'on' : ''}" data-a="nbBloco" data-v="${k}"><span>${esc(e)}</span><div><b>${n}</b><small>${d}</small></div></button>`).join('');
   m.hidden = false; const s = getSelection(); let y = innerHeight / 2;
   try { const r = s.getRangeAt(0).getBoundingClientRect(); if (r.bottom) y = r.bottom; } catch (e) {}
   const alto = Math.min(320, lista.length * 52 + 12); m.style.top = (y + alto + 12 > innerHeight - 70 ? Math.max(10, y - alto - 30) : y + 8) + 'px';
