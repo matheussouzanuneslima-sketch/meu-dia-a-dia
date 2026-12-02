@@ -3729,7 +3729,7 @@
     .fx-det { grid-template-columns: 1fr; } .fx-det > div:last-child:nth-child(odd) { grid-column: auto; }
     .mt2-g { grid-template-columns: 1fr 1fr !important; gap: 8px; } .mt2 { min-height: 150px; padding: 11px; } .mt2-b b { font-size: 14.5px; } .mt2-n { font-size: 21px; }
     .fm-grid, .lv-grid { gap: 12px 8px; } .fm-it b { font-size: 11.5px; }
-    .painel { padding-left: 14px; padding-right: 14px; } .painel h2 { font-size: 20px; }
+    .painel h2 { font-size: 20px; }
     .row .t b, .ext .t b { font-size: 14px; } .row .t small, .ext .t small { font-size: 11.5px; }
     .jgc { min-height: 128px; padding: 16px; } .jgc-tx b { font-size: 25px; } .jgc.jk-xz .jgc-arte i { font-size: 92px; }
     .ag-res > div b { font-size: 17px; } .card.ag-um .ag-res > div { padding: 0 7px !important; }
@@ -3948,7 +3948,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '105', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '106', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
