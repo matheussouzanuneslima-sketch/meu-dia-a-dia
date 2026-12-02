@@ -2690,7 +2690,7 @@
     .painel { transition: transform .35s cubic-bezier(.2,1,.3,1), max-height .35s cubic-bezier(.2,1,.3,1), border-radius .35s; }
     .painel.cheia { max-height: 100vh !important; height: 100vh; border-radius: 0 !important; }
     @supports (height: 100dvh) { .painel.cheia { max-height: 100dvh !important; height: 100dvh; } }
-    .veu:has(.painel.cheia) { align-items: stretch; }
+    .veu:has(.painel.cheia) { align-items: flex-start; }
     .painel.cheia::after { opacity: .3; }
   }
   /* v62 · cartões escuros seguem a cor do app, com a luz no canto */
@@ -3823,7 +3823,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '98', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '99', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4342,8 +4342,13 @@ function abrirVeu(html, cls = '') {
   $('veu').classList.add('aberto');
   document.body.classList.add('modal');
   $('veu').firstChild.scrollTop = 0;
-  requestAnimationFrame(() => { const pn = $('veu').querySelector('.painel'); if (pn && innerWidth < 900 && (/ficha|nota-painel|jgx/.test(pn.className) || pn.scrollHeight > innerHeight * .5 || E.form)) pn.classList.add('cheia'); });
+  requestAnimationFrame(() => { const pn = $('veu').querySelector('.painel'); if (pn && innerWidth < 900 && (/ficha|nota-painel|jgx/.test(pn.className) || pn.scrollHeight > innerHeight * .5 || E.form)) pn.classList.add('cheia'); ajustarCheia(); });
+  ajustarCheia();
 }
+// Painel em tela cheia no celular: usa a altura real da tela (alguns navegadores medem 100vh/100dvh errado)
+function ajustarCheia() { const pn = document.querySelector('#veu .painel.cheia'); if (!pn || innerWidth >= 900) return; const h = (window.visualViewport ? visualViewport.height : innerHeight) + 'px'; pn.style.setProperty('height', h, 'important'); pn.style.setProperty('max-height', h, 'important'); }
+addEventListener('resize', ajustarCheia); if (window.visualViewport) visualViewport.addEventListener('resize', ajustarCheia);
+new MutationObserver(ajustarCheia).observe(document.getElementById('veu') || document.body, { childList: true, attributes: true, attributeFilter: ['class'], subtree: false });
 function fecharVeuSilencioso() {
   E.sujo = false;
   $('veu').classList.remove('aberto');
@@ -12899,7 +12904,7 @@ function xBusca(st, prof, a, b, q) {
   for (const m of xOrdenar(ms)) { const v = -xBusca(xAplicar(st, m), prof - 1, -b, -a, q); if (v >= b) return b; if (v > a) a = v; } return a;
 }
 function xMelhor(st, nivel) {
-  const ms = xOrdenar(xLegais(st)); if (!ms.length) return null; const [prof, q, ruido] = nivel === 'facil' ? [1, 0, 120] : nivel === 'medio' ? [2, 2, 25] : [3, 2, 4];
+  const ms = xOrdenar(xLegais(st)); if (!ms.length) return null; const [prof, q, ruido] = nivel === 'facil' ? [1, 2, 45] : nivel === 'medio' ? [2, 2, 25] : [3, 2, 4];
   let melhor = ms[0], nota = -1e9; for (const m of ms) { const v = -xBusca(xAplicar(st, m), prof - 1, -1e9, 1e9, q) + Math.random() * ruido; if (v > nota) { nota = v; melhor = m; } } return melhor;
 }
 const xCasa = i => 'abcdefgh'[i & 7] + (8 - (i >> 3));
