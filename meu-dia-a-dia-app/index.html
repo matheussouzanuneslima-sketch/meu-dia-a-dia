@@ -3845,6 +3845,8 @@
   .lg-busca + .nt-vis { margin-top: 12px; } .nt-vis { margin-top: 2px; }
   @media (min-width: 900px) { #main .lg-busca:has(#ntBusca) { max-width: 560px; } }
   .nb-tb td.fx.fx-rot { color: inherit; } 
+  .ch-av { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 14px; padding: 10px 12px; margin: 4px 0 10px; font: inherit; }
+  .ch-av > svg:first-child { width: 20px; height: 20px; color: var(--pri); flex: none; } .ch-av span { flex: 1; min-width: 0; display: grid; } .ch-av b { font-size: 14px; } .ch-av small { color: var(--mut); font-size: 12px; } .ch-av > svg:last-child { width: 16px; height: 16px; opacity: .5; }
 </style>
 </head>
 <body>
@@ -4056,7 +4058,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '123', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '125', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7848,7 +7850,7 @@ function telaInicio() {
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
       <button class="btns" data-a="novoFixo">${ic('money')} Salário e contas fixas</button><button class="btns" data-a="ir" data-v="manual">${ic('book')} Como usar</button></div></div>` : '';
-  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="avatar" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
+  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="irAjustes" aria-label="Configurações">${ic('dots')}</button><button class="avatar" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
   ${passos} <div class="inicio">${cartoes.map(([k, h]) => `<section class="ci ci-${k}">${h}</section>`).join('')}</div>${blocoBem() ? `<div class="ini-desc">${blocoBem()}</div>` : ''}`;
 }
 
@@ -7940,7 +7942,7 @@ function telaAjustesBase() {
         
         <div class="cfg" data-a="presencaTog"><div class="t"><b>Presença no trabalho</b><small>Marcar presença, folgas, extras e faltas na agenda</small></div><span class="pill ${usaPresenca() ? 'pg' : 'pn'}">${usaPresenca() ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Sons"><div class="t"><b>Sons</b><small>Som suave nos avisos, hábitos e água</small></div><span class="pill ${liga('Sons') ? 'pg' : 'pn'}">${liga('Sons') ? 'Ligado' : 'Desligado'}</span></div>
-        <div class="cfg" data-a="avisosCel"><div class="t"><b>Avisos no celular</b><small>Compromisso, remédio, fatura e fim do foco</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
+        <div class="cfg" data-a="avisosCel"><div class="t"><b>Avisos no celular</b><small>Mensagens, compromisso, remédio, fatura e fim do foco</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Grandes"><div class="t"><b>Animações grandes</b><small>Comemorações em tela cheia: dia completo, meta alcançada, livro lido…</small></div><span class="pill ${liga('Grandes') ? 'pg' : 'pn'}">${liga('Grandes') ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="ceuModo"><div class="t"><b>Céu do dia</b><small>O topo do Hoje muda de cor com a hora</small></div><span class="pill ${liga('Ceu') ? 'pg' : 'pn'}">${!liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' ? 'Com sol e lua' : 'Minimalista'}</span></div>
         ${linha('Cartões do Início', ocultos ? plural(ocultos, 'cartão escondido', 'cartões escondidos') + ' · reordenar' : 'Escolher e reordenar', 'personalizar')}
@@ -9055,6 +9057,7 @@ const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 're
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  if (!render.chatOk && modoFirebase() && meuUid() && funcao('conversas')) { render.chatOk = true; setTimeout(() => { ligarConversas(); const q = new URLSearchParams(location.search).get('chat'); if (q) { history.replaceState(history.state, '', location.pathname); setTimeout(() => abrirChatDe(q), 1500); } }, 2500); }
   if (!render.migrouFerias && E.codigos && E.codigos.length && T('Config').length) { render.migrouFerias = true; setTimeout(migrarFeriasCLT, 2000); }
   setTimeout(limitarAnimacoes, 300);
   setTimeout(lembrarOnde, 0);
@@ -9281,7 +9284,7 @@ const ACOES = {
   nbBloco: ({ v }) => inserirBloco(v),
   nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden && m.dataset.p === 'ins') return fecharMenuNb(); E.nbSel = 0; E.nbGrade = true; abrirMenuNb(''); marcarBarraNb(''); },
   nbPainel: ({ v }) => { const m = $('nbMenu'); if (!v || (m && !m.hidden && m.dataset.p === v)) return fecharMenuNb(); painelNb(v); },
-  nbF: ({ v }) => nbF(v),
+  nbF: ({ v }) => nbF(v), irAjustes: () => irPara('ajustes'),
   nbTab: ({ v }) => nbTabela(v),
   nbFxAjuda: () => { const m = $('nbMenu'); if (!m) return; m.innerHTML = `<div class="fx-aj"><b>Fórmulas nas tabelas</b><p>Comece a célula com <code>=</code>. As colunas são letras (A, B, C…) e as linhas são números (1, 2, 3…).</p>
     ${[['=SOMA(B2:B5)', 'soma da B2 até a B5'], ['=MÉDIA(B2:B5)', 'média'], ['=MÁX(B2:B5)', 'maior valor'], ['=MÍN(B2:B5)', 'menor valor'], ['=CONT(B2:B5)', 'quantos números'], ['=B2*C2', 'conta com células'], ['=B2*10%', 'porcentagem']].map(([f, d]) => `<div><code>${f}</code><small>${d}</small></div>`).join('')}
@@ -12628,6 +12631,8 @@ function ligarDoc() {
     if (b.classList.contains('nb-ck')) { e.preventDefault(); if (!b.textContent.trim()) { const p = document.createElement('p'); p.innerHTML = '<br>'; b.replaceWith(p); caretEm(p); } else { const t = document.createElement('template'); t.innerHTML = ck(); const n = t.content.firstChild; b.after(n); caretEm(n.querySelector('.nb-ct'), false); } salvarDoc(); }
     else if (b.classList.contains('nb-call') || b.tagName === 'BLOCKQUOTE' || b.tagName === 'H2' || b.tagName === 'H3') { e.preventDefault(); const p = document.createElement('p'); p.innerHTML = '<br>'; b.after(p); caretEm(p); salvarDoc(); }
   });
+  d.addEventListener('contextmenu', e => { const td = e.target.closest('td'); if (!td || (e.pointerType && e.pointerType !== 'mouse') || !matchMedia('(pointer: fine)').matches) return;
+    e.preventDefault(); const s = getSelection(); if (!(s.rangeCount && !s.isCollapsed && td.contains(s.anchorNode))) caretEm(td, true); E.nbTd = td; painelNb('tab'); });
   d.addEventListener('click', e => {
     const cb = e.target.closest('.nb-cb'); if (cb) { cb.parentNode.classList.toggle('ok'); vibrar(8); if (cb.parentNode.classList.contains('ok')) som('ok'); salvarDoc(); return; }
     const tc = e.target.closest('.nb-toc p'); if (tc) { const h = [...d.querySelectorAll('h2, h3, h4')].find(x => x.textContent.trim() === tc.textContent.trim()); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -13180,12 +13185,20 @@ async function ligarConversas() {
   if (!modoFirebase() || !FB || !FB.ouvirChats) return false; const eu = meuUid(); if (!eu) return false;
   sincronizarPerfil(); if (ligarConversas.uid === eu) { carregarPerfisChat(); return true; } ligarConversas.uid = eu;
   FB.ouvirChats(eu, lista => {
-    const antes = E.chats.filter(naoLida).length; E.chats = lista.sort((a, b) => num((b.ultima || {}).em || b.criado) - num((a.ultima || {}).em || a.criado));
-    const agora = E.chats.filter(naoLida); if (agora.length > antes && (!E.chatAberto || !agora.some(c => c.id === E.chatAberto))) { som('gota'); const c = agora[0]; if (document.hidden) avisar(infoChat(c).nome, previaMsg(c.ultima)); }
+    E.chats = lista.sort((a, b) => num((b.ultima || {}).em || b.criado) - num((a.ultima || {}).em || a.criado));
+    const vistos = ligarConversas.vistos, novas = !vistos ? [] : E.chats.filter(c => c.ultima && c.ultima.de && c.ultima.de !== eu && num(c.ultima.em) > (vistos[c.id] || 0) && !(E.chatAberto === c.id && !document.hidden));
+    ligarConversas.vistos = Object.fromEntries(E.chats.map(c => [c.id, num((c.ultima || {}).em)]));
+    if (novas.length) { const c = novas[0], nome = infoChat(c).nome, txt = textoDe(previaMsg(c.ultima)); som('gota'); vibrar([60, 40, 60]);
+      if (document.hidden) avisarMsg(c.id, nome, txt);
+      else if (E.tela !== 'conversas' || $('veu').classList.contains('aberto')) toast(`${nome}: ${txt}`.slice(0, 90), false, { txt: 'Abrir', fn: () => abrirChatDe(c.id) }); }
     atualizarBadgeChat(); carregarPerfisChat(); if (E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); }
   });
   return true;
 }
+const textoDe = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return d.textContent; };
+async function avisarMsg(id, nome, txt) { try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
+  if (r) r.showNotification(nome, op); else { const n = new Notification(nome, op); n.onclick = () => { focus(); abrirChatDe(id); }; } } catch (e) {} }
+function abrirChatDe(id) { if (!id) return; if ($('veu').classList.contains('aberto')) fecharVeu(); E.tela = 'conversas'; render(); setTimeout(() => abrirChat(id), 120); }
 function atualizarBadgeChat() { const n = E.chats.filter(naoLida).length; document.querySelectorAll('[data-v="conversas"]').forEach(b => { let i = b.querySelector('.ch-bd'); if (!n) { if (i) i.remove(); return; } if (!i) { i = document.createElement('em'); i.className = 'ch-bd'; b.appendChild(i); } i.textContent = n; }); }
 function listaChats() {
   const f = E.chFiltro || 'Todas', q = semAcento(E.chQ || '');
@@ -13204,6 +13217,7 @@ function telaConversas() {
     ${E.chats.length ? `<label class="lg-busca">${ic('search')}<input id="chBusca" type="search" placeholder="Procurar conversa" value="${esc(E.chQ || '')}" autocomplete="off"></label>
     <div class="chips">${['Todas', 'Não lidas', 'Grupos'].map(x => `<button class="chip ${(E.chFiltro || 'Todas') === x ? 'on' : ''}" data-a="chFiltro" data-v="${x}">${x}${x === 'Não lidas' && E.chats.filter(naoLida).length ? ' ' + E.chats.filter(naoLida).length : ''}</button>`).join('')}<button class="chip" data-a="chGrupo">${ic('users')} Novo grupo</button></div>` : ''}
     <div class="so-offline">${ic('wifi')} Sem internet: as conversas atualizam quando a conexão voltar.</div>
+    ${'Notification' in window && (Notification.permission !== 'granted' || !liga('AvisosCel')) && Notification.permission !== 'denied' ? `<button class="ch-av" data-a="avisosCel">${ic('bell')}<span><b>Receber aviso de mensagem nova</b><small>Toque para ligar os avisos neste aparelho</small></span>${ic('chev')}</button>` : ''}
     <div class="card ch-l" id="chLista">${listaChats()}</div>`;
 }
 function abrirMeuCodigo() {
@@ -14030,7 +14044,7 @@ history.replaceState({ tela: E.tela }, '');
 iniciar();
 if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'nova-versao') avisarVersaoNova(); });
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'nova-versao') avisarVersaoNova(); if (e.data && e.data.tipo === 'abrir-chat') abrirChatDe(e.data.id); });
 }
 // ---------- Atualiza sozinho: quando sai versão nova, troca na hora certa (nunca no meio de algo) ----------
 function avisarVersaoNova() { E.temNova = true; tentarAtualizar(); }

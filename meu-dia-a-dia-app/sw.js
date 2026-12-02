@@ -1,6 +1,6 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v117';
+const VERSAO = 'mdd-v119';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
@@ -49,5 +49,14 @@ self.addEventListener('fetch', e => {
     }).catch(() => guardado);
     if (guardado) { e.waitUntil(daRede); return guardado; }
     return daRede;
+  }));
+});
+
+// Toque no aviso de mensagem: abre o app (ou traz para a frente) direto na conversa
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const chat = (e.notification.data || {}).chat;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    const c = cs[0]; if (c) { if (chat) c.postMessage({ tipo: 'abrir-chat', id: chat }); return c.focus(); }
+    return self.clients.openWindow('./' + (chat ? '?chat=' + encodeURIComponent(chat) : ''));
   }));
 });
