@@ -3514,6 +3514,106 @@
     input::-webkit-date-and-time-value { text-align: left; }
   }
   .painel, .ch-msgs, .nb-menu, #navRes { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .dn-painel { max-width: 980px !important; }
+  .dn-k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; } .dn-k div { background: var(--bg); border-radius: 16px; padding: 12px 6px; text-align: center; } .dn-k b { display: block; font-size: 24px; } .dn-k small { color: var(--mut); font-size: 11.5px; font-weight: 700; }
+  .dn-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 10px; } .dn-g .card { margin: 0; background: var(--bg); }
+  .dn-bar { display: grid; grid-template-columns: 96px 1fr 40px; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; } .dn-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dn-bar i { height: 8px; border-radius: 5px; background: color-mix(in srgb, var(--tx) 8%, transparent); overflow: hidden; } .dn-bar i b { display: block; height: 100%; background: var(--pri); border-radius: 5px; } .dn-bar em { font-style: normal; font-weight: 800; text-align: right; }
+  .dn-err { padding: 6px 0; border-bottom: 1px solid var(--line); } .dn-err b { display: block; font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; } .dn-err small { color: var(--mut); font-size: 11.5px; }
+  .dn-tab { display: grid; font-size: 13px; } .dn-tab > div { display: grid; grid-template-columns: 1.3fr 1.2fr .7fr .6fr 1fr; gap: 6px; padding: 7px 0; border-bottom: 1px solid var(--line); } .dn-tab .h { font-weight: 800; color: var(--mut); font-size: 11.5px; }
+  .dn-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dn-id { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 10px 12px; margin: 10px 0; } .dn-id small { color: var(--mut); } .dn-id b { flex: 1; font-family: ui-monospace, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+  .priv p { margin: 0 0 12px; line-height: 1.5; font-size: 14.5px; }
+  body.sem-conversas [data-v="conversas"], body.sem-compartilhar [data-a="compartilhar"], body.sem-compartilhar [data-a="notaCompartilhar"], body.sem-arquivos [data-v="arq"], body.sem-buscaPessoas #chPessoa, body.sem-buscaPessoas .lg-busca:has(#chPessoa) { display: none !important; }
+  .aj-id .dn-id { margin: 6px 0; } .aj-id .dn-id b { font-size: 12.5px; } .aj-id .btns svg { width: 15px; height: 15px; }
+  .aj-dono { border: 2px solid color-mix(in srgb, var(--pri) 35%, transparent); } .aj-dono .sec svg { width: 15px; height: 15px; vertical-align: -2px; }
+  .dn-bts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 8px; margin-top: 8px; }
+  .dn-bts button { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--tx); border-radius: 16px; padding: 10px 12px; font: inherit; }
+  .dn-bts i { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--pri) 12%, var(--card)); color: var(--pri); } .dn-bts i svg { width: 19px; height: 19px; } .dn-bts small { color: var(--mut); font-size: 12px; }
+  .env-opt .t { flex: 1; text-align: left; } .env-opt .t b { display: block; } .env-opt .t small { color: var(--mut); font-size: 12px; font-weight: 600; }
+  .dn-mod { display: grid; gap: 6px; max-height: 60vh; overflow-y: auto; } .dn-mod > div { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 14px; padding: 8px 10px; } .dn-mod .t { flex: 1; min-width: 0; } .dn-mod .t b { display: block; font-size: 14px; } .dn-mod .t small { color: var(--mut); font-size: 12px; }
+  .dn-mod .av3 { width: 38px; height: 38px; font-size: 15px; } .dn-mod .oc { opacity: .6; } .dn-mod .btns { white-space: nowrap; font-size: 12.5px; }
+  .aj-dono .sec { justify-content: flex-start !important; gap: 6px; }
+  .jg-painel { max-width: 460px !important; }
+  .jg-top { display: flex; gap: 12px; align-items: center; } .jg-top > span { font-size: 40px; } .jg-top h2 { margin: 0; }
+  .jg-esc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .jg-esc button { border: 1px solid var(--line); background: var(--bg); color: var(--tx); border-radius: 20px; padding: 18px 12px; font: inherit; display: grid; justify-items: center; gap: 4px; }
+  .jg-esc i { font-style: normal; font-size: 38px; } .jg-esc b { font-size: 16px; } .jg-esc small { color: var(--mut); font-size: 12px; text-align: center; }
+  .jg { display: grid; gap: 10px; } .jg-h { display: flex; align-items: center; justify-content: space-between; } .jg-h b { font-size: 17px; } .jg-h #cbPts { font-size: 22px; font-weight: 800; min-width: 40px; text-align: right; color: var(--pri); }
+  #cbCv { width: 100%; aspect-ratio: 1; border-radius: 18px; touch-action: none; box-shadow: inset 0 0 0 2px var(--line); }
+  .jg-dica { text-align: center; margin: 0; }
+  .jg-pad { display: grid; justify-items: center; gap: 6px; } .jg-pad div { display: flex; gap: 60px; } .jg-pad button { width: 56px; height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--tx); font-size: 18px; }
+  @media (min-width: 900px) { .jg-pad { display: none; } }
+  .dm-pl { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; } .dm-pl span { display: flex; align-items: center; gap: 6px; } .dm-pl .dm-p { width: 16px; height: 16px; } .dm-pl b { color: var(--pri); }
+  .dm-c { border: 0; padding: 0; background: #f3e6d3; display: grid; place-items: center; position: relative; } .dm-c.e { background: #8b5e3c; }
+  .dm-c.pode::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; box-shadow: 0 0 0 2px #fde047; pointer-events: none; }
+  .dm-c.sel { background: #b45309; } .dm-c.alvo::before { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(253,224,71,.85); }
+  .dm-p { width: 78%; height: 78%; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; color: #fde047; box-shadow: inset 0 -4px 0 rgba(0,0,0,.25), 0 3px 6px rgba(0,0,0,.3); }
+  .dm-p.v { background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c); } .dm-p.c { background: radial-gradient(circle at 35% 30%, #57534e, #1c1917); }
+  .dm-c .dm-p { width: 76%; height: 76%; }
+  /* ===== Jogos ===== */
+  .jg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+  .jgc { position: relative; overflow: hidden; isolation: isolate; border: 0; border-radius: 26px; min-height: 150px; padding: 20px; display: flex; align-items: flex-end; gap: 14px; text-align: left; color: #fff; font: inherit; cursor: pointer;
+    box-shadow: 0 18px 40px -22px rgba(2,6,23,.7), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .jgc::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 80% at 100% 0, rgba(255,255,255,.12), transparent 55%); }
+  .jgc.jk-xz { background: linear-gradient(135deg, #0f2a22, #134e3a 55%, #0b1f19); } .jgc.jk-dm { background: linear-gradient(135deg, #3b0d14, #7f1d1d 55%, #2a0a0f); } .jgc.jk-cb { background: linear-gradient(135deg, #0b1324, #1e1b4b 55%, #0b1324); }
+  .jgc-arte { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); z-index: -1; opacity: .95; }
+  .jgc.jk-xz .jgc-arte i { font-style: normal; font-size: 120px; line-height: 1; color: #f5e6c8; text-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 1px #000; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif; }
+  .dm-arte { display: grid; gap: 0; } .dm-arte b { display: block; width: 92px; height: 26px; border-radius: 50%; margin-top: -12px; background: radial-gradient(circle at 40% 30%, #fca5a5, #b91c1c 70%); box-shadow: 0 6px 0 #7f1d1d, 0 12px 20px rgba(0,0,0,.4); }
+  .dm-arte b:nth-child(2) { background: radial-gradient(circle at 40% 30%, #78716c, #1c1917 70%); box-shadow: 0 6px 0 #0c0a09, 0 12px 20px rgba(0,0,0,.4); transform: translateX(10px); }
+  .cb-arte { position: relative; width: 120px; height: 90px; display: block; } .cb-arte b { position: absolute; width: 22px; height: 22px; border-radius: 8px; background: #22d3ee; box-shadow: 0 0 18px #22d3ee; }
+  .cb-arte b:nth-child(1) { left: 70px; top: 20px; background: #67e8f9; } .cb-arte b:nth-child(2) { left: 46px; top: 20px; opacity: .85; } .cb-arte b:nth-child(3) { left: 22px; top: 20px; opacity: .7; } .cb-arte b:nth-child(4) { left: 22px; top: 44px; opacity: .55; }
+  .cb-arte s { position: absolute; left: 92px; top: 60px; width: 18px; height: 18px; border-radius: 50%; background: #fb7185; box-shadow: 0 0 20px #fb7185; }
+  .jgc-tx { position: relative; flex: 1; display: grid; gap: 2px; } .jgc-tx small { font-size: 11px; letter-spacing: 2px; font-weight: 800; color: rgba(255,255,255,.6); }
+  .jgc-tx b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: -.5px; } .jgc-tx em { font-style: normal; font-size: 13px; color: rgba(255,255,255,.75); }
+  .jgc-ir { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); flex: none; } .jgc-ir svg { width: 18px; height: 18px; }
+  .jg-off { display: flex; align-items: center; gap: 8px; margin-top: 12px; } .jg-off svg { width: 16px; height: 16px; }
+  /* painel dos jogos: escuro e elegante */
+  .painel.jgx { background: radial-gradient(130% 70% at 50% 0, #1a2436 0%, #0b1120 60%) !important; color: #e2e8f0; --mut: #94a3b8; --line: rgba(148,163,184,.18); max-width: 560px !important; }
+  .painel.jgx .x-veu { display: none; } .painel.jgx .nota { color: #94a3b8; }
+  .jgx-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .jgx-h b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -.3px; }
+  .jgx-b { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(148,163,184,.25); background: rgba(255,255,255,.04); color: #e2e8f0; display: grid; place-items: center; } .jgx-b svg { width: 18px; height: 18px; }
+  .jgx-d { min-width: 40px; text-align: right; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #d4af37; } .jgx-d #cbPts { font-size: 26px; letter-spacing: 0; color: #67e8f9; font-variant-numeric: tabular-nums; }
+  .xz { display: grid; gap: 10px; }
+  .xz-jog { display: flex; align-items: center; gap: 10px; } .xz-jog > div { flex: 1; min-width: 0; } .xz-jog b { display: block; font-size: 14.5px; } .xz-jog small { font-size: 12px; color: #94a3b8; }
+  .xz-av { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(148,163,184,.2); font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif; } .xz-av.eu { border-color: #d4af37; } .xz-av .dm-p { width: 22px; height: 22px; }
+  .xz-cap { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 55%; } .xz-cap .xz-pz { font-size: 17px; margin-left: -5px; } .xz-cap em { font-style: normal; font-size: 12px; font-weight: 800; color: #94a3b8; margin-left: 6px; }
+  .xz-pensa i { animation: aparece .6s infinite alternate; font-style: normal; } .xz-pensa i:nth-child(2) { animation-delay: .2s; } .xz-pensa i:nth-child(3) { animation-delay: .4s; }
+  .xz-tab, .dm-t { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 6px #2b1d12, 0 0 0 7px rgba(212,175,55,.45), 0 30px 60px -20px rgba(0,0,0,.8); margin: 8px 7px; }
+  .xz-c, .dm-c { position: relative; border: 0; padding: 0; display: grid; place-items: center; background: #ecdcc0; cursor: pointer; aspect-ratio: 1; min-width: 0; }
+  .xz-c.e, .dm-c.e { background: #a8744a; } .xz-c.cl { background: #ecdcc0; }
+  .xz-c.ult, .dm-c.ult { box-shadow: inset 0 0 0 100px rgba(212,175,55,.38); } .xz-c.sel, .dm-c.sel { box-shadow: inset 0 0 0 100px rgba(212,175,55,.6); }
+  .xz-c.xq { background: radial-gradient(circle, #ef4444 0%, #b91c1c 45%, transparent 75%), #a8744a; }
+  .xz-c.vai::after, .dm-c.alvo::after { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(15,23,42,.35); position: absolute; }
+  .xz-c.come::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; border: 4px solid rgba(15,23,42,.35); }
+  .xz-c.pode .xz-pz { filter: drop-shadow(0 0 4px rgba(212,175,55,.8)); }
+  .xz-n, .xz-l { position: absolute; font-size: 9px; font-weight: 800; opacity: .75; } .xz-n { left: 3px; top: 2px; } .xz-l { right: 3px; bottom: 1px; } .xz-c.e .xz-n, .xz-c.e .xz-l { color: #ecdcc0; } .xz-c.cl .xz-n, .xz-c.cl .xz-l { color: #a8744a; }
+  .xz-pz { font-style: normal; line-height: 1; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', 'Apple Symbols', serif; font-size: min(9vw, 46px); position: relative; z-index: 1; transition: transform .15s; }
+  .xz-pz.w { color: #fbf7ee; -webkit-text-stroke: 1.2px #3b2a1a; text-shadow: 0 3px 4px rgba(0,0,0,.35); } .xz-pz.b { color: #1c1917; -webkit-text-stroke: .6px #57534e; text-shadow: 0 3px 4px rgba(0,0,0,.35); }
+  .xz-c.sel .xz-pz { transform: scale(1.08); }
+  .xz-promo, .xz-fim { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(2,6,23,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 5; }
+  .xz-promo > div { display: flex; gap: 6px; background: #0f172a; padding: 10px; border-radius: 16px; border: 1px solid rgba(212,175,55,.5); } .xz-promo button { width: 58px; height: 58px; border-radius: 12px; border: 0; background: #ecdcc0; }
+  .xz-fim > div { display: grid; gap: 8px; justify-items: center; background: #0f172a; border: 1px solid rgba(212,175,55,.5); border-radius: 20px; padding: 20px 24px; text-align: center; max-width: 80%; } .xz-fim b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; } .xz-fim small { color: #94a3b8; }
+  .xz-fim button, .xz-jogar { border: 0; border-radius: 14px; background: linear-gradient(135deg, #e7c766, #b88a1e); color: #1c1407; font: inherit; font-weight: 800; padding: 12px 20px; }
+  .xz-acs { display: flex; gap: 8px; } .xz-acs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(148,163,184,.22); background: rgba(255,255,255,.04); color: #e2e8f0; border-radius: 14px; padding: 11px 6px; font: inherit; font-weight: 700; font-size: 13px; }
+  .xz-acs button svg { width: 16px; height: 16px; } .xz-acs button:disabled { opacity: .35; }
+  .xz-lances { display: flex; gap: 12px; overflow-x: auto; list-style: none; margin: 0; padding: 8px 2px; font: 13px ui-monospace, Menlo, monospace; color: #cbd5e1; scrollbar-width: none; } .xz-lances li { white-space: nowrap; } .xz-lances em { color: #64748b; font-style: normal; }
+  .xz-novo { display: grid; gap: 8px; text-align: center; } .xz-rei { font-size: 72px; line-height: 1; color: #f5e6c8; text-shadow: 0 10px 30px rgba(212,175,55,.35); font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', serif; } .xz-novo h3 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 24px; }
+  .xz-novo > small { text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #94a3b8; margin-top: 6px; }
+  .xz-op { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; } .xz-op button { border: 1px solid rgba(148,163,184,.22); background: rgba(255,255,255,.04); color: #e2e8f0; border-radius: 16px; padding: 12px 8px; font: inherit; display: grid; gap: 2px; }
+  .xz-op button.on { border-color: #d4af37; background: rgba(212,175,55,.12); } .xz-op b { font-size: 14.5px; display: flex; gap: 6px; align-items: center; justify-content: center; } .xz-op small { font-size: 11.5px; color: #94a3b8; } .xz-op .xz-pz { font-size: 20px; }
+  .xz-jogar { margin-top: 14px; font-size: 16px; padding: 15px; }
+  .dm-c.pode::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; box-shadow: 0 0 0 2px rgba(212,175,55,.9), 0 0 12px rgba(212,175,55,.6); z-index: 2; pointer-events: none; }
+  .dm-p { width: 78%; height: 78%; border-radius: 50%; display: grid; place-items: center; font-style: normal; position: relative; z-index: 1; }
+  .dm-p.v { background: radial-gradient(circle at 38% 30%, #fca5a5, #dc2626 45%, #7f1d1d); box-shadow: inset 0 0 0 3px rgba(255,255,255,.12), inset 0 -4px 0 rgba(0,0,0,.25), 0 4px 6px rgba(0,0,0,.45); }
+  .dm-p.c { background: radial-gradient(circle at 38% 30%, #78716c, #292524 50%, #0c0a09); box-shadow: inset 0 0 0 3px rgba(255,255,255,.08), inset 0 -4px 0 rgba(0,0,0,.35), 0 4px 6px rgba(0,0,0,.45); }
+  .dm-p span { font-size: 18px; color: #fde68a; text-shadow: 0 1px 2px rgba(0,0,0,.6); } .dm-p.dama { box-shadow: inset 0 0 0 3px #d4af37, 0 4px 6px rgba(0,0,0,.45); }
+  .cbx { display: grid; gap: 10px; } .cb-pl { display: flex; justify-content: space-between; font-size: 12.5px; color: #94a3b8; font-weight: 700; } .cb-pl b { color: #e2e8f0; }
+  .cb-cv { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px rgba(103,232,249,.25), 0 30px 60px -20px rgba(0,0,0,.8); } #cbCv { width: 100%; display: block; aspect-ratio: 1; touch-action: none; }
+  .cb-msg { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; background: rgba(11,19,36,.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); text-align: center; padding: 20px; }
+  .cb-msg[hidden] { display: none; } .cb-msg b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 28px; } .cb-msg small { color: #94a3b8; }
+  .cb-msg button { margin-top: 10px; border: 0; border-radius: 14px; padding: 12px 28px; font: inherit; font-weight: 800; color: #0b1324; background: linear-gradient(135deg, #67e8f9, #22d3ee); box-shadow: 0 0 24px rgba(34,211,238,.45); }
+  .cb-painel { touch-action: none; overscroll-behavior: contain; }
+  @media (max-width: 899px) { .painel.jgx { padding-top: max(14px, env(safe-area-inset-top)) !important; } }
 </style>
 </head>
 <body>
@@ -3719,7 +3819,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '91', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '96', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3739,13 +3839,13 @@ async function procurarAtualizacao() {
 const ponteVelha = () => !NO_GOOGLE && !modoFirebase() && E.ponte !== undefined && +(E.ponte || 0) < +PONTE_ESPERADA;
 function cardAtualizacoes() {
   if (NO_GOOGLE) return '';
-  return `<div class="card" id="aj-atualizar"><div class="sec">Atualizações</div>
+  return `${cardDono()}<div class="card" id="aj-atualizar"><div class="sec">Atualizações</div>
     <div class="lin"><span>App</span><b>versão ${VERSAO_NOME}</b></div>
     ${modoFirebase() ? '' : `<div class="lin" style="margin-top:6px"><span>Ponte da planilha</span><b>${E.ponte ? 'versão ' + esc(E.ponte) : E.ponte === undefined ? '…' : 'antiga'}</b></div>`}
     ${ponteVelha() ? `<div class="aviso o" style="margin-top:10px">A ponte da planilha está desatualizada: buscar imagens na internet e outras novidades não funcionam até você colar o código novo e fazer “Nova versão”.</div>` : ''}
     <div class="botoes"><button class="btnp" data-a="procurarAtualizacao">${ic('refresh')} Procurar atualização</button>
       ${modoFirebase() ? '' : `<a class="btns" href="${PAGINA_CODIGO}" target="_blank" rel="noopener">${ic('text')} ${ponteVelha() ? 'Atualizar a ponte' : 'Código da ponte'}</a>`}
-      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button></div>
+      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button><button class="btns" data-a="privacidade">${ic('lock')} Privacidade</button></div>
     <p class="nota" style="margin-top:8px">${modoFirebase() ? 'Quem você convidar entra com a própria conta Google: cada um vê só os seus dados.' : 'Quem você convidar cria a própria planilha: cada um vê só os seus dados.'}</p></div>`;
 }
 function cardContaFb() {
@@ -3887,6 +3987,13 @@ async function carregarFirebase() {
     salvarPerfil: (uid, p) => F.setDoc(F.doc(db, 'perfis', uid), p, { merge: true }),
     async acharCodigo(c) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('codigo', '==', c), F.limit(1))); let r = null; q.forEach(d => { r = Object.assign({ uid: d.id }, d.data()); }); return r; },
     async buscarPerfis(w) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('prefixos', 'array-contains', w), F.limit(25))); const r = []; q.forEach(d => r.push(Object.assign({ uid: d.id }, d.data()))); return r; },
+    registrarUso(uid, base, telas, erros, dia) { const d = Object.assign({}, base, { telas: Object.fromEntries(Object.entries(telas).map(([k, v]) => [k, F.increment(v)])), dias: { [dia]: true } });
+      if (erros.length) d.erros = F.arrayUnion(...erros); return F.setDoc(F.doc(db, 'uso', uid), d, { merge: true }); },
+    async souDono() { await F.getDocs(F.query(F.collection(db, 'uso'), F.limit(1))); return true; },
+    async lerFuncoes() { const d = await F.getDoc(F.doc(db, 'app', 'funcoes')); return d.exists() ? d.data() : null; },
+    salvarFuncoes: f => F.setDoc(F.doc(db, 'app', 'funcoes'), f),
+    async listarPerfis() { const q = await F.getDocs(F.collection(db, 'perfis')); const l = []; q.forEach(d => { const x = d.data(); delete x.prefixos; l.push(Object.assign({ uid: d.id }, x)); }); return l; },
+    async lerUso() { const q = await F.getDocs(F.collection(db, 'uso')); const l = []; q.forEach(d => { const x = d.data(); if (Array.isArray(x.erros)) x.erros = x.erros.slice(-5); l.push(Object.assign({ uid: d.id }, x)); }); return l; },
     criarChat: (id, d) => F.setDoc(F.doc(db, 'chats', id), d, { merge: true }),
     ouvirChats: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'chats'), F.where('membros', 'array-contains', uid)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('chats', e)),
     ouvirMsgs: (id, cb) => F.onSnapshot(F.query(F.collection(db, 'chats', id, 'msgs'), F.orderBy('em'), F.limitToLast(150)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('msgs', e)),
@@ -4230,7 +4337,7 @@ function abrirVeu(html, cls = '') {
   $('veu').classList.add('aberto');
   document.body.classList.add('modal');
   $('veu').firstChild.scrollTop = 0;
-  requestAnimationFrame(() => { const pn = $('veu').querySelector('.painel'); if (pn && innerWidth < 900 && (/ficha|nota-painel/.test(pn.className) || pn.scrollHeight > innerHeight * .5 || E.form)) pn.classList.add('cheia'); });
+  requestAnimationFrame(() => { const pn = $('veu').querySelector('.painel'); if (pn && innerWidth < 900 && (/ficha|nota-painel|jgx/.test(pn.className) || pn.scrollHeight > innerHeight * .5 || E.form)) pn.classList.add('cheia'); });
 }
 function fecharVeuSilencioso() {
   E.sujo = false;
@@ -7424,7 +7531,7 @@ const AREAS = [
   ['presenca', 'calendar', 'Agenda', '#c2410c'], ['habitos', 'habits', 'Hábitos', '#ea580c'], ['financeiro', 'wallet', 'Finanças', '#0284c7'],
   ['metas', 'target', 'Metas', '#7c3aed'], ['diario', 'pen', 'Diário', '#a16207'], ['treinos', 'dumb', 'Treinos', '#16a34a'],
   ['estudos', 'cap', 'Estudo', '#0d9488'], ['leitura', 'book', 'Leitura', '#3f7d1c'], ['filmes', 'film', 'Filmes', '#be123c'],
-  ['conversas', 'chat', 'Conversas', '#16a34a'], ['notas', 'note', 'Anotações', '#a16207'], ['lugares', 'pin', 'Lugares', '#0d9488'], ['farmacia', 'pill', 'Farmácia', '#dc2626'], ['datas', 'gift', 'Datas', '#db2777'],
+  ['conversas', 'chat', 'Conversas', '#16a34a'], ['jogos', 'dice', 'Jogos', '#7c3aed'], ['notas', 'note', 'Anotações', '#a16207'], ['lugares', 'pin', 'Lugares', '#0d9488'], ['farmacia', 'pill', 'Farmácia', '#dc2626'], ['datas', 'gift', 'Datas', '#db2777'],
   ['conquistas', 'trophy', 'Conquistas', '#d97706'], ['busca', 'search', 'Buscar', '#64748b'], ['ajustes', 'gear', 'Ajustes', '#64748b'],
 ];
 function resumoArea(k) {
@@ -8307,14 +8414,14 @@ const MANUAL = [["Anotações","Fica no menu (no celular, em Mais → Anotaçõe
 // =====================================================================
 const TELAS = {
   inicio: telaInicio, presenca: telaPresenca, financeiro: telaFinanceiro, faculdade: telaFaculdade,
-  cursos: telaCursos, leitura: telaLeitura, filmes: telaFilmes, diario: telaDiario, treinos: telaTreinos, lugares: telaLugares, notas: telaNotas, conversas: telaConversas, foco: telaFoco, bem: telaBem, farmacia: telaFarmacia, datas: telaDatas,
+  cursos: telaCursos, leitura: telaLeitura, filmes: telaFilmes, diario: telaDiario, treinos: telaTreinos, lugares: telaLugares, notas: telaNotas, conversas: telaConversas, jogos: telaJogos, foco: telaFoco, bem: telaBem, farmacia: telaFarmacia, datas: telaDatas,
   conquistas: telaConquistas, mais: telaMais, ajustes: telaAjustes, manual: telaManual, habitos: telaHabitos, estudos: telaEstudos, metas: telaMetas,
 };
 // ---------- Menu do computador: grupos que abrem e fecham, contadores e modo recolhido ----------
 const NAV_TOPO = [['inicio', 'home', 'Hoje'], ['presenca', 'calendar', 'Agenda'], ['financeiro', 'wallet', 'Finanças'], ['habitos', 'habits', 'Hábitos']];
 const NAV_GRUPOS0 = [['estudos', 'cap', 'Estudos', [['estudos', 'cap', 'Estudo'], ['leitura', 'book', 'Leitura'], ['filmes', 'film', 'Filmes e séries']]],
   ['vida', 'pin', 'Vida', [['notas', 'note', 'Anotações'], ['diario', 'pen', 'Diário'], ['treinos', 'dumb', 'Treinos'], ['lugares', 'pin', 'Lugares'], ['farmacia', 'pill', 'Farmácia'], ['datas', 'gift', 'Datas'], ['metas', 'target', 'Metas']]]];
-const NAV_GRUPOS = NAV_GRUPOS0.map(g => g[0] === 'vida' ? [g[0], g[1], g[2], [['conversas', 'chat', 'Conversas']].concat(g[3])] : g);
+const NAV_GRUPOS = NAV_GRUPOS0.map(g => g[0] === 'vida' ? [g[0], g[1], g[2], [['conversas', 'chat', 'Conversas']].concat(g[3], [['jogos', 'dice', 'Jogos']])] : g);
 const NAV_FIM = [['conquistas', 'trophy', 'Conquistas'], ['busca', 'search', 'Buscar'], ['manual', 'book', 'Manual'], ['ajustes', 'gear', 'Ajustes']];
 const NAV_ABERTOS = 'mdd_nav', NAV_MINI = 'mdd_nav_mini';
 /** Números pequenos ao lado de cada item: o que pede atenção agora. */
@@ -8640,7 +8747,7 @@ function render() {
 }
 
 const ACOES = {
-  ir: ({ v }) => {
+  ir: ({ v }) => { contaTela(v);
     if (v === 'desejos') v = 'metas';
     if (v === 'evolucao') v = 'inicio'; // tela antiga: evolução virou cartão opcional do Início
     if (v === 'faculdade' || v === 'cursos') { E.abaEstudos = v; v = 'estudos'; }
@@ -8841,6 +8948,16 @@ const ACOES = {
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
   chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
   chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
+  jogoCobra: () => jogoCobra(), jogoDamas: () => jogoDamas(), jogoXadrez: () => jogoXadrez(), dmCasa: ({ r, c }) => damasCasa(+r, +c),
+  dmDesfazer: () => { const D = E.damas; if (!D || !D.hist.length) return; D.b = D.hist.pop(); D.vez = 'v'; D.fim = ''; D.sel = null; D.ult = null; desenharDamas(); },
+  cbIniciar: () => E.cobra && E.cobra.comecar(), cbContinuar: () => E.cobra && E.cobra.pausar(),
+  xzNivel: ({ v }) => { E.xzEsc.nivel = v; $('veu').querySelectorAll('[data-a="xzNivel"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
+  xzCor: ({ v }) => { E.xzEsc.eu = v; $('veu').querySelectorAll('[data-a="xzCor"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
+  xzComecar: () => xzComecar(), xzCasa: ({ i }) => xzCasa(+i), xzNovo: () => novoXadrezEscolha(),
+  xzPromo: ({ v }) => { const X = E.xz, m = X.promo && X.promo.find(p => p.promo === v); X.promo = null; if (!m) return desenharXadrez(); xzRegistrar(m); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, 350); },
+  xzDesfazer: () => { const X = E.xz; if (!X || !X.hist.length) return; let h; do { h = X.hist.pop(); } while (X.hist.length && h.st.vez !== X.eu); Object.assign(X, { st: h.st, lances: h.lances, caps: h.caps, ult: h.ult, sel: -1, fim: '', promo: null }); salvarXz(); desenharXadrez(); },
+  xzDesistir: () => { if (!E.xzConf) { E.xzConf = 1; setTimeout(() => { E.xzConf = 0; }, 2500); return toast('Toque de novo em Desistir para confirmar.'); } const X = E.xz; X.fim = X.eu === 'w' ? 'pretas' : 'brancas'; xzTerminou(); salvarXz(); desenharXadrez(); },
+  painelDono: () => abrirPainelDono(), donoFuncoes: () => abrirFuncoesDono(), donoFuncao: ({ k }) => trocarFuncao(k), donoModerar: () => abrirModerar(), donoOcultar: ({ id }) => ocultarPerfil(id), privacidade: () => abrirPrivacidade(),
   chAbrir: ({ id }) => abrirChat(id), chNova: () => abrirNovaConversa(), chAchar: () => acharCodigo(), chMeuCodigo: () => abrirMeuCodigo(),
   chCopiar: ({ v }) => { try { navigator.clipboard.writeText(v); toast('Código copiado ✓'); } catch (e) { toast(v); } },
   chFiltro: ({ v }) => { E.chFiltro = v; render(); }, chGrupo: () => abrirNovoGrupo(), grpSel: ({ v }) => { E.grpSel[v] = !E.grpSel[v]; $('veu').querySelector(`[data-a="grpSel"][data-v="${CSS.escape(v)}"]`).classList.toggle('on', !!E.grpSel[v]); }, grpCriar: () => criarGrupo(),
@@ -9564,6 +9681,7 @@ function montarEnvio(tipo, id, opc) {
   return { tipo, item, de: meuNome(), nota: opc.nota && num(o.Avaliacao) ? num(o.Avaliacao) : '', comentario: opc.com && t.com && o[t.com] ? String(o[t.com]).slice(0, 400) : '' };
 }
 function abrirCompartilhar(tipo, id) {
+  if (!funcao('compartilhar')) return toast('Compartilhar está desligado no momento.', true);
   E.env = Object.assign({ tipo, id, nota: true, com: true, link: '' }, E.env && E.env.tipo === tipo && E.env.id === id ? E.env : {});
   const t = TIPOS_ENVIO[tipo], o = T(t.tab).find(x => x.ID === id); if (!o) return;
   const d = montarEnvio(tipo, id, { nota: E.env.nota, com: E.env.com }), temNota = !!num(o.Avaliacao), temCom = !!(t.com && o[t.com]);
@@ -12121,6 +12239,7 @@ function ligarDoc() {
 const tamArq = n => n >= 1048576 ? (n / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 const icArq = nome => /\.pdf$/i.test(nome) ? '📕' : /\.(docx?|odt|rtf|txt)$/i.test(nome) ? '📄' : /\.(xlsx?|ods|csv)$/i.test(nome) ? '📊' : /\.(pptx?|odp)$/i.test(nome) ? '📽️' : /\.(mp3|m4a|ogg|wav)$/i.test(nome) ? '🎵' : /\.(zip|rar|7z)$/i.test(nome) ? '🗜️' : '📎';
 async function nbArquivo(b) {
+  if (!funcao('arquivos')) return toast('Anexar arquivos está desligado no momento.', true);
   if (!modoFirebase()) return toast('Arquivos funcionam entrando com a conta Google.', true);
   const arq = await new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.onchange = () => ok(i.files[0] || null); i.click(); }); if (!arq) return;
   if (arq.size > 650 * 1024) return toast(`Esse arquivo tem ${tamArq(arq.size)}. O limite é 650 KB por arquivo.`, true);
@@ -12243,6 +12362,7 @@ function notaEscolher(titulo, itens, acao) {
 // v75 · Treinos estilo app de academia: check-in, sequência, rotinas e treino ao vivo
 // =====================================================================
 IC.wifi = '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/><path d="M3 3l18 18"/>';
+IC.copy = '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>';
 IC.fire = '<path d="M12 22c4 0 7-2.7 7-6.8 0-3.2-2-5.7-3.6-7.4-.4 1.8-1.4 3-2.6 3.4.3-3.4-1.2-6.6-4.3-9.2.2 3.7-1.6 6-3.2 8C4.3 11.3 5 13.6 5 15.2 5 19.3 8 22 12 22z"/>';
 IC.chat = '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/>';
 IC.mic = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>';
@@ -12426,6 +12546,7 @@ function listaChats() {
       <div class="r"><small>${c.ultima ? horaMsg(c.ultima.em) : ''}</small>${nl ? '<i></i>' : ''}</div></div>`; }).join('') || '<div class="card vazio">Nada aqui.</div>';
 }
 function telaConversas() {
+  if (!funcao('conversas')) return `${cabeca('Conversas', '', '')}<div class="card vazio">As Conversas estão desligadas no momento.</div>`;
   if (!modoFirebase()) return `${cabeca('Conversas', '', '')}<div class="card vazio">As conversas funcionam entrando com a conta Google (em Ajustes).</div>`;
   ligarConversas();
   return `${cabeca('Conversas', '', `<button class="ibtn" data-a="chMeuCodigo" aria-label="Meu código">${ic('qr')}</button><button class="ibtn" data-a="chNova" aria-label="Nova conversa">${ic('plus')}</button>`)}
@@ -12453,9 +12574,10 @@ async function buscarPessoas(txt) {
   if (!ws.length) { el.innerHTML = '<p class="nota">Digite pelo menos 2 letras do nome de quem usa o Meu Dia.</p>'; return; }
   el.innerHTML = '<div class="ch-car"><i></i><i></i><i></i></div>';
   if (!navigator.onLine) { el.innerHTML = '<p class="nota">Sem internet agora. A busca de pessoas volta quando conectar.</p>'; return; }
+  if (!funcao('buscaPessoas')) { el.innerHTML = '<p class="nota">A busca por nome está desligada. Use o código da pessoa.</p>'; return; }
   let r = []; try { r = await FB.buscarPerfis(ws[0].slice(0, 15)); } catch (e) { el.innerHTML = '<p class="nota">Não deu para procurar agora. Confira a internet.</p>'; return; }
   if (!$('chPesRes')) return; const eu = meuUid();
-  r = r.filter(p => p.uid !== eu && p.visivel !== false && ws.every(w => (p.prefixos || []).some(x => x === w.slice(0, 15)) || semAcento(p.nomeCompleto || p.nome || '').toLowerCase().includes(w)));
+  r = r.filter(p => p.uid !== eu && p.visivel !== false && !p.oculto && ws.every(w => (p.prefixos || []).some(x => x === w.slice(0, 15)) || semAcento(p.nomeCompleto || p.nome || '').toLowerCase().includes(w)));
   E.pessoas = r;
   el.innerHTML = r.length ? r.map(p => { const ja = E.chats.some(c => !c.grupo && (c.membros || []).includes(p.uid));
     return `<button class="ch-pr" data-a="chCom" data-id="${esc(p.uid)}">${avatarChat(p.nome, p.foto, p.uid)}<div><b>${esc(p.nomeCompleto || p.nome)}</b><small>${ja ? 'Vocês já conversam' : 'Toque para conversar'}</small></div>${ic('chev')}</button>`; }).join('')
@@ -12567,6 +12689,356 @@ function abrirItemChat(id) {
     <div class="env-palco">${cartaoEnvio(m.env, 'vira')}</div>${t.st.length ? `<div class="env-onde"><span>Salvar em</span>${t.st.map((s, k) => `<button class="${k ? '' : 'on'}" data-a="envOnde" data-v="${k}">${s}</button>`).join('')}</div>` : ''}
     <div class="acoes"><button class="btn sec2" data-a="chVoltar">Voltar</button><button class="btn pri env-salvar" data-a="envSalvar">${ic('plus')} Salvar no meu app</button></div>`, 'medio env-painel');
 }
+
+// =====================================================================
+// Painel do dono (escondido: 7 toques na versão em Ajustes). Só números, nada do conteúdo das pessoas.
+// =====================================================================
+const USO = { telas: {}, erros: [], envio: 0 };
+function plataformaApp() {
+  const u = navigator.userAgent, so = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Outro';
+  const nav = /SamsungBrowser/.test(u) ? 'Samsung' : /Edg\//.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /CriOS|Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Outro';
+  const inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  return { so, nav, inst };
+}
+function contaTela(t) { if (t) USO.telas[t] = (USO.telas[t] || 0) + 1; }
+window.addEventListener('error', e => { const m = String(e.message || '').slice(0, 160); if (m && USO.erros.length < 5) USO.erros.push({ m, v: APP_VERSAO, em: Date.now() }); });
+window.addEventListener('unhandledrejection', e => { const m = String((e.reason && e.reason.message) || e.reason || '').slice(0, 160); if (m && !/permission|network|offline|Failed to fetch/i.test(m) && USO.erros.length < 5) USO.erros.push({ m, v: APP_VERSAO, em: Date.now() }); });
+async function enviarUso(forcar) {
+  if (!modoFirebase() || !FB || !FB.registrarUso || !navigator.onLine) return; let uid; try { uid = PonteFB.uid(); } catch (e) { return; }
+  if (!forcar && Date.now() - USO.envio < 120000 && !USO.erros.length) return; USO.envio = Date.now();
+  const p = plataformaApp(), hoje = hojeIso(), itens = TABELAS_APP.filter(t => t !== 'Config').reduce((a, t) => a + T(t).length, 0);
+  const base = { nome: meuNome(), versao: APP_VERSAO, ultimo: Date.now(), dia: hoje, so: p.so, nav: p.nav, instalado: p.inst, itens, tema: cfg('Tema', 'Automático') };
+  const telas = USO.telas, erros = USO.erros; USO.telas = {}; USO.erros = [];
+  try { await FB.registrarUso(uid, base, telas, erros, hoje); } catch (e) { Object.entries(telas).forEach(([k, v]) => { USO.telas[k] = (USO.telas[k] || 0) + v; }); }
+}
+setInterval(() => enviarUso(false), 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarUso(true); });
+setTimeout(() => enviarUso(true), 8000);
+// ---------- Painel ----------
+let toquesVersao = 0, tToques = 0;
+function toqueVersao() {
+  clearTimeout(tToques); tToques = setTimeout(() => { toquesVersao = 0; }, 2500);
+  if (++toquesVersao >= 7) { toquesVersao = 0; vibrar([20, 40, 20]); abrirPainelDono(); } else if (toquesVersao >= 4) toast(`Mais ${7 - toquesVersao}…`);
+}
+const NOMES_TELA = { inicio: 'Hoje', presenca: 'Agenda', financeiro: 'Finanças', habitos: 'Hábitos', estudos: 'Estudos', leitura: 'Leitura', filmes: 'Filmes', notas: 'Anotações', treinos: 'Treinos', lugares: 'Lugares', diario: 'Diário', conversas: 'Conversas', farmacia: 'Farmácia', datas: 'Datas', metas: 'Metas', conquistas: 'Conquistas', ajustes: 'Ajustes', manual: 'Manual', mais: 'Mais', foco: 'Foco' };
+const barrasDono = (obj, total) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => `<div class="dn-bar"><span>${esc(k)}</span><i><b style="width:${Math.max(3, v / Math.max(1, total) * 100)}%"></b></i><em>${v}</em></div>`).join('') || '<p class="nota">Ainda sem dados.</p>';
+async function abrirPainelDono() {
+  abrirVeu(`<h2>Painel do dono</h2><div class="ch-car"><i></i><i></i><i></i></div>`, 'largo dn-painel');
+  let us; try { await enviarUso(true); us = await FB.lerUso(); } catch (e) {
+    let uid = ''; try { uid = PonteFB.uid(); } catch (x) {}
+    return abrirVeu(`<h2>Painel do dono</h2><p class="nota">Só a conta do dono do app vê este painel. Se o dono é você, falta liberar o seu ID nas regras do Firebase.</p>
+      <div class="dn-id"><small>Seu ID</small><b>${esc(uid || '—')}</b><button class="btns" data-a="chCopiar" data-v="${esc(uid)}">Copiar</button></div>
+      <p class="nota">No Firebase: Firestore Database → Regras. Troque <b>SEU_ID_AQUI</b> pelo ID acima no bloco <code>match /uso/{uid}</code> e publique.</p>
+      <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
+  }
+  const agora = Date.now(), dia = 86400000, ativos = n => us.filter(u => agora - num(u.ultimo) < n * dia).length;
+  const soma = k => { const o = {}; us.forEach(u => { const v = u[k]; if (v != null && v !== '') o[v] = (o[v] || 0) + 1; }); return o; };
+  const telas = {}; us.forEach(u => Object.entries(u.telas || {}).forEach(([k, v]) => { const n = NOMES_TELA[k] || k; telas[n] = (telas[n] || 0) + num(v); }));
+  const totTelas = Math.max(...Object.values(telas), 1), erros = us.flatMap(u => (u.erros || []).map(e => Object.assign({ quem: u.nome }, e))).sort((a, b) => b.em - a.em).slice(0, 12);
+  const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
+  const inst = us.filter(u => u.instalado).length;
+  abrirVeu(`<h2>Painel do dono</h2><p class="nota">Só números de uso. Nenhum conteúdo das pessoas aparece aqui.</p>
+    <div class="dn-k"><div><b>${us.length}</b><small>pessoas</small></div><div><b>${ativos(1)}</b><small>hoje</small></div><div><b>${ativos(7)}</b><small>7 dias</small></div><div><b>${ativos(30)}</b><small>30 dias</small></div></div>
+    <div class="dn-g"><div class="card"><div class="sec">Telas mais abertas</div>${barrasDono(telas, totTelas)}</div>
+      <div class="card"><div class="sec">Aparelhos</div>${barrasDono(soma('so'), us.length)}<div class="sec" style="margin-top:12px">Navegador</div>${barrasDono(soma('nav'), us.length)}
+        <p class="nota" style="margin-top:8px">${inst} de ${us.length} usam o app instalado na tela de início.</p></div>
+      <div class="card"><div class="sec">Versão do app</div>${barrasDono(Object.fromEntries(Object.entries(soma('versao')).map(([k, v]) => ['v' + k + (k === APP_VERSAO ? ' (atual)' : ''), v])), us.length)}</div>
+      <div class="card"><div class="sec">Erros recentes</div>${erros.length ? erros.map(e => `<div class="dn-err"><b>${esc(e.m)}</b><small>v${esc(e.v)} · ${esc(e.quem || '')} · ${quando(e.em)}</small></div>`).join('') : '<p class="nota">Nenhum erro registrado 🎉</p>'}</div></div>
+    <div class="card"><div class="sec">Pessoas</div><div class="dn-tab"><div class="h"><span>Nome</span><span>Aparelho</span><span>Versão</span><span>Itens</span><span>Último uso</span></div>
+      ${us.sort((a, b) => num(b.ultimo) - num(a.ultimo)).map(u => `<div><span>${esc(u.nome || '—')}</span><span>${esc(u.so || '')}${u.instalado ? ' 📲' : ''}</span><span>v${esc(u.versao || '?')}</span><span>${num(u.itens)}</span><span>${quando(u.ultimo)}</span></div>`).join('')}</div>
+      <p class="nota" style="margin-top:8px">“Itens” é só a quantidade de coisas salvas, para ter noção de uso e espaço.</p></div>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button><button class="btn pri" data-a="painelDono">${ic('refresh')} Atualizar</button></div>`, 'largo dn-painel');
+}
+function abrirPrivacidade() {
+  abrirVeu(`<h2>Privacidade</h2><div class="priv">
+    <p><b>Onde ficam seus dados.</b> No seu celular e na nuvem do Google (Firebase), na sua conta. Só a sua conta consegue ler os seus dados.</p>
+    <p><b>O que o dono do app vê.</b> Apenas números de uso, para melhorar o app: quantas pessoas usam, qual tela é mais aberta, aparelho, versão do app, quantidade de itens salvos e erros que aconteceram. <b>Nunca</b> o conteúdo: finanças, diário, humor, remédios, anotações, fotos ou conversas não aparecem no painel.</p>
+    <p><b>Conversas.</b> As mensagens ficam guardadas para você e para quem participa da conversa.</p>
+    <p><b>Compartilhar.</b> Quando você manda um link, só o que você escolheu mandar vai junto.</p>
+    <p><b>Apagar.</b> Quer apagar sua conta e tudo que está nela? Fale com o dono do app.</p></div>
+    <div class="acoes"><button class="btn pri" data-a="fechar">Entendi</button></div>`, 'medio');
+}
+
+// ---------- Modo dono: quem é dono é decidido pelas regras do Firebase (o app só pergunta) ----------
+const FUNCOES_APP = [['conversas', 'Conversas', 'Mensagens entre quem usa o app'], ['buscaPessoas', 'Achar pessoas pelo nome', 'Em Conversas → Nova conversa'], ['compartilhar', 'Compartilhar', 'Mandar livro, filme, lugar ou nota por link'], ['arquivos', 'Arquivos nas anotações', 'Anexar PDF, documentos e planilhas']];
+E.funcoes = ls.get('mdd_funcoes') || {}; E.dono = ls.get('mdd_dono') === true;
+const funcao = k => E.funcoes[k] !== false;
+function aplicarFuncoes() { FUNCOES_APP.forEach(([k]) => document.body.classList.toggle('sem-' + k, !funcao(k))); }
+async function verificarDono() {
+  if (!modoFirebase() || !FB || !FB.souDono) return; try { PonteFB.uid(); } catch (e) { return; }
+  try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); aplicarFuncoes(); } } catch (e) {}
+  let d = false; try { d = await FB.souDono(); } catch (e) { if (!navigator.onLine || !/permission/i.test(String(e.code || e.message))) return; }
+  if (d !== E.dono) { E.dono = d; ls.set('mdd_dono', d); if (E.tela === 'ajustes') render(); }
+}
+setTimeout(() => { aplicarFuncoes(); verificarDono(); }, 3000);
+function cardDono() {
+  if (!modoFirebase()) return ''; let uid = ''; try { uid = PonteFB.uid(); } catch (e) { return ''; }
+  return `<div class="card aj-id"><div class="sec">Seu ID</div><div class="dn-id"><b>${esc(uid)}</b><button class="btns" data-a="chCopiar" data-v="${esc(uid)}">${ic('copy')} Copiar</button></div>
+    <p class="nota">É o número da sua conta. Serve para suporte e para configurar quem é dono do app.</p></div>
+    ${E.dono ? `<div class="card aj-dono"><div class="sec">${ic('shield')} Modo dono</div><p class="nota">Só a sua conta vê esta parte.</p>
+      <div class="dn-bts"><button data-a="painelDono"><i>${ic('trophy')}</i><b>Painel de uso</b><small>Pessoas, telas, aparelhos, erros</small></button>
+        <button data-a="donoFuncoes"><i>${ic('gear')}</i><b>Funções do app</b><small>Ligar ou desligar para todos</small></button>
+        <button data-a="donoModerar"><i>${ic('users')}</i><b>Moderar Conversas</b><small>Perfis e busca por nome</small></button></div></div>` : ''}`;
+}
+function abrirFuncoesDono() {
+  abrirVeu(`<h2>Funções do app</h2><p class="nota">Vale para todo mundo assim que abrirem o app. Os dados de ninguém são apagados: a função só some da tela.</p>
+    ${FUNCOES_APP.map(([k, n, d]) => `<button class="env-opt" data-a="donoFuncao" data-k="${k}"><span>${ic(funcao(k) ? 'check' : 'x')}</span><div class="t"><b>${n}</b><small>${d}</small></div><i class="tg ${funcao(k) ? 'on' : ''}"></i></button>`).join('')}
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
+}
+async function trocarFuncao(k) {
+  const novo = Object.assign({}, E.funcoes, { [k]: !funcao(k) });
+  try { await FB.salvarFuncoes(novo); } catch (e) { return toast('Não deu para salvar: ' + (/permission/i.test(String(e.code || e.message)) ? 'falta liberar o modo dono nas regras' : e.message), true); }
+  E.funcoes = novo; ls.set('mdd_funcoes', novo); aplicarFuncoes(); abrirFuncoesDono(); toast(funcao(k) ? 'Ligada para todos ✓' : 'Desligada para todos');
+}
+async function abrirModerar() {
+  abrirVeu(`<h2>Moderar Conversas</h2><div class="ch-car"><i></i><i></i><i></i></div>`, 'medio');
+  let ps; try { ps = await FB.listarPerfis(); } catch (e) { return abrirVeu(`<h2>Moderar Conversas</h2><p class="nota">Não deu para carregar agora.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
+  E.perfisMod = ps; const eu = meuUid();
+  abrirVeu(`<h2>Moderar Conversas</h2><p class="nota">${plural(ps.length, 'perfil', 'perfis')}. Tirar da busca esconde a pessoa da busca por nome. Quem já conversa com ela continua conversando, e ainda dá para achar pelo código.</p>
+    <div class="dn-mod">${ps.sort((a, b) => num(b.em) - num(a.em)).map(p => `<div class="${p.oculto ? 'oc' : ''}">${avatarChat(p.nome, p.foto, p.uid)}<div class="t"><b>${esc(p.nomeCompleto || p.nome || '—')}${p.uid === eu ? ' (você)' : ''}</b><small>código ${esc(p.codigo || '—')} · ${p.oculto ? 'fora da busca (moderado)' : p.visivel === false ? 'escolheu não aparecer' : 'aparece na busca'}</small></div>
+      ${p.uid === eu ? '' : `<button class="btns" data-a="donoOcultar" data-id="${esc(p.uid)}">${p.oculto ? 'Devolver à busca' : 'Tirar da busca'}</button>`}</div>`).join('') || '<p class="nota">Ninguém abriu as Conversas ainda.</p>'}</div>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
+}
+async function ocultarPerfil(id) {
+  const p = (E.perfisMod || []).find(x => x.uid === id); if (!p) return;
+  try { await FB.salvarPerfil(id, { oculto: !p.oculto }); } catch (e) { return toast('Não deu: ' + (/permission/i.test(String(e.code || e.message)) ? 'falta liberar o modo dono nas regras' : e.message), true); }
+  toast(p.oculto ? 'Voltou para a busca ✓' : 'Tirado da busca ✓'); abrirModerar();
+}
+
+// ---------- Damas (contra o computador) ----------
+function damasInicio() { const b = [...Array(8)].map(() => Array(8).fill(null)); for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2) { if (r < 3) b[r][c] = { p: 'c', d: false }; else if (r > 4) b[r][c] = { p: 'v', d: false }; } return b; }
+function damasMovs(b, quem) {
+  const caps = [], simples = [], dirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]], dentro = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  const cadeia = (b2, r, c, pc, cam, comidos) => { let achou = false;
+    for (const [dr, dc] of dirs) { if (!pc.d && (quem === 'v' ? dr > 0 : dr < 0) && !cam.length && false) continue;
+      if (pc.d) { let rr = r + dr, cc = c + dc; while (dentro(rr, cc) && !b2[rr][cc]) { rr += dr; cc += dc; }
+        if (dentro(rr, cc) && b2[rr][cc].p !== quem && !comidos.some(x => x[0] === rr && x[1] === cc)) { let r2 = rr + dr, c2 = cc + dc; while (dentro(r2, c2) && !b2[r2][c2]) { achou = true; const nb = b2.map(l => l.slice()); nb[r2][c2] = pc; nb[r][c] = null; nb[rr][cc] = null; cadeia(nb, r2, c2, pc, cam.concat([[r2, c2]]), comidos.concat([[rr, cc]])); r2 += dr; c2 += dc; } } }
+      else { const rr = r + dr, cc = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
+        if (dentro(r2, c2) && b2[rr][cc] && b2[rr][cc].p !== quem && !b2[r2][c2]) { achou = true; const nb = b2.map(l => l.slice()); nb[r2][c2] = pc; nb[r][c] = null; nb[rr][cc] = null; cadeia(nb, r2, c2, pc, cam.concat([[r2, c2]]), comidos.concat([[rr, cc]])); } } }
+    if (!achou && cam.length) caps.push({ cam, comidos }); };
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const pc = b[r][c]; if (!pc || pc.p !== quem) continue;
+    const n0 = caps.length; cadeia(b, r, c, pc, [], []); for (let k = n0; k < caps.length; k++) caps[k].de = [r, c];
+    for (const [dr, dc] of dirs) { if (!pc.d && (quem === 'v' ? dr > 0 : dr < 0)) continue; let rr = r + dr, cc = c + dc;
+      while (dentro(rr, cc) && !b[rr][cc]) { simples.push({ de: [r, c], cam: [[rr, cc]], comidos: [] }); if (!pc.d) break; rr += dr; cc += dc; } } }
+  if (caps.length) { const mx = Math.max(...caps.map(x => x.comidos.length)); return caps.filter(x => x.comidos.length === mx); }
+  return simples;
+}
+function damasAplicar(b, m) { const nb = b.map(l => l.slice()), [r, c] = m.de, pc = Object.assign({}, nb[r][c]), [rf, cf] = m.cam[m.cam.length - 1]; nb[r][c] = null; m.comidos.forEach(([x, y]) => { nb[x][y] = null; }); if ((pc.p === 'v' && rf === 0) || (pc.p === 'c' && rf === 7)) pc.d = true; nb[rf][cf] = pc; return nb; }
+function damasPlacar(b, quem) { let s = 0; b.forEach((l, r) => l.forEach(p => { if (!p) return; const v = (p.d ? 3 : 1) + (p.d ? 0 : (p.p === 'c' ? r : 7 - r) * .05); s += p.p === quem ? v : -v; })); return s; }
+function damasIA(b) {
+  const ms = damasMovs(b, 'c'); if (!ms.length) return null; let melhor = null, nota = -1e9;
+  for (const m of ms) { const nb = damasAplicar(b, m), rs = damasMovs(nb, 'v'); let pior = 1e9;
+    if (!rs.length) pior = 999; for (const r of rs) pior = Math.min(pior, damasPlacar(damasAplicar(nb, r), 'c')); const n = pior + Math.random() * .3; if (n > nota) { nota = n; melhor = m; } }
+  return melhor;
+}
+// ---------- Xadrez: regras completas (roque, en passant, promoção, xeque-mate, afogamento) e computador com 3 níveis ----------
+const XV = { P: 100, N: 320, B: 335, R: 500, Q: 900, K: 0 };
+const XPST = {
+  P: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,22,22,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+  N: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+  B: [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+  R: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+  Q: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+  K: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20] };
+const XGLIFO = { K: '♚\uFE0E', Q: '♛\uFE0E', R: '♜\uFE0E', B: '♝\uFE0E', N: '♞\uFE0E', P: '♟\uFE0E' }, XLETRA = { K: 'R', Q: 'D', R: 'T', B: 'B', N: 'C', P: '' };
+function xNovo() { const L = 'RNBQKBNR', b = Array(64).fill(null); for (let c = 0; c < 8; c++) { b[c] = 'b' + L[c]; b[8 + c] = 'bP'; b[48 + c] = 'wP'; b[56 + c] = 'w' + L[c]; } return { b, vez: 'w', roque: { wK: 1, wQ: 1, bK: 1, bQ: 1 }, ep: -1, meio: 0 }; }
+const xCor = p => p && p[0], xTipo = p => p && p[1], xOutra = c => c === 'w' ? 'b' : 'w';
+function xAtacada(b, i, por) {
+  const r = i >> 3, c = i & 7, em = (rr, cc) => rr >= 0 && rr < 8 && cc >= 0 && cc < 8 ? b[rr * 8 + cc] : undefined;
+  const pd = por === 'w' ? 1 : -1; for (const dc of [-1, 1]) if (em(r + pd, c + dc) === por + 'P') return true;
+  for (const [dr, dc] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) if (em(r + dr, c + dc) === por + 'N') return true;
+  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if ((dr || dc) && em(r + dr, c + dc) === por + 'K') return true;
+  for (const [dr, dc, ts] of [[1, 0, 'RQ'], [-1, 0, 'RQ'], [0, 1, 'RQ'], [0, -1, 'RQ'], [1, 1, 'BQ'], [1, -1, 'BQ'], [-1, 1, 'BQ'], [-1, -1, 'BQ']]) {
+    let rr = r + dr, cc = c + dc; while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const p = b[rr * 8 + cc]; if (p) { if (p[0] === por && ts.includes(p[1])) return true; break; } rr += dr; cc += dc; } }
+  return false;
+}
+const xReiEm = (b, cor) => b.indexOf(cor + 'K');
+const xXeque = (st, cor) => xAtacada(st.b, xReiEm(st.b, cor), xOutra(cor));
+function xPseudo(st, soCap) {
+  const { b, vez } = st, ms = [], add = (de, para, ex) => { const cap = b[para]; if (soCap && !cap && !(ex && ex.ep)) return; ms.push(Object.assign({ de, para, pc: b[de], cap: cap || (ex && ex.ep ? xOutra(vez) + 'P' : null) }, ex)); };
+  for (let i = 0; i < 64; i++) { const p = b[i]; if (!p || p[0] !== vez) continue; const r = i >> 3, c = i & 7, t = p[1];
+    if (t === 'P') { const d = vez === 'w' ? -1 : 1, ini = vez === 'w' ? 6 : 1, fim = vez === 'w' ? 0 : 7, f = i + d * 8;
+      const promo = (de, para) => { if ((para >> 3) === fim) ['Q', 'R', 'B', 'N'].forEach(q => add(de, para, { promo: q })); else add(de, para); };
+      if (!soCap && f >= 0 && f < 64 && !b[f]) { promo(i, f); if (r === ini && !b[f + d * 8]) add(i, f + d * 8, { duplo: 1 }); }
+      for (const dc of [-1, 1]) { const cc = c + dc, rr = r + d; if (cc < 0 || cc > 7 || rr < 0 || rr > 7) continue; const a = rr * 8 + cc;
+        if (b[a] && b[a][0] !== vez) promo(i, a); else if (a === st.ep) add(i, a, { ep: 1 }); } continue; }
+    const pulos = t === 'N' ? [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]] : t === 'K' ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] : null;
+    if (pulos) { for (const [dr, dc] of pulos) { const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue; const a = rr * 8 + cc; if (!b[a] || b[a][0] !== vez) add(i, a); }
+      if (t === 'K' && !soCap) { const lin = vez === 'w' ? 56 : 0, ad = xOutra(vez); if (i === lin + 4 && !xAtacada(b, i, ad)) {
+        if (st.roque[vez + 'K'] && !b[lin + 5] && !b[lin + 6] && b[lin + 7] === vez + 'R' && !xAtacada(b, lin + 5, ad) && !xAtacada(b, lin + 6, ad)) add(i, lin + 6, { roque: 'K' });
+        if (st.roque[vez + 'Q'] && !b[lin + 3] && !b[lin + 2] && !b[lin + 1] && b[lin] === vez + 'R' && !xAtacada(b, lin + 3, ad) && !xAtacada(b, lin + 2, ad)) add(i, lin + 2, { roque: 'Q' }); } }
+      continue; }
+    const dirs = t === 'R' ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : t === 'B' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    for (const [dr, dc] of dirs) { let rr = r + dr, cc = c + dc; while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { const a = rr * 8 + cc; if (b[a]) { if (b[a][0] !== vez) add(i, a); break; } add(i, a); rr += dr; cc += dc; } } }
+  return ms;
+}
+function xAplicar(st, m) {
+  const b = st.b.slice(), vez = st.vez, roque = Object.assign({}, st.roque); b[m.para] = m.promo ? vez + m.promo : m.pc; b[m.de] = null;
+  if (m.ep) b[m.para + (vez === 'w' ? 8 : -8)] = null;
+  if (m.roque) { const lin = vez === 'w' ? 56 : 0; if (m.roque === 'K') { b[lin + 5] = b[lin + 7]; b[lin + 7] = null; } else { b[lin + 3] = b[lin]; b[lin] = null; } }
+  if (m.pc[1] === 'K') { roque[vez + 'K'] = 0; roque[vez + 'Q'] = 0; }
+  [[63, 'wK'], [56, 'wQ'], [7, 'bK'], [0, 'bQ']].forEach(([q, k]) => { if (m.de === q || m.para === q) roque[k] = 0; });
+  return { b, vez: xOutra(vez), roque, ep: m.duplo ? (m.de + m.para) / 2 : -1, meio: m.pc[1] === 'P' || m.cap ? 0 : st.meio + 1 };
+}
+function xLegais(st, soCap) { return xPseudo(st, soCap).filter(m => { const n = xAplicar(st, m); return !xAtacada(n.b, xReiEm(n.b, st.vez), n.vez); }); }
+function xAvaliar(st) {
+  let s = 0, pecas = 0; for (let i = 0; i < 64; i++) { const p = st.b[i]; if (!p) continue; if (p[1] !== 'K' && p[1] !== 'P') pecas++; const idx = p[0] === 'w' ? i : (7 - (i >> 3)) * 8 + (i & 7);
+    let v = XV[p[1]] + XPST[p[1]][idx]; if (p[1] === 'K' && pecas < 4) v = 0; s += p[0] === 'w' ? v : -v; }
+  return st.vez === 'w' ? s : -s;
+}
+function xOrdenar(ms) { return ms.sort((a, b) => (b.cap ? XV[b.cap[1]] * 10 - XV[a.pc[1]] : 0) + (b.promo ? 800 : 0) - ((a.cap ? XV[a.cap[1]] * 10 - XV[b.pc[1]] : 0) + (a.promo ? 800 : 0))); }
+function xQuiesc(st, a, b, d) { const ev = xAvaliar(st); if (ev >= b) return b; if (ev > a) a = ev; if (d <= 0) return a;
+  for (const m of xOrdenar(xLegais(st, true))) { const v = -xQuiesc(xAplicar(st, m), -b, -a, d - 1); if (v >= b) return b; if (v > a) a = v; } return a; }
+function xBusca(st, prof, a, b, q) {
+  const ms = xLegais(st); if (!ms.length) return xXeque(st, st.vez) ? -100000 - prof : 0; if (prof === 0) return q ? xQuiesc(st, a, b, q) : xAvaliar(st);
+  for (const m of xOrdenar(ms)) { const v = -xBusca(xAplicar(st, m), prof - 1, -b, -a, q); if (v >= b) return b; if (v > a) a = v; } return a;
+}
+function xMelhor(st, nivel) {
+  const ms = xOrdenar(xLegais(st)); if (!ms.length) return null; const [prof, q, ruido] = nivel === 'facil' ? [1, 0, 120] : nivel === 'medio' ? [2, 2, 25] : [3, 2, 4];
+  let melhor = ms[0], nota = -1e9; for (const m of ms) { const v = -xBusca(xAplicar(st, m), prof - 1, -1e9, 1e9, q) + Math.random() * ruido; if (v > nota) { nota = v; melhor = m; } } return melhor;
+}
+const xCasa = i => 'abcdefgh'[i & 7] + (8 - (i >> 3));
+function xSan(st, m) {
+  if (m.roque) return m.roque === 'K' ? 'O-O' : 'O-O-O'; const t = m.pc[1]; let s = '';
+  if (t === 'P') s = (m.cap ? 'abcdefgh'[m.de & 7] + 'x' : '') + xCasa(m.para) + (m.promo ? '=' + XLETRA[m.promo] : '');
+  else { const amb = xLegais(st).filter(o => o.pc === m.pc && o.para === m.para && o.de !== m.de); s = XLETRA[t] + (amb.length ? (amb.some(o => (o.de & 7) === (m.de & 7)) ? String(8 - (m.de >> 3)) : 'abcdefgh'[m.de & 7]) : '') + (m.cap ? 'x' : '') + xCasa(m.para); }
+  const n = xAplicar(st, m); if (xXeque(n, n.vez)) s += xLegais(n).length ? '+' : '#'; return s;
+}
+function xFim(st) {
+  const ms = xLegais(st); if (!ms.length) return xXeque(st, st.vez) ? (st.vez === 'w' ? 'pretas' : 'brancas') : 'afogado';
+  const ps = st.b.filter(p => p && p[1] !== 'K'); if (!ps.length || (ps.length === 1 && 'NB'.includes(ps[0][1]))) return 'material'; if (st.meio >= 100) return '50'; return '';
+}
+
+// =====================================================================
+// Jogos: xadrez, damas e cobrinha. Tudo roda no aparelho, funciona sem internet.
+// =====================================================================
+const JG_LS = 'mdd_jogos', XZ_LS = 'mdd_xadrez';
+const jgRec = () => ls.get(JG_LS) || {}, jgSalvar = (k, v) => { const r = jgRec(); r[k] = v; ls.set(JG_LS, r); };
+function telaJogos() {
+  const r = jgRec(), xz = ls.get(XZ_LS), xr = r.xadrez || {};
+  const card = (a, cls, titulo, sub, info, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><small>${sub}</small><b>${titulo}</b><em>${info}</em></span><span class="jgc-ir">${ic('chev')}</span></button>`;
+  return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', '')}
+  <div class="jg-lista">
+    ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o computador, 3 níveis', `<i>♞</i>`)}
+    ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Regras brasileiras, contra o computador', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
+    ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
+  </div><p class="nota jg-off">${ic('wifi')} Os jogos rodam no próprio aparelho: funcionam sem internet.</p>`;
+}
+const jgTopo = (titulo, dir = '') => `<span class="cp-top" style="display:none"></span><div class="jgx-h"><button class="jgx-b" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><b>${titulo}</b><span class="jgx-d">${dir}</span></div>`;
+// ---------- Xadrez ----------
+function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
+function novoXadrezEscolha() {
+  const s = ls.get(XZ_LS) || {};
+  abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo"><div class="xz-rei">♚</div><h3>Nova partida</h3>
+    <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', 'Para aprender'], ['medio', 'Médio', 'Desafio honesto'], ['dificil', 'Difícil', 'Pensa 3 lances']].map(([k, n, d]) => `<button class="${(s.nivel || 'medio') === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O celular começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
+    <button class="xz-jogar" data-a="xzComecar">Começar partida</button></div>`, 'medio jgx');
+  E.xzEsc = { nivel: s.nivel || 'medio', eu: s.eu || 'w' };
+}
+function xzComecar() { const { nivel, eu } = E.xzEsc; E.xz = { st: xNovo(), hist: [], lances: [], nivel, eu, sel: -1, ult: null, fim: '', caps: { w: [], b: [] } }; salvarXz(); desenharXadrez(); if (eu === 'b') setTimeout(xzVezIA, 500); }
+const salvarXz = () => ls.set(XZ_LS, E.xz);
+function desenharXadrez() {
+  const X = E.xz, st = X.st, minhaVez = st.vez === X.eu && !X.fim, legais = minhaVez ? xLegais(st) : [], alvos = X.sel >= 0 ? legais.filter(m => m.de === X.sel) : [];
+  const xeque = xXeque(st, st.vez) ? xReiEm(st.b, st.vez) : -1, ordem = [...Array(64).keys()], vis = X.eu === 'w' ? ordem : ordem.reverse();
+  const mat = c => X.caps[c].reduce((a, p) => a + XV[p[1]], 0), dif = mat('w') - mat('b');
+  const linhaCap = cor => `<div class="xz-cap">${X.caps[cor].slice().sort((a, b) => XV[b[1]] - XV[a[1]]).map(p => `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>`).join('')}${(cor === 'w' ? dif : -dif) > 0 ? `<em>+${Math.abs(dif) / 100 | 0}</em>` : ''}</div>`;
+  const quemPensa = !X.fim && st.vez !== X.eu, nomeN = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' }[X.nivel];
+  const casas = vis.map(i => { const p = st.b[i], r = i >> 3, c = i & 7, alvo = alvos.find(m => m.para === i), pode = minhaVez && X.sel < 0 && legais.some(m => m.de === i);
+    const cls = ['xz-c', (r + c) % 2 ? 'e' : 'cl', X.sel === i ? 'sel' : '', X.ult && (X.ult[0] === i || X.ult[1] === i) ? 'ult' : '', i === xeque ? 'xq' : '', alvo ? (p || alvo.ep ? 'come' : 'vai') : '', pode ? 'pode' : ''].filter(Boolean).join(' ');
+    const coordL = (X.eu === 'w' ? c === 0 : c === 7) ? `<small class="xz-n">${8 - r}</small>` : '', coordC = (X.eu === 'w' ? r === 7 : r === 0) ? `<small class="xz-l">${'abcdefgh'[c]}</small>` : '';
+    return `<button class="${cls}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}${p ? `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
+  const lances = X.lances.reduce((a, s, k) => a + (k % 2 ? ` <span>${s}</span></li>` : `<li><em>${k / 2 + 1}.</em> <span>${s}</span>`), '') + (X.lances.length % 2 ? '</li>' : '');
+  const fimTx = { brancas: 'Xeque-mate! As brancas vencem.', pretas: 'Xeque-mate! As pretas vencem.', afogado: 'Afogamento: empate.', material: 'Empate por falta de peças.', '50': 'Empate pela regra dos 50 lances.' }[X.fim] || '';
+  abrirVeu(`${jgTopo('Xadrez', nomeN)}<div class="xz">
+    <div class="xz-jog topo"><span class="xz-av">${X.eu === 'w' ? '♚' : '♔'}</span><div><b>Celular</b><small>${quemPensa ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nomeN}</small></div>${linhaCap(xOutra(X.eu))}</div>
+    <div class="xz-tab">${casas}${X.promo ? `<div class="xz-promo"><div>${['Q', 'R', 'B', 'N'].map(q => `<button data-a="xzPromo" data-v="${q}"><i class="xz-pz ${X.eu}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : ''}${X.fim ? `<div class="xz-fim"><div><b>${fimTx}</b><small>${X.lances.length} meios-lances</small><button data-a="xzNovo">Nova partida</button></div></div>` : ''}</div>
+    <div class="xz-jog"><span class="xz-av eu">${X.eu === 'w' ? '♔' : '♚'}</span><div><b>Você</b><small>${X.fim ? 'Fim de jogo' : minhaVez ? (xeque >= 0 ? 'Xeque! Proteja o rei' : 'Sua vez') : 'Aguarde'}</small></div>${linhaCap(X.eu)}</div>
+    <div class="xz-acs"><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
+    ${X.lances.length ? `<ol class="xz-lances" id="xzLances">${lances}</ol>` : ''}</div>`, 'medio jgx');
+  const l = $('xzLances'); if (l) l.scrollLeft = l.scrollWidth;
+}
+function xzRegistrar(m) { const X = E.xz; X.hist.push({ st: X.st, lances: X.lances.slice(), caps: { w: X.caps.w.slice(), b: X.caps.b.slice() }, ult: X.ult }); X.lances.push(xSan(X.st, m)); if (m.cap) X.caps[X.st.vez].push(m.cap); X.st = xAplicar(X.st, m); X.ult = [m.de, m.para]; X.sel = -1;
+  X.fim = xFim(X.st); if (X.fim) xzTerminou(); salvarXz(); }
+function xzTerminou() { const X = E.xz, r = jgRec(), x = r.xadrez || {}; const ganhei = (X.fim === 'brancas' && X.eu === 'w') || (X.fim === 'pretas' && X.eu === 'b'), perdi = (X.fim === 'brancas' || X.fim === 'pretas') && !ganhei;
+  x[ganhei ? 'v' : perdi ? 'd' : 'e'] = (x[ganhei ? 'v' : perdi ? 'd' : 'e'] || 0) + 1; jgSalvar('xadrez', x); if (ganhei) { som('festa'); setTimeout(() => { if (!semMovimento()) brilhos(); }, 300); } else vibrar([40, 40, 40]); }
+function xzCasa(i) {
+  const X = E.xz; if (!X || X.fim || X.promo || X.st.vez !== X.eu) return; const legais = xLegais(X.st);
+  if (X.sel >= 0) { const ms = legais.filter(m => m.de === X.sel && m.para === i);
+    if (ms.length > 1) { X.promo = ms; return desenharXadrez(); }
+    if (ms.length) { som(ms[0].cap ? 'ok' : 'gota'); vibrar(8); xzRegistrar(ms[0]); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, 350); return; } }
+  X.sel = legais.some(m => m.de === i) && X.sel !== i ? i : -1; desenharXadrez();
+}
+function xzVezIA() { const X = E.xz; if (!X || X.fim || X.st.vez === X.eu || !$('veu').querySelector('.xz-tab')) return;
+  setTimeout(() => { const m = xMelhor(X.st, X.nivel); if (!m || E.xz !== X) return; xzRegistrar(m); if (xXeque(X.st, X.st.vez)) vibrar([20, 30, 20]); desenharXadrez(); }, 60); }
+// ---------- Damas (visual novo) ----------
+function jogoDamas() { E.damas = { b: damasInicio(), sel: null, vez: 'v', fim: '', hist: [], ult: null }; desenharDamas(); }
+function desenharDamas() {
+  const D = E.damas, ms = D.vez === 'v' && !D.fim ? damasMovs(D.b, 'v') : [], origens = new Set(ms.map(m => m.de.join())), alvos = D.sel ? ms.filter(m => m.de.join() === D.sel.join()) : [];
+  const nV = D.b.flat().filter(p => p && p.p === 'v').length, nC = D.b.flat().filter(p => p && p.p === 'c').length, obrig = ms.some(m => m.comidos.length);
+  const casas = D.b.map((l, r) => l.map((p, c) => { const esc2 = (r + c) % 2, alvo = alvos.find(m => { const f = m.cam[m.cam.length - 1]; return f[0] === r && f[1] === c; }), ult = D.ult && D.ult.some(x => x[0] === r && x[1] === c);
+    return `<button class="dm-c ${esc2 ? 'e' : ''} ${D.sel && D.sel[0] === r && D.sel[1] === c ? 'sel' : ''} ${origens.has(r + ',' + c) && !D.sel ? 'pode' : ''} ${alvo ? 'alvo' : ''} ${ult ? 'ult' : ''}" data-a="dmCasa" data-r="${r}" data-c="${c}">${p ? `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}"><span>${p.d ? '♛' : ''}</span></i>` : ''}</button>`; }).join('')).join('');
+  abrirVeu(`${jgTopo('Damas')}<div class="xz">
+    <div class="xz-jog topo"><span class="xz-av"><i class="dm-p c"></i></span><div><b>Celular</b><small>${D.vez === 'c' && !D.fim ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nC + ' peças'}</small></div></div>
+    <div class="dm-t">${casas}${D.fim ? `<div class="xz-fim"><div><b>${D.fim}</b><button data-a="jogoDamas">Jogar de novo</button></div></div>` : ''}</div>
+    <div class="xz-jog"><span class="xz-av eu"><i class="dm-p v"></i></span><div><b>Você</b><small>${D.fim ? 'Fim de jogo' : D.vez === 'v' ? (obrig ? 'Captura obrigatória!' : 'Sua vez') : 'Aguarde'} · ${nV} peças</small></div></div>
+    <div class="xz-acs"><button data-a="dmDesfazer" ${D.hist.length && D.vez === 'v' ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="jogoDamas">${ic('plus')} Nova</button></div></div>`, 'medio jgx');
+}
+function damasCasa(r, c) {
+  const D = E.damas; if (!D || D.vez !== 'v' || D.fim) return; const ms = damasMovs(D.b, 'v');
+  if (D.sel) { const m = ms.find(x => x.de.join() === D.sel.join() && x.cam[x.cam.length - 1].join() === r + ',' + c);
+    if (m) { D.hist.push(D.b); D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; D.sel = null; vibrar(10); som(m.comidos.length ? 'ok' : 'gota'); D.vez = 'c'; damasFimCheck(); desenharDamas(); if (!D.fim) setTimeout(damasVezIA, 600); return; } }
+  D.sel = ms.some(x => x.de[0] === r && x.de[1] === c) && !(D.sel && D.sel[0] === r && D.sel[1] === c) ? [r, c] : null; desenharDamas();
+}
+function damasVezIA() { const D = E.damas; if (!D || D.fim || !$('veu').querySelector('.dm-t')) return; const m = damasIA(D.b); if (m) { D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; if (m.comidos.length) vibrar(15); } D.vez = 'v'; damasFimCheck(); desenharDamas(); }
+function damasFimCheck() { const D = E.damas;
+  if (!damasMovs(D.b, D.vez).length) { const ganhei = D.vez === 'c'; D.fim = ganhei ? '🏆 Você venceu!' : 'O celular venceu. Revanche?';
+    if (ganhei) { jgSalvar('damasV', (jgRec().damasV || 0) + 1); som('festa'); setTimeout(() => { if (!semMovimento()) brilhos(); }, 200); } } }
+// ---------- Cobrinha (arraste o dedo em qualquer lugar) ----------
+function jogoCobra() {
+  abrirVeu(`${jgTopo('Cobrinha', '<span id="cbPts">0</span>')}<div class="cbx"><div class="cb-pl"><span>Recorde <b>${jgRec().cobra || 0}</b></span><span id="cbVel">Velocidade 1</span></div>
+    <div class="cb-cv"><canvas id="cbCv" width="600" height="600"></canvas><div class="cb-msg" id="cbMsg"><b>Cobrinha</b><small>${innerWidth < 900 ? 'Arraste o dedo na tela para guiar' : 'Use as setas ou W A S D'}</small><button data-a="cbIniciar">Jogar</button></div></div>
+    <p class="nota jg-dica">${innerWidth < 900 ? 'Arraste para qualquer lado, em qualquer parte da tela. Toque para pausar.' : 'Espaço pausa.'}</p></div>`, 'medio jgx cb-painel');
+  const cv = $('cbCv'), g = cv.getContext('2d'), N = 20, T = 600 / N;
+  const J = E.cobra = { cobra: [[10, 10], [9, 10], [8, 10]], dir: [1, 0], fila: [], comida: [15, 10], pts: 0, vivo: false, pausa: false, vel: 150, t: 0, part: [] };
+  const novaComida = () => { let c; do c = [Math.floor(Math.random() * N), Math.floor(Math.random() * N)]; while (J.cobra.some(p => p[0] === c[0] && p[1] === c[1])); J.comida = c; };
+  const desenhar = () => {
+    const gr = g.createLinearGradient(0, 0, 600, 600); gr.addColorStop(0, '#0b1324'); gr.addColorStop(1, '#111c33'); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
+    g.fillStyle = 'rgba(148,163,184,.06)'; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) { g.beginPath(); g.arc(x * T + T / 2, y * T + T / 2, 1.3, 0, 7); g.fill(); }
+    const [fx, fy] = J.comida, pulso = 1 + Math.sin(Date.now() / 180) * .08; g.save(); g.shadowColor = '#fb7185'; g.shadowBlur = 22; g.fillStyle = '#fb7185'; g.beginPath(); g.arc(fx * T + T / 2, fy * T + T / 2, T * .32 * pulso, 0, 7); g.fill(); g.restore();
+    g.fillStyle = '#4ade80'; g.beginPath(); g.ellipse(fx * T + T / 2 + 3, fy * T + T * .2, 4, 2, -.6, 0, 7); g.fill();
+    const n = J.cobra.length; g.save(); g.shadowColor = '#22d3ee'; g.shadowBlur = 14; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let i = n - 1; i > 0; i--) { const [ax, ay] = J.cobra[i], [bx, by] = J.cobra[i - 1]; if (Math.abs(ax - bx) > 1 || Math.abs(ay - by) > 1) continue; const k = i / n;
+      g.strokeStyle = `hsl(${185 - k * 60}, 85%, ${60 - k * 18}%)`; g.lineWidth = T * (.78 - k * .3); g.beginPath(); g.moveTo(ax * T + T / 2, ay * T + T / 2); g.lineTo(bx * T + T / 2, by * T + T / 2); g.stroke(); }
+    const [hx, hy] = J.cobra[0]; g.fillStyle = '#67e8f9'; g.beginPath(); g.arc(hx * T + T / 2, hy * T + T / 2, T * .42, 0, 7); g.fill(); g.restore();
+    const [dx, dy] = J.dir; g.fillStyle = '#0b1324'; [[-1], [1]].forEach(([s]) => { g.beginPath(); g.arc(hx * T + T / 2 + dx * 6 - dy * 6 * s, hy * T + T / 2 + dy * 6 + dx * 6 * s, 3.4, 0, 7); g.fill(); });
+    J.part = J.part.filter(p => p.v > 0); J.part.forEach(p => { g.fillStyle = `rgba(251,113,133,${p.v})`; g.beginPath(); g.arc(p.x, p.y, 3, 0, 7); g.fill(); p.x += p.dx; p.y += p.dy; p.v -= .05; });
+  };
+  const loop = () => { if (!$('cbCv')) return; desenhar(); requestAnimationFrame(loop); };
+  const passo = () => { if (!J.vivo || J.pausa || !$('cbCv')) return; if (J.fila.length) J.dir = J.fila.shift();
+    const [hx, hy] = J.cobra[0], nv = [(hx + J.dir[0] + N) % N, (hy + J.dir[1] + N) % N];
+    if (J.cobra.some((p, i) => i < J.cobra.length - 1 && p[0] === nv[0] && p[1] === nv[1])) return fim();
+    J.cobra.unshift(nv); if (nv[0] === J.comida[0] && nv[1] === J.comida[1]) { J.pts++; $('cbPts').textContent = J.pts; vibrar(8); som('gota');
+      for (let k = 0; k < 10; k++) J.part.push({ x: nv[0] * T + T / 2, y: nv[1] * T + T / 2, dx: (Math.random() - .5) * 6, dy: (Math.random() - .5) * 6, v: 1 });
+      novaComida(); J.vel = Math.max(65, J.vel - 4); const v = $('cbVel'); if (v) v.textContent = 'Velocidade ' + (1 + Math.round((150 - J.vel) / 17)); } else J.cobra.pop();
+    J.t = setTimeout(passo, J.vel); };
+  const msg = (h) => { const m = $('cbMsg'); if (!m) return; m.innerHTML = h; m.hidden = !h; };
+  const fim = () => { J.vivo = false; vibrar([60, 40, 60]); const rc = jgRec().cobra || 0, novo = J.pts > rc; if (novo) jgSalvar('cobra', J.pts);
+    msg(`<b>${novo && J.pts ? '🏆 Novo recorde!' : 'Fim de jogo'}</b><small>${J.pts} ${J.pts === 1 ? 'maçã' : 'maçãs'}${!novo && rc ? ' · recorde ' + rc : ''}</small><button data-a="cbIniciar">Jogar de novo</button>`);
+    if (novo && J.pts) { som('festa'); if (!semMovimento()) brilhos(); } };
+  J.comecar = () => { clearTimeout(J.t); Object.assign(J, { cobra: [[10, 10], [9, 10], [8, 10]], dir: [1, 0], fila: [], pts: 0, vivo: true, pausa: false, vel: 150 }); $('cbPts').textContent = 0; novaComida(); msg(''); passo(); };
+  J.pausar = () => { if (!J.vivo) return; J.pausa = !J.pausa; if (J.pausa) msg(`<b>Pausado</b><small>${J.pts} maçãs</small><button data-a="cbContinuar">Continuar</button>`); else { msg(''); passo(); } };
+  J.virar = (dx, dy) => { if (!J.vivo || J.pausa) return; const ult = J.fila.length ? J.fila[J.fila.length - 1] : J.dir; if ((dx === -ult[0] && dy === -ult[1]) || (dx === ult[0] && dy === ult[1])) return; if (J.fila.length < 3) J.fila.push([dx, dy]); };
+  requestAnimationFrame(loop);
+}
+// arrastar o dedo em qualquer lugar da tela guia a cobrinha
+let cbToque = null;
+document.addEventListener('touchstart', e => { const J = E.cobra; if (!J || !$('cbCv') || e.target.closest('button')) { cbToque = null; return; } cbToque = { o: [e.touches[0].clientX, e.touches[0].clientY], mexeu: false }; }, { passive: true });
+document.addEventListener('touchmove', e => { const J = E.cobra, t = cbToque; if (!t || !J || !$('cbCv')) return; if (e.cancelable) e.preventDefault(); if (!J.vivo) return;
+  const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - t.o[0], dy = y - t.o[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+  t.mexeu = true; Math.abs(dx) > Math.abs(dy) ? J.virar(Math.sign(dx), 0) : J.virar(0, Math.sign(dy)); t.o = [x, y]; }, { passive: false });
+document.addEventListener('touchend', e => { const J = E.cobra, t = cbToque; cbToque = null; if (t && !t.mexeu && J && J.vivo && $('cbCv') && !e.target.closest('button')) J.pausar(); }, { passive: true });
+document.addEventListener('keydown', e => { const J = E.cobra; if (!J || !$('cbCv')) return; const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] }[e.key];
+  if (m) { e.preventDefault(); if (!J.vivo) J.comecar(); else J.virar(...m); } else if (e.key === ' ') { e.preventDefault(); J.vivo ? J.pausar() : J.comecar(); } });
 
 // =====================================================================
 // v71 · Ideias: foco, termômetro, retrospectiva, desafio de leitura, provas, roleta, bem-estar, descobertas, mapa, foto→texto, avisos
