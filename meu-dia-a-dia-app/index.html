@@ -3759,6 +3759,15 @@
     #main:has(.aj-eu) .grid.g2 .card { break-inside: avoid; margin: 0 0 14px !important; display: block; } }
   .emo-tec { display: flex; gap: 8px; margin: 6px 0 10px; } .emo-tec input { flex: 1; min-width: 0; font-size: 16px; } .capa-foto { width: 100%; margin: 4px 0 10px; display: flex; gap: 8px; justify-content: center; align-items: center; } .capa-foto svg { width: 18px; height: 18px; }
   .nb-capa { background-size: cover !important; background-position: center !important; }
+  /* sem "levantar" ao passar o mouse: os cartões ficam parados */
+  #cardCal .day:hover, .ag:hover, .appi:hover, .btnp:hover, .card:hover, .card[data-a]:hover, .cc-l:hover, .est-curso:hover, .est-disc:hover, .est-sem:hover, .ev2:hover, .faces button:hover,
+  .lg-c:hover, .livro-e:hover .cover, .lk-c:hover .cover, .lugar:hover, .mfin:hover, .mg-c:hover, .nt-c:hover, .quadro:hover, .rg:hover, .semana button:hover span, .fm-it:hover, .fm-it:hover .fm-po,
+  .lv-it:hover .cover, .rc2-c:hover, .mt2:hover, .jgc:hover, .row:hover, .ext:hover, .tk:hover, .ch2:hover, .gy-rot button:hover, .pg2:hover, .dsc3-c:hover, .conq:hover { transform: none !important; translate: none !important; }
+  /* calendário: o dia de hoje vira um círculo com o número branco */
+  #cardCal .day.today .n, body.tp-on #cardCal .day.today .n { display: inline-grid !important; place-items: center; min-width: 28px; height: 28px; padding: 0 4px; border-radius: 999px !important; color: #fff !important; font-weight: 800; line-height: 1;
+    background: var(--pri, #c2410c) !important; box-shadow: none !important; }
+  body.tp-on #cardCal .day.today .n { background: var(--t-pri) !important; }
+  #cardCal .day.today.sel .n { background: rgba(255,255,255,.24) !important; }
 </style>
 </head>
 <body>
@@ -3826,7 +3835,9 @@ const num = v => Number(v) || 0;
 const uid = () => Math.random().toString(16).slice(2, 10);
 const T = n => E.t[n] || (E.t[n] = []);
 const cfg = (k, padrao) => { const c = T('Config').find(x => x.Chave === k); return c && c.Valor !== '' ? c.Valor : padrao; };
-const liga = k => !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' || k === 'AvisosCel' ? 'não' : 'sim')).trim());
+/** Controle de presença no trabalho: quem já usa continua com ele; quem começa agora liga em Ajustes. */
+const usaPresenca = () => { const v = String(cfg('Presenca', '')).trim(); if (v) return !/^(não|nao)$/i.test(v); return !!(cfg('Admissao', '') || Object.keys(E.dias || {}).some(k => E.dias[k] && E.dias[k].codigo)); };
+const liga = k => !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const nomeMes = ym => { const [a, m] = ym.split('-').map(Number); return MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1) + ' ' + a; };
@@ -3968,7 +3979,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '110', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '113', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3989,7 +4000,7 @@ const ponteVelha = () => !NO_GOOGLE && !modoFirebase() && E.ponte !== undefined 
 function cardAtualizacoes() {
   if (NO_GOOGLE) return '';
   return `${cardDono()}<div class="card" id="aj-atualizar"><div class="sec">Atualizações</div>
-    <div class="lin"><span>App</span><b>versão ${VERSAO_NOME} <small style="font-weight:600;opacity:.55">· atualização ${APP_VERSAO}</small></b></div>
+    <div class="lin"><span>App</span><b>versão ${VERSAO_NOME}</b></div>
     ${modoFirebase() ? '' : `<div class="lin" style="margin-top:6px"><span>Ponte da planilha</span><b>${E.ponte ? 'versão ' + esc(E.ponte) : E.ponte === undefined ? '…' : 'antiga'}</b></div>`}
     ${ponteVelha() ? `<div class="aviso o" style="margin-top:10px">A ponte da planilha está desatualizada: buscar imagens na internet e outras novidades não funcionam até você colar o código novo e fazer “Nova versão”.</div>` : ''}
     <div class="botoes"><button class="btnp" data-a="procurarAtualizacao">${ic('refresh')} Procurar atualização</button>
@@ -4814,9 +4825,9 @@ function telaPresenca() {
   const sel = diaSel(), ym = E.mesPres, ano = +ym.slice(0, 4), r = resumoMes(ym), ra = resumoAno(ano);
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   return `${cabeca('Agenda', '', `<button class="ibtn" data-a="buscarDia" aria-label="Ir para uma data">${ic('search')}</button><button class="ibtn" data-a="editarCfg" data-g="presenca" aria-label="Ajustes da agenda">${ic('gear')}</button>`)}
-  <div class="card ag-um"><div class="ag-res"><div><small>Presença</small><b>${r.presenca}/${r.previstos}</b></div><div><small>Folgas</small><b>${r.folga}</b></div><div><small>Com extra</small><b>${r.extra}</b></div><div><small>Faltas</small><b>${r.falta}</b></div></div>
+  ${usaPresenca() ? '' : '<!--'}<div class="card ag-um"><div class="ag-res"><div><small>Presença</small><b>${r.presenca}/${r.previstos}</b></div><div><small>Folgas</small><b>${r.folga}</b></div><div><small>Com extra</small><b>${r.extra}</b></div><div><small>Faltas</small><b>${r.falta}</b></div></div>
   <div class="ag-prog"><b>${maiuscula(MESES[+ym.slice(5) - 1])}</b><div class="bar3"><i style="width:${r.previstos ? Math.min(100, Math.round(r.presenca / r.previstos * 100)) : 0}%"></i></div><b>${pct(r.presenca, r.previstos)}</b></div>
-  <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>
+  <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>${usaPresenca() ? '' : '-->'}
   <div class="calwrap">
       <div class="card" id="cardCal">
         <div class="mhead"><b>${maiuscula(MESES[+ym.slice(5) - 1])}<select class="anosel" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
@@ -4980,7 +4991,7 @@ function abrirDia(k) {
   setTimeout(() => { const pn = document.querySelector('#veu .painel'); if (pn) pn.dataset.swipe = 'diaNav'; }); // arrastar para os lados troca de dia
   abrirVeu(`<div class="cabp"><h2>${maiuscula(SEMANA[paraDate(k).getDay()].split('-')[0])}, ${fmt(k)}</h2><div class="arrows so-pc"><button data-a="diaNav" data-n="-1" aria-label="Dia anterior">${ic('chevl')}</button><button data-a="diaNav" data-n="1" aria-label="Próximo dia">${ic('chev')}</button></div></div>
     ${k === hoje || fer ? `<div class="sub">${[k === hoje ? 'Hoje' : '', fer].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
-    <label class="cp-l">Status de presença</label><div id="diaCodigos">${codigosPainel()}</div>
+    ${usaPresenca() ? `<label class="cp-l">Status de presença</label><div id="diaCodigos">${codigosPainel()}</div>` : `<div id="diaCodigos" hidden>${codigosPainel()}</div>`}
     <label class="cp-l" for="diaTit">Título</label><input class="cp-in" id="diaTit" value="${esc(reg.titulo || '')}" placeholder="Aparece na lista embaixo da agenda" autocomplete="off">
     <label class="cp-l" for="diaObs">Observação</label><textarea class="cp-in" id="diaObs" placeholder="Só aparece quando você abre o dia">${esc(reg.obs || '')}</textarea>
     <label class="cp-l">Compromissos e eventos</label>
@@ -7190,7 +7201,7 @@ function resultadosNotas() {
 }
 function telaNotas() {
   const ps = pastasNotas(), ns = T('Notas'), cont = p => ns.filter(n => n.Pasta === p).length;
-  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="Procurar">${ic('search')}</button><button class="ibtn" data-a="novaNota" aria-label="Nova página">${ic('plus')}</button>`)}
+  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="Procurar">${ic('search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
   ${(E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas</b></div>
@@ -7394,7 +7405,7 @@ function salvarRemedio() {
 // =====================================================================
 function alertas() {
   const hoje = hojeIso(), ym = hoje.slice(0, 7), out = [];
-  if (!E.dias[hoje]) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
+  if (!E.dias[hoje] && usaPresenca()) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
   E.folgas.forEach(f => {
     const s = statusFolga(f);
     if (s.alerta) out.push({ ic: '🏖️', bg: s.alerta === 'exp' ? 'var(--r2)' : 'var(--o2)', t: s.alerta === 'exp' ? 'Prazo da folga expirou' : 'Folga compensatória pendente', s: `Trabalhado ${fmtCurto(f.trabalhada)} · prazo ${fmtCurto(s.prazo)}`, p: s.alerta === 'exp' ? 'pr' : 'po', pt: s.alerta === 'exp' ? 'Expirada' : plural(s.n, 'dia', 'dias'), a: 'editarFolga', id: f.id, ord: s.n });
@@ -7661,7 +7672,7 @@ const CARTAO = {
     return `<div class="card" data-a="ir" data-v="leitura"><div class="sec">Lendo agora</div><div class="row"><div class="ic">${ic('book')}</div><div class="t"><b>${esc(livro.Titulo)}</b><small>${esc(livro.Autor || 'Lendo agora')}</small></div></div></div>`;
   },
   evolucao() {
-    const ds = dadosEvolucao(), sel = ds.find(d => d[0] === E.evoSel) || ds[0];
+    const ds = dadosEvolucao().filter(d => d[0] !== 'pres' || usaPresenca()), sel = ds.find(d => d[0] === E.evoSel) || ds[0]; if (!sel) return '';
     return `<div class="card"><div class="sec">Últimos 12 meses</div>
       <div class="chips mini">${ds.map(([k, l]) => `<button class="chip ${k === sel[0] ? 'on' : ''}" data-a="evo" data-v="${k}">${l}</button>`).join('')}</div>
       ${sel[2] ? `<p class="insight">${esc(sel[2])}</p>` : ''}${sel[3]}
@@ -7751,7 +7762,7 @@ const AUTOMACOES = [
   ['Agenda', 'Copiar para o Google Agenda', 'Compromissos, entregas, folgas agendadas e passeios viram eventos.'],
   ['Backup', 'Cópia de segurança (domingo)', 'Cópia da planilha numa pasta do Drive; guarda as 8 últimas.'],
 ];
-const AJ_IC = { 'Nome': ['user', '#c2410c', 'Seu nome e sua foto'], 'E-mail para avisos': ['mail', '#0284c7', ''], 'Tema, cor, fonte e logo': ['wand', '#7c3aed', ''], 'Abrir o app em': ['home', '#ea580c', ''],
+const AJ_IC = { 'Presença no trabalho': ['calendar', '#16a34a', 'Marcar presença, folgas, extras e faltas'], 'Nome': ['user', '#c2410c', 'Seu nome e sua foto'], 'E-mail para avisos': ['mail', '#0284c7', ''], 'Tema, cor, fonte e logo': ['wand', '#7c3aed', ''], 'Abrir o app em': ['home', '#ea580c', ''],
   'Tamanho do texto': ['text', '#64748b', ''], 'Dicas de uso': ['info', '#0891b2', 'Mostra explicações nas telas'], 'Animações grandes': ['star', '#eab308', 'Festinha em tela cheia quando você conquista algo'], 'Céu do dia': ['sun', '#f59e0b', 'O topo do Hoje muda de cor com a hora'],
   'Cartões do Início': ['grid', '#16a34a', ''], 'Frase do dia': ['quote', '#a16207', ''], 'Agenda e presença': ['calendar', '#c2410c', 'Meses, folgas, feriados e e-mail do RH'], 'Status de presença': ['list', '#ea580c', ''],
   'Faculdade': ['cap', '#0d9488', ''], 'Leitura': ['book', '#3f7d1c', ''], 'Manual do app': ['book', '#7c3aed', 'Guias curtas com desenhos'], 'Bloquear com digital': ['lock', '#334155', 'Pede a digital ao abrir o app'] };
@@ -7787,6 +7798,7 @@ function telaAjustesBase() {
         ${linha('Abrir o app em', esc(telaInicialNome()), 'editarCfg', 'data-g="aparencia"')}
         ${linha('Tamanho do texto', tamanhoAtual() + ' · só neste aparelho', 'texto')}
         
+        <div class="cfg" data-a="presencaTog"><div class="t"><b>Presença no trabalho</b><small>Marcar presença, folgas, extras e faltas na agenda</small></div><span class="pill ${usaPresenca() ? 'pg' : 'pn'}">${usaPresenca() ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Sons"><div class="t"><b>Sons</b><small>Som suave nos avisos, hábitos e água</small></div><span class="pill ${liga('Sons') ? 'pg' : 'pn'}">${liga('Sons') ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="avisosCel"><div class="t"><b>Avisos no celular</b><small>Compromisso, remédio, fatura e fim do foco</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Grandes"><div class="t"><b>Animações grandes</b><small>Comemorações em tela cheia: dia completo, meta alcançada, livro lido…</small></div><span class="pill ${liga('Grandes') ? 'pg' : 'pn'}">${liga('Grandes') ? 'Ligado' : 'Desligado'}</span></div>
@@ -7823,6 +7835,7 @@ function telaAjustesBase() {
 }
 const telaInicialNome = () => Object.keys(TELA_INICIAL).find(k => TELA_INICIAL[k] === telaInicial()) || 'Início';
 function salvarConfig(pares, msg) {
+  if (('FotoPerfil' in pares || 'Nome' in pares) && typeof sincronizarPerfil === 'function') setTimeout(sincronizarPerfil, 1500);
   salvarLista('Config', Object.entries(pares).map(([Chave, Valor]) => ({ Chave, Valor: String(Valor) })), msg);
   if ('TemaPronto' in pares || 'Cor' in pares || 'Fonte' in pares || 'Logo' in pares || 'Vidro' in pares || 'VidroCartoes' in pares) aplicarCor();
 }
@@ -8969,7 +8982,7 @@ const ACOES = {
     ['card', '#c2410c', 'Cartão', 'novoCartao'], ['list', '#d97706', 'Limite de categoria', 'novoOrcamento'], ['refresh', '#64748b', 'Importar extrato do banco', 'importar']].map(([i, c, n, a]) => `<button data-a="${a}">${tile(i, c)}${n}</button>`).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
   importar: () => abrirImportar(), confirmarImportar: () => confirmarImportar(),
-  rapidas: (o) => E.tela === 'conversas' && modoFirebase() ? abrirNovaConversa() : ACOES.rapidas0(o),
+  rapidas: (o) => E.tela === 'conversas' && modoFirebase() ? abrirNovaConversa() : E.tela === 'notas' ? abrirNota(null) : ACOES.rapidas0(o),
   rapidas0: abrirRapidas,
   fechar: () => pedirFechar(),
   descartarSim: () => { E.sujo = false; fecharVeu(); },
@@ -9083,6 +9096,7 @@ const ACOES = {
   abaLeitura: ({ v }) => { E.abaLeitura = v; render(); },
   verLivro: ({ id }) => abrirFichaLivro(id),
   compartilhar: ({ t, id }) => abrirCompartilhar(t, id),
+  presencaTog: () => salvarConfig({ Presenca: usaPresenca() ? 'não' : 'sim' }, usaPresenca() ? 'Presença desligada' : 'Presença ligada ✓'),
   avisosCel: async () => { if (!('Notification' in window)) return toast('Este navegador não mostra avisos.', true); if (liga('AvisosCel') && Notification.permission === 'granted') { salvarConfig({ AvisosCel: 'não' }, 'Avisos desligados'); return; } const p = await Notification.requestPermission(); if (p !== 'granted') return toast('Permita os avisos nas configurações do celular.', true); salvarConfig({ AvisosCel: 'sim' }, 'Avisos ligados ✓'); avisar('Avisos ligados', 'Vou te lembrar dos compromissos, remédios e faturas.'); render(); },
   estSemSel: ({ s }) => { E.est = { v: 'geral', sem: +s }; E.estTodas = false; lembrarEst(); render(); },
   estCursos: () => { E.est = { v: 'cursos', sem: E.est && E.est.sem }; render(); },
@@ -12323,7 +12337,7 @@ function paginasNotas() {
     ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
     <div class="card pg2-l">${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
-      <button class="pg2-nova" data-a="novaNota">${ic('plus')} Nova página</button></div>`;
+      </div>`;
 }
 // ---------- Editor ----------
 function docNota(n) {
@@ -12721,16 +12735,19 @@ function perfilPublico() {
   const vis = cfg('ChatVisivel', 'sim') !== 'não';
   return { nome: meuNome() || 'Eu', nomeCompleto: nome, foto: E.fotoMini || '', codigo: meuCodigo(), visivel: vis, prefixos: vis ? [...pre].slice(0, 60) : [], em: Date.now() };
 }
-function fotoMini() { const f = String(cfg('FotoPerfil', '') || cfg('FotoPerfil', '')); if (!f) return Promise.resolve('');
+function fotoMini() { const f = String(cfg('FotoPerfil', '')); if (!f) return Promise.resolve('');
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), k = Math.min(im.width, im.height);
-    g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch (e) { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(''); im.src = f; }); }
-async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E.chats.flatMap(c => c.membros || []))].filter(u => u !== eu && !E.perfisChat[u]);
-  for (const u of falta) { E.perfisChat[u] = {}; try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = p; } catch (e) {} }
+    g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch (e) { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(/^https:/.test(f) && f.length < 2000 ? f : ''); im.src = f; }); }
+async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E.chats.flatMap(c => c.membros || []))].filter(u => u !== eu && (!E.perfisChat[u] || Date.now() - (E.perfisChat[u]._lido || 0) > 5 * 60e3));
+  for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch (e) {} }
   if (falta.length && E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); } }
+/** Manda o perfil (nome e foto pequena) quando a foto ou o nome mudam, e de vez em quando para garantir. */
+async function sincronizarPerfil() { const eu = meuUid(); if (!eu || !FB || !FB.salvarPerfil) return; const f = String(cfg('FotoPerfil', '')), marca = f.length + ':' + f.slice(-40) + ':' + cfg('Nome', '') + ':' + cfg('ChatVisivel', 'sim');
+  if (sincronizarPerfil.ocupado || (sincronizarPerfil.marca === marca && Date.now() - (sincronizarPerfil.em || 0) < 6 * 3600e3)) return; sincronizarPerfil.ocupado = true;
+  try { E.fotoMini = await fotoMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch (e) {} sincronizarPerfil.ocupado = false; }
 async function ligarConversas() {
   if (!modoFirebase() || !FB || !FB.ouvirChats) return false; const eu = meuUid(); if (!eu) return false;
-  if (ligarConversas.uid === eu) return true; ligarConversas.uid = eu; E.fotoMini = await fotoMini();
-  try { await FB.salvarPerfil(eu, perfilPublico()); } catch (e) {}
+  sincronizarPerfil(); if (ligarConversas.uid === eu) { carregarPerfisChat(); return true; } ligarConversas.uid = eu;
   FB.ouvirChats(eu, lista => {
     const antes = E.chats.filter(naoLida).length; E.chats = lista.sort((a, b) => num((b.ultima || {}).em || b.criado) - num((a.ultima || {}).em || a.criado));
     const agora = E.chats.filter(naoLida); if (agora.length > antes && (!E.chatAberto || !agora.some(c => c.id === E.chatAberto))) { som('gota'); const c = agora[0]; if (document.hidden) avisar(infoChat(c).nome, previaMsg(c.ultima)); }
