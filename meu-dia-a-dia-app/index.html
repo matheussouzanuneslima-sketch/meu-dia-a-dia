@@ -2688,7 +2688,9 @@
   .painel.ficha-lugar > .x-veu { position: absolute !important; top: 14px; right: 14px; margin: 0; background: rgba(20,20,22,.4) !important; color: #fff !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.3) !important; box-shadow: none !important; }
   @media (max-width: 899px) {
     .painel { transition: transform .35s cubic-bezier(.2,1,.3,1), max-height .35s cubic-bezier(.2,1,.3,1), border-radius .35s; }
-    .painel.cheia { max-height: 100dvh !important; height: 100dvh; border-radius: 0 !important; }
+    .painel.cheia { max-height: 100vh !important; height: 100vh; border-radius: 0 !important; }
+    @supports (height: 100dvh) { .painel.cheia { max-height: 100dvh !important; height: 100dvh; } }
+    .veu:has(.painel.cheia) { align-items: stretch; }
     .painel.cheia::after { opacity: .3; }
   }
   /* v62 · cartões escuros seguem a cor do app, com a luz no canto */
@@ -3819,7 +3821,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '96', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '97', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4331,7 +4333,8 @@ function abrirVeu(html, cls = '') {
   if (!veuNoHistorico) { history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; }
   const x = /class="cp-top"/.test(html) ? '' : `<button class="ibtn x-veu" data-a="fechar" aria-label="Fechar">${ic('x')}</button>`; // todo painel tem como fechar (tocar fora não fecha)
   const jaAberto = $('veu').classList.contains('aberto');
-  $('veu').innerHTML = `<div class="painel ${cls} ${x ? 'com-x' : ''} ${jaAberto ? '' : 'sobe'}"><div class="faixa-topo"></div>${x}${html}</div>`;
+  const cheiaJa = innerWidth < 900 && /ficha|nota-painel|jgx/.test(cls) ? 'cheia' : '';
+  $('veu').innerHTML = `<div class="painel ${cls} ${cheiaJa} ${x ? 'com-x' : ''} ${jaAberto ? '' : 'sobe'}"><div class="faixa-topo"></div>${x}${html}</div>`;
   const pnl = $('veu').firstChild; pnl.addEventListener('scroll', () => { pnl.classList.toggle('rolou', pnl.scrollTop > 8);  }, { passive: true });
   if (!jaAberto) $('veu').classList.add('entrando'), setTimeout(() => $('veu').classList.remove('entrando'), 450);
   $('veu').classList.add('aberto');
