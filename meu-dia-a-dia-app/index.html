@@ -3321,7 +3321,7 @@
   .pg2-nova { width: 100%; border: 0; background: none; color: var(--mut); font: inherit; font-weight: 700; padding: 10px 6px; display: flex; gap: 8px; align-items: center; } .pg2-nova svg { width: 16px; height: 16px; }
   .nb-painel { padding-top: 0 !important; }
   .nb-ed { padding-bottom: 90px; }
-  .nb-top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 10px 0 8px; background: var(--nb); }
+  .nb-top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 10px 18px 8px; margin: 0 -18px; background: var(--nb); }
   .nb-cam { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; font-size: 12.5px; color: color-mix(in srgb, var(--nt) 65%, transparent); }
   .nb-cam button { border: 0; background: none; color: inherit; font: inherit; padding: 4px 2px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; } .nb-cam b { color: var(--nt); overflow: hidden; text-overflow: ellipsis; }
   .nb-acs { display: flex; gap: 2px; } .nb-acs .ibtn { width: 34px; height: 34px; background: none !important; color: var(--nt); } .nb-acs .ibtn.on { color: #f59e0b; } .nb-acs .ibtn svg { width: 18px; height: 18px; }
@@ -3354,7 +3354,7 @@
   .nb-sub { border: 0; background: none; color: var(--nt); text-align: left; font: inherit; font-weight: 600; padding: 7px 4px; border-radius: 8px; display: flex; gap: 8px; align-items: center; } .nb-sub.nv { color: color-mix(in srgb, var(--nt) 55%, transparent); } .nb-sub svg { width: 15px; height: 15px; }
   .nb-bar { position: sticky; bottom: 0; z-index: 7; display: flex; gap: 2px; align-items: center; background: var(--nb); border-top: 1px solid color-mix(in srgb, var(--nt) 12%, transparent); margin: 10px -18px -20px; padding: 8px 12px calc(8px + max(env(safe-area-inset-bottom), var(--sab, 0px))); overflow: hidden; }
   .nb-bar > button { flex: 1; max-width: 50px; height: 38px; border: 0; background: none; color: var(--nt); font: inherit; font-size: 16px; font-weight: 800; border-radius: 10px; }
-  .nb-bar > button:hover { background: rgba(0,0,0,.06); } .nb-tbx { display: none; gap: 4px; } .nb-bar.na-tab .nb-tbx { display: flex; } .nb-bar.na-tab > button:nth-child(n+4) { display: none; }
+  .nb-bar > button:hover { background: rgba(0,0,0,.06); } .nb-tbx { display: none; gap: 4px; } 
   .nb-tbx button { border: 1px solid color-mix(in srgb, var(--nt) 20%, transparent); background: none; color: var(--nt); border-radius: 9px; font: inherit; font-weight: 700; font-size: 12px; padding: 6px 9px; }
   .nb-menu { position: fixed; left: 50%; transform: translateX(-50%); width: min(330px, calc(100vw - 32px)); max-height: 320px; overflow-y: auto; z-index: 60; background: var(--card); color: var(--tx); border-radius: 16px; padding: 6px; box-shadow: 0 22px 50px -16px rgba(0,0,0,.45), 0 0 0 1px var(--line); }
   .nb-menu button { width: 100%; display: flex; gap: 10px; align-items: center; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 7px 8px; border-radius: 10px; }
@@ -3506,7 +3506,7 @@
   .fx-aj { padding: 8px; font-size: 13.5px; } .fx-aj p { margin: 6px 0; color: var(--mut); } .fx-aj div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
   .fx-aj code { font: 700 13px ui-monospace, Menlo, monospace; color: #2563eb; } .fx-aj small { color: var(--mut); text-align: right; }
   .fx-aj b { display: inline !important; } .fx-aj > b:first-child { display: block !important; font-size: 15px; }
-  .nb-bar.na-tab > button { display: none; }
+
   .so-offline { display: none; align-items: center; gap: 8px; background: color-mix(in srgb, var(--mut) 12%, var(--card)); color: var(--mut); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
   .so-offline svg { width: 16px; height: 16px; flex: none; } body.sem-rede .so-offline { display: flex; } .ch-off { margin: 0; border-radius: 0; }
   /* iPhone: campo com letra menor que 16px faz o Safari dar zoom ao tocar */
@@ -3776,7 +3776,7 @@
   .nb-bar > button small { font-size: 10.5px; font-weight: 700; opacity: .75; } .nb-bar > button svg { width: 18px; height: 18px; } .nb-gl { font-size: 17px; line-height: 1; font-weight: 800; }
   .nb-bar > .nb-ins { flex: 0 0 auto !important; max-width: none !important; grid-auto-flow: column; gap: 6px; padding: 0 14px !important; border-radius: 14px !important; background: var(--nt) !important; color: var(--nb) !important; font-weight: 800; }
   .nb-ins span { font-size: 14px; } .nb-sep { width: 1px; background: color-mix(in srgb, var(--nt) 15%, transparent); margin: 6px 2px; flex: none; }
-  .nb-bar.na-tab > button { display: none !important; } .nb-bar.na-tab .nb-ins { display: grid !important; }
+
   .nb-menu.grade { left: 50%; top: auto !important; bottom: 90px; width: min(520px, calc(100vw - 24px)); max-height: 60vh; padding: 12px; }
   .nb-menu.grade > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
   .nb-menu.grade button { display: grid !important; justify-items: center; text-align: center; gap: 6px; padding: 12px 6px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; }
@@ -3807,6 +3807,37 @@
   .sem2 button { font-size: 12.5px; }
   .visuais.trl-pick { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(140px, 46%), 1fr)); gap: 6px; } .trl-pick button { aspect-ratio: auto !important; display: flex !important; align-items: center !important; min-width: 0; padding: 9px 10px !important; flex-direction: row !important; justify-content: flex-start !important; gap: 8px; min-height: 0 !important; height: auto !important; text-align: left; } .trl-pick button .pv { height: auto !important; width: auto !important; min-height: 0 !important; display: flex; } .trl-pick button .pv svg { width: 20px; height: 20px; } .trl .mais, .sem2 .mais { margin-left: 0 !important; padding-left: 11px; padding-right: 11px; }
   @media (max-width: 380px) { .trl button { padding: 7px 10px; font-size: 12.5px; } }
+  /* v121 ferramentas do editor */
+  .nb-bar > button.on { background: color-mix(in srgb, var(--nt) 10%, transparent) !important; } .nb-bar.na-tab .nb-btab { color: #2563eb; }
+  .nb-bar small em { font-style: normal; } .nb-bar small em:not(:empty)::before { content: ' · '; }
+  .nb-glc { border-bottom: 3px solid #e11d48; line-height: .95; padding: 0 2px; }
+  .nb-menu.ferr { left: 50%; top: auto !important; bottom: 88px; width: min(560px, calc(100vw - 16px)); max-height: min(52vh, 460px); padding: 6px 10px 12px; }
+  .nb-ph { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -6px; background: var(--card); padding: 6px 0 4px; z-index: 1; } .nb-ph b { font-size: 14.5px !important; }
+  .nb-menu .nb-ph button { width: 32px !important; height: 32px; padding: 0 !important; justify-content: center; border-radius: 50% !important; background: color-mix(in srgb, var(--tx) 7%, transparent) !important; } .nb-ph button svg { width: 16px; height: 16px; }
+  .nb-sec { margin-top: 8px; } .nb-sec > small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; margin: 0 0 5px 2px; }
+  .nb-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; }
+  .nb-menu .nb-g button { display: grid !important; justify-items: center; align-content: start; gap: 3px; padding: 7px 3px !important; border: 1px solid var(--line) !important; border-radius: 12px !important; text-align: center; min-width: 0; }
+  .nb-menu .nb-g button.on { background: color-mix(in srgb, #2563eb 12%, transparent) !important; border-color: #2563eb !important; }
+  .nb-menu .nb-g button span { width: 28px !important; height: 28px !important; border: 0 !important; background: none !important; font-size: 16px; } .nb-g button span svg { width: 19px; height: 19px; }
+  .nb-menu .nb-g button b { font-size: 10.5px !important; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+  .nb-g2 { font-style: normal; font-weight: 800; line-height: 1; } .nb-sw { width: 20px; height: 20px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); } .nb-sw.vz { background: linear-gradient(135deg, transparent 45%, #dc2626 46% 54%, transparent 55%) !important; }
+  .nb-fr { display: grid; gap: 6px; margin-top: 6px; } .nb-fr > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .nb-menu .nb-fr .btn { width: auto !important; padding: 8px 14px !important; justify-content: center; }
+  .fx-int { font-size: 12.5px; line-height: 1.45; margin: 4px 2px 8px; color: var(--mut); } .fx-l { display: grid; gap: 4px; }
+  .fx-l > div { padding: 6px 8px; border-radius: 10px; background: color-mix(in srgb, var(--tx) 4%, transparent); } .fx-l code { display: block; font: 12px/1.4 ui-monospace, Menlo, monospace; color: #2563eb; overflow-wrap: anywhere; } .fx-l small { font-size: 11.5px; }
+  .nb-doc h4 { font-size: 15.5px; margin: 12px 0 2px; font-weight: 800; } .nb-doc a[href] { color: #2563eb; text-decoration: underline; }
+  .nb-doc code { font: 13px ui-monospace, Menlo, monospace; background: color-mix(in srgb, var(--nt) 10%, transparent); padding: 1px 5px; border-radius: 5px; } .nb-doc pre code { background: none; padding: 0; }
+  .nb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0; } .nb-cols > div { min-width: 0; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--nt) 12%, transparent); }
+  .nb-toc { border-left: 3px solid color-mix(in srgb, var(--nt) 30%, transparent); padding: 6px 12px; margin: 8px 0; border-radius: 4px; background: color-mix(in srgb, var(--nt) 4%, transparent); }
+  .nb-toc b { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; opacity: .7; } .nb-toc p { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; margin: 3px 0; } .nb-toc .t3 { padding-left: 14px; } .nb-toc .t4 { padding-left: 28px; font-size: 14px; }
+  .nb-tb.zebra tr:nth-child(even) td { background: color-mix(in srgb, var(--nt) 5%, transparent); } .nb-tb.sem-cab tr:first-child td { background: none; }
+  .nb-tb.sem-borda td { border-color: transparent; border-bottom-color: color-mix(in srgb, var(--nt) 10%, transparent); } .nb-tb.compacta td { padding: 2px 6px; font-size: 13px; }
+  .nb-tb tr.tot td { font-weight: 800; border-top: 2px solid color-mix(in srgb, var(--nt) 35%, transparent); }
+  .nb-tb:not(.sem-ref) { counter-reset: nbl; margin-top: 24px; margin-left: 20px; width: calc(100% - 20px); } .nb-tb:not(.sem-ref) tr { counter-increment: nbl; counter-reset: nbc; } .nb-tb:not(.sem-ref) td { counter-increment: nbc; position: relative; }
+  .nb-tb:not(.sem-ref) tr:first-child td::before, .nb-tb:not(.sem-ref) td:first-child::after { position: absolute; display: flex; align-items: center; justify-content: center; font: 700 9.5px/1 ui-monospace, Menlo, monospace; color: color-mix(in srgb, var(--nt) 55%, transparent); background: color-mix(in srgb, var(--nt) 6%, transparent); pointer-events: none; }
+  .nb-tb:not(.sem-ref) tr:first-child td::before { content: counter(nbc, upper-alpha); left: 0; right: 0; bottom: calc(100% + 3px); height: 15px; border-radius: 4px; }
+  .nb-tb:not(.sem-ref) td:first-child::after { content: counter(nbl); top: 0; bottom: 0; right: calc(100% + 3px); width: 15px; border-radius: 4px; }
+  @media (max-width: 400px) { .nb-bar > .nb-ins span { display: none; } .nb-bar > .nb-ins { padding: 0 12px !important; } .nb-bar > button small { font-size: 9.5px; } .nb-g { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); } }
+  @media (max-width: 340px) { .nb-cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -4018,7 +4049,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '120', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '121', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9240,7 +9271,9 @@ const ACOES = {
   notaDuplicar: () => { gravarNota(true); const c = Object.assign({}, E.nota, { ID: uid(), Titulo: (E.nota.Titulo || 'Página') + ' (cópia)', Atualizado: agoraIso() }); salvarItem('Notas', c, 'Duplicada ✓'); abrirNota(c.ID); },
   nbCmd: ({ v }) => { const d = $('ntDoc'); if (!d) return; d.focus(); const s = getSelection(); if (E.nbUlt && (!s.rangeCount || !d.contains(s.anchorNode))) { s.removeAllRanges(); s.addRange(E.nbUlt); } document.execCommand(v === 'b' ? 'bold' : 'italic'); salvarDoc(); },
   nbBloco: ({ v }) => inserirBloco(v),
-  nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden) return fecharMenuNb(); E.nbSel = 0; E.nbGrade = true; abrirMenuNb(''); },
+  nbBarra: () => { const m = $('nbMenu'); if (m && !m.hidden && m.dataset.p === 'ins') return fecharMenuNb(); E.nbSel = 0; E.nbGrade = true; abrirMenuNb(''); marcarBarraNb(''); },
+  nbPainel: ({ v }) => { const m = $('nbMenu'); if (!v || (m && !m.hidden && m.dataset.p === v)) return fecharMenuNb(); painelNb(v); },
+  nbF: ({ v }) => nbF(v),
   nbTab: ({ v }) => nbTabela(v),
   nbFxAjuda: () => { const m = $('nbMenu'); if (!m) return; m.innerHTML = `<div class="fx-aj"><b>Fórmulas nas tabelas</b><p>Comece a célula com <code>=</code>. As colunas são letras (A, B, C…) e as linhas são números (1, 2, 3…).</p>
     ${[['=SOMA(B2:B5)', 'soma da B2 até a B5'], ['=MÉDIA(B2:B5)', 'média'], ['=MÁX(B2:B5)', 'maior valor'], ['=MÍN(B2:B5)', 'menor valor'], ['=CONT(B2:B5)', 'quantos números'], ['=B2*C2', 'conta com células'], ['=B2*10%', 'porcentagem']].map(([f, d]) => `<div><code>${f}</code><small>${d}</small></div>`).join('')}
@@ -12439,16 +12472,20 @@ const MODELOS_NOTA = {
   'Resumo de livro': ['📖', 'Cereja', `<div class="nb-call"><span class="nb-ce" contenteditable="false">💡</span><div class="nb-cc">A ideia principal do livro:</div></div><h3>Citações</h3><blockquote><br></blockquote><h3>O que vou aplicar</h3>${ck()}`],
   Projeto: ['🚀', 'Noite', `<div class="nb-call"><span class="nb-ce" contenteditable="false">🎯</span><div class="nb-cc">Objetivo:</div></div><h3>Tarefas</h3>${ck()}${ck()}${ck()}<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt">Ideias</div></div><div class="nb-tgc"><p><br></p></div></div>`],
 };
-const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Título', 'Título grande', 'H1'], ['h2', 'Subtítulo', 'Título menor', 'H2'], ['check', 'Checklist', 'Lista de tarefas', '☑'], ['lista', 'Lista', 'Com marcadores', '•'],
-  ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', '💡'], ['cit', 'Citação', 'Trecho em destaque', '❝'], ['tab', 'Tabela', 'Com fórmulas, como planilha', '▦'],
-  ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', '🖼️'], ['arq', 'Arquivo', 'PDF, documento, planilha…', '📎'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', '📄'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'], ['data', 'Data de hoje', 'Escreve a data', '📅']];
+const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Título', 'Título grande', 'H1'], ['h2', 'Subtítulo', 'Título menor', 'H2'], ['check', 'Checklist', 'Lista de tarefas', 'i:habits'], ['lista', 'Lista', 'Com marcadores', '•'],
+  ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', 'i:flag'], ['cit', 'Citação', 'Trecho em destaque', '“'], ['tab', 'Tabela', 'Com fórmulas, como planilha', 'i:tbl'],
+  ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', 'i:camera'], ['arq', 'Arquivo', 'PDF, documento, planilha…', 'i:clip'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', 'i:page'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'],
+  ['cols', 'Duas colunas', 'Texto lado a lado', 'i:cols'], ['toc', 'Sumário', 'Lista dos títulos da página', 'i:toc'], ['data', 'Data de hoje', 'Escreve a data', 'i:calendar'], ['hora', 'Hora agora', 'Escreve a hora', 'i:clock'], ['dh', 'Data e hora', 'Escreve as duas', 'i:clock2']];
 /** Só deixa o que o editor sabe mostrar (nada de scripts). */
 function limpaHtml(h) {
   const t = document.createElement('template'); t.innerHTML = String(h || '');
-  const OK = /^(P|BR|B|STRONG|I|EM|U|S|H2|H3|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|IMG|A|MARK)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
+  const OK = /^(P|BR|B|STRONG|I|EM|U|S|STRIKE|H2|H3|H4|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|IMG|A|MARK|SUP|SUB)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
   [...t.content.querySelectorAll('*')].forEach(el => {
     if (!OK.test(el.tagName)) { el.replaceWith(document.createTextNode(el.textContent)); return; }
-    [...el.attributes].forEach(a => { const n = a.name; if (n === 'class' || n === 'data-f' || n === 'data-fx' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
+    [...el.attributes].forEach(a => { const n = a.name;
+      if (n === 'style') { const ok = []; ['color', 'background-color', 'text-align', 'font-size', 'font-family', 'margin-left', 'font-weight', 'font-style', 'text-decoration-line', 'text-decoration'].forEach(p => { const v = el.style.getPropertyValue(p); if (v && !/url|expression|[<>]/i.test(v)) ok.push(p + ':' + v); }); if (ok.length) el.setAttribute('style', ok.join(';')); else el.removeAttribute('style'); return; }
+      if (n === 'href' && el.tagName === 'A' && /^https?:\/\//i.test(a.value)) return;
+      if (n === 'class' || n === 'data-f' || n === 'data-fx' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
   });
   return t.innerHTML;
 }
@@ -12500,13 +12537,13 @@ function desenharNota(focar) {
     <div class="nt-meta" id="ntMeta">${esc(metaNota(n))}</div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar">${ic('x')}</button></li>`).join('')}
       <li class="add"><button data-a="notaItem">${ic('plus')} Adicionar item</button></li></ul>` : ''}
-    <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva aqui… Para tabela, tarefas ou foto, use os botões embaixo.">${docNota(n)}</div>
+    <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva aqui… As ferramentas ficam na barra embaixo.">${docNota(n)}</div>
     ${vazio ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
     ${salva ? `<div class="nb-subs"><small>Páginas dentro desta</small>${fs.map(f => `<button class="nb-sub" data-a="verNota" data-id="${esc(f.ID)}">${iconeNota(f)} ${esc(tituloNota(f))}</button>`).join('')}<button class="nb-sub nv" data-a="pgSub" data-id="${esc(n.ID)}">${ic('plus')} Nova página aqui</button></div>` : ''}
     <div class="nb-bar" id="nbBar"><button class="nb-ins" data-a="nbBarra" aria-label="Inserir">${ic('plus')}<span>Inserir</span></button><i class="nb-sep"></i>
-      <button data-a="nbBloco" data-v="tab" aria-label="Tabela" title="Tabela"><span class="nb-gl">▦</span><small>Tabela</small></button><button data-a="nbBloco" data-v="check" aria-label="Checklist" title="Checklist"><span class="nb-gl">☑</span><small>Tarefas</small></button>
-      <button data-a="nbBloco" data-v="img" aria-label="Imagem" title="Imagem">${ic('camera')}<small>Foto</small></button><button data-a="nbBloco" data-v="h1" aria-label="Título" title="Título"><span class="nb-gl">H</span><small>Título</small></button>
-      <button data-a="nbCmd" data-v="b" aria-label="Negrito" title="Negrito"><span class="nb-gl"><b>B</b></span><small>Negrito</small></button><span class="nb-tbx"><em id="nbCel"></em><button data-a="nbTab" data-v="lin">+ linha</button><button data-a="nbTab" data-v="col">+ coluna</button><button data-a="nbTab" data-v="tlin">− linha</button><button data-a="nbTab" data-v="tcol">− coluna</button><button data-a="nbTab" data-v="tot">Σ Total</button><button data-a="nbFxAjuda">fx</button></span></div>
+      <button data-a="nbPainel" data-v="texto" title="Texto"><span class="nb-gl">Aa</span><small>Texto</small></button><button data-a="nbPainel" data-v="cor" title="Cores"><span class="nb-gl nb-glc">A</span><small>Cores</small></button>
+      <button data-a="nbPainel" data-v="par" title="Parágrafo">${ic('alL')}<small>Parágrafo</small></button><button class="nb-btab" data-a="nbPainel" data-v="tab" title="Tabela">${ic('tbl')}<small>Tabela<em id="nbCel"></em></small></button>
+      <button data-a="nbPainel" data-v="ferr" title="Ferramentas">${ic('wand')}<small>Ferramentas</small></button></div>
     <div id="nbMenu" class="nb-menu" hidden></div>
     <select id="ntPasta" hidden><option value="">Sem pasta</option>${ps.map(p => `<option ${n.Pasta === p.n ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}<option value="__nova">+ Nova pasta</option></select></div>`, 'medio nota-painel nb-painel');
   const pn = $('veu').querySelector('.painel'); if (pn) { pn.style.background = bg; pn.style.setProperty('--nt', tx); pn.style.setProperty('--nb', bg); pn.scrollTop = rolou; }
@@ -12536,7 +12573,9 @@ function inserirBloco(tipo) {
     tg: '<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt"><br></div></div><div class="nb-tgc"><p><br></p></div></div>',
     call: '<div class="nb-call"><span class="nb-ce" contenteditable="false">💡</span><div class="nb-cc"><br></div></div>', hr: '<hr><p><br></p>',
     tab: `<table class="nb-tb"><tbody><tr><td><b>Item</b></td><td><b>Valor</b></td><td><b>Obs.</b></td></tr>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3)}</tbody></table><p><br></p>`,
-    data: `<p>${esc(semCurta(hojeIso()))}, ${fmt(hojeIso())}</p>` }[tipo];
+    data: `<p>${esc(semCurta(hojeIso()))}, ${fmt(hojeIso())}</p>`, hora: `<p>${new Date().toTimeString().slice(0, 5)}</p>`, dh: `<p>${esc(semCurta(hojeIso()))}, ${fmt(hojeIso())} · ${new Date().toTimeString().slice(0, 5)}</p>`,
+    cols: '<div class="nb-cols"><div><p><br></p></div><div><p><br></p></div></div><p><br></p>',
+    toc: (() => { const hs = [...d.querySelectorAll('h2, h3, h4')].filter(h => h.textContent.trim()); return `<div class="nb-toc" contenteditable="false"><b>Sumário</b>${hs.length ? hs.map(h => `<p class="t${h.tagName[1]}">${esc(h.textContent.trim())}</p>`).join('') : '<p>Crie títulos na página e insira o sumário de novo.</p>'}</div><p><br></p>`; })() }[tipo];
   if (tipo === 'img') return nbImagem(b);
   if (tipo === 'arq') return nbArquivo(b);
   if (tipo === 'sub') return nbSubpagina();
@@ -12545,29 +12584,29 @@ function inserirBloco(tipo) {
   const t = document.createElement('template'); t.innerHTML = h; const novos = [...t.content.childNodes];
   if (b && vazio) b.replaceWith(...novos); else if (b) b.after(...novos); else d.append(...novos);
   const alvo = novos[0].querySelector ? (novos[0].querySelector('.nb-ct, .nb-tgt, .nb-cc, li, td') || novos[0]) : novos[0];
-  caretEm(tipo === 'hr' ? novos[1] : alvo, false); fecharMenuNb(); salvarDoc();
+  caretEm(tipo === 'hr' || tipo === 'toc' ? novos[1] : tipo === 'cols' ? novos[0].querySelector('p') : alvo, false); fecharMenuNb(); salvarDoc();
 }
 function abrirMenuNb(filtro) {
   if (!filtro && E.nbGrade) { E.nbGrade = false; const m = $('nbMenu'); if (!m) return; m.className = 'nb-menu grade';
-    m.innerHTML = `<b class="nb-mt">Inserir na página</b><div>${BLOCOS_NB.map(([k, n, d, e]) => `<button data-a="nbBloco" data-v="${k}"><span>${esc(e)}</span><b>${n}</b></button>`).join('')}</div><small class="nb-dica">Dica: no computador, digite / para abrir este menu.</small>`;
-    m.hidden = false; m.style.top = ''; return; }
-  { const m = $('nbMenu'); if (m) m.className = 'nb-menu'; }
+    m.dataset.p = 'ins'; m.innerHTML = `<b class="nb-mt">Inserir na página</b><div>${BLOCOS_NB.map(([k, n, d, e]) => `<button data-a="nbBloco" data-v="${k}"><span>${glNb(e)}</span><b>${n}</b></button>`).join('')}</div><small class="nb-dica">Dica: no computador, digite / para abrir este menu.</small>`;
+    m.hidden = false; m.style.top = ''; posNb(m); return; }
+  { const m = $('nbMenu'); if (m) { m.className = 'nb-menu'; m.dataset.p = ''; m.style.bottom = ''; m.style.maxHeight = ''; } }
   const m = $('nbMenu'); if (!m) return; const f = semAcento(filtro || '');
   const lista = BLOCOS_NB.filter(([k, n, d]) => !f || semAcento(n + ' ' + d + ' ' + k).includes(f)); if (!lista.length) return fecharMenuNb();
   E.nbSel = Math.min(E.nbSel || 0, lista.length - 1);
-  m.innerHTML = lista.map(([k, n, d, e], i) => `<button class="${i === E.nbSel ? 'on' : ''}" data-a="nbBloco" data-v="${k}"><span>${esc(e)}</span><div><b>${n}</b><small>${d}</small></div></button>`).join('');
+  m.innerHTML = lista.map(([k, n, d, e], i) => `<button class="${i === E.nbSel ? 'on' : ''}" data-a="nbBloco" data-v="${k}"><span>${glNb(e)}</span><div><b>${n}</b><small>${d}</small></div></button>`).join('');
   m.hidden = false; const s = getSelection(); let y = innerHeight / 2;
   try { const r = s.getRangeAt(0).getBoundingClientRect(); if (r.bottom) y = r.bottom; } catch (e) {}
   const alto = Math.min(320, lista.length * 52 + 12); m.style.top = (y + alto + 12 > innerHeight - 70 ? Math.max(10, y - alto - 30) : y + 8) + 'px';
 }
-function fecharMenuNb() { const m = $('nbMenu'); if (m) m.hidden = true; E.nbSel = 0; }
+function fecharMenuNb() { const m = $('nbMenu'); if (m) { m.hidden = true; m.dataset.p = ''; } E.nbSel = 0; marcarBarraNb(''); }
 function ligarDoc() {
   const d = $('ntDoc'); if (!d) return;
   d.addEventListener('input', () => {
     const b = blocoAtual(); if (b) { const t = b.textContent;
       const md = [[/^#\s$/, 'h1'], [/^##\s$/, 'h2'], [/^[-*]\s$/, 'lista'], [/^1[.)]\s$/, 'num'], [/^\[\s?\]\s$/, 'check'], [/^>\s$/, 'cit'], [/^---$/, 'hr']].find(([re]) => re.test(t.replace(/ /g, ' ')));
       if (md && b.tagName === 'P') { b.innerHTML = '<br>'; inserirBloco(md[1]); return; }
-      const sl = t.match(/^\/(\S*)$/); if (sl) abrirMenuNb(sl[1]); else fecharMenuNb(); }
+      const sl = t.match(/^\/(\S*)$/); if (sl) abrirMenuNb(sl[1]); else { const m = $('nbMenu'); if (m && !m.hidden && !m.dataset.p) fecharMenuNb(); } }
     salvarDoc();
   });
   d.addEventListener('keydown', e => {
@@ -12584,6 +12623,9 @@ function ligarDoc() {
   });
   d.addEventListener('click', e => {
     const cb = e.target.closest('.nb-cb'); if (cb) { cb.parentNode.classList.toggle('ok'); vibrar(8); if (cb.parentNode.classList.contains('ok')) som('ok'); salvarDoc(); return; }
+    const tc = e.target.closest('.nb-toc p'); if (tc) { const h = [...d.querySelectorAll('h2, h3, h4')].find(x => x.textContent.trim() === tc.textContent.trim()); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const lk = e.target.closest('a[href]'); if (lk) { e.preventDefault(); toast(lk.getAttribute('href').replace(/^https?:\/\//, '').slice(0, 40), false, { txt: 'Abrir', fn: () => open(lk.href, '_blank', 'noopener') }); }
+    const m0 = $('nbMenu'); if (m0 && !m0.hidden && m0.dataset.p && m0.dataset.p !== 'busca') fecharMenuNb();
     const tg = e.target.closest('.nb-tga'); if (tg) { tg.closest('.nb-tg').classList.toggle('aberto'); salvarDoc(); return; }
     const ce = e.target.closest('.nb-ce'); if (ce) { const op = ['💡', '⚠️', '✅', '📌', '❓', '🔥', '🎯', '🌙']; ce.textContent = op[(op.indexOf(ce.textContent) + 1) % op.length]; salvarDoc(); }
   });
@@ -12656,26 +12698,256 @@ function numCelula(td) {
   if (!td) return 0; const t = String(td.dataset.fx ? td.dataset.val || '' : td.textContent).replace(/[R$\s]/g, '').replace(/%$/, '');
   if (!t) return 0; const v = /,\d{1,}$/.test(t) || /\.\d{3}(,|$)/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t; const n = parseFloat(v); return isFinite(n) ? n : 0;
 }
-function calcFormula(fx, tb) {
-  const cel = ref => { const m = ref.toUpperCase().match(/^([A-Z])(\d+)$/); if (!m) return null; const r = tb.rows[+m[2] - 1]; return r ? r.cells[m[1].charCodeAt(0) - 65] : null; };
-  let e = String(fx).slice(1).toUpperCase().replace(/(\d),(\d)/g, '$1.$2').replace(/;/g, ',');
-  e = e.replace(/([A-Z])(\d+):([A-Z])(\d+)/g, (_, c1, r1, c2, r2) => { const vs = []; for (let r = Math.min(+r1, +r2); r <= Math.max(+r1, +r2); r++) for (let c = Math.min(c1.charCodeAt(0), c2.charCodeAt(0)); c <= Math.max(c1.charCodeAt(0), c2.charCodeAt(0)); c++) { const t = cel(String.fromCharCode(c) + r); if (t) vs.push(numCelula(t)); } return '[' + vs.join(',') + ']'; });
-  e = e.replace(/MÁX/g, 'MAX').replace(/MÍN/g, 'MIN').replace(/MÉDIA|MEDIA|AVERAGE/g, 'MED').replace(/\bSUM\b/g, 'SOMA').replace(/\bCOUNT\b|\bCONT\b/g, 'CONTA');
-  e = e.replace(/\b([A-Z])(\d+)\b/g, (m) => { const t = cel(m); return t ? '(' + numCelula(t) + ')' : '0'; });
-  if (!/^[\d\s.+\-*/(),%\[\]A-Z]*$/.test(e) || /[A-Z]/.test(e.replace(/SOMA|MED|MIN|MAX|CONTA/g, ''))) throw 0;
-  e = e.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
-  const plano = a => a.flat(9).map(Number).filter(x => isFinite(x));
-  const f = new Function('SOMA', 'MED', 'MIN', 'MAX', 'CONTA', '"use strict";return (' + e + ');');
-  const r = f((...a) => plano(a).reduce((x, y) => x + y, 0), (...a) => { const p = plano(a); return p.length ? p.reduce((x, y) => x + y, 0) / p.length : 0; }, (...a) => Math.min(...plano(a)), (...a) => Math.max(...plano(a)), (...a) => plano(a).length);
-  if (typeof r !== 'number' || !isFinite(r)) throw 0; return r;
+// ---------- v121 · Ferramentas do editor (texto, cores, parágrafo, tabela, ferramentas) ----------
+Object.assign(IC, {
+  alL: '<path d="M3 6h18M3 12h12M3 18h16"/>', alC: '<path d="M3 6h18M6 12h12M4 18h16"/>', alR: '<path d="M3 6h18M9 12h12M5 18h16"/>', alJ: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  indR: '<path d="M3 5h18M11 10h10M11 14h10M3 19h18M3 9l4 3-4 3"/>', indL: '<path d="M3 5h18M11 10h10M11 14h10M3 19h18M7 9l-4 3 4 3"/>',
+  upB: '<path d="m6 15 6-6 6 6"/>', dnB: '<path d="m6 9 6 6 6-6"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  unlink: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/><path d="M3 3l18 18"/>',
+  eraser: '<path d="m7 21-4-4 10-10 8 8-6 6z"/><path d="M22 21H7M5 13l6 6"/>', tbl: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  toc: '<path d="M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11"/>', cols: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/>',
+  printer: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>', selAll: '<path d="M5 3H3v2M19 3h2v2M5 21H3v-2M19 21h2v-2M9 3h6M9 21h6M3 9v6M21 9v6"/>',
+  sortA: '<path d="m3 16 4 4 4-4M7 20V4M14 4h7M14 9h5M14 14h3"/>', sortZ: '<path d="m3 8 4-4 4 4M7 4v16M14 4h3M14 9h5M14 14h7"/>',
+  rowA: '<rect x="3" y="12" width="18" height="8" rx="1.5"/><path d="M12 3v6M9 6h6"/>', rowB: '<rect x="3" y="4" width="18" height="8" rx="1.5"/><path d="M12 15v6M9 18h6"/>',
+  colL: '<rect x="12" y="3" width="8" height="18" rx="1.5"/><path d="M3 12h6M6 9v6"/>', colR: '<rect x="4" y="3" width="8" height="18" rx="1.5"/><path d="M15 12h6M18 9v6"/>',
+  delRow: '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="m9 10 6 4M15 10l-6 4"/>', delCol: '<rect x="8" y="3" width="8" height="18" rx="1.5"/><path d="m10 9 4 6M14 9l-4 6"/>',
+  clip: '<path d="m21 12-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"/>', page: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  zebra: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/><path d="M3 9h18v6H3z" fill="currentColor" opacity=".25" stroke="none"/>',
+  cabT: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18" /><path d="M3 3h18v6H3z" fill="currentColor" opacity=".3" stroke="none"/>',
+  semB: '<path d="M3 9h18M3 15h18" stroke-dasharray="2 3"/>', compT: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+});
+const glNb = e => String(e).startsWith('i:') ? ic(e.slice(2)) : esc(e);
+const gT = (t, st = '') => `<em class="nb-g2" style="${st}">${t}</em>`;
+const NB_COR = [['Padrão', '#010203'], ['Cinza', '#78716c'], ['Vermelho', '#dc2626'], ['Laranja', '#ea580c'], ['Amarelo', '#ca8a04'], ['Verde', '#16a34a'], ['Azul', '#2563eb'], ['Roxo', '#9333ea'], ['Rosa', '#db2777']];
+const NB_MARCA = [['Sem marca', 'transparent'], ['Amarelo', '#fef08a'], ['Verde', '#bbf7d0'], ['Azul', '#bfdbfe'], ['Rosa', '#fbcfe8'], ['Laranja', '#fed7aa'], ['Roxo', '#e9d5ff'], ['Cinza', '#e7e5e4']];
+const NB_CEL = [['Sem cor', ''], ['Amarelo', '#fef9c3'], ['Verde', '#dcfce7'], ['Azul', '#dbeafe'], ['Rosa', '#fce7f3'], ['Laranja', '#ffedd5'], ['Cinza', '#e7e5e4']];
+const NB_FX = [['=SOMA(B2:B8)', 'Soma os números de B2 até B8'], ['=MÉDIA(B2:B8)', 'Média dos números'], ['=MÁX(B2:B8) · =MÍN(B2:B8)', 'Maior e menor valor'],
+  ['=CONT(B2:B8)', 'Quantas células têm número'], ['=CONT.VALORES(A2:A8)', 'Quantas não estão vazias'], ['=CONT.SE(C2:C8;"Pago")', 'Conta só as que batem com a condição'],
+  ['=SOMASE(C2:C8;"Pago";B2:B8)', 'Soma B só onde C é "Pago"'], ['=MÉDIASE(B2:B8;">=7")', 'Média só de quem passa na condição'], ['=SE(B2>=7;"Passou";"Recuperação")', 'Mostra uma coisa ou outra'],
+  ['=E(B2>0;C2>0) · =OU(B2>0;C2>0)', 'Junta condições'], ['=B2+C2 · =B2-C2 · =B2*C2 · =B2/C2', 'As quatro contas'], ['=B2^2 · =B2*10%', 'Potência e porcentagem'],
+  ['=ARRED(B2;2)', 'Arredonda para 2 casas'], ['=ARREDONDAR.PARA.CIMA(B2;0)', 'Arredonda para cima (ou .PARA.BAIXO)'], ['=ABS(B2) · =RAIZ(B2) · =POTÊNCIA(B2;3)', 'Absoluto, raiz e potência'],
+  ['=MOD(B2;2) · =INT(B2)', 'Resto da divisão e parte inteira'], ['=MEDIANA(B2:B8) · =DESVPAD(B2:B8)', 'Valor do meio e desvio padrão'], ['=MAIOR(B2:B8;2) · =MENOR(B2:B8;1)', 'O 2º maior, o menor…'],
+  ['=PRODUTO(B2:B5)', 'Multiplica todos'], ['=A2&" - "&B2 · =CONCATENAR(A2;B2)', 'Junta textos'], ['=MAIÚSCULA(A2) · =MINÚSCULA(A2) · =NÚM.CARACT(A2)', 'Letras e tamanho do texto'],
+  ['=HOJE() · =PI()', 'Data de hoje e o número pi']];
+
+// ---------- Fórmulas como no Excel / Planilhas ----------
+const numTxt = t => { let s = String(t).replace(/R\$|\s/g, ''); const pct = /%$/.test(s); s = s.replace(/%$/, ''); if (!/^-?[\d.,]+$/.test(s) || !/\d/.test(s)) return null;
+  s = /,\d+$/.test(s) || /\.\d{3}(,|$)/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); const n = parseFloat(s); return isFinite(n) ? (pct ? n / 100 : n) : null; };
+const fxTxt = v => Array.isArray(v) ? fxTxt(v[0]) : typeof v === 'number' ? v.toLocaleString('pt-BR', { maximumFractionDigits: 10 }) : typeof v === 'boolean' ? (v ? 'VERDADEIRO' : 'FALSO') : String(v == null ? '' : v);
+const fxNum = v => { if (Array.isArray(v)) v = v[0]; if (typeof v === 'number') return v; if (typeof v === 'boolean') return +v; if (v === '' || v == null) return 0; const n = numTxt(v); if (n === null) throw '#VALOR!'; return n; };
+const fxVerd = v => { if (Array.isArray(v)) v = v[0]; if (typeof v === 'string') { const s = semAcento(v); return s === 'verdadeiro' || s === 'true' ? true : s === 'falso' || s === 'false' || s === '' ? false : true; } return !!v; };
+const fxNums = a => [a].flat(9).filter(v => typeof v === 'number');
+function fxCrit(c) {
+  const m = fxTxt(c).match(/^(<=|>=|<>|=|<|>)?([\s\S]*)$/), o = m[1] || '=', alvo = m[2], na = typeof c === 'number' ? c : numTxt(alvo);
+  return v => { const nv = typeof v === 'number' ? v : v === '' ? null : numTxt(v);
+    if (na !== null && nv !== null) return o === '=' ? nv === na : o === '<>' ? nv !== na : o === '<' ? nv < na : o === '>' ? nv > na : o === '<=' ? nv <= na : nv >= na;
+    const a = semAcento(fxTxt(v)), b = semAcento(alvo), ig = b.includes('*') ? new RegExp('^' + b.split('*').map(x => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(a) : a === b;
+    return o === '<>' ? !ig : o === '=' ? ig : false; };
 }
+const fxMedia = p => { if (!p.length) throw '#DIV/0!'; return p.reduce((x, y) => x + y, 0) / p.length; };
+const fxArr = (k, f) => ([x, n]) => { const c = 10 ** fxNum(n == null || n === '' ? 0 : n); return f(fxNum(x) * c) / c; };
+const FX = {
+  SOMA: a => fxNums(a).reduce((x, y) => x + y, 0), MEDIA: a => fxMedia(fxNums(a)), MIN: a => { const p = fxNums(a); return p.length ? Math.min(...p) : 0; }, MAX: a => { const p = fxNums(a); return p.length ? Math.max(...p) : 0; },
+  CONT: a => fxNums(a).length, 'CONT.VALORES': a => [a].flat(9).filter(v => v !== '' && v != null).length, 'CONT.VAZIO': a => [a].flat(9).filter(v => v === '').length,
+  'CONT.SE': ([r, c]) => [r].flat(9).filter(fxCrit(c)).length,
+  SOMASE: ([r, c, s]) => { const R = [r].flat(9), S = s === undefined ? R : [s].flat(9), f = fxCrit(c); return R.reduce((t, v, k) => t + (f(v) && typeof S[k] === 'number' ? S[k] : 0), 0); },
+  MEDIASE: ([r, c, s]) => { const R = [r].flat(9), S = s === undefined ? R : [s].flat(9), f = fxCrit(c); return fxMedia(R.map((v, k) => f(v) ? S[k] : null).filter(v => typeof v === 'number')); },
+  SE: ([c, a, b]) => fxVerd(c) ? (a === undefined ? true : a) : (b === undefined ? false : b), E: a => [a].flat(9).every(fxVerd), OU: a => [a].flat(9).some(fxVerd), NAO: ([x]) => !fxVerd(x),
+  ARRED: fxArr(0, Math.round), 'ARREDONDAR.PARA.CIMA': fxArr(0, Math.ceil), 'ARREDONDAR.PARA.BAIXO': fxArr(0, Math.trunc),
+  ABS: ([x]) => Math.abs(fxNum(x)), RAIZ: ([x]) => { const n = fxNum(x); if (n < 0) throw '#NÚM!'; return Math.sqrt(n); }, POTENCIA: ([x, y]) => fxNum(x) ** fxNum(y),
+  MOD: ([x, y]) => { const d = fxNum(y); if (!d) throw '#DIV/0!'; const n = fxNum(x); return n - d * Math.floor(n / d); }, INT: ([x]) => Math.floor(fxNum(x)),
+  MEDIANA: a => { const p = fxNums(a).sort((x, y) => x - y); if (!p.length) throw '#NÚM!'; const m = p.length >> 1; return p.length % 2 ? p[m] : (p[m - 1] + p[m]) / 2; },
+  DESVPAD: a => { const p = fxNums(a); if (p.length < 2) throw '#DIV/0!'; const md = fxMedia(p); return Math.sqrt(p.reduce((t, x) => t + (x - md) ** 2, 0) / (p.length - 1)); },
+  MAIOR: ([r, k]) => { const p = fxNums(r).sort((x, y) => y - x), v = p[fxNum(k == null ? 1 : k) - 1]; if (v === undefined) throw '#NÚM!'; return v; },
+  MENOR: ([r, k]) => { const p = fxNums(r).sort((x, y) => x - y), v = p[fxNum(k == null ? 1 : k) - 1]; if (v === undefined) throw '#NÚM!'; return v; },
+  PRODUTO: a => fxNums(a).reduce((x, y) => x * y, 1), CONCATENAR: a => [a].flat(9).map(fxTxt).join(''),
+  MAIUSCULA: ([x]) => fxTxt(x).toUpperCase(), MINUSCULA: ([x]) => fxTxt(x).toLowerCase(), 'NUM.CARACT': ([x]) => fxTxt(x).length,
+  HOJE: () => hojeIso().split('-').reverse().join('/'), PI: () => Math.PI,
+};
+Object.assign(FX, { SUM: FX.SOMA, AVERAGE: FX.MEDIA, COUNT: FX.CONT, COUNTA: FX['CONT.VALORES'], COUNTIF: FX['CONT.SE'], SUMIF: FX.SOMASE, AVERAGEIF: FX.MEDIASE, IF: FX.SE, AND: FX.E, OR: FX.OU, NOT: FX.NAO,
+  ROUND: FX.ARRED, ROUNDUP: FX['ARREDONDAR.PARA.CIMA'], ROUNDDOWN: FX['ARREDONDAR.PARA.BAIXO'], SQRT: FX.RAIZ, POWER: FX.POTENCIA, MEDIAN: FX.MEDIANA, STDEV: FX.DESVPAD, LARGE: FX.MAIOR, SMALL: FX.MENOR,
+  PRODUCT: FX.PRODUTO, CONCAT: FX.CONCATENAR, UPPER: FX.MAIUSCULA, LOWER: FX.MINUSCULA, LEN: FX['NUM.CARACT'], TODAY: FX.HOJE, CONTAR: FX.CONT, MED: FX.MEDIA });
+function calcFormula(fx, tb) {
+  const s = String(fx).replace(/^=/, ''), T = []; let p = 0, m;
+  while (p < s.length) { const r = s.slice(p);
+    if ((m = r.match(/^\s+/))) { p += m[0].length; continue; }
+    if ((m = r.match(/^\d+(?:[.,]\d+)?/))) T.push(['n', parseFloat(m[0].replace(',', '.'))]);
+    else if ((m = r.match(/^"((?:[^"]|"")*)"/))) T.push(['s', m[1].replace(/""/g, '"')]);
+    else if ((m = r.match(/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.]*(?=\s*\()/))) T.push(['f', semAcento(m[0]).toUpperCase()]);
+    else if ((m = r.match(/^\$?([A-Za-z])\$?(\d+)(?::\$?([A-Za-z])\$?(\d+))?(?![A-Za-z0-9])/))) T.push(['r', m[1].toUpperCase().charCodeAt(0) - 65, +m[2], m[3] ? m[3].toUpperCase().charCodeAt(0) - 65 : null, m[4] ? +m[4] : null]);
+    else if ((m = r.match(/^[A-Za-zÀ-ÿ]+/))) { const w = semAcento(m[0]); if (w === 'verdadeiro' || w === 'true') T.push(['n', true]); else if (w === 'falso' || w === 'false') T.push(['n', false]); else throw '#NOME?'; }
+    else if ((m = r.match(/^(<=|>=|<>|[-+*/^&=<>();,%])/))) T.push(['o', m[0]]);
+    else throw '#ERRO';
+    p += m[0].length; }
+  const val = td => { if (!td) throw '#REF!'; if (td.dataset.fx) { const v = td.dataset.val || ''; return v !== '' && isFinite(+v) ? +v : v; } const t = td.textContent.trim(); if (!t) return ''; const n = numTxt(t); return n === null ? t : n; };
+  const cel = (c, l) => { const row = tb.rows[l - 1]; return row ? row.cells[c] : null; };
+  let q = 0; const ve = v => T[q] && T[q][0] === 'o' && T[q][1] === v, op = v => ve(v) && (q++, true);
+  const comp = (a, b, o) => { if (Array.isArray(a)) a = a[0]; if (Array.isArray(b)) b = b[0];
+    let x = typeof a === 'number' ? a : typeof a === 'boolean' ? +a : null, y = typeof b === 'number' ? b : typeof b === 'boolean' ? +b : null;
+    if (a === '' && y !== null) x = 0; if (b === '' && x !== null) y = 0;
+    if (x === null || y === null) { x = semAcento(fxTxt(a)); y = semAcento(fxTxt(b)); }
+    return o === '=' ? x === y : o === '<>' ? x !== y : o === '<' ? x < y : o === '>' ? x > y : o === '<=' ? x <= y : x >= y; };
+  const cmp = () => { let a = cat(); for (;;) { const o = ['=', '<>', '<=', '>=', '<', '>'].find(ve); if (!o) return a; q++; a = comp(a, cat(), o); } };
+  const cat = () => { let a = add(); while (op('&')) a = fxTxt(a) + fxTxt(add()); return a; };
+  const add = () => { let a = mul(); for (;;) { if (op('+')) a = fxNum(a) + fxNum(mul()); else if (op('-')) a = fxNum(a) - fxNum(mul()); else return a; } };
+  const mul = () => { let a = pot(); for (;;) { if (op('*')) a = fxNum(a) * fxNum(pot()); else if (op('/')) { const b = fxNum(pot()); if (!b) throw '#DIV/0!'; a = fxNum(a) / b; } else return a; } };
+  const pot = () => { let a = un(); while (op('^')) a = fxNum(a) ** fxNum(un()); return a; };
+  const un = () => { if (op('-')) return -fxNum(un()); if (op('+')) return fxNum(un()); let a = prim(); while (op('%')) a = fxNum(a) / 100; return a; };
+  const prim = () => { const t = T[q++]; if (!t) throw '#ERRO';
+    if (t[0] === 'n' || t[0] === 's') return t[1];
+    if (t[0] === 'r') { if (t[3] === null) return val(cel(t[1], t[2])); const out = [];
+      for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); if (x) out.push(val(x)); } return out; }
+    if (t[0] === 'f') { if (!op('(')) throw '#ERRO'; const args = [];
+      if (!op(')')) { do { args.push(ve(';') || ve(',') || ve(')') ? '' : cmp()); } while (op(';') || op(',')); if (!op(')')) throw '#ERRO'; }
+      const f = FX[t[1]]; if (!f) throw '#NOME?'; return f(args); }
+    if (t[0] === 'o' && t[1] === '(') { const v = cmp(); if (!op(')')) throw '#ERRO'; return v; }
+    throw '#ERRO'; };
+  const v = cmp(); if (q < T.length) throw '#ERRO';
+  const r = Array.isArray(v) ? (v[0] === undefined ? '' : v[0]) : v; if (typeof r === 'number' && !isFinite(r)) throw '#NÚM!'; return r;
+}
+const fmtFx = v => { const r = Math.round(v * 100) / 100; return r.toLocaleString('pt-BR', Number.isInteger(r) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 function calcTabelas(raiz) {
   const ed = tdAtual();
   (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td !== ed && /^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); } });
   (raiz || document).querySelectorAll('table.nb-tb').forEach(tb => { for (let k = 0; k < 3; k++) tb.querySelectorAll('td[data-fx]').forEach(td => {
-    let v; try { v = calcFormula(td.dataset.fx, tb); td.dataset.val = String(v); td.classList.remove('fx-erro'); } catch (e) { td.dataset.val = ''; td.classList.add('fx-erro'); }
-    if (td !== ed) td.textContent = td.classList.contains('fx-erro') ? '#ERRO' : (Math.round(v * 100) / 100).toLocaleString('pt-BR', Number.isInteger(Math.round(v * 100) / 100) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }); });
+    let v, erro = ''; try { v = calcFormula(td.dataset.fx, tb); } catch (e) { erro = typeof e === 'string' ? e : '#ERRO'; }
+    td.dataset.val = erro ? '' : typeof v === 'boolean' ? (v ? 'VERDADEIRO' : 'FALSO') : String(v); td.classList.toggle('fx-erro', !!erro);
+    if (td !== ed) td.textContent = erro || (typeof v === 'number' ? fmtFx(v) : td.dataset.val); }); });
 }
+
+// ---------- Painéis da barra ----------
+function nbSel() {
+  const d = $('ntDoc'); if (!d) return null; const s = getSelection(), dentro = s.rangeCount && d.contains(s.anchorNode);
+  if (!dentro && E.nbUlt && d.contains(E.nbUlt.startContainer)) { d.focus({ preventScroll: true }); s.removeAllRanges(); s.addRange(E.nbUlt); }
+  else if (!dentro) { d.focus({ preventScroll: true }); caretFim(d.lastElementChild || d); }
+  return d;
+}
+function nbExec(cmd, val, css) { try { document.execCommand('styleWithCSS', false, !!css); document.execCommand(cmd, false, val); } finally { document.execCommand('styleWithCSS', false, false); } }
+const nbTemSel = () => { const s = getSelection(); return s.rangeCount && !s.isCollapsed && String(s).trim(); };
+function nbLimpaEstilo(d, prop, teste) { d.querySelectorAll('[style]').forEach(el => { if (!teste(el.style.getPropertyValue(prop))) return; el.style.removeProperty(prop);
+  if (!el.getAttribute('style')) { el.removeAttribute('style'); if (el.tagName === 'SPAN' && !el.className) el.replaceWith(...el.childNodes); } }); }
+function painelNb(p) {
+  const m = $('nbMenu'); if (!m) return; const td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null), tb = td && td.closest('table'), on = new Set();
+  if (tb) { if (!tb.classList.contains('sem-cab')) on.add('cab'); if (!tb.classList.contains('sem-ref')) on.add('ref'); ['zebra', 'compacta'].forEach(c => tb.classList.contains(c) && on.add(c)); if (tb.classList.contains('sem-borda')) on.add('borda'); }
+  const S = {
+    texto: ['Texto', [['Estilo', [['b', 'Negrito', gT('B', 'font-weight:900')], ['i', 'Itálico', gT('I', 'font-style:italic;font-family:Georgia,serif')], ['u', 'Sublinhado', gT('U', 'text-decoration:underline')], ['s', 'Riscado', gT('S', 'text-decoration:line-through')],
+      ['code', 'Código', gT('&lt;/&gt;', 'font-family:ui-monospace,monospace;font-size:12px')], ['sup', 'Sobrescrito', gT('x²')], ['sub', 'Subscrito', gT('x₂')], ['link', 'Link', ic('link')], ['unlink', 'Tirar link', ic('unlink')], ['limpa', 'Limpar estilo', ic('eraser')]]],
+      ['Tamanho', [['tamP', 'Pequeno', gT('A', 'font-size:11px')], ['tamN', 'Normal', gT('A', 'font-size:15px')], ['tamG', 'Grande', gT('A', 'font-size:19px')], ['tamX', 'Enorme', gT('A', 'font-size:23px')]]],
+      ['Letras e fonte', [['mai', 'Maiúsculas', gT('AB')], ['min', 'Minúsculas', gT('ab')], ['ini', 'Iniciais', gT('Ab')], ['fPad', 'Fonte padrão', gT('Ag')], ['fSer', 'Clássica', gT('Ag', 'font-family:Georgia,serif')], ['fMono', 'Máquina', gT('Ag', 'font-family:ui-monospace,monospace')]]]]],
+    cor: ['Cores', [['Cor da letra', NB_COR.map(([n, c]) => ['c:' + c, n, gT('A', `color:${c === '#010203' ? 'inherit' : c};font-size:19px;font-weight:900`)])], ['Marca-texto', NB_MARCA.map(([n, c]) => ['m:' + c, n, `<i class="nb-sw ${c === 'transparent' ? 'vz' : ''}" style="background:${c}"></i>`])]]],
+    par: ['Parágrafo', [['Transformar em', [['p', 'Texto', gT('Aa')], ['h1', 'Título 1', gT('H1')], ['h2', 'Título 2', gT('H2')], ['h3', 'Título 3', gT('H3')], ['lista', 'Lista', gT('•')], ['num', 'Numerada', gT('1.')],
+      ['check', 'Tarefas', ic('habits')], ['cit', 'Citação', gT('“', 'font-size:24px;font-family:Georgia,serif')], ['call', 'Destaque', ic('flag')], ['cod', 'Código', gT('{ }')], ['tg', 'Abre e fecha', gT('▸')]]],
+      ['Alinhar', [['alL', 'Esquerda', ic('alL')], ['alC', 'Centro', ic('alC')], ['alR', 'Direita', ic('alR')], ['alJ', 'Justificado', ic('alJ')], ['indM', 'Mais recuo', ic('indR')], ['indm', 'Menos recuo', ic('indL')]]],
+      ['Bloco', [['up', 'Subir', ic('upB')], ['down', 'Descer', ic('dnB')], ['dup', 'Duplicar', ic('copy')], ['del', 'Apagar', ic('trash')]]]]],
+    ferr: ['Ferramentas', [['Editar', [['undo', 'Desfazer', ic('undo')], ['redo', 'Refazer', ic('redo')], ['busca', 'Buscar e trocar', ic('search')], ['tudo', 'Selecionar tudo', ic('selAll')], ['vazias', 'Tirar linhas vazias', ic('eraser')]]],
+      ['Tarefas', [['ckAll', 'Marcar todas', ic('habits')], ['ckNone', 'Desmarcar todas', ic('repeat')], ['ckDel', 'Apagar feitas', ic('trash')]]],
+      ['Página', [['conta', 'Contar palavras', ic('text')], ['copiar', 'Copiar texto', ic('copy')], ['txt', 'Baixar .txt', ic('dl')], ['print', 'Imprimir ou PDF', ic('printer')]]]]],
+    tab: td ? ['Tabela · célula ' + nomeCelula(td), [
+      ['Linhas e colunas', [['linA', 'Linha acima', ic('rowA')], ['lin', 'Linha abaixo', ic('rowB')], ['colE', 'Coluna à esquerda', ic('colL')], ['col', 'Coluna à direita', ic('colR')],
+        ['tlin', 'Apagar linha', ic('delRow')], ['tcol', 'Apagar coluna', ic('delCol')], ['dupLin', 'Duplicar linha', ic('copy')], ['limpaCel', 'Limpar célula', ic('eraser')]]],
+      ['Fórmulas', [['f:SOMA', 'Somar coluna', gT('Σ')], ['f:MÉDIA', 'Média', gT('MÉD', 'font-size:11px')], ['f:MÁX', 'Maior', gT('MÁX', 'font-size:11px')], ['f:MÍN', 'Menor', gT('MÍN', 'font-size:11px')], ['f:CONT', 'Contar', gT('#')],
+        ['f:SE', 'Se… então', gT('SE', 'font-size:12px')], ['tot', 'Linha de total', gT('Σ=', 'font-size:14px')], ['fxAjuda', 'Todas as fórmulas', gT('fx', 'font-style:italic;font-family:Georgia,serif')]]],
+      ['Organizar', [['az', 'A → Z', ic('sortA')], ['za', 'Z → A', ic('sortZ')]]],
+      ['Aparência', [['cab', 'Cabeçalho', ic('cabT')], ['zebra', 'Listrada', ic('zebra')], ['borda', 'Sem bordas', ic('semB')], ['compacta', 'Compacta', ic('compT')], ['ref', 'Letras e números', gT('A1', 'font-size:12px')],
+        ['cE', 'Célula à esquerda', ic('alL')], ['cC', 'Célula no centro', ic('alC')], ['cD', 'Célula à direita', ic('alR')]]],
+      ['Cor da célula', NB_CEL.map(([n, c]) => ['bg:' + c, n, `<i class="nb-sw ${c ? '' : 'vz'}" style="background:${c || 'transparent'}"></i>`])],
+      ['', [['tabDel', 'Apagar tabela', ic('trash')]]]]]
+      : ['Tabela', [['', [['tabNova', 'Inserir tabela', ic('tbl')], ['fxAjuda', 'Como usar fórmulas', gT('fx', 'font-style:italic;font-family:Georgia,serif')]]]], '<small class="nb-dica">Toque numa célula da tabela para ver todas as ferramentas dela.</small>'],
+  };
+  const [tit, secs, extra] = S[p]; m.className = 'nb-menu ferr'; m.dataset.p = p; m.style.top = '';
+  m.innerHTML = `<div class="nb-ph"><b>${esc(tit)}</b><button data-a="nbPainel" data-v="" aria-label="Fechar">${ic('x')}</button></div>` + secs.map(([st, its]) => `<div class="nb-sec">${st ? `<small>${esc(st)}</small>` : ''}<div class="nb-g">${its.map(([k, n, g]) => `<button class="${on.has(k) ? 'on' : ''}" data-a="nbF" data-v="${esc(k)}" title="${esc(n)}"><span>${g}</span><b>${esc(n)}</b></button>`).join('')}</div></div>`).join('') + (extra || '');
+  m.hidden = false; posNb(m); marcarBarraNb(p);
+}
+function posNb(m) { const b = $('nbBar'); if (!b || !m) return; m.style.bottom = '0px'; const op = m.offsetParent, cb = op && op !== document.body && getComputedStyle(m).position === 'fixed' ? op.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const r = b.getBoundingClientRect(), fundo = r.top > 0 && r.top < innerHeight ? r.top : innerHeight - 80, topo = Math.max(cb.top, 0) + 12;
+  m.style.bottom = Math.max(8, cb.bottom - fundo + 8) + 'px'; m.style.maxHeight = Math.max(160, Math.min(460, fundo - 8 - topo)) + 'px'; m.scrollTop = 0; }
+function marcarBarraNb(p) { const b = $('nbBar'); if (b) b.querySelectorAll('[data-a="nbPainel"]').forEach(x => x.classList.toggle('on', x.dataset.v === p)); }
+function ajudaFx() {
+  const m = $('nbMenu'); if (!m) return; m.className = 'nb-menu ferr'; m.dataset.p = 'fx';
+  m.innerHTML = `<div class="nb-ph"><b>Fórmulas</b><button data-a="nbPainel" data-v="tab" aria-label="Voltar">${ic('chevl')}</button></div>
+    <p class="fx-int">Toque numa célula e escreva <b>=</b> e a fórmula, como no Excel ou Planilhas. As colunas são letras (A, B, C…) e as linhas são números (1, 2, 3…). Separe com <b>;</b>. As letras e os números aparecem nas faixas finas em cima e ao lado da tabela; dá para esconder no botão <b>Letras e números</b>. Os nomes em inglês (SUM, IF…) também funcionam.</p>
+    <div class="fx-l">${NB_FX.map(([f, t]) => `<div><code>${esc(f)}</code><small>${esc(t)}</small></div>`).join('')}</div>`;
+  m.hidden = false; posNb(m);
+}
+function nbBusca() {
+  const m = $('nbMenu'); if (!m) return; m.className = 'nb-menu ferr'; m.dataset.p = 'busca';
+  m.innerHTML = `<div class="nb-ph"><b>Buscar e trocar</b><button data-a="nbPainel" data-v="ferr" aria-label="Voltar">${ic('chevl')}</button></div>
+    <div class="nb-fr"><input id="nbFind" placeholder="Buscar…" autocomplete="off"><input id="nbRep" placeholder="Trocar por…" autocomplete="off"><div><small id="nbFindN"></small><button class="btn pri" data-a="nbF" data-v="trocar">Trocar tudo</button></div></div>`;
+  m.hidden = false; posNb(m); const f = $('nbFind'); f.focus();
+  f.oninput = () => { const d = $('ntDoc'), q = f.value; $('nbFindN').textContent = q ? plural(nbOcorre(d, q).length, 'encontrado', 'encontrados') : ''; };
+}
+function nbOcorre(d, q) { const out = [], re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { let m; re.lastIndex = 0; while ((m = re.exec(n.data))) { out.push([n, m.index]); if (!m[0].length) break; } } return out; }
+function nbImprimir() {
+  const d = $('ntDoc'), tit = (E.nota && E.nota.Titulo) || 'Anotação', fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.append(fr);
+  const w = fr.contentWindow; w.document.open(); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(tit)}</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#222}table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:6px}img{max-width:100%}.nb-code{background:#f4f4f5;padding:10px;border-radius:8px;white-space:pre-wrap}.nb-call{background:#f5f5f4;border-radius:10px;padding:10px;display:flex;gap:8px}.nb-ck{display:flex;gap:8px}.nb-cb{width:14px;height:14px;border:1.5px solid #888;border-radius:4px;display:inline-block;margin-top:5px}.nb-ck.ok .nb-ct{text-decoration:line-through;color:#888}</style></head><body><h1>${esc(tit)}</h1>${d.innerHTML}</body></html>`); w.document.close();
+  setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} setTimeout(() => fr.remove(), 2000); }, 300);
+}
+function nbF(k) {
+  if (k === 'fxAjuda') return ajudaFx(); if (k === 'busca') return nbBusca(); if (k === 'tabNova') { fecharMenuNb(); return inserirBloco('tab'); }
+  const d = nbSel(); if (!d) return; const B = () => blocoAtual(), td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null), tb = td && td.closest('table');
+  const fim = (reabre) => { calcTabelas(d); salvarDoc(); const m = $('nbMenu'); if (reabre && m && !m.hidden) painelNb(m.dataset.p); };
+  const simples = { b: 'bold', i: 'italic', u: 'underline', s: 'strikeThrough', sup: 'superscript', sub: 'subscript', unlink: 'unlink', undo: 'undo', redo: 'redo', alL: 'justifyLeft', alC: 'justifyCenter', alR: 'justifyRight', alJ: 'justifyFull', lista: 'insertUnorderedList', num: 'insertOrderedList' };
+  if (simples[k]) { nbExec(simples[k]); return fim(); }
+  const pede = () => { if (nbTemSel()) return true; toast('Selecione um trecho do texto primeiro'); return false; };
+  if (k.startsWith('c:')) { if (!pede()) return; nbExec('foreColor', k.slice(2), true); nbLimpaEstilo(d, 'color', v => v === 'rgb(1, 2, 3)'); return fim(); }
+  if (k.startsWith('m:')) { if (!pede()) return; nbExec('hiliteColor', k.slice(2), true); nbLimpaEstilo(d, 'background-color', v => v === 'transparent' || v === 'rgba(0, 0, 0, 0)'); return fim(); }
+  const tam = { tamP: '2', tamN: '3', tamG: '5', tamX: '6' }[k]; if (tam) { if (!pede()) return; nbExec('fontSize', tam, true); if (tam === '3') nbLimpaEstilo(d, 'font-size', v => v === 'medium'); return fim(); }
+  const fonte = { fPad: 'nbpad', fSer: 'Georgia, serif', fMono: 'ui-monospace, monospace' }[k]; if (fonte) { if (!pede()) return; nbExec('fontName', fonte, true); nbLimpaEstilo(d, 'font-family', v => /nbpad/.test(v)); return fim(); }
+  const caixa = { mai: t => t.toLocaleUpperCase('pt-BR'), min: t => t.toLocaleLowerCase('pt-BR'), ini: t => t.toLocaleLowerCase('pt-BR').replace(/(^|[\s(“"'-])(\p{L})/gu, (a, x, y) => x + y.toLocaleUpperCase('pt-BR')) }[k];
+  if (caixa) { if (!pede()) return; document.execCommand('insertText', false, caixa(String(getSelection()))); return fim(); }
+  if (k === 'code') { if (!pede()) return; document.execCommand('insertHTML', false, `<code>${esc(String(getSelection()))}</code>&#8203;`); return fim(); }
+  if (k === 'limpa') { nbExec('removeFormat'); nbExec('unlink'); return fim(); }
+  if (k === 'link') { if (!pede()) return; const r = getSelection().getRangeAt(0).cloneRange(); let u = prompt('Endereço do link (ex.: site.com.br)'); if (!u) return; u = u.trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    d.focus(); const s = getSelection(); s.removeAllRanges(); s.addRange(r); nbExec('createLink', u); return fim(); }
+  const blocos = { p: '<p>', h1: '<h2>', h2: '<h3>', h3: '<h4>', cit: '<blockquote>', cod: '<pre>' };
+  if (blocos[k]) { const li = getSelection().anchorNode && (getSelection().anchorNode.parentElement || {}).closest && getSelection().anchorNode.parentElement.closest('#ntDoc li');
+    if (li) nbExec(li.closest('ol') ? 'insertOrderedList' : 'insertUnorderedList'); nbExec('formatBlock', blocos[k]); const x = B(); if (x && k === 'cod' && x.tagName === 'PRE') x.classList.add('nb-code'); return fim(); }
+  if (k === 'check' || k === 'call' || k === 'tg') { const x = B();
+    if (!x || !x.textContent.trim() || !/^(P|H2|H3|H4|BLOCKQUOTE|DIV)$/.test(x.tagName) || (x.className && x.tagName === 'DIV')) { fecharMenuNb(); return inserirBloco(k); }
+    const t = document.createElement('template'); t.innerHTML = k === 'check' ? ck(x.innerHTML) : k === 'call' ? `<div class="nb-call"><span class="nb-ce" contenteditable="false">💡</span><div class="nb-cc">${x.innerHTML}</div></div>` : `<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt">${x.innerHTML}</div></div><div class="nb-tgc"><p><br></p></div></div>`;
+    const n = t.content.firstChild; x.replaceWith(n); caretEm(n.querySelector('.nb-ct, .nb-cc, .nb-tgt')); return fim(); }
+  if (k === 'indM' || k === 'indm') { const s = getSelection(), li = s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest('#ntDoc li');
+    if (li) nbExec(k === 'indM' ? 'indent' : 'outdent'); else { const x = B(); if (x && x.style) { const v = Math.max(0, Math.min(120, (parseInt(x.style.marginLeft) || 0) + (k === 'indM' ? 24 : -24))); x.style.marginLeft = v ? v + 'px' : ''; if (!x.getAttribute('style')) x.removeAttribute('style'); } } return fim(); }
+  if (k === 'up' || k === 'down' || k === 'dup' || k === 'del') { const x = B(); if (!x) return;
+    if (k === 'up' && x.previousElementSibling) x.previousElementSibling.before(x); if (k === 'down' && x.nextElementSibling) x.nextElementSibling.after(x);
+    if (k === 'dup') x.after(x.cloneNode(true)); if (k === 'del') { const viz = x.nextElementSibling || x.previousElementSibling; x.remove(); if (!d.children.length) d.innerHTML = '<p><br></p>'; caretEm(viz || d.firstElementChild, false); }
+    else { caretEm(x, true); x.scrollIntoView({ block: 'nearest' }); } return fim(); }
+  if (k === 'tudo') { const r = document.createRange(); r.selectNodeContents(d); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; }
+  if (k === 'vazias') { let n = 0; [...d.children].forEach(p => { if (p.tagName === 'P' && !p.textContent.trim() && !p.querySelector('img,a,code,figure') && d.children.length > 1) { p.remove(); n++; } }); toast(n ? `${plural(n, 'linha vazia tirada', 'linhas vazias tiradas')} ✓` : 'Não há linhas vazias'); return fim(); }
+  if (k === 'ckAll' || k === 'ckNone') { d.querySelectorAll('.nb-ck').forEach(x => x.classList.toggle('ok', k === 'ckAll')); return fim(); }
+  if (k === 'ckDel') { const f = d.querySelectorAll('.nb-ck.ok'); f.forEach(x => x.remove()); if (!d.children.length) d.innerHTML = '<p><br></p>'; toast(f.length ? `${plural(f.length, 'tarefa feita apagada', 'tarefas feitas apagadas')}` : 'Nenhuma tarefa feita'); return fim(); }
+  if (k === 'conta') { const t = htmlParaTexto(d.innerHTML), w = (t.match(/\S+/g) || []).length; toast(`${plural(w, 'palavra', 'palavras')} · ${plural(t.replace(/\s/g, '').length, 'letra', 'letras')} · ${Math.max(1, Math.round(w / 200))} min de leitura`); return; }
+  if (k === 'copiar') { const t = ((E.nota && E.nota.Titulo) ? E.nota.Titulo + '\n\n' : '') + htmlParaTexto(d.innerHTML); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Texto copiado ✓'), () => toast('Não deu para copiar aqui', true)); return; }
+  if (k === 'txt') { const t = ((E.nota && E.nota.Titulo) ? E.nota.Titulo + '\n\n' : '') + htmlParaTexto(d.innerHTML), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = ((E.nota && E.nota.Titulo) || 'anotacao').replace(/[\\/:*?"<>|]/g, '') + '.txt'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); return; }
+  if (k === 'print') { fecharMenuNb(); return nbImprimir(); }
+  if (k === 'trocar') { const q = ($('nbFind') || {}).value, rp = ($('nbRep') || {}).value || ''; if (!q) return toast('Escreva o que buscar'); const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); let n = 0;
+    const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), ns = []; let x; while ((x = w.nextNode())) ns.push(x); ns.forEach(t => { const novo = t.data.replace(re, () => { n++; return rp; }); if (novo !== t.data) t.data = novo; });
+    toast(n ? `${plural(n, 'troca feita', 'trocas feitas')} ✓` : 'Nada encontrado'); $('nbFindN').textContent = ''; return fim(); }
+  // ---- tabela ----
+  if (!td || !tb) return toast('Toque numa célula da tabela primeiro');
+  const tr = td.parentNode, i = td.cellIndex, novaLinha = () => { const n = tr.cloneNode(true); n.className = ''; n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.removeAttribute('style'); c.className = ''; }); return n; };
+  if (k === 'lin' || k === 'tlin' || k === 'col' || k === 'tcol' || k === 'tot') { nbTabela(k); return fim(true); }
+  if (k === 'linA') { const n = novaLinha(); tr.before(n); caretEm(n.cells[i], false); return fim(true); }
+  if (k === 'dupLin') { const n = tr.cloneNode(true); n.className = ''; tr.after(n); return fim(true); }
+  if (k === 'colE') { tb.querySelectorAll('tr').forEach(r => { const c = document.createElement('td'); c.innerHTML = '<br>'; (r.cells[i] ? r.cells[i].before(c) : r.append(c)); }); caretEm(tr.cells[i], false); return fim(true); }
+  if (k === 'limpaCel') { td.innerHTML = '<br>'; td.removeAttribute('data-fx'); td.removeAttribute('data-val'); td.classList.remove('fx', 'fx-erro'); caretEm(td); return fim(); }
+  if (k === 'tabDel') { if (!confirm('Apagar esta tabela inteira?')) return; const p = document.createElement('p'); p.innerHTML = '<br>'; tb.replaceWith(p); E.nbTd = null; caretEm(p); fecharMenuNb(); return fim(); }
+  if (k === 'az' || k === 'za') { const cab = !tb.classList.contains('sem-cab'), rows = [...tb.rows].filter((r, j) => !(cab && j === 0) && !r.classList.contains('tot')), tots = [...tb.rows].filter(r => r.classList.contains('tot'));
+    const chave = r => { const c = r.cells[i]; if (!c) return ''; const v = c.dataset.fx ? c.dataset.val || '' : c.textContent.trim(); const n = numTxt(v); return n === null ? v : n; };
+    rows.sort((a, b) => { const x = chave(a), y = chave(b); if (x === '' && y !== '') return 1; if (y === '' && x !== '') return -1; const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR', { numeric: true }); return k === 'az' ? r : -r; });
+    const corpo = tb.tBodies[0] || tb; rows.forEach(r => corpo.append(r)); tots.forEach(r => corpo.append(r)); toast(`Organizado pela coluna ${letraCol(i)} ✓`); return fim(); }
+  const tog = { cab: 'sem-cab', zebra: 'zebra', borda: 'sem-borda', compacta: 'compacta', ref: 'sem-ref' }[k]; if (tog) { tb.classList.toggle(tog); return fim(true); }
+  const al = { cE: 'left', cC: 'center', cD: 'right' }[k]; if (al) { td.style.textAlign = al === 'left' ? '' : al; if (!td.getAttribute('style')) td.removeAttribute('style'); return fim(); }
+  if (k.startsWith('bg:')) { td.style.backgroundColor = k.slice(3); if (!td.getAttribute('style')) td.removeAttribute('style'); return fim(); }
+  if (k.startsWith('f:')) { const fn = k.slice(2), L = letraCol(i), lin = tr.rowIndex + 1, ate = lin > 2 ? lin - 1 : tb.rows.length, ant = letraCol(Math.max(0, i - 1));
+    const f = fn === 'SE' ? `=SE(${ant}${lin}>=7;"Sim";"Não")` : `=${fn}(${L}2:${L}${Math.max(2, ate)})`;
+    td.textContent = f; td.dataset.fx = f; td.classList.add('fx'); fecharMenuNb(); caretEm(td); toast(fn === 'SE' ? 'Troque a condição e os textos como quiser' : 'Fórmula pronta. Ajuste o intervalo se precisar'); return fim(); }
+}
+
 function sairCelula(td) {
   if (!td || !td.isConnected) return; const t = td.textContent.trim();
   if (t.startsWith('=') && t.length > 1) { td.dataset.fx = t; td.classList.add('fx'); } else if (td.dataset.fx && t !== td.dataset.fx) { delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro'); }
