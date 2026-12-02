@@ -3619,6 +3619,18 @@
   .pz-fant { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; pointer-events: none; } .pz-fant .dm-p { width: 78%; height: 78%; }
   .xz-c, .dm-c { overflow: visible; } .xz-pz, .dm-p { will-change: transform; }
   .ch-anx[hidden], .so-offline[hidden] { display: none !important; }
+  /* Barra de baixo: sólida mesmo sem o desfoque e encaixada em qualquer largura de tela */
+  @media (max-width: 899px) {
+    body .bnav { background: color-mix(in srgb, var(--card) 97%, transparent) !important; }
+    body.tp-on .bnav { background: color-mix(in srgb, var(--t-card, var(--card)) 97%, transparent) !important; }
+    .bnav { display: flex !important; gap: 2px; padding-left: 5px !important; padding-right: 5px !important; overflow: hidden; }
+    .bnav button { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; padding-left: 0 !important; padding-right: 0 !important; justify-content: center; }
+    .bnav button.on { flex: 2.1 1 0 !important; padding: 0 10px !important; }
+    .bnav button .lb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .bnav button:not(.on) .lb { display: none; }
+  }
+  @media (max-width: 349px) { .bnav button.on { flex: 1.3 1 0 !important; } .bnav button.on .lb { display: none; } .bnav { left: 8px !important; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bnav, body.tp-on .bnav { background: var(--card) !important; } }
 </style>
 </head>
 <body>
@@ -3824,7 +3836,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '101', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '102', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8752,7 +8764,7 @@ function render() {
   $('side').innerHTML = menuLateral();
   $('side').scrollTop = sideTopo;
   const barra = abasDaBarra(), sel = barra.some(b => b[0] === E.tela) ? E.tela : 'mais';
-  const item = ([k, i, l]) => `<button class="${sel === k ? 'on' : ''}" data-a="ir" data-v="${k}"><span class="ico">${ic(i)}</span>${l}</button>`;
+  const item = ([k, i, l]) => `<button class="${sel === k ? 'on' : ''}" data-a="ir" data-v="${k}"><span class="ico">${ic(i)}</span><span class="lb">${l}</span></button>`;
   $('bnav').innerHTML = barra.concat([['mais', 'grid', 'Mais']]).map(item).join('');
   if (!$('fab').innerHTML) $('fab').innerHTML = ic('plus');
   aplicarCeu();
