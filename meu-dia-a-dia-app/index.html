@@ -3616,6 +3616,8 @@
   .cb-msg button { margin-top: 10px; border: 0; border-radius: 14px; padding: 12px 28px; font: inherit; font-weight: 800; color: #0b1324; background: linear-gradient(135deg, #67e8f9, #22d3ee); box-shadow: 0 0 24px rgba(34,211,238,.45); }
   .cb-painel { touch-action: none; overscroll-behavior: contain; }
   @media (max-width: 899px) { .painel.jgx { padding-top: max(14px, env(safe-area-inset-top)) !important; } }
+  .pz-fant { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; pointer-events: none; } .pz-fant .dm-p { width: 78%; height: 78%; }
+  .xz-c, .dm-c { overflow: visible; } .xz-pz, .dm-p { will-change: transform; }
 </style>
 </head>
 <body>
@@ -3821,7 +3823,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '97', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '98', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8957,7 +8959,7 @@ const ACOES = {
   xzNivel: ({ v }) => { E.xzEsc.nivel = v; $('veu').querySelectorAll('[data-a="xzNivel"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
   xzCor: ({ v }) => { E.xzEsc.eu = v; $('veu').querySelectorAll('[data-a="xzCor"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
   xzComecar: () => xzComecar(), xzCasa: ({ i }) => xzCasa(+i), xzNovo: () => novoXadrezEscolha(),
-  xzPromo: ({ v }) => { const X = E.xz, m = X.promo && X.promo.find(p => p.promo === v); X.promo = null; if (!m) return desenharXadrez(); xzRegistrar(m); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, 350); },
+  xzPromo: ({ v }) => { const X = E.xz, m = X.promo && X.promo.find(p => p.promo === v); X.promo = null; if (!m) return desenharXadrez(); xzRegistrar(m); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, X.tAnim + 250); },
   xzDesfazer: () => { const X = E.xz; if (!X || !X.hist.length) return; let h; do { h = X.hist.pop(); } while (X.hist.length && h.st.vez !== X.eu); Object.assign(X, { st: h.st, lances: h.lances, caps: h.caps, ult: h.ult, sel: -1, fim: '', promo: null }); salvarXz(); desenharXadrez(); },
   xzDesistir: () => { if (!E.xzConf) { E.xzConf = 1; setTimeout(() => { E.xzConf = 0; }, 2500); return toast('Toque de novo em Desistir para confirmar.'); } const X = E.xz; X.fim = X.eu === 'w' ? 'pretas' : 'brancas'; xzTerminou(); salvarXz(); desenharXadrez(); },
   painelDono: () => abrirPainelDono(), donoFuncoes: () => abrirFuncoesDono(), donoFuncao: ({ k }) => trocarFuncao(k), donoModerar: () => abrirModerar(), donoOcultar: ({ id }) => ocultarPerfil(id), privacidade: () => abrirPrivacidade(),
@@ -12959,20 +12961,46 @@ function desenharXadrez() {
     <div class="xz-acs"><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
     ${X.lances.length ? `<ol class="xz-lances" id="xzLances">${lances}</ol>` : ''}</div>`, 'medio jgx');
   const l = $('xzLances'); if (l) l.scrollLeft = l.scrollWidth;
+  if (X.anim) { const A = X.anim; X.anim = null; X.tAnim = animarXadrez(A); X.ateAnim = Date.now() + X.tAnim; } else X.tAnim = 0;
 }
-function xzRegistrar(m) { const X = E.xz; X.hist.push({ st: X.st, lances: X.lances.slice(), caps: { w: X.caps.w.slice(), b: X.caps.b.slice() }, ult: X.ult }); X.lances.push(xSan(X.st, m)); if (m.cap) X.caps[X.st.vez].push(m.cap); X.st = xAplicar(X.st, m); X.ult = [m.de, m.para]; X.sel = -1;
+function xzRegistrar(m) { const X = E.xz; X.hist.push({ st: X.st, lances: X.lances.slice(), caps: { w: X.caps.w.slice(), b: X.caps.b.slice() }, ult: X.ult }); X.lances.push(xSan(X.st, m)); if (m.cap) X.caps[X.st.vez].push(m.cap); const lin = X.st.vez === 'w' ? 56 : 0;
+  X.anim = { de: m.de, para: m.para, capEm: m.cap ? (m.ep ? m.para + (X.st.vez === 'w' ? 8 : -8) : m.para) : -1, capPc: m.cap, torre: m.roque ? (m.roque === 'K' ? [lin + 7, lin + 5] : [lin, lin + 3]) : null }; X.st = xAplicar(X.st, m); X.ult = [m.de, m.para]; X.sel = -1;
   X.fim = xFim(X.st); if (X.fim) xzTerminou(); salvarXz(); }
 function xzTerminou() { const X = E.xz, r = jgRec(), x = r.xadrez || {}; const ganhei = (X.fim === 'brancas' && X.eu === 'w') || (X.fim === 'pretas' && X.eu === 'b'), perdi = (X.fim === 'brancas' || X.fim === 'pretas') && !ganhei;
   x[ganhei ? 'v' : perdi ? 'd' : 'e'] = (x[ganhei ? 'v' : perdi ? 'd' : 'e'] || 0) + 1; jgSalvar('xadrez', x); if (ganhei) { som('festa'); setTimeout(() => { if (!semMovimento()) brilhos(); }, 300); } else vibrar([40, 40, 40]); }
 function xzCasa(i) {
-  const X = E.xz; if (!X || X.fim || X.promo || X.st.vez !== X.eu) return; const legais = xLegais(X.st);
+  const X = E.xz; if (!X || X.fim || X.promo || X.st.vez !== X.eu || Date.now() < (X.ateAnim || 0)) return; const legais = xLegais(X.st);
   if (X.sel >= 0) { const ms = legais.filter(m => m.de === X.sel && m.para === i);
     if (ms.length > 1) { X.promo = ms; return desenharXadrez(); }
-    if (ms.length) { som(ms[0].cap ? 'ok' : 'gota'); vibrar(8); xzRegistrar(ms[0]); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, 350); return; } }
+    if (ms.length) { if (!ms[0].cap) som('gota'); vibrar(8); xzRegistrar(ms[0]); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, X.tAnim + 250); return; } }
   X.sel = legais.some(m => m.de === i) && X.sel !== i ? i : -1; desenharXadrez();
 }
 function xzVezIA() { const X = E.xz; if (!X || X.fim || X.st.vez === X.eu || !$('veu').querySelector('.xz-tab')) return;
-  setTimeout(() => { const m = xMelhor(X.st, X.nivel); if (!m || E.xz !== X) return; xzRegistrar(m); if (xXeque(X.st, X.st.vez)) vibrar([20, 30, 20]); desenharXadrez(); }, 60); }
+  setTimeout(() => { const m = xMelhor(X.st, X.nivel); if (!m || E.xz !== X) return; if (!m.cap) som('gota'); xzRegistrar(m); if (xXeque(X.st, X.st.vez)) vibrar([20, 30, 20]); desenharXadrez(); }, 60); }
+// Animação das peças: desliza (e pula, nas capturas em sequência); a peça comida some quando é pulada
+const PASSO_ANIM = 340;
+function animarPeca(tab, celDe, caminho, fantasmas) {
+  if (!tab || semMovimento()) return 0; const fim = caminho[caminho.length - 1], pz = fim && fim.querySelector('.xz-pz, .dm-p'); if (!pz) return 0;
+  const rf = fim.getBoundingClientRect(), pts = [celDe].concat(caminho).map(c => { const r = c.getBoundingClientRect(); return [r.left - rf.left, r.top - rf.top]; });
+  const kf = []; for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], pulo = caminho.length > 1 || fantasmas.length;
+    kf.push({ transform: `translate(${x0}px, ${y0}px) scale(1)`, offset: i / (pts.length - 1) }); kf.push({ transform: `translate(${(x0 + x1) / 2}px, ${(y0 + y1) / 2 - (pulo ? 14 : 4)}px) scale(${pulo ? 1.16 : 1.06})`, offset: (i + .5) / (pts.length - 1) }); }
+  kf.push({ transform: 'translate(0, 0) scale(1)', offset: 1 }); const dur = PASSO_ANIM * (pts.length - 1);
+  pz.style.zIndex = 6; pz.style.filter = 'drop-shadow(0 10px 10px rgba(0,0,0,.45))'; const a = pz.animate(kf, { duration: dur, easing: 'cubic-bezier(.45,.05,.35,1)' }); a.onfinish = () => { pz.style.zIndex = ''; pz.style.filter = ''; };
+  fantasmas.forEach(({ cel, html, passo }) => { const g = document.createElement('span'); g.className = 'pz-fant'; g.innerHTML = html; cel.appendChild(g); const t = PASSO_ANIM * (passo + .55);
+    g.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1)', offset: Math.min(.95, t / (t + 260)) }, { opacity: 0, transform: 'scale(.35) rotate(25deg)' }], { duration: t + 260, fill: 'forwards' }).onfinish = () => g.remove();
+    setTimeout(() => { som('ok'); vibrar(12); }, t); });
+  return dur;
+}
+function animarDamas(A) {
+  const tab = $('veu').querySelector('.dm-t'); if (!A || !tab) return 0; const cel = ([r, c]) => tab.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+  const fant = A.comidos.map(([r, c, p], k) => ({ cel: cel([r, c]), html: `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}"><span>${p.d ? '♛' : ''}</span></i>`, passo: A.cam.length > 1 ? k : 0 }));
+  return animarPeca(tab, cel(A.de), A.cam.map(cel), fant);
+}
+function animarXadrez(A) {
+  const tab = $('veu').querySelector('.xz-tab'); if (!A || !tab) return 0; const cel = i => tab.querySelector(`[data-i="${i}"]`);
+  const fant = A.capEm >= 0 ? [{ cel: cel(A.capEm), html: `<i class="xz-pz ${A.capPc[0]}">${XGLIFO[A.capPc[1]]}</i>`, passo: 0 }] : [];
+  const d = animarPeca(tab, cel(A.de), [cel(A.para)], fant); if (A.torre) animarPeca(tab, cel(A.torre[0]), [cel(A.torre[1])], []); return d;
+}
 // ---------- Damas (visual novo) ----------
 function jogoDamas() { E.damas = { b: damasInicio(), sel: null, vez: 'v', fim: '', hist: [], ult: null }; desenharDamas(); }
 function desenharDamas() {
@@ -12987,12 +13015,15 @@ function desenharDamas() {
     <div class="xz-acs"><button data-a="dmDesfazer" ${D.hist.length && D.vez === 'v' ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="jogoDamas">${ic('plus')} Nova</button></div></div>`, 'medio jgx');
 }
 function damasCasa(r, c) {
-  const D = E.damas; if (!D || D.vez !== 'v' || D.fim) return; const ms = damasMovs(D.b, 'v');
+  const D = E.damas; if (!D || D.vez !== 'v' || D.fim || D.travado) return; const ms = damasMovs(D.b, 'v');
   if (D.sel) { const m = ms.find(x => x.de.join() === D.sel.join() && x.cam[x.cam.length - 1].join() === r + ',' + c);
-    if (m) { D.hist.push(D.b); D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; D.sel = null; vibrar(10); som(m.comidos.length ? 'ok' : 'gota'); D.vez = 'c'; damasFimCheck(); desenharDamas(); if (!D.fim) setTimeout(damasVezIA, 600); return; } }
+    if (m) { const A = { de: m.de, cam: m.cam, comidos: m.comidos.map(([x, y]) => [x, y, D.b[x][y]]) }; D.hist.push(D.b); D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; D.sel = null; vibrar(10); if (!m.comidos.length) som('gota'); D.vez = 'c'; D.travado = true;
+      desenharDamas(); const t = animarDamas(A); setTimeout(() => { D.travado = false; damasFimCheck(); if (D.fim) desenharDamas(); else setTimeout(damasVezIA, 500); }, t + 80); return; } }
   D.sel = ms.some(x => x.de[0] === r && x.de[1] === c) && !(D.sel && D.sel[0] === r && D.sel[1] === c) ? [r, c] : null; desenharDamas();
 }
-function damasVezIA() { const D = E.damas; if (!D || D.fim || !$('veu').querySelector('.dm-t')) return; const m = damasIA(D.b); if (m) { D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; if (m.comidos.length) vibrar(15); } D.vez = 'v'; damasFimCheck(); desenharDamas(); }
+function damasVezIA() { const D = E.damas; if (!D || D.fim || !$('veu').querySelector('.dm-t')) return; const m = damasIA(D.b); let t = 0;
+  if (m) { const A = { de: m.de, cam: m.cam, comidos: m.comidos.map(([x, y]) => [x, y, D.b[x][y]]) }; D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; D.travado = true; desenharDamas(); t = animarDamas(A); if (!m.comidos.length) som('gota'); }
+  setTimeout(() => { D.travado = false; D.vez = 'v'; damasFimCheck(); desenharDamas(); }, t + 60); }
 function damasFimCheck() { const D = E.damas;
   if (!damasMovs(D.b, D.vez).length) { const ganhei = D.vez === 'c'; D.fim = ganhei ? '🏆 Você venceu!' : 'O celular venceu. Revanche?';
     if (ganhei) { jgSalvar('damasV', (jgRec().damasV || 0) + 1); som('festa'); setTimeout(() => { if (!semMovimento()) brilhos(); }, 200); } } }
