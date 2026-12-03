@@ -2731,12 +2731,11 @@
   /* v62 · perfil mais bonito: foto grande no centro, botões discretos embaixo */
   .ceu-op .ceu-pv { display: block; width: 64px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #8ec5ff, #cfe8ff 55%, #fff3dc); position: relative; overflow: hidden; }
   .ceu-op .ceu-pv.off { background: repeating-linear-gradient(135deg, var(--soft) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--line); } .ceu-op .ceu-pv.sol { background: linear-gradient(135deg, #ffc861, #ffe3a1 55%, #a9dcff); } .ceu-op .ceu-pv.sol u { position: absolute; right: 10px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 10px #fde68a; }
-  .pf-top { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; background: var(--soft); }
-  .pf-top #capaPrev > * { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; flex: none; }
-  .pf-top .ini { background: linear-gradient(135deg, #fdba74, #fb923c); color: #3b1d06; font-size: 26px; font-weight: 800; }
-  .pf-t { flex: 1; min-width: 0; display: grid; gap: 1px; justify-items: start; } .pf-t b { font-size: 16px; color: var(--tx); overflow-wrap: anywhere; } .pf-t small { color: var(--sub); font-size: 12.5px; overflow-wrap: anywhere; } .pf-t .lk { font-size: 12px; margin-top: 3px; }
-  .pf-top .btnp { flex: none; padding: 9px 14px; border-radius: 12px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .pf-top .btnp svg.i { width: 16px; height: 16px; }
-  @media (max-width: 420px) { .pf-top { flex-wrap: wrap; } .pf-top .btnp { width: 100%; justify-content: center; } }
+  .pf-top { display: grid; justify-items: center; gap: 6px; padding: 4px 0 8px; }
+  .pf-top #capaPrev > * { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; }
+  .pf-top .ini { background: linear-gradient(135deg, #fdba74, #fb923c); color: #3b1d06; font-size: 32px; font-weight: 800; }
+  .pf-bts { display: flex; gap: 14px; } .pf-top .pf-bts .lk { font-size: 14px; font-weight: 700; color: var(--pri) !important; background: none; border: 0; padding: 2px; cursor: pointer; } .pf-top .pf-bts .lk.sub { color: var(--sub) !important; font-weight: 600; }
+  .pf-mail { max-width: 100%; color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .capa-ed.perfil-ed { flex-direction: column !important; align-items: center !important; gap: 12px !important; padding: 6px 0 4px; }
   .perfil-ed #capaPrev > * { width: 108px !important; height: 108px !important; border-radius: 50% !important; object-fit: cover; box-shadow: 0 0 0 4px var(--card), 0 0 0 6px color-mix(in srgb, var(--pri) 55%, transparent), 0 14px 28px -12px rgba(0,0,0,.4); }
   .perfil-ed #capaPrev .sem { display: grid; place-items: center; background: var(--soft); color: var(--sub); } .perfil-ed #capaPrev .sem svg.i { width: 40px; height: 40px; }
@@ -4057,7 +4056,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '132', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '133', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4683,8 +4682,7 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     if (c.t === 'foco') { E.focoCampo = true; return `<input type="hidden" id="${id}" value="${esc(/^\d+% \d+%$/.test(v) ? v : '50% 50%')}">`; }
     if (c.t === 'capa') { E.capaCampo = id; E.capaTipo = c.busca || 'livro'; E.capaIc = c.ic || 'book'; }
     if (c.t === 'capa' && c.ic === 'user') return `<div class="campo"><input type="hidden" id="${id}" value="${esc(v)}"><div class="pf-top"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem ini">${esc(inicialPerfil())}</span>`}</span>
-      <div class="pf-t"><b>${esc(String(cfg('Nome', '')).trim() || 'Seu nome')}</b><small>${esc(emailConta())}</small>${v ? '<button type="button" class="lk" data-a="capaTirar">Remover foto</button>' : ''}</div>
-      <button type="button" class="btnp" data-a="capaFoto">${ic('camera')} Mudar foto</button></div><input type="file" id="capaArq" accept="image/*" style="display:none"></div>`;
+      <div class="pf-bts"><button type="button" class="lk" data-a="capaFoto">Mudar foto</button>${v ? '<button type="button" class="lk sub" data-a="capaTirar">Remover</button>' : ''}</div><small class="pf-mail">${esc(emailConta())}</small></div><input type="file" id="capaArq" accept="image/*" style="display:none"></div>`;
     if (c.t === 'capa') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="capa-ed ${c.busca === 'lugar' ? 'foto-ed' : ''} ${c.ic === 'user' ? 'perfil-ed' : ''}"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem">${ic(c.ic || 'book')}</span>`}</span>
       <div class="bts"><button type="button" class="btns" data-a="capaFoto">${ic('camera')} Foto ou galeria</button><button type="button" class="btns" data-a="capaBuscar">${ic('search')} Procurar na internet</button>
         <button type="button" class="btns" data-a="capaLink">${ic('text')} Colar link</button>${v ? `<button type="button" class="btns" data-a="capaTirar">Remover</button>` : ''}</div></div>
@@ -9278,7 +9276,7 @@ const ACOES = {
   capaFecharBusca: () => { const c = $('capaBusca'); if (c) c.innerHTML = ''; },
   capaLink: () => { $('capaBusca').innerHTML = `<div class="rapido" style="margin-top:8px"><input id="capaUrl" placeholder="Cole o link da imagem ou do pin" autocomplete="off" inputmode="url"><button type="button" class="btnp" data-a="capaUsarLink">Usar</button></div>`; setTimeout(() => $('capaUrl').focus(), 30); },
   capaUsarLink: () => { const u = $('capaUrl').value.trim(); if (!u) return toast('Cole o link primeiro.', true); usarCapaDaInternet(u); },
-  capaTirar: () => { focoNovaFoto(''); $(E.capaCampo || 'f_Capa').value = ''; $('capaPrev').innerHTML = E.capaIc === 'user' ? `<span class="sem ini">${esc(inicialPerfil())}</span>` : `<span class="sem">${ic(E.capaIc || 'book')}</span>`; document.querySelector('.pf-t .lk')?.remove(); },
+  capaTirar: () => { focoNovaFoto(''); $(E.capaCampo || 'f_Capa').value = ''; $('capaPrev').innerHTML = E.capaIc === 'user' ? `<span class="sem ini">${esc(inicialPerfil())}</span>` : `<span class="sem">${ic(E.capaIc || 'book')}</span>`; document.querySelector('.pf-bts .sub')?.remove(); },
   togAnot: () => { E.anotFechadas = !E.anotFechadas; render(); },
   tecTecla: ({ v }) => teclaValor(v),
   ceuModo: () => { const at = !liga('Ceu') ? 'off' : cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' ? 'sol' : 'min';
