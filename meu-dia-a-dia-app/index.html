@@ -2429,7 +2429,7 @@
   .lg-inf span { flex: 1; min-width: 0; } .lg-inf em { font-style: normal; color: var(--sub, #978d85); font-size: 12.5px; font-weight: 700; flex: none; } .lg-inf em .lk { font-weight: 800; color: var(--pri); font-size: 12.5px; } .lg-inf em .lg-olho { color: var(--sub, #978d85); }
   .lg-h { display: block; font-size: 15px; margin: 16px 0 4px; } .lg-obs { font-size: 13.5px; color: #5e5550; font-weight: 600; line-height: 1.5; }
   .lg-mf { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 800; color: #5e5550; } .lg-mf svg.i { width: 16px; height: 16px; }
-  .painel.ficha-lugar > .acoes.lg-ac { padding: 12px 18px 16px; display: flex; gap: 8px; }
+  .painel.ficha-lugar > .acoes.lg-ac { position: static; background: none; margin-bottom: 0; padding: 14px 18px 16px; display: flex; gap: 8px; }
   .lg-ac .btnp { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; } .lg-ac .btnp svg.i { width: 18px; height: 18px; }
   .lg-ac .ic-b { width: 50px; flex: none; padding: 0; display: grid; place-items: center; }
   .nt-pastas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -4104,7 +4104,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '139', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '140', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
