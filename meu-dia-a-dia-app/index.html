@@ -2340,7 +2340,7 @@
   .pf-l { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; } .pf-l span small { display: block; font-size: 11.5px; } .pf-l .pos { color: var(--g); }
   .hab-grid { align-items: start; } .hab-esq, .hab-dir { align-content: start; }
   .mapa-hab .sec span { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
-  .mh-g { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; grid-auto-flow: column; gap: 3px; overflow-x: auto; justify-content: start; }
+  .mh-g { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; grid-auto-flow: column; gap: 3px; overflow: hidden; justify-content: end; } .mh-g .la { opacity: .35; }
   .mh-g i { width: 14px; height: 14px; border-radius: 4px; background: var(--soft); } .mh-g .l1 { background: #cfe9d6; } .mh-g .l2 { background: #9fd3a8; } .mh-g .l3 { background: #62b47a; } .mh-g .l4 { background: var(--g); } .mh-g .lf { background: transparent; border: 1px dashed var(--line); }
   .mh-leg { display: flex; align-items: center; gap: 4px; justify-content: flex-end; margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--sub); } .mh-leg i { width: 10px; height: 10px; border-radius: 3px; background: var(--soft); } .mh-leg .l1 { background: #cfe9d6; } .mh-leg .l2 { background: #9fd3a8; } .mh-leg .l3 { background: #62b47a; } .mh-leg .l4 { background: var(--g); }
   .mh-sem { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .mh-sem div { background: var(--soft); border-radius: 14px; padding: 9px 11px; } .mh-sem small { display: block; font-size: 11px; color: var(--sub); font-weight: 700; } .mh-sem b { font-size: 13.5px; }
@@ -2383,7 +2383,7 @@
   .sh2 { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 9px; } .sh2 b { font-size: 16px; font-weight: 800; } .sh2 .lk { font-size: 12.5px; font-weight: 800; color: var(--pri); }
   .lg-busca { display: flex; align-items: center; gap: 9px; background: var(--card); border-radius: 16px; height: 46px; padding: 0 14px; box-shadow: var(--sh, 0 1px 2px rgba(60,45,30,.06)); margin-top: 4px; color: #a89e95; }
   .lg-busca input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; outline: 0; font: inherit; font-weight: 700; font-size: 14px; color: var(--tx); padding: 0 !important; box-shadow: none !important; height: 44px; }
-  .lg-busca svg.i { width: 18px; height: 18px; }
+  .lg-busca svg.i { width: 18px; height: 18px; } .lg-busca + .chips { margin-top: 12px; }
   .lg-cats { margin: 10px 0 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .lg-cats::-webkit-scrollbar { display: none; } .lg-cats .chip { flex: none; }
   .lg-car { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 2px 16px 10px; scrollbar-width: none; } .lg-car::-webkit-scrollbar { display: none; }
   .lg-car .lg-c { flex: 0 0 164px; scroll-snap-align: start; }
@@ -3095,7 +3095,7 @@
   :root { --sombra1: 0 1px 1px rgba(30,20,10,.03), 0 2px 4px rgba(30,20,10,.03), 0 8px 18px -6px rgba(30,20,10,.08), 0 22px 40px -24px rgba(30,20,10,.14); }
   :root[data-theme="dark"] { --sombra1: 0 0 0 1px rgba(255,255,255,.05), 0 18px 36px -22px rgba(0,0,0,.7); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sombra1: 0 0 0 1px rgba(255,255,255,.05), 0 18px 36px -22px rgba(0,0,0,.7); } }
-  .card, .lt-cd, .lg-inf, .kpi, .quadro, .mg-c, .aj-eu, .aj-atal button, .rg, .rot .it, .tk, .cc-l, .fq, .nt-c { box-shadow: var(--sombra1) !important; }
+  .card, .lt-cd, .lg-inf, .kpi, .quadro, .mg-c, .aj-eu, .aj-atal button, .rg, .rot .it, .tk, .fq, .nt-c { box-shadow: var(--sombra1) !important; }
   /* botões principais com brilho sutil e profundidade */
   .btnp, .btn.pri, .fab, .side .novo, .chip.on, .ops-ag button:first-child { background-image: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px -12px color-mix(in srgb, var(--pri) 80%, transparent) !important; }
   .fab { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 30px -12px color-mix(in srgb, var(--pri) 85%, transparent), 0 4px 10px -4px rgba(0,0,0,.25) !important; }
@@ -3806,6 +3806,36 @@
   .ch-av { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 14px; padding: 10px 12px; margin: 4px 0 10px; font: inherit; }
   .ch-av > svg:first-child { width: 20px; height: 20px; color: var(--pri); flex: none; } .ch-av span { flex: 1; min-width: 0; display: grid; } .ch-av b { font-size: 14px; } .ch-av small { color: var(--mut); font-size: 12px; } .ch-av > svg:last-child { width: 16px; height: 16px; opacity: .5; }
   .cover.vazia { align-items: center; justify-content: center; padding: 0; } .cover.vazia svg { width: 34%; height: auto; opacity: .85; }
+  /* v129 · planilha nas tabelas */
+  .nb-tb td[data-tipo] { cursor: pointer; user-select: none; -webkit-user-select: none; vertical-align: middle; }
+  .nb-tb td[data-tipo="ck"] { text-align: center; }
+  .tb-ck { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 2px solid color-mix(in srgb, var(--nt, #444) 45%, transparent); border-radius: 5px; vertical-align: middle; transition: background .15s, border-color .15s; }
+  .ck-ok > .tb-ck, .tb-fl button.on .tb-ck { background: #16a34a; border-color: #16a34a; }
+  .ck-ok > .tb-ck::after, .tb-fl button.on .tb-ck::after { content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: translateY(-1px) rotate(45deg); }
+  .tb-dd { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 2px 9px; border-radius: 999px; background: var(--c, #f1f5f9); color: var(--t, #334155); font-size: 12.5px; font-weight: 700; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tb-dd::after { content: ''; flex: none; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; opacity: .55; }
+  .tb-dd.vz { background: transparent; color: color-mix(in srgb, var(--nt, #444) 45%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nt, #444) 25%, transparent); } .tb-dd.vz::before { content: 'Escolher'; font-weight: 600; }
+  .tb-st { white-space: nowrap; letter-spacing: 1px; } .tb-st i { font-style: normal; font-size: 16px; color: color-mix(in srgb, var(--nt, #444) 22%, transparent); } .tb-st i.on { color: #f59e0b; } .tb-n { display: none; }
+  .nb-menu span.tb-dd { width: auto; height: auto; display: inline-flex; place-items: initial; align-items: center; border: 0; border-radius: 999px; background: var(--c, #f1f5f9); font-size: 13.5px; } .nb-menu span.tb-dd.vz { background: transparent; }
+  @media (max-width: 600px) { .tb-st { white-space: normal; letter-spacing: 0; line-height: 1.1; } .tb-st i { font-size: 14px; } .nb-tb .tb-dd { padding: 2px 7px; font-size: 12px; gap: 3px; } }
+  .tb-dt { font-variant-numeric: tabular-nums; } .tb-dt.vz::before { content: 'dd/mm/aaaa'; color: color-mix(in srgb, var(--nt, #444) 40%, transparent); }
+  .nb-tb td.cf0 { background: #dbeafe !important; color: #1e40af !important; } .nb-tb td.cf1 { background: #dcfce7 !important; color: #166534 !important; } .nb-tb td.cf2 { background: #fef3c7 !important; color: #92400e !important; } .nb-tb td.cf3 { background: #fee2e2 !important; color: #991b1b !important; }
+  .nb-tb td.cf4 { background: #fce7f3 !important; color: #9d174d !important; } .nb-tb td.cf5 { background: #ffedd5 !important; color: #9a3412 !important; } .nb-tb td.cf6 { background: #ede9fe !important; color: #5b21b6 !important; } .nb-tb td.cf7 { background: #f1f5f9 !important; color: #334155 !important; }
+  .nb-tb td.es0 { background: #fecaca !important; color: #7f1d1d !important; } .nb-tb td.es1 { background: #fed7aa !important; color: #7c2d12 !important; } .nb-tb td.es2 { background: #fef08a !important; color: #713f12 !important; } .nb-tb td.es3 { background: #d9f99d !important; color: #365314 !important; } .nb-tb td.es4 { background: #bbf7d0 !important; color: #14532d !important; }
+  .nb-tb tr.tf-off { visibility: collapse; } .nb-tb tr:first-child td.tf-on { box-shadow: inset 0 -2px 0 #16a34a; } .nb-tb:not(.sem-ref) tr:first-child td.tf-on::before { background: #16a34a !important; color: #fff !important; }
+  .nb-tb.fixa tr:first-child td { position: sticky; top: 0; z-index: 3; background: linear-gradient(color-mix(in srgb, var(--nt, #444) 7%, transparent), color-mix(in srgb, var(--nt, #444) 7%, transparent)), var(--nb, var(--card)); box-shadow: 0 1px 0 color-mix(in srgb, var(--nt, #444) 25%, transparent); }
+  .nb-tb.fixa-col td:first-child { position: sticky; left: 0; z-index: 2; background: var(--nb, var(--card)); } .nb-tb.fixa.fixa-col tr:first-child td:first-child { z-index: 4; }
+  .tb-res { margin: 0 2px 10px; padding: 8px 11px; border-radius: 10px; background: color-mix(in srgb, var(--tx) 6%, transparent); font-size: 12px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .tb-ops { display: grid; gap: 4px; } .tb-ops button { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: none; padding: 8px 6px; border-radius: 10px; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+  .tb-ops button:hover, .tb-ops button.on { background: color-mix(in srgb, var(--tx) 6%, transparent); } .tb-ops button svg.i { width: 16px; height: 16px; color: #16a34a; } .tb-ops small { color: var(--sub); font-weight: 600; } .tb-ops .tb-dd { font-size: 13.5px; padding: 3px 11px; }
+  .tb-acs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .tb-acs .btn, .tb-acs .btns { flex: 1; min-width: 140px; justify-content: center; }
+  .nb-menu textarea#tbOps { width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--tx); font: inherit; font-size: 14px; padding: 10px 12px; resize: vertical; min-height: 120px; }
+  .tb-cf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; } .tb-cf select, .tb-cf input { width: 100%; box-sizing: border-box; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--tx); font: inherit; font-size: 13.5px; padding: 0 10px; min-width: 0; }
+  .tb-cf input[hidden] { display: none; } @media (max-width: 420px) { .tb-cf { grid-template-columns: 1fr; } }
+  .tb-regra { display: flex; align-items: center; gap: 10px; padding: 7px 4px; font-size: 13px; font-weight: 600; } .tb-regra i { width: 18px; height: 18px; border-radius: 5px; flex: none; } .tb-regra i.esc { background: linear-gradient(90deg, #fecaca, #fef08a, #bbf7d0); }
+  .tb-regra span { flex: 1; min-width: 0; } .tb-regra button { border: 0; background: none; color: var(--sub); cursor: pointer; padding: 4px; } .tb-regra button svg.i { width: 16px; height: 16px; }
+  .tb-fl { display: grid; gap: 2px; max-height: 240px; overflow: auto; } .tb-fl button { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 7px 6px; border-radius: 8px; font: inherit; font-size: 13.5px; color: inherit; cursor: pointer; text-align: left; } .tb-fl button:hover { background: color-mix(in srgb, var(--tx) 6%, transparent); }
+  .tb-fl .tb-ck { width: 16px; height: 16px; } .tb-fl em { color: var(--sub); }
 </style>
 </head>
 <body>
@@ -4012,7 +4042,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '128', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '129', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5359,16 +5389,16 @@ function interpretarCompromisso(texto) {
 function mapaHabitos() {
   const hab = habitosAtivos(); if (!hab.length) return '';
   const hoje = hojeIso(), ids = new Set(hab.map(h => h.ID)), datas = T('HabitosLog').filter(l => ids.has(l.HabitoID) && l.Data).map(l => String(l.Data)).sort();
-  const comeco = datas[0] || hoje, semanas = Math.min(26, Math.max(4, Math.ceil(difDias(inicioSemana(comeco), hoje) / 7) + 1));
+  const comeco = datas[0] || hoje, desde = Math.ceil(difDias(inicioSemana(comeco), hoje) / 7) + 1, semanas = 53; // a grade mostra as semanas que couberem, das mais novas para trás
   const ini = somaDias(inicioSemana(hoje), -7 * (semanas - 1)), dias = [], porSem = [0, 0, 0, 0, 0, 0, 0], totSem = [0, 0, 0, 0, 0, 0, 0];
   for (let k = ini; k <= somaDias(inicioSemana(hoje), 6); k = somaDias(k, 1)) {
     const fut = k > hoje, n = fut ? 0 : hab.filter(h => feito(k, h.ID)).length, p = hab.length ? n / hab.length : 0, w = paraDate(k).getDay();
-    if (!fut && k >= comeco) { porSem[w] += p; totSem[w]++; } dias.push({ k, fut, lv: fut ? -1 : p === 0 ? 0 : p < .34 ? 1 : p < .67 ? 2 : p < 1 ? 3 : 4 });
+    if (!fut && k >= comeco) { porSem[w] += p; totSem[w]++; } dias.push({ k, fut, lv: fut ? -1 : k < comeco ? -2 : p === 0 ? 0 : p < .34 ? 1 : p < .67 ? 2 : p < 1 ? 3 : 4 });
   }
   const pct = porSem.map((v, i) => totSem[i] ? v / totSem[i] : 0), nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const melhor = pct.indexOf(Math.max(...pct)), pior = pct.indexOf(Math.min(...pct)), comHab = dias.filter(d => d.lv > 0).length;
-  return `<div class="card mapa-hab"><div class="sec">${semanas >= 26 ? 'Seus últimos 6 meses' : 'Desde que você começou'} <span>${comHab} dias com hábito</span></div>
-    <div class="mh-g">${dias.map(d => `<i class="l${d.lv < 0 ? 'f' : d.lv}" title="${fmt(d.k)}"></i>`).join('')}</div>
+  return `<div class="card mapa-hab"><div class="sec">${desde > 53 ? 'Seu último ano' : 'Desde que você começou'} <span>${comHab} dias com hábito</span></div>
+    <div class="mh-g">${dias.map(d => `<i class="l${d.lv === -1 ? 'f' : d.lv === -2 ? 'a' : d.lv}" title="${fmt(d.k)}"></i>`).join('')}</div>
     <div class="mh-leg"><span>Menos</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Mais</span></div>
     ${Math.max(...pct) > 0 ? `<div class="mh-sem"><div><small>Melhor dia</small><b>${maiuscula(nomes[melhor])} · ${Math.round(pct[melhor] * 100)}%</b></div><div><small>Mais difícil</small><b>${maiuscula(nomes[pior])} · ${Math.round(pct[pior] * 100)}%</b></div></div>
     <div class="mh-bar">${[1, 2, 3, 4, 5, 6, 0].map(i => `<div class="${i === melhor ? 'on' : ''}"><b style="height:${Math.round(8 + (Math.max(...pct) ? pct[i] / Math.max(...pct) : 0) * 56)}px"></b>${Math.round(pct[i] * 100)}%<br>${nomes[i][0].toUpperCase()}</div>`).join('')}</div>` : ''}</div>`;
@@ -12250,6 +12280,7 @@ function limpaHtml(h) {
     [...el.attributes].forEach(a => { const n = a.name;
       if (n === 'style') { const ok = []; ['color', 'background-color', 'text-align', 'font-size', 'font-family', 'margin-left', 'font-weight', 'font-style', 'text-decoration-line', 'text-decoration', 'width', 'height'].forEach(p => { const v = el.style.getPropertyValue(p); if (v && !/url|expression|[<>]/i.test(v)) ok.push(p + ':' + v); }); if (ok.length) el.setAttribute('style', ok.join(';')); else el.removeAttribute('style'); return; }
       if (n === 'href' && el.tagName === 'A' && /^https?:\/\//i.test(a.value)) return;
+      if (/^data-(tipo|op|fmt|cf|filtro)$/.test(n) && a.value.length < 4000) return;
       if (n === 'class' || n === 'data-f' || n === 'data-fx' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
   });
   return t.innerHTML;
@@ -12399,6 +12430,7 @@ function ligarDoc() {
   d.addEventListener('contextmenu', e => { const td = e.target.closest('td'); if (!td || (e.pointerType && e.pointerType !== 'mouse') || !matchMedia('(pointer: fine)').matches) return;
     e.preventDefault(); const s = getSelection(); if (!(s.rangeCount && !s.isCollapsed && td.contains(s.anchorNode))) caretEm(td, true); E.nbTd = td; painelNb('tab'); });
   d.addEventListener('click', e => {
+    const tdT = e.target.closest('td[data-tipo]'); if (tdT && d.contains(tdT)) { e.preventDefault(); tbClique(tdT, e); return; }
     const cb = e.target.closest('.nb-cb'); if (cb) { cb.parentNode.classList.toggle('ok'); vibrar(8); if (cb.parentNode.classList.contains('ok')) som('ok'); salvarDoc(); return; }
     const tc = e.target.closest('.nb-toc p'); if (tc) { const h = [...d.querySelectorAll('h2, h3, h4')].find(x => x.textContent.trim() === tc.textContent.trim()); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const lk = e.target.closest('a[href]'); if (lk) { e.preventDefault(); toast(lk.getAttribute('href').replace(/^https?:\/\//, '').slice(0, 40), false, { txt: 'Abrir', fn: () => open(lk.href, '_blank', 'noopener') }); }
@@ -12408,7 +12440,7 @@ function ligarDoc() {
   });
   const marcaTab = () => { const b = $('nbBar'), s = getSelection(); if (b) b.classList.toggle('na-tab', !!(s.anchorNode && s.anchorNode.parentElement && s.anchorNode.parentElement.closest && s.anchorNode.parentElement.closest('#ntDoc td') || (s.anchorNode && s.anchorNode.nodeName === 'TD'))); };
   if (!ligarDoc.sel) { ligarDoc.sel = 1; document.addEventListener('selectionchange', () => { marcaTab(); const s = getSelection(), dd = $('ntDoc'); if (dd && s.rangeCount && dd.contains(s.anchorNode)) E.nbUlt = s.getRangeAt(0).cloneRange(); const td = tdAtual(); if (td !== E.nbTdCur) { const ant = E.nbTdCur; E.nbTdCur = td; if (td) E.nbTd = td; if (ant) sairCelula(ant); if (td) entrarCelula(td); } }); }
-  [$('nbBar'), $('nbMenu')].forEach(x => x && x.addEventListener('mousedown', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); }));
+  [$('nbBar'), $('nbMenu')].forEach(x => x && x.addEventListener('mousedown', e => { if (!/^(INPUT|SELECT|TEXTAREA|OPTION)$/.test(e.target.tagName)) e.preventDefault(); }));
 }
 const tamArq = n => n >= 1048576 ? (n / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 const icArq = nome => /\.pdf$/i.test(nome) ? '📕' : /\.(docx?|odt|rtf|txt)$/i.test(nome) ? '📄' : /\.(xlsx?|ods|csv)$/i.test(nome) ? '📊' : /\.(pptx?|odp)$/i.test(nome) ? '📽️' : /\.(mp3|m4a|ogg|wav)$/i.test(nome) ? '🎵' : /\.(zip|rar|7z)$/i.test(nome) ? '🗜️' : '📎';
@@ -12562,7 +12594,7 @@ function calcFormula(fx, tb, eu) {
     else if ((m = r.match(/^(<=|>=|<>|[-+*/^&=<>();,%])/))) T.push(['o', m[0]]);
     else throw '#ERRO';
     p += m[0].length; }
-  const val = td => { if (!td) throw '#REF!'; if (td.dataset.fx) { const v = td.dataset.val || ''; return v !== '' && isFinite(+v) ? +v : v; } const t = td.textContent.trim(); if (!t) return ''; const n = numTxt(t); return n === null ? t : n; };
+  const val = td => { if (!td) throw '#REF!'; if (td.dataset.tipo === 'ck') return td.classList.contains('ck-ok'); if (td.dataset.tipo === 'estrela') return +(td.querySelector('.tb-n')?.textContent || 0); if (td.dataset.fx) { const v = td.dataset.val || ''; return v !== '' && isFinite(+v) ? +v : v; } const t = td.textContent.trim(); if (!t) return ''; const n = numTxt(t); return n === null ? t : n; };
   const cel = (c, l) => { const row = tb.rows[l - 1]; return row ? row.cells[c] : null; };
   let q = 0; const ve = v => T[q] && T[q][0] === 'o' && T[q][1] === v, op = v => ve(v) && (q++, true);
   const comp = (a, b, o) => { if (Array.isArray(a)) a = a[0]; if (Array.isArray(b)) b = b[0];
@@ -12578,8 +12610,12 @@ function calcFormula(fx, tb, eu) {
   const un = () => { if (op('-')) return -fxNum(un()); if (op('+')) return fxNum(un()); let a = prim(); while (op('%')) a = fxNum(a) / 100; return a; };
   const prim = () => { const t = T[q++]; if (!t) throw '#ERRO';
     if (t[0] === 'n' || t[0] === 's') return t[1];
-    if (t[0] === 'r') { if (t[3] === null) return val(cel(t[1], t[2])); const out = [];
-      for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); if (x && x !== eu && !(t[5] && x.dataset.fx)) out.push(val(x)); } return out; }
+    if (t[0] === 'r') { if (t[3] === null) return val(cel(t[1], t[2])); const out = [], grade = [];
+      for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) { const lin = []; for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); lin.push(x && x !== eu ? val(x) : ''); if (x && x !== eu && !(t[5] && x.dataset.fx)) out.push(val(x)); } grade.push(lin); } out.grade = grade; return out; }
+    if (t[0] === 'f' && (t[1] === 'SEERRO' || t[1] === 'IFERROR')) { if (!op('(')) throw '#ERRO'; let a, erro = false; const q0 = q;
+      try { a = cmp(); if (!(ve(';') || ve(',') || ve(')'))) throw '#ERRO'; } catch (e) { erro = true; q = q0; let prof = 0;
+        while (q < T.length) { const x = T[q]; if (x[0] === 'o' && x[1] === '(') prof++; else if (x[0] === 'o' && x[1] === ')') { if (!prof) break; prof--; } else if (x[0] === 'o' && (x[1] === ';' || x[1] === ',') && !prof) break; q++; } }
+      let b = ''; if (op(';') || op(',')) b = cmp(); if (!op(')')) throw '#ERRO'; return erro ? b : a; }
     if (t[0] === 'f') { if (!op('(')) throw '#ERRO'; const args = [];
       if (!op(')')) { do { args.push(ve(';') || ve(',') || ve(')') ? '' : cmp()); } while (op(';') || op(',')); if (!op(')')) throw '#ERRO'; }
       const f = FX[t[1]]; if (!f) throw '#NOME?'; return f(args); }
@@ -12591,14 +12627,15 @@ function calcFormula(fx, tb, eu) {
 const fmtFx = v => { const r = Math.round(v * 100) / 100; return r.toLocaleString('pt-BR', Number.isInteger(r) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 function calcTabelas(raiz) {
   const ed = tdAtual();
-  (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td === ed) return;
+  (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td === ed || td.dataset.tipo) return;
     if (/^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); return; }
     const m = t.match(/^([^=]*\S)\s+(=\S.*)$/); if (m) { try { calcFormula(m[2], td.closest('table'), td); td.dataset.fx = t; td.classList.add('fx', 'fx-rot'); } catch (e) {} } }); // gambiarra: "Valor =SOMA(B:B)" 
   (raiz || document).querySelectorAll('table.nb-tb').forEach(tb => { for (let k = 0; k < 3; k++) tb.querySelectorAll('td[data-fx]').forEach(td => {
     const rot = td.dataset.fx.match(/^([^=]*\S)\s+(=\S.*)$/), fxs = rot && !td.dataset.fx.startsWith('=') ? rot[2] : td.dataset.fx, pre = rot && !td.dataset.fx.startsWith('=') ? rot[1] + ' ' : '';
     let v, erro = ''; try { v = calcFormula(fxs, tb, td); } catch (e) { erro = typeof e === 'string' ? e : '#ERRO'; }
     td.dataset.val = erro ? '' : typeof v === 'boolean' ? (v ? 'VERDADEIRO' : 'FALSO') : String(v); td.classList.toggle('fx-erro', !!erro);
-    if (td !== ed) td.textContent = pre + (erro || (typeof v === 'number' ? fmtFx(v) : td.dataset.val)); }); });
+    if (td !== ed) td.textContent = pre + (erro || (typeof v === 'number' ? (td.dataset.fmt && TB_FMT[td.dataset.fmt] ? TB_FMT[td.dataset.fmt](v) : fmtFx(v)) : td.dataset.val)); });
+    tb.querySelectorAll('td[data-fmt]').forEach(td => tbFormata(td, ed)); tbRegras(tb); });
 }
 
 // ---------- Painéis da barra ----------
@@ -12619,7 +12656,7 @@ function nbMudaCol(tb, i, delta, base) { const ws = (base || nbLarguras(tb)).sli
   [...tb.rows[0].cells].forEach((c, k) => { c.style.width = ws[k].toFixed(1) + '%'; }); }
 function painelNb(p) {
   const m = $('nbMenu'); if (!m) return; const td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null), tb = td && td.closest('table'), on = new Set();
-  if (tb) { if (!tb.classList.contains('sem-cab')) on.add('cab'); if (!tb.classList.contains('sem-ref')) on.add('ref'); ['zebra', 'compacta'].forEach(c => tb.classList.contains(c) && on.add(c)); if (tb.classList.contains('sem-borda')) on.add('borda'); }
+  if (tb) { if (!tb.classList.contains('sem-cab')) on.add('cab'); if (!tb.classList.contains('sem-ref')) on.add('ref'); ['zebra', 'compacta', 'fixa'].forEach(c => tb.classList.contains(c) && on.add(c)); if (tb.classList.contains('fixa-col')) on.add('fixaCol'); if (tb.classList.contains('sem-borda')) on.add('borda'); }
   const S = {
     texto: ['Texto', [['Estilo', [['b', 'Negrito', gT('B', 'font-weight:900')], ['i', 'Itálico', gT('I', 'font-style:italic;font-family:Georgia,serif')], ['u', 'Sublinhado', gT('U', 'text-decoration:underline')], ['s', 'Riscado', gT('S', 'text-decoration:line-through')],
       ['code', 'Código', gT('&lt;/&gt;', 'font-family:ui-monospace,monospace;font-size:12px')], ['sup', 'Sobrescrito', gT('x²')], ['sub', 'Subscrito', gT('x₂')], ['link', 'Link', ic('link')], ['unlink', 'Tirar link', ic('unlink')], ['limpa', 'Limpar estilo', ic('eraser')]]],
@@ -12639,15 +12676,18 @@ function painelNb(p) {
       ['Tamanho', [['colMais', 'Coluna mais larga', ic('colW')], ['colMenos', 'Coluna mais estreita', ic('colN')], ['linMais', 'Linha mais alta', ic('rowH')], ['linMenos', 'Linha mais baixa', ic('rowN')], ['tamAuto', 'Tamanho automático', ic('autoT')]]],
       ['Fórmulas', [['f:SOMA', 'Somar coluna', gT('Σ')], ['f:MÉDIA', 'Média', gT('MÉD', 'font-size:11px')], ['f:MÁX', 'Maior', gT('MÁX', 'font-size:11px')], ['f:MÍN', 'Menor', gT('MÍN', 'font-size:11px')], ['f:CONT', 'Contar', gT('#')],
         ['f:SE', 'Se… então', gT('SE', 'font-size:12px')], ['tot', 'Linha de total', gT('Σ=', 'font-size:14px')], ['fxAjuda', 'Todas as fórmulas', gT('fx', 'font-style:italic;font-family:Georgia,serif')]]],
-      ['Organizar', [['az', 'A → Z', ic('sortA')], ['za', 'Z → A', ic('sortZ')]]],
-      ['Aparência', [['cab', 'Cabeçalho', ic('cabT')], ['zebra', 'Listrada', ic('zebra')], ['borda', 'Sem bordas', ic('semB')], ['compacta', 'Compacta', ic('compT')], ['ref', 'Letras e números', gT('A1', 'font-size:12px')],
+      ['Tipo da coluna', [['tCk', 'Caixa de seleção', ic('ckBox')], ['tLista', 'Menu suspenso', ic('ddown')], ['tEst', 'Estrelas', ic('estrela')], ['tData', 'Data com calendário', ic('cal2')], ['tTxt', 'Texto normal', ic('txtT')]]],
+      ['Formato do número', [['fmMoeda', 'Moeda R$', ic('moeda')], ['fmPct', 'Porcentagem', ic('pct')], ['fmNum', '2 casas', gT('0,00', 'font-size:11px')], ['fmInt', 'Sem casas', ic('hash')], ['fmAuto', 'Automático', gT('123', 'font-size:11px')]]],
+      ['Organizar e filtrar', [['az', 'A → Z', ic('sortA')], ['za', 'Z → A', ic('sortZ')], ['filtro', 'Filtrar', ic('funil')], ['cf', 'Cor condicional', ic('pinta')]].concat(tb.dataset.filtro ? [['flSem', 'Tirar filtros', ic('funilX')]] : [])],
+      ['Dados', [['fill', 'Copiar para baixo', ic('fillD')], ['serie', 'Série 1, 2, 3…', ic('serie')], ['dupl', 'Tirar repetidas', ic('dupX')], ['trim', 'Tirar espaços', ic('trimT')]]],
+      ['Aparência', [['cab', 'Cabeçalho', ic('cabT')], ['zebra', 'Listrada', ic('zebra')], ['borda', 'Sem bordas', ic('semB')], ['compacta', 'Compacta', ic('compT')], ['ref', 'Letras e números', gT('A1', 'font-size:12px')], ['fixa', 'Fixar cabeçalho', ic('fixa')], ['fixaCol', 'Fixar 1ª coluna', ic('fixaC')],
         ['cE', 'Célula à esquerda', ic('alL')], ['cC', 'Célula no centro', ic('alC')], ['cD', 'Célula à direita', ic('alR')]]],
       ['Cor da célula', NB_CEL.map(([n, c]) => ['bg:' + c, n, `<i class="nb-sw ${c ? '' : 'vz'}" style="background:${c || 'transparent'}"></i>`])],
       ['', [['tabDel', 'Apagar tabela', ic('trash')]]]]]
       : ['Tabela', [['', [['tabNova', 'Inserir tabela', ic('tbl')], ['fxAjuda', 'Como usar fórmulas', gT('fx', 'font-style:italic;font-family:Georgia,serif')]]]], '<small class="nb-dica">Toque numa célula da tabela para ver todas as ferramentas dela.</small>'],
   };
   const [tit, secs, extra] = S[p]; m.className = 'nb-menu ferr'; m.dataset.p = p; m.style.top = '';
-  m.innerHTML = `<div class="nb-ph"><b>${esc(tit)}</b><button data-a="nbPainel" data-v="" aria-label="Fechar">${ic('x')}</button></div>` + secs.map(([st, its]) => `<div class="nb-sec">${st ? `<small>${esc(st)}</small>` : ''}<div class="nb-g">${its.map(([k, n, g]) => `<button class="${on.has(k) ? 'on' : ''}" data-a="nbF" data-v="${esc(k)}" title="${esc(n)}"><span>${g}</span><b>${esc(n)}</b></button>`).join('')}</div></div>`).join('') + (extra || '');
+  m.innerHTML = `<div class="nb-ph"><b>${esc(tit)}</b><button data-a="nbPainel" data-v="" aria-label="Fechar">${ic('x')}</button></div>` + (p === 'tab' && td ? `<div class="tb-res">${esc(tbResumo(td))}</div>` : '') + secs.map(([st, its]) => `<div class="nb-sec">${st ? `<small>${esc(st)}</small>` : ''}<div class="nb-g">${its.map(([k, n, g]) => `<button class="${on.has(k) ? 'on' : ''}" data-a="nbF" data-v="${esc(k)}" title="${esc(n)}"><span>${g}</span><b>${esc(n)}</b></button>`).join('')}</div></div>`).join('') + (extra || '');
   m.hidden = false; posNb(m); marcarBarraNb(p);
 }
 function posNb(m) { const b = $('nbBar'); if (!b || !m) return; m.style.bottom = '0px'; const op = m.offsetParent, cb = op && op !== document.body && getComputedStyle(m).position === 'fixed' ? op.getBoundingClientRect() : { top: 0, bottom: innerHeight };
@@ -12678,7 +12718,7 @@ function nbImprimir() {
 function nbF(k) {
   if (k === 'fxAjuda') return ajudaFx(); if (k === 'busca') return nbBusca(); if (k === 'tabNova') { fecharMenuNb(); return inserirBloco('tab'); }
   const d = nbSel(); if (!d) return; const B = () => blocoAtual(), td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null), tb = td && td.closest('table');
-  const fim = (reabre) => { calcTabelas(d); salvarDoc(); const m = $('nbMenu'); if (reabre && m && !m.hidden) painelNb(m.dataset.p); };
+  const fim = (reabre) => { calcTabelas(d); salvarDoc(); const m = $('nbMenu'); if (reabre && m && !m.hidden) painelNb(['cf', 'dd', 'ddEd', 'filtro'].includes(m.dataset.p) ? 'tab' : m.dataset.p); };
   const simples = { b: 'bold', i: 'italic', u: 'underline', s: 'strikeThrough', sup: 'superscript', sub: 'subscript', unlink: 'unlink', undo: 'undo', redo: 'redo', alL: 'justifyLeft', alC: 'justifyCenter', alR: 'justifyRight', alJ: 'justifyFull', lista: 'insertUnorderedList', num: 'insertOrderedList' };
   if (simples[k]) { nbExec(simples[k]); return fim(); }
   const pede = () => { if (nbTemSel()) return true; toast('Selecione um trecho do texto primeiro'); return false; };
@@ -12718,7 +12758,8 @@ function nbF(k) {
     toast(n ? `${plural(n, 'troca feita', 'trocas feitas')} ✓` : 'Nada encontrado'); $('nbFindN').textContent = ''; return fim(); }
   // ---- tabela ----
   if (!td || !tb) return toast('Toque numa célula da tabela primeiro');
-  const tr = td.parentNode, i = td.cellIndex, novaLinha = () => { const n = tr.cloneNode(true); n.className = ''; n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.removeAttribute('style'); c.className = ''; }); return n; };
+  if (tbFerramenta(k, td, tb, fim)) return;
+  const tr = td.parentNode, i = td.cellIndex, novaLinha = () => { const n = tr.cloneNode(true); n.className = ''; n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.removeAttribute('style'); c.className = ''; if (c.dataset.tipo) tbPinta(c, c.dataset.tipo === 'ck' ? false : ''); }); return n; };
   if (k === 'colMais' || k === 'colMenos') { nbMudaCol(tb, i, k === 'colMais' ? 6 : -6); return fim(true); }
   if (k === 'linMais' || k === 'linMenos') { const h = tr.getBoundingClientRect().height; tr.style.height = Math.round(Math.max(26, h + (k === 'linMais' ? 14 : -14))) + 'px'; return fim(true); }
   if (k === 'tamAuto') { [...tb.rows].forEach(r => { r.style.height = ''; if (!r.getAttribute('style')) r.removeAttribute('style'); [...r.cells].forEach(c => { c.style.width = ''; if (!c.getAttribute('style')) c.removeAttribute('style'); }); }); return fim(true); }
@@ -12730,7 +12771,7 @@ function nbF(k) {
   if (k === 'limpaCel') { td.innerHTML = '<br>'; td.removeAttribute('data-fx'); td.removeAttribute('data-val'); td.classList.remove('fx', 'fx-erro'); caretEm(td); return fim(); }
   if (k === 'tabDel') { if (!confirm('Apagar esta tabela inteira?')) return; const p = document.createElement('p'); p.innerHTML = '<br>'; tb.replaceWith(p); E.nbTd = null; caretEm(p); fecharMenuNb(); return fim(); }
   if (k === 'az' || k === 'za') { const cab = !tb.classList.contains('sem-cab'), rows = [...tb.rows].filter((r, j) => !(cab && j === 0) && !r.classList.contains('tot')), tots = [...tb.rows].filter(r => r.classList.contains('tot'));
-    const chave = r => { const c = r.cells[i]; if (!c) return ''; const v = c.dataset.fx ? c.dataset.val || '' : c.textContent.trim(); const n = numTxt(v); return n === null ? v : n; };
+    const chave = r => { const c = r.cells[i]; if (!c) return ''; if (c.dataset.tipo === 'ck') return c.classList.contains('ck-ok') ? 1 : 0; const v = c.dataset.fx ? c.dataset.val || '' : c.textContent.trim(); const n = numTxt(v); return n === null ? v : n; };
     rows.sort((a, b) => { const x = chave(a), y = chave(b); if (x === '' && y !== '') return 1; if (y === '' && x !== '') return -1; const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR', { numeric: true }); return k === 'az' ? r : -r; });
     const corpo = tb.tBodies[0] || tb; rows.forEach(r => corpo.append(r)); tots.forEach(r => corpo.append(r)); toast(`Organizado pela coluna ${letraCol(i)} ✓`); return fim(); }
   const tog = { cab: 'sem-cab', zebra: 'zebra', borda: 'sem-borda', compacta: 'compacta', ref: 'sem-ref' }[k]; if (tog) { tb.classList.toggle(tog); return fim(true); }
@@ -12741,6 +12782,191 @@ function nbF(k) {
     td.textContent = f; td.dataset.fx = f; td.classList.add('fx'); fecharMenuNb(); caretEm(td); toast(fn === 'SE' ? 'Troque a condição e os textos como quiser' : 'Fórmula pronta. Ajuste o intervalo se precisar'); return fim(); }
 }
 
+// ---------- v129 · Planilha nas tabelas: caixas de seleção, menus suspensos, estrelas, datas, formatos, cor condicional, filtro e mais ----------
+Object.assign(IC, {
+  ckBox: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  ddown: '<rect x="3" y="6" width="18" height="12" rx="6"/><path d="m14 11 2 2 2-2"/><path d="M7 12h4"/>',
+  funil: '<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>', funilX: '<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/><path d="m16 15 4 4m0-4-4 4"/>',
+  pinta: '<path d="M7 3h10v6H7z"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+  fillD: '<path d="M12 4v14m-5-5 5 5 5-5"/><path d="M5 21h14"/>', serie: '<path d="M4 18h3M4 12h3M4 6h3"/><path d="M11 6h9M11 12h9M11 18h9"/>',
+  dupX: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/><path d="m11 11 6 6m0-6-6 6"/>',
+  trimT: '<path d="M4 7V5h16v2M9 19h6M12 5v14"/><path d="M2 12h3m14 0h3"/>', fixa: '<path d="M4 4h16v5H4z"/><path d="M4 13h16M4 17h16M4 21h16"/>',
+  fixaC: '<path d="M4 4h5v16H4z"/><path d="M13 4v16M17 4v16M21 4v16"/>', moeda: '<path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.8 0-4.5 1.4-4.5 3.3 0 4.4 9.5 2.6 9.5 7.2 0 1.9-1.9 3.5-4.8 3.5-2.4 0-4.2-1.1-4.7-2.8"/>',
+  pct: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', estrela: '<path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1.1 6.1L12 17l-5.5 2.8 1.1-6.1-4.4-4.3 6.1-.8z"/>',
+  cal2: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', txtT: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', hash: '<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
+});
+const TB_COR = [['Azul', '#dbeafe', '#1e40af'], ['Verde', '#dcfce7', '#166534'], ['Amarelo', '#fef3c7', '#92400e'], ['Vermelho', '#fee2e2', '#991b1b'], ['Rosa', '#fce7f3', '#9d174d'], ['Laranja', '#ffedd5', '#9a3412'], ['Roxo', '#ede9fe', '#5b21b6'], ['Cinza', '#f1f5f9', '#334155']];
+const tbJson = (s, pad) => { try { const v = JSON.parse(s || ''); return v == null ? pad : v; } catch (e) { return pad; } };
+const opsCel = td => { const a = tbJson(td.dataset.op, []); return Array.isArray(a) ? a.map(x => String(x)).filter(Boolean).slice(0, 40) : []; };
+const corOp = (td, v) => { const k = opsCel(td).indexOf(v); return k < 0 ? null : TB_COR[k % TB_COR.length]; };
+/** Linhas de dados (sem cabeçalho e sem a linha de total). */
+const tbCorpo = tb => [...tb.rows].filter((r, j) => !(j === 0 && !tb.classList.contains('sem-cab')) && !r.classList.contains('tot'));
+const tbValor = td => { if (!td) return ''; if (td.dataset.tipo === 'ck') return td.classList.contains('ck-ok'); if (td.dataset.tipo === 'estrela') return +(td.querySelector('.tb-n')?.textContent || 0); if (td.dataset.fx) { const v = td.dataset.val || ''; return v !== '' && isFinite(+v) ? +v : v; } const t = td.textContent.trim(); if (!t) return ''; const n = numTxt(t); return n === null ? t : n; };
+const dataBr = t => { const m = String(t || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (!m) return null; const a = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return iso(a, +m[2], +m[1]); };
+/** Desenha o conteúdo de uma célula com tipo (caixa, menu, estrelas, data). */
+function tbPinta(td, v) {
+  const t = td.dataset.tipo; if (!t) return; td.setAttribute('contenteditable', 'false');
+  if (t === 'ck') { td.classList.toggle('ck-ok', v === undefined ? td.classList.contains('ck-ok') : !!v); td.innerHTML = '<span class="tb-ck" aria-hidden="true"></span>'; return; }
+  const atual = v === undefined ? td.textContent.trim() : String(v == null ? '' : v);
+  if (t === 'lista') { const c = corOp(td, atual); td.innerHTML = atual ? `<span class="tb-dd" style="${c ? `--c:${c[1]};--t:${c[2]}` : ''}">${esc(atual)}</span>` : '<span class="tb-dd vz"></span>'; return; }
+  if (t === 'estrela') { const n = Math.max(0, Math.min(5, Math.round(num(atual)))); td.innerHTML = `<span class="tb-st">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'on' : ''}" data-n="${k}">★</i>`).join('')}</span>${n ? `<b class="tb-n">${n}</b>` : ''}`; return; }
+  if (t === 'data') { const k = dataBr(atual) || (/^\d{4}-\d{2}-\d{2}$/.test(atual) ? atual : ''); td.innerHTML = k ? `<span class="tb-dt">${k.split('-').reverse().join('/')}</span>` : '<span class="tb-dt vz"></span>'; }
+}
+const tbLimpaTipo = td => { delete td.dataset.tipo; delete td.dataset.op; td.removeAttribute('contenteditable'); td.classList.remove('ck-ok'); const t = td.textContent.trim(); td.textContent = t; if (!t) td.innerHTML = '<br>'; };
+/** Formatos de número (como no Planilhas): moeda, porcentagem, 2 casas, inteiro. */
+const TB_FMT = { moeda: n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), pct: n => (n * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%',
+  num2: n => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), int: n => Math.round(n).toLocaleString('pt-BR') };
+function tbFormata(td, editando) {
+  const f = td.dataset.fmt; if (!f || !TB_FMT[f] || td.dataset.tipo || td.dataset.fx || td === editando) return; const t = td.textContent.trim(); if (!t || td.querySelector('img,a')) return;
+  let n = numTxt(t); if (n === null) return; if (f === 'pct' && !/%$/.test(t)) n = n / 100; const novo = TB_FMT[f](n); if (novo !== t) td.textContent = novo;
+}
+/** Cor condicional, escala de cores e filtro: recalculados a cada mudança. */
+const TB_CF = [['>', 'Maior que'], ['<', 'Menor que'], ['>=', 'Maior ou igual a'], ['<=', 'Menor ou igual a'], ['=', 'Igual a'], ['<>', 'Diferente de'], ['tem', 'Contém o texto'], ['vazio', 'Está vazia'], ['cheio', 'Não está vazia'], ['sim', 'Caixa marcada'], ['nao', 'Caixa desmarcada'], ['escala', 'Escala de cores (do menor ao maior)']];
+function tbCondicao(r, v) {
+  if (r.op === 'vazio') return v === ''; if (r.op === 'cheio') return v !== ''; if (r.op === 'sim') return v === true || semAcento(fxTxt(v)) === 'verdadeiro'; if (r.op === 'nao') return v === false || semAcento(fxTxt(v)) === 'falso';
+  if (r.op === 'tem') return !!String(r.v || '') && semAcento(fxTxt(v)).includes(semAcento(String(r.v))); if (v === '') return false;
+  try { return fxCrit(r.op + (r.v == null ? '' : r.v))(typeof v === 'boolean' ? fxTxt(v) : v); } catch (e) { return false; }
+}
+function tbRegras(tb) {
+  tb.querySelectorAll('td[class*="cf"], td[class*="es"]').forEach(td => td.classList.remove(...[...td.classList].filter(c => /^(cf|es)\d$/.test(c))));
+  const corpo = tbCorpo(tb), rs = tbJson(tb.dataset.cf, []); (Array.isArray(rs) ? rs : []).forEach(r => {
+    const cel = corpo.map(x => x.cells[r.c]).filter(Boolean);
+    if (r.op === 'escala') { const ns = cel.map(tbValor).filter(v => typeof v === 'number'), mi = Math.min(...ns), ma = Math.max(...ns); if (!ns.length) return;
+      cel.forEach(td => { const v = tbValor(td); if (typeof v === 'number') td.classList.add('es' + (ma === mi ? 4 : Math.round((v - mi) / (ma - mi) * 4))); }); return; }
+    cel.forEach(td => { if (tbCondicao(r, tbValor(td))) td.classList.add('cf' + (+r.cor || 0) % TB_COR.length); }); });
+  const fl = tbJson(tb.dataset.filtro, {}), cols = Object.keys(fl).filter(c => Array.isArray(fl[c]) && fl[c].length);
+  [...tb.rows].forEach(r => r.classList.remove('tf-off')); (tb.rows[0] ? [...tb.rows[0].cells] : []).forEach((c, k) => c.classList.toggle('tf-on', cols.includes(String(k))));
+  if (cols.length) corpo.forEach(r => { if (cols.some(c => r.cells[c] && fl[c].includes(fxTxt(tbValor(r.cells[c]))))) r.classList.add('tf-off'); });
+}
+/** Resumo da coluna (como a barra de baixo do Planilhas). */
+function tbResumo(td) {
+  const tb = td.closest('table'), vs = tbCorpo(tb).map(r => r.cells[td.cellIndex]).filter(Boolean).map(tbValor), ns = vs.filter(v => typeof v === 'number'), cks = vs.filter(v => typeof v === 'boolean');
+  if (cks.length) return `Coluna ${letraCol(td.cellIndex)}: ${cks.filter(Boolean).length} de ${cks.length} marcadas`;
+  if (!ns.length) return `Coluna ${letraCol(td.cellIndex)}: ${plural(vs.filter(v => v !== '').length, 'célula preenchida', 'células preenchidas')}`;
+  const s = ns.reduce((a, b) => a + b, 0); return `Coluna ${letraCol(td.cellIndex)}: soma ${fmtFx(s)} · média ${fmtFx(s / ns.length)} · ${plural(ns.length, 'número', 'números')}`;
+}
+/** Muda as referências de uma fórmula quando ela desce k linhas (B2 vira B3; $B$2 fica igual). */
+const tbDesloca = (fx, k) => String(fx).split(/("(?:[^"]|"")*")/).map((p, j) => j % 2 ? p : p.replace(/(^|[^A-Za-zÀ-ÿ0-9.$])(\$?)([A-Za-z])(\$?)(\d+)(?![A-Za-z0-9(])/g, (m, a, d1, c, d2, l) => a + d1 + c + d2 + (d2 ? l : Math.max(1, +l + k)))).join('');
+/** Aplica um tipo à coluna inteira (sem o cabeçalho e o total). */
+function tbTipoColuna(tb, i, tipo, op) {
+  tbCorpo(tb).forEach(r => { const td = r.cells[i]; if (!td) return; const v = tbValor(td);
+    if (!tipo) return tbLimpaTipo(td); delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro', 'fx-rot'); td.dataset.tipo = tipo; if (op) td.dataset.op = JSON.stringify(op); else delete td.dataset.op;
+    tbPinta(td, tipo === 'ck' ? v === true || /^(sim|x|ok|verdadeiro|true|1|pago|feito)$/i.test(fxTxt(v)) : tipo === 'estrela' ? (typeof v === 'number' ? v : 0) : fxTxt(v)); });
+}
+function tbOpcoesDe(tb, i) { const vs = []; tbCorpo(tb).forEach(r => { const t = r.cells[i] && r.cells[i].textContent.trim(); if (t && !vs.includes(t) && vs.length < 12) vs.push(t); }); return vs; }
+/** Clique numa célula com tipo. Devolve true se tratou. */
+function tbClique(td, e) {
+  const t = td.dataset.tipo; if (!t) return false; E.nbTd = td; const tb = td.closest('table');
+  if (t === 'ck') { td.classList.toggle('ck-ok'); vibrar(8); if (td.classList.contains('ck-ok')) som('ok'); }
+  else if (t === 'estrela') { const i = e.target.closest('.tb-st i'); if (!i) { painelNb('tab'); return true; } const n = +i.dataset.n, atual = num(td.textContent); tbPinta(td, n === atual ? 0 : n); vibrar(6); }
+  else if (t === 'lista') { tbMenuLista(td); return true; }
+  else if (t === 'data') { const inp = document.createElement('input'); inp.type = 'date'; inp.value = dataBr(td.textContent.trim()) || hojeIso(); inp.style.cssText = 'position:fixed;opacity:0;pointer-events:none;left:50%;top:50%';
+    document.body.append(inp); const sai = () => setTimeout(() => inp.remove(), 300); inp.onchange = () => { tbPinta(td, inp.value); calcTabelas($('ntDoc')); salvarDoc(); sai(); }; inp.onblur = sai;
+    try { inp.showPicker(); } catch (er) { inp.focus(); inp.click(); } return true; }
+  calcTabelas($('ntDoc')); salvarDoc(); return true;
+}
+function tbMenuLista(td) {
+  const m = $('nbMenu'); if (!m) return; E.nbTd = td; const ops = opsCel(td), atual = td.textContent.trim(); m.className = 'nb-menu ferr tb-pop'; m.dataset.p = 'dd';
+  m.innerHTML = `<div class="nb-ph"><b>Célula ${nomeCelula(td)}</b><button data-a="nbPainel" data-v="" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="tb-ops">${ops.map((o, k) => `<button class="${o === atual ? 'on' : ''}" data-a="tbEscolhe" data-v="${esc(o)}"><span class="tb-dd" style="--c:${TB_COR[k % TB_COR.length][1]};--t:${TB_COR[k % TB_COR.length][2]}">${esc(o)}</span>${o === atual ? ic('check') : ''}</button>`).join('') || '<p class="nb-dica">Ainda não há opções.</p>'}
+    ${atual ? `<button data-a="tbEscolhe" data-v=""><span class="tb-dd vz"></span><small>Deixar vazia</small></button>` : ''}</div>
+    <div class="tb-acs"><button class="btns" data-a="nbF" data-v="ddEdit">${ic('pen')} Editar opções</button></div>`;
+  m.hidden = false; posNb(m);
+}
+function tbEditaOpcoes(td) {
+  const m = $('nbMenu'); if (!m) return; const tb = td.closest('table'), ops = td.dataset.tipo === 'lista' ? opsCel(td) : tbOpcoesDe(tb, td.cellIndex);
+  m.className = 'nb-menu ferr'; m.dataset.p = 'ddEd';
+  m.innerHTML = `<div class="nb-ph"><b>Menu suspenso · coluna ${letraCol(td.cellIndex)}</b><button data-a="nbPainel" data-v="tab" aria-label="Voltar">${ic('chevl')}</button></div>
+    <p class="nb-dica">Uma opção por linha. Cada uma ganha uma cor, como no Planilhas.</p>
+    <textarea id="tbOps" rows="6" placeholder="Pago&#10;Pendente&#10;Atrasado">${esc((ops.length ? ops : ['Sim', 'Não']).join('\n'))}</textarea>
+    <div class="tb-acs"><button class="btn pri" data-a="nbF" data-v="ddSalva">Usar na coluna ${letraCol(td.cellIndex)}</button>${td.dataset.tipo === 'lista' ? `<button class="btns" data-a="nbF" data-v="tTxt">Tirar o menu</button>` : ''}</div>`;
+  m.hidden = false; posNb(m); setTimeout(() => { const t = $('tbOps'); if (t) t.focus(); }, 50);
+}
+function tbPainelCf(td) {
+  const m = $('nbMenu'); if (!m) return; const tb = td.closest('table'), rs = tbJson(tb.dataset.cf, []), i = td.cellIndex; E.tbCor = E.tbCor || 1;
+  m.className = 'nb-menu ferr'; m.dataset.p = 'cf';
+  m.innerHTML = `<div class="nb-ph"><b>Cor condicional · coluna ${letraCol(i)}</b><button data-a="nbPainel" data-v="tab" aria-label="Voltar">${ic('chevl')}</button></div>
+    <p class="nb-dica">Pinta sozinho as células que batem com a regra. Muda na hora quando o valor muda.</p>
+    <div class="tb-cf"><select id="cfOp">${TB_CF.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('')}</select><input id="cfV" placeholder="Valor (ex.: 100 ou Pago)" autocomplete="off"></div>
+    <div class="nb-g tb-cores">${TB_COR.map(([n, bg, tx], k) => `<button class="${E.tbCor === k ? 'on' : ''}" data-a="nbF" data-v="cfCor:${k}" title="${n}"><span><i class="nb-sw" style="background:${bg};box-shadow:inset 0 0 0 2px ${tx}55"></i></span><b>${n}</b></button>`).join('')}</div>
+    <div class="tb-acs"><button class="btn pri" data-a="nbF" data-v="cfAdd">Adicionar regra</button></div>
+    ${rs.length ? `<div class="nb-sec"><small>Regras desta tabela</small>${rs.map((r, k) => `<div class="tb-regra"><i class="${r.op === 'escala' ? 'esc' : ''}" style="${r.op === 'escala' ? '' : `background:${TB_COR[(+r.cor || 0) % TB_COR.length][1]}`}"></i><span>Coluna ${letraCol(r.c)} · ${esc((TB_CF.find(x => x[0] === r.op) || ['', r.op])[1].toLowerCase())}${/^(vazio|cheio|sim|nao|escala)$/.test(r.op) ? '' : ' ' + esc(r.v || '')}</span><button data-a="nbF" data-v="cfDel:${k}" aria-label="Apagar regra">${ic('trash')}</button></div>`).join('')}</div>` : ''}`;
+  m.hidden = false; posNb(m);
+  const sel = $('cfOp'), v = $('cfV'); sel.onchange = () => { v.hidden = /^(vazio|cheio|sim|nao|escala)$/.test(sel.value); };
+}
+function tbPainelFiltro(td) {
+  const m = $('nbMenu'); if (!m) return; const tb = td.closest('table'), i = td.cellIndex, fl = tbJson(tb.dataset.filtro, {}), fora = new Set(fl[i] || []);
+  const vs = []; tbCorpo(tb).forEach(r => { const v = r.cells[i] ? fxTxt(tbValor(r.cells[i])) : ''; if (!vs.includes(v)) vs.push(v); }); vs.sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+  m.className = 'nb-menu ferr'; m.dataset.p = 'filtro';
+  m.innerHTML = `<div class="nb-ph"><b>Filtrar · coluna ${letraCol(i)}</b><button data-a="nbPainel" data-v="tab" aria-label="Voltar">${ic('chevl')}</button></div>
+    <p class="nb-dica">Desmarque o que quer esconder. As linhas continuam na tabela e voltam quando tirar o filtro.</p>
+    <div class="tb-fl">${vs.map(v => `<button class="${fora.has(v) ? '' : 'on'}" data-a="nbF" data-v="flT:${esc(v)}"><span class="tb-ck"></span>${v === '' ? '<em>(vazias)</em>' : v === 'VERDADEIRO' ? 'Marcadas' : v === 'FALSO' ? 'Desmarcadas' : esc(v)}</button>`).join('')}</div>
+    <div class="tb-acs"><button class="btns" data-a="nbF" data-v="flTudo">Mostrar tudo</button>${Object.keys(fl).length ? `<button class="btns" data-a="nbF" data-v="flSem">Tirar todos os filtros</button>` : ''}</div>`;
+  m.hidden = false; posNb(m);
+}
+/** Ferramentas novas do painel Tabela. Devolve true se tratou. */
+function tbFerramenta(k, td, tb, fim) {
+  const i = td.cellIndex, corpo = tbCorpo(tb), tr = td.parentNode;
+  const tipos = { tCk: 'ck', tEst: 'estrela', tData: 'data' };
+  if (tipos[k]) { tbTipoColuna(tb, i, tipos[k]); toast({ ck: 'Coluna ' + letraCol(i) + ' com caixas de seleção ✓', estrela: 'Coluna ' + letraCol(i) + ' com estrelas ✓', data: 'Coluna ' + letraCol(i) + ' com calendário ✓' }[tipos[k]]); fim(true); return true; }
+  if (k === 'tTxt') { tbTipoColuna(tb, i, ''); [...tb.rows].forEach(r => r.cells[i] && delete r.cells[i].dataset.fmt); toast('Coluna ' + letraCol(i) + ' voltou a ser texto normal'); fim(); painelNb('tab'); return true; }
+  if (k === 'tLista' || k === 'ddEdit') { tbEditaOpcoes(td); return true; }
+  if (k === 'ddSalva') { const ops = [...new Set((($('tbOps') || {}).value || '').split('\n').map(x => x.trim()).filter(Boolean))].slice(0, 40); if (!ops.length) { toast('Escreva pelo menos uma opção'); return true; }
+    tbTipoColuna(tb, i, 'lista', ops); toast(`Menu com ${plural(ops.length, 'opção', 'opções')} na coluna ${letraCol(i)} ✓`); fim(); painelNb('tab'); return true; }
+  const fm = { fmMoeda: 'moeda', fmPct: 'pct', fmNum: 'num2', fmInt: 'int', fmAuto: '' }[k];
+  if (fm !== undefined) { corpo.forEach(r => { const c = r.cells[i]; if (!c) return; if (fm) { if (fm === 'pct' && c.dataset.fmt !== 'pct') { const n = numTxt(c.textContent.trim()); if (n !== null && !/%$/.test(c.textContent.trim())) c.textContent = TB_FMT.pct(n > 1 ? n / 100 : n); } c.dataset.fmt = fm; } else delete c.dataset.fmt; });
+    const tot = [...tb.rows].find(r => r.classList.contains('tot')); if (tot && tot.cells[i]) { if (fm) tot.cells[i].dataset.fmt = fm; else delete tot.cells[i].dataset.fmt; }
+    toast(fm ? 'Formato aplicado na coluna ' + letraCol(i) + ' ✓' : 'Coluna ' + letraCol(i) + ' sem formato'); fim(true); return true; }
+  if (k === 'cf') { tbPainelCf(td); return true; }
+  if (k.startsWith('cfCor:')) { E.tbCor = +k.slice(6); tbPainelCf(td); return true; }
+  if (k === 'cfAdd') { const op = ($('cfOp') || {}).value, v = (($('cfV') || {}).value || '').trim(); if (!op) return true; if (!/^(vazio|cheio|sim|nao|escala)$/.test(op) && !v) { toast('Escreva o valor da regra'); return true; }
+    const rs = tbJson(tb.dataset.cf, []); rs.push({ c: i, op, v, cor: E.tbCor || 0 }); tb.dataset.cf = JSON.stringify(rs.slice(-20)); fim(); tbPainelCf(td); toast('Regra criada ✓'); return true; }
+  if (k.startsWith('cfDel:')) { const rs = tbJson(tb.dataset.cf, []); rs.splice(+k.slice(6), 1); if (rs.length) tb.dataset.cf = JSON.stringify(rs); else delete tb.dataset.cf; fim(); tbPainelCf(td); return true; }
+  if (k === 'filtro') { tbPainelFiltro(td); return true; }
+  if (k.startsWith('flT:')) { const v = k.slice(4), fl = tbJson(tb.dataset.filtro, {}), s = new Set(fl[i] || []); s.has(v) ? s.delete(v) : s.add(v); if (s.size) fl[i] = [...s]; else delete fl[i];
+    if (Object.keys(fl).length) tb.dataset.filtro = JSON.stringify(fl); else delete tb.dataset.filtro; fim(); tbPainelFiltro(td); return true; }
+  if (k === 'flTudo') { const fl = tbJson(tb.dataset.filtro, {}); delete fl[i]; if (Object.keys(fl).length) tb.dataset.filtro = JSON.stringify(fl); else delete tb.dataset.filtro; fim(); tbPainelFiltro(td); return true; }
+  if (k === 'flSem') { delete tb.dataset.filtro; fim(); toast('Filtros tirados ✓'); painelNb('tab'); return true; }
+  if (k === 'fill' || k === 'serie') { const abaixo = corpo.filter(r => r.rowIndex > tr.rowIndex); if (!abaixo.length) { toast('Não há linhas abaixo desta'); return true; }
+    const base = td.dataset.fx || td.textContent.trim(), n0 = numTxt(base), d0 = dataBr(base);
+    if (k === 'serie' && n0 === null && !d0) { toast('Para série, a célula precisa ter um número ou uma data'); return true; }
+    abaixo.forEach((r, j) => { const c = r.cells[i]; if (!c) return; const passo = j + 1;
+      if (td.dataset.tipo) { c.dataset.tipo = td.dataset.tipo; if (td.dataset.op) c.dataset.op = td.dataset.op; tbPinta(c, td.dataset.tipo === 'ck' ? td.classList.contains('ck-ok') : td.textContent.trim()); return; }
+      delete c.dataset.val; c.classList.remove('fx', 'fx-erro', 'fx-rot');
+      if (k === 'fill' && td.dataset.fx) { const f = tbDesloca(td.dataset.fx, r.rowIndex - tr.rowIndex); c.dataset.fx = f; c.textContent = f; c.classList.add('fx'); return; }
+      delete c.dataset.fx; if (k === 'fill') { c.innerHTML = td.innerHTML; return; }
+      c.textContent = d0 ? fmt(somaDias(d0, passo)) : (td.dataset.fmt && TB_FMT[td.dataset.fmt] ? TB_FMT[td.dataset.fmt](n0 + passo * (td.dataset.fmt === 'pct' ? .01 : 1)) : (n0 + passo).toLocaleString('pt-BR')); });
+    toast(k === 'fill' ? `Copiado para ${plural(abaixo.length, 'linha', 'linhas')} abaixo ✓` : 'Série preenchida ✓'); fim(); return true; }
+  if (k === 'dupl') { const vistos = new Set(); let n = 0; corpo.forEach(r => { const ch = [...r.cells].map(c => fxTxt(tbValor(c))).join('\u0001'); if (!ch.replace(/\u0001/g, '')) return; if (vistos.has(ch)) { r.remove(); n++; } else vistos.add(ch); });
+    toast(n ? `${plural(n, 'linha repetida tirada', 'linhas repetidas tiradas')} ✓` : 'Nenhuma linha repetida'); fim(true); return true; }
+  if (k === 'trim') { let n = 0; tb.querySelectorAll('td').forEach(c => { if (c.dataset.tipo || c.dataset.fx || c.children.length > (c.querySelector('br') ? 1 : 0)) return; const t = c.textContent, novo = t.replace(/\s+/g, ' ').trim(); if (novo !== t && novo) { c.textContent = novo; n++; } });
+    toast(n ? `${plural(n, 'célula arrumada', 'células arrumadas')} ✓` : 'Nada para arrumar'); fim(); return true; }
+  if (k === 'fixa' || k === 'fixaCol') { tb.classList.toggle(k === 'fixa' ? 'fixa' : 'fixa-col'); fim(true); return true; }
+  return false;
+}
+/** Fórmulas extras: PROCV, SOMASES, CONT.SES, textos e datas. */
+const fxData = v => { const k = dataBr(fxTxt(v)) || (/^\d{4}-\d{2}-\d{2}$/.test(fxTxt(v)) ? fxTxt(v) : null); if (!k) throw '#VALOR!'; return k; };
+const fxPares = (a, ini) => { const ps = []; for (let k = ini; k < a.length; k += 2) ps.push([[a[k]].flat(9), fxCrit(a[k + 1])]); return ps; };
+Object.assign(FX, {
+  PROCV: ([v, r, c, aprox]) => { const g = r && r.grade; if (!g) throw '#REF!'; const col = fxNum(c) - 1; if (col < 0 || col >= (g[0] || []).length) throw '#REF!';
+    const igual = x => typeof v === 'number' && typeof x === 'number' ? x === v : semAcento(fxTxt(x)) === semAcento(fxTxt(v)); const l = g.find(x => igual(x[0])); if (!l) throw '#N/D'; return l[col]; },
+  'SOMASES': a => { const S = [a[0]].flat(9), ps = fxPares(a, 1); return S.reduce((t, v, k) => t + (typeof v === 'number' && ps.every(([R, f]) => f(R[k])) ? v : 0), 0); },
+  'CONT.SES': a => { const ps = fxPares(a, 0), n = ps.length ? ps[0][0].length : 0; let c = 0; for (let k = 0; k < n; k++) if (ps.every(([R, f]) => f(R[k]))) c++; return c; },
+  ESQUERDA: ([t, n]) => fxTxt(t).slice(0, n == null || n === '' ? 1 : fxNum(n)), DIREITA: ([t, n]) => { const s = fxTxt(t), q = n == null || n === '' ? 1 : fxNum(n); return q ? s.slice(-q) : ''; },
+  'EXT.TEXTO': ([t, i, n]) => fxTxt(t).substr(fxNum(i) - 1, fxNum(n)), ARRUMAR: ([t]) => fxTxt(t).replace(/\s+/g, ' ').trim(),
+  SUBSTITUIR: ([t, a, b]) => fxTxt(t).split(fxTxt(a)).join(fxTxt(b)), 'PRI.MAIUSCULA': ([t]) => fxTxt(t).toLocaleLowerCase('pt-BR').replace(/(^|\s)(\p{L})/gu, (m, x, y) => x + y.toLocaleUpperCase('pt-BR')),
+  DIA: ([d]) => +fxData(d).slice(8), MES: ([d]) => +fxData(d).slice(5, 7), ANO: ([d]) => +fxData(d).slice(0, 4), DIAS: ([a, b]) => difDias(fxData(b), fxData(a)),
+  AGORA: () => new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }), MAXIMO: a => FX.MAX(a), MINIMO: a => FX.MIN(a),
+  'CONT.VERDADEIRO': a => [a].flat(9).filter(v => v === true).length,
+});
+Object.assign(FX, { VLOOKUP: FX.PROCV, SUMIFS: FX.SOMASES, COUNTIFS: FX['CONT.SES'], LEFT: FX.ESQUERDA, RIGHT: FX.DIREITA, MID: FX['EXT.TEXTO'], TRIM: FX.ARRUMAR, SUBSTITUTE: FX.SUBSTITUIR, PROPER: FX['PRI.MAIUSCULA'],
+  DAY: FX.DIA, MONTH: FX.MES, YEAR: FX.ANO, DAYS: FX.DIAS, NOW: FX.AGORA });
+NB_FX.push(['=SEERRO(B2/C2;0)', 'Mostra 0 (ou outro valor) se der erro'], ['=PROCV("Ana";A2:C9;3;0)', 'Procura na 1ª coluna e traz a 3ª'], ['=SOMASES(B2:B9;C2:C9;"Pago";D2:D9;">10")', 'Soma com várias condições'],
+  ['=CONT.SES(C2:C9;"Pago";D2:D9;VERDADEIRO)', 'Conta com várias condições'], ['=CONT.SE(C2:C9;VERDADEIRO)', 'Quantas caixas estão marcadas'], ['=SE(C2;"Pago";"Falta")', 'Usa a caixa de seleção numa condição'],
+  ['=ESQUERDA(A2;3) · =DIREITA(A2;2) · =EXT.TEXTO(A2;2;3)', 'Pedaços do texto'], ['=ARRUMAR(A2) · =SUBSTITUIR(A2;"a";"b") · =PRI.MAIÚSCULA(A2)', 'Arrumar e trocar texto'],
+  ['=DIA(A2) · =MÊS(A2) · =ANO(A2)', 'Partes de uma data (dd/mm/aaaa)'], ['=DIAS(B2;A2) · =AGORA()', 'Dias entre duas datas e data e hora de agora']);
+Object.assign(ACOES, { tbEscolhe: ({ v }) => { const td = E.nbTd; if (!td || !td.isConnected) return; tbPinta(td, v); calcTabelas($('ntDoc')); salvarDoc(); fecharMenuNb(); vibrar(6); } });
+
 function sairCelula(td) {
   if (!td || !td.isConnected) return; const t = td.textContent.trim();
   if (t.startsWith('=') && t.length > 1) { td.dataset.fx = t; td.classList.add('fx'); } else if (td.dataset.fx && t !== td.dataset.fx) { delete td.dataset.fx; delete td.dataset.val; td.classList.remove('fx', 'fx-erro', 'fx-rot'); }
@@ -12749,7 +12975,7 @@ function sairCelula(td) {
 function entrarCelula(td) { if (td && td.dataset.fx) { td.textContent = td.dataset.fx; caretEm(td); } const i = $('nbCel'); if (i) i.textContent = td ? nomeCelula(td) + (td.dataset.fx ? ' · fórmula' : '') : ''; }
 function nbTabela(v) {
   const td = tdAtual() || E.nbTd; if (!td || !td.isConnected) return; const tr = td.parentNode, tb = tr.closest('table'), i = td.cellIndex;
-  if (v === 'lin') { const n = tr.cloneNode(true); n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.className = ''; }); tr.after(n); caretEm(n.cells[i], false); }
+  if (v === 'lin') { const n = tr.cloneNode(true); n.className = ''; n.querySelectorAll('td').forEach(c => { c.innerHTML = '<br>'; c.removeAttribute('data-fx'); c.removeAttribute('data-val'); c.className = ''; if (c.dataset.tipo) tbPinta(c, c.dataset.tipo === 'ck' ? false : ''); }); tr.after(n); const alvo = [...n.cells].find((c, k) => k >= i && !c.dataset.tipo) || n.cells[i]; caretEm(alvo, false); }
   else if (v === 'col') { tb.querySelectorAll('tr').forEach(r => { const c = document.createElement('td'); c.innerHTML = '<br>'; (r.cells[i] || r.lastChild).after(c); }); caretEm(tr.cells[i + 1], false); }
   else if (v === 'tlin') { if (tb.rows.length > 1) { const prox = tr.nextElementSibling || tr.previousElementSibling; tr.remove(); caretEm(prox.cells[Math.min(i, prox.cells.length - 1)], false); } }
   else if (v === 'tcol') { if (tr.cells.length > 1) { tb.querySelectorAll('tr').forEach(r => r.cells[i] && r.cells[i].remove()); caretEm(tr.cells[Math.min(i, tr.cells.length - 1)], false); } }
