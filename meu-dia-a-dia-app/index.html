@@ -2450,6 +2450,77 @@
   .nt-c ul { list-style: none; padding: 0; margin: 2px 0 4px; font-size: 12px; font-weight: 700; } .nt-c li { display: flex; gap: 6px; align-items: center; margin-top: 4px; } .nt-c li.ok { text-decoration: line-through; opacity: .55; } .nt-c li.mais { opacity: .6; font-size: 11px; }
   .nt-c li i { width: 14px; height: 14px; border-radius: 4px; border: 1.6px solid currentColor; flex: none; display: grid; place-items: center; } .nt-c li i svg.i { width: 10px; height: 10px; stroke-width: 3; }
   .nt-c .pa { display: flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; opacity: .6; margin-top: 8px; } .nt-c .pa svg.i { width: 12px; height: 12px; }
+  .nt-pastas.rec .nt-p { min-height: 118px; padding: 13px; border-radius: 22px; } .nt-pastas.rec .nt-p .tp i { width: 36px; height: 36px; border-radius: 12px 5px 12px 12px; background: var(--tom); color: #fff; box-shadow: 0 4px 10px -5px var(--tom); } .nt-pastas.rec .nt-p .tp i svg.i { width: 17px; height: 17px; }
+  .nt-pastas.rec .nt-p b { font-size: 15px; } .nt-pastas.rec .nt-p small { font-size: 11px; }
+  @media (max-width: 699px) { .nt-pastas.rec { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 6px; scrollbar-width: none; } .nt-pastas.rec::-webkit-scrollbar { display: none; } .nt-pastas.rec > * { flex: 0 0 132px; scroll-snap-align: start; } }
+  .ds-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .ds-h > div { flex: 1; text-align: center; } .ds-h b { display: block; font-size: 18px; } .ds-h small { color: var(--sub); font-weight: 700; font-size: 12.5px; } .ds-h > span { width: 40px; }
+  .ds-tit { text-align: center; margin: 4px 0 6px; } .ds-tit b { display: block; font-size: 16px; } .ds-tit small { color: var(--sub); font-weight: 700; font-size: 12.5px; }
+  .ds-pod { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; max-width: 380px; margin: 10px auto 0; text-align: center; }
+  .ds-p { display: flex; flex-direction: column; align-items: center; min-width: 0; } .ds-p .cor { font-style: normal; font-size: 28px; line-height: 1; animation: ds-cor 2.4s ease-in-out infinite; } @keyframes ds-cor { 50% { transform: translateY(-4px) rotate(-6deg); } }
+  .ds-md { font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px; background: var(--soft); margin: 4px 0 6px; } .ds-p1 .ds-md { background: #fde047; color: #713f12; } .ds-p2 .ds-md { background: #e5e7eb; color: #374151; } .ds-p3 .ds-md { background: #fed7aa; color: #7c2d12; }
+  .ds-p .ds-av { width: 58px !important; height: 58px !important; font-size: 22px !important; border: 3px solid var(--card); box-shadow: 0 6px 14px -6px rgba(0,0,0,.35); } .ds-p1 .ds-av { width: 76px !important; height: 76px !important; font-size: 28px !important; border-color: #f5b301; box-shadow: 0 0 0 4px #fde68a, 0 0 26px #fbbf24aa; }
+  .ds-p b { font-size: 13.5px; margin-top: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-p small { color: var(--sub); font-weight: 800; font-size: 11.5px; }
+  .ds-deg { width: 100%; height: var(--h); margin-top: 8px; border-radius: 14px 14px 0 0; background: linear-gradient(var(--card), var(--soft)); box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; font-size: 22px; font-weight: 900; color: var(--sub); opacity: .8; }
+  .ds-fiz { width: 100%; margin: 14px 0 4px; display: flex; align-items: center; justify-content: center; gap: 8px; } .ds-fiz.feito { background: #dcfce7; color: #166534; border: 0; } .ds-fiz svg.i { width: 18px; height: 18px; }
+  .ds-fim { text-align: center; font-weight: 800; font-size: 15px; margin-top: 12px; }
+  .ds-lista { display: grid; gap: 7px; } .ds-r { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); } .ds-r.eu { box-shadow: 0 0 0 2px var(--tx); }
+  .ds-r .n { width: 22px; text-align: center; font-weight: 900; color: var(--sub); flex: none; } .ds-r b { flex: 1; min-width: 0; font-size: 14px; display: flex; align-items: center; gap: 6px; overflow: hidden; } .ds-r b i.ok { width: 18px; height: 18px; border-radius: 50%; background: #16a34a; color: #fff; display: grid; place-items: center; flex: none; } .ds-r b i.ok svg.i { width: 11px; height: 11px; stroke-width: 3; }
+  .ds-r .d { text-align: right; font-weight: 900; font-size: 17px; line-height: 1; } .ds-r .d small { display: block; color: var(--sub); font-size: 10.5px; font-weight: 800; }
+  .ds-apaga { display: block; margin: 14px auto 0; color: var(--sub) !important; font-size: 12.5px; }
+  .ds-novo { text-align: center; } .ds-novo .ds-ico { width: 64px; height: 64px; border-radius: 22px; margin: 6px auto 8px; display: grid; place-items: center; background: #fef3c7; color: #d97706; } .ds-novo .ds-ico svg.i { width: 30px; height: 30px; }
+  .ds-novo > b { font-size: 18px; } .ds-novo > p { color: var(--sub); font-weight: 600; font-size: 13.5px; line-height: 1.45; margin: 6px auto 12px; max-width: 340px; } .ds-novo .campo { text-align: left; }
+  .ds-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 12px; } .ds-chips button { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--tx); cursor: pointer; }
+  .ds-dur { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; } .ds-dur button { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 10px 0; font: inherit; color: var(--tx); cursor: pointer; } .ds-dur b { display: block; font-size: 19px; } .ds-dur small { color: var(--sub); font-weight: 700; font-size: 11px; } .ds-dur button.on { background: var(--tx); color: var(--card); border-color: var(--tx); } .ds-dur button.on small { color: inherit; opacity: .75; }
+  .ds-r b { flex-wrap: wrap; row-gap: 0; } .ds-r b small { flex-basis: 100%; color: var(--sub); font-size: 12px; font-weight: 700; }
+  .tr-seg { margin: 2px 0 14px; }
+  .dsf-vz { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 26px 18px !important; } .dsf-vz > svg.i { width: 30px; height: 30px; color: var(--pri); } .dsf-vz b { font-size: 16px; color: var(--tx); } .dsf-vz p { margin: 0; font-size: 13px; max-width: 320px; }
+  .dsf-ini { text-align: center; display: grid; justify-items: center; gap: 8px; padding: 18px 10px; } .dsf-ini b { font-size: 19px; } .dsf-ini p { color: var(--sub); font-weight: 600; font-size: 13.5px; line-height: 1.5; max-width: 340px; margin: 0 0 6px; } .dsf-ini .btn { width: 100%; max-width: 340px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .dsf-ico { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(160deg, #fbbf24, #ea580c); color: #fff; font-size: 34px; box-shadow: 0 12px 24px -12px #ea580c; margin: 0 auto; } .dsf-ico svg.i { width: 34px; height: 34px; }
+  .dsf-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 12px; padding: 2px 16px; } .dsf-chips::-webkit-scrollbar { display: none; }
+  .dsf-chips button { flex: none; white-space: nowrap; padding: 8px 14px; border-radius: 99px; border: 0; background: var(--card); box-shadow: 0 0 0 1px var(--line); font: inherit; font-weight: 800; font-size: 13px; color: var(--tx); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  .dsf-chips button.on { background: linear-gradient(var(--pri), color-mix(in srgb, var(--pri) 80%, #000)); color: #fff; box-shadow: none; } .dsf-chips .mais { color: var(--pri); } .dsf-chips svg.i { width: 14px; height: 14px; }
+  .dsf-capa { height: 170px; border-radius: 24px; position: relative; overflow: hidden; box-shadow: 0 14px 30px -20px rgba(0,0,0,.5); }
+  .dsf-capa::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(255,255,255,.35), transparent 45%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 170' preserveAspectRatio='none'%3E%3Cpath d='M0 120 Q90 60 180 100 T358 80 V170 H0Z' fill='%23fff' fill-opacity='.18'/%3E%3Cpath d='M0 140 Q120 100 220 130 T358 120 V170 H0Z' fill='%23000' fill-opacity='.15'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+  .dsf-pp { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; border: 0; background: rgba(0,0,0,.28); color: #fff; font: inherit; font-weight: 800; font-size: 12px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; } .dsf-pp svg.i { width: 14px; height: 14px; }
+  .dsf-bx { position: absolute; left: 12px; right: 12px; bottom: 12px; background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; padding: 11px 14px; } .dsf-bx b { display: block; font-size: 17px; } .dsf-bx small { color: var(--sub); font-weight: 700; font-size: 12.5px; }
+  .dsf-bar { height: 6px; border-radius: 9px; background: var(--soft); margin-top: 8px; overflow: hidden; } .dsf-bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #f97316, #c2410c); }
+  .dsf-bt { width: 100%; margin: 12px 0 2px; display: flex; align-items: center; justify-content: center; gap: 8px; } .dsf-bt.feito { background: #dcfce7; color: #166534; border: 0; } .dsf-bt svg.i { width: 18px; height: 18px; }
+  .dsf-resto { margin-top: 10px; }
+  .dsf-feed { display: grid; gap: 16px; padding-bottom: 6px; } .dsf-dia { text-align: center; color: var(--sub); font-weight: 800; font-size: 12.5px; margin-bottom: -6px; }
+  .dsf-it { display: flex; gap: 12px; padding: 10px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line); position: relative; cursor: pointer; }
+  .dsf-it .ft { width: 72px; height: 72px; border-radius: 16px; flex: none; position: relative; background-size: cover; background-position: center; display: grid; place-items: center; color: rgba(255,255,255,.85); } .dsf-it .ft > svg.i { width: 26px; height: 26px; }
+  .dsf-it .ft .av3.mini { position: absolute; right: -5px; bottom: -5px; width: 26px !important; height: 26px !important; font-size: 11px !important; border: 2px solid var(--card); }
+  .dsf-it .tx { flex: 1; min-width: 0; } .dsf-it .l1 { display: flex; gap: 8px; align-items: baseline; } .dsf-it .l1 b { flex: 1; min-width: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dsf-it .l1 small { color: var(--sub); font-weight: 700; font-size: 12px; flex: none; }
+  .dsf-it .tx > small { display: block; color: var(--sub); font-weight: 700; font-size: 12.5px; margin-top: 2px; } .dsf-it .rec { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 99px; background: #fff1e6; color: #c2410c; font-weight: 800; font-size: 11.5px; }
+  .dsf-it .rc { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); background: var(--card); box-shadow: 0 0 0 1px var(--line); border-radius: 99px; padding: 2px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; }
+  .dsf-rod { display: flex; justify-content: space-between; gap: 10px; margin: 18px 2px 4px; } .dsf-rod .lk { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; } .dsf-rod .lk:last-child { color: var(--sub) !important; } .dsf-rod svg.i { width: 15px; height: 15px; }
+  .dsf-fim { text-align: center; margin-top: 12px; } .dsf-taca { font-size: 44px; } .dsf-fim b { font-size: 17px; } .dsf-fim p { color: var(--tx2, #5e5550); font-weight: 600; font-size: 13.5px; line-height: 1.5; margin: 4px 0 0; }
+  .dsf-foto { height: 250px; border-radius: 22px; background-size: cover; background-position: center; margin-top: 4px; } .dsf-foto.sem { display: grid; place-items: center; color: rgba(255,255,255,.8); } .dsf-foto.sem svg.i { width: 54px; height: 54px; }
+  .dsf-quem { display: flex; align-items: center; gap: 11px; margin: 12px 0 4px; } .dsf-quem > div { flex: 1; min-width: 0; } .dsf-quem b { display: block; font-size: 15px; } .dsf-quem small { color: var(--sub); font-weight: 700; font-size: 12.5px; }
+  .dsf-tit { font-size: 21px; margin: 6px 0 10px; letter-spacing: -.3px; }
+  .dsf-pills { display: flex; flex-wrap: wrap; gap: 7px; } .dsf-pills span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; background: #fff1e6; color: #c2410c; font-weight: 800; font-size: 12.5px; } .dsf-pills span.ok { background: #dcfce7; color: #166534; } .dsf-pills svg.i { width: 14px; height: 14px; }
+  .dsf-exs { margin-top: 12px; padding: 2px 14px !important; } .dsf-exs > div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; } .dsf-exs > div:first-child { border: 0; } .dsf-exs span { color: var(--sub); font-weight: 800; text-align: right; }
+  .dsf-reac { display: flex; gap: 8px; margin: 14px 0 6px; } .dsf-reac button { padding: 7px 13px; border-radius: 99px; border: 0; background: var(--card); box-shadow: 0 0 0 1px var(--line); font: inherit; font-weight: 800; font-size: 14px; color: var(--tx); cursor: pointer; } .dsf-reac button.on { background: #fff1e6; box-shadow: 0 0 0 1.5px var(--pri); }
+  .dsf-coms > div { display: flex; gap: 9px; align-items: flex-start; margin-top: 9px; } .dsf-coms .av3.mini { width: 28px !important; height: 28px !important; font-size: 11px !important; flex: none; } .dsf-coms p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; }
+  .dsf-com { display: flex; gap: 8px; align-items: center; margin-top: 12px; } .dsf-com input { flex: 1; border-radius: 99px !important; }
+  .dsf-reg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; } .dsf-reg button { border: 0; background: var(--card); box-shadow: 0 0 0 1px var(--line); border-radius: 18px; padding: 12px 8px; font: inherit; color: var(--tx); cursor: pointer; display: grid; gap: 2px; justify-items: center; } .dsf-reg i { font-style: normal; font-size: 20px; } .dsf-reg b { font-size: 14px; } .dsf-reg small { color: var(--sub); font-weight: 700; font-size: 11.5px; } .dsf-reg button.on { box-shadow: 0 0 0 2px var(--pri); background: color-mix(in srgb, var(--pri) 6%, var(--card)); }
+  .dsf-conv { text-align: center; } .dsf-conv h2 { margin: 10px 0 2px; } .dsf-conv > p { color: var(--sub); font-weight: 700; font-size: 13.5px; margin: 6px 0; } .dsf-nm { display: block; font-size: 14.5px; }
+  .dsf-conv .avs { display: flex; justify-content: center; margin: 10px 0 6px; } .dsf-conv .avs .av3 { width: 46px !important; height: 46px !important; border: 3px solid var(--card); margin-left: -12px; } .dsf-conv .avs .av3:first-child { margin-left: 0; }
+  .dsf-cod { display: flex; justify-content: center; gap: 6px; margin: 12px 0; } .dsf-cod span { width: 40px; height: 50px; border-radius: 13px; background: var(--card); box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; font-weight: 900; font-size: 22px; }
+  .dsf-ops { padding: 0 !important; overflow: hidden; text-align: left; } .dsf-ops button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: var(--tx); cursor: pointer; text-align: left; } .dsf-ops button:first-child { border: 0; }
+  .dsf-ops i { width: 38px; height: 38px; border-radius: 12px; background: #fff1e6; color: #ea580c; display: grid; place-items: center; flex: none; } .dsf-ops span { flex: 1; } .dsf-ops b { display: block; font-size: 14.5px; } .dsf-ops small { color: var(--sub); font-weight: 700; font-size: 12px; } .dsf-ops > button > svg.i { color: var(--sub); width: 16px; height: 16px; }
+  .tr-sem { padding: 6px 16px !important; } .tr-m { display: grid; grid-template-columns: auto 1fr minmax(96px, 42%); align-items: center; gap: 12px; padding: 11px 0; } .tr-m + .tr-m { border-top: 1px solid var(--line); }
+  .tr-m .t, .tr-r .t, .tr-uh .t, .tr-ex2 .t { min-width: 0; } .tr-m b, .tr-r b, .tr-uh b { display: block; font-size: 14.5px; } .tr-m small, .tr-r small, .tr-uh small { display: block; font-size: 12px; color: var(--tx2); margin-top: 1px; } .tr-m small.up { color: #2e8b57; font-weight: 700; }
+  .tr-bar { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--tx) 9%, transparent); } .tr-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; transition: width .6s cubic-bezier(.2,.9,.3,1); }
+  .tr-bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--tx); opacity: .45; } .tr-bar span { position: absolute; right: 0; top: 11px; font-size: 11.5px; font-weight: 800; color: var(--tx2); white-space: nowrap; }
+  .tr-m { padding-bottom: 17px; }
+  .tr-uh { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; } .tr-uh .t { flex: 1; } .tr-uh em { font-style: normal; color: #c2410c; font-weight: 800; }
+  .tr-r { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-top: 1px solid var(--line); cursor: pointer; } .tr-r .t { flex: 1; } .tr-r b { font-size: 14px; }
+  .tr-nums { display: flex; gap: 10px; flex: none; } .tr-nums b { font-size: 17px !important; font-weight: 900; color: #c2410c; letter-spacing: -.3px; } .tr-nums small { display: inline !important; font-size: 11px !important; font-weight: 800; color: #c2410c !important; opacity: .75; margin-left: 1px; }
+  .tr-ult .cp-salvar { margin-top: 8px; } .tr-ult .sub-sec { margin-top: 12px; }
+  .tr-ex2 { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; } .tr-lista .sec + .tr-ex2, .tr-lista .sec + .tr-dia2 { border-top: 0; } .tr-ex2 .t { flex: 1; } .tr-ex2 b { font-size: 14.5px; } .tr-ex2 small { display: block; font-size: 12px; color: var(--tx2); } .tr-ex2 .tr-tags { margin-top: 6px; }
+  .tr-dia2 { padding: 10px 0 2px; } .tr-dia2 + .tr-dia2 { border-top: 6px solid color-mix(in srgb, var(--tx) 4%, transparent); margin-top: 4px; } .tr-dia2 .lin { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; } .tr-dia2 .lin small { color: var(--tx2); font-size: 12px; font-weight: 700; } .tr-dia2 .tr-r { padding: 8px 2px; } .tr-dia2 .tr-nums b { font-size: 15px !important; }
+  .nt-mural .nt-c { border-radius: 22px; padding: 14px 15px; } .nt-mural .nt-c b { font-size: 15.5px; }
   .nt-c .pn { position: absolute; right: 10px; top: 10px; opacity: .6; } .nt-c .pn svg.i { width: 13px; height: 13px; }
   .painel.nota-painel { color: var(--nt); transition: background .3s; padding-bottom: 0 !important; }
   .nota-painel .x-veu { background: rgba(255,255,255,.6) !important; border-color: transparent !important; color: var(--nt); }
@@ -2658,6 +2729,18 @@
   .lg-hero .ths { position: static !important; display: inline-flex !important; width: auto; max-width: 70%; margin-bottom: 10px; background: rgba(255,255,255,.16) !important; padding: 4px !important; gap: 4px !important; border-radius: 14px !important; }
   .lg-hero .ths i { flex: 0 0 46px !important; height: 34px !important; border-radius: 10px !important; }
   .lg-hero.sem-foto-h .ov, .lg-hero:not([style*="url("]) .ov { background: linear-gradient(180deg, transparent, rgba(0,0,0,.3)); }
+  /* galeria dentro da foto: cartão com cantos redondos e faixa de vidro com as fotos */
+  .painel.ficha-lugar > .lg-hero { margin: 10px 10px 0; border-radius: 26px !important; }
+  .painel.ficha-lugar .lg-hero { height: clamp(300px, 46vh, 400px) !important; }
+  .lg-fsl { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; } .lg-fsl::-webkit-scrollbar { display: none; }
+  .lg-fsl > button { flex: 0 0 100%; height: 100%; padding: 0; border: 0; border-radius: 0; scroll-snap-align: center; scroll-snap-stop: always; background-size: cover; background-position: center; cursor: zoom-in; }
+  .lg-cab { text-align: center; padding: 14px 18px 2px; } .lg-cab h2 { font-size: 24px; letter-spacing: -.5px; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+  .lg-cab .lg-ch { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; } .lg-cab .lg-ch span { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; color: var(--tx2); } .lg-cab .lg-ch svg.i { width: 12px; height: 12px; }
+  .lg-cab .fl-est { display: flex; justify-content: center; gap: 2px; margin-top: 8px; } .lg-cab .fl-est button { width: 30px; height: 30px; padding: 0; border: 0; background: none; color: var(--line); display: grid; place-items: center; } .lg-cab .fl-est svg.i { width: 21px; height: 21px; } .lg-cab .fl-est button.on { color: #f5b82e; } .lg-cab .fl-est button.on svg.i { fill: #f5b82e; }
+  .lg-hero .lg-mais { position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding: 0; color: #fff; background: rgba(20,20,22,.3); border: 1px solid rgba(255,255,255,.3); z-index: 2; } .lg-hero .lg-mais svg.i { width: 18px; height: 18px; }
+  .lg-gal { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; padding: 5px; border-radius: 18px; background: rgba(20,20,26,.28); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); z-index: 2; }
+  .lg-gal button { width: clamp(48px, 13vw, 60px); aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 12px; background-size: cover; background-position: center; position: relative; overflow: hidden; opacity: .72; transition: opacity .2s, box-shadow .2s, transform .2s; } .lg-gal button.on { opacity: 1; box-shadow: 0 0 0 2px #fff; transform: scale(1.04); }
+  .lg-gal button b { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,20,30,.5); color: #fff; font-size: 14px; font-weight: 800; }
   .lg-fb { padding-top: 6px !important; } .lg-fb > .qd:first-child { margin-top: 10px; }
   /* v61 · paletas com degradê (Oceano, Pôr do sol, Coral) */
   .paletas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
@@ -2925,7 +3008,7 @@
   .foto-ed .bts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; } .foto-ed .bts button { justify-content: center; }
   #veu textarea { field-sizing: content; min-height: 84px; max-height: none; overflow: hidden; resize: none; line-height: 1.45; }
   /* v65 · mais fontes; as de enfeite ficam nos títulos */
-  body.fonte-tit :is(h1, h2, h3, .cabeca h1, .top .hello b, .tsec b, .sh2 b, .sec, .gx h2, .lg-hero h2, .mg-hero h1, .fl2-tit, .fm-hero h2) { font-family: var(--fonte-tit) !important; letter-spacing: 0 !important; }
+  body.fonte-tit :is(h1, h2, h3, .cabeca h1, .top .hello b, .tsec b, .sh2 b, .sec, .gx h2, .lg-hero h2, .lg-cab h2, .mg-hero h1, .fl2-tit, .fm-hero h2) { font-family: var(--fonte-tit) !important; letter-spacing: 0 !important; }
   body.fonte-tit .cabeca h1 .h-mes { font-family: Urbanist, system-ui, sans-serif !important; }
   .fonte-op em { font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--pri); }
   .visuais.recolhe.fechado { grid-template-columns: 1fr !important; } .visuais.recolhe.fechado button:not(.on) { display: none; }
@@ -3380,7 +3463,20 @@
   .gy-rot button { border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 18px; padding: 12px; text-align: left; font: inherit; display: grid; gap: 1px; }
   .gy-rot button.on { border: 2px solid #f97316; background: color-mix(in srgb, #f97316 8%, var(--card)); } .gy-rot b { font-size: 22px; } .gy-rot small { font-size: 12px; color: var(--mut); font-weight: 600; } .gy-rot em { font-style: normal; font-size: 11px; color: var(--mut); }
   .gy-rot .nv { border-style: dashed; place-items: center; align-content: center; color: var(--mut); } .gy-rot .nv svg { width: 20px; height: 20px; }
-  .gy-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .gy-st div { background: var(--card); border-radius: 18px; padding: 12px 6px; text-align: center; } .gy-st b { display: block; font-size: 20px; } .gy-st small { font-size: 10.5px; color: var(--mut); font-weight: 800; letter-spacing: .4px; }
+  .gy-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; } .tr-sem { margin-bottom: 16px; }
+  .gy-red { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 12px 12px 10px; margin-bottom: 12px; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); }
+  .gy-redh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .gy-redh .ibtn { flex: none; }
+  .gy-red .gy-letra { flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 15px; background: var(--cr); color: #fff; text-align: center; font-size: 20px; font-weight: 900; text-transform: uppercase; }
+  .gy-red .gy-nome { flex: 1; min-width: 0; border: 0; background: none; padding: 6px 2px; font-size: 17px; font-weight: 800; color: var(--tx); border-bottom: 1.5px dashed transparent; border-radius: 0; } .gy-red .gy-nome:focus { outline: 0; border-bottom-color: var(--cr); }
+  .rot-ed > .nota { padding-right: 44px; } .gy-exh span { font-size: 9.5px !important; letter-spacing: .2px !important; }
+  .gy-exl { display: grid; grid-template-columns: minmax(0, 1fr) 38px 8px 38px 44px 26px; align-items: center; gap: 5px; padding: 3px 0; }
+  .gy-exl input { width: 100%; min-width: 0; height: 40px; border: 1px solid transparent; border-radius: 12px; background: color-mix(in srgb, var(--tx) 5%, transparent); padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--tx); }
+  .gy-exl input:not(:first-child) { padding: 0 2px; text-align: center; font-weight: 800; } .gy-exl input:focus { outline: 0; border-color: var(--cr); background: var(--card); }
+  .gy-exl i { font-style: normal; text-align: center; color: var(--mut); font-weight: 800; font-size: 13px; }
+  .gy-exh { padding: 0 0 1px; } .gy-exh span { font-size: 10.5px; font-weight: 800; color: var(--mut); text-transform: uppercase; letter-spacing: .4px; } .gy-exh span:not(:first-child) { text-align: center; } .gy-exh span:first-child { padding-left: 10px; }
+  .gy-exx { width: 28px; height: 28px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--mut); } .gy-exx svg.i { width: 15px; height: 15px; }
+  .gy-exmais { margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--cr); background: color-mix(in srgb, var(--cr) 10%, transparent); } .gy-exmais svg.i { width: 14px; height: 14px; }
+  .gy-rotmais { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px; border-radius: 18px; border: 1.5px dashed var(--line); color: var(--tx2); font-weight: 800; font-size: 14.5px; margin-bottom: 4px; } .gy-st div { background: var(--card); border-radius: 18px; padding: 12px 6px; text-align: center; } .gy-st b { display: block; font-size: 20px; } .gy-st small { font-size: 10.5px; color: var(--mut); font-weight: 800; letter-spacing: .4px; }
   .gy-fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; } .gy-fotos i { aspect-ratio: 1; border-radius: 14px; background: var(--line) center/cover; position: relative; } .gy-fotos small { position: absolute; left: 6px; bottom: 5px; color: #fff; font-size: 10.5px; font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
   .gy-ck { display: grid; gap: 4px; } .gy-ckf { height: 150px; border: 2px dashed var(--line); border-radius: 18px; background: var(--bg) center/cover; color: var(--mut); font: inherit; font-weight: 700; display: grid; place-content: center; justify-items: center; gap: 6px; } .gy-ckf svg { width: 26px; height: 26px; }
   .gy-ckf.com { border: 0; color: transparent; } .gy-ckf.com svg { display: none; }
@@ -4104,7 +4200,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '140', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '141', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4280,6 +4376,19 @@ async function carregarFirebase() {
     async listarPerfis() { const q = await F.getDocs(F.collection(db, 'perfis')); const l = []; q.forEach(d => { const x = d.data(); delete x.prefixos; l.push(Object.assign({ uid: d.id }, x)); }); return l; },
     async lerUso() { const q = await F.getDocs(F.collection(db, 'uso')); const l = []; q.forEach(d => { const x = d.data(); if (Array.isArray(x.erros)) x.erros = x.erros.slice(-5); l.push(Object.assign({ uid: d.id }, x)); }); return l; },
     criarChat: (id, d) => F.setDoc(F.doc(db, 'chats', id), d, { merge: true }),
+    ouvirDesafios: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'desafios'), F.where('membros', 'array-contains', uid)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => cb(null, e)),
+    ouvirCheckins: (id, cb) => F.onSnapshot(F.query(F.collection(db, 'desafios', id, 'checkins'), F.orderBy('em', 'desc'), F.limit(400)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, () => cb([])),
+    async criarDesafio(d) { return (await F.addDoc(F.collection(db, 'desafios'), d)).id; },
+    async acharDesafio(cod) { const q = await F.getDocs(F.query(F.collection(db, 'desafios'), F.where('codigo', '==', cod), F.limit(1))); let r = null; q.forEach(d => { r = Object.assign({ id: d.id }, d.data()); }); return r; },
+    entrarDesafio: (id, uid, nome, foto) => F.updateDoc(F.doc(db, 'desafios', id), { membros: F.arrayUnion(uid), ['nomes.' + uid]: nome, ['fotos.' + uid]: foto || '' }),
+    sairDesafio: (id, uid) => F.updateDoc(F.doc(db, 'desafios', id), { membros: F.arrayRemove(uid) }),
+    mudarDesafio: (id, d) => F.updateDoc(F.doc(db, 'desafios', id), d),
+    apagarDesafio: id => F.deleteDoc(F.doc(db, 'desafios', id)),
+    async postarCheckin(id, c) { return (await F.addDoc(F.collection(db, 'desafios', id, 'checkins'), c)).id; },
+    mudarCheckin: (id, cid, d) => F.updateDoc(F.doc(db, 'desafios', id, 'checkins', cid), d),
+    reagirCheckin: (id, cid, uid, em) => F.updateDoc(F.doc(db, 'desafios', id, 'checkins', cid), { ['reac.' + uid]: em || F.deleteField() }),
+    apagarCheckin: (id, cid) => F.deleteDoc(F.doc(db, 'desafios', id, 'checkins', cid)),
+    comentarCheckin: (id, cid, c) => F.updateDoc(F.doc(db, 'desafios', id, 'checkins', cid), { coms: F.arrayUnion(c) }),
     ouvirChats: (uid, cb) => F.onSnapshot(F.query(F.collection(db, 'chats'), F.where('membros', 'array-contains', uid)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('chats', e)),
     ouvirMsgs: (id, cb) => F.onSnapshot(F.query(F.collection(db, 'chats', id, 'msgs'), F.orderBy('em'), F.limitToLast(150)), q => { const l = []; q.forEach(d => l.push(Object.assign({ id: d.id }, d.data()))); cb(l); }, e => console.warn('msgs', e)),
     async enviarMsg(id, m, ultima) { await F.addDoc(F.collection(db, 'chats', id, 'msgs'), m); await F.updateDoc(F.doc(db, 'chats', id), { ultima, ['lido.' + m.de]: m.em }); },
@@ -7174,7 +7283,10 @@ function escalaCarrossel(car) {
   (car ? [car] : document.querySelectorAll('.lg-car')).forEach(c => { const x0 = c.getBoundingClientRect().left + 16;
     c.querySelectorAll('.lg-c').forEach(el => { const d = Math.min(1.4, Math.abs(el.getBoundingClientRect().left - x0) / el.offsetWidth); el.style.transform = `scale(${1 - d * .07})`; el.style.opacity = String(1 - d * .18); }); });
 }
-document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('lg-car')) escalaCarrossel(e.target); }, true);
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('lg-car')) escalaCarrossel(e.target); if (e.target.classList && e.target.classList.contains('lg-fsl')) marcaFotoLugar(e.target); }, true);
+/** Capa do lugar: deslizar troca a foto e acende a miniatura correspondente. */
+function marcaFotoLugar(sl) { const i = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth)), g = sl.parentElement.querySelector('.lg-gal'); if (!g) return;
+  [...g.children].forEach((b, k) => b.classList.toggle('on', k === Math.min(i, 3))); }
 /** Abrir um lugar: a foto do cartão cresce até virar a foto grande da ficha. */
 function abrirLugarExpandindo(id, el) {
   const ft = el && (el.querySelector('.ft') || (el.classList.contains('lg-foto') ? el : null));
@@ -7218,19 +7330,21 @@ function abrirFichaLugar(id) {
   const l = T('Lugares').find(x => x.ID === id); if (!l) return;
   const fs = fotosLugar(l), d = l.Data, fut = d && d >= hojeIso();
   const linha = (i, t, dir = '') => `<div><i>${ic(i)}</i><span>${t}</span>${dir ? `<em>${dir}</em>` : ''}</div>`;
-  abrirVeu(`<div class="lg-hero" style="${fundoLugar(l, fs[0])}">${fs[0] ? '' : ic('pin')}
-      <div class="ov">${fs.length > 1 ? `<button class="ths" data-a="lgFotos" data-id="${esc(l.ID)}" aria-label="Ver fotos">${fs.slice(1, 4).map(u => `<i style="background-image:url('${esc(u)}')"></i>`).join('')}${fs.length > 4 ? `<i class="mais">+${fs.length - 4}</i>` : ''}</button>` : ''}
-        <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
-        <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div></div>
+  abrirVeu(`<div class="lg-hero" style="${fundoLugar(l, fs[0])}">${fs[0] ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${esc(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : ic('pin')}
+      <button class="lg-mais vidro" data-a="fotosDoLugar" data-id="${esc(l.ID)}" aria-label="Adicionar foto">${ic('camera')}</button>
+      ${fs.length > 1 ? `<div class="lg-gal">${fs.slice(0, 4).map((u, k) => k === 3 && fs.length > 4
+        ? `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="3" style="background-image:url('${esc(u)}')" aria-label="Ver todas as fotos"><b>+${fs.length - 3}</b></button>`
+        : `<button class="${k ? '' : 'on'}" data-a="lgIr" data-v="${k}" style="background-image:url('${esc(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}</div>` : ''}</div>
+    <div class="lg-cab"><h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
+      <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div>
     <div class="lg-fb">
     ${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
       ${linha('pin', esc([l.Categoria, l.Status].filter(Boolean).join(' · ')), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
       ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
     ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
     ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
-    <div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
-      ${fs.length ? `<div class="bn-row gal-row">${fs.map((u, k) => `<button class="gal-f" data-a="lgFotos" data-id="${esc(l.ID)}" style="--i:${k};background-image:url('${esc(u)}')" aria-label="Ver foto ${k + 1}"></button>`).join('')}</div>`
-        : `<button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">Nenhuma foto.</button>`}</div></div>
+    ${fs.length > 1 ? '' : `<div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
+      <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}</div>
     <div class="acoes lg-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
       <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
 }
@@ -7242,13 +7356,17 @@ function pastasNotas() { try { const p = JSON.parse(cfg('PastasNotas', '[]')); r
 const itensNota = n => Array.isArray(n.Itens) ? n.Itens : [];
 const quandoNota = n => { const d = String(n.Atualizado || n.Data || ''), dia = d.slice(0, 10), h = d.slice(11, 16); if (!dia) return '';
   const df = difDias(dia, hojeIso()); return (df === 0 ? 'Hoje' : df === 1 ? 'Ontem' : fmtCurto(dia)) + (df === 0 && h ? ' · ' + h : ''); };
+const TOM_PASTA = { Padrão: '#b9ab9f', Creme: '#cdb79c', Amarelo: '#e3c94f', Azul: '#8b9cf7', Coral: '#d98a6a', Verde: '#6fbf85', Lilás: '#b08ad9' };
+/** Data no alto do cartão (02/12) e hora com o dia da semana no rodapé (10:30, quarta). */
+const horaNota = n => { const d = String(n.Atualizado || n.Data || ''), h = d.slice(11, 16), dia = d.slice(0, 10); if (!dia) return '';
+  const sem = SEMANA[new Date(dia + 'T12:00').getDay()].replace('-feira', ''); return h ? `${h}, ${sem}` : sem; };
 function cardNota(n, i) {
   const [bg, tx] = corNota(n.Cor), it = itensNota(n);
   const corpo = it.length ? `<ul>${it.slice(0, 5).map(x => `<li class="${x.ok ? 'ok' : ''}"><i>${x.ok ? ic('check') : ''}</i>${esc(x.t)}</li>`).join('')}${it.length > 5 ? `<li class="mais">+${it.length - 5} itens</li>` : ''}</ul>` : '';
   const txt = String(n.Texto || '');
   return `<div class="nt-c" data-a="verNota" data-id="${esc(n.ID)}" style="--i:${i};background:${bg};color:${tx}">${n.Fixa ? `<span class="pn">${ic('pinf')}</span>` : ''}
-    <small>${esc(quandoNota(n))}</small>${n.Titulo ? `<b>${esc(n.Titulo)}</b>` : ''}${corpo}${txt ? `<p>${esc(txt.length > 160 ? txt.slice(0, 160) + '…' : txt).replace(/\n/g, '<br>')}</p>` : ''}
-    ${n.Pasta || origemNota(n) ? `<div class="pa">${origemNota(n) ? `<span>${ic(origemNota(n)[0])}${esc(origemNota(n)[1])}</span>` : ''}${n.Pasta ? `<span>${ic('folder')}${esc(n.Pasta)}</span>` : ''}</div>` : ''}</div>`;
+    <small>${esc(String(n.Atualizado || n.Data || '').slice(0, 10) ? fmtCurto(String(n.Atualizado || n.Data).slice(0, 10)) : '')}</small>${n.Titulo ? `<b>${esc(n.Titulo)}</b>` : ''}${corpo}${txt ? `<p>${esc(txt.length > 160 ? txt.slice(0, 160) + '…' : txt).replace(/\n/g, '<br>')}</p>` : ''}
+    ${horaNota(n) || n.Pasta || origemNota(n) ? `<div class="pa">${horaNota(n) ? `<span>${ic('timer')}${esc(horaNota(n))}</span>` : ''}${origemNota(n) ? `<span>${ic(origemNota(n)[0])}${esc(origemNota(n)[1])}</span>` : ''}${n.Pasta ? `<span>${ic('folder')}${esc(n.Pasta)}</span>` : ''}</div>` : ''}</div>`;
 }
 function resultadosNotas() {
   const q = semAcento(E.qNota || ''), aba = E.nAba || 'Todas', pasta = E.nPasta || '', ini = somaDias(hojeIso(), -6);
@@ -7263,9 +7381,9 @@ function telaNotas() {
   return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
-  ${(E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas</b></div>
-  <div class="nt-pastas">${ps.map(p => { const [bg, tx] = corNota(p.c);
-    return `<div class="nt-p ${E.nPasta === p.n ? 'on' : ''}" data-a="notaPasta" data-v="${esc(p.n)}" style="background:${bg};color:${tx}"><div class="tp"><i>${ic('folder')}</i><button data-a="editarPasta" data-v="${esc(p.n)}" aria-label="Editar pasta">${ic('dots')}</button></div><div><b>${esc(p.n)}</b><small>${plural(cont(p.n), 'nota', 'notas')}</small></div></div>`; }).join('')}
+  ${(E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas recentes</b></div>
+  <div class="nt-pastas rec">${ps.map(p => [p, ns.filter(n => n.Pasta === p.n).reduce((m, n) => String(n.Atualizado || n.Data || '') > m ? String(n.Atualizado || n.Data || '') : m, '')]).sort((a, b) => b[1].localeCompare(a[1])).map(([p]) => p).map(p => { const [bg, tx] = corNota(p.c);
+    return `<div class="nt-p ${E.nPasta === p.n ? 'on' : ''}" data-a="notaPasta" data-v="${esc(p.n)}" style="background:${bg};color:${tx};--tom:${TOM_PASTA[p.c] || TOM_PASTA.Azul}"><div class="tp"><i>${ic('folder')}</i><button data-a="editarPasta" data-v="${esc(p.n)}" aria-label="Editar pasta">${ic('dots')}</button></div><div><b>${esc(p.n)}</b><small>${plural(cont(p.n), 'nota', 'notas')}</small></div></div>`; }).join('')}
     <button class="nt-p nv" data-a="novaPasta">${ic('plus')}Nova pasta</button></div>
   <div class="nt-abas">${['Todas', 'Fixadas', 'Listas', 'Ligadas', 'Esta semana'].map(a => `<button class="${(E.nAba || 'Todas') === a ? 'on' : ''}" data-a="notaAba" data-v="${a}">${a}</button>`).join('')}${E.nPasta ? `<button class="on pas" data-a="notaPasta" data-v="${esc(E.nPasta)}">${ic('folder')}${esc(E.nPasta)} ${ic('x')}</button>` : ''}</div>
   <div id="ntRes">${resultadosNotas()}</div>`}`;
@@ -7362,12 +7480,12 @@ function esconderGasto() {
   inp.parentNode.classList.add('com-olho'); inp.after(b);
 }
 /** Só as fotos, em tela cheia, sem valores nem anotações. */
-function mostrarFotos(id) {
+function mostrarFotos(id, ini) {
   const l = T('Lugares').find(x => x.ID === id); if (!l) return;
   const ids = Array.isArray(l.Fotos) ? l.Fotos : []; carregarFotos(ids);
   const lista = () => [l.Foto].concat(ids.map(f => E.fotos[f])).filter(Boolean);
   if (!lista().length && !ids.length) return toast('Esse lugar ainda não tem fotos.');
-  let i = 0; const el = document.createElement('div'); el.className = 'mfotos';
+  let i = +ini || 0; const el = document.createElement('div'); el.className = 'mfotos';
   const pintar = () => { const fs = lista(); if (i >= fs.length) i = 0;
     el.innerHTML = `<div class="mf-img" style="background-image:url('${esc(fs[i] || '')}')"></div><div class="mf-top"><button class="mf-x" aria-label="Fechar">${ic('x')}</button><span>${fs.length ? i + 1 : 0} de ${fs.length}</span></div>
       <div class="mf-rod"><b>${esc(l.Nome)}</b><span>${esc([l.Cidade, l.Data ? nomeMes(String(l.Data).slice(0, 7)).toLowerCase() + ' de ' + String(l.Data).slice(0, 4) : ''].filter(Boolean).join(' · '))}</span><div class="mf-dots">${fs.map((_, n) => `<i class="${n === i ? 'on' : ''}"></i>`).join('')}</div></div>
@@ -8181,31 +8299,62 @@ function telaTreinos() {
   const maxV = Math.max(1, ...Object.values(volDia));
   const freq = [...Array(70)].map((_, i) => { const d = somaDias(ini10, i), v = volDia[d] || 0;
     return `<i class="${d > hoje ? 'fut' : ''} ${d === hoje ? 'hj' : ''}" style="${v ? `background:color-mix(in srgb, #c2410c ${Math.round(30 + v / maxV * 70)}%, transparent)` : ''}" title="${fmtCurto(d)}${v ? ': ' + v + ' reps' : ''}"></i>`; }).join('');
-  return `${cabeca('Treinos', '', `<button class="ibtn" data-a="gyRotinas" aria-label="Rotinas">${ic('gear')}</button>`)}
-  ${heroTreino()}${semanaTreino()}${rotinasCard()}${mesTreino()}
-  <div class="faixa"><div><b>${semanas}</b><small>Semanas seguidas</small></div><div><b>${repsMes.toLocaleString('pt-BR')}</b><small>Reps no mês</small></div><div><b>${exs.length}</b><small>Exercícios</small></div></div>
+  if (E.trAba === 'desafios') return `${cabeca('Treinos', '', '')}${segTreinos()}${telaDesafios()}`;
+  return `${cabeca('Treinos', '', `<button class="ibtn" data-a="gyRotinas" aria-label="Rotinas">${ic('gear')}</button>`)}${segTreinos()}
+  ${heroTreino()}${semanaTreino()}${rotinasCard()}${semanaVsPassada(ts)}${mesTreino()}
   <div class="grid g2">
     <div class="grid">
-      <div class="card tr-hoje"><div class="sec">Hoje ${deHoje.length ? `<span class="pill pg">${plural(new Set(deHoje.map(t => t.Exercicio)).size, 'exercício', 'exercícios')}</span>` : ''}</div>
-        ${deHoje.length ? deHoje.map(t => `<div class="tr-serie" data-a="editarTreino" data-id="${esc(t.ID)}">${tile('dumb', '#c2410c')}<div class="t"><b>${esc(t.Exercicio)}</b><small>${serie(t)}</small></div><button class="maisq" data-a="novoTreino" data-ex="${esc(t.Exercicio)}">+ série</button></div>`).join('')
-          : `<p class="nota" style="margin-bottom:10px">Nenhum treino hoje ainda.</p>`}
-        ${ultDia && !deHoje.length ? `<button class="cp-salvar" style="margin-top:4px" data-a="repetirTreino" data-d="${ultDia}">${ic('repeat')} Repetir o treino de ${semCurta(ultDia).toLowerCase()}, ${fmtCurto(ultDia)}</button>` : ''}
-        ${fav.length ? `<div class="sub-sec">Começar por</div><div class="tr-fav">${fav.map(e => `<button data-a="novoTreino" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : ''}</div>
-      <div class="card"><div class="sec">Frequência <span class="nota" style="text-transform:none;letter-spacing:0">10 semanas</span></div>
+      ${cartaoUltTreino(ts, deHoje.length ? hoje : ultDia, !!deHoje.length, fav)}
+      <div class="card"><div class="sec">Frequência <span class="nota" style="text-transform:none;letter-spacing:0">10 semanas · ${plural(semanas, 'semana seguida', 'semanas seguidas')}</span></div>
         <div class="tr-freq"><div class="tr-dias">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(x => `<small>${x}</small>`).join('')}</div><div class="tr-grade">${freq}</div></div></div>
     </div>
     <div class="grid">
-      <div class="card"><div class="sec">Evolução por exercício</div>
-        ${porEx.map(x => `<div class="tr-ex" data-a="novoTreino" data-ex="${esc(x.e)}"><div class="t"><b>${esc(x.e)}</b><small>Último ${serie(x.ultimo[x.ultimo.length - 1])} · ${fmtCurto(x.ult)}</small>
-          <div class="tr-tags"><span>${ic('trophy')} recorde ${x.recorde}</span>${x.ev != null ? `<span class="${x.ev >= 0 ? 'up' : 'down'}">${ic(x.ev >= 0 ? 'up' : 'down')} ${x.ev >= 0 ? '+' : ''}${x.ev}% desde o início</span>` : ''}<span>${plural(x.vezes, 'treino', 'treinos')}</span></div></div>
+      <div class="card tr-lista"><div class="sec">Evolução por exercício <span class="nota" style="text-transform:none;letter-spacing:0">${plural(exs.length, 'exercício', 'exercícios')}</span></div>
+        ${porEx.map(x => `<div class="tr-ex2" data-a="novoTreino" data-ex="${esc(x.e)}"><div class="t"><b>${esc(x.e)}</b><small>Último ${serie(x.ultimo[x.ultimo.length - 1])} · ${fmtCurto(x.ult)}</small>
+          <div class="tr-tags"><span>${ic('trophy')} ${x.recorde} reps</span>${x.ev != null ? `<span class="${x.ev >= 0 ? 'up' : 'down'}">${ic(x.ev >= 0 ? 'up' : 'down')} ${x.ev >= 0 ? '+' : ''}${x.ev}%</span>` : ''}<span>${plural(x.vezes, 'treino', 'treinos')}</span></div></div>
           ${x.sessoes.length > 1 ? graficoMini(x.sessoes.map(x.v)) : ''}</div>`).join('') || '<div class="vazio">Registre seu primeiro treino no +.</div>'}</div>
-      <div class="card"><div class="sec">Histórico</div>
+      <div class="card tr-lista"><div class="sec">Histórico</div>
         ${dias.slice(0, E.treinosMais ? 60 : 8).map(d => { const xs = ts.filter(t => t.Data === d);
-          return `<div class="tr-dia"><div class="lin"><b>${maiuscula(SEMANA[paraDate(d).getDay()].split('-')[0])}, ${fmtCurto(d)}</b><small>${xs.reduce((a, t) => a + vol(t), 0)} reps</small></div>
-          <div class="tr-chips">${xs.map(t => `<button data-a="editarTreino" data-id="${esc(t.ID)}">${esc(t.Exercicio)} <b>${serie(t)}</b></button>`).join('')}</div></div>`; }).join('') || '<div class="vazio">Nenhum treino ainda.</div>'}
+          return `<div class="tr-dia2"><div class="lin"><b>${maiuscula(SEMANA[paraDate(d).getDay()].split('-')[0])}, ${fmtCurto(d)}</b><small>${fmtKg(kgDe(xs))} · ${xs.reduce((a, t) => a + vol(t), 0)} reps</small></div>
+          ${xs.map(t => linhaSerie(t, 'editarTreino')).join('')}</div>`; }).join('') || '<div class="vazio">Nenhum treino ainda.</div>'}
         ${dias.length > 8 ? `<button class="add" data-a="treinosMais">${E.treinosMais ? 'Mostrar menos' : 'Ver mais'}</button>` : ''}</div>
     </div>
   </div>`;
+}
+const kgDe = xs => xs.reduce((a, t) => a + (num(t.Series) || 1) * num(t.Reps) * (num(t.Carga) || 0), 0);
+const fmtKg = v => v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' t' : Math.round(v).toLocaleString('pt-BR') + ' kg';
+/** Uma linha de exercício: nome e séries à esquerda, carga e reps em destaque à direita. */
+function linhaSerie(t, acao, extra = '') {
+  return `<div class="tr-r" data-a="${acao}" data-id="${esc(t.ID)}" data-ex="${esc(t.Exercicio)}"><div class="t"><b>${esc(t.Exercicio)}</b><small>${plural(num(t.Series) || 1, 'série', 'séries')}${extra}</small></div>
+    <span class="tr-nums">${num(t.Carga) ? `<b>${String(t.Carga).replace('.', ',')}<small>kg</small></b>` : ''}<b>${num(t.Reps)}<small>rep</small></b></span></div>`;
+}
+/** Esta semana comparada com a semana passada inteira: peso, repetições, séries e tempo. */
+function semanaVsPassada(ts) {
+  const h = hojeIso(), ini = inicioSemana(h), iniP = somaDias(ini, -7), fimP = somaDias(ini, -1);
+  const A = ts.filter(t => t.Data >= ini && t.Data <= h), P = ts.filter(t => t.Data >= iniP && t.Data <= fimP);
+  if (!A.length && !P.length) return '';
+  const cks = T('Checkins'), minDe = (a, b) => cks.filter(c => c.Data >= a && c.Data <= b).reduce((s, c) => s + num(c.Min), 0);
+  const reps = xs => xs.reduce((a, t) => a + (num(t.Series) || 1) * num(t.Reps), 0), ser = xs => xs.reduce((a, t) => a + (num(t.Series) || 1), 0);
+  const fmtMinT = m => m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? pad2(m % 60) : '') : m + ' min';
+  const linhas = [['dumb', '#c2410c', 'Peso levantado', kgDe(A), kgDe(P), fmtKg], ['repeat', '#7c5cd6', 'Repetições', reps(A), reps(P), v => v.toLocaleString('pt-BR')],
+    ['check', '#2e8b57', 'Séries', ser(A), ser(P), v => String(v)]];
+  const mA = minDe(ini, h), mP = minDe(iniP, fimP); if (mA || mP) linhas.push(['timer', '#2f6fb5', 'Tempo', mA, mP, fmtMinT]);
+  return `<div class="tsec"><b>Esta semana</b><small class="nota">comparada com a passada</small></div><div class="card tr-sem">${linhas.map(([i, c, n, a, p, f]) => {
+    const mx = Math.max(a, p, 1), dif = a - p;
+    const sub = !p ? (a ? 'semana passada ficou zerada' : '') : dif > 0 ? `+${f(dif)} que a semana passada` : dif === 0 ? 'igual à semana passada' : `faltam ${f(-dif)} para igualar`;
+    return `<div class="tr-m">${tile(i, c)}<div class="t"><b>${n}</b><small class="${dif > 0 && p ? 'up' : ''}">${sub}</small></div>
+      <div class="tr-bar"><i style="width:${Math.round(a / mx * 100)}%;background:${c}"></i>${p ? `<u style="left:${Math.round(p / mx * 100)}%" title="Semana passada: ${f(p)}"></u>` : ''}<span>${f(a)}</span></div></div>`; }).join('')}</div>`;
+}
+/** Treino de hoje (ou o último): cada exercício com carga e reps em destaque, recorde marcado. */
+function cartaoUltTreino(ts, d, hoje, fav) {
+  const xs = d ? ts.filter(t => t.Data === d) : [];
+  const maxC = {}; ts.forEach(t => { maxC[t.Exercicio] = Math.max(maxC[t.Exercicio] || 0, num(t.Carga)); });
+  return `<div class="card tr-ult"><div class="tr-uh">${tile('dumb', '#c2410c')}<div class="t"><b>${hoje ? 'Treino de hoje' : xs.length ? 'Último treino' : 'Hoje'}</b>
+      <small>${xs.length ? `${maiuscula(SEMANA[paraDate(d).getDay()].split('-')[0])}, ${fmtCurto(d)} · <em>${fmtKg(kgDe(xs))} de volume</em>` : 'Nenhum treino ainda.'}</small></div>
+      ${hoje ? `<button class="maisq" data-a="novoTreino">+ exercício</button>` : ''}</div>
+    ${xs.map(t => linhaSerie(t, hoje ? 'editarTreino' : 'novoTreino', num(t.Carga) && num(t.Carga) >= maxC[t.Exercicio] ? ' · recorde 🏆' : '')).join('')}
+    ${!hoje && xs.length ? `<button class="cp-salvar" data-a="repetirTreino" data-d="${d}">${ic('repeat')} Repetir este treino hoje</button>` : ''}
+    ${fav.length ? `<div class="sub-sec">Começar por</div><div class="tr-fav">${fav.map(e => `<button data-a="novoTreino" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>` : ''}</div>`;
 }
 function graficoMini(vals) {
   const max = Math.max(1, ...vals), w = 10, gap = 4;
@@ -8929,6 +9078,7 @@ const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 're
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
   if (!render.chatOk && modoFirebase() && meuUid() && funcao('conversas')) { render.chatOk = true; setTimeout(() => { ligarConversas(); const q = new URLSearchParams(location.search).get('chat'); if (q) { history.replaceState(history.state, '', location.pathname); setTimeout(() => abrirChatDe(q), 1500); } }, 2500); }
   if (!render.migrouFerias && E.codigos && E.codigos.length && T('Config').length) { render.migrouFerias = true; setTimeout(migrarFeriasCLT, 2000); }
   document.body.dataset.tela = E.tela;
@@ -9173,7 +9323,9 @@ const ACOES = {
   gyAddEx: () => { const v = String(($('gyNovoEx') || {}).value || '').trim(); if (!v) return; const u = ultimaVez(v), ul = u && u[u.length - 1]; mudarSessao(s => { s.ex.push({ e: maiuscula(v), sets: [...Array(ul ? num(ul.Series) || 3 : 3)].map(() => ({ kg: ul ? ul.Carga || '' : '', r: ul ? ul.Reps || '' : '', ok: false })) }); }); setTimeout(() => { const p = $('veu').querySelector('.painel'); if (p) p.scrollTop = p.scrollHeight; }, 50); },
   gyFinalizar: () => finalizarSessao(),
   gyCancelar: () => { if (!E.gyConf) { E.gyConf = 1; setTimeout(() => { E.gyConf = 0; }, 2500); return toast('Toque de novo na lixeira para descartar o treino.'); } ls.set(SESSAO_LS, null); clearInterval(abrirSessao.t); fecharVeu(); toast('Treino descartado'); },
-  gyRotinas: () => abrirRotinas(), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', txt: '' }); desenharRotinas(); },
+  gyRotinas: () => abrirRotinas(), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
+  gyExMais: ({ i }) => { lerRotinasEd(); E.rotEd[i].ex.push({}); desenharRotinas(); const l = document.querySelectorAll(`[data-rx^="${i}."][data-rx$=".e"]`); const u = l[l.length - 1]; if (u) { u.focus(); u.scrollIntoView({ block: 'center', behavior: 'smooth' }); } },
+  gyExTirar: ({ i, j }) => { lerRotinasEd(); E.rotEd[i].ex.splice(j, 1); desenharRotinas(); },
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
   chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
   chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
@@ -9193,6 +9345,25 @@ const ACOES = {
   chEnviar: () => { if (E.grav) return pararAudio(true); enviarTexto(); }, chCancAudio: () => pararAudio(false),
   chMais: () => { const a = $('chAnx'); if (a) a.hidden = !a.hidden; }, chAnexo: ({ v }) => anexoChat(v),
   chMandaItem: ({ v, id }) => { const d = montarEnvio(v, id, { nota: true, com: true }); const volta = E.chVolta; abrirChat(volta); setTimeout(() => enviarMsg({ tipo: 'item', env: d }), 80); },
+  trAba: ({ v }) => { E.trAba = v; render(); }, dsfSel: ({ v }) => { E.dsf.sel = v; redesenharDsf(); },
+  dsfMais: () => abrirVeu(`<h2>Desafios</h2><div class="nb-ops"><button data-a="dsfNovo">${ic('plus')}<span><b>Criar desafio</b><small>você escolhe o tempo e chama a galera</small></span></button><button data-a="dsfEntrar">${ic('users')}<span><b>Entrar com código</b><small>alguém te mandou 6 letras</small></span></button></div>`, 'medio'),
+  dsfNovo: () => abrirNovoDsf(), dsfEntrar: () => abrirEntrarDsf(''), dsfCriar: () => criarDsf(), dsfBuscar: () => buscarDsf(), dsfEntrarJa: () => entrarDsf(),
+  dsfDur: ({ v }, el) => { E.dsfDur = +v; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); }, dsfReg: ({ v }, el) => { E.dsfReg = v; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); },
+  dsfIrPara: () => { E.dsf.sel = E.dsfAchado.id; E.trAba = 'desafios'; fecharVeu(); E.tela = 'treinos'; render(); },
+  dsfConvite: () => abrirConviteDsf(), dsfQR: () => { const d = E.dsfConv; if (d) mostrarQR(linkDsf(d), d.nome); },
+  dsfMandar: () => { const d = E.dsfConv; if (d) navigator.share({ title: d.nome, text: `Bora treinar comigo no desafio “${d.nome}” do Meu Dia! Código: ${d.codigo}`, url: linkDsf(d) }).catch(() => {}); },
+  dsfCopiar: ({ v }) => { const d = E.dsfConv; if (d) copiarTexto(v === 'link' ? linkDsf(d) : d.codigo); },
+  dsfFeed: () => abrirFeedDsf(), dsfVerCk: ({ id }) => abrirCkDsf(id),
+  dsfReagir: ({ v }) => { const d = dsfSel(), c = d && (E.dsf.cks[d.id] || []).find(x => x.id === E.dsfCk), eu = meuUid(); if (!c) return; const novo = (c.reac || {})[eu] === v ? '' : v;
+    c.reac = Object.assign({}, c.reac); if (novo) c.reac[eu] = novo; else delete c.reac[eu]; vibrar(10); redesenharDsf(); FB.reagirCheckin(d.id, c.id, eu, novo).catch(() => toast('Não salvou.', true)); },
+  dsfComentar: () => { const t = $('dsfComTxt'), x = t && t.value.trim(), d = dsfSel(), c = d && (E.dsf.cks[d.id] || []).find(y => y.id === E.dsfCk); if (!x || !c) return;
+    const m = { de: meuUid(), x: x.slice(0, 300), em: Date.now() }; c.coms = (c.coms || []).concat(m); redesenharDsf(); FB.comentarCheckin(d.id, c.id, m).catch(() => toast('Não foi o comentário.', true)); },
+  dsfApagaCk: () => { const d = dsfSel(); if (!d || !confirm('Apagar este check-in do desafio?')) return; FB.apagarCheckin(d.id, E.dsfCk).then(() => abrirFeedDsf()).catch(() => toast('Não deu para apagar.', true)); },
+  dsfPostarHoje: () => postarNosDesafios({}, [E.dsf.sel]).then(() => { toast('Check-in feito no desafio 💪'); celebrar(); }),
+  dsfRodada: () => { const d = dsfSel(); if (!d || !confirm('Começar a próxima rodada hoje, com as mesmas pessoas?')) return; const l = rankDsf(d);
+    FB.mudarDesafio(d.id, { ini: hojeIso(), rodada: num(d.rodada || 1) + 1, hist: (d.hist || []).concat({ rodada: num(d.rodada || 1), ini: d.ini, fim: fimDsf(d), top: l.slice(0, 3).map(x => ({ u: x.u, pts: x.pts })) }) }).then(() => { celebrar(); toast('Nova rodada começou! 🔥'); }).catch(() => toast('Não deu para começar.', true)); },
+  dsfSair: () => { const d = dsfSel(); if (!d || !confirm(`Sair do desafio “${d.nome}”?`)) return; FB.sairDesafio(d.id, meuUid()).then(() => { E.dsf.sel = ''; toast('Você saiu do desafio.'); }).catch(() => toast('Não deu para sair.', true)); },
+  dsfApagar: () => { const d = dsfSel(); if (!d || !confirm(`Apagar o desafio “${d.nome}” para todo mundo?`)) return; FB.apagarDesafio(d.id).then(() => { E.dsf.sel = ''; toast('Desafio apagado.'); }).catch(() => toast('Não deu para apagar.', true)); },
   chVoltar: () => abrirChat(E.chVolta || E.chatAberto), chTocar: ({ id }) => tocarAudio(id), chItem: ({ id }) => abrirItemChat(id),
   chVerFoto: ({ id }) => { const m = E.chatMsgs.find(x => x.id === id); if (!m) return; const el = document.createElement('div'); el.className = 'mfotos'; el.innerHTML = `<div class="mf-img" style="background-image:url('${esc(m.d)}')"></div><div class="mf-top"><button class="mf-x" aria-label="Fechar">${ic('x')}</button></div>`; el.onclick = () => el.remove(); document.body.appendChild(el); },
   focoDe: ({ d }) => { const f = estadoFoco(); if (!f) E.focoAlvo = d === 'Leitura' ? (opcoesFoco().find(o => o.startsWith('Leitura')) || 'Livre') : d; ACOES.ir({ v: 'foco' }); },
@@ -9250,7 +9421,8 @@ const ACOES = {
   lgEstrela: ({ id, v }) => { const l = T('Lugares').find(x => x.ID === id), n = num(l.Avaliacao) === +v ? '' : +v; salvarItem('Lugares', Object.assign({}, l, { Avaliacao: n }), ''); abrirFichaLugar(id); },
   lgFui: ({ id }) => { vibrar(); const l = T('Lugares').find(x => x.ID === id); salvarItem('Lugares', Object.assign({}, l, { Status: 'Visitado', Data: l.Data && l.Data <= hojeIso() ? l.Data : hojeIso() }), 'Marcado como visitado ✓'); abrirFichaLugar(id); },
   lgGasto: ({ v }, el) => { el.textContent = el.textContent.includes('•') ? v : '• • • •'; },
-  lgFotos: ({ id }) => mostrarFotos(id),
+  lgFotos: ({ id, v }) => mostrarFotos(id, v),
+  lgIr: ({ v }, el) => { const sl = el.closest('.lg-hero').querySelector('.lg-fsl'); if (sl) sl.scrollTo({ left: +v * sl.clientWidth, behavior: semMovimento() ? 'auto' : 'smooth' }); },
   novaNota: () => abrirNota(null), verNota: ({ id }) => abrirNota(id), novaNotaRef: ({ r }) => abrirNota(null, r),
   notaRapida: () => { const el = $('notaRapida'), t = el && el.value.trim(); if (!t) { if (el) el.focus(); return; } vibrar(); const n = { ID: uid(), Titulo: '', Texto: t, Itens: [], Cor: 'Amarelo', Pasta: '', Ref: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() };
     const primeira = !T('Notas').length; el.value = ''; salvarItem('Notas', n, 'Anotado ✓'); if (primeira) grande('primeiraNota', n); },
@@ -9819,6 +9991,7 @@ const telaInicial = () => TELA_INICIAL[cfg('TelaInicial', 'Início')] || { 'Pres
 
 async function iniciar() {
   { const m = location.hash.match(/^#r=([\w-]{6,40})$/); if (m) { E.receber = m[1]; history.replaceState(null, '', location.pathname + location.search); } }
+  { const m = location.hash.match(/^#d=([A-Z0-9]{6})$/i); if (m) { E.dsfCod = m[1].toUpperCase(); E.tela = 'treinos'; E.trAba = 'desafios'; history.replaceState(null, '', location.pathname + location.search); } }
   E.ocultar = !!ls.get('mdd_ocultar');
   aplicarTamanho();
   travaDisponivel().then(ok => { E.travaOk = ok; });
@@ -13171,7 +13344,7 @@ function salvarCheckin() {
   const loc = ($('ckLocal') || {}).value || '', d = new Date(), c = { ID: uid(), Data: hojeIso(), Hora: pad2(d.getHours()) + ':' + pad2(d.getMinutes()), Local: loc.trim(), Rotina: E.ckRot || '', Min: '' };
   if (E.ckFoto && modoFirebase()) { c.Foto = 'ck' + c.ID; gravarFotoNuvem(c.Foto, E.ckFoto); }
   if (loc.trim() && loc.trim() !== cfg('Academia', '')) salvarConfig({ Academia: loc.trim() }, '');
-  fecharVeu(); salvarItem('Checkins', c, ''); marcarAcademia(); vibrar(20); som('festa');
+  const fotoDsf = E.ckFoto || ''; fecharVeu(); salvarItem('Checkins', c, ''); marcarAcademia(); vibrar(20); som('festa'); postarNosDesafios(fotoDsf ? { foto: fotoDsf } : {});
   const sq = sequenciaTreino(); toast(`Check-in feito! 🔥 ${plural(sq.atual, 'dia', 'dias')} de sequência`); if (!semMovimento()) brilhos();
 }
 // ---------- Treino ao vivo ----------
@@ -13215,26 +13388,199 @@ function finalizarSessao() {
     return { ID: uid(), Data: hoje, Exercicio: x.e, Series: ok.length, Reps: Math.max(...ok.map(z => num(z.r))), Carga: Math.max(...ok.map(z => num(String(z.kg).replace(',', '.')))) || '', Grupo: r ? r.nome || '' : '', Obs: s.nome }; }).filter(Boolean);
   if (!linhas.length) return toast('Marque pelo menos uma série como feita (o ✓ do lado).', true);
   const ck = T('Checkins').find(c => c.Data === hoje); if (ck) salvarItem('Checkins', Object.assign({}, ck, { Min: num(ck.Min) + min, Rotina: ck.Rotina || s.rot }), '');
+  const maxAnt = e => Math.max(0, ...T('Treinos').filter(t => t.Exercicio === e).map(t => num(t.Carga))), recs = linhas.filter(l => num(l.Carga) && num(l.Carga) > maxAnt(l.Exercicio) && maxAnt(l.Exercicio) > 0);
+  const exDsf = linhas.map(l => ({ e: l.Exercicio, s: l.Series, r: l.Reps, kg: l.Carga || '', rec: recs.includes(l) })), minDsf = (ck ? num(ck.Min) : 0) + min;
   ls.set(SESSAO_LS, null); clearInterval(abrirSessao.t); fecharVeu(); salvarLista('Treinos', linhas, ''); marcarAcademia();
+  postarNosDesafios({ tit: s.nome + (r && r.nome ? ' · ' + r.nome : ''), min: minDsf, ex: exDsf, vol: volumeSessao(s), rec: recs.length ? `${recs[0].Exercicio} ${String(recs[0].Carga).replace('.', ',')} kg · recorde` : '' });
   som('festa'); if (!semMovimento()) brilhos(); toast(`Treino salvo! ${min} min · ${volumeSessao(s).toLocaleString('pt-BR')} kg levantados 💪`);
 }
+/** "Supino reto 4x10 40kg" → { e, s, r, c } */
+function lerLinhaEx(l) { const o = {}; l = String(l).replace(/(\d+)\s*[x×]\s*(\d+)/i, (_, a, b) => { o.s = +a; o.r = +b; return ''; }).replace(/(\d+(?:[.,]\d+)?)\s*kg/i, (_, c) => { o.c = c.replace(',', '.'); return ''; }); o.e = maiuscula(l.replace(/\s+/g, ' ').trim()); return o; }
 function abrirRotinas() {
-  const rs = rotinasTreino(), txt = r => (r.ex || []).map(x => [x.e, (x.s || x.r) ? `${x.s || 3}x${x.r || 10}` : '', x.c ? x.c + 'kg' : ''].filter(Boolean).join(' ')).join('\n');
-  E.rotEd = rs.length ? rs.map(r => Object.assign({}, r, { txt: txt(r) })) : [{ id: uid(), n: 'A', nome: 'Peito e tríceps', txt: 'Supino reto 4x10\nSupino inclinado 3x12\nTríceps corda 3x12' }, { id: uid(), n: 'B', nome: 'Costas e bíceps', txt: 'Puxada frontal 4x10\nRemada curvada 3x10\nRosca direta 3x12' }, { id: uid(), n: 'C', nome: 'Pernas', txt: 'Agachamento 4x10\nLeg press 4x12\nCadeira extensora 3x12' }];
+  const rs = rotinasTreino(), base = (n, nome, ls) => ({ id: uid(), n, nome, ex: ls.map(lerLinhaEx) });
+  E.rotEd = rs.length ? rs.map(r => ({ id: r.id, n: r.n, nome: r.nome || '', ex: (r.ex || []).map(x => Object.assign({}, x)) }))
+    : [base('A', 'Peito e tríceps', ['Supino reto 4x10', 'Supino inclinado 3x12', 'Tríceps corda 3x12']), base('B', 'Costas e bíceps', ['Puxada frontal 4x10', 'Remada curvada 3x10', 'Rosca direta 3x12']), base('C', 'Pernas', ['Agachamento 4x10', 'Leg press 4x12', 'Cadeira extensora 3x12'])];
   desenharRotinas();
 }
-function desenharRotinas() {
-  abrirVeu(`<h2>Minhas rotinas</h2><p class="nota">Um exercício por linha. Ex.: <b>Supino reto 4x10 40kg</b></p>
-    ${E.rotEd.map((r, i) => `<div class="card gy-red"><div class="gy-redh"><input data-rot="${i}.n" value="${esc(r.n)}" class="gy-letra" maxlength="3"><input data-rot="${i}.nome" value="${esc(r.nome || '')}" placeholder="Nome (ex.: Pernas)"><button class="ibtn" data-a="gyRotTirar" data-i="${i}" aria-label="Apagar rotina">${ic('trash')}</button></div>
-      <textarea data-rot="${i}.txt" rows="5" placeholder="Agachamento 4x10 60kg">${esc(r.txt || '')}</textarea></div>`).join('')}
-    <button class="btns" data-a="gyRotMais" style="width:100%">${ic('plus')} Nova rotina</button>
-    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyRotSalvar">Salvar rotinas</button></div>`, 'medio');
+// ---------- Desafios de treino com amigos: cada treino vira check-in, quem treinar mais dias (ou minutos) lidera ----------
+E.dsf = { lista: null, cks: {}, ouv: {}, sel: '' };
+const LETRAS_COD = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const novoCodigo = () => [...Array(6)].map(() => LETRAS_COD[Math.floor(Math.random() * LETRAS_COD.length)]).join('');
+const fimDsf = d => somaDias(d.ini, num(d.dias) - 1);
+const dsfAtivo = (d, h = hojeIso()) => h >= d.ini && h <= fimDsf(d);
+const CAPAS_DSF = [['#fbbf24', '#ea580c', '#7c2d12'], ['#5eead4', '#0f766e', '#134e4a'], ['#93c5fd', '#2563eb', '#1e3a8a'], ['#f9a8d4', '#db2777', '#831843'], ['#c4b5fd', '#7c3aed', '#3b0764'], ['#bef264', '#65a30d', '#365314']];
+const capaDsf = d => { const c = CAPAS_DSF[[...String(d.id || d.nome)].reduce((a, x) => a + x.charCodeAt(0), 0) % CAPAS_DSF.length]; return `background:linear-gradient(160deg,${c[0]},${c[1]} 55%,${c[2]})`; };
+const nomeDsf = (d, u) => u === meuUid() ? 'Você' : (d.nomes || {})[u] || 'Alguém';
+const cksDsf = d => (E.dsf.cks[d.id] || []).filter(c => c.dia >= d.ini && c.dia <= fimDsf(d));
+const fmtMin = m => (m = Math.round(num(m))) >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + pad2(m % 60) : '') : m + ' min';
+function rankDsf(d) {
+  const cs = cksDsf(d), eu = meuUid();
+  const l = (d.membros || []).map(u => { const m = cs.filter(c => c.de === u); return { u, eu: u === eu, nome: nomeDsf(d, u), av: (d.nomes || {})[u] || 'A', foto: (d.fotos || {})[u] || '', dias: new Set(m.map(c => c.dia)).size, min: m.reduce((a, c) => a + num(c.min), 0), hoje: m.some(c => c.dia === hojeIso()) }; });
+  l.forEach(x => { x.pts = d.regra === 'min' ? x.min : x.dias; }); l.sort((a, b) => b.pts - a.pts || b.dias - a.dias || (b.eu - a.eu) || a.nome.localeCompare(b.nome));
+  let pos = 0, ant = -1; l.forEach((x, i) => { if (x.pts !== ant) { pos = i + 1; ant = x.pts; } x.pos = pos; }); return l;
 }
-function lerRotinasEd() { document.querySelectorAll('[data-rot]').forEach(el => { const [i, k] = el.dataset.rot.split('.'); if (E.rotEd[i]) E.rotEd[i][k] = el.value; }); }
+const ptsTxt = (d, x) => d.regra === 'min' ? fmtMin(x.min) : plural(x.dias, 'dia ativo', 'dias ativos');
+function ligarDesafios() {
+  if (!modoFirebase() || !FB || !FB.ouvirDesafios) return; const eu = meuUid(); if (!eu || ligarDesafios.uid === eu) return; ligarDesafios.uid = eu;
+  FB.ouvirDesafios(eu, (l, err) => {
+    if (!l) { E.dsf.lista = []; E.dsf.erro = err && /permission/i.test(String(err.code || err.message)) ? 'regras' : 'rede'; return redesenharDsf(); }
+    E.dsf.erro = ''; E.dsf.lista = l.sort((a, b) => (dsfAtivo(b) - dsfAtivo(a)) || String(b.ini).localeCompare(String(a.ini)));
+    l.forEach(d => { if (!E.dsf.ouv[d.id]) E.dsf.ouv[d.id] = FB.ouvirCheckins(d.id, cs => { E.dsf.cks[d.id] = cs; redesenharDsf(); }); });
+    redesenharDsf();
+  });
+  if (E.dsfCod) { const c = E.dsfCod; E.dsfCod = null; setTimeout(() => abrirEntrarDsf(c), 1200); }
+}
+function redesenharDsf() {
+  if (E.tela === 'treinos' && E.trAba === 'desafios' && !$('veu').classList.contains('aberto')) { const el = $('dsfTela'); if (el) el.innerHTML = corpoDesafios(); }
+  const ab = $('dsfVeu'); if (ab && E.dsfVeu) ab.innerHTML = E.dsfVeu();
+}
+const segTreinos = () => `<div class="nt-vis tr-seg">${[['treinos', 'Meus treinos'], ['desafios', 'Desafios']].map(([k, n]) => `<button class="${(E.trAba || 'treinos') === k ? 'on' : ''}" data-a="trAba" data-v="${k}">${n}</button>`).join('')}</div>`;
+function telaDesafios() { ligarDesafios(); return `<div id="dsfTela">${corpoDesafios()}</div>`; }
+function corpoDesafios() {
+  if (!modoFirebase()) return `<div class="card vazio dsf-vz">${ic('trophy')}<b>Desafios com os amigos</b><p>Entre com a sua conta Google para criar desafios e competir com quem você chamar.</p></div>`;
+  if (E.dsf.erro === 'regras') return `<div class="card vazio dsf-vz">${ic('shield')}<b>Falta liberar os Desafios no Firebase</b><p>O dono do app precisa colar o bloco dos desafios nas regras do Firestore.</p></div>`;
+  const ls = E.dsf.lista; if (!ls) return '<div class="card vazio">Carregando os desafios…</div>';
+  if (!ls.length) return `<div class="dsf-ini"><div class="dsf-ico">${ic('trophy')}</div><b>Treine junto com a galera</b><p>Crie um desafio, chame os amigos pelo código e cada treino vira check-in. Quem treinar mais dias fica em primeiro.</p>
+    <button class="btn pri" data-a="dsfNovo">${ic('plus')} Criar desafio</button><button class="btn sec2" data-a="dsfEntrar">Entrar com código</button></div>`;
+  const d = ls.find(x => x.id === E.dsf.sel) || ls[0]; E.dsf.sel = d.id;
+  return `<div class="dsf-chips">${ls.map(x => `<button class="${x.id === d.id ? 'on' : ''}" data-a="dsfSel" data-v="${esc(x.id)}">${esc(x.nome)}${dsfAtivo(x) ? '' : ' · fim'}</button>`).join('')}<button class="mais" data-a="dsfMais">${ic('plus')} novo</button></div>
+    ${painelDsf(d)}`;
+}
+function painelDsf(d) {
+  const h = hojeIso(), at = dsfAtivo(d), acabou = h > fimDsf(d), dia = Math.min(num(d.dias), difDias(d.ini, h) + 1), falta = difDias(h, fimDsf(d)), l = rankDsf(d), eu = l.find(x => x.eu) || {}, cs = cksDsf(d);
+  const capa = `<div class="dsf-capa" style="${capaDsf(d)}"><button class="dsf-pp" data-a="dsfConvite">${ic('users')} ${plural((d.membros || []).length, 'pessoa', 'pessoas')}</button>
+    <div class="dsf-bx"><b>${esc(d.nome)}</b><small>${acabou ? `Terminou em ${fmtCurto(fimDsf(d))}` : at ? `Dia ${dia} de ${d.dias} · ${falta ? 'faltam ' + plural(falta, 'dia', 'dias') : 'último dia'}` : `Começa em ${fmtCurto(d.ini)}`}${d.regra === 'min' ? ' · por minutos' : ''}</small><div class="dsf-bar"><i style="width:${acabou ? 100 : at ? Math.round(dia / num(d.dias) * 100) : 0}%"></i></div></div></div>`;
+  const pod = `<div class="ds-pod">${[l[1], l[0], l[2]].map((x, k) => !x ? '<div class="ds-p vz"></div>' : `<div class="ds-p ds-p${x.pos}">${x.pos === 1 && x.pts ? '<i class="cor">👑</i>' : ''}${avatarChat(x.av, x.foto, x.u, 'ds-av')}<b>${esc(x.nome.split(' ')[0])}</b><small>${d.regra === 'min' ? fmtMin(x.min) : plural(x.dias, 'dia', 'dias')}</small><div class="ds-deg" style="--h:${[44, 64, 32][k]}px">${x.pos}</div></div>`).join('')}</div>`;
+  const resto = l.slice(3).length ? `<div class="ds-lista dsf-resto">${l.slice(3).map(x => `<div class="ds-r ${x.eu ? 'eu' : ''}"><span class="n">${x.pos}</span>${avatarChat(x.av, x.foto, x.u)}<b>${esc(x.nome)}${x.hoje ? `<i class="ok">${ic('check')}</i>` : ''}<small>${ptsTxt(d, x)}</small></b></div>`).join('')}</div>` : '';
+  if (acabou) { const top = l.filter(x => x.pos === 1 && x.pts);
+    return `${capa}<div class="card dsf-fim"><div class="dsf-taca">🏆</div><b>Desafio concluído</b><p>${plural(cs.length, 'check-in', 'check-ins')} em ${d.dias} dias, por ${plural((d.membros || []).length, 'pessoa', 'pessoas')}.${top.length ? ` Parabéns ${top.length > 1 ? 'a ' : 'ao '}<b>${top.map(x => esc(x.nome === 'Você' ? 'você' : x.nome)).join(' e ')}</b> pelo primeiro lugar!` : ''}</p></div>
+      <button class="btn pri dsf-bt" data-a="dsfRodada">${ic('repeat')} Começar a próxima rodada</button>
+      <div class="tsec"><b>Classificação final</b><button data-a="dsfFeed">Todos os check-ins</button></div>
+      <div class="ds-lista">${l.map(x => `<div class="ds-r ${x.eu ? 'eu' : ''}"><span class="n">${x.pos <= 3 ? ['🥇', '🥈', '🥉'][x.pos - 1] : x.pos}</span>${avatarChat(x.av, x.foto, x.u)}<b>${esc(x.nome)}<small>${ptsTxt(d, x)}</small></b></div>`).join('')}</div>${rodapeDsf(d)}`; }
+  const ckHoje = T('Checkins').some(c => c.Data === h);
+  return `${capa}${at ? eu.hoje ? `<button class="btn dsf-bt feito" data-a="dsfFeed">${ic('check')} Check-in de hoje feito · ver a galera</button>` : `<button class="btn pri dsf-bt" data-a="${ckHoje ? 'dsfPostarHoje' : 'gyCheckin'}">${ic('pin')} Fazer check-in</button>` : ''}
+    ${pod}${resto}
+    <div class="tsec"><b>Check-ins</b>${cs.length ? `<button data-a="dsfFeed">ver todos · ${cs.length}</button>` : ''}</div>
+    ${cs.length ? `<div class="dsf-feed">${cs.slice(0, 3).map(c => itemCkDsf(d, c)).join('')}</div>` : '<div class="card vazio">Ninguém fez check-in ainda. Que tal ser o primeiro? 💪</div>'}${rodapeDsf(d)}`;
+}
+const rodapeDsf = d => `<div class="dsf-rod"><button class="lk" data-a="dsfConvite">${ic('users')} Chamar mais gente</button>${d.por === meuUid() ? `<button class="lk" data-a="dsfApagar">Apagar desafio</button>` : `<button class="lk" data-a="dsfSair">Sair do desafio</button>`}</div>`;
+function itemCkDsf(d, c) {
+  const r = Object.values(c.reac || {}), cont = {}; r.forEach(e => { cont[e] = (cont[e] || 0) + 1; }); const top = Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([e, n]) => e + ' ' + n).join(' · '), nc = (c.coms || []).length;
+  const hr = new Date(num(c.em)), sub = [nomeDsf(d, c.de), c.min ? fmtMin(c.min) : '', c.local || ''].filter(Boolean).join(' · ');
+  return `<div class="dsf-it" data-a="dsfVerCk" data-id="${esc(c.id)}"><div class="ft" style="${c.foto ? `background-image:url('${esc(c.foto)}')` : capaDsf({ id: c.de })}">${c.foto ? '' : ic('dumb')}${avatarChat((d.nomes || {})[c.de] || 'A', (d.fotos || {})[c.de] || '', c.de, 'mini')}</div>
+    <div class="tx"><div class="l1"><b>${esc(c.tit || 'Treino')}</b><small>${c.dia === hojeIso() ? pad2(hr.getHours()) + ':' + pad2(hr.getMinutes()) : fmtCurto(c.dia)}</small></div><small>${esc(sub)}</small>${c.rec ? `<span class="rec">🏆 ${esc(c.rec)}</span>` : ''}</div>
+    ${top || nc ? `<span class="rc">${top}${top && nc ? ' · ' : ''}${nc ? '💬 ' + nc : ''}</span>` : ''}</div>`;
+}
+function abrirFeedDsf() {
+  const d = dsfSel(); if (!d) return;
+  E.dsfVeu = () => { const dd = dsfSel(); if (!dd) return ''; const cs = cksDsf(dd); let dia = '';
+    return `<div class="ds-h"><button class="ibtn" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><div><b>Check-ins</b><small>${esc(dd.nome)}</small></div><span></span></div>
+      ${cs.length ? `<div class="dsf-feed">${cs.map(c => { const sep = c.dia !== dia ? `<div class="dsf-dia">${c.dia === hojeIso() ? 'Hoje' : c.dia === somaDias(hojeIso(), -1) ? 'Ontem' : fmt(c.dia)}</div>` : ''; dia = c.dia; return sep + itemCkDsf(dd, c); }).join('')}</div>` : '<div class="card vazio">Nenhum check-in ainda.</div>'}`; };
+  abrirVeu(`<div id="dsfVeu">${E.dsfVeu()}</div>`, 'medio dsf-painel');
+}
+function abrirCkDsf(cid) {
+  const d = dsfSel(); if (!d) return; E.dsfCk = cid;
+  E.dsfVeu = () => { const dd = dsfSel(), c = dd && (E.dsf.cks[dd.id] || []).find(x => x.id === E.dsfCk); if (!c) return '<div class="card vazio">Esse check-in não existe mais.</div>';
+    const hr = new Date(num(c.em)), eu = meuUid(), meu = (c.reac || {})[eu], cont = {}; Object.values(c.reac || {}).forEach(e => { cont[e] = (cont[e] || 0) + 1; });
+    return `<div class="ds-h"><button class="ibtn" data-a="dsfFeed" aria-label="Voltar">${ic('chevl')}</button><div><b>Check-in</b><small>${esc(dd.nome)}</small></div><span></span></div>
+      ${c.foto ? `<div class="dsf-foto" style="background-image:url('${esc(c.foto)}')"></div>` : `<div class="dsf-foto sem" style="${capaDsf({ id: c.de })}">${ic('dumb')}</div>`}
+      <div class="dsf-quem">${avatarChat((dd.nomes || {})[c.de] || 'A', (dd.fotos || {})[c.de] || '', c.de)}<div><b>${esc(nomeDsf(dd, c.de))}</b><small>${c.dia === hojeIso() ? 'Hoje' : fmt(c.dia)}, ${pad2(hr.getHours())}:${pad2(hr.getMinutes())}${c.local ? ' · ' + esc(c.local) : ''}</small></div>${c.de === eu ? `<button class="ibtn" data-a="dsfApagaCk" aria-label="Apagar check-in">${ic('trash')}</button>` : ''}</div>
+      <h3 class="dsf-tit">${esc(c.tit || 'Treino')}</h3>
+      <div class="dsf-pills">${c.min ? `<span>${ic('timer')} ${fmtMin(c.min)}</span>` : ''}${c.vol ? `<span>${ic('dumb')} ${num(c.vol).toLocaleString('pt-BR')} kg</span>` : ''}<span class="ok">${ic('check')} conta no desafio</span></div>
+      ${(c.ex || []).length ? `<div class="card dsf-exs">${c.ex.map(x => `<div><b>${esc(x.e)}</b><span>${num(x.s) || 1} × ${num(x.r)}${num(x.kg) ? ' · ' + String(x.kg).replace('.', ',') + ' kg' : ''}${x.rec ? ' 🏆' : ''}</span></div>`).join('')}</div>` : ''}
+      <div class="dsf-reac">${['🔥', '💪', '👏', '😮'].map(e => `<button class="${meu === e ? 'on' : ''}" data-a="dsfReagir" data-v="${e}">${e}${cont[e] ? ' ' + cont[e] : ''}</button>`).join('')}</div>
+      <div class="dsf-coms">${(c.coms || []).map(m => `<div>${avatarChat((dd.nomes || {})[m.de] || 'A', (dd.fotos || {})[m.de] || '', m.de, 'mini')}<p><b>${esc(nomeDsf(dd, m.de).split(' ')[0])}</b> ${esc(m.x)}</p></div>`).join('')}</div>
+      <div class="dsf-com"><input id="dsfComTxt" maxlength="300" placeholder="Escreva um comentário…" autocomplete="off"><button class="ibtn" data-a="dsfComentar" aria-label="Enviar">${ic('send')}</button></div>`; };
+  abrirVeu(`<div id="dsfVeu">${E.dsfVeu()}</div>`, 'medio dsf-painel');
+}
+const dsfSel = () => (E.dsf.lista || []).find(x => x.id === E.dsf.sel);
+function abrirNovoDsf() {
+  const h = hojeIso(), fimMes = h.slice(0, 8) + pad2(diasNoMes(+h.slice(0, 4), +h.slice(5, 7))), ateFim = difDias(h, fimMes) + 1;
+  E.dsfDur = E.dsfDur || 30; E.dsfReg = E.dsfReg || 'dias';
+  abrirVeu(`<h2>Novo desafio</h2><div class="campo">Nome<input id="dsfNome" maxlength="40" placeholder="Ex.: Maromba de ${esc(MESES[+h.slice(5, 7) - 1].replace(/^./, c => c.toUpperCase()))}" autocomplete="off"></div>
+    <div class="campo">Quanto tempo</div><div class="ds-dur">${[[7, '7', 'dias'], [21, '21', 'dias'], [ateFim, String(ateFim), 'até o fim do mês'], [90, '90', 'dias']].map(([n, b, s]) => `<button class="${E.dsfDur === n ? 'on' : ''}" data-a="dsfDur" data-v="${n}"><b>${b}</b><small>${s}</small></button>`).join('')}</div>
+    <div class="campo">Como ganha</div><div class="dsf-reg">${[['dias', '📅', 'Dias ativos', '1 ponto por dia com check-in'], ['min', '⏱️', 'Minutos', 'quem treinar mais tempo']].map(([k, e, b, s]) => `<button class="${E.dsfReg === k ? 'on' : ''}" data-a="dsfReg" data-v="${k}"><i>${e}</i><b>${b}</b><small>${s}</small></button>`).join('')}</div>
+    <p class="nota">Começa hoje. Depois você recebe um código para chamar a galera.</p>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="dsfCriar">Criar desafio</button></div>`, 'medio');
+}
+async function criarDsf() {
+  const nome = String(($('dsfNome') || {}).value || '').trim() || ($('dsfNome') || {}).placeholder.replace('Ex.: ', ''), eu = meuUid(); if (!eu) return toast('Entre com a conta Google.', true);
+  const d = { nome: nome.slice(0, 40), codigo: novoCodigo(), ini: hojeIso(), dias: E.dsfDur || 30, regra: E.dsfReg || 'dias', por: eu, membros: [eu], nomes: { [eu]: String(cfg('Nome', '')).trim() || meuNome() }, fotos: { [eu]: E.fotoMini || '' }, criado: Date.now(), rodada: 1 };
+  let id; try { id = await FB.criarDesafio(d); } catch (e) { return toast(/permission/i.test(String(e.code || e.message)) ? 'Falta liberar os Desafios nas regras do Firebase.' : 'Não deu para criar o desafio.', true); }
+  E.dsf.sel = id; E.trAba = 'desafios'; fecharVeu(); celebrar(); setTimeout(() => abrirConviteDsf(Object.assign({ id }, d)), 250);
+}
+function linkDsf(d) { return location.origin + location.pathname + '#d=' + d.codigo; }
+function abrirConviteDsf(d) {
+  d = d || dsfSel(); if (!d) return;
+  abrirVeu(`<div class="dsf-conv"><div class="dsf-ico" style="${capaDsf(d)}">🏋️</div><h2>${esc(d.nome)}</h2>
+    <div class="avs">${(d.membros || []).slice(0, 6).map(u => avatarChat((d.nomes || {})[u] || 'A', (d.fotos || {})[u] || '', u)).join('')}</div><b class="dsf-nm">${plural((d.membros || []).length, 'pessoa', 'pessoas')}</b>
+    <p>Mande o código ou o link: quem entrar já aparece no ranking.</p>
+    <div class="dsf-cod">${[...d.codigo].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="card dsf-ops">${navigator.share ? `<button data-a="dsfMandar"><i>${ic('send')}</i><span><b>Mandar convite</b><small>WhatsApp, Instagram, onde quiser</small></span>${ic('chev')}</button>` : ''}
+      <button data-a="dsfCopiar" data-v="link"><i>${ic('link')}</i><span><b>Copiar link</b><small>quem abrir entra direto no desafio</small></span>${ic('chev')}</button>
+      <button data-a="dsfQR"><i>${ic('qr')}</i><span><b>Mostrar QR code</b><small>para quem está do seu lado</small></span>${ic('chev')}</button>
+      <button data-a="dsfCopiar" data-v="cod"><i>${ic('copy')}</i><span><b>Copiar código</b><small>para digitar em Entrar com código</small></span>${ic('chev')}</button></div></div>
+    <div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`, 'medio');
+  E.dsfConv = d;
+}
+function abrirEntrarDsf(cod) {
+  if (!modoFirebase()) { E.dsfCod = cod; return toast('Entre com a sua conta Google para participar do desafio.', true); }
+  abrirVeu(`<h2>Entrar num desafio</h2><p class="nota">Digite o código de 6 letras que te mandaram.</p><div class="campo"><input id="dsfCod" maxlength="6" placeholder="Ex.: MDX7Q2" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:4px;font-weight:900;text-align:center;font-size:20px" value="${esc(cod || '')}"></div>
+    <div id="dsfPrev"></div><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="dsfBuscar">Procurar</button></div>`, 'medio');
+  if (cod) buscarDsf();
+}
+async function buscarDsf() {
+  const cod = String(($('dsfCod') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (cod.length !== 6) return toast('O código tem 6 letras.', true);
+  const p = $('dsfPrev'); p.innerHTML = '<div class="card vazio">Procurando…</div>';
+  let d; try { d = await FB.acharDesafio(cod); } catch (e) { d = null; } if (!$('dsfPrev')) return;
+  if (!d) { p.innerHTML = '<div class="card vazio">Não achei nenhum desafio com esse código.</div>'; return; }
+  E.dsfAchado = d; const ja = (d.membros || []).includes(meuUid()), por = (d.nomes || {})[d.por] || 'Alguém';
+  p.innerHTML = `<div class="dsf-conv"><div class="dsf-ico" style="${capaDsf(d)}">🏋️</div><h2>${esc(d.nome)}</h2><p>${esc(por)} te chamou para o desafio</p>
+    <div class="avs">${(d.membros || []).slice(0, 6).map(u => avatarChat((d.nomes || {})[u] || 'A', (d.fotos || {})[u] || '', u)).join('')}</div><b class="dsf-nm">${plural((d.membros || []).length, 'pessoa', 'pessoas')}</b>
+    <div class="card dsf-exs" style="text-align:left"><div><b>📅 Termina</b><span>${fmt(fimDsf(d))}</span></div><div><b>🏆 Como ganha</b><span>${d.regra === 'min' ? 'minutos treinando' : 'dias com check-in'}</span></div><div><b>🔒 O que aparece</b><span>só os seus check-ins</span></div></div></div>`;
+  const bt = $('veu').querySelector('[data-a="dsfBuscar"]'); if (bt) { bt.dataset.a = ja ? 'dsfIrPara' : 'dsfEntrarJa'; bt.textContent = ja ? 'Abrir desafio' : 'Entrar no desafio'; }
+}
+async function entrarDsf() {
+  const d = E.dsfAchado, eu = meuUid(); if (!d || !eu) return;
+  try { await FB.entrarDesafio(d.id, eu, String(cfg('Nome', '')).trim() || meuNome(), E.fotoMini || ''); } catch (e) { return toast('Não deu para entrar no desafio.', true); }
+  E.dsf.sel = d.id; E.trAba = 'desafios'; fecharVeu(); E.tela = 'treinos'; render(); celebrar(); toast(`Você entrou no “${d.nome}” 💪`);
+  const ck = T('Checkins').find(c => c.Data === hojeIso()); if (ck) setTimeout(() => postarNosDesafios({}, [d.id]), 800);
+}
+/** Manda o treino de hoje para os desafios em andamento (um check-in por dia em cada desafio; se já tiver, completa). */
+async function postarNosDesafios(extra, so) {
+  if (!modoFirebase() || !E.dsf.lista || !FB.postarCheckin) return; const eu = meuUid(), h = hojeIso(); if (!eu) return;
+  const ck = T('Checkins').find(c => c.Data === h) || {}, r = rotinasTreino().find(x => x.id === ck.Rotina);
+  const base = Object.assign({ de: eu, dia: h, tit: r ? `Treino ${r.n}${r.nome ? ' · ' + r.nome : ''}` : 'Treino', local: ck.Local || '', min: num(ck.Min) || 0 }, extra || {});
+  for (const d of E.dsf.lista.filter(x => dsfAtivo(x, h) && (!so || so.includes(x.id)))) {
+    const ja = (E.dsf.cks[d.id] || []).find(c => c.de === eu && c.dia === h);
+    try { if (ja) await FB.mudarCheckin(d.id, ja.id, Object.assign({}, base, { em: ja.em, foto: base.foto || ja.foto || '' })); else await FB.postarCheckin(d.id, Object.assign({ em: Date.now(), reac: {}, coms: [] }, base)); } catch (e) {}
+  }
+}
+// ----------
+const CORES_ROT = ['#c2410c', '#7c5cd6', '#2e8b57', '#2f6fb5', '#d14d8a', '#b8860b'];
+/** Editor de rotinas: cada exercício numa linha, com séries × reps e carga em campos separados. */
+function desenharRotinas() {
+  const sug = [...new Set(T('Treinos').map(x => x.Exercicio).concat(typeof EXERCICIOS !== 'undefined' ? EXERCICIOS : []))].filter(Boolean);
+  const campo = (i, j, k, v, ph, modo) => `<input data-rx="${i}.${j}.${k}" value="${esc(v == null ? '' : String(v).replace('.', ','))}" placeholder="${ph}" inputmode="${modo}" autocomplete="off" aria-label="${ph}">`;
+  abrirVeu(`<h2>Minhas rotinas</h2><p class="nota">Os treinos que você reveza. No check-in o app já sugere o próximo.</p>
+    <datalist id="rotExs">${sug.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
+    ${E.rotEd.map((r, i) => `<div class="gy-red" style="--cr:${CORES_ROT[i % CORES_ROT.length]}"><div class="gy-redh"><input class="gy-letra" data-rot="${i}.n" value="${esc(r.n)}" maxlength="2" aria-label="Letra">
+        <input class="gy-nome" data-rot="${i}.nome" value="${esc(r.nome || '')}" placeholder="Nome (ex.: Pernas)" autocomplete="off"><button class="ibtn" data-a="gyRotTirar" data-i="${i}" aria-label="Apagar rotina">${ic('trash')}</button></div>
+      ${r.ex.length ? `<div class="gy-exl gy-exh"><span>Exercício</span><span>Séries</span><i></i><span>Reps</span><span>Kg</span><b></b></div>` : ''}
+      ${r.ex.map((x, j) => `<div class="gy-exl"><input data-rx="${i}.${j}.e" value="${esc(x.e || '')}" list="rotExs" placeholder="Exercício" autocomplete="off">${campo(i, j, 's', x.s, '3', 'numeric')}<i>×</i>${campo(i, j, 'r', x.r, '10', 'numeric')}${campo(i, j, 'c', x.c, '–', 'decimal')}
+        <button class="gy-exx" data-a="gyExTirar" data-i="${i}" data-j="${j}" aria-label="Tirar exercício">${ic('x')}</button></div>`).join('')}
+      <button class="gy-exmais" data-a="gyExMais" data-i="${i}">${ic('plus')} Exercício</button></div>`).join('')}
+    <button class="gy-rotmais" data-a="gyRotMais">${ic('plus')} Nova rotina ${esc(String.fromCharCode(65 + E.rotEd.length))}</button>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyRotSalvar">Salvar rotinas</button></div>`, 'medio rot-ed');
+}
+function lerRotinasEd() {
+  document.querySelectorAll('[data-rot]').forEach(el => { const [i, k] = el.dataset.rot.split('.'); if (E.rotEd[i]) E.rotEd[i][k] = el.value; });
+  document.querySelectorAll('[data-rx]').forEach(el => { const [i, j, k] = el.dataset.rx.split('.'), x = E.rotEd[i] && E.rotEd[i].ex[j]; if (x) x[k] = el.value.trim(); });
+}
 function salvarRotinas() {
   lerRotinasEd();
-  const rs = E.rotEd.filter(r => String(r.n).trim() || String(r.txt).trim()).map(r => ({ id: r.id || uid(), n: String(r.n).trim().toUpperCase() || '?', nome: String(r.nome || '').trim(),
-    ex: String(r.txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const o = {}; l = l.replace(/(\d+)\s*[x×]\s*(\d+)/i, (_, s, rr) => { o.s = +s; o.r = +rr; return ''; }).replace(/(\d+(?:[.,]\d+)?)\s*kg/i, (_, c) => { o.c = c.replace(',', '.'); return ''; }); o.e = maiuscula(l.replace(/\s+/g, ' ').trim()); return o; }).filter(o => o.e) }));
+  const rs = E.rotEd.filter(r => String(r.n).trim() || String(r.nome || '').trim() || (r.ex || []).some(x => String(x.e || '').trim())).map(r => ({ id: r.id || uid(), n: String(r.n).trim().toUpperCase() || '?', nome: String(r.nome || '').trim(),
+    ex: (r.ex || []).map(x => { const o = { e: maiuscula(String(x.e || '').replace(/\s+/g, ' ').trim()) }; if (num(x.s)) o.s = num(x.s); if (num(x.r)) o.r = num(x.r); const c = String(x.c || '').replace(',', '.').replace(/[^\d.]/g, ''); if (num(c)) o.c = c; return o; }).filter(o => o.e) }));
   fecharVeu(); salvarConfig({ RotinasTreino: JSON.stringify(rs) }, 'Rotinas salvas ✓');
 }
 
