@@ -4104,7 +4104,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '137', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '138', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8869,7 +8869,7 @@ function equilibrarColunas() {
     w.classList.add('cols'); w.append(a, b); dividir(a, b, 1, 2);
   }
 }
-let _resizeT; addEventListener('resize', () => { clearTimeout(_resizeT); _resizeT = setTimeout(() => { if (!document.body.classList.contains('modal')) render(); }, 250); });
+let _resizeT, _largura = innerWidth; addEventListener('resize', () => { clearTimeout(_resizeT); _resizeT = setTimeout(() => { if (innerWidth === _largura) return; _largura = innerWidth; if (!document.body.classList.contains('modal')) render(); }, 250); }); // só a largura: o teclado muda a altura e não pode redesenhar a tela
 
 const DESTAQUE = { inicio: '.ci-agenda .suaagenda, .ci-dia .suaagenda.junto', financeiro: '#fin-guardado', habitos: '.faixa', presenca: '#cal-ferias', treinos: '.tr-hoje' };
 /** Um cartão escuro por tela (mesmo estilo do saldo de Finanças). */
