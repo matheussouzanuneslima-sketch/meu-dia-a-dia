@@ -3598,6 +3598,9 @@
   .jg-op { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; } .jg-op button { border: 0; border-radius: 12px; padding: 10px 16px; font: inherit; font-weight: 700; background: rgba(148,163,184,.14); color: #e2e8f0; cursor: pointer; } .jg-op button.on { background: #e2e8f0; color: #0b1120; } .jg-op .jg-nova { background: linear-gradient(135deg, #e7c766, #b88a1e); color: #1c1407; }
   .jv-tab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 330px); margin: 0 auto; }
   .jv-c { aspect-ratio: 1; border: 0; border-radius: 18px; background: rgba(148,163,184,.1); font: inherit; font-size: 46px; font-weight: 300; line-height: 1; cursor: pointer; color: #e2e8f0; transition: transform .15s, background .2s; } .jv-c:not(:disabled):hover { background: rgba(148,163,184,.18); }
+  .jv-c.novo { animation: jvPoe .32s cubic-bezier(.2,1.5,.4,1) both; } @keyframes jvPoe { from { transform: scale(.4); opacity: 0; } }
+  .jv-pensa { color: #93c5fd; } .jv-pensa i { font-style: normal; animation: jvPt 1s infinite; } .jv-pensa i:nth-child(2) { animation-delay: .2s; } .jv-pensa i:nth-child(3) { animation-delay: .4s; } @keyframes jvPt { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+  .jv-c:disabled:not(.x):not(.o) { opacity: 1; }
   .jv-c.x { color: #f0abfc; } .jv-c.o { color: #93c5fd; } .jv-c.win { background: rgba(250,204,21,.2); transform: scale(1.04); } .jv-c:disabled { cursor: default; }
   .mm-tab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 380px); margin: 0 auto; perspective: 800px; }
   .mm-c { aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; } .mm-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .4s cubic-bezier(.2,.8,.3,1); transform-style: preserve-3d; } .mm-c.vira .mm-in { transform: rotateY(180deg); }
@@ -4080,7 +4083,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '134', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '135', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13647,22 +13650,23 @@ function jvMinimax(b, vez, prof = 0) {
   b.forEach((v, i) => { if (v) return; b[i] = vez; const r = jvMinimax(b, vez === 'O' ? 'X' : 'O', prof + 1); b[i] = ''; if (vez === 'O' ? r.s > melhor.s : r.s < melhor.s) melhor = { s: r.s, i }; });
   return melhor;
 }
-function jogoVelha() { E.jv = Object.assign({ nivel: 'dificil', comeca: 'X' }, E.jv, { b: Array(9).fill(''), fim: null }); if (E.jv.comeca === 'O') jvVezCel(); desenharVelha(); }
+function jogoVelha() { E.jv = Object.assign({ nivel: 'dificil', comeca: 'X' }, E.jv, { b: Array(9).fill(''), fim: null, pensa: false, ult: -1 }); desenharVelha(); if (E.jv.comeca === 'O') jvCelJoga(); }
+function jvFim() { const J = E.jv; if (!J.fim) return; const r = Object.assign({ v: 0, e: 0, d: 0 }, jgRec().velha); r[J.fim.q === 'X' ? 'v' : J.fim.q === 'O' ? 'd' : 'e']++; jgSalvar('velha', r); J.comeca = J.comeca === 'X' ? 'O' : 'X'; }
+function jvCelJoga() { const J = E.jv; J.pensa = true; desenharVelha();
+  setTimeout(() => { if (E.jv !== J || !document.querySelector('#veu.aberto .jv-tab')) { J.pensa = false; return; } jvVezCel(); J.pensa = false; jvFim(); vibrar(6); desenharVelha(); }, 550 + Math.random() * 450); }
 function jvVezCel() { const J = E.jv, livres = J.b.map((v, k) => v ? -1 : k).filter(k => k >= 0);
   const k = J.nivel === 'facil' && Math.random() < .55 ? livres[Math.floor(Math.random() * livres.length)] : livres.length === 9 ? [0, 2, 4, 6, 8][Math.floor(Math.random() * 5)] : jvMinimax(J.b.slice(), 'O').i;
-  J.b[k] = 'O'; J.fim = jvGanha(J.b); }
+  J.b[k] = 'O'; J.ult = k; J.fim = jvGanha(J.b); }
 function desenharVelha() {
   const J = E.jv, r = jgRec().velha || {}, g = J.fim;
   abrirVeu(`${jgTopo('Jogo da velha')}<div class="jvx">
     <div class="jg-pl"><span>Você <b class="jv-x">✕</b></span><span><b>${r.v || 0}</b> V · <b>${r.e || 0}</b> E · <b>${r.d || 0}</b> D</span><span><b class="jv-o">◯</b> Celular</span></div>
-    <div class="jv-tab">${J.b.map((v, i) => `<button class="jv-c ${v === 'X' ? 'x' : v === 'O' ? 'o' : ''} ${g && g.l && g.l.includes(i) ? 'win' : ''}" data-a="jvJoga" data-i="${i}" ${v || g ? 'disabled' : ''} aria-label="Casa ${i + 1}${v === 'X' ? ', sua' : v === 'O' ? ', do celular' : ''}">${v === 'X' ? '✕' : v === 'O' ? '◯' : ''}</button>`).join('')}</div>
-    <p class="jg-msg">${g ? (g.q === 'X' ? 'Você venceu! 🎉' : g.q === 'O' ? 'O celular venceu' : 'Deu velha: empate') : 'Sua vez'}</p>
+    <div class="jv-tab">${J.b.map((v, i) => `<button class="jv-c ${v === 'X' ? 'x' : v === 'O' ? 'o' : ''} ${g && g.l && g.l.includes(i) ? 'win' : ''} ${i === J.ult ? 'novo' : ''}" data-a="jvJoga" data-i="${i}" ${v || g || J.pensa ? 'disabled' : ''} aria-label="Casa ${i + 1}${v === 'X' ? ', sua' : v === 'O' ? ', do celular' : ''}">${v === 'X' ? '✕' : v === 'O' ? '◯' : ''}</button>`).join('')}</div>
+    <p class="jg-msg">${g ? (g.q === 'X' ? 'Você venceu! 🎉' : g.q === 'O' ? 'O celular venceu' : 'Deu velha: empate') : J.pensa ? '<span class="jv-pensa">Celular pensando<i>.</i><i>.</i><i>.</i></span>' : 'Sua vez'}</p>
     <div class="jg-op">${[['facil', 'Fácil'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${J.nivel === k ? 'on' : ''}" data-a="jvNivel" data-v="${k}">${n}</button>`).join('')}<button class="jg-nova" data-a="jogoVelha">Nova partida</button></div></div>`, 'medio jgx');
 }
-function jvJoga(i) { const J = E.jv; if (!J || J.fim || J.b[i]) return; J.b[i] = 'X'; vibrar(8); J.fim = jvGanha(J.b);
-  if (!J.fim) jvVezCel();
-  if (J.fim) { const r = Object.assign({ v: 0, e: 0, d: 0 }, jgRec().velha); r[J.fim.q === 'X' ? 'v' : J.fim.q === 'O' ? 'd' : 'e']++; jgSalvar('velha', r); J.comeca = J.comeca === 'X' ? 'O' : 'X'; }
-  desenharVelha(); }
+function jvJoga(i) { const J = E.jv; if (!J || J.fim || J.pensa || J.b[i]) return; J.b[i] = 'X'; J.ult = i; vibrar(8); J.fim = jvGanha(J.b);
+  if (J.fim) { jvFim(); desenharVelha(); } else jvCelJoga(); }
 
 // ---------- Memória ----------
 const MM_EM = ['🍎', '🌙', '⭐', '🎵', '🌵', '🐢', '🚀', '🍩', '⚽', '🌈', '🦋', '🍉', '🎈', '🐙'];
