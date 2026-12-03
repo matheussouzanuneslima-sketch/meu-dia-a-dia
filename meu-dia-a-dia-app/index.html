@@ -2731,11 +2731,16 @@
   /* v62 · perfil mais bonito: foto grande no centro, botões discretos embaixo */
   .ceu-op .ceu-pv { display: block; width: 64px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #8ec5ff, #cfe8ff 55%, #fff3dc); position: relative; overflow: hidden; }
   .ceu-op .ceu-pv.off { background: repeating-linear-gradient(135deg, var(--soft) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--line); } .ceu-op .ceu-pv.sol { background: linear-gradient(135deg, #ffc861, #ffe3a1 55%, #a9dcff); } .ceu-op .ceu-pv.sol u { position: absolute; right: 10px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 10px #fde68a; }
-  .pf-top { display: grid; justify-items: center; gap: 6px; padding: 4px 0 8px; }
-  .pf-top #capaPrev > * { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; }
-  .pf-top .ini { background: linear-gradient(135deg, #fdba74, #fb923c); color: #3b1d06; font-size: 32px; font-weight: 800; }
-  .pf-bts { display: flex; gap: 14px; } .pf-top .pf-bts .lk { font-size: 14px; font-weight: 700; color: var(--pri) !important; background: none; border: 0; padding: 2px; cursor: pointer; } .pf-top .pf-bts .lk.sub { color: var(--sub) !important; font-weight: 600; }
-  .pf-mail { max-width: 100%; color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-top { color: var(--tx); position: relative; display: grid; justify-items: center; gap: 6px; padding: 0 0 6px; margin-bottom: 4px; }
+  .pf-capa { position: absolute; left: 0; right: 0; top: 0; height: 74px; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--pri) 55%, #fff) 0%, transparent 60%), radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--acc2, var(--pri)) 80%, #fff) 0%, transparent 65%), color-mix(in srgb, var(--pri) 22%, var(--card)); z-index: 0; }
+  .pf-av { position: relative; z-index: 1; margin-top: 26px; padding: 4px; border-radius: 50%; background: conic-gradient(from 210deg, var(--pri), #f59e0b, #ec4899, var(--pri)); box-shadow: 0 14px 28px -14px rgba(0,0,0,.45); }
+  .pf-av #capaPrev { display: block; padding: 3px; border-radius: 50%; background: var(--card); }
+  .pf-top #capaPrev > * { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; }
+  .pf-top .ini { background: linear-gradient(135deg, #fdba74, #fb923c); color: #3b1d06; font-size: 36px; font-weight: 800; }
+  .pf-cam { position: absolute; right: 0; bottom: 2px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--card); background: var(--pri); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; } .pf-cam svg.i { width: 15px; height: 15px; }
+  .pf-nome { color: var(--tx); position: relative; z-index: 1; margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.3px; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+  .pf-mail { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: var(--sub); font-size: 12.5px; font-weight: 600; } .pf-mail svg.i { width: 14px; height: 14px; flex: none; } .pf-mail span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-bts { display: flex; gap: 8px; margin-top: 6px; } .pf-top .pf-bts .lk { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--pri) 12%, var(--card)); color: var(--pri) !important; } .pf-top .pf-bts .lk.sub { background: var(--soft); color: var(--sub) !important; } .pf-bts svg.i { width: 15px; height: 15px; }
   .capa-ed.perfil-ed { flex-direction: column !important; align-items: center !important; gap: 12px !important; padding: 6px 0 4px; }
   .perfil-ed #capaPrev > * { width: 108px !important; height: 108px !important; border-radius: 50% !important; object-fit: cover; box-shadow: 0 0 0 4px var(--card), 0 0 0 6px color-mix(in srgb, var(--pri) 55%, transparent), 0 14px 28px -12px rgba(0,0,0,.4); }
   .perfil-ed #capaPrev .sem { display: grid; place-items: center; background: var(--soft); color: var(--sub); } .perfil-ed #capaPrev .sem svg.i { width: 40px; height: 40px; }
@@ -3583,6 +3588,25 @@
   .cb-msg[hidden] { display: none; } .cb-msg b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 28px; } .cb-msg small { color: #94a3b8; }
   .cb-msg button { margin-top: 10px; border: 0; border-radius: 14px; padding: 12px 28px; font: inherit; font-weight: 800; color: #0b1324; background: linear-gradient(135deg, #67e8f9, #22d3ee); box-shadow: 0 0 24px rgba(34,211,238,.45); }
   .cb-painel { touch-action: none; overscroll-behavior: contain; }
+  .jgc.jk-jv { background: linear-gradient(135deg, #1e1b4b, #4c1d95 55%, #1e1b4b); } .jgc.jk-mm { background: linear-gradient(135deg, #3f1d0b, #9a3412 55%, #3f1d0b); } .jgc.jk-sd { background: linear-gradient(135deg, #082f49, #0e7490 55%, #082f49); }
+  .jv-arte { display: flex; gap: 6px; font-style: normal; } .jv-arte b { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.1); font-size: 22px; color: #f0abfc; } .jv-arte b:nth-child(2) { color: #93c5fd; transform: translateY(-14px); }
+  .mm-arte { display: flex; gap: 8px; font-style: normal; } .mm-arte b { width: 40px; height: 54px; border-radius: 10px; display: grid; place-items: center; background: #fff7ed; font-size: 22px; box-shadow: 0 10px 20px rgba(0,0,0,.35); } .mm-arte b:nth-child(2) { background: repeating-linear-gradient(45deg, #fb923c 0 6px, #ea580c 6px 12px); transform: rotate(-8deg) translateY(-8px); } .mm-arte b:nth-child(3) { transform: rotate(8deg); }
+  .sd-arte { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; font-style: normal; } .sd-arte b { height: 30px; border-radius: 7px; display: grid; place-items: center; background: rgba(255,255,255,.12); font-size: 15px; color: #e0f2fe; }
+  .jvx, .mmx, .sdx { display: grid; gap: 12px; }
+  .jg-pl { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #94a3b8; } .jg-pl b { color: #e2e8f0; } .jv-x { color: #f0abfc !important; } .jv-o { color: #93c5fd !important; }
+  .jg-msg { text-align: center; font-weight: 700; margin: 0; color: #e2e8f0; }
+  .jg-op { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; } .jg-op button { border: 0; border-radius: 12px; padding: 10px 16px; font: inherit; font-weight: 700; background: rgba(148,163,184,.14); color: #e2e8f0; cursor: pointer; } .jg-op button.on { background: #e2e8f0; color: #0b1120; } .jg-op .jg-nova { background: linear-gradient(135deg, #e7c766, #b88a1e); color: #1c1407; }
+  .jv-tab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 330px); margin: 0 auto; }
+  .jv-c { aspect-ratio: 1; border: 0; border-radius: 18px; background: rgba(148,163,184,.1); font: inherit; font-size: 46px; font-weight: 300; line-height: 1; cursor: pointer; color: #e2e8f0; transition: transform .15s, background .2s; } .jv-c:not(:disabled):hover { background: rgba(148,163,184,.18); }
+  .jv-c.x { color: #f0abfc; } .jv-c.o { color: #93c5fd; } .jv-c.win { background: rgba(250,204,21,.2); transform: scale(1.04); } .jv-c:disabled { cursor: default; }
+  .mm-tab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 380px); margin: 0 auto; perspective: 800px; }
+  .mm-c { aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer; } .mm-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .4s cubic-bezier(.2,.8,.3,1); transform-style: preserve-3d; } .mm-c.vira .mm-in { transform: rotateY(180deg); }
+  .mm-t, .mm-f { position: absolute; inset: 0; border-radius: 14px; display: grid; place-items: center; backface-visibility: hidden; } .mm-t { background: repeating-linear-gradient(45deg, #fb923c 0 8px, #ea580c 8px 16px); box-shadow: inset 0 0 0 3px rgba(255,255,255,.25); } .mm-f { background: #fff7ed; transform: rotateY(180deg); font-size: clamp(26px, 8vw, 38px); } .mm-c.ok .mm-f { background: #dcfce7; }
+  @media (prefers-reduced-motion: reduce) { .mm-in { transition: none; } }
+  .sd-tab { display: grid; grid-template-columns: repeat(9, 1fr); width: min(100%, 420px); margin: 0 auto; border: 2px solid #94a3b8; border-radius: 10px; overflow: hidden; }
+  .sd-c { aspect-ratio: 1; border: 0; border-right: 1px solid rgba(148,163,184,.22); border-bottom: 1px solid rgba(148,163,184,.22); background: transparent; font: inherit; font-size: clamp(15px, 4.6vw, 21px); font-weight: 600; color: #7dd3fc; padding: 0; cursor: pointer; }
+  .sd-c.bd { border-right: 2px solid #94a3b8; } .sd-c.bb { border-bottom: 2px solid #94a3b8; } .sd-c.dado { color: #e2e8f0; font-weight: 800; } .sd-c.viz { background: rgba(148,163,184,.1); } .sd-c.igual { background: rgba(125,211,252,.2); } .sd-c.sel { background: rgba(250,204,21,.28); } .sd-c.erro { color: #fb7185 !important; background: rgba(251,113,133,.14); }
+  .sd-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: min(100%, 420px); margin: 0 auto; } .sd-pad button { border: 0; border-radius: 12px; padding: 8px 0 6px; background: rgba(148,163,184,.14); color: #e2e8f0; font: inherit; cursor: pointer; display: grid; place-items: center; } .sd-pad b { font-size: 20px; } .sd-pad small { font-size: 10px; color: #94a3b8; } .sd-pad button:disabled { opacity: .3; } .sd-pad svg.i { width: 20px; height: 20px; }
   @media (max-width: 899px) { .painel.jgx { padding-top: max(14px, env(safe-area-inset-top)) !important; } }
   .pz-fant { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; pointer-events: none; } .pz-fant .dm-p { width: 78%; height: 78%; }
   .xz-c, .dm-c { overflow: visible; } .xz-pz, .dm-p { will-change: transform; }
@@ -4056,7 +4080,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '133', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '134', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4681,8 +4705,9 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     if (c.t === 'estrelas') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="estrelas">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= num(v) ? 'on' : ''}" data-a="pickEstrela" data-campo="${id}" data-v="${n}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>${ajuda}</div>`;
     if (c.t === 'foco') { E.focoCampo = true; return `<input type="hidden" id="${id}" value="${esc(/^\d+% \d+%$/.test(v) ? v : '50% 50%')}">`; }
     if (c.t === 'capa') { E.capaCampo = id; E.capaTipo = c.busca || 'livro'; E.capaIc = c.ic || 'book'; }
-    if (c.t === 'capa' && c.ic === 'user') return `<div class="campo"><input type="hidden" id="${id}" value="${esc(v)}"><div class="pf-top"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem ini">${esc(inicialPerfil())}</span>`}</span>
-      <div class="pf-bts"><button type="button" class="lk" data-a="capaFoto">Mudar foto</button>${v ? '<button type="button" class="lk sub" data-a="capaTirar">Remover</button>' : ''}</div><small class="pf-mail">${esc(emailConta())}</small></div><input type="file" id="capaArq" accept="image/*" style="display:none"></div>`;
+    if (c.t === 'capa' && c.ic === 'user') return `<div class="campo"><input type="hidden" id="${id}" value="${esc(v)}"><div class="pf-top"><div class="pf-capa"></div><div class="pf-av"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem ini">${esc(inicialPerfil())}</span>`}</span><button type="button" class="pf-cam" data-a="capaFoto" aria-label="Mudar foto">${ic('camera')}</button></div>
+      <b class="pf-nome" id="pfNome">${esc(String(cfg('Nome', '')).trim() || 'Seu nome')}</b>${emailConta() ? `<span class="pf-mail">${ic('mail')}<span>${esc(emailConta())}</span></span>` : ''}
+      <div class="pf-bts"><button type="button" class="lk" data-a="capaFoto">${ic('camera')} Mudar foto</button>${v ? `<button type="button" class="lk sub" data-a="capaTirar">${ic('trash')} Remover</button>` : ''}</div></div><input type="file" id="capaArq" accept="image/*" style="display:none"></div>`;
     if (c.t === 'capa') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="capa-ed ${c.busca === 'lugar' ? 'foto-ed' : ''} ${c.ic === 'user' ? 'perfil-ed' : ''}"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem">${ic(c.ic || 'book')}</span>`}</span>
       <div class="bts"><button type="button" class="btns" data-a="capaFoto">${ic('camera')} Foto ou galeria</button><button type="button" class="btns" data-a="capaBuscar">${ic('search')} Procurar na internet</button>
         <button type="button" class="btns" data-a="capaLink">${ic('text')} Colar link</button>${v ? `<button type="button" class="btns" data-a="capaTirar">Remover</button>` : ''}</div></div>
@@ -7666,6 +7691,7 @@ const mesAno = k => `${maiuscula(MESES[+k.slice(5, 7) - 1])}<small>${k.slice(0, 
 const AVATARES = { 'Inicial do nome': '', 'Sol': ['sun', '#f59e0b', '#f97316'], 'Lua': ['moon', '#6366f1', '#312e81'], 'Estrela': ['star', '#eab308', '#ca8a04'], 'Coração': ['heart', '#ec4899', '#be185d'],
   'Livro': ['book', '#16a34a', '#15803d'], 'Café': ['apple', '#a16207', '#78350f'], 'Planta': ['drop', '#0d9488', '#115e59'], 'Foguete': ['trophy', '#8b5cf6', '#5b21b6'], 'Música': ['film', '#0ea5e9', '#0369a1'], 'Sorriso': ['smile', '#fb923c', '#ea580c'] };
 const emailConta = () => { try { const u = FB && FB.usuario(); return (u && u.email) || cfg('Email', '') || ''; } catch (e) { return cfg('Email', '') || ''; } };
+document.addEventListener('input', e => { if (e.target.id === 'f_Nome' && $('pfNome')) { const n = e.target.value.trim(); $('pfNome').textContent = n || 'Seu nome'; const i = document.querySelector('.pf-top .ini'); if (i) i.textContent = (n[0] || emailConta()[0] || 'V').toUpperCase(); } });
 const inicialPerfil = () => (String(cfg('Nome', '')).trim()[0] || emailConta()[0] || 'V').toUpperCase();
 function avatarHTML() {
   const foto = cfg('FotoPerfil', ''), nome = String(cfg('Nome', '')).trim(), a = AVATARES[cfg('Avatar', 'Inicial do nome')];
@@ -13606,9 +13632,92 @@ function telaJogos() {
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o computador, 3 níveis', `<i>♞</i>`)}
     ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Regras brasileiras, contra o computador', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
     ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
+    ${card('jogoVelha', 'jk-jv', 'Jogo da velha', 'RÁPIDO', r.velha ? `${r.velha.v} vitórias · ${r.velha.e} empates · ${r.velha.d} derrotas` : 'Contra o celular, 2 níveis', `<i class="jv-arte"><b>✕</b><b>◯</b><b>✕</b></i>`)}
+    ${card('jogoMemoria', 'jk-mm', 'Memória', 'CARTAS', r.memoria ? `Recorde: ${r.memoria} jogadas` : 'Ache os 8 pares', `<i class="mm-arte"><b>🌙</b><b></b><b>🌙</b></i>`)}
+    ${card('jogoSudoku', 'jk-sd', 'Sudoku', 'RACIOCÍNIO', ls.get(SD_LS) && !ls.get(SD_LS).fim ? 'Sudoku em andamento · continuar' : r.sudoku ? plural(r.sudoku, "sudoku completo", "sudokus completos") : '3 níveis, um novo a cada vez', `<i class="sd-arte">${[5, '', 3, '', 7, '', 9, 1, ''].map(n => `<b>${n}</b>`).join('')}</i>`)}
   </div><p class="nota jg-off">${ic('wifi')} Os jogos rodam no próprio aparelho: funcionam sem internet.</p>`;
 }
 const jgTopo = (titulo, dir = '') => `<span class="cp-top" style="display:none"></span><div class="jgx-h"><button class="jgx-b" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><b>${titulo}</b><span class="jgx-d">${dir}</span></div>`;
+// ---------- Jogo da velha ----------
+const JV_L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const jvGanha = b => { for (const [a, c, d] of JV_L) if (b[a] && b[a] === b[c] && b[a] === b[d]) return { q: b[a], l: [a, c, d] }; return b.every(Boolean) ? { q: '=' } : null; };
+function jvMinimax(b, vez, prof = 0) {
+  const g = jvGanha(b); if (g) return { s: g.q === 'O' ? 10 - prof : g.q === 'X' ? prof - 10 : 0 };
+  let melhor = { s: vez === 'O' ? -99 : 99 };
+  b.forEach((v, i) => { if (v) return; b[i] = vez; const r = jvMinimax(b, vez === 'O' ? 'X' : 'O', prof + 1); b[i] = ''; if (vez === 'O' ? r.s > melhor.s : r.s < melhor.s) melhor = { s: r.s, i }; });
+  return melhor;
+}
+function jogoVelha() { E.jv = Object.assign({ nivel: 'dificil', comeca: 'X' }, E.jv, { b: Array(9).fill(''), fim: null }); if (E.jv.comeca === 'O') jvVezCel(); desenharVelha(); }
+function jvVezCel() { const J = E.jv, livres = J.b.map((v, k) => v ? -1 : k).filter(k => k >= 0);
+  const k = J.nivel === 'facil' && Math.random() < .55 ? livres[Math.floor(Math.random() * livres.length)] : livres.length === 9 ? [0, 2, 4, 6, 8][Math.floor(Math.random() * 5)] : jvMinimax(J.b.slice(), 'O').i;
+  J.b[k] = 'O'; J.fim = jvGanha(J.b); }
+function desenharVelha() {
+  const J = E.jv, r = jgRec().velha || {}, g = J.fim;
+  abrirVeu(`${jgTopo('Jogo da velha')}<div class="jvx">
+    <div class="jg-pl"><span>Você <b class="jv-x">✕</b></span><span><b>${r.v || 0}</b> V · <b>${r.e || 0}</b> E · <b>${r.d || 0}</b> D</span><span><b class="jv-o">◯</b> Celular</span></div>
+    <div class="jv-tab">${J.b.map((v, i) => `<button class="jv-c ${v === 'X' ? 'x' : v === 'O' ? 'o' : ''} ${g && g.l && g.l.includes(i) ? 'win' : ''}" data-a="jvJoga" data-i="${i}" ${v || g ? 'disabled' : ''} aria-label="Casa ${i + 1}${v === 'X' ? ', sua' : v === 'O' ? ', do celular' : ''}">${v === 'X' ? '✕' : v === 'O' ? '◯' : ''}</button>`).join('')}</div>
+    <p class="jg-msg">${g ? (g.q === 'X' ? 'Você venceu! 🎉' : g.q === 'O' ? 'O celular venceu' : 'Deu velha: empate') : 'Sua vez'}</p>
+    <div class="jg-op">${[['facil', 'Fácil'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${J.nivel === k ? 'on' : ''}" data-a="jvNivel" data-v="${k}">${n}</button>`).join('')}<button class="jg-nova" data-a="jogoVelha">Nova partida</button></div></div>`, 'medio jgx');
+}
+function jvJoga(i) { const J = E.jv; if (!J || J.fim || J.b[i]) return; J.b[i] = 'X'; vibrar(8); J.fim = jvGanha(J.b);
+  if (!J.fim) jvVezCel();
+  if (J.fim) { const r = Object.assign({ v: 0, e: 0, d: 0 }, jgRec().velha); r[J.fim.q === 'X' ? 'v' : J.fim.q === 'O' ? 'd' : 'e']++; jgSalvar('velha', r); J.comeca = J.comeca === 'X' ? 'O' : 'X'; }
+  desenharVelha(); }
+
+// ---------- Memória ----------
+const MM_EM = ['🍎', '🌙', '⭐', '🎵', '🌵', '🐢', '🚀', '🍩', '⚽', '🌈', '🦋', '🍉', '🎈', '🐙'];
+function jogoMemoria() {
+  const ems = MM_EM.slice().sort(() => Math.random() - .5).slice(0, 8), c = ems.concat(ems).sort(() => Math.random() - .5);
+  E.mm = { c, ab: [], ok: [], jog: 0, trava: false };
+  abrirVeu(`${jgTopo('Memória', '<span id="mmJog">0 jogadas</span>')}<div class="mmx">
+    <div class="jg-pl"><span>Pares <b id="mmPar">0/8</b></span><span>Recorde <b>${jgRec().memoria ? jgRec().memoria + ' jogadas' : '—'}</b></span></div>
+    <div class="mm-tab" id="mmTab">${c.map((e, i) => `<button class="mm-c" data-a="mmVira" data-i="${i}" aria-label="Carta ${i + 1}"><span class="mm-in"><span class="mm-t"></span><span class="mm-f">${e}</span></span></button>`).join('')}</div>
+    <p class="jg-msg" id="mmMsg">Vire duas cartas iguais</p>
+    <div class="jg-op"><button class="jg-nova" data-a="jogoMemoria">Embaralhar de novo</button></div></div>`, 'medio jgx');
+}
+function mmPinta() { const M = E.mm, t = $('mmTab'); if (!t) return;
+  [...t.children].forEach((b, i) => { b.classList.toggle('vira', M.ab.includes(i) || M.ok.includes(i)); b.classList.toggle('ok', M.ok.includes(i)); });
+  $('mmJog').textContent = plural(M.jog, 'jogada', 'jogadas'); $('mmPar').textContent = M.ok.length / 2 + '/8';
+  if (M.ok.length === M.c.length) $('mmMsg').textContent = `Achou tudo em ${M.jog} jogadas! 🎉`; }
+function mmVira(i) { const M = E.mm; if (!M || M.trava || M.ab.includes(i) || M.ok.includes(i)) return; M.ab.push(i); vibrar(6);
+  if (M.ab.length === 2) { M.jog++; const [a, b] = M.ab;
+    if (M.c[a] === M.c[b]) { M.ok.push(a, b); M.ab = []; if (M.ok.length === M.c.length) { const r = jgRec().memoria; if (!r || M.jog < r) jgSalvar('memoria', M.jog); } }
+    else { M.trava = true; setTimeout(() => { M.ab = []; M.trava = false; mmPinta(); }, 850); } }
+  mmPinta(); }
+
+// ---------- Sudoku ----------
+const SD_LS = 'mdd_sudoku';
+const sdOk = (g, i, n) => { const r = Math.floor(i / 9), c = i % 9, br = r - r % 3, bc = c - c % 3;
+  for (let k = 0; k < 9; k++) { const a = r * 9 + k, b = k * 9 + c, q = (br + Math.floor(k / 3)) * 9 + bc + k % 3; if ((a !== i && g[a] === n) || (b !== i && g[b] === n) || (q !== i && g[q] === n)) return false; } return true; };
+function sdGera() { const g = Array(81).fill(0);
+  const enche = i => { if (i === 81) return true; for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - .5)) if (sdOk(g, i, n)) { g[i] = n; if (enche(i + 1)) return true; g[i] = 0; } return false; };
+  enche(0); return g; }
+function jogoSudoku() { const s = ls.get(SD_LS); if (s && !s.fim) { E.sd = s; return desenharSudoku(); } sdEscolha(); }
+function sdEscolha() {
+  abrirVeu(`${jgTopo('Sudoku')}<div class="xz-novo"><div class="xz-rei" style="font-family:inherit;font-weight:800">9</div><h3>Novo sudoku</h3>
+    <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', '40 números prontos'], ['medio', 'Médio', '32 números prontos'], ['dificil', 'Difícil', '26 números prontos']].map(([k, n, d]) => `<button data-a="sdNovo" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`, 'medio jgx');
+}
+function sdNovo(nivel) { const sol = sdGera(), dados = { facil: 40, medio: 32, dificil: 26 }[nivel] || 32, ordem = [...Array(81).keys()].sort(() => Math.random() - .5).slice(0, dados);
+  const v = Array(81).fill(0); ordem.forEach(i => v[i] = sol[i]);
+  E.sd = { v, dado: v.map(Boolean), sel: -1, nivel, fim: false }; ls.set(SD_LS, E.sd); desenharSudoku(); }
+function desenharSudoku() {
+  const S = E.sd, sel = S.sel, sv = sel >= 0 ? S.v[sel] : 0, rs = Math.floor(sel / 9), cs = sel % 9;
+  const faltam = n => 9 - S.v.filter(x => x === n).length;
+  abrirVeu(`${jgTopo('Sudoku', `<span>${{ facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' }[S.nivel]}</span>`)}<div class="sdx">
+    <div class="sd-tab">${S.v.map((n, i) => { const r = Math.floor(i / 9), c = i % 9, viz = sel >= 0 && (r === rs || c === cs || (Math.floor(r / 3) === Math.floor(rs / 3) && Math.floor(c / 3) === Math.floor(cs / 3)));
+      return `<button class="sd-c ${S.dado[i] ? 'dado' : ''} ${i === sel ? 'sel' : viz ? 'viz' : ''} ${n && sv && n === sv && i !== sel ? 'igual' : ''} ${n && !sdOk(S.v, i, n) ? 'erro' : ''} ${c % 3 === 2 && c < 8 ? 'bd' : ''} ${r % 3 === 2 && r < 8 ? 'bb' : ''}" data-a="sdSel" data-i="${i}" aria-label="Linha ${r + 1}, coluna ${c + 1}${n ? ', ' + n : ', vazia'}">${n || ''}</button>`; }).join('')}</div>
+    <p class="jg-msg">${S.fim ? 'Sudoku completo! 🎉' : sel < 0 ? 'Toque numa casa vazia' : S.dado[sel] ? 'Esse número já veio pronto' : 'Escolha o número'}</p>
+    <div class="sd-pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-a="sdNum" data-v="${n}" ${faltam(n) <= 0 || S.fim ? 'disabled' : ''}><b>${n}</b><small>${Math.max(0, faltam(n))}</small></button>`).join('')}<button data-a="sdNum" data-v="0" aria-label="Apagar" ${S.fim ? 'disabled' : ''}>${ic('x')}</button></div>
+    <div class="jg-op"><button class="jg-nova" data-a="sdEscolha">${S.fim ? 'Jogar outro' : 'Novo sudoku'}</button></div></div>`, 'medio jgx');
+}
+function sdNum(n) { const S = E.sd; if (!S || S.fim || S.sel < 0 || S.dado[S.sel]) return; S.v[S.sel] = n; vibrar(6);
+  if (S.v.every((x, i) => x && sdOk(S.v, i, x))) { S.fim = true; jgSalvar('sudoku', (jgRec().sudoku || 0) + 1); }
+  ls.set(SD_LS, S); desenharSudoku(); }
+Object.assign(ACOES, {
+  jogoVelha: () => jogoVelha(), jvJoga: ({ i }) => jvJoga(+i), jvNivel: ({ v }) => { E.jv.nivel = v; jogoVelha(); },
+  jogoMemoria: () => jogoMemoria(), mmVira: ({ i }) => mmVira(+i),
+  jogoSudoku: () => jogoSudoku(), sdEscolha: () => sdEscolha(), sdNovo: ({ v }) => sdNovo(v), sdSel: ({ i }) => { E.sd.sel = +i; desenharSudoku(); }, sdNum: ({ v }) => sdNum(+v),
+});
 // ---------- Xadrez ----------
 function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
 function novoXadrezEscolha() {
