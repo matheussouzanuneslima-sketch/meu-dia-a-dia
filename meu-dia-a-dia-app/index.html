@@ -2731,6 +2731,11 @@
   /* v62 · perfil mais bonito: foto grande no centro, botões discretos embaixo */
   .ceu-op .ceu-pv { display: block; width: 64px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #8ec5ff, #cfe8ff 55%, #fff3dc); position: relative; overflow: hidden; }
   .ceu-op .ceu-pv.off { background: repeating-linear-gradient(135deg, var(--soft) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px var(--line); } .ceu-op .ceu-pv.sol { background: linear-gradient(135deg, #ffc861, #ffe3a1 55%, #a9dcff); } .ceu-op .ceu-pv.sol u { position: absolute; right: 10px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 10px #fde68a; }
+  .pf-painel .pf-nc { display: none !important; }
+  .pf-painel:not(.pf-edita) .pf-bts, .pf-painel:not(.pf-edita) .pf-cam, .pf-painel:not(.pf-edita) .acoes .btn.pri { display: none !important; }
+  .pf-painel .x-veu.on { background: var(--pri) !important; color: #fff !important; }
+  .pf-painel.pf-edita .pf-nome { outline: none; padding: 2px 12px; border-radius: 10px; min-width: 120px; box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--pri) 60%, transparent); background: color-mix(in srgb, var(--pri) 6%, transparent); cursor: text; }
+  .pf-painel.pf-edita .pf-nome:empty::before { content: 'Seu nome'; color: var(--sub); }
   .pf-top { color: var(--tx); position: relative; display: grid; justify-items: center; gap: 6px; padding: 0 0 6px; margin-bottom: 4px; }
   .pf-capa { position: absolute; left: 0; right: 0; top: 0; height: 74px; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--pri) 55%, #fff) 0%, transparent 60%), radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--acc2, var(--pri)) 80%, #fff) 0%, transparent 65%), color-mix(in srgb, var(--pri) 22%, var(--card)); z-index: 0; }
   .pf-av { position: relative; z-index: 1; margin-top: 26px; padding: 4px; border-radius: 50%; background: conic-gradient(from 210deg, var(--pri), #f59e0b, #ec4899, var(--pri)); box-shadow: 0 14px 28px -14px rgba(0,0,0,.45); }
@@ -2740,7 +2745,7 @@
   .pf-cam { position: absolute; right: 0; bottom: 2px; width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--card); background: var(--pri); color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; } .pf-cam svg.i { width: 15px; height: 15px; }
   .pf-nome { color: var(--tx); position: relative; z-index: 1; margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.3px; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
   .pf-mail { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: var(--sub); font-size: 12.5px; font-weight: 600; } .pf-mail svg.i { width: 14px; height: 14px; flex: none; } .pf-mail span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pf-bts { display: flex; gap: 8px; margin-top: 6px; } .pf-top .pf-bts .lk { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--pri) 12%, var(--card)); color: var(--pri) !important; } .pf-top .pf-bts .lk.sub { background: var(--soft); color: var(--sub) !important; } .pf-bts svg.i { width: 15px; height: 15px; }
+  .pf-bts { display: flex; gap: 8px; margin-top: 6px; } .pf-top .pf-bts .lk { flex: 1 1 0; min-width: 128px; height: 38px; justify-content: center; line-height: 1; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--pri) 12%, var(--card)); color: var(--pri) !important; } .pf-top .pf-bts .lk.sub { background: var(--soft); color: var(--sub) !important; } .pf-bts svg.i { width: 15px; height: 15px; }
   .capa-ed.perfil-ed { flex-direction: column !important; align-items: center !important; gap: 12px !important; padding: 6px 0 4px; }
   .perfil-ed #capaPrev > * { width: 108px !important; height: 108px !important; border-radius: 50% !important; object-fit: cover; box-shadow: 0 0 0 4px var(--card), 0 0 0 6px color-mix(in srgb, var(--pri) 55%, transparent), 0 14px 28px -12px rgba(0,0,0,.4); }
   .perfil-ed #capaPrev .sem { display: grid; place-items: center; background: var(--soft); color: var(--sub); } .perfil-ed #capaPrev .sem svg.i { width: 40px; height: 40px; }
@@ -4083,7 +4088,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '135', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '136', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7694,7 +7699,19 @@ const mesAno = k => `${maiuscula(MESES[+k.slice(5, 7) - 1])}<small>${k.slice(0, 
 const AVATARES = { 'Inicial do nome': '', 'Sol': ['sun', '#f59e0b', '#f97316'], 'Lua': ['moon', '#6366f1', '#312e81'], 'Estrela': ['star', '#eab308', '#ca8a04'], 'Coração': ['heart', '#ec4899', '#be185d'],
   'Livro': ['book', '#16a34a', '#15803d'], 'Café': ['apple', '#a16207', '#78350f'], 'Planta': ['drop', '#0d9488', '#115e59'], 'Foguete': ['trophy', '#8b5cf6', '#5b21b6'], 'Música': ['film', '#0ea5e9', '#0369a1'], 'Sorriso': ['smile', '#fb923c', '#ea580c'] };
 const emailConta = () => { try { const u = FB && FB.usuario(); return (u && u.email) || cfg('Email', '') || ''; } catch (e) { return cfg('Email', '') || ''; } };
-document.addEventListener('input', e => { if (e.target.id === 'f_Nome' && $('pfNome')) { const n = e.target.value.trim(); $('pfNome').textContent = n || 'Seu nome'; const i = document.querySelector('.pf-top .ini'); if (i) i.textContent = (n[0] || emailConta()[0] || 'V').toUpperCase(); } });
+document.addEventListener('input', e => { if (e.target.id === 'f_Nome' && $('pfNome')) { const n = e.target.value.trim(); if (document.activeElement !== $('pfNome')) $('pfNome').textContent = n || 'Seu nome'; const i = document.querySelector('.pf-top .ini'); if (i) i.textContent = (n[0] || emailConta()[0] || 'V').toUpperCase(); } });
+function perfilModo(edita) {
+  const pn = document.querySelector('#veu .painel'), nm = $('pfNome'), inp = $('f_Nome'); if (!pn || !nm || !inp) return;
+  pn.classList.add('pf-painel'); pn.classList.toggle('pf-edita', edita); inp.closest('.campo').classList.add('pf-nc');
+  const x = pn.querySelector('.x-veu'); if (x) { x.dataset.a = 'pfEditar'; x.innerHTML = ic(edita ? 'check' : 'pen'); x.setAttribute('aria-label', edita ? 'Terminar de editar' : 'Editar perfil'); x.classList.toggle('on', edita); }
+  const c = pn.querySelector('.acoes [data-a="fechar"]'); if (c) c.textContent = edita ? 'Cancelar' : 'Fechar';
+  nm.contentEditable = edita ? 'plaintext-only' : 'false'; if (nm.contentEditable !== 'plaintext-only' && edita) nm.contentEditable = 'true';
+  if (edita) { if (!inp.value.trim()) nm.textContent = ''; nm.focus(); const rg = document.createRange(); rg.selectNodeContents(nm); rg.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); }
+  else if (!nm.textContent.trim()) nm.textContent = 'Seu nome';
+  if (!nm.dataset.liga) { nm.dataset.liga = 1;
+    nm.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nm.blur(); } });
+    nm.addEventListener('input', () => { inp.value = nm.textContent.replace(/\s+/g, ' ').trim(); inp.dispatchEvent(new Event('input', { bubbles: true })); E.sujo = true; }); }
+}
 const inicialPerfil = () => (String(cfg('Nome', '')).trim()[0] || emailConta()[0] || 'V').toUpperCase();
 function avatarHTML() {
   const foto = cfg('FotoPerfil', ''), nome = String(cfg('Nome', '')).trim(), a = AVATARES[cfg('Avatar', 'Inicial do nome')];
@@ -7817,13 +7834,13 @@ function salvarConfig(pares, msg) {
 function abrirConfig(grupo) {
   const simNao = v => v ? 'sim' : 'não';
   if (grupo === 'aparencia' && !$('fontes-todas')) { const l = document.createElement('link'); l.id = 'fontes-todas'; l.rel = 'stylesheet'; l.href = urlFonte(Object.values(FONTES).filter(f => f !== 'Urbanist')); document.head.appendChild(l); }
-  if (grupo === 'perfil') abrirForm({
+  if (grupo === 'perfil') { abrirForm({
     titulo: 'Você',
     campos: [{ k: 'FotoPerfil', l: '', t: 'capa', ic: 'user' }, { k: 'Nome', l: 'Nome' },
     ].concat(modoFirebase() ? [] : [{ k: 'Email', l: 'E-mail para avisos', ph: 'Vazio = e-mail da conta Google' }]),
     valores: { Nome: cfg('Nome', ''), FotoPerfil: cfg('FotoPerfil', ''), Email: cfg('Email', '') },
     salvar: o => { fecharVeu(); o.Avatar = 'Inicial do nome'; salvarConfig(o, 'Perfil salvo ✓'); E.auto = null; },
-  });
+  }); perfilModo(false); }
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
     campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS), prev: o => { const t = TEMAS_PRONTOS[o];
@@ -9142,7 +9159,7 @@ const ACOES = {
   xzPromo: ({ v }) => { const X = E.xz, m = X.promo && X.promo.find(p => p.promo === v); X.promo = null; if (!m) return desenharXadrez(); xzRegistrar(m); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, X.tAnim + 250); },
   xzDesfazer: () => { const X = E.xz; if (!X || !X.hist.length) return; let h; do { h = X.hist.pop(); } while (X.hist.length && h.st.vez !== X.eu); Object.assign(X, { st: h.st, lances: h.lances, caps: h.caps, ult: h.ult, sel: -1, fim: '', promo: null }); salvarXz(); desenharXadrez(); },
   xzDesistir: () => { if (!E.xzConf) { E.xzConf = 1; setTimeout(() => { E.xzConf = 0; }, 2500); return toast('Toque de novo em Desistir para confirmar.'); } const X = E.xz; X.fim = X.eu === 'w' ? 'pretas' : 'brancas'; xzTerminou(); salvarXz(); desenharXadrez(); },
-  menuDono: () => abrirMenuDono(), painelDono: () => abrirPainelDono(), donoFuncoes: () => abrirFuncoesDono(), donoFuncao: ({ k }) => trocarFuncao(k), donoModerar: () => abrirModerar(), donoOcultar: ({ id }) => ocultarPerfil(id), privacidade: () => abrirPrivacidade(),
+  menuDono: () => abrirMenuDono(), pfEditar: () => document.querySelector('#veu .painel.pf-edita') ? ACOES.formSalvar({}) : perfilModo(true), painelDono: () => abrirPainelDono(), donoFuncoes: () => abrirFuncoesDono(), donoFuncao: ({ k }) => trocarFuncao(k), donoModerar: () => abrirModerar(), donoOcultar: ({ id }) => ocultarPerfil(id), privacidade: () => abrirPrivacidade(),
   chAbrir: ({ id }) => abrirChat(id), chNova: () => abrirNovaConversa(), chAchar: () => acharCodigo(), chMeuCodigo: () => abrirMeuCodigo(),
   chCopiar: ({ v }) => { try { navigator.clipboard.writeText(v); toast('Código copiado ✓'); } catch (e) { toast(v); } },
   chFiltro: ({ v }) => { E.chFiltro = v; render(); }, chGrupo: () => abrirNovoGrupo(), grpSel: ({ v }) => { E.grpSel[v] = !E.grpSel[v]; $('veu').querySelector(`[data-a="grpSel"][data-v="${CSS.escape(v)}"]`).classList.toggle('on', !!E.grpSel[v]); }, grpCriar: () => criarGrupo(),
