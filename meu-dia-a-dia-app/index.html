@@ -1791,6 +1791,10 @@
   .gx-luz:nth-child(1) { left: 6%; } .gx-luz:nth-child(2) { left: 14%; } .gx-luz:nth-child(3) { left: 22%; } .gx-luz:nth-child(4) { left: 30%; } .gx-luz:nth-child(5) { left: 38%; } .gx-luz:nth-child(6) { left: 46%; } .gx-luz:nth-child(7) { left: 54%; } .gx-luz:nth-child(8) { left: 62%; }
   .gx-luz:nth-child(9) { left: 70%; } .gx-luz:nth-child(10) { left: 78%; } .gx-luz:nth-child(11) { left: 86%; } .gx-luz:nth-child(12) { left: 94%; } .gx-luz:nth-child(13) { left: 10%; } .gx-luz:nth-child(14) { left: 50%; } .gx-luz:nth-child(15) { left: 74%; } .gx-luz:nth-child(16) { left: 34%; }
   /* abertura */
+  #capa { animation: none; z-index: 9995; } #capa.sai { animation: gxCortina .8s cubic-bezier(.7,0,.2,1) forwards; }
+  #capa.capa-esc .gx-nome { color: #fff; } #capa.capa-esc .gx-ola { color: rgba(255,255,255,.75); } #capa.capa-esc .gx-logo { background: rgba(255,255,255,.14); }
+  #capa.capa-rapida *, #capa.capa-rapida .gx-ck path { animation: none !important; } #capa.capa-rapida .gx-ck path { stroke-dashoffset: 0; } #capa.capa-rapida .gx-sol { opacity: .9; }
+  @media (prefers-reduced-motion: reduce) { #capa *, #capa .gx-ck path { animation: none !important; } #capa .gx-ck path { stroke-dashoffset: 0; } }
   .gx-ab { background: linear-gradient(180deg, var(--ceu1, #8ec5ff), var(--ceu2, #cfe8ff) 55%, var(--ceu3, #fff3dc)); }
   .gx-ab.sai { animation: gxCortina .8s cubic-bezier(.7,0,.2,1) forwards; }
   .gx-sol { position: absolute; left: 50%; top: 56%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; filter: blur(14px); background: radial-gradient(circle, #fffae6 0%, rgba(255,226,160,.7) 40%, rgba(255,210,140,0) 70%); animation: gxSolSobe 2.2s cubic-bezier(.16,1,.3,1) both; }
@@ -3885,6 +3889,18 @@
 </style>
 </head>
 <body>
+<div id="capa" class="gx gx-ab" aria-hidden="true"><div class="gx-sol"></div><div class="gx-centro"><div class="gx-logo" id="capaLogo"><svg class="gx-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="gx-nome"><span style="animation-delay:1.10s">M</span><span style="animation-delay:1.16s">e</span><span style="animation-delay:1.22s">u</span><span style="animation-delay:1.28s"> </span><span style="animation-delay:1.34s">D</span><span style="animation-delay:1.40s">i</span><span style="animation-delay:1.46s">a</span></div><div class="gx-ola" id="capaOla"></div></div></div>
+<script>(function () { try {
+  var h = new Date().getHours(), c = h < 5 ? ['#0b1026', '#1b2350', '#3a3f7a', 'Boa madrugada'] : h < 7 ? ['#ffb199', '#ffd3b5', '#c8b6ff', 'Bom dia'] : h < 12 ? ['#8ec5ff', '#cfe8ff', '#fff3dc', 'Bom dia'] : h < 17 ? ['#ffc861', '#ffe3a1', '#a9dcff', 'Boa tarde'] : h < 19 ? ['#ff7a45', '#e0467c', '#6b3fa0', 'Boa tarde'] : ['#2a1b4d', '#1d2a5c', '#0f1733', 'Boa noite'];
+  var el = document.getElementById('capa'), st = el.style; st.setProperty('--ceu1', c[0]); st.setProperty('--ceu2', c[1]); st.setProperty('--ceu3', c[2]);
+  if (h < 5 || h >= 17) el.classList.add('capa-esc');
+  var d = {}; try { d = JSON.parse(localStorage.getItem('mdd_capa')) || {}; } catch (e) {}
+  if (d.lg) document.getElementById('capaLogo').innerHTML = d.lg;
+  document.getElementById('capaOla').textContent = c[3] + (d.n ? ', ' + d.n : '');
+  var ult = +localStorage.getItem('mdd_g_abertura') || 0;
+  if (Date.now() - ult < 3 * 3600e3) el.classList.add('capa-rapida'); else localStorage.setItem('mdd_g_abertura', Date.now());
+  window.CAPA_INI = Date.now();
+} catch (e) {} })();</script>
 <div class="app">
   <aside class="side" id="side"></aside>
   <main class="main" id="main"><div class="esq"><i></i><i></i><i></i><i></i></div></main>
@@ -4088,7 +4104,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '136', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '137', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8693,8 +8709,18 @@ const grandesLigadas = () => !semMovimento();
 const FILA_G = []; let gAtiva = false;
 const ICK = '<svg class="gx-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 /** Mostra uma animação grande (fila: uma de cada vez). Retorna false se estiverem desligadas. */
+function tirarCapa(forca) {
+  const c = $('capa'); if (!c || c.dataset.saindo) return;
+  if (!forca && document.querySelector('#main .esq')) return;
+  const min = c.classList.contains('capa-rapida') ? 450 : 2700, falta = Math.max(0, min - (Date.now() - (window.CAPA_INI || 0)));
+  c.dataset.saindo = 1;
+  try { const n = String(cfg('Nome', '')).trim().split(/\s+/)[0]; ls.set('mdd_capa', { n, lg: logoIc() === 'check' ? '' : ic(logoIc(), 'gx-lg') }); } catch (e) {}
+  setTimeout(() => { c.classList.add('sai'); setTimeout(() => c.remove(), 820); }, falta);
+}
+setTimeout(() => tirarCapa(true), 8000);
 function grande(tipo, dados) {
   if (!grandesLigadas() || !GRANDES[tipo]) return false;
+  if ($('capa')) { setTimeout(() => grande(tipo, dados), 600); return true; }
   FILA_G.push([tipo, dados]); if (!gAtiva) proximaGrande(); return true;
 }
 function proximaGrande() {
@@ -8805,8 +8831,6 @@ function grandesDoHoje() {
   if (E.tela !== 'inicio' || !grandesLigadas() || document.querySelector('#main .esq') || E.grandesHoje) return;
   E.grandesHoje = true;
   const hoje = hojeIso(), uma = (chave, f) => { try { if (localStorage.getItem('mdd_g_' + chave)) return; localStorage.setItem('mdd_g_' + chave, '1'); } catch (e) {} f(); };
-  let ult = 0; try { ult = +localStorage.getItem('mdd_g_abertura') || 0; } catch (e) {}
-  if (Date.now() - ult > 3 * 3600e3) { try { localStorage.setItem('mdd_g_abertura', Date.now()); } catch (e) {} const n = String(cfg('Nome', '')).trim().split(/\s+/)[0]; grande('abertura', FASES_CEU[faseDoCeu()].ola + (n ? ', ' + n : '')); }
   if (hoje.slice(8) <= '03' && T('Lancamentos').length) uma('mes_' + hoje.slice(0, 7), () => grande('novoMes', hoje.slice(0, 7)));
   T('Datas').filter(x => proximaOcorrencia(x.Data) === hoje).slice(0, 2).forEach(x => uma('aniv_' + hoje + x.ID, () => grande('aniversario', Object.assign({ idade: idadeEm(x, hoje) }, x))));
   const dw = paraDate(hoje).getDay();
@@ -8906,6 +8930,7 @@ function render() {
   if (!render.chatOk && modoFirebase() && meuUid() && funcao('conversas')) { render.chatOk = true; setTimeout(() => { ligarConversas(); const q = new URLSearchParams(location.search).get('chat'); if (q) { history.replaceState(history.state, '', location.pathname); setTimeout(() => abrirChatDe(q), 1500); } }, 2500); }
   if (!render.migrouFerias && E.codigos && E.codigos.length && T('Config').length) { render.migrouFerias = true; setTimeout(migrarFeriasCLT, 2000); }
   document.body.dataset.tela = E.tela;
+  setTimeout(tirarCapa, 0);
   setTimeout(limitarAnimacoes, 300);
   setTimeout(lembrarOnde, 0);
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
