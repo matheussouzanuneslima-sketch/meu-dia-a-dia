@@ -4104,7 +4104,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '138', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '139', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8656,7 +8656,7 @@ function animarEntrada() {
   if (semMovimento()) return;
   const m = $('main'), todas = [...m.querySelectorAll(PECAS_ENTRADA)];
   const topo = todas.filter(el => !todas.some(o => o !== el && o.contains(el))).filter(el => el.getBoundingClientRect().top < innerHeight + 200).slice(0, 18);
-  topo.forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 12) * 38 + 'ms'); el.classList.add('ent'); el.addEventListener('animationend', () => el.classList.remove('ent'), { once: true }); });
+  topo.forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 12) * 38 + 'ms'); el.classList.add('ent'); el.addEventListener('animationend', () => { el.classList.remove('ent'); semReprise(el, false); }, { once: true }); });
   m.querySelectorAll('.faixa b, .kpi .v, .nums b, .anel span, .saldo .big, .lin b, .saldo2 .v, .metas-topo .v').forEach(contar);
 }
 /** Número que sobe contando até o valor (mantém R$, vírgula, % e "x/y"). */
@@ -8838,10 +8838,12 @@ function grandesDoHoje() {
   const fer = feriasPlanejadas()[hoje];
   if (fer && fer.Inicio === hoje) uma('fer_' + hoje, () => grande('ferias', { dias: num(fer.Dias) }));
 }
+/** Ao religar as animações de uma tela que já apareceu, elas não podem tocar de novo: pulam direto para o fim (as que repetem para sempre seguem normais). */
+function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(a => { const t = a.effect && a.effect.getTiming(); if (t && t.iterations !== Infinity && a.playState !== 'finished') a.finish(); }); } catch (e) {} }
 function trocaDeTela() {
   if (semMovimento()) return;
   const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth; m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
-  clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => m.classList.remove('chegou'), 1800);
+  clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => { m.classList.remove('chegou'); semReprise(m, true); }, 1800);
   
 }
 
