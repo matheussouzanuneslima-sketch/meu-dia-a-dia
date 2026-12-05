@@ -4193,6 +4193,7 @@
   .ch-r .r > span { display: flex; align-items: center; gap: 6px; min-height: 18px; } .ch-pin svg { width: 14px; height: 14px; color: var(--mut); } .ch-r .r i.ch-n { width: 12px; height: 12px; border-radius: 50%; background: var(--pri); }
   .ch-r .r i.ch-pin { width: auto; height: auto; background: none; } .ch-dg { font-style: normal; color: #16a34a !important; font-weight: 700; } .ch-on { font-style: normal; color: #16a34a; font-weight: 700; }
   .ck { font-weight: 800; color: var(--mut); letter-spacing: -3px; margin-right: 3px; font-size: 11px; } .ck.lido { color: #38bdf8; }
+  .ch-r .t small .ck { display: inline; font-size: 11px; letter-spacing: -3px; margin-right: 5px; } .ch-r .t small { max-width: 100%; } .ch-r .r { flex: none; } .ch-l2 { grid-template-columns: minmax(0, 1fr); } .ch-l2 > .ch-r { min-width: 0; }
   .ch-nada { text-align: center; color: var(--mut); padding: 30px 10px; } .ch-dica { text-align: center; margin-top: 10px; font-size: 12px; }
   .ch-h { gap: 8px; background: color-mix(in srgb, var(--card) 82%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
   .ch-hn { flex: 1; min-width: 0; } .ch-hn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ch-hn small { display: block; font-size: 12.5px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4486,7 +4487,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '148', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '149', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
