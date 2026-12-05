@@ -1453,6 +1453,18 @@
   @media (prefers-reduced-motion: reduce) { .tec-num i, .tec-num u::before, .tec button.bateu { animation: none; } }
   /* v31 · Céu com sol e lua (opção) */
   .ceu .raio, .ceu .nuvem, .ceu .astro { display: none; }
+  .natal-ceu { position: absolute; inset: 0; pointer-events: none; z-index: 1; } .ceu:not(.natal) .natal-ceu { display: none; }
+  .ceu.natal .est { background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.8); }
+  .ceu.natal.ilustrado .astro { background: radial-gradient(circle at 36% 34%, #fffdf2, #fdf3c7 58%, #f3dc92); box-shadow: 0 0 60px 18px rgba(253,236,170,.35), 0 0 120px 40px rgba(120,160,255,.18); }
+  .nc-neve i { position: absolute; top: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .9; box-shadow: 0 0 6px rgba(255,255,255,.7); animation: ncCai var(--t) linear var(--d) infinite; }
+  @keyframes ncCai { from { transform: translate(0, -10px); } 50% { transform: translate(var(--x), 190px); } to { transform: translate(0, 400px); opacity: .2; } }
+  .nc-treno { position: absolute; left: 0; top: 40px; width: 190px; color: #fff3cf; filter: drop-shadow(0 0 6px rgba(255,235,180,.9)) drop-shadow(0 0 14px rgba(255,220,140,.45)); opacity: 0; animation: ncTreno 24s cubic-bezier(.45,.1,.55,.9) 3s infinite; }
+  .nc-treno svg { width: 100%; display: block; overflow: visible; } .nc-nariz { fill: #ff4d4d; filter: drop-shadow(0 0 4px #ff3b3b); animation: ncNariz 1s ease-in-out infinite alternate; }
+  .nc-treno::before { content: ''; position: absolute; right: 100%; top: 44%; width: 180px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,240,200,.7)); filter: blur(1px); }
+  .nc-treno::after { content: '✦ · ✧ · ✦'; position: absolute; right: calc(100% + 12px); top: 52%; font-size: 10px; letter-spacing: 6px; color: #fff6d6; white-space: nowrap; opacity: .85; }
+  @keyframes ncTreno { 0% { transform: translate(-260px, 70px) rotate(-6deg); opacity: 0; } 2% { opacity: 1; } 18% { transform: translate(calc(50vw - 95px), 0) rotate(-2deg); } 36% { transform: translate(calc(100vw + 60px), -40px) rotate(-8deg); opacity: 1; } 37%, 100% { transform: translate(calc(100vw + 60px), -40px); opacity: 0; } }
+  @keyframes ncNariz { to { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .nc-neve, .nc-treno { display: none; } }
   .ceu.ilustrado .luz { display: none; }
   .ceu.ilustrado .raio, .ceu.ilustrado .nuvem, .ceu.ilustrado .astro { display: block; }
   .ceu.ilustrado .astro { position: absolute; border-radius: 50%; width: 82px; height: 82px; left: 58%; top: 20px; transition: left 2.2s, top 2.2s, background 2.2s, opacity 1.5s;
@@ -2224,6 +2236,7 @@
   .fm-cont .tx { position: absolute; left: 14px; right: 64px; bottom: 12px; } .fm-cont small { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; opacity: .85; } .fm-cont b { display: block; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fm-row { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)) !important; overflow: visible !important; scroll-snap-type: none !important; margin: 0 !important; padding: 2px 0 8px !important; }
   .fm-row > * { width: auto !important; min-width: 0 !important; max-width: none !important; flex: none !important; }
+
   @media (max-width: 600px) { .fm-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } .fm-cont { aspect-ratio: 4 / 3 !important; } .fm-cont b { font-size: 14px; } .fm-cont small { font-size: 9.5px; } }
   .fm-it b, .fm-it small { display: block; text-align: center; } .fm-it b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.25; overflow-wrap: break-word; }
   .fm-cont .tx { left: 12px !important; right: 12px !important; text-align: center; } .fm-cont b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 16px; line-height: 1.2; overflow-wrap: break-word; }
@@ -2911,7 +2924,7 @@
   .aj-atal i { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: color-mix(in srgb, var(--pri) 14%, var(--card)); color: var(--pri); }
   .cfg.cfg2 { display: flex; align-items: center; gap: 12px; } .cfg-ic { width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 15%, var(--card)); color: var(--c); } .cfg-ic svg.i { width: 19px; height: 19px; }
   .cfg.cfg2 .t { flex: 1; min-width: 0; }
-  .sec.sec2i { display: flex; align-items: center; gap: 7px; } .sec.sec2i svg.i { width: 15px; height: 15px; }
+  .sec.sec2i { display: flex; align-items: center; justify-content: flex-start; gap: 7px; } .sec.sec2i svg.i { width: 15px; height: 15px; }
   /* v62 · Manual em guias */
   .mg-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } @media (min-width: 700px) { .mg-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 1100px) { .mg-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .mg-c { display: grid; gap: 4px; align-content: start; text-align: left; border: 0; font: inherit; color: var(--tx); background: var(--card); border-radius: 22px; padding: 14px; min-height: 132px; box-shadow: 0 1px 2px rgba(60,45,30,.05), 0 8px 18px -14px rgba(60,45,30,.3); }
@@ -3227,8 +3240,8 @@
   #veu.aberto { -webkit-backdrop-filter: blur(6px) saturate(1.2); backdrop-filter: blur(6px) saturate(1.2); }
   @media (prefers-reduced-motion: no-preference) {
     /* troca de tela: o conteúdo desliza e aparece */
-    #main.chegou > * { animation: telaEntra .5s cubic-bezier(.2,.9,.25,1) both; }
-    #main.chegou > *:nth-child(2) { animation-delay: .04s; } #main.chegou > *:nth-child(3) { animation-delay: .08s; } #main.chegou > *:nth-child(4) { animation-delay: .12s; } #main.chegou > *:nth-child(n+5) { animation-delay: .16s; }
+    /* os blocos da tela entram em cascata: sobem, ganham nitidez e aparecem um depois do outro */
+    #main.chegou .tel-b { animation: telaEntra .6s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--ti, 0) * 45ms); }
     /* toque com resposta em tudo que é clicável */
     .card[data-a], .lt-cd, .cc-l, .rot .it, .rg, .ag, .appi, .navi, .chip, .lg-c, .nt-c, .quadro, .mg-c, .bn-n, .fq { transition: transform .22s cubic-bezier(.2,1.4,.4,1), box-shadow .25s, background-color .2s; }
     .card[data-a]:active, .lt-cd:active, .cc-l:active, .rot .it:active, .ag:active, .appi:active, .chip:active { transform: scale(.975); }
@@ -3241,7 +3254,7 @@
     /* barra de baixo: pílula da aba aberta escorrega */
     .bnav button.on { animation: pilula .45s cubic-bezier(.2,1.3,.4,1); }
   }
-  @keyframes telaEntra { from { opacity: 0; transform: translateY(14px); filter: blur(3px); } }
+  @keyframes telaEntra { from { opacity: 0; transform: translateY(18px); filter: blur(7px); } 65% { filter: blur(0); } }
   @keyframes brilhoBotao { 0%, 75% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   @keyframes pilula { from { transform: scale(.85); opacity: .6; } }
   .dc-anel span { background: color-mix(in srgb, var(--escuro, #222) 80%, #000) !important; }
@@ -3332,6 +3345,8 @@
   img { max-width: 100%; } .cover img, .lg-c img, .lg-foto img { object-fit: cover; }
   .ent, #main.chegou *, #main.chegou { animation: none !important; }
   .ent { animation: aparece .25s ease both !important; }
+  /* transição entre telas: os blocos sobem de leve, ganham foco e aparecem em cascata (sem pulo) */
+  @media (prefers-reduced-motion: no-preference) { #main.chegou .tel-b { animation: telaEntra .55s cubic-bezier(.22,.8,.25,1) both !important; animation-delay: calc(var(--ti, 0) * 40ms) !important; } }
   @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
   :where(button, [data-a]):active, .lugar[data-a]:active, .card[data-a]:active, .row[data-a]:active, .mfin:active, .fab:active { transform: none !important; }
   .card[data-a]:hover, .mfin:hover, .faces button:hover, .lg-c:hover, .fm-c:hover, .lendo-c:hover { transform: none !important; }
@@ -3382,6 +3397,37 @@
   .ch2-ok:hover { color: var(--c); border-color: var(--c); }
   .ch2-mais { width: 100%; border: 0; background: none; color: var(--pri); font: inherit; font-weight: 800; padding: 10px; }
   @media (max-width: 420px) { .ch2-tg { display: none; } }
+  .est-res { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 24px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--sombra1, 0 6px 18px -14px rgba(0,0,0,.3)); }
+  .est-anel { --pe: 0; flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--pri) calc(var(--pe) * 1%), color-mix(in srgb, var(--tx) 8%, transparent) 0); position: relative; }
+  .est-anel::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--card); } .est-anel b { position: relative; font-size: 22px; font-weight: 900; letter-spacing: -.5px; } .est-anel b small { font-size: 12px; font-weight: 800; color: var(--sub); }
+  .est-res .t { min-width: 0; flex: 1; } .est-res .t > small { font-size: 11.5px; font-weight: 800; color: var(--sub); text-transform: uppercase; letter-spacing: .4px; } .est-res .t > b { display: block; font-size: 17px; margin: 1px 0 8px; }
+  .est-mini { display: flex; flex-wrap: wrap; gap: 6px; } .est-mini span { font-size: 11.5px; font-weight: 700; color: var(--sub); background: color-mix(in srgb, var(--tx) 5%, transparent); border-radius: 999px; padding: 4px 9px; } .est-mini b { color: var(--tx); margin-right: 4px; font-weight: 900; }
+  .mt3-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 12px; margin-bottom: 16px; }
+  .mt3 { position: relative; display: flex; flex-direction: column; padding: 16px 16px 14px; border: 1px solid color-mix(in srgb, var(--tx) 7%, transparent); border-radius: 24px; background: color-mix(in srgb, var(--card) 66%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--tx); text-align: left; overflow: hidden; isolation: isolate; font: inherit; box-shadow: 0 12px 30px -24px rgba(20,30,50,.45); cursor: pointer; transition: transform .15s; }
+  .mt3:active { transform: scale(.98); }
+  .mt3::before { content: ''; position: absolute; width: 170px; height: 170px; right: -60px; top: -80px; border-radius: 50%; background: var(--c); opacity: .2; filter: blur(36px); z-index: -1; }
+  .mt3-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .mt3-emo { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 16%, transparent); }
+  .mt3-media { text-align: right; font-size: 21px; font-weight: 800; letter-spacing: -.4px; line-height: 1; } .mt3-media small { display: block; font-size: 9.5px; font-weight: 700; color: var(--sub); letter-spacing: .6px; text-transform: uppercase; margin-top: 4px; } .mt3-media.baixo { color: #dc2626; }
+  .mt3 > b { font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; } .mt3 > small { font-size: 12px; color: var(--sub); font-weight: 600; margin-top: 2px; }
+  .mt3-prog { display: flex; align-items: center; gap: 10px; margin-top: 14px; } .mt3-prog > span { flex: 1; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--tx) 7%, transparent); overflow: hidden; }
+  .mt3-prog i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), var(--c)); } .mt3-prog em { font-style: normal; font-weight: 800; font-size: 12px; color: var(--sub); min-width: 32px; text-align: right; }
+  .mt3-prox { display: flex; align-items: center; gap: 7px; margin-top: 11px; font-size: 12px; font-weight: 700; color: var(--sub); white-space: nowrap; overflow: hidden; } .mt3-prox span { overflow: hidden; text-overflow: ellipsis; }
+  .mt3-prox > i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--c); } .mt3-prox.atr { color: #dc2626; } .mt3-prox.atr > i { background: #dc2626; }
+  .aul-tl { position: relative; margin: 0 0 16px; padding-left: 4px; } .aul-tl::before { content: ''; position: absolute; left: 50px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--tx) 12%, transparent); }
+  .aul-d { display: grid; grid-template-columns: 38px 16px 1fr; align-items: start; gap: 6px; margin-bottom: 10px; } .aul-k { font-size: 11.5px; font-weight: 900; letter-spacing: .5px; color: var(--sub); padding-top: 13px; }
+  .aul-d > i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid color-mix(in srgb, var(--tx) 30%, transparent); margin: 14px 0 0 2px; position: relative; z-index: 1; }
+  .aul-d.hj .aul-k { color: var(--pri); } .aul-d.hj > i { border-color: var(--pri); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pri) 18%, transparent); }
+  .aul-c { background: var(--card); border-radius: 16px; padding: 4px 12px; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); } .aul-d.hj .aul-c { background: color-mix(in srgb, var(--pri) 8%, var(--card)); }
+  .aul-c button { display: grid; grid-template-columns: 46px 1fr; align-items: center; column-gap: 8px; width: 100%; padding: 9px 0; border: 0; background: none; text-align: left; font: inherit; color: var(--tx); } .aul-c button + button { border-top: 1px solid var(--line); }
+  .aul-c em { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--c); grid-row: span 2; } .aul-c b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .aul-c small { font-size: 11.5px; color: var(--sub); grid-column: 2; }
+  .en2 .en2-m { position: relative; } .en2-m i { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #16a34a calc(var(--pe) * 1%), color-mix(in srgb, var(--tx) 8%, transparent) 0); } .en2-m.baixo i { background: linear-gradient(90deg, #dc2626 calc(var(--pe) * 1%), color-mix(in srgb, var(--tx) 8%, transparent) 0); }
+  .en2-b { display: block; height: 4px; border-radius: 4px; margin: 4px 4px 0; background: color-mix(in srgb, var(--tx) 8%, transparent); overflow: hidden; } .en2-b i { display: block; height: 100%; background: var(--c); }
+  .est-calc.call2 { display: flex; gap: 10px; align-items: flex-start; } .call2 > span { font-size: 18px; line-height: 1.2; }
+  .av2-cols { display: grid; gap: 12px; } @media (min-width: 900px) { .av2-cols { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; } }
+  .av2-h { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; color: var(--g); margin: 2px 0 4px; } .av2-h i { width: 8px; height: 8px; border-radius: 50%; background: var(--g); } .av2-h em { font-style: normal; background: color-mix(in srgb, var(--g) 14%, transparent); border-radius: 999px; padding: 1px 7px; font-size: 11px; }
+  .est-av.av2 { gap: 10px; } .av2-h + .est-av { border-top: 0; } .av2-ic { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 18px; background: color-mix(in srgb, var(--tc) 13%, var(--card)); }
+  .av2 .t small { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; } .av2-v { display: inline-flex; align-items: center; gap: 3px; } .av2-v svg.i { width: 12px; height: 12px; } .est-av.atr .av2-q { color: #dc2626; font-weight: 800; }
   .mt2-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 12px; margin-bottom: 14px; }
   @media (min-width: 900px) { .mt2-g { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
   .mt2 { position: relative; overflow: hidden; border: 0; border-radius: 24px; min-height: 176px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; color: #fff; font: inherit; cursor: pointer; isolation: isolate;
@@ -4000,6 +4046,91 @@
   .tb-regra span { flex: 1; min-width: 0; } .tb-regra button { border: 0; background: none; color: var(--sub); cursor: pointer; padding: 4px; } .tb-regra button svg.i { width: 16px; height: 16px; }
   .tb-fl { display: grid; gap: 2px; max-height: 240px; overflow: auto; } .tb-fl button { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 7px 6px; border-radius: 8px; font: inherit; font-size: 13.5px; color: inherit; cursor: pointer; text-align: left; } .tb-fl button:hover { background: color-mix(in srgb, var(--tx) 6%, transparent); }
   .tb-fl .tb-ck { width: 16px; height: 16px; } .tb-fl em { color: var(--sub); }
+
+  /* ============ Visual fosco minimalista: vidro borrado, cores suaves ao fundo ============ */
+  body.fosco { --fv: color-mix(in srgb, var(--card) 60%, transparent); --fb: rgba(255,255,255,.7); --fsh: 0 12px 32px -24px rgba(25,35,60,.38), inset 0 1px 0 rgba(255,255,255,.6);
+    --fg1: color-mix(in srgb, var(--pri) 24%, transparent); --fg2: rgba(140,165,255,.22); --fg3: rgba(255,185,155,.2); }
+  :root[data-theme="dark"] body.fosco { --fv: color-mix(in srgb, var(--card) 52%, transparent); --fb: rgba(255,255,255,.07); --fsh: 0 16px 36px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
+    --fg1: color-mix(in srgb, var(--pri) 22%, transparent); --fg2: rgba(110,90,230,.16); --fg3: rgba(40,140,170,.13); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.fosco { --fv: color-mix(in srgb, var(--card) 52%, transparent); --fb: rgba(255,255,255,.07); --fsh: 0 16px 36px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
+    --fg1: color-mix(in srgb, var(--pri) 22%, transparent); --fg2: rgba(110,90,230,.16); --fg3: rgba(40,140,170,.13); } }
+  html body.fosco { background-image: radial-gradient(60% 38% at 8% -4%, var(--fg1), transparent 72%), radial-gradient(55% 40% at 104% 32%, var(--fg2), transparent 72%), radial-gradient(60% 40% at 18% 104%, var(--fg3), transparent 72%) !important; background-attachment: fixed !important; }
+  body.fosco .card:not([class*="dest-"]):not(.escuro), body.fosco .kpi, body.fosco .faixa > div, body.fosco .faixa2 > div, body.fosco .est-res, body.fosco .aul-c, body.fosco .ev2, body.fosco .suaagenda, body.fosco .rg, body.fosco .todo-dia, body.fosco .dsf-it, body.fosco .mg-c, body.fosco .lendo-c, body.fosco .conq, body.fosco .lugar, body.fosco .lg-inf, body.fosco .est-sem, body.fosco .est-curso, body.fosco .est-disc, body.fosco .est-nums > div, body.fosco .pres, body.fosco .mfin, body.fosco .ag-prog, body.fosco .ch-it, body.fosco .gy-red, body.fosco .fx-det > div, body.fosco .qd > div, body.fosco .quadro { background: var(--fv) !important; -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); border: 1px solid var(--fb) !important; box-shadow: var(--fsh) !important; }
+  body.fosco .faixa, body.fosco .faixa2 { background: none !important; box-shadow: none !important; border: 0 !important; }
+  body.fosco .card { border-radius: 22px; }
+  body.fosco .chip:not(.on), body.fosco .ibtn, body.fosco .btns { background: var(--fv) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--fb) !important; }
+  body.fosco .chip.on { box-shadow: 0 8px 18px -10px var(--sel); }
+  /* blocos escuros (Seu dia, saldo…): vidro escuro com um brilho de cor no alto, como um widget */
+  body.fosco .seudia, body.fosco .dest-esc, body.fosco .card[class*="dest-"], body.fosco .saldo2.escuro, body.fosco .metas-topo { background: radial-gradient(70% 55% at 50% -12%, color-mix(in srgb, var(--pri) 50%, transparent), transparent 72%), color-mix(in srgb, var(--escuro, #1f1a17) 84%, transparent) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid rgba(255,255,255,.08) !important; box-shadow: 0 20px 40px -26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+  /* folhas que sobem (painéis) e menus: vidro bem borrado */
+  body.fosco .painel, body.fosco .nb-menu { background: color-mix(in srgb, var(--card) 96%, transparent) !important; -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); border: 1px solid var(--fb); }
+  body.fosco .bnav { background: color-mix(in srgb, var(--card) 58%, transparent) !important; -webkit-backdrop-filter: blur(24px) saturate(1.6) !important; backdrop-filter: blur(24px) saturate(1.6) !important; border: 1px solid var(--fb) !important; }
+
+  /* céu com paisagem (montanhas, pinheiros, pássaros); passa borrado por trás dos cartões de vidro */
+  .ceu .pais { position: absolute; left: 0; right: 0; top: 136px; height: 128px; }
+  body.ceu-pais .ci-semana { margin-bottom: 64px; } body.ceu-pais .ceu::after { height: 70px; }
+  .ceu .pais svg { width: 100%; height: 100%; display: block; } .ceu .pais path, .ceu .pais g { transition: fill 2.2s; }
+  .ceu .pais .pm1 { fill: var(--pm1, #9cc3e6); } .ceu .pais .pm2 { fill: var(--pm2, #6b9fd0); } .ceu .pais .pm3 { fill: var(--pm3, #2f5f8a); } .ceu .pais .pm4 { fill: var(--pm4, #24496b); }
+  .ceu .pais .aves { fill: none; stroke: var(--pm4, #24496b); stroke-width: 2; stroke-linecap: round; opacity: .7; animation: aves 26s linear infinite; }
+  @keyframes aves { from { transform: translateX(-180px); } to { transform: translateX(260px); } }
+  .ceu.paisagem.noturno .pais .aves { display: none; }
+  .ceu.paisagem.manha { --pm1: #a9cdee; --pm2: #77a8d6; --pm3: #3b6c98; --pm4: #23496e; }
+  .ceu.paisagem.amanhecer { --pm1: #f0b7b0; --pm2: #c47d92; --pm3: #6c3f5f; --pm4: #42263e; }
+  .ceu.paisagem.tarde { --pm1: #f3c48e; --pm2: #dc8a4f; --pm3: #7a4a2c; --pm4: #3f2a1d; }
+  .ceu.paisagem.por { --pm1: #d06a86; --pm2: #8a3c6c; --pm3: #3c1d44; --pm4: #1f1028; }
+  .ceu.paisagem.noite { --pm1: #3a5aa0; --pm2: #24407a; --pm3: #132650; --pm4: #0a1634; }
+  .ceu.paisagem.madrugada { --pm1: #2c3770; --pm2: #1c2452; --pm3: #0f1534; --pm4: #070b20; }
+  .ceu.paisagem .astro { z-index: 0; } .ceu.paisagem .pais { z-index: 1; }
+  .ceu.ilustrado.paisagem .astro { left: 62% !important; top: 140px !important; width: 52px !important; height: 52px !important; } .ceu.ilustrado.paisagem.tarde .astro { left: 30% !important; } .ceu.ilustrado.paisagem.noturno .astro { width: 40px !important; height: 40px !important; top: 142px !important; left: 70% !important; }
+  .ceu.paisagem.noturno .astro { box-shadow: 0 0 50px 16px rgba(220,228,255,.35) !important; }
+  .ceu.ilustrado.paisagem.por .astro { width: 52px !important; height: 52px !important; top: 146px !important; background: radial-gradient(circle at 40% 38%, #fff1d6, #ff9a5a 55%, #ff5e62) !important; box-shadow: 0 0 60px 22px rgba(255,120,90,.45) !important; } .ceu.ilustrado.paisagem.por .astro::before { display: none; }
+  .ceu-pv.pais { background: linear-gradient(180deg, #8ec5ff 0 55%, #3b6c98 55%) !important; }
+  @media (prefers-reduced-motion: reduce) { .ceu .pais .aves { animation: none; } }
+
+  /* Seraphin: Samsung (títulos grandes, cantos bem redondos) + Apple (cinza agrupado, azul, fonte do sistema) */
+  body.tp-seraphin { --t-bg: #F2F2F7; --t-card: #FFFFFF; --t-tx: #111113; --t-sub: #8A8A8E; --t-line: #E5E5EA; --t-soft: #EBEBF0; --t-pri: #3E7BFA; --t-esc: #1C1C1E; --t-esc2: #2C2C2E; --t-lima: #C9DBFF; --fonte: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Samsung One', 'Segoe UI', Roboto, Inter, system-ui, sans-serif; }
+  :root[data-theme="dark"] body.tp-seraphin { --t-bg: #000000; --t-card: #1C1C1E; --t-tx: #F5F5F7; --t-sub: #98989F; --t-line: #2C2C2E; --t-soft: #2C2C2E; --t-pri: #5A8DFF; --t-esc: #1C1C1E; --t-esc2: #2A2A2E; --t-lima: #9DB8FF; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-seraphin { --t-bg: #000000; --t-card: #1C1C1E; --t-tx: #F5F5F7; --t-sub: #98989F; --t-line: #2C2C2E; --t-soft: #2C2C2E; --t-pri: #5A8DFF; --t-esc: #1C1C1E; --t-esc2: #2A2A2E; --t-lima: #9DB8FF; } }
+  body.tp-seraphin, body.tp-seraphin button, body.tp-seraphin input, body.tp-seraphin select, body.tp-seraphin textarea { font-family: var(--fonte); letter-spacing: -.1px; }
+  body.tp-seraphin .cabeca { padding-top: 26px; } body.tp-seraphin .cabeca h1 { font-size: 32px; font-weight: 700; letter-spacing: -.8px; }
+  body.tp-seraphin .card, body.tp-seraphin .mt3, body.tp-seraphin .kpi, body.tp-seraphin .faixa > div { border-radius: 26px !important; }
+  body.tp-seraphin .chip { border-radius: 999px; font-weight: 600; } body.tp-seraphin .chip.on { background: var(--t-pri) !important; color: #fff !important; }
+  body.tp-seraphin .bnav { border-radius: 30px !important; } body.tp-seraphin .fab { background: var(--t-pri) !important; color: #fff !important; box-shadow: 0 10px 24px -10px var(--t-pri) !important; }
+  body.tp-seraphin .painel { border-radius: 30px 30px 0 0; }
+  body.tp-seraphin .tsec b, body.tp-seraphin .sec { letter-spacing: -.2px; }
+  html body.fosco.tp-seraphin { --fg1: rgba(62,123,250,.16); --fg2: rgba(160,120,255,.12); --fg3: rgba(90,200,250,.12); }
+
+  /* fichas de ajustes e formulários: campos preenchidos, chaves no lugar das caixinhas, tudo arredondado */
+  .painel > h2 { font-size: 21px; font-weight: 800; letter-spacing: -.4px; }
+  .painel .campo { font-size: 12px; font-weight: 700; color: var(--sub); gap: 6px; }
+  .painel .campo input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), .painel .campo select, .painel .campo textarea {
+    background: color-mix(in srgb, var(--tx) 3.5%, var(--card)) !important; border: 1px solid color-mix(in srgb, var(--tx) 8%, transparent) !important; border-radius: 14px !important; padding: 13px 14px !important; font-size: 15px; font-weight: 600; color: var(--tx); transition: box-shadow .2s, background .2s; }
+  .painel .campo input:focus, .painel .campo select:focus, .painel .campo textarea:focus { outline: none; background: var(--card) !important; border-color: color-mix(in srgb, var(--pri) 45%, transparent) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--pri) 14%, transparent); }
+  .painel .check { display: flex; align-items: center; gap: 12px; padding: 13px 14px; margin: 0 0 8px; border-radius: 16px; background: var(--card); border: 1px solid color-mix(in srgb, var(--tx) 8%, transparent); font-size: 14px; font-weight: 600; color: var(--tx); cursor: pointer; line-height: 1.3; }
+  .painel .check input[type="checkbox"] { -webkit-appearance: none; appearance: none; order: 2; margin: 0 0 0 auto; flex: none; width: 46px; height: 28px; border-radius: 99px; background: color-mix(in srgb, var(--tx) 16%, transparent); position: relative; cursor: pointer; transition: background .25s; }
+  .painel .check input[type="checkbox"]::before { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+  .painel .check input[type="checkbox"]:checked { background: var(--pri); } .painel .check input[type="checkbox"]:checked::before { transform: translateX(18px); }
+  .painel .dica-t { font-weight: 500; }
+
+  /* widget de sequência dos hábitos */
+  .stk { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 10px; padding: 10px; margin-bottom: 14px; border-radius: 28px; background: #121214; color: #f5f5f7; position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 22px 44px -28px rgba(0,0,0,.6); }
+  .stk::before { content: ''; position: absolute; left: -40px; top: -50px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,61,110,.35), transparent 70%); z-index: -1; }
+  .stk-f { border-radius: 20px; background: #1d1d20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 6px; }
+  .stk-fogo { width: 46px; height: 46px; fill: #ff3d6e; filter: drop-shadow(0 0 12px rgba(255,61,110,.75)); animation: stkFogo 2.6s ease-in-out infinite; transform-origin: 50% 90%; } .stk-fogo .in { fill: #fff; }
+  @keyframes stkFogo { 50% { transform: scale(1.06) rotate(-2deg); filter: drop-shadow(0 0 18px rgba(255,61,110,.9)); } }
+  .stk-f b { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 6px; line-height: 1; } .stk-f b em { font-style: normal; font-size: 13px; font-weight: 700; color: #c9c9cf; }
+  .stk-f small { font-size: 10.5px; color: #8e8e93; font-weight: 600; margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stk-r { min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 6px 4px 2px 4px; }
+  .stk-n { display: flex; align-items: baseline; gap: 6px; } .stk-n b { font-size: 30px; font-weight: 700; letter-spacing: -1px; line-height: 1; } .stk-n span { color: #8e8e93; font-weight: 600; font-size: 14px; } .stk-n em { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 700; color: #8e8e93; }
+  .stk-b { height: 14px; border-radius: 99px; background: #26262a; overflow: hidden; } .stk-b i { display: block; height: 100%; min-width: 14px; border-radius: inherit; background: #fff; box-shadow: 0 0 16px 3px rgba(255,255,255,.5); transition: width .8s cubic-bezier(.2,1,.3,1); }
+  .stk-s { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: #1d1d20; border-radius: 18px; padding: 8px 4px 6px; }
+  .stk-d { display: flex; flex-direction: column; align-items: center; gap: 3px; } .stk-d i { width: 24px; height: 24px; border-radius: 50%; background: #2c2c30; display: grid; place-items: center; }
+  .stk-d i svg.i { width: 14px; height: 14px; color: #fff; stroke-width: 3; } .stk-d small { font-size: 10px; font-weight: 600; color: #c7c7cc; }
+  .stk-d.ok i { background: #ff3d6e; box-shadow: 0 0 10px rgba(255,61,110,.55); }
+  .stk-d.meio i { background: conic-gradient(#ff3d6e calc(var(--k) * 1%), #2c2c30 0); -webkit-mask: radial-gradient(circle, transparent 8px, #000 8.5px); mask: radial-gradient(circle, transparent 8px, #000 8.5px); }
+  .stk-d.hoje small { color: #fff; font-weight: 800; } .stk-d.fut i { background: #232326; } .stk-d.fut small { color: #636366; }
+  @media (prefers-reduced-motion: reduce) { .stk-fogo { animation: none; } }
 </style>
 </head>
 <body>
@@ -4136,6 +4267,7 @@ const TEMAS_PRONTOS = {
   'Deserto': { d: 'Laranja de cacto e verde escuro', c: ['#233A2A', '#EE7326', '#F7A35E', '#F5EDE3'] },
   'Natal': { d: 'Verde e vermelho, com neve caindo', c: ['#14532D', '#B91C1C', '#F5D08A', '#F7F3EC'] },
   'Sereno': { d: 'Verde e azul que trazem paz; no escuro, aveludado', c: ['#123A44', '#2A8577', '#A6DCC8', '#EAF2EF'] },
+  'Seraphin': { d: 'Samsung com Apple: limpo, azul e bem arredondado', c: ['#1C1C1E', '#3E7BFA', '#C9DBFF', '#F2F2F7'] },
   'Azul Marinho': { d: 'Azul profundo e céu claro', c: ['#13233F', '#1F4E8C', '#9CC3F0', '#EEF2F7'] },
   'Cereja': { d: 'Vermelho cereja e rosa claro', c: ['#5E0B17', '#C8102E', '#FFC9C9', '#FBF0F0'] },
   'Cinza Urbano': { d: 'Cinzas de cidade, bem sóbrio', c: ['#1E2024', '#3F4652', '#C9CDD4', '#EEEFF1'] },
@@ -4177,7 +4309,8 @@ function neveNatal(ligar) { let n = $('neveNatal'); if (!ligar) { if (n) n.remov
   document.body.prepend(n); }
 function aplicarTemaPronto(previa) {
   const n = previa || cfg('TemaPronto', 'Nenhum'); Object.keys(TEMAS_PRONTOS).forEach(k => document.body.classList.toggle('tp-' + semAcento(k).replace(/[^a-z]/g, ''), k === n && !!TEMAS_PRONTOS[k]));
-  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); neveNatal(n === 'Natal'); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !TEMAS_PRONTOS[n].escuro && !['Respiro', 'Névoa da Manhã', 'Oásis', 'Sereno'].includes(n));
+  document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
+  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); neveNatal(n === 'Natal'); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !TEMAS_PRONTOS[n].escuro && !['Respiro', 'Névoa da Manhã', 'Oásis', 'Sereno', 'Seraphin'].includes(n));
   const noite = !!(TEMAS_PRONTOS[n] && TEMAS_PRONTOS[n].escuro); document.body.classList.toggle('tp-noite', noite);
   if (noite) document.documentElement.dataset.theme = 'dark'; else if (document.body.dataset.noiteAntes !== undefined) { const t = cfg('Tema', 'Claro'); if (t === 'Claro') document.documentElement.dataset.theme = 'light'; else if (t !== 'Escuro') delete document.documentElement.dataset.theme; }
   if (noite) document.body.dataset.noiteAntes = '1'; else delete document.body.dataset.noiteAntes;
@@ -4219,7 +4352,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '144', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '145', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5617,12 +5750,22 @@ function mapaHabitos() {
     ${Math.max(...pct) > 0 ? `<div class="mh-sem"><div><small>Melhor dia</small><b>${maiuscula(nomes[melhor])} · ${Math.round(pct[melhor] * 100)}%</b></div><div><small>Mais difícil</small><b>${maiuscula(nomes[pior])} · ${Math.round(pct[pior] * 100)}%</b></div></div>
     <div class="mh-bar">${[1, 2, 3, 4, 5, 6, 0].map(i => `<div class="${i === melhor ? 'on' : ''}"><b style="height:${Math.round(8 + (Math.max(...pct) ? pct[i] / Math.max(...pct) : 0) * 56)}px"></b>${Math.round(pct[i] * 100)}%<br>${nomes[i][0].toUpperCase()}</div>`).join('')}</div>` : ''}</div>`;
 }
+/** Widget de sequência (estilo widget de passos): chama, dias seguidos, barra de hoje e a semana em bolinhas. */
+function widgetSequencia(hab, feitos, p, melhor, hoje) {
+  const ini = inicioSemana(hoje), n = melhor && melhor.n || 0, tot = hab.length || 0, fr = tot ? feitos / tot : 0;
+  const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((nm, i) => { const d = somaDias(ini, i), k = tot ? hab.filter(h => feito(d, h.ID)).length / tot : 0;
+    const c = d > hoje ? 'fut' : k >= 1 ? 'ok' : k > 0 ? 'meio' : d === hoje ? 'hj' : 'nada';
+    return `<span class="stk-d ${c}${d === hoje ? ' hoje' : ''}" style="--k:${Math.round(k * 100)}"><i>${k >= 1 ? ic('check') : ''}</i><small>${nm}</small></span>`; }).join('');
+  return `<div class="stk"><div class="stk-f"><svg viewBox="0 0 24 24" class="stk-fogo"><path d="M12 1.8c.8 3.4 5.6 5.3 5.6 11a5.6 5.6 0 0 1-11.2 0c0-2.4 1.1-4.1 2.3-5.2.1 2 1.1 3.2 2.2 3.4-.5-3.3-.3-6.3 1.1-9.2z"/><path class="in" d="M12 13.2c1.2 1.1 2.3 2.2 2.3 3.6a2.3 2.3 0 0 1-4.6 0c0-1.4 1.1-2.5 2.3-3.6z"/></svg>
+    <b>${n}<em>${melhor && melhor.sem ? (n === 1 ? ' semana' : ' semanas') : (n === 1 ? ' dia' : ' dias')}</em></b><small>${n ? 'sequência · ' + esc(melhor.h.Nome) : 'comece hoje 💪'}</small></div>
+    <div class="stk-r"><div class="stk-n"><b>${feitos}</b><span>/ ${tot} hoje</span><em>${p == null ? '' : Math.round(p * 100) + '% da semana'}</em></div>
+    <div class="stk-b"><i style="width:${Math.round(fr * 100)}%"></i></div><div class="stk-s">${dias}</div></div></div>`;
+}
 function telaHabitos() {
   const hoje = hojeIso(), hab = habitosAtivos(), feitos = hab.filter(h => feito(hoje, h.ID)).length, p = pctSemana(inicioSemana(hoje));
   const melhor = hab.map(h => ({ h, n: parseInt(sequencia(h), 10) || 0, sem: !!metaSemana(h) })).sort((a, b) => b.n - a.n)[0];
   return `${cabeca('Hábitos', 'Rotina, semana e to-dos', ``)}
-  <div class="faixa"><div><b>${feitos}/${hab.length}</b><small>Feitos hoje</small></div><div><b>${p == null ? '—' : Math.round(p * 100) + '%'}</b><small>Da semana</small></div>
-    <div><b class="pos">${melhor && melhor.n ? melhor.n + (melhor.sem ? ' sem' : ' d') : '—'}</b><small>${melhor && melhor.n ? 'Seq. ' + esc(melhor.h.Nome) : 'Melhor sequência'}</small></div></div>
+  ${widgetSequencia(hab, feitos, p, melhor, hoje)}
   <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
 }
 
@@ -6825,19 +6968,24 @@ function cursosEst() {
 }
 function telaDisciplina(nome, s) {
   const f = facCfg(), r = resumoDisc(nome, s), info = discInfo()[nome] || {}, c = corDisc(nome), hoje = hojeIso();
-  const linha = a => { const s2 = estadoAtividade(a), ent = a.Status === 'Entregue', atr = !ent && a.Data && a.Data < hoje;
-    return `<div class="est-av ${ent ? 'feito' : ''} ${atr ? 'atr' : ''}"><button class="ck" data-a="estEntregar" data-id="${esc(a.ID)}" aria-label="${ent ? 'Desmarcar' : 'Marcar entregue'}">${ent ? ic('check') : ''}</button>
-      <div class="t" data-a="editarAtividade" data-id="${esc(a.ID)}"><b>${esc(a.Titulo)}</b><small>${esc([a.Tipo, a.Data ? (ent ? 'entregue' : atr ? 'atrasada' : s2.t.toLowerCase()) + ' · ' + fmtCurto(a.Data) : 'sem data', 'peso ' + pesoDe(a)].filter(Boolean).join(' · '))}</small></div>
-      <button class="nt ${temNota(a) ? '' : 'sem'}" data-a="estNota" data-id="${esc(a.ID)}" aria-label="Lançar nota">${temNota(a) ? `<b>${fmtNota(num(a.Nota))}</b>` : '<span>+ nota</span>'}</button></div>`; };
+  const linha = a => { const s2 = estadoAtividade(a), ent = a.Status === 'Entregue', atr = !ent && a.Data && a.Data < hoje, [te, tc] = tipoAv(a.Tipo);
+    return `<div class="est-av av2 ${ent ? 'feito' : ''} ${atr ? 'atr' : ''}" style="--tc:${tc}"><span class="av2-ic">${te}</span>
+      <div class="t" data-a="editarAtividade" data-id="${esc(a.ID)}"><b>${esc(a.Titulo)}</b><small><span class="av2-q">${a.Data ? (ent ? 'Entregue' : atr ? 'Atrasada' : s2.t) + ' · ' + fmtCurto(a.Data) : 'Sem data'}</span><span class="av2-v">${ic('trophy')} vale peso ${pesoDe(a)}</span></small></div>
+      <button class="nt ${temNota(a) ? '' : 'sem'}" data-a="estNota" data-id="${esc(a.ID)}" aria-label="Lançar nota">${temNota(a) ? `<b>${fmtNota(num(a.Nota))}</b>` : '<span>+ nota</span>'}</button>
+      <button class="ck" data-a="estEntregar" data-id="${esc(a.ID)}" aria-label="${ent ? 'Desmarcar' : 'Marcar entregue'}">${ent ? ic('check') : ''}</button></div>`; };
+  const grupos = [['atr', 'Atrasadas', '#dc2626', r.at.filter(a => a.Status !== 'Entregue' && a.Data && a.Data < hoje)], ['fazer', 'A fazer', '#e0a326', r.at.filter(a => a.Status !== 'Entregue' && !(a.Data && a.Data < hoje))], ['ok', 'Entregues', '#16a34a', r.at.filter(a => a.Status === 'Entregue')]].filter(g => g[3].length);
   let calc = '';
+  let calcE = '💡';
+  if (r.precisa != null) calcE = r.precisa <= 0 ? '✅' : r.precisa > 10 ? '⚠️' : '💡';
+  else if (r.fechada && r.media != null) calcE = r.media >= f.min ? '🎓' : '⚠️';
   if (r.precisa != null) calc = r.precisa <= 0 ? `Você já garantiu a média ${fmtNota(f.min)} nesta matéria.` : r.precisa > 10 ? `Nem com 10 no que falta dá para chegar a ${fmtNota(f.min)}. Vale conversar com o professor.` : `Para fechar com média ${fmtNota(f.min)}, você precisa de <b>${fmtNota(r.precisa)}</b> em média no que falta.`;
   else if (r.fechada && r.media != null) calc = r.media >= f.min ? `Matéria fechada com ${fmtNota(r.media)}. Aprovado!` : `Matéria fechada com ${fmtNota(r.media)}, abaixo de ${fmtNota(f.min)}.`;
   const cp = capaDisc(nome);
-  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${esc(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span></div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1 style="color:#fff">${esc(nome)}</h1><small>${esc([rotPer(s), info.prof, info.hor].filter(Boolean).join(' · '))}</small></div><button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}" aria-label="Editar disciplina">${ic('pen')}</button></div>
-  <div class="est-nums" style="--c:${c}"><div><small>MÉDIA</small><b>${fmtNota(r.media)}</b></div><div><small>ENTREGAS</small><b>${r.feitas}/${r.at.length}</b></div><div class="faltas"><small>FALTAS</small><span><button data-a="estFalta" data-d="${esc(nome)}" data-n="-1" aria-label="Menos uma falta">−</button><b>${num(info.faltas) || 0}</b><button data-a="estFalta" data-d="${esc(nome)}" data-n="1" aria-label="Mais uma falta">+</button></span></div></div>
-  ${calc ? `<div class="est-calc" style="--c:${c}">${calc}</div>` : ''}
-  <div class="card"><div class="sec">Avaliações <button class="lk" data-a="estNovaAv" data-d="${esc(nome)}" data-s="${s}">+ adicionar</button></div>
-    ${r.at.map(linha).join('') || '<p class="nota">Nenhuma avaliação ainda. Toque em "+ adicionar".</p>'}
+  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${esc(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span></div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1 style="color:#fff">${esc(nome)}</h1><small>${[rotPerH(s), esc(info.prof || ''), esc(info.hor || '')].filter(x => x && x !== '').join(' · ')}</small></div><button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}" aria-label="Editar disciplina">${ic('pen')}</button></div>
+  <div class="est-nums en2" style="--c:${c}"><div class="en2-m ${r.media != null && r.media < f.min ? 'baixo' : ''}" style="--pe:${r.media == null ? 0 : Math.min(100, r.media * 10)}"><small>MÉDIA</small><b>${fmtNota(r.media)}</b><i></i></div><div><small>ENTREGAS</small><b>${r.feitas}/${r.at.length}</b><span class="en2-b"><i style="width:${r.at.length ? Math.round(r.feitas / r.at.length * 100) : 0}%"></i></span></div><div class="faltas"><small>FALTAS</small><span><button data-a="estFalta" data-d="${esc(nome)}" data-n="-1" aria-label="Menos uma falta">−</button><b>${num(info.faltas) || 0}</b><button data-a="estFalta" data-d="${esc(nome)}" data-n="1" aria-label="Mais uma falta">+</button></span></div></div>
+  ${calc ? `<div class="est-calc call2" style="--c:${c}"><span>${calcE}</span><div>${calc}</div></div>` : ''}
+  <div class="card av2-card"><div class="sec">Avaliações <button class="lk" data-a="estNovaAv" data-d="${esc(nome)}" data-s="${s}">+ adicionar</button></div>
+    ${grupos.length ? `<div class="av2-cols">${grupos.map(([k, n, cor, xs]) => `<div class="av2-g ${k}"><div class="av2-h" style="--g:${cor}"><i></i>${n}<em>${xs.length}</em></div>${xs.map(linha).join('')}</div>`).join('')}</div>` : '<p class="nota">Nenhuma avaliação ainda. Toque em "+ adicionar".</p>'}
     <div class="rapido" style="margin:12px 0 0"><input id="estRapido" placeholder="Rápido: prova 26/11 peso 5" autocomplete="off" enterkeyhint="go"><button class="btns" data-a="estRapido" data-d="${esc(nome)}" data-s="${s}">Lançar</button></div></div>
   ${info.anot ? `<div class="card" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}"><div class="sec">Anotações rápidas <span class="lk">editar</span></div><p class="est-anot">${esc(info.anot).replace(/\n/g, '<br>')}</p></div>` : ''}
   ${paginasDisc(nome)}
@@ -8022,12 +8170,13 @@ function abrirConfig(grupo) {
     titulo: 'Aparência',
     campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS), prev: o => { const t = TEMAS_PRONTOS[o];
         return t ? `${t.escuro ? '' : ''}<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i><small>${t.d}</small>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i><small>Usa a cor do app escolhida abaixo</small>`; } },
-      { k: 'CeuTema', l: 'Céu do Início (o topo muda de cor com a hora)', t: 'visual', cls: 'ceu-op', recolhe: 0, op: ['Desligado', 'Minimalista', 'Com sol e lua'], prev: o => `<i class="ceu-pv ${o === 'Desligado' ? 'off' : o === 'Com sol e lua' ? 'sol' : ''}"><u></u></i>` },
+      { k: 'CeuTema', l: 'Céu do Início (o topo muda de cor com a hora)', t: 'visual', cls: 'ceu-op', recolhe: 0, op: ['Desligado', 'Minimalista', 'Com sol e lua', 'Paisagem'], prev: o => `<i class="ceu-pv ${o === 'Desligado' ? 'off' : o === 'Com sol e lua' ? 'sol' : o === 'Paisagem' ? 'sol pais' : ''}"><u></u></i>` },
+      { k: 'Estilo', l: 'Visual dos cartões', t: 'visual', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' }, { k: 'TelaInicial', l: 'Abrir o app em', t: 'sel', op: Object.keys(TELA_INICIAL) },
       { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
-    valores: { CeuTema: !liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista'), TemaPronto: cfg('TemaPronto', 'Nenhum'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), TelaInicial: telaInicialNome(), Tamanho: tamanhoAtual() },
+    valores: { Estilo: cfg('Estilo', 'Fosco'), CeuTema: !liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista'), TemaPronto: cfg('TemaPronto', 'Nenhum'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), TelaInicial: telaInicialNome(), Tamanho: tamanhoAtual() },
     salvar: o => { fecharVeu(); ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho; o.Ceu = o.CeuTema === 'Desligado' ? 'não' : 'sim'; if (o.CeuTema !== 'Desligado') o.CeuEstilo = o.CeuTema; delete o.CeuTema; salvarConfig(o, 'Aparência salva ✓'); aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
@@ -8865,6 +9014,17 @@ function contar(el) {
 }
 
 // ---------- Céu do dia (só no Início): o degradê muda com a hora ----------
+/** Paisagem do céu: montanhas em camadas, pinheiros e pássaros de dia; as cores mudam com a hora. */
+const PAISAGEM = (() => {
+  const pinho = (x, y, h) => `<path d="M${x} ${y}l${h * .32} ${h * .55}h-${h * .14}l${h * .2} ${h * .3}h-${h * .14}l${h * .18} ${h * .25}h-${h * .84}l${h * .18}-${h * .25}h-${h * .14}l${h * .2}-${h * .3}h-${h * .14}z"/>`;
+  const p = [[12, 120, 46], [30, 128, 38], [318, 112, 52], [340, 124, 40], [362, 118, 48], [384, 130, 34], [290, 132, 30]];
+  return `<div class="pais" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+    <path class="pm1" d="M0 120 L40 96 L78 112 L130 62 L176 104 L214 84 L262 116 L300 78 L352 108 L400 88 V200 H0Z"/>
+    <path class="pm2" d="M0 146 L52 112 L96 138 L150 100 L206 140 L246 118 L300 146 L352 120 L400 140 V200 H0Z"/>
+    <path class="pm3" d="M0 168 C60 150 120 172 200 160 S330 150 400 166 V200 H0Z"/>
+    <g class="pm4">${p.map(a => pinho(...a)).join('')}</g>
+    <g class="aves"><path d="M150 40q6-6 12 0q6-6 12 0"/><path d="M178 30q4-4 8 0q4-4 8 0"/><path d="M196 48q3-3 6 0q3-3 6 0"/></g></svg></div>`;
+})();
 const FASES_CEU = {
   madrugada: { ola: 'Boa madrugada', c: ['#0b1026', '#1b2350', '#3a3f7a'], fa: '#818cf8', k: ['#1e2456', '#323a7d'], escuro: true },
   amanhecer: { ola: 'Bom dia', c: ['#ffb199', '#ffd3b5', '#c8b6ff'], fa: '#f97362', k: ['#7a2e4a', '#c2545e'], quente: true },
@@ -8877,17 +9037,29 @@ const FASES_CEU = {
 function faseDoCeu(h = new Date().getHours()) { return h < 5 ? 'madrugada' : h < 7 ? 'amanhecer' : h < 12 ? 'manha' : h < 17 ? 'tarde' : h < 19 ? 'por' : 'noite'; }
 let ESTRELAS = '';
 for (let i = 0; i < 14; i++) ESTRELAS += `<i class="est" style="left:${(i * 37 + 11) % 100}%;top:${(i * 53 + 7) % 60}%;animation-delay:${(i % 7) * .7}s"></i>`;
+const NATAL_CEU = (() => { let fl = ''; for (let i = 0; i < 34; i++) fl += `<i style="left:${(i * 29 + 7) % 100}%;--t:${6 + (i * 7) % 7}s;--d:-${(i * 13) % 11}s;--s:${2 + (i * 5) % 4}px;--x:${(i % 2 ? 1 : -1) * (8 + i % 5 * 4)}px"></i>`;
+  const rena = x => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="30" rx="13" ry="5.5"/><path d="M9 28 L15 19 L19 18" stroke-width="3.2"/><ellipse cx="20" cy="17" rx="5" ry="3"/><path d="M17 15 l-3 -7 m1.5 3.5 l-4 -1 M21 14 l1 -8 m-.5 4 l4 -2"/><path d="M-8 33 l-6 7 M-4 34 l-2 9 M6 34 l5 8 M9 33 l8 5"/><path d="M-12 28 l-5 -3"/></g>`;
+  return `<div class="natal-ceu" aria-hidden="true"><div class="nc-neve">${fl}</div>
+    <div class="nc-treno"><svg viewBox="0 0 250 56"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill-rule="nonzero">
+      <path d="M30 40 h52 q10 0 12 -8" fill="none" stroke-width="2.6"/><path d="M40 40 v-5 M70 40 v-5" />
+      <path d="M32 22 h44 q8 0 8 9 v4 h-48 q-6 0 -6 -6 z"/><circle cx="44" cy="15" r="8"/><circle cx="60" cy="14" r="6"/><path d="M56 10 l6 -9 l4 8 z"/><circle cx="62" cy="1.5" r="2"/>
+      <path d="M84 27 C 110 24, 140 24, 168 26 M84 27 C 120 30, 175 30, 210 27" fill="none" stroke-width="1.2"/>${rena(170)}${rena(215)}</g><circle cx="240" cy="17" r="2.6" class="nc-nariz"/></svg></div></div>`; })();
 function aplicarCeu() {
   const b = document.body, ligado = E.tela === 'inicio' && liga('Ceu');
   b.classList.toggle('com-ceu', ligado);
-  if (!ligado) { b.classList.remove('ceu-escuro'); return; }
+  if (!ligado) { b.classList.remove('ceu-escuro', 'ceu-pais'); return; }
   const k = faseDoCeu(), f = FASES_CEU[k];
   [['--ceu1', f.c[0]], ['--ceu2', f.c[1]], ['--ceu3', f.c[2]], ['--ceufa', f.fa], ['--ceuk1', f.k[0]], ['--ceuk2', f.k[1]]].forEach(([v, c]) => b.style.setProperty(v, c));
-  b.classList.toggle('ceu-escuro', !!f.escuro);
+  b.classList.toggle('ceu-escuro', !!f.escuro); b.classList.toggle('ceu-pais', cfg('CeuEstilo', 'Minimalista') === 'Paisagem');
   const m = $('main'); let c = m.querySelector(':scope > .ceu');
-  const ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua';
+  const pais = cfg('CeuEstilo', 'Minimalista') === 'Paisagem', ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' || pais;
   if (!c) { c = document.createElement('div'); c.innerHTML = `<div class="luz"></div><div class="raio"></div>${ESTRELAS}<div class="nuvem n1"></div><div class="nuvem n2"></div><div class="nuvem n3"></div><div class="astro"></div>`; m.prepend(c); }
-  c.className = 'ceu ' + k + (f.escuro ? ' noturno' : ' diurno') + (f.quente ? ' quente' : '') + (ilu ? ' ilustrado' : '');
+  // Natal: à noite o céu fica azul de inverno, neva dentro dele e de vez em quando o trenó passa na frente da lua
+  const natal = cfg('TemaPronto', 'Nenhum') === 'Natal' && !!f.escuro;
+  if (natal && !c.querySelector('.natal-ceu')) c.insertAdjacentHTML('beforeend', NATAL_CEU);
+  if (pais && !c.querySelector('.pais')) c.insertAdjacentHTML('beforeend', PAISAGEM); else if (!pais) c.querySelectorAll('.pais').forEach(x => x.remove());
+  if (natal) [['--ceu1', '#06102b'], ['--ceu2', '#0f2a5c'], ['--ceu3', '#24508f']].forEach(([v, cor]) => b.style.setProperty(v, cor));
+  c.className = 'ceu ' + k + (f.escuro ? ' noturno' : ' diurno') + (f.quente ? ' quente' : '') + (ilu || natal ? ' ilustrado' : '') + (natal ? ' natal' : '') + (pais ? ' paisagem' : '');
   E.faseCeu = k;
   // títulos que caem em cima de um céu escuro ficam claros
   requestAnimationFrame(() => { const fim = c.getBoundingClientRect().bottom - 90; m.querySelectorAll('.tsec, .sec').forEach(t => t.classList.toggle('no-ceu', !!f.escuro && !t.closest('.card, .suaagenda, .ci-dia, [class*="card"]') && t.getBoundingClientRect().top < fim)); });
@@ -9034,7 +9206,11 @@ function grandesDoHoje() {
 function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(a => { const t = a.effect && a.effect.getTiming(); if (t && t.iterations !== Infinity && a.playState !== 'finished') a.finish(); }); } catch (e) {} }
 function trocaDeTela() {
   if (semMovimento()) return;
-  const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth; m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
+  const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth;
+  const blocos = []; [...m.children].forEach(c => { if (c.classList.contains('ceu')) return; if (c.children.length > 3 && !c.matches('.card, [class*="card"], .faixa, .chips')) blocos.push(...c.children); else blocos.push(c); });
+  m.querySelectorAll('.tel-b').forEach(el => el.classList.remove('tel-b'));
+  blocos.filter(el => el.getBoundingClientRect().top < innerHeight + 40).slice(0, 14).forEach((el, i) => { el.classList.add('tel-b'); el.style.setProperty('--ti', i); });
+  m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
   clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => { m.classList.remove('chegou'); semReprise(m, true); }, 1800);
   
 }
@@ -9121,6 +9297,7 @@ const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 're
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
   if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
   if (!render.chatOk && modoFirebase() && meuUid() && funcao('conversas')) { render.chatOk = true; setTimeout(() => { ligarConversas(); const q = new URLSearchParams(location.search).get('chat'); if (q) { history.replaceState(history.state, '', location.pathname); setTimeout(() => abrirChatDe(q), 1500); } }, 2500); }
   if (!render.migrouFerias && E.codigos && E.codigos.length && T('Config').length) { render.migrouFerias = true; setTimeout(migrarFeriasCLT, 2000); }
@@ -12500,13 +12677,31 @@ function semsEst() {
   const max = Math.max(f.total, f.atual, ...usados, 1); return [...Array(max)].map((_, i) => i + 1);
 }
 function cardMateria(nome, s) {
-  const r = resumoDisc(nome, s), info = discInfo()[nome] || {}, c = corDisc(nome), cp = capaDisc(nome), f = facCfg();
+  const r = resumoDisc(nome, s), info = discInfo()[nome] || {}, c = corDisc(nome), f = facCfg(), hoje = hojeIso();
   const pct = r.at.length ? Math.round(r.feitas / r.at.length * 100) : 0, abaixo = r.media != null && r.media < f.min;
-  const fundo = cp ? `background:linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)), url('${esc(cp)}') center/cover` : `background:${meshDe(c)}`;
-  return `<button class="mt2" data-a="estDisc" data-d="${esc(nome)}" data-s="${s}" style="--c:${c};${fundo}">
-    <span class="mt2-top"><span class="mt2-ic">${emojiDisc(nome)}</span><span class="mt2-n ${abaixo ? 'baixo' : ''}"><small>média</small>${fmtNota(r.media)}</span></span>
-    <span class="mt2-b"><b>${esc(nome)}</b><small>${esc(info.prof || (r.at.length ? plural(r.at.length, 'avaliação', 'avaliações') : 'Sem avaliações'))}</small>
-      <span class="mt2-p"><i style="width:${pct}%"></i></span><em>${r.feitas}/${r.at.length} entregues${r.atras ? ` · <u>${plural(r.atras, 'atrasada', 'atrasadas')}</u>` : ''}</em></span></button>`;
+  const prox = r.at.filter(a => a.Status !== 'Entregue').sort((a, b) => String(a.Data || '9').localeCompare(String(b.Data || '9')))[0];
+  const quando = a => !a.Data ? 'sem data' : a.Data < hoje ? 'atrasada' : emDias(difDias(hoje, a.Data)).toLowerCase();
+  const txt = prox ? `${tipoAv(prox.Tipo)[0]} ${esc(prox.Titulo)} · ${quando(prox)}` : '🎉 Tudo entregue';
+  return `<button class="mt3" data-a="estDisc" data-d="${esc(nome)}" data-s="${s}" style="--c:${c}">
+    <span class="mt3-top"><span class="mt3-emo">${emojiDisc(nome)}</span><span class="mt3-media ${abaixo ? 'baixo' : ''}">${fmtNota(r.media)}<small>média</small></span></span>
+    <b>${esc(nome)}</b><small>${esc([info.prof, info.hor].filter(Boolean).join(' · ') || (r.at.length ? plural(r.at.length, 'avaliação', 'avaliações') : 'Sem avaliações ainda'))}</small>
+    <span class="mt3-prog"><span><i style="width:${pct}%"></i></span><em>${pct}%</em></span>
+    <span class="mt3-prox ${r.atras ? 'atr' : ''}"><i></i><span>${r.atras ? plural(r.atras, 'atrasada', 'atrasadas') + ' · ' : ''}${txt}</span></span></button>`;
+}
+const DIAS_AULA = [['dom', 0], ['seg', 1], ['ter', 2], ['qua', 3], ['qui', 4], ['sex', 5], ['sab', 6]];
+/** "seg e qua, 19h" → [{ d: 1, h: '19:00' }, { d: 3, h: '19:00' }] */
+function lerHorario(txt) {
+  const t = semAcento(String(txt || '')).toLowerCase(), hm = t.match(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/), h = hm ? pad2(+hm[1]) + ':' + (hm[2] || '00') : '';
+  return DIAS_AULA.filter(([k]) => new RegExp('\\b' + k).test(t)).map(([, d]) => ({ d, h }));
+}
+/** Linha do tempo da semana com as aulas de cada matéria (vem do campo "Dias e horário"). */
+function aulasDaSemana(nomes) {
+  const info = discInfo(), hj = new Date().getDay(), por = {};
+  nomes.forEach(n => lerHorario((info[n] || {}).hor).forEach(x => { (por[x.d] = por[x.d] || []).push({ n, h: x.h, p: (info[n] || {}).prof }); }));
+  const dias = [1, 2, 3, 4, 5, 6, 0].filter(d => por[d]); if (!dias.length) return '';
+  const NOMES = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+  return `<div class="tsec"><b>Aulas da semana</b><small class="nota">pelo horário de cada matéria</small></div><div class="aul-tl">${dias.map(d => `<div class="aul-d ${d === hj ? 'hj' : ''}"><span class="aul-k">${d === hj ? 'HOJE' : NOMES[d]}</span><i></i>
+    <div class="aul-c">${por[d].sort((a, b) => a.h.localeCompare(b.h)).map(x => `<button data-a="estDisc" data-d="${esc(x.n)}" data-s="${E.est && E.est.sem || facCfg().atual}" style="--c:${corDisc(x.n)}"><em>${x.h || '—'}</em><b>${emojiDisc(x.n)} ${esc(x.n)}</b>${x.p ? `<small>${esc(x.p)}</small>` : ''}</button>`).join('')}</div></div>`).join('')}</div>`;
 }
 function linhaChegando(a) {
   const [e, c] = tipoAv(a.Tipo), d = a.Data, hoje = hojeIso(), df = d ? difDias(hoje, d) : null, atr = d && d < hoje;
@@ -12531,12 +12726,14 @@ function telaEstudos() {
   const doMes = pend.filter(a => String(a.Data || '').startsWith(ym)).length, mostra = E.estTodas ? pend : pend.slice(0, 5);
   return `${topo}
   ${cont && cont.sem === s ? `<button class="est-cont" data-a="estDisc" data-d="${esc(cont.disc)}" data-s="${cont.sem}">${ic('repeat')}<span>Continuar em <b>${esc(cont.disc)}</b></span>${ic('chev')}</button>` : ''}
-  <div class="est3"><div><b>${fmtNota(r.media)}</b><small>Média ${s === f.atual ? 'parcial' : s < f.atual ? 'final' : ''}</small></div><div><b>${r.ds.length}</b><small>${r.ds.length === 1 ? 'Matéria' : 'Matérias'}</small></div><div><b>${pend.length}</b><small>Pendentes${doMes ? ` · ${doMes} no mês` : ''}</small></div></div>
+  ${(() => { const tot = r.ds.reduce((a, d) => a + d.at.length, 0), ft = r.ds.reduce((a, d) => a + d.feitas, 0), p = tot ? Math.round(ft / tot * 100) : 0;
+    return `<div class="est-res"><div class="est-anel" style="--pe:${p}"><b>${p}<small>%</small></b></div><div class="t"><small>${rotPerH(s, tr)} · entregas</small><b>${ft} de ${plural(tot, 'avaliação feita', 'avaliações feitas')}</b>
+      <div class="est-mini"><span><b>${fmtNota(r.media)}</b>média ${s === f.atual ? 'parcial' : s < f.atual ? 'final' : ''}</span><span><b>${r.ds.length}</b>${r.ds.length === 1 ? 'matéria' : 'matérias'}</span><span><b>${pend.length}</b>pendentes${doMes ? ` · ${doMes} no mês` : ''}</span></div></div></div>`; })()}
   ${s !== f.atual ? `<button class="est-at" data-a="estTornarAtual" data-s="${s}">${s < f.atual ? 'Já passou' : 'Ainda vai começar'} · tornar ${esc(rotPer(s, tr))} o atual</button>` : ''}
   <div class="tsec"><b>Chegando</b><button data-a="estNovaAv" data-s="${s}">+ avaliação</button></div>
   ${pend.length ? `<div class="card ch2-l">${mostra.map(linhaChegando).join('')}${pend.length > 5 ? `<button class="ch2-mais" data-a="estTodas">${E.estTodas ? 'Mostrar menos' : `Ver todas · ${pend.length}`}</button>` : ''}</div>` : `<div class="card vazio">Nada pendente aqui</div>`}
   <div class="tsec"><b>Matérias</b><button data-a="estNovaDisc" data-s="${s}">+ matéria</button></div>
-  ${r.ds.length ? `<div class="mt2-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>` : `<button class="card vazio mt2-vazio" data-a="estNovaDisc" data-s="${s}">${ic('plus')}<span>Adicionar a primeira matéria (${rotPerH(s, tr)})</span></button>`}`;
+  ${r.ds.length ? `<div class="mt3-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>${aulasDaSemana(r.ds.map(d => d.nome))}` : `<button class="card vazio mt2-vazio" data-a="estNovaDisc" data-s="${s}">${ic('plus')}<span>Adicionar a primeira matéria (${rotPerH(s, tr)})</span></button>`}`;
 }
 function abrirTrilha(id) {
   const t = id ? trilhas().find(x => x.id === id) : null, ehFac = t && t.id === 'fac';
