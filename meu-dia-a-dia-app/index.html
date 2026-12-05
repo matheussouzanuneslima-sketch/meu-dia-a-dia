@@ -4064,7 +4064,7 @@
   body.fosco .seudia, body.fosco .dest-esc, body.fosco .card[class*="dest-"], body.fosco .saldo2.escuro, body.fosco .metas-topo { background: radial-gradient(70% 55% at 50% -12%, color-mix(in srgb, var(--pri) 50%, transparent), transparent 72%), color-mix(in srgb, var(--escuro, #1f1a17) 84%, transparent) !important;
     -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid rgba(255,255,255,.08) !important; box-shadow: 0 20px 40px -26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1) !important; }
   /* folhas que sobem (painéis) e menus: vidro bem borrado */
-  body.fosco .painel, body.fosco .nb-menu { background: color-mix(in srgb, var(--card) 96%, transparent) !important; -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); border: 1px solid var(--fb); }
+  body.fosco .painel:not(.jgx):not(.ficha-filme):not([style*="background"]), body.fosco .nb-menu { background: color-mix(in srgb, var(--card) 96%, transparent) !important; -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); border: 1px solid var(--fb); }
   body.fosco .bnav { background: color-mix(in srgb, var(--card) 58%, transparent) !important; -webkit-backdrop-filter: blur(24px) saturate(1.6) !important; backdrop-filter: blur(24px) saturate(1.6) !important; border: 1px solid var(--fb) !important; }
 
   /* céu com paisagem (montanhas, pinheiros, pássaros); passa borrado por trás dos cartões de vidro */
@@ -4352,7 +4352,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '145', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '146', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
