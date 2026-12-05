@@ -3083,6 +3083,12 @@
     :root:not([data-theme="light"]) body.tp-nevoadamanha { --t-bg: #0F1617; --t-card: #172123; --t-tx: #E8F0F0; --t-sub: #93A6AA; --t-line: #26333A; --t-soft: #1F2B2E; --t-pri: #7FA9B6; --t-esc: #1A2A2D; --t-esc2: #22383C; --t-lima: #BFCC9E; }
     :root:not([data-theme="light"]) body.tp-oasis { --t-bg: #12160F; --t-card: #1B2019; --t-tx: #EFEEE6; --t-sub: #A3A595; --t-line: #2C3329; --t-soft: #242A21; --t-pri: #8DB3A3; --t-esc: #22302A; --t-esc2: #2C3E36; --t-lima: #CDC9A8; }
   }
+  /* Sereno: verde e azul calmos; no escuro um fundo aveludado com brilhos suaves */
+  body.tp-on.tp-sereno { --t-bg: #EAF2EF; --t-card: #F8FBFA; --t-tx: #12302F; --t-sub: #6A8584; --t-line: #D3E2DD; --t-soft: #DFEBE7; --t-pri: #2A8577; --t-esc: #123A44; --t-esc2: #1C5A5E; --t-lima: #A6DCC8; background-image: radial-gradient(900px 600px at 0% -10%, rgba(120,200,175,.35), transparent 60%), radial-gradient(800px 600px at 110% 40%, rgba(130,180,230,.30), transparent 60%) !important; background-attachment: fixed !important; }
+  :root[data-theme="dark"] body.tp-on.tp-sereno { --t-bg: #0B1619; --t-card: #12232A; --t-tx: #E4F1EE; --t-sub: #8AA8A6; --t-line: #1F363C; --t-soft: #172C33; --t-pri: #5FC1A8; --t-esc: #0F2E36; --t-esc2: #17494E; --t-lima: #93D6BE; background-image: radial-gradient(1000px 700px at 5% -10%, rgba(50,150,130,.24), transparent 60%), radial-gradient(900px 650px at 110% 35%, rgba(45,95,170,.22), transparent 60%), radial-gradient(800px 600px at 30% 115%, rgba(30,120,95,.2), transparent 60%) !important; background-attachment: fixed !important; }
+  :root[data-theme="dark"] body.tp-sereno .card, :root[data-theme="dark"] body.tp-sereno .seudia, :root[data-theme="dark"] body.tp-sereno .faixa { box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 14px 30px -22px rgba(0,0,0,.8) !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.tp-on.tp-sereno { --t-bg: #0B1619; --t-card: #12232A; --t-tx: #E4F1EE; --t-sub: #8AA8A6; --t-line: #1F363C; --t-soft: #172C33; --t-pri: #5FC1A8; --t-esc: #0F2E36; --t-esc2: #17494E; --t-lima: #93D6BE; background-image: radial-gradient(1000px 700px at 5% -10%, rgba(50,150,130,.24), transparent 60%), radial-gradient(900px 650px at 110% 35%, rgba(45,95,170,.22), transparent 60%), radial-gradient(800px 600px at 30% 115%, rgba(30,120,95,.2), transparent 60%) !important; background-attachment: fixed !important; }
+  :root:not([data-theme="light"]) body.tp-sereno .card, :root:not([data-theme="light"]) body.tp-sereno .seudia, :root:not([data-theme="light"]) body.tp-sereno .faixa { box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 14px 30px -22px rgba(0,0,0,.8) !important; } }
   body.tp-on .dest-esc, body.tp-on .seudia, body.tp-on .saldo2.escuro, body.tp-on .metas-topo { background: linear-gradient(150deg, var(--t-esc), var(--t-esc2)) !important; border: 0 !important; }
   body.tp-on .dest-esc::after { background: radial-gradient(circle, color-mix(in srgb, var(--t-lima) 40%, transparent), transparent 70%) !important; }
   body.tp-on .dest-esc .sec, body.tp-on .dest-esc > .sec { color: var(--t-lima) !important; }
@@ -4129,6 +4135,7 @@ const TEMAS_PRONTOS = {
   'Terracota': { d: 'Barro, pimenta e areia', c: ['#AE431E', '#D06224', '#EAC891', '#F7EEE4'] },
   'Deserto': { d: 'Laranja de cacto e verde escuro', c: ['#233A2A', '#EE7326', '#F7A35E', '#F5EDE3'] },
   'Natal': { d: 'Verde e vermelho, com neve caindo', c: ['#14532D', '#B91C1C', '#F5D08A', '#F7F3EC'] },
+  'Sereno': { d: 'Verde e azul que trazem paz; no escuro, aveludado', c: ['#123A44', '#2A8577', '#A6DCC8', '#EAF2EF'] },
   'Azul Marinho': { d: 'Azul profundo e céu claro', c: ['#13233F', '#1F4E8C', '#9CC3F0', '#EEF2F7'] },
   'Cereja': { d: 'Vermelho cereja e rosa claro', c: ['#5E0B17', '#C8102E', '#FFC9C9', '#FBF0F0'] },
   'Cinza Urbano': { d: 'Cinzas de cidade, bem sóbrio', c: ['#1E2024', '#3F4652', '#C9CDD4', '#EEEFF1'] },
@@ -4170,7 +4177,7 @@ function neveNatal(ligar) { let n = $('neveNatal'); if (!ligar) { if (n) n.remov
   document.body.prepend(n); }
 function aplicarTemaPronto(previa) {
   const n = previa || cfg('TemaPronto', 'Nenhum'); Object.keys(TEMAS_PRONTOS).forEach(k => document.body.classList.toggle('tp-' + semAcento(k).replace(/[^a-z]/g, ''), k === n && !!TEMAS_PRONTOS[k]));
-  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); neveNatal(n === 'Natal'); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !TEMAS_PRONTOS[n].escuro && !['Respiro', 'Névoa da Manhã', 'Oásis'].includes(n));
+  document.body.classList.toggle('tp-on', !!TEMAS_PRONTOS[n]); neveNatal(n === 'Natal'); document.body.classList.toggle('tp-gen', !!TEMAS_PRONTOS[n] && !TEMAS_PRONTOS[n].escuro && !['Respiro', 'Névoa da Manhã', 'Oásis', 'Sereno'].includes(n));
   const noite = !!(TEMAS_PRONTOS[n] && TEMAS_PRONTOS[n].escuro); document.body.classList.toggle('tp-noite', noite);
   if (noite) document.documentElement.dataset.theme = 'dark'; else if (document.body.dataset.noiteAntes !== undefined) { const t = cfg('Tema', 'Claro'); if (t === 'Claro') document.documentElement.dataset.theme = 'light'; else if (t !== 'Escuro') delete document.documentElement.dataset.theme; }
   if (noite) document.body.dataset.noiteAntes = '1'; else delete document.body.dataset.noiteAntes;
@@ -4212,7 +4219,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '142', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '143', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
