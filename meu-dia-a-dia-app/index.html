@@ -4493,7 +4493,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '151', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '152', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4663,7 +4663,7 @@ async function carregarFirebase() {
     async acharCodigo(c) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('codigo', '==', c), F.limit(1))); let r = null; q.forEach(d => { r = Object.assign({ uid: d.id }, d.data()); }); return r; },
     async lerPerfil(uid) { const d = await F.getDoc(F.doc(db, 'perfis', uid)); return d.exists() ? d.data() : null; },
     async buscarPerfis(w) { const q = await F.getDocs(F.query(F.collection(db, 'perfis'), F.where('prefixos', 'array-contains', w), F.limit(25))); const r = []; q.forEach(d => r.push(Object.assign({ uid: d.id }, d.data()))); return r; },
-    registrarUso(uid, base, telas, erros, dia) { const d = Object.assign({}, base, { telas: Object.fromEntries(Object.entries(telas).map(([k, v]) => [k, F.increment(v)])), dias: { [dia]: true } });
+    registrarUso(uid, base, telas, erros, dia) { const d = Object.assign({}, base, { dias: { [dia]: true } }); if (Object.keys(telas).length) d.telas = Object.fromEntries(Object.entries(telas).map(([k, v]) => [k, F.increment(v)])); // lista vazia com merge apagaria a contagem
       if (erros.length) d.erros = F.arrayUnion(...erros); return F.setDoc(F.doc(db, 'uso', uid), d, { merge: true }); },
     async souDono() { await F.getDocs(F.query(F.collection(db, 'uso'), F.limit(1))); return true; },
     async lerFuncoes() { const d = await F.getDoc(F.doc(db, 'app', 'funcoes')); return d.exists() ? d.data() : null; },
