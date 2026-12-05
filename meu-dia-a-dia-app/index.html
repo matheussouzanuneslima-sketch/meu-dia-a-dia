@@ -2208,6 +2208,7 @@
 
   /* v44 · Filmes com cara de cinema/streaming */
   .fm-po { aspect-ratio: 2 / 3; width: 100%; border-radius: 14px; background-size: cover; background-position: center; box-shadow: 0 14px 24px -14px rgba(0,0,0,.55); }
+  .fm-po.vazio span { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
   .fm-po.vazio { background: linear-gradient(160deg, var(--cor), #141414); color: rgba(255,255,255,.9); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 10px; text-align: center; font-weight: 800; font-size: 12.5px; }
   .fm-po.vazio svg.i { width: 30px; height: 30px; opacity: .7; }
   .fm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
@@ -3243,8 +3244,13 @@
   /* =================== v71 · ideias =================== */
   .fc-wrap { display: grid; justify-items: center; gap: 14px; margin: 8px 0 18px; }
   .fc-anel { position: relative; width: min(270px, 74vw); aspect-ratio: 1; } .fc-anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .fc-anel .tr { fill: none; stroke: var(--line); stroke-width: 12; } .fc-anel .ar { fill: none; stroke: var(--pri); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--pri) 45%, transparent)); }
-  .fc-t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .fc-t b { font-size: 56px; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums; } .fc-t small { font-weight: 800; color: var(--pri); font-size: 13px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fc-anel .tr { fill: none; stroke: var(--line); stroke-width: 12; } .fc-anel .ar { fill: none; stroke: var(--pri); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+  .fc-anel { margin: 0 auto; border-radius: 50%; box-shadow: 0 18px 50px -24px color-mix(in srgb, var(--pri) 55%, transparent); }
+  .fc-t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .fc-t { width: 100%; height: 100%; padding: 0; border: 0; background: none; color: var(--tx); font: inherit; border-radius: 50%; justify-items: center; } .fc-t b { display: block; width: 100%; text-align: center; font-size: clamp(40px, 14vw, 58px); line-height: 1; font-weight: 800; letter-spacing: -2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fc-t small { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-weight: 800; color: var(--pri); font-size: 12.5px; white-space: nowrap; } .fc-t small svg.i { width: 13px; height: 13px; }
+  .painel .fc-dur { flex-wrap: wrap; overflow: visible; justify-content: center; } .fc-man input:focus { outline: 0; border-bottom-color: var(--pri) !important; } .fc-man input { border-top: 0 !important; border-left: 0 !important; border-right: 0 !important; -moz-appearance: textfield; } .fc-man input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .fc-man { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 14px; } .fc-man .ibtn { width: 48px; height: 48px; font-size: 24px; font-weight: 800; }
+  .fc-man label { display: flex; align-items: baseline; gap: 6px; } .fc-man input { width: 110px; text-align: center; font-size: 40px; font-weight: 900; border: 0 !important; border-bottom: 2px solid var(--line) !important; border-radius: 0 !important; background: none !important; color: var(--tx); padding: 4px; box-shadow: none !important; } .fc-man span { font-weight: 800; color: var(--sub); }
   @media (prefers-reduced-motion: no-preference) { .fc-anel.rodando::after { content: ''; position: absolute; inset: 8%; border-radius: 50%; box-shadow: 0 0 0 0 color-mix(in srgb, var(--pri) 30%, transparent); animation: respiraFab 4s ease-out infinite; } }
   .fc-bts { display: flex; gap: 10px; width: min(360px, 100%); } .fc-b1, .fc-b2 { border: 0; border-radius: 18px; height: 56px; font: inherit; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .fc-b1 { flex: 1; background: var(--pri); color: #fff; } .fc-b2 { flex: 1; background: var(--card); color: var(--tx); box-shadow: var(--sombra1); } .fc-b2 svg.i { width: 18px; height: 18px; }
@@ -3273,9 +3279,12 @@
   .dl-est i.vz { background: none; border: 2px dashed var(--line); border-bottom: 0; height: 84px; cursor: default; box-shadow: none; } .dl-prat { height: 9px; border-radius: 3px; background: linear-gradient(#a16a3d, #7a4b26); box-shadow: 0 6px 10px -4px rgba(0,0,0,.3); }
   @media (prefers-reduced-motion: no-preference) { #main.chegou .dl-est i:not(.vz) { animation: livroCai .6s cubic-bezier(.2,1.3,.4,1) both; animation-delay: calc(var(--i, 0) * 70ms + .15s); } } @keyframes livroCai { from { transform: translateY(-120px) rotate(-8deg); opacity: 0; } }
   .card.pv { background: linear-gradient(150deg, #2b2522, #3c332e) !important; color: #fff; } .pv .sec { color: #f5c9a8 !important; display: flex; gap: 6px; align-items: center; } .pv .sec svg.i { width: 15px; height: 15px; }
+  .pv-cd.hj b, .pv-cd b:only-child { font-size: 13.5px !important; letter-spacing: -.2px; }
   .pv-i { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.07); border-radius: 16px; padding: 10px; margin-top: 8px; cursor: pointer; } .pv-cd { width: 54px; height: 54px; border-radius: 15px; display: grid; place-content: center; text-align: center; flex: none; } .pv-cd.r { background: #dc2626; } .pv-cd.o { background: #d97706; } .pv-cd b { font-size: 22px; line-height: 1; } .pv-cd small { font-size: 10px; font-weight: 800; }
   .pv-i .t b { display: block; font-size: 14px; } .pv-i .t small { font-size: 12px; opacity: .8; } .pv-i u { text-decoration: none; font-weight: 800; color: #dcf28e; }
-  .rl { position: relative; display: grid; place-items: center; margin: 14px 0; } .rl-roda { width: min(290px, 78vw); aspect-ratio: 1; border-radius: 50%; position: relative; border: 8px solid #fff; box-shadow: 0 24px 44px -20px rgba(0,0,0,.45), inset 0 0 0 2px rgba(0,0,0,.05); }
+  .painel.rl-painel { min-height: min(86vh, 760px); display: flex; flex-direction: column; } .rl-painel .rl { flex: 1; align-content: center; }
+  .rl-in { position: relative; display: grid; place-items: center; } .rl-roda svg { width: 100%; height: 100%; display: block; border-radius: 50%; } .rl-roda text { fill: #fff; font-weight: 800; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(0,0,0,.18); stroke-width: 2px; font-family: inherit; }
+  .rl { position: relative; display: grid; place-items: center; margin: 14px 0; } .rl-roda { width: min(330px, 84vw, 52vh); aspect-ratio: 1; border-radius: 50%; position: relative; border: 8px solid #fff; box-shadow: 0 24px 44px -20px rgba(0,0,0,.45), inset 0 0 0 2px rgba(0,0,0,.05); }
   .rl-roda span { position: absolute; left: 50%; top: 0; height: 50%; width: 0; transform-origin: 0 100%; } .rl-roda em { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; writing-mode: vertical-rl; text-orientation: mixed; max-height: 110px; overflow: hidden; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
   .rl-seta { position: absolute; top: -4px; z-index: 2; width: 0; height: 0; border: 15px solid transparent; border-top: 24px solid var(--tx); filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
   .rl-btn { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 5px solid #fff; background: var(--tx); color: var(--card); font: inherit; font-weight: 800; box-shadow: 0 8px 18px -6px rgba(0,0,0,.5); }
@@ -3284,6 +3293,8 @@
   .mapa-painel { padding-bottom: 12px !important; } .mp { height: min(62vh, 560px); border-radius: 18px; overflow: hidden; margin-top: 10px; background: var(--soft); } .mp-leg { display: flex; gap: 14px; align-items: center; font-weight: 800; font-size: 12.5px; } .mp-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; } .mp-leg .v { background: #16a34a; } .mp-leg .q { background: #ea580c; } .mp-leg em { margin-left: auto; font-style: normal; color: var(--sub); font-size: 11.5px; }
   .mp-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; color: #fff; box-shadow: 0 6px 12px -4px rgba(0,0,0,.45); border: 2px solid #fff; } .mp-pin svg.i { transform: rotate(45deg); width: 14px; height: 14px; } .mp-pin.v { background: #16a34a; } .mp-pin.q { background: #ea580c; }
   .ocr-img { position: relative; height: 260px; border-radius: 16px; background-size: cover; background-position: center; overflow: hidden; margin: 10px 0; } .ocr-linha { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #22c55e; box-shadow: 0 0 16px #22c55e; animation: scanL 1.6s ease-in-out infinite alternate; } @keyframes scanL { to { top: calc(100% - 3px); } }
+  .ocr-fr { display: flex; flex-wrap: wrap; gap: 6px; max-height: 56vh; overflow: auto; margin: 6px 0 4px; padding: 2px; } .ocr-fr button { text-align: left; padding: 8px 11px; border-radius: 12px; background: color-mix(in srgb, var(--tx) 5%, transparent); border: 1.5px solid transparent; font-size: 14px; line-height: 1.4; color: var(--tx); }
+  .ocr-fr button.on { background: color-mix(in srgb, var(--pri) 14%, var(--card)); border-color: var(--pri); font-weight: 700; }
   .ocr-bar { height: 6px; border-radius: 6px; background: var(--soft); overflow: hidden; } .ocr-bar i { display: block; height: 100%; width: 3%; background: var(--pri); transition: width .3s; }
   .cit-b { margin-top: 4px; } .cit-b .bn-h span { display: flex; gap: 12px; } .cit-b .bn-h .lk { display: inline-flex; gap: 4px; align-items: center; } .cit-b .bn-h .lk svg.i { width: 14px; height: 14px; }
   .cit { position: relative; background: color-mix(in srgb, var(--pri) 7%, var(--card)); border-left: 3px solid var(--pri); border-radius: 4px 14px 14px 4px; padding: 10px 40px 10px 12px; margin-bottom: 8px; } .cit p { margin: 0; font-style: italic; font-family: Georgia, 'Lora', serif; font-size: 14.5px; line-height: 1.5; } .cit small { font-size: 11px; font-weight: 800; color: var(--sub); } .cit .ibtn { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; background: none; border: 0; box-shadow: none; color: var(--sub); } .cit .ibtn svg.i { width: 14px; height: 14px; }
@@ -3763,6 +3774,7 @@
   .fx-bg { position: absolute; inset: -60px; z-index: -1; background-size: cover; background-position: center; filter: blur(50px) saturate(1.3); opacity: .22; }
   .fx-capa .cover, .fx-capa .fm-po { width: 100% !important; height: auto !important; aspect-ratio: 2 / 3; border-radius: 16px !important; box-shadow: 0 24px 40px -18px color-mix(in srgb, var(--c) 60%, #000), 0 0 0 1px rgba(255,255,255,.15) !important; margin: 0 !important; font-size: 14px; }
   .fx-info { min-width: 0; display: grid; gap: 6px; padding-bottom: 4px; }
+  .fx-hero.sem-capa { grid-template-columns: minmax(0, 1fr) !important; } .fx-hero.sem-capa .fx-tit { overflow-wrap: anywhere; }
   .fx-chips { display: flex; flex-wrap: wrap; gap: 6px; } .fx-chips span { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid color-mix(in srgb, var(--c) 25%, var(--line)); }
   .fx-tit { margin: 2px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.08; letter-spacing: -.5px; overflow-wrap: anywhere; text-transform: none; }
   .fx-sub { font-size: 14px; color: var(--sub); font-weight: 600; }
@@ -4200,7 +4212,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '141', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '142', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7803,7 +7815,7 @@ const CARTAO = {
   provas() {
     const ps = provasSemana(); if (!ps.length) return '';
     return `<div class="card pv dest-pv"><div class="sec">${ic('cap')} Provas da semana</div>${ps.map(a => { const n = difDias(hojeIso(), a.Data), r = resumoDisc(a.Disciplina, semDe(a)), pr = r && r.precisa;
-      return `<div class="pv-i" data-a="estDisc" data-d="${esc(a.Disciplina || '')}" data-s="${semDe(a)}"><div class="pv-cd ${n <= 2 ? 'r' : 'o'}"><b>${n}</b><small>${n === 1 ? 'dia' : 'dias'}</small></div><div class="t"><b>${esc(a.Titulo)}${a.Disciplina ? ' · ' + esc(a.Disciplina) : ''}</b><small>${n === 0 ? 'hoje' : nomeDia(a.Data)}${pr != null && pr > 0 ? ` · precisa tirar <u>${pr > 10 ? 'mais de 10' : pr.toFixed(1).replace('.', ',')}</u>` : ''}</small></div></div>`; }).join('')}</div>`;
+      return `<div class="pv-i" data-a="estDisc" data-d="${esc(a.Disciplina || '')}" data-s="${semDe(a)}"><div class="pv-cd ${n <= 2 ? 'r' : 'o'} ${n === 0 ? 'hj' : ''}">${n === 0 ? '<b>Hoje</b>' : n === 1 ? '<b>Amanhã</b>' : `<b>${n}</b><small>dias</small>`}</div><div class="t"><b>${esc(a.Titulo)}${a.Disciplina ? ' · ' + esc(a.Disciplina) : ''}</b><small>${n === 0 ? 'é hoje, boa prova! 🍀' : nomeDia(a.Data)}${pr != null && pr > 0 ? ` · precisa tirar <u>${pr > 10 ? 'mais de 10' : pr.toFixed(1).replace('.', ',')}</u>` : ''}</small></div></div>`; }).join('')}</div>`;
   },
   estacao: () => sugestaoEstacao(),
   leitura() {
@@ -9369,6 +9381,11 @@ const ACOES = {
   focoDe: ({ d }) => { const f = estadoFoco(); if (!f) E.focoAlvo = d === 'Leitura' ? (opcoesFoco().find(o => o.startsWith('Leitura')) || 'Livre') : d; ACOES.ir({ v: 'foco' }); },
   focoVoltar: () => history.back(),
   focoDur: ({ v }) => { E.focoDur = +v; render(); },
+  focoOutro: () => { const d = E.focoDur || 25; abrirVeu(`<h2>Quanto tempo?</h2><div class="fc-man"><button class="ibtn" data-a="focoMais" data-v="-5" aria-label="Menos 5 minutos">−</button><label><input id="focoMin" type="number" inputmode="numeric" min="1" max="240" value="${d}"><span>min</span></label><button class="ibtn" data-a="focoMais" data-v="5" aria-label="Mais 5 minutos">+</button></div>
+    <div class="chips fc-dur">${[5, 10, 30, 45, 60, 90].map(m => `<button class="chip" data-a="focoMinOk" data-v="${m}">${m} min</button>`).join('')}</div><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="focoMinOk">Usar esse tempo</button></div>`, 'medio');
+    setTimeout(() => { const i = $('focoMin'); if (i) { i.focus(); i.select(); } }, 250); },
+  focoMais: ({ v }) => { const i = $('focoMin'); if (i) i.value = Math.min(240, Math.max(1, (parseInt(i.value, 10) || 0) + +v)); },
+  focoMinOk: ({ v }) => { const m = Math.round(+v || parseInt(($('focoMin') || {}).value, 10)); if (!(m >= 1 && m <= 240)) return toast('Escolha entre 1 e 240 minutos.', true); E.focoDur = m; fecharVeu(); render(); },
   focoIni: () => { const alvo = ($('focoAlvo') || {}).value || 'Livre', dur = E.focoDur || 25; ls.set(FOCO_LS, { ini: Date.now(), dur, disc: alvo }); vibrar(20); if ('Notification' in window && Notification.permission === 'default' && liga('AvisosCel')) Notification.requestPermission(); render(); tickFoco(); },
   focoPausa: () => { const f = ls.get(FOCO_LS); if (!f) return; if (f.pausa) { f.ini += Date.now() - f.pausa; delete f.pausa; } else f.pausa = Date.now(); ls.set(FOCO_LS, f); render(); if (!f.pausa) tickFoco(); },
   focoFim: () => terminarFoco(false),
@@ -9377,7 +9394,9 @@ const ACOES = {
   mapaLugares: () => abrirMapa(),
   escanearNota: async () => { try { const t = await lerTextoFoto('Lendo a nota fiscal'); if (t == null) return; const o = lerNotaFiscal(t); fecharVeu(); setTimeout(() => { abrirLanc(null, Object.assign({ Tipo: 'Saída' }, o)); if (!o.Valor) toast('Não achei o total. Digite o valor.', true); }, 350); } catch (e) { toast(e.message, true); } },
   citNova: ({ id }) => abrirCitacao(id, ''),
-  citFoto: async ({ id }) => { try { const t = await lerTextoFoto('Lendo a página'); if (t == null) return; abrirCitacao(id, t.replace(/-\n/g, '').replace(/\s*\n\s*/g, ' ').trim()); } catch (e) { toast(e.message, true); } },
+  citFoto: async ({ id }) => { try { const t = await lerTextoFoto('Lendo a página'); if (t == null) return; escolherFrases(id, t); } catch (e) { toast(e.message, true); } },
+  frTroca: ({ v }, el) => { const o = E.frOcr; if (!o) return; o.sel.has(+v) ? o.sel.delete(+v) : o.sel.add(+v); el.classList.toggle('on', o.sel.has(+v)); vibrar(6); const b = $('frOk'); if (b) { b.disabled = !o.sel.size; b.textContent = o.sel.size ? `Usar ${plural(o.sel.size, 'frase', 'frases')}` : 'Usar as frases'; } },
+  frUsar: ({ v }) => { const o = E.frOcr; if (!o) return; const t = v === 'tudo' ? o.fr.join(' ') : [...o.sel].sort((a, b) => a - b).map(i => o.fr[i]).join(' '); fecharVeu(); setTimeout(() => abrirCitacao(o.id, t), 300); },
   citApagar: ({ id, k }) => { const l = T('Livros').find(x => x.ID === id); const c = (l.Citacoes || []).slice(); c.splice(+k, 1); salvarItem('Livros', Object.assign({}, l, { Citacoes: c }), 'Citação apagada'); abrirFichaLivro(id); },
   usarEstacao: ({ v }) => { salvarConfig({ TemaPronto: v }, 'Tema ' + v + ' ligado ✓'); aplicarCor(); },
   semEstacao: ({ v }) => { salvarConfig({ ['Sug' + v + hojeIso().slice(0, 4)]: 'nao' }, ''); render(); },
@@ -14268,8 +14287,8 @@ function corDaCapa(src, cb) { if (!src) return; const im = new Image(); im.cross
 function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado }) {
   const abasOk = abas.filter(a => a[2]);
   abrirVeu(`<div class="fx" style="--c:${cor}">
-    <div class="fx-hero">${capaSrc ? `<div class="fx-bg" style="background-image:url('${esc(capaSrc)}')"></div>` : ''}
-      <div class="fx-capa">${capaHtml}</div>
+    <div class="fx-hero ${capaSrc ? '' : 'sem-capa'}">${capaSrc ? `<div class="fx-bg" style="background-image:url('${esc(capaSrc)}')"></div>` : ''}
+      ${capaSrc ? `<div class="fx-capa">${capaHtml}</div>` : ''}
       <div class="fx-info">
         <h2 class="fx-tit" lang="pt-BR">${esc(titulo)}</h2>${sub ? `<div class="fx-sub">${sub}</div>` : ''}
         <div class="fl-est fx-est">${estrelas}</div>${status ? `<p class="fx-st">${status}</p>` : ''}
@@ -14289,12 +14308,13 @@ function abrirFichaFilme(id) {
     : f.Status === 'Assistindo' ? `<button class="fx-b1" data-a="filmeVisto" data-id="${esc(f.ID)}">${ic('check')} Terminei a série</button>`
     : serie ? `<button class="fx-b1" data-a="filmeComecar" data-id="${esc(f.ID)}">▶ Comecei a ver</button><button class="fx-b2" data-a="filmeVisto" data-id="${esc(f.ID)}">Já vi</button>`
     : `<button class="fx-b1" data-a="filmeVisto" data-id="${esc(f.ID)}">${ic('check')} Já vi</button>`;
+  const kpiOnde = !!f.Onde;
   montarFicha({ cor: corLivro(f), capaHtml: poster(f, 'g'), capaSrc: f.Capa, chips: [tipoFilme(f), f.Ano, f.Duracao].filter(Boolean), titulo: f.Titulo, sub: f.Diretor ? `Direção: ${esc(f.Diretor)}` : '',
     estrelas: [1, 2, 3, 4, 5].map(n => `<button data-a="estrelaFilme" data-id="${esc(f.ID)}" data-v="${n}" class="${n <= num(f.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join(''), status,
     acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="filme" data-id="${esc(f.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3" data-a="editarFilme" data-id="${esc(f.ID)}" aria-label="Editar">${ic('pen')}</button>`,
     kpis: [f.Duracao ? ['clock', esc(String(f.Duracao).replace(/min$/, 'm')), 'duração'] : serie && f.Temporadas ? ['tv', esc(f.Temporadas), 'temporadas'] : null, ['repeat', num(f.Vezes) || (f.Status === 'Visto' ? 1 : 0), 'vezes visto'], f.Onde ? ['tv', esc(f.Onde), 'onde'] : null].filter(Boolean),
     extra: linhaRecomendado(f), abas: [['fxSin', 'Sinopse', f.Sinopse], ['fxRes', 'Minha opinião', f.Resenha], ['fxFav', 'Favoritas', f.Favoritos]],
-    lado: fxDet([['Tipo', tipoFilme(f)], ['Gênero', f.Genero], ['Ano', f.Ano], ['Duração', f.Duracao], ['Direção', f.Diretor], ['Onde', f.Onde], ['Visto em', f.Data && f.Status === 'Visto' ? fmt(f.Data) : '']]) + blocoNotas('filme:' + f.ID, 'Anotações') });
+    lado: fxDet([['Tipo', tipoFilme(f)], ['Gênero', f.Genero], ['Ano', f.Ano], ['Duração', f.Duracao], ['Direção', f.Diretor], ['Onde', f.Onde && !kpiOnde ? f.Onde : ''], ['Visto em', f.Data && f.Status === 'Visto' ? fmt(f.Data) : '']]) + blocoNotas('filme:' + f.ID, 'Anotações') });
 }
 function abrirFichaLivro(id) {
   const l = T('Livros').find(x => x.ID === id); if (!l) return; const tot = num(l.Paginas);
@@ -14334,11 +14354,11 @@ function telaFoco() {
   const top = Object.entries(porDisc).sort((a, b) => b[1] - a[1])[0];
   const alvo = E.focoAlvo || (f && f.disc) || opcoesFoco()[0], dur = E.focoDur || (f && f.dur) || 25;
   const tot = (f ? f.dur : dur) * 60000, resta = f ? f.resta : tot, C = 2 * Math.PI * 86;
-  return `<div class="fc-volta"><button class="ibtn" data-a="focoVoltar" aria-label="Voltar">${ic('chevl')}</button></div>${cabeca('Foco', f ? (f.pausa ? 'Pausado' : 'Concentrado em ' + esc(f.disc)) : 'Escolha no que focar', '')}
+  return `<div class="fc-volta"><button class="ibtn" data-a="focoVoltar" aria-label="Voltar">${ic('chevl')}</button></div>${cabeca('Foco', f ? (f.pausa ? 'Pausado' : 'Concentrado') : 'Escolha no que focar e por quanto tempo', '')}
   <div class="fc-wrap"><div class="fc-anel ${f && !f.pausa ? 'rodando' : ''}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" class="tr"/><circle id="fcArc" cx="100" cy="100" r="86" class="ar" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - resta / tot)}"/></svg>
-    <div class="fc-t"><b id="fcTempo">${pad2(Math.floor(resta / 60000))}:${pad2(Math.floor(resta / 1000) % 60)}</b><small>${esc(f ? f.disc : alvo)}</small></div></div>
+    ${f ? `<div class="fc-t"><b id="fcTempo">${pad2(Math.floor(resta / 60000))}:${pad2(Math.floor(resta / 1000) % 60)}</b></div>` : `<button class="fc-t" data-a="focoOutro" aria-label="Escolher o tempo"><b id="fcTempo">${pad2(Math.floor(resta / 60000))}:${pad2(Math.floor(resta / 1000) % 60)}</b><small>${ic('pen')} mudar</small></button>`}</div>
   ${f ? `<div class="fc-bts"><button class="fc-b2" data-a="focoPausa" aria-label="${f.pausa ? 'Continuar' : 'Pausar'}">${ic(f.pausa ? 'walk' : 'clock')}<span>${f.pausa ? 'Continuar' : 'Pausar'}</span></button><button class="fc-b1" data-a="focoFim">Terminar</button></div>`
-    : `<div class="chips fc-dur">${[15, 25, 50].map(m => `<button class="chip ${dur === m ? 'on' : ''}" data-a="focoDur" data-v="${m}">${m} min</button>`).join('')}</div>
+    : `<div class="chips fc-dur">${[15, 25, 50].map(m => `<button class="chip ${dur === m ? 'on' : ''}" data-a="focoDur" data-v="${m}">${m} min</button>`).join('')}<button class="chip ${[15, 25, 50].includes(dur) ? '' : 'on'}" data-a="focoOutro">${[15, 25, 50].includes(dur) ? 'Outro' : dur + ' min'}</button></div>
        <label class="fc-sel">${ic('target')}<select id="focoAlvo">${opcoesFoco().map(o => `<option ${o === alvo ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
        <button class="btn pri fc-go" data-a="focoIni">${ic('timer')} Começar</button>`}</div>
   <div class="fc-st"><div><b>${Math.floor(sem / 60)}h ${pad2(sem % 60)}</b><small>esta semana</small></div><div><b>${hj}</b><small>${hj === 1 ? 'sessão hoje' : 'sessões hoje'}</small></div><div><b>${top ? esc(top[0].replace('Leitura: ', '').slice(0, 10)) : '—'}</b><small>mais focado</small></div></div>`;
@@ -14436,8 +14456,14 @@ function provasSemana() {
 function abrirRoleta() {
   const lista = T('Filmes').filter(f => f.Status === 'Quero ver'); if (lista.length < 2) return toast(lista.length ? 'Coloque mais um filme em "Quero ver" para sortear.' : 'Sua lista "Quero ver" está vazia.');
   const fs = lista.slice().sort(() => Math.random() - .5).slice(0, 8), n = fs.length, cores = ['#c2410c', '#8d5fcf', '#1F4E8C', '#3f7d1c', '#e0a326', '#be185d', '#0d9488', '#475569'];
-  const grad = fs.map((_, k) => `${cores[k % 8]} ${k / n * 360}deg ${(k + 1) / n * 360}deg`).join(', ');
-  abrirVeu(`<h2>O que assistir hoje?</h2><div class="rl"><span class="rl-seta"></span><div class="rl-roda" id="rlRoda" style="background:conic-gradient(${grad})">${fs.map((f, k) => `<span style="transform:rotate(${(k + .5) / n * 360}deg)"><em>${esc(f.Titulo.slice(0, 14))}</em></span>`).join('')}</div><button class="rl-btn" data-a="roletaGira">Girar</button></div><div id="rlRes" class="rl-res"></div>`, 'medio');
+  // Roda em SVG: cada nome vai deitado ao longo da fatia, em até 2 linhas, com a letra encolhendo para caber
+  const pt = (g, r) => { const a = g * Math.PI / 180; return [(150 + r * Math.sin(a)).toFixed(2), (150 - r * Math.cos(a)).toFixed(2)]; };
+  const linhas = t => { const ps = String(t).split(/\s+/), out = ['']; ps.forEach(p => { const l = out[out.length - 1]; if (l && (l + ' ' + p).length > 15 && out.length < 2) out.push(p); else out[out.length - 1] = l ? l + ' ' + p : p; }); return out.map(l => l.length > 18 ? l.slice(0, 17) + '…' : l); };
+  const fatias = fs.map((f, k) => { const a0 = k / n * 360, a1 = (k + 1) / n * 360, m = (a0 + a1) / 2, [x0, y0] = pt(a0, 146), [x1, y1] = pt(a1, 146), ls = linhas(f.Titulo), lmax = Math.max(...ls.map(l => l.length));
+    const fsz = Math.max(8.5, Math.min(13, 98 / (lmax * .56), n > 6 ? 11.5 : 13)), alt = fsz * 1.12;
+    return `<path d="M150 150 L${x0} ${y0} A146 146 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1} Z" fill="${cores[k % 8]}"/>
+      <text transform="translate(150 150) rotate(${(m - 90).toFixed(2)}) translate(92 0)" font-size="${fsz.toFixed(1)}">${ls.map((l, i) => `<tspan x="0" y="${((i - (ls.length - 1) / 2) * alt).toFixed(1)}">${esc(l)}</tspan>`).join('')}</text>`; }).join('');
+  abrirVeu(`<h2>O que assistir hoje?</h2><div class="rl"><div class="rl-in"><span class="rl-seta"></span><div class="rl-roda" id="rlRoda"><svg viewBox="0 0 300 300" aria-hidden="true">${fatias}</svg></div><button class="rl-btn" data-a="roletaGira">Girar</button></div></div><div id="rlRes" class="rl-res"></div>`, 'medio rl-painel');
   E.roleta = fs;
 }
 function girarRoleta() {
@@ -14492,10 +14518,36 @@ async function abrirMapa() {
 let TESS = null;
 function carregarTesseract() { if (TESS) return TESS; TESS = new Promise((ok, er) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => ok(window.Tesseract); s.onerror = () => { TESS = null; er(new Error('Precisa de internet na primeira vez.')); }; document.head.appendChild(s); }); return TESS; }
 function escolherFoto() { return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.onchange = () => ok(i.files[0] || null); i.click(); }); }
+/** Antes de ler: gira conforme a câmera, ajusta o tamanho e deixa em preto e branco com contraste (foto de celular vem grande, torta e escura). */
+async function prepararFotoOcr(arq) {
+  const bmp = await createImageBitmap(arq, { imageOrientation: 'from-image' }), lado = Math.max(bmp.width, bmp.height), k = Math.min(2.2, 2000 / lado);
+  const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(bmp, 0, 0, cv.width, cv.height);
+  const d = x.getImageData(0, 0, cv.width, cv.height), p = d.data, hist = new Uint32Array(256);
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000 | 0; p[i] = g; hist[g]++; }
+  const n = p.length / 4; let a = 0, lo = 0, hi = 255; for (let v = 0; v < 256; v++) { a += hist[v]; if (a > n * .02) { lo = v; break; } } a = 0; for (let v = 255; v >= 0; v--) { a += hist[v]; if (a > n * .02) { hi = v; break; } }
+  const mul = 255 / Math.max(1, hi - lo); for (let i = 0; i < p.length; i += 4) { const g = Math.max(0, Math.min(255, (p[i] - lo) * mul)); p[i] = p[i + 1] = p[i + 2] = g; }
+  x.putImageData(d, 0, 0); return cv;
+}
+/** Tira o lixo que o leitor inventa nas bordas da foto (linhas só com símbolos, letras soltas). */
+function limparTextoOcr(t) {
+  return String(t).split('\n').filter(l => { const s = l.trim(); if (!s) return true; const letras = (s.match(/[A-Za-zÀ-ú]/g) || []).length; return letras >= 3 && letras / s.length > .55; }).join('\n')
+    .replace(/[|¦_~«»"“”]{1,}/g, m => /["“”«»]/.test(m) ? '"' : '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+/** Página do livro: separa em frases e deixa tocar nas que quer guardar. */
+function escolherFrases(id, texto) {
+  const corrido = limparTextoOcr(texto).replace(/-\n/g, '').replace(/\s*\n\s*/g, ' ').trim();
+  const fr = (corrido.match(/[^.!?…]+[.!?…]+["”»)]*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(x => x.length > 2);
+  if (!fr.length) return toast('Não consegui ler o texto. Tente com mais luz e a página reta.', true);
+  E.frOcr = { id, fr, sel: new Set() };
+  abrirVeu(`<h2>Qual trecho você quer?</h2><p class="nota">Toque nas frases do trecho. Depois dá para corrigir alguma palavra.</p><div class="ocr-fr">${fr.map((x, i) => `<button data-a="frTroca" data-v="${i}">${esc(x)}</button>`).join('')}</div>
+    <div class="acoes"><button class="btn sec2" data-a="frUsar" data-v="tudo">Usar a página toda</button><button class="btn pri" data-a="frUsar" id="frOk" disabled>Usar as frases</button></div>`, 'medio');
+}
 async function lerTextoFoto(titulo) {
   const arq = await escolherFoto(); if (!arq) return null;
   abrirVeu(`<h2>${titulo}</h2><div class="ocr"><div class="ocr-img" style="background-image:url('${URL.createObjectURL(arq)}')"><i class="ocr-linha"></i></div><p class="nota" id="ocrSt">Lendo o texto da foto…</p><div class="ocr-bar"><i id="ocrBar"></i></div></div>`, 'medio');
-  const T2 = await carregarTesseract(); const r = await T2.recognize(arq, 'por', { logger: m => { const b = $('ocrBar'), s = $('ocrSt'); if (m.status === 'recognizing text' && b) b.style.width = Math.round(m.progress * 100) + '%'; else if (s && /load|initializ/.test(m.status)) s.textContent = 'Preparando a leitura (só demora na primeira vez)…'; } });
+  const img = await prepararFotoOcr(arq).catch(() => arq);
+  const T2 = await carregarTesseract(); const r = await T2.recognize(img, 'por', { logger: m => { const b = $('ocrBar'), s = $('ocrSt'); if (m.status === 'recognizing text' && b) b.style.width = Math.round(m.progress * 100) + '%'; else if (s && /load|initializ/.test(m.status)) s.textContent = 'Preparando a leitura (só demora na primeira vez)…'; } });
   return r.data.text || '';
 }
 function lerNotaFiscal(txt) {
