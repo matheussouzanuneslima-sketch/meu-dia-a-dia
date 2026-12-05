@@ -4262,6 +4262,12 @@
   .bol-vis a small { display: block; font-size: 11px; font-weight: 800; color: var(--sub); } .bol-vis a b { display: block; font-size: 17px; margin: 2px 0; } .bol-vis a i { font-style: normal; font-size: 10px; color: var(--sub); font-weight: 700; }
   .bol-vis a.on { background: var(--sel); color: var(--sel-tx); } .bol-vis a.on small, .bol-vis a.on i { color: inherit; opacity: .8; } .bol-vis a.fut { opacity: .55; }
   .bol-sem { scroll-margin-top: 10px; }
+
+  /* Damas e Xadrez dentro das partidas a dois / online */
+  .tb-dm .tb-tab, .tb-xz .tb-tab { display: block; } .tb-dm .tb-tab > .dm-t, .tb-xz .tb-tab > .xz-tab { width: min(100% - 14px, 440px, calc(100vh - 330px)); margin: 10px auto 6px; }
+  .tb-xz .tb-pc { font-size: 17px; color: #111; } .tb-dm .tb-pc { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 0 2px rgba(255,255,255,.12); }
+  .xz > .tb-modos, .xz-novo > .tb-modos { margin: 0 0 12px; width: 100%; }
+  .jg-msg b { color: #f59e0b; }
 </style>
 </head>
 <body>
@@ -4487,7 +4493,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '149', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '150', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14574,8 +14580,8 @@ function telaJogos() {
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', '')}
   <button class="jg-on" data-a="jgOnline"><span>🌐</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <div class="jg-lista">
-    ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o computador, 3 níveis', `<i>♞</i>`)}
-    ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Regras brasileiras, contra o computador', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
+    ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o celular, a dois ou online', `<i>♞</i>`)}
+    ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o celular, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
     ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
     ${card('jogoQ4', 'jk-q4', 'Quatro em linha', 'TABULEIRO', tbInfo('q4', 'Solte as peças e faça 4 em linha'), `<i class="q4-arte">${'abxbaxabb'.split('').map(c => `<b class="${c === 'x' ? '' : c}"></b>`).join('')}</i>`)}
     ${card('jogoRv', 'jk-rv', 'Reversi', 'TABULEIRO', tbInfo('rv', 'Cerque e vire as peças do outro'), `<i class="rv-arte"><b></b><b></b><b></b><b></b></i>`)}
@@ -14681,19 +14687,76 @@ const ptPts = s => [s.cx.filter(v => v === 0).length, s.cx.filter(v => v === 1).
 function ptCorrente(l) { // quantas caixas o outro fecha em sequência depois desse risco
   l = l.slice(); let n = 0, achou = true; while (achou) { achou = false; for (let c = 0; c < 16; c++) if (ptLados(l, c) === 3) { ptBordas(c).forEach(k => { if (l[k] === '') l[k] = 9; }); n++; achou = true; } } return n; }
 
+// ---------- Damas e Xadrez a dois e online (contra o celular continua na tela própria de cada um) ----------
+const DM_P = ['v', 'c'];
+const xzCorDe = (s, i) => (i === (s.inv ? 1 : 0)) ? 'w' : 'b';
+const xzVezDe = s => s.st.vez === 'w' ? (s.inv ? 1 : 0) : (s.inv ? 0 : 1);
+function tbSelLimpa() { E.tbSel = null; E.tbPromo = null; }
+Object.assign(TBJ, {
+  dm: { nome: 'Damas', p: ['', ''], proprio: true, nomes2p: ['Vermelhas', 'Pretas'],
+    ini: () => ({ b: damasInicio(), vez: 0, ult: null, am: null, n: 0, sc: 0 }),
+    jogar(s, k) { const m = damasMovs(s.b, DM_P[s.vez])[+k]; if (!m) return null;
+      const am = { de: m.de, cam: m.cam, comidos: m.comidos.map(([x, y]) => [x, y, s.b[x][y]]) }, eraDama = s.b[m.de[0]][m.de[1]].d;
+      const n = { b: damasAplicar(s.b, m), vez: 1 - s.vez, ult: [m.de, m.cam[m.cam.length - 1]], am, n: (s.n || 0) + 1, sc: m.comidos.length || !eraDama ? 0 : (s.sc || 0) + 1 };
+      if (s.comeca !== undefined) n.comeca = s.comeca;
+      if (!damasMovs(n.b, DM_P[n.vez]).length) n.fim = { g: s.vez }; else if (n.sc >= 40) n.fim = { g: '=' };
+      return n; },
+    ia: s => 0,
+    pts: s => [0, 1].map(i => s.b.flat().filter(x => x && x.p === DM_P[i]).length),
+    aviso: s => damasMovs(s.b, DM_P[s.vez]).some(m => m.comidos.length) ? 'captura obrigatória' : '',
+    anim: am => animarDamas(am),
+    tela(s, pode) { const T0 = E.tb, ms = pode ? damasMovs(s.b, DM_P[s.vez]) : [], sel = E.tbSel, vira = T0.modo === 'on' && T0.eu === 1;
+      const origens = new Set(ms.map(m => m.de.join())), alvos = sel ? ms.filter(m => m.de.join() === sel.join()) : [], lin = [...Array(8).keys()], ord = vira ? lin.slice().reverse() : lin;
+      return `<div class="dm-t">${ord.map(r => ord.map(c => { const p = s.b[r][c], alvo = alvos.some(m => { const f = m.cam[m.cam.length - 1]; return f[0] === r && f[1] === c; }), ult = s.ult && s.ult.some(x => x[0] === r && x[1] === c);
+        return `<button class="dm-c ${(r + c) % 2 ? 'e' : ''} ${sel && sel[0] === r && sel[1] === c ? 'sel' : ''} ${origens.has(r + ',' + c) && !sel ? 'pode' : ''} ${alvo ? 'alvo' : ''} ${ult ? 'ult' : ''}" data-a="tbCasa" data-r="${r}" data-c="${c}" ${pode ? '' : 'disabled'}>${p ? `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}"><span>${p.d ? '♛' : ''}</span></i>` : ''}</button>`; }).join('')).join('')}</div>`; },
+    casa(s, r, c) { const ms = damasMovs(s.b, DM_P[s.vez]), sel = E.tbSel;
+      if (sel) { const k = ms.findIndex(m => m.de.join() === sel.join() && m.cam[m.cam.length - 1].join() === r + ',' + c); if (k >= 0) { tbSelLimpa(); return tbJoga(k); } }
+      E.tbSel = ms.some(m => m.de[0] === r && m.de[1] === c) && !(sel && sel[0] === r && sel[1] === c) ? [r, c] : null; tbDesenhar(); } },
+  xz: { nome: 'Xadrez', p: ['♔', '♚'], proprio: true, nomes2p: ['Brancas', 'Pretas'],
+    ini: () => ({ st: xNovo(), vez: 0, inv: false, ult: null, am: null, n: 0 }),
+    revanche: c => Object.assign(TBJ.xz.ini(), { inv: c === 1, vez: c, comeca: c }),
+    cores: s => s.inv ? ['#1f2937', '#f8fafc'] : ['#f8fafc', '#1f2937'],
+    jogar(s, k) { const m = xLegais(s.st)[+k]; if (!m) return null; const lin = s.st.vez === 'w' ? 56 : 0;
+      const am = { de: m.de, para: m.para, capEm: m.cap ? (m.ep ? m.para + (s.st.vez === 'w' ? 8 : -8) : m.para) : -1, capPc: m.cap, torre: m.roque ? (m.roque === 'K' ? [lin + 7, lin + 5] : [lin, lin + 3]) : null };
+      const n = Object.assign({}, s, { st: xAplicar(s.st, m), ult: [m.de, m.para], am, n: (s.n || 0) + 1 }); n.vez = xzVezDe(n); delete n.fim;
+      const f = xFim(n.st); if (f) n.fim = { g: f === 'brancas' ? (s.inv ? 1 : 0) : f === 'pretas' ? (s.inv ? 0 : 1) : '=', por: f };
+      return n; },
+    ia: s => 0,
+    aviso: s => xXeque(s.st, s.st.vez) ? 'xeque!' : '',
+    anim: am => animarXadrez(am),
+    tela(s, pode) { const T0 = E.tb, st = s.st, legais = pode ? xLegais(st) : [], sel = E.tbSel == null ? -1 : E.tbSel, alvos = sel >= 0 ? legais.filter(m => m.de === sel) : [];
+      const minhaCor = T0.modo === 'on' ? xzCorDe(s, T0.eu) : 'w', ordem = [...Array(64).keys()], vis = minhaCor === 'w' ? ordem : ordem.reverse(), xq = xXeque(st, st.vez) ? xReiEm(st.b, st.vez) : -1;
+      const casas = vis.map(i => { const p = st.b[i], r = i >> 3, c = i & 7, alvo = alvos.find(m => m.para === i), pd = pode && sel < 0 && legais.some(m => m.de === i);
+        const cls = ['xz-c', (r + c) % 2 ? 'e' : 'cl', sel === i ? 'sel' : '', s.ult && (s.ult[0] === i || s.ult[1] === i) ? 'ult' : '', i === xq ? 'xq' : '', alvo ? (p || alvo.ep ? 'come' : 'vai') : '', pd ? 'pode' : ''].filter(Boolean).join(' ');
+        const cl = (minhaCor === 'w' ? c === 0 : c === 7) ? `<small class="xz-n">${8 - r}</small>` : '', cc = (minhaCor === 'w' ? r === 7 : r === 0) ? `<small class="xz-l">${'abcdefgh'[c]}</small>` : '';
+        return `<button class="${cls}" data-a="tbCasa" data-i="${i}">${cl}${cc}${p ? `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
+      const pr = E.tbPromo ? `<div class="xz-promo"><div>${E.tbPromo.map(([k, q]) => `<button data-a="tbPromo" data-k="${k}"><i class="xz-pz ${st.vez}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : '';
+      return `<div class="xz-tab">${casas}${pr}</div>`; },
+    casa(s, i) { if (E.tbPromo) return; const legais = xLegais(s.st), sel = E.tbSel == null ? -1 : E.tbSel;
+      if (sel >= 0) { const ks = legais.map((m, k) => [m, k]).filter(([m]) => m.de === sel && m.para === i);
+        if (ks.length > 1) { E.tbPromo = ks.map(([m, k]) => [k, m.promo]); return tbDesenhar(); }
+        if (ks.length) { tbSelLimpa(); return tbJoga(ks[0][1]); } }
+      E.tbSel = legais.some(m => m.de === i) && sel !== i ? i : null; tbDesenhar(); } },
+});
+TBC_COR.dm = ['#dc2626', '#292524']; TBC_COR.xz = ['#f8fafc', '#1f2937'];
+const tbModosProprio = (j) => `<div class="tb-modos">${[['cel', '🤖', 'Celular'], ['2p', '👥', 'A dois'], ['on', '🌐', 'Online']].map(([k, e, n]) => `<button class="${k === 'cel' ? 'on' : ''}" data-a="tbModoJ" data-j="${j}" data-v="${k}"><span>${e}</span>${n}</button>`).join('')}</div>`;
+
 const TB_LS = 'mdd_tab';
 function tbAbrir(jogo, modo) {
+  if (TBJ[jogo].proprio && (!modo || modo === 'cel')) return jogo === 'dm' ? jogoDamas() : jogoXadrez();
+  if (modo === 'on' && !podeOnline('jogar online')) return; tbSelLimpa();
   const ant = E.tb && E.tb.jogo === jogo ? E.tb : ls.get(TB_LS + '_' + jogo) || {};
   E.tb = { jogo, modo: modo || (ant.modo === 'on' ? 'cel' : ant.modo) || 'cel', nivel: ant.nivel || 'dificil', eu: 0, s: TBJ[jogo].ini(), pid: '', pensa: false };
   if (E.tb.modo === 'on') ligarPartidas();
   tbDesenhar();
 }
-function tbNova() { const T0 = E.tb; if (!T0) return; if (T0.modo === 'on') return tbRevanche();
+function tbNova() { const T0 = E.tb; if (!T0) return; tbSelLimpa(); if (T0.modo === 'on') return tbRevanche();
   T0.s = TBJ[T0.jogo].ini(); T0.contou = false; if (T0.modo === 'cel') T0.eu = 1 - T0.eu; ls.set(TB_LS + '_' + T0.jogo, { modo: T0.modo, nivel: T0.nivel }); tbDesenhar(); tbCelTalvez(); }
-function tbModo(m) { const T0 = E.tb; if (!T0) return; if (m === 'on' && !podeOnline('jogar online')) return;
+function tbModo(m) { const T0 = E.tb; if (!T0) return; if (m === 'on' && !podeOnline('jogar online')) return; tbSelLimpa();
+  if (m === 'cel' && TBJ[T0.jogo].proprio) return T0.jogo === 'dm' ? jogoDamas() : jogoXadrez();
   T0.modo = m; T0.pid = ''; T0.eu = 0; T0.s = TBJ[T0.jogo].ini(); T0.contou = false; ls.set(TB_LS + '_' + T0.jogo, { modo: m === 'on' ? 'cel' : m, nivel: T0.nivel }); if (m === 'on') ligarPartidas(); tbDesenhar(); }
 const tbMinhaVez = () => { const T0 = E.tb; return !!T0 && !T0.s.fim && !T0.pensa && (T0.modo === '2p' || T0.s.vez === T0.eu); };
-function tbNomes() { const T0 = E.tb; if (T0.modo === '2p') return ['Jogador 1', 'Jogador 2'];
+function tbNomes() { const T0 = E.tb; if (T0.modo === '2p') return TBJ[T0.jogo].nomes2p || ['Jogador 1', 'Jogador 2'];
   if (T0.modo === 'cel') return T0.eu === 0 ? ['Você', 'Celular'] : ['Celular', 'Você'];
   const p = (E.partidas || []).find(x => x.id === T0.pid) || {}, eu = meuUid(); return (p.membros || []).map(u => u === eu ? 'Você' : String((p.nomes || {})[u] || 'Alguém').split(' ')[0]); }
 function tbJoga(m) {
@@ -14703,7 +14766,7 @@ function tbJoga(m) {
     FB.mudarPartida(T0.pid, { est: JSON.stringify(n), em: Date.now(), vez: n.fim ? '' : (p ? p.membros[n.vez] : ''), fim: !!n.fim }).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
   tbFim(); tbDesenhar(); tbCelTalvez();
 }
-function tbCelTalvez() { const T0 = E.tb; if (T0.modo !== 'cel' || T0.s.fim || T0.s.vez === T0.eu) return; T0.pensa = true; tbDesenhar();
+function tbCelTalvez() { const T0 = E.tb; if (T0.modo !== 'cel' || TBJ[T0.jogo].proprio || T0.s.fim || T0.s.vez === T0.eu) return; T0.pensa = true; tbDesenhar();
   setTimeout(() => { if (E.tb !== T0 || !document.querySelector('#veu.aberto .tbx')) { T0.pensa = false; return; }
     const m = TBJ[T0.jogo].ia(T0.s, T0.nivel); T0.s = TBJ[T0.jogo].jogar(T0.s, m) || T0.s; T0.pensa = false; vibrar(6); tbFim(); tbDesenhar(); tbCelTalvez(); }, 500 + Math.random() * 450); }
 function tbFim() { const T0 = E.tb, f = T0.s.fim; if (!f || T0.contou || T0.modo === '2p') return; T0.contou = true;
@@ -14711,7 +14774,7 @@ function tbFim() { const T0 = E.tb, f = T0.s.fim; if (!f || T0.contou || T0.modo
   if (T0.modo === 'cel' && T0.jogo === 'velha') { const r = Object.assign({ v: 0, e: 0, d: 0 }, jgRec().velha); r[q]++; jgSalvar('velha', r); return; }
   const k = T0.modo === 'on' ? 'online' : T0.jogo, r = Object.assign({ v: 0, e: 0, d: 0 }, (jgRec().tb || {})[k]); r[q]++; const tb = Object.assign({}, jgRec().tb, { [k]: r }); jgSalvar('tb', tb); }
 function tbDesenhar() {
-  const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = TBC_COR[T0.jogo];
+  const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = J.cores ? J.cores(s) : TBC_COR[T0.jogo];
   const modos = `<div class="tb-modos">${[['cel', '🤖', 'Celular'], ['2p', '👥', 'A dois'], ['on', '🌐', 'Online']].map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}"><span>${e}</span>${n}</button>`).join('')}</div>`;
   if (T0.modo === 'on' && !T0.pid) return abrirVeu(`${jgTopo(J.nome)}<div class="tbx tb-${T0.jogo}">${modos}${tbLobby()}</div>`, 'medio jgx');
   const nomes = tbNomes(), pts = J.pts ? J.pts(s) : null, f = s.fim, minha = tbMinhaVez();
@@ -14721,7 +14784,7 @@ function tbDesenhar() {
   const msg = f ? (f.g === '=' ? 'Empate 🤝' : T0.modo === '2p' ? `${quem(f.g)} venceu! 🎉` : f.g === T0.eu ? 'Você venceu! 🎉' : `${quem(f.g)} venceu`)
     : T0.pensa ? '<span class="jv-pensa">Celular pensando<i>.</i><i>.</i><i>.</i></span>'
     : s.passou !== '' && s.passou !== undefined ? `${quem(s.passou)} não tinha jogada: passou a vez` : s.fechou ? (T0.modo === '2p' || minha ? 'Fechou! Jogue de novo' : `${quem(s.vez)} fechou e joga de novo`)
-    : T0.modo === '2p' ? `Vez de ${nomes[s.vez]}` : minha ? 'Sua vez' : `Esperando ${quem(s.vez)} jogar…`;
+    : (T0.modo === '2p' ? `Vez de ${nomes[s.vez]}` : minha ? 'Sua vez' : `Esperando ${quem(s.vez)} jogar…`) + (J.aviso && J.aviso(s) ? ` · <b>${J.aviso(s)}</b>` : '');
   const ops = T0.modo === 'cel' ? [['facil', 'Fácil'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${T0.nivel === k ? 'on' : ''}" data-a="tbNivel" data-v="${k}">${n}</button>`).join('') + `<button class="jg-nova" data-a="tbNova">Nova partida</button>`
     : T0.modo === '2p' ? `<button class="jg-nova" data-a="tbNova">Nova partida</button>` : `<button data-a="tbLobby">${ic('chevl')} Partidas</button>${f ? `<button class="jg-nova" data-a="tbNova">Revanche</button>` : `<button data-a="tbDesiste">Desistir</button>`}`;
   abrirVeu(`${jgTopo(J.nome, rec ? `${rec.v || 0}V · ${rec.d || 0}D` : '')}<div class="tbx tb-${T0.jogo}">${modos}
@@ -14729,6 +14792,7 @@ function tbDesenhar() {
     <div class="tb-tab ${minha ? 'pode' : ''}">${J.tela(s, minha)}</div>
     <p class="jg-msg">${msg}</p><div class="jg-op">${ops}</div>
     ${T0.modo === '2p' ? '<p class="nota tb-dica">Passe o celular para a outra pessoa a cada jogada.</p>' : ''}</div>`, 'medio jgx');
+  if (J.anim && s.am && T0.amVisto !== s.n) { T0.amVisto = s.n; try { J.anim(s.am); } catch (e) {} }
 }
 // ---------- Online (Firestore: partidas) ----------
 const convidado = () => modoFirebase() && !!FB && !!FB.anonimo && FB.anonimo();
@@ -14737,7 +14801,7 @@ function ligarPartidas() { if (!modoFirebase() || !FB || !FB.ouvirPartidas || co
   FB.ouvirPartidas(eu, l => { const vistas = ligarPartidas.vistas; E.partidas = l.sort((a, b) => num(b.em) - num(a.em));
     ligarPartidas.vistas = Object.fromEntries(l.map(p => [p.id, num(p.em)]));
     const T0 = E.tb, aberta = T0 && T0.modo === 'on' && T0.pid && document.querySelector('#veu.aberto .tbx');
-    if (aberta) { const p = l.find(x => x.id === T0.pid); if (p) { let n; try { n = JSON.parse(p.est); } catch (e) {} if (n && JSON.stringify(n) !== JSON.stringify(T0.s)) { const veio = !T0.s.fim && n.fim; T0.s = n; if (!n.fim) T0.contou = false; if (veio) tbFim(); else if (n.vez === T0.eu) { vibrar([20, 30, 20]); som('gota'); } tbDesenhar(); } } else if (!T0.s.fim) { toast('A partida foi apagada.'); T0.pid = ''; tbDesenhar(); } }
+    if (aberta) { const p = l.find(x => x.id === T0.pid); if (p) { let n; try { n = JSON.parse(p.est); } catch (e) {} if (n && JSON.stringify(n) !== JSON.stringify(T0.s)) { const veio = !T0.s.fim && n.fim; T0.s = n; tbSelLimpa(); if (!n.fim) T0.contou = false; if (veio) tbFim(); else if (n.vez === T0.eu) { vibrar([20, 30, 20]); som('gota'); } tbDesenhar(); } } else if (!T0.s.fim) { toast('A partida foi apagada.'); T0.pid = ''; tbDesenhar(); } }
     else if (T0 && T0.modo === 'on' && !T0.pid && document.querySelector('#veu.aberto .tb-lobby')) tbDesenhar();
     if (vistas) l.filter(p => p.vez === eu && num(p.em) > (vistas[p.id] || 0) && !(aberta && p.id === T0.pid)).slice(0, 1).forEach(p => {
       const o = String((p.nomes || {})[p.membros.find(u => u !== eu)] || 'Alguém').split(' ')[0]; som('gota');
@@ -14767,14 +14831,14 @@ function tbAbrirPartida(id) {
   if (!podeOnline('jogar online')) return; ligarPartidas();
   const p = (E.partidas || []).find(x => x.id === id); if (!p) { if (!tbAbrirPartida.tentou) { tbAbrirPartida.tentou = true; toast('Carregando a partida…'); setTimeout(() => { tbAbrirPartida(id); tbAbrirPartida.tentou = false; }, 1200); } else toast('Essa partida não existe mais.', true); return; }
   let s; try { s = JSON.parse(p.est); } catch (e) { s = TBJ[p.jogo].ini(); }
-  E.tb = { jogo: p.jogo, modo: 'on', nivel: 'dificil', eu: p.membros.indexOf(meuUid()), s, pid: id, pensa: false, contou: !!s.fim }; tbDesenhar();
+  tbSelLimpa(); E.tb = { jogo: p.jogo, modo: 'on', nivel: 'dificil', eu: p.membros.indexOf(meuUid()), s, pid: id, pensa: false, contou: !!s.fim, amVisto: s.n }; tbDesenhar();
 }
-function tbRevanche() { const T0 = E.tb, p = (E.partidas || []).find(x => x.id === T0.pid); if (!p) return; const c = 1 - (T0.s.comeca || 0), n = Object.assign(TBJ[T0.jogo].ini(), { vez: c, comeca: c });
+function tbRevanche() { const T0 = E.tb, p = (E.partidas || []).find(x => x.id === T0.pid); if (!p) return; const c = 1 - (T0.s.comeca || 0), J = TBJ[T0.jogo], n = J.revanche ? J.revanche(c) : Object.assign(J.ini(), { vez: c, comeca: c }); tbSelLimpa();
   T0.s = n; T0.contou = false; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, { est: p.est, em: Date.now(), vez: p.membros[c], fim: false }).catch(() => {}); tbDesenhar(); }
 function tbDesiste() { const T0 = E.tb, p = (E.partidas || []).find(x => x.id === T0.pid); if (!p || T0.s.fim) return; if (!confirm('Desistir desta partida?')) return;
   const n = Object.assign({}, T0.s, { fim: { g: 1 - T0.eu, desistiu: T0.eu } }); T0.s = n; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, { est: p.est, em: Date.now(), vez: '', fim: true }).catch(() => {}); tbFim(); tbDesenhar(); }
 function cartaoJogoChat(m) { const J = TBJ[m.jogo] || TBJ.velha, meu = m.de === meuUid();
-  return `<div class="ch-jg"><span class="ch-jg-a">${({ velha: '✕◯', q4: '🔴🟡', rv: '⚫⚪', pt: '⠿' })[m.jogo] || '🎲'}</span><div><b>${meu ? 'Você chamou para jogar' : 'Bora jogar?'}</b><small>${J.nome}</small></div><button data-a="tbPartida" data-id="${esc(m.pid)}">Jogar</button></div>`; }
+  return `<div class="ch-jg"><span class="ch-jg-a">${({ velha: '✕◯', q4: '🔴🟡', rv: '⚫⚪', pt: '⠿', dm: '⛀⛂', xz: '♞' })[m.jogo] || '🎲'}</span><div><b>${meu ? 'Você chamou para jogar' : 'Bora jogar?'}</b><small>${J.nome}</small></div><button data-a="tbPartida" data-id="${esc(m.pid)}">Jogar</button></div>`; }
 
 
 // ---------- Memória ----------
@@ -14828,7 +14892,10 @@ function sdNum(n) { const S = E.sd; if (!S || S.fim || S.sel < 0 || S.dado[S.sel
   ls.set(SD_LS, S); desenharSudoku(); }
 Object.assign(ACOES, {
   jogoVelha: () => tbAbrir('velha'), jogoQ4: () => tbAbrir('q4'), jogoRv: () => tbAbrir('rv'), jogoPt: () => tbAbrir('pt'),
-  tbJoga: ({ m }) => tbJoga(m), tbNova: () => tbNova(), tbModo: ({ v }) => tbModo(v), tbNivel: ({ v }) => { E.tb.nivel = v; ls.set(TB_LS + '_' + E.tb.jogo, { modo: E.tb.modo === 'on' ? 'cel' : E.tb.modo, nivel: v }); tbNova(); },
+  tbJoga: ({ m }) => tbJoga(m),
+  tbCasa: ({ r, c, i }) => { const T0 = E.tb; if (!tbMinhaVez()) return; const J = TBJ[T0.jogo]; if (T0.jogo === 'dm') J.casa(T0.s, +r, +c); else J.casa(T0.s, +i); },
+  tbPromo: ({ k }) => { tbSelLimpa(); tbJoga(+k); },
+  tbModoJ: ({ j, v }) => { if (v === 'cel') return; tbAbrir(j, v); }, tbNova: () => tbNova(), tbModo: ({ v }) => tbModo(v), tbNivel: ({ v }) => { E.tb.nivel = v; ls.set(TB_LS + '_' + E.tb.jogo, { modo: E.tb.modo === 'on' ? 'cel' : E.tb.modo, nivel: v }); tbNova(); },
   tbLobby: () => { E.tb.pid = ''; E.tb.s = TBJ[E.tb.jogo].ini(); tbDesenhar(); }, tbConvida: ({ id }) => tbConvida(id), tbPartida: ({ id }) => tbAbrirPartida(id), tbDesiste: () => tbDesiste(),
   tbIrMsgs: () => { fecharVeu(); irPara('conversas'); }, jgOnline: () => { if (!podeOnline('jogar online')) return; const p = (E.partidas || []).find(x => x.vez === meuUid() && !x.fim) || (E.partidas || [])[0]; if (p) tbAbrirPartida(p.id); else tbAbrir('q4', 'on'); },
   jogoMemoria: () => jogoMemoria(), mmVira: ({ i }) => mmVira(+i),
@@ -14838,7 +14905,7 @@ Object.assign(ACOES, {
 function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
 function novoXadrezEscolha() {
   const s = ls.get(XZ_LS) || {};
-  abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo"><div class="xz-rei">♚</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo">${tbModosProprio('xz')}<div class="xz-rei">♚</div><h3>Nova partida</h3>
     <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', 'Para aprender'], ['medio', 'Médio', 'Desafio honesto'], ['dificil', 'Difícil', 'Pensa 3 lances']].map(([k, n, d]) => `<button class="${(s.nivel || 'medio') === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
     <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O celular começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
     <button class="xz-jogar" data-a="xzComecar">Começar partida</button></div>`, 'medio jgx');
@@ -14858,7 +14925,7 @@ function desenharXadrez() {
     return `<button class="${cls}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}${p ? `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
   const lances = X.lances.reduce((a, s, k) => a + (k % 2 ? ` <span>${s}</span></li>` : `<li><em>${k / 2 + 1}.</em> <span>${s}</span>`), '') + (X.lances.length % 2 ? '</li>' : '');
   const fimTx = { brancas: 'Xeque-mate! As brancas vencem.', pretas: 'Xeque-mate! As pretas vencem.', afogado: 'Afogamento: empate.', material: 'Empate por falta de peças.', '50': 'Empate pela regra dos 50 lances.' }[X.fim] || '';
-  abrirVeu(`${jgTopo('Xadrez', nomeN)}<div class="xz">
+  abrirVeu(`${jgTopo('Xadrez', nomeN)}<div class="xz">${tbModosProprio('xz')}
     <div class="xz-jog topo"><span class="xz-av">${X.eu === 'w' ? '♚' : '♔'}</span><div><b>Celular</b><small>${quemPensa ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nomeN}</small></div>${linhaCap(xOutra(X.eu))}</div>
     <div class="xz-tab">${casas}${X.promo ? `<div class="xz-promo"><div>${['Q', 'R', 'B', 'N'].map(q => `<button data-a="xzPromo" data-v="${q}"><i class="xz-pz ${X.eu}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : ''}${X.fim ? `<div class="xz-fim"><div><b>${fimTx}</b><small>${X.lances.length} meios-lances</small><button data-a="xzNovo">Nova partida</button></div></div>` : ''}</div>
     <div class="xz-jog"><span class="xz-av eu">${X.eu === 'w' ? '♔' : '♚'}</span><div><b>Você</b><small>${X.fim ? 'Fim de jogo' : minhaVez ? (xeque >= 0 ? 'Xeque! Proteja o rei' : 'Sua vez') : 'Aguarde'}</small></div>${linhaCap(X.eu)}</div>
@@ -14912,7 +14979,7 @@ function desenharDamas() {
   const nV = D.b.flat().filter(p => p && p.p === 'v').length, nC = D.b.flat().filter(p => p && p.p === 'c').length, obrig = ms.some(m => m.comidos.length);
   const casas = D.b.map((l, r) => l.map((p, c) => { const esc2 = (r + c) % 2, alvo = alvos.find(m => { const f = m.cam[m.cam.length - 1]; return f[0] === r && f[1] === c; }), ult = D.ult && D.ult.some(x => x[0] === r && x[1] === c);
     return `<button class="dm-c ${esc2 ? 'e' : ''} ${D.sel && D.sel[0] === r && D.sel[1] === c ? 'sel' : ''} ${origens.has(r + ',' + c) && !D.sel ? 'pode' : ''} ${alvo ? 'alvo' : ''} ${ult ? 'ult' : ''}" data-a="dmCasa" data-r="${r}" data-c="${c}">${p ? `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}"><span>${p.d ? '♛' : ''}</span></i>` : ''}</button>`; }).join('')).join('');
-  abrirVeu(`${jgTopo('Damas')}<div class="xz">
+  abrirVeu(`${jgTopo('Damas')}<div class="xz">${tbModosProprio('dm')}
     <div class="xz-jog topo"><span class="xz-av"><i class="dm-p c"></i></span><div><b>Celular</b><small>${D.vez === 'c' && !D.fim ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nC + ' peças'}</small></div></div>
     <div class="dm-t">${casas}${D.fim ? `<div class="xz-fim"><div><b>${D.fim}</b><button data-a="jogoDamas">Jogar de novo</button></div></div>` : ''}</div>
     <div class="xz-jog"><span class="xz-av eu"><i class="dm-p v"></i></span><div><b>Você</b><small>${D.fim ? 'Fim de jogo' : D.vez === 'v' ? (obrig ? 'Captura obrigatória!' : 'Sua vez') : 'Aguarde'} · ${nV} peças</small></div></div>
