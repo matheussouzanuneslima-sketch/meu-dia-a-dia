@@ -4493,7 +4493,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '150', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '151', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -10007,7 +10007,8 @@ const ACOES = {
   entrarConvidado: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Preparando…';
     try { await carregarFirebase(); await FB.entrarConvidado(); document.body.classList.remove('sem-nav'); $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>'; iniciar(); }
-    catch (e) { b.disabled = false; b.innerHTML = t; telaEntrar(/operation-not-allowed|admin-restricted/.test(e.code || '') ? 'O uso sem conta ainda não foi ligado no Firebase (Authentication → Método de login → Anônimo).' : /network/.test(e.code || e.message) ? 'Sem internet agora. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + (e.message || e)); }
+    catch (e) { b.disabled = false; b.innerHTML = t; const msg = /operation-not-allowed|admin-restricted/.test(e.code || '') ? 'O uso sem conta ainda não está liberado no app. Por enquanto, entre com a conta Google.' : /network/.test(e.code || e.message) ? 'Sem internet agora. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + (e.message || e);
+      telaEntrar(msg); toast(msg, true); const er = document.querySelector('.ent-erro'); if (er) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   },
   virarConta: (_, b) => virarConta(b),
   modoFirebase: () => { ls.set(MODO, 'firebase'); iniciar(); },
