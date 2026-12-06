@@ -4847,7 +4847,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '161', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '162', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -15990,6 +15990,22 @@ function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, sta
         ${abasOk.map(([id, , t], k) => `<div class="fx-tab" id="${id}" ${k ? 'hidden' : ''}><p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}</div>`).join('')}` : ''}
       </div><div class="fx-lado">${lado}</div></div></div>`, 'medio ficha fx-painel');
   if (capaSrc) corDaCapa(capaSrc, c => { const el = $('veu').querySelector('.fx'); if (el) el.style.setProperty('--c', c); });
+  if (capaSrc) aparaCapa(capaSrc).then(d => { if (!d) return; const el = $('veu').querySelector('.fx-capa .fm-po, .fx-capa .cover');
+    if (el) { if (el.tagName === 'IMG') el.src = d; else el.style.backgroundImage = `url('${d}')`; }
+    ['Filmes', 'Livros'].forEach(tb => T(tb).filter(x => x.Capa === capaSrc).forEach(x => { x.Capa = d; salvarItem(tb, x, ''); })); });
+}
+/** Capa com borda branca ou lisa em volta (vinda de print ou de site): corta a borda para a imagem encher o quadro. */
+function aparaCapa(src) {
+  return new Promise(ok => { const im = new Image(); if (!/^(data|blob):/.test(src)) im.crossOrigin = 'anonymous';
+    im.onload = () => { try { const W = im.naturalWidth, H = im.naturalHeight; if (W < 40 || H < 40) return ok(''); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
+      const px = g.getImageData(0, 0, W, H).data, at = (x, y) => { const i = (y * W + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
+      const lisa = pts => { const r = pts[0], claro = r[0] + r[1] + r[2] > 560; return claro && pts.every(p => Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]) + Math.abs(p[2] - r[2]) < 54); };
+      const linha = y => lisa([...Array(24)].map((_, k) => at(Math.floor((k + .5) * W / 24), y))), coluna = x => lisa([...Array(24)].map((_, k) => at(x, Math.floor((k + .5) * H / 24))));
+      let t = 0, b = H - 1, l = 0, r = W - 1; const mx = .08;
+      while (t < H * mx && linha(t)) t++; while (b > H * (1 - mx) && linha(b)) b--; while (l < W * mx && coluna(l)) l++; while (r > W * (1 - mx) && coluna(r)) r--;
+      if (t + l + (H - 1 - b) + (W - 1 - r) < 3) return ok(''); const fol = Math.max(1, Math.round(Math.min(W, H) * .006)); t += fol; l += fol; b -= fol; r -= fol;
+      const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(cv, l, t, o.width, o.height, 0, 0, o.width, o.height); ok(o.toDataURL('image/jpeg', .88));
+    } catch (e) { ok(''); } }; im.onerror = () => ok(''); im.src = src; });
 }
 const fxDet = linhas => { const ls = linhas.filter(([, v]) => v !== '' && v != null && v !== false); return ls.length ? `<div class="fx-det">${ls.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''; };
 function abrirFichaFilme(id) {
