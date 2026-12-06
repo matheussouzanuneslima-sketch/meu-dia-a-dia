@@ -4353,6 +4353,12 @@
   .ch-bot-ch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ch-bot-ch button { border: 1px solid var(--line); background: var(--soft); color: var(--tx); border-radius: 999px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer; }
   .ch-bot-ok { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; } .ch-bot-ok button { border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 12.5px; background: var(--soft); color: var(--tx); cursor: pointer; } .ch-bot-ok button:first-child { background: #16a34a; color: #fff; }
   .ch-bot small, .ch-bot-h small { text-align: left; } .ch-bot-tb { text-align: left !important; display: block; margin-top: 10px; color: var(--sub); font-size: 12px; font-weight: 700; }
+
+  /* respiro entre caixas que ficavam encostadas */
+  .lg-busca + .card { margin-top: 12px; }
+  .hab-esq > .mapa-hab { margin-top: 10px; }
+  .chips + .card.vazio { margin-top: 10px; }
+  .painel .campo + .check { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -4578,7 +4584,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '154', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '155', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
