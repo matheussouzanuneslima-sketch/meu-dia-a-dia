@@ -3323,6 +3323,7 @@
   body.tp-carnaval { --t-bg: #FAF5FF; --t-card: #FFFDFF; --t-tx: #2E1A47; --t-sub: #86749E; --t-line: #EBDDF7; --t-soft: #F3E8FF; --t-pri: #C026D3; --t-esc: #4C1D95; --t-esc2: #6D28D9; --t-lima: #FACC15; --k: #4C1D95; }
   body.tp-pascoa { --t-bg: #FDF8F3; --t-card: #FFFDFA; --t-tx: #3B2418; --t-sub: #9A8073; --t-line: #F1E4DA; --t-soft: #F8EDE6; --t-pri: #8B5CF6; --t-esc: #5B3A29; --t-esc2: #7A4E37; --t-lima: #FBCFE8; --k: #5B3A29; }
   body.tp-saojoao { --t-bg: #FBF4E6; --t-card: #FFFBF2; --t-tx: #3F1D0B; --t-sub: #9A7B5F; --t-line: #F0DFC2; --t-soft: #F6E9D2; --t-pri: #EA580C; --t-esc: #7C2D12; --t-esc2: #9A3412; --t-lima: #FACC15; --k: #7C2D12; }
+  body.tp-anonovo.tp-on .fab, body.tp-anonovo.tp-on .btnp, body.tp-anonovo.tp-on .btn.pri, body.tp-anonovo.tp-on .chip.on, body.tp-anonovo.tp-on .side .novo, :root body.tp-anonovo.tp-on .bnav button.on, :root body.tp-anonovo.tp-on .ci-semana .semana button.on span, :root body.tp-anonovo.tp-on .ci-semana .semana button.hj span { color: #1a1206 !important; }
   body.tp-anonovo.tp-on { --t-bg: #0B0B14; --t-card: #15151F; --t-tx: #F4EFE0; --t-sub: #A8A290; --t-line: #2A2836; --t-soft: #1C1B28; --t-pri: #D4AF37; --t-esc: #121220; --t-esc2: #22202E; --t-lima: #F5E6A8; }
   body.tp-natal { --t-bg: #F7F3EC; --t-card: #FFFCF7; --t-tx: #1F2A22; --t-sub: #7E8679; --t-line: #E7E1D4; --t-soft: #EFE9DD; --t-pri: #B91C1C; --t-esc: #14532D; --t-esc2: #1D6B3B; --t-lima: #F5D08A; --k: #14532D; }
   @media (prefers-reduced-motion: no-preference) { body.tp-natal::after { content: '❄ ❅ ❆ ❄ ❅ ❆ ❄ ❅'; position: fixed; left: 0; right: 0; top: -40px; text-align: center; letter-spacing: 9vw; font-size: 16px; color: #93c5fd; opacity: .45; z-index: 1; pointer-events: none; animation: neveTela 14s linear infinite; } }
@@ -4666,13 +4667,20 @@ function aplicarTemaPronto(previa) {
   const noite = !!(TEMAS_PRONTOS[n] && TEMAS_PRONTOS[n].escuro); document.body.classList.toggle('tp-noite', noite);
   if (noite) document.documentElement.dataset.theme = 'dark'; else if (document.body.dataset.noiteAntes !== undefined) { const t = cfg('Tema', 'Claro'); if (t === 'Claro') document.documentElement.dataset.theme = 'light'; else if (t !== 'Escuro') delete document.documentElement.dataset.theme; }
   if (noite) document.body.dataset.noiteAntes = '1'; else delete document.body.dataset.noiteAntes;
-  const bs = document.body.style, livre = !!TEMAS_PRONTOS[n] && !previa && E.corTema && (E.corPrevia || cfg('CorLivre', 'não') === 'sim');
+  const bs = document.body.style, livre = !!TEMAS_PRONTOS[n] && !previa && E.corTema && cfg('Cor', 'Caramelo') !== 'Sem paleta' && (E.corPrevia || cfg('CorLivre', 'não') === 'sim');
   if (livre) { bs.setProperty('--t-pri', E.corTema); bs.setProperty('--t-esc', `color-mix(in srgb, ${E.corTema} 62%, #111)`); bs.setProperty('--t-esc2', `color-mix(in srgb, ${E.corTema} 72%, #222)`); }
   else ['--t-pri', '--t-esc', '--t-esc2'].forEach(v => bs.removeProperty(v));
   const m = $('corTema'); if (m && TEMAS_PRONTOS[n]) requestAnimationFrame(() => { m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim(); });
 }
+// "Sem paleta" com um tema pronto: os botões seguem as cores do próprio tema (Natal fica vermelho, Carnaval roxo...)
+function corDoTema() {
+  const t = TEMAS_PRONTOS[cfg('TemaPronto', 'Nenhum')]; if (!t) return null; const [esc, pri] = t.c, mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
+  return { acc: pri, accE: mix(pri, 78, '#fff'), g1: esc, g2: pri, tint: mix(pri, 12, '#fff'), txt: pri, tintE: mix(pri, 22, 'transparent'), txtE: mix(pri, 70, '#fff'), base: pri };
+}
+const corClara = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ''); if (!m) return false; const n = parseInt(m[1], 16), l = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .4; };
 function aplicarCor(previa) {
-  const c = CORES_APP[previa || cfg('Cor', 'Caramelo')] || CORES_APP['Caramelo'], e = escuro(), st = document.documentElement.style;
+  const semPal = (previa || cfg('Cor', 'Caramelo')) === 'Sem paleta', ct = semPal && corDoTema();
+  const c = ct || CORES_APP[previa || cfg('Cor', 'Caramelo')] || CORES_APP['Caramelo'], e = escuro(), st = document.documentElement.style;
   const pal = c.pal || [c.g1, c.acc, c.g2, c.tint]; pal.forEach((h, i) => st.setProperty('--p' + (i + 1), h)); document.body.classList.toggle('paleta', !!c.pal); document.body.dataset.cor = previa || cfg('Cor', 'Caramelo');
   ['fosco', 'transparente', 'desfocado'].forEach(v => document.body.classList.toggle('vidro-' + v, String(cfg('Vidro', 'Fosco')).toLowerCase() === v));
   st.setProperty('--acc', e ? c.accE : c.acc);
@@ -4680,8 +4688,8 @@ function aplicarCor(previa) {
   st.setProperty('--grad2', c.g2);
   st.setProperty('--acc2', e ? c.tintE : c.tint);
   st.setProperty('--acct', e ? c.txtE : c.txt);
-  const nome = previa || cfg('Cor', 'Caramelo'), pr = nome === 'Caramelo' ? (e ? '#e0703c' : '#c2410c') : (e ? c.txtE : c.acc);
-  st.setProperty('--sel', pr); st.setProperty('--pri', pr); st.setProperty('--sel-tx', e && nome !== 'Caramelo' ? '#111' : '#fff');
+  const nome = previa || cfg('Cor', 'Caramelo'), pr = ct ? c.base : nome === 'Caramelo' ? (e ? '#e0703c' : '#c2410c') : (e ? c.txtE : c.acc);
+  st.setProperty('--sel', pr); st.setProperty('--pri', pr); st.setProperty('--sel-tx', ct ? (corClara(pr) ? '#1a1a1a' : '#fff') : e && nome !== 'Caramelo' ? '#111' : '#fff');
   E.corPrevia = previa || ''; E.corTema = pr;
   try { aplicarFonte(); aplicarLogo(); aplicarTemaPronto(); } catch (er) {}
 }
@@ -4708,7 +4716,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '158', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '159', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
