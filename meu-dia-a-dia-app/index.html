@@ -2334,7 +2334,7 @@
   body.t-estudos .rapido { max-width: 560px; }
 
   /* v50 · Paleta única: base neutra + 1 cor principal + limão só nos cartões escuros + avisos */
-  .fab, body.com-ceu .fab { background: var(--pri, #c2410c) !important; color: #fff !important; box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--pri, #c2410c) 80%, transparent) !important; }
+  .fab, body.com-ceu .fab { background: var(--pri, #c2410c) !important; color: var(--sel-tx, #fff) !important; box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--pri, #c2410c) 80%, transparent) !important; }
   .side .novo { background: var(--pri, #c2410c) !important; color: #fff !important; }
   .logo i { background: var(--pri, #c2410c) !important; }
   #cardCal .day.today .n, .ag-sem .today b { background: var(--pri, #c2410c) !important; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--pri, #c2410c) 80%, transparent) !important; }
@@ -4359,6 +4359,9 @@
   .hab-esq > .mapa-hab { margin-top: 10px; }
   .chips + .card.vazio { margin-top: 10px; }
   .painel .campo + .check { margin-top: 10px; }
+
+  .tb-modos button svg.i { width: 17px; height: 17px; flex: none; }
+  .jg-on > span:first-child svg.i { width: 22px; height: 22px; color: var(--pri); }
 </style>
 </head>
 <body>
@@ -4469,6 +4472,7 @@ function fraseDoDia() {
 const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
 const CORES_APP = {
+  'Sem paleta': { acc: '#262626', accE: '#d4d4d4', g1: '#171717', g2: '#525252', tint: '#ececec', txt: '#262626', tintE: 'rgba(255,255,255,.10)', txtE: '#e5e5e5' },
   'Caramelo': { acc: '#c2410c', accE: '#c2410c', g1: '#1f1a17', g2: '#3a2f29', tint: '#ffe4cf', txt: '#c2410c', tintE: 'rgba(251,146,60,.16)', txtE: '#fdba74' },
   'Azul petróleo': { acc: '#0b4f6c', accE: '#1f7ea6', g1: '#0b4f6c', g2: '#1b86a8', tint: '#e0f2fe', txt: '#0b4f6c', tintE: 'rgba(56,189,248,.14)', txtE: '#7dd3fc' },
   'Verde': { acc: '#15803d', accE: '#16a34a', g1: '#14532d', g2: '#22a35a', tint: '#dcfce7', txt: '#166534', tintE: 'rgba(34,197,94,.16)', txtE: '#86efac' },
@@ -4584,7 +4588,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '156', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '157', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -10787,6 +10791,8 @@ async function iniciar() {
 // =====================================================================
 // v70 · Compartilhar: manda filme, livro, lugar ou anotação por link; quem recebe salva no app dele
 // =====================================================================
+IC.cpu = '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>';
+IC.globe = '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>';
 IC.share = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>';
 IC.link = '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>';
 IC.img = '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>';
@@ -14936,15 +14942,15 @@ function telaJogos() {
   const card = (a, cls, titulo, sub, info, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><small>${sub}</small><b>${titulo}</b><em>${info}</em></span><span class="jgc-ir">${ic('chev')}</span></button>`;
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
-  <button class="jg-on" data-a="jgOnline"><span>🌐</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
+  <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <div class="jg-lista">
-    ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o celular, a dois ou online', `<i>♞</i>`)}
-    ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o celular, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
+    ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o sistema, a dois ou online', `<i>♞</i>`)}
+    ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o sistema, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
     ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
     ${card('jogoQ4', 'jk-q4', 'Quatro em linha', 'TABULEIRO', tbInfo('q4', 'Solte as peças e faça 4 em linha'), `<i class="q4-arte">${'abxbaxabb'.split('').map(c => `<b class="${c === 'x' ? '' : c}"></b>`).join('')}</i>`)}
     ${card('jogoRv', 'jk-rv', 'Reversi', 'TABULEIRO', tbInfo('rv', 'Cerque e vire as peças do outro'), `<i class="rv-arte"><b></b><b></b><b></b><b></b></i>`)}
     ${card('jogoPt', 'jk-pt', 'Pontinhos', 'PAPEL E CANETA', tbInfo('pt', 'Ligue os pontos e feche caixinhas'), `<i class="pt-arte"><svg viewBox="0 0 92 92"><g stroke-width="5" stroke-linecap="round"><path d="M14 14h32M14 14v32M46 14v32" stroke="#fb7185"/><path d="M14 46h32M46 46h32M78 46v32" stroke="#93c5fd"/></g><rect x="17" y="17" width="26" height="26" rx="4" fill="rgba(251,113,133,.35)"/>${[14, 46, 78].map(y => [14, 46, 78].map(x => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('')).join('')}</svg></i>`)}
-    ${card('jogoVelha', 'jk-jv', 'Jogo da velha', 'RÁPIDO', r.velha ? `${r.velha.v} vitórias · ${r.velha.e} empates · ${r.velha.d} derrotas` : 'Contra o celular ou a dois', `<i class="jv-arte"><b>✕</b><b>◯</b><b>✕</b></i>`)}
+    ${card('jogoVelha', 'jk-jv', 'Jogo da velha', 'RÁPIDO', r.velha ? `${r.velha.v} vitórias · ${r.velha.e} empates · ${r.velha.d} derrotas` : 'Contra o sistema ou a dois', `<i class="jv-arte"><b>✕</b><b>◯</b><b>✕</b></i>`)}
     ${card('jogoMemoria', 'jk-mm', 'Memória', 'CARTAS', r.memoria ? `Recorde: ${r.memoria} jogadas` : 'Ache os 8 pares', `<i class="mm-arte"><b>🌙</b><b></b><b>🌙</b></i>`)}
     ${card('jogoSudoku', 'jk-sd', 'Sudoku', 'RACIOCÍNIO', ls.get(SD_LS) && !ls.get(SD_LS).fim ? 'Sudoku em andamento · continuar' : r.sudoku ? plural(r.sudoku, "sudoku completo", "sudokus completos") : '3 níveis, um novo a cada vez', `<i class="sd-arte">${[5, '', 3, '', 7, '', 9, 1, ''].map(n => `<b>${n}</b>`).join('')}</i>`)}
   </div><p class="nota jg-off">${ic('wifi')} Os jogos rodam no próprio aparelho: funcionam sem internet.</p>`;
@@ -14961,7 +14967,7 @@ function jvMinimax(b, vez, prof = 0) {
   return melhor;
 }
 
-// ---------- Jogos de tabuleiro: contra o celular, a dois no mesmo aparelho ou online ----------
+// ---------- Jogos de tabuleiro: contra o sistema, a dois no mesmo aparelho ou online ----------
 const TBC_COR = { velha: ['#f0abfc', '#93c5fd'], q4: ['#fb7185', '#facc15'], rv: ['#0f172a', '#f8fafc'], pt: ['#fb7185', '#60a5fa'] };
 const TBJ = {
   velha: { nome: 'Jogo da velha', p: ['✕', '◯'],
@@ -15097,7 +15103,7 @@ Object.assign(TBJ, {
       E.tbSel = legais.some(m => m.de === i) && sel !== i ? i : null; tbDesenhar(); } },
 });
 TBC_COR.dm = ['#dc2626', '#292524']; TBC_COR.xz = ['#f8fafc', '#1f2937'];
-const tbModosProprio = (j) => `<div class="tb-modos">${[['cel', '🤖', 'Celular'], ['2p', '👥', 'A dois'], ['on', '🌐', 'Online']].map(([k, e, n]) => `<button class="${k === 'cel' ? 'on' : ''}" data-a="tbModoJ" data-j="${j}" data-v="${k}"><span>${e}</span>${n}</button>`).join('')}</div>`;
+const tbModosProprio = (j) => `<div class="tb-modos">${[['cel', 'cpu', 'Sistema'], ['2p', 'users', 'A dois'], ['on', 'globe', 'Online']].map(([k, e, n]) => `<button class="${k === 'cel' ? 'on' : ''}" data-a="tbModoJ" data-j="${j}" data-v="${k}">${ic(e)}${n}</button>`).join('')}</div>`;
 
 const TB_LS = 'mdd_tab';
 function tbAbrir(jogo, modo) {
@@ -15115,7 +15121,7 @@ function tbModo(m) { const T0 = E.tb; if (!T0) return; if (m === 'on' && !podeOn
   T0.modo = m; T0.pid = ''; T0.eu = 0; T0.s = TBJ[T0.jogo].ini(); T0.contou = false; ls.set(TB_LS + '_' + T0.jogo, { modo: m === 'on' ? 'cel' : m, nivel: T0.nivel }); if (m === 'on') ligarPartidas(); tbDesenhar(); }
 const tbMinhaVez = () => { const T0 = E.tb; return !!T0 && !T0.s.fim && !T0.pensa && (T0.modo === '2p' || T0.s.vez === T0.eu); };
 function tbNomes() { const T0 = E.tb; if (T0.modo === '2p') return TBJ[T0.jogo].nomes2p || ['Jogador 1', 'Jogador 2'];
-  if (T0.modo === 'cel') return T0.eu === 0 ? ['Você', 'Celular'] : ['Celular', 'Você'];
+  if (T0.modo === 'cel') return T0.eu === 0 ? ['Você', 'Sistema'] : ['Sistema', 'Você'];
   const p = (E.partidas || []).find(x => x.id === T0.pid) || {}, eu = meuUid(); return (p.membros || []).map(u => u === eu ? 'Você' : String((p.nomes || {})[u] || 'Alguém').split(' ')[0]); }
 function tbJoga(m) {
   const T0 = E.tb; if (!tbMinhaVez()) return; const n = TBJ[T0.jogo].jogar(T0.s, m); if (!n) return;
@@ -15135,14 +15141,14 @@ function tbPlacarLinha() { const T0 = E.tb; if (T0.modo !== 'on') return ''; con
   const sq = textoSeq(p.seq, eu, nome); return `<p class="tb-plac">Placar: <b>Você ${num(p.placar[eu])} × ${num(p.placar[o])} ${esc(nome.split(' ')[0])}</b>${p.placar.empates ? ` · ${plural(p.placar.empates, 'empate', 'empates')}` : ''}${sq ? ` · ${sq}` : ''}</p>`; }
 function tbDesenhar() {
   const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = J.cores ? J.cores(s) : TBC_COR[T0.jogo];
-  const modos = `<div class="tb-modos">${[['cel', '🤖', 'Celular'], ['2p', '👥', 'A dois'], ['on', '🌐', 'Online']].map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}"><span>${e}</span>${n}</button>`).join('')}</div>`;
+  const modos = `<div class="tb-modos">${[['cel', 'cpu', 'Sistema'], ['2p', 'users', 'A dois'], ['on', 'globe', 'Online']].map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}">${ic(e)}${n}</button>`).join('')}</div>`;
   if (T0.modo === 'on' && !T0.pid) return abrirVeu(`${jgTopo(J.nome)}<div class="tbx tb-${T0.jogo}">${modos}${tbLobby()}</div>`, 'medio jgx');
   const nomes = tbNomes(), pts = J.pts ? J.pts(s) : null, f = s.fim, minha = tbMinhaVez();
   const rec = T0.modo === 'cel' ? (T0.jogo === 'velha' ? jgRec().velha : (jgRec().tb || {})[T0.jogo]) || {} : null;
   const pl = i => `<div class="tb-pl ${!f && s.vez === i ? 'vez' : ''} ${f && f.g === i ? 'ganhou' : ''}" style="--c:${cor[i]}"><i class="tb-pc p${i}">${T0.jogo === 'velha' ? J.p[i] : ''}</i><span><b>${esc(nomes[i] || '')}</b><small>${pts ? plural(pts[i], T0.jogo === 'pt' ? 'caixa' : 'peça', T0.jogo === 'pt' ? 'caixas' : 'peças') : !f && s.vez === i ? 'na vez' : '&nbsp;'}</small></span></div>`;
   const quem = i => nomes[i] === 'Você' ? 'Você' : nomes[i];
   const msg = f ? (f.g === '=' ? 'Empate 🤝' : T0.modo === '2p' ? `${quem(f.g)} venceu! 🎉` : f.g === T0.eu ? 'Você venceu! 🎉' : `${quem(f.g)} venceu`)
-    : T0.pensa ? '<span class="jv-pensa">Celular pensando<i>.</i><i>.</i><i>.</i></span>'
+    : T0.pensa ? '<span class="jv-pensa">Sistema pensando<i>.</i><i>.</i><i>.</i></span>'
     : s.passou !== '' && s.passou !== undefined ? `${quem(s.passou)} não tinha jogada: passou a vez` : s.fechou ? (T0.modo === '2p' || minha ? 'Fechou! Jogue de novo' : `${quem(s.vez)} fechou e joga de novo`)
     : (T0.modo === '2p' ? `Vez de ${nomes[s.vez]}` : minha ? 'Sua vez' : `Esperando ${quem(s.vez)} jogar…`) + (J.aviso && J.aviso(s) ? ` · <b>${J.aviso(s)}</b>` : '');
   const ops = T0.modo === 'cel' ? [['facil', 'Fácil'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${T0.nivel === k ? 'on' : ''}" data-a="tbNivel" data-v="${k}">${n}</button>`).join('') + `<button class="jg-nova" data-a="tbNova">Nova partida</button>`
@@ -15282,7 +15288,7 @@ function novoXadrezEscolha() {
   const s = ls.get(XZ_LS) || {};
   abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo">${tbModosProprio('xz')}<div class="xz-rei">♚</div><h3>Nova partida</h3>
     <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', 'Para aprender'], ['medio', 'Médio', 'Desafio honesto'], ['dificil', 'Difícil', 'Pensa 3 lances']].map(([k, n, d]) => `<button class="${(s.nivel || 'medio') === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
-    <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O celular começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
+    <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O sistema começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
     <button class="xz-jogar" data-a="xzComecar">Começar partida</button></div>`, 'medio jgx');
   E.xzEsc = { nivel: s.nivel || 'medio', eu: s.eu || 'w' };
 }
@@ -15301,7 +15307,7 @@ function desenharXadrez() {
   const lances = X.lances.reduce((a, s, k) => a + (k % 2 ? ` <span>${s}</span></li>` : `<li><em>${k / 2 + 1}.</em> <span>${s}</span>`), '') + (X.lances.length % 2 ? '</li>' : '');
   const fimTx = { brancas: 'Xeque-mate! As brancas vencem.', pretas: 'Xeque-mate! As pretas vencem.', afogado: 'Afogamento: empate.', material: 'Empate por falta de peças.', '50': 'Empate pela regra dos 50 lances.' }[X.fim] || '';
   abrirVeu(`${jgTopo('Xadrez', nomeN)}<div class="xz">${tbModosProprio('xz')}
-    <div class="xz-jog topo"><span class="xz-av">${X.eu === 'w' ? '♚' : '♔'}</span><div><b>Celular</b><small>${quemPensa ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nomeN}</small></div>${linhaCap(xOutra(X.eu))}</div>
+    <div class="xz-jog topo"><span class="xz-av">${X.eu === 'w' ? '♚' : '♔'}</span><div><b>Sistema</b><small>${quemPensa ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nomeN}</small></div>${linhaCap(xOutra(X.eu))}</div>
     <div class="xz-tab">${casas}${X.promo ? `<div class="xz-promo"><div>${['Q', 'R', 'B', 'N'].map(q => `<button data-a="xzPromo" data-v="${q}"><i class="xz-pz ${X.eu}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : ''}${X.fim ? `<div class="xz-fim"><div><b>${fimTx}</b><small>${X.lances.length} meios-lances</small><button data-a="xzNovo">Nova partida</button></div></div>` : ''}</div>
     <div class="xz-jog"><span class="xz-av eu">${X.eu === 'w' ? '♔' : '♚'}</span><div><b>Você</b><small>${X.fim ? 'Fim de jogo' : minhaVez ? (xeque >= 0 ? 'Xeque! Proteja o rei' : 'Sua vez') : 'Aguarde'}</small></div>${linhaCap(X.eu)}</div>
     <div class="xz-acs"><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
@@ -15355,7 +15361,7 @@ function desenharDamas() {
   const casas = D.b.map((l, r) => l.map((p, c) => { const esc2 = (r + c) % 2, alvo = alvos.find(m => { const f = m.cam[m.cam.length - 1]; return f[0] === r && f[1] === c; }), ult = D.ult && D.ult.some(x => x[0] === r && x[1] === c);
     return `<button class="dm-c ${esc2 ? 'e' : ''} ${D.sel && D.sel[0] === r && D.sel[1] === c ? 'sel' : ''} ${origens.has(r + ',' + c) && !D.sel ? 'pode' : ''} ${alvo ? 'alvo' : ''} ${ult ? 'ult' : ''}" data-a="dmCasa" data-r="${r}" data-c="${c}">${p ? `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}"><span>${p.d ? '♛' : ''}</span></i>` : ''}</button>`; }).join('')).join('');
   abrirVeu(`${jgTopo('Damas')}<div class="xz">${tbModosProprio('dm')}
-    <div class="xz-jog topo"><span class="xz-av"><i class="dm-p c"></i></span><div><b>Celular</b><small>${D.vez === 'c' && !D.fim ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nC + ' peças'}</small></div></div>
+    <div class="xz-jog topo"><span class="xz-av"><i class="dm-p c"></i></span><div><b>Sistema</b><small>${D.vez === 'c' && !D.fim ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nC + ' peças'}</small></div></div>
     <div class="dm-t">${casas}${D.fim ? `<div class="xz-fim"><div><b>${D.fim}</b><button data-a="jogoDamas">Jogar de novo</button></div></div>` : ''}</div>
     <div class="xz-jog"><span class="xz-av eu"><i class="dm-p v"></i></span><div><b>Você</b><small>${D.fim ? 'Fim de jogo' : D.vez === 'v' ? (obrig ? 'Captura obrigatória!' : 'Sua vez') : 'Aguarde'} · ${nV} peças</small></div></div>
     <div class="xz-acs"><button data-a="dmDesfazer" ${D.hist.length && D.vez === 'v' ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="jogoDamas">${ic('plus')} Nova</button></div></div>`, 'medio jgx');
@@ -15371,7 +15377,7 @@ function damasVezIA() { const D = E.damas; if (!D || D.fim || !$('veu').querySel
   if (m) { const A = { de: m.de, cam: m.cam, comidos: m.comidos.map(([x, y]) => [x, y, D.b[x][y]]) }; D.b = damasAplicar(D.b, m); D.ult = [m.de, m.cam[m.cam.length - 1]]; D.travado = true; desenharDamas(); t = animarDamas(A); if (!m.comidos.length) som('gota'); }
   setTimeout(() => { D.travado = false; D.vez = 'v'; damasFimCheck(); desenharDamas(); }, t + 60); }
 function damasFimCheck() { const D = E.damas;
-  if (!damasMovs(D.b, D.vez).length) { const ganhei = D.vez === 'c'; D.fim = ganhei ? '🏆 Você venceu!' : 'O celular venceu. Revanche?';
+  if (!damasMovs(D.b, D.vez).length) { const ganhei = D.vez === 'c'; D.fim = ganhei ? '🏆 Você venceu!' : 'O sistema venceu. Revanche?';
     if (ganhei) { jgSalvar('damasV', (jgRec().damasV || 0) + 1); som('festa'); setTimeout(() => { if (!semMovimento()) brilhos(); }, 200); } } }
 // ---------- Cobrinha (arraste o dedo em qualquer lugar) ----------
 function jogoCobra() {
