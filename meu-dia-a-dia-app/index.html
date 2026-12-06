@@ -1129,10 +1129,10 @@
 
   /* ===== Animações (desligadas quando o aparelho pede menos movimento) ===== */
   @property --p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-  .esq { display: grid; gap: 12px; padding-top: 8px; }
-  .esq i { display: block; height: 110px; border-radius: 22px; background: linear-gradient(100deg, var(--soft) 30%, var(--card) 50%, var(--soft) 70%); background-size: 300% 100%; animation: brilho 1.3s ease-in-out infinite; }
-  .esq i:first-child { height: 46px; width: 55%; border-radius: 14px; }
-  .esq i:nth-child(3) { height: 160px; }
+  .esqueleto { display: grid; gap: 12px; padding-top: 8px; }
+  .esqueleto i { display: block; height: 110px; border-radius: 22px; background: linear-gradient(100deg, var(--soft) 30%, var(--card) 50%, var(--soft) 70%); background-size: 300% 100%; animation: brilho 1.3s ease-in-out infinite; }
+  .esqueleto i:first-child { height: 46px; width: 55%; border-radius: 14px; }
+  .esqueleto i:nth-child(3) { height: 160px; }
   @keyframes brilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
   .veu-sai { position: fixed; inset: 0; z-index: 49; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; background: rgba(2,6,23,.55); animation: veuSome .28s ease forwards; }
   .veu-sai .painel { animation: painelDesce .28s cubic-bezier(.4,0,1,1) forwards; overflow: hidden; }
@@ -4376,7 +4376,7 @@
 } catch (e) {} })();</script>
 <div class="app">
   <aside class="side" id="side"></aside>
-  <main class="main" id="main"><div class="esq"><i></i><i></i><i></i><i></i></div></main>
+  <main class="main" id="main"><div class="esqueleto"><i></i><i></i><i></i><i></i></div></main>
 </div>
 <nav class="bnav" id="bnav"></nav>
 <button class="fab" id="fab" data-a="rapidas" aria-label="Adicionar"></button>
@@ -4584,7 +4584,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '155', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '156', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9504,7 +9504,7 @@ const ICK = '<svg class="gx-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 
 /** Mostra uma animação grande (fila: uma de cada vez). Retorna false se estiverem desligadas. */
 function tirarCapa(forca) {
   const c = $('capa'); if (!c || c.dataset.saindo) return;
-  if (!forca && document.querySelector('#main .esq')) return;
+  if (!forca && document.querySelector('#main .esqueleto')) return;
   const min = c.classList.contains('capa-rapida') ? 450 : 2700, falta = Math.max(0, min - (Date.now() - (window.CAPA_INI || 0)));
   c.dataset.saindo = 1;
   try { const n = String(cfg('Nome', '')).trim().split(/\s+/)[0]; ls.set('mdd_capa', { n, lg: logoIc() === 'check' ? '' : ic(logoIc(), 'gx-lg') }); } catch (e) {}
@@ -9621,7 +9621,7 @@ function resumoSemana(ini) {
 }
 /** Ao abrir o Hoje: abertura (no máx. a cada 3 h), aniversários, mês novo e início das férias (1x por dia). */
 function grandesDoHoje() {
-  if (E.tela !== 'inicio' || !grandesLigadas() || document.querySelector('#main .esq') || E.grandesHoje) return;
+  if (E.tela !== 'inicio' || !grandesLigadas() || document.querySelector('#main .esqueleto') || E.grandesHoje) return;
   E.grandesHoje = true;
   const hoje = hojeIso(), uma = (chave, f) => { try { if (localStorage.getItem('mdd_g_' + chave)) return; localStorage.setItem('mdd_g_' + chave, '1'); } catch (e) {} f(); };
   if (hoje.slice(8) <= '03' && T('Lancamentos').length) uma('mes_' + hoje.slice(0, 7), () => grande('novoMes', hoje.slice(0, 7)));
@@ -10270,7 +10270,7 @@ const ACOES = {
       await carregarFirebase(); const u = await FB.entrar(b.dataset.h);
       if (!u) return; // vai voltar pelo redirecionamento
       lembrarConta(u);
-      document.body.classList.remove('sem-nav'); $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>'; iniciar();
+      document.body.classList.remove('sem-nav'); $('main').innerHTML = '<div class="esqueleto"><i></i><i></i><i></i><i></i></div>'; iniciar();
     } catch (e) {
       b.disabled = false; b.innerHTML = t;
       if (!/popup-closed|cancelled-popup/.test(e.code || '')) telaEntrar(/network/.test(e.code || e.message) ? 'Sem internet agora.' : /unauthorized-domain/.test(e.code || '') ? 'Este endereço ainda não foi autorizado no Firebase (Authentication → Domínios autorizados).' : 'Não deu para entrar: ' + (e.message || e));
@@ -10279,7 +10279,7 @@ const ACOES = {
   modoPlanilha: () => { ls.set(MODO, 'planilha'); telaConectar(); },
   entrarConvidado: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Preparando…';
-    try { await carregarFirebase(); await FB.entrarConvidado(); document.body.classList.remove('sem-nav'); $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>'; iniciar(); }
+    try { await carregarFirebase(); await FB.entrarConvidado(); document.body.classList.remove('sem-nav'); $('main').innerHTML = '<div class="esqueleto"><i></i><i></i><i></i><i></i></div>'; iniciar(); }
     catch (e) { b.disabled = false; b.innerHTML = t; const msg = /operation-not-allowed|admin-restricted/.test(e.code || '') ? 'O uso sem conta ainda não está liberado no app. Por enquanto, entre com a conta Google.' : /network/.test(e.code || e.message) ? 'Sem internet agora. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + (e.message || e);
       telaEntrar(msg); toast(msg, true); const er = document.querySelector('.ent-erro'); if (er) er.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   },
@@ -10489,7 +10489,7 @@ async function conectar() {
   }
   ls.set(CONEXAO, { url, chave });
   document.body.classList.remove('sem-nav');
-  $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>';
+  $('main').innerHTML = '<div class="esqueleto"><i></i><i></i><i></i><i></i></div>';
   iniciar();
 }
 function desconectar() {
@@ -10661,6 +10661,8 @@ function soltarArrasto() {
   setTimeout(() => (dx > 0 ? concluirAlerta : adiarAlerta)(sw.dataset.k), 200);
 }
 addEventListener('touchend', soltarArrasto);
+// o sistema cancelou o toque (rolagem, print, notificação): o cartão volta para o lugar
+addEventListener('touchcancel', () => { if (arrasto) arrasto.dx = 0; soltarArrasto(); if (dItem) { dItem.dx = 0; dispatchEvent(new Event('touchend')); } });
 // Celular: segurar o bloco do hábito abre a edição (toque rápido continua marcando)
 let segura = null;
 addEventListener('touchstart', e => {
@@ -10728,7 +10730,7 @@ async function iniciar() {
   let checaConta = null; // com dados no aparelho, a tela abre na hora e a conta é conferida por trás
   if (modoFirebase()) {
     const temCache = ls.get(UID) && (ls.get(CACHE) || {}).codigos;
-    if (!temCache) $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>';
+    if (!temCache) $('main').innerHTML = '<div class="esqueleto"><i></i><i></i><i></i><i></i></div>';
     const confere = async () => {
       try { await carregarFirebase(); await FB.pronto(); } catch (e) { if (!temCache) { telaEntrar(semRede(e) || !navigator.onLine ? 'Sem internet. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + e.message); return false; } }
       const u = FB && FB.usuario();
