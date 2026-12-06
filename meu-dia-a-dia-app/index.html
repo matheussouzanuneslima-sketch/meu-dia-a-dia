@@ -3636,7 +3636,8 @@
   .desl-fundo { position: absolute; top: 0; bottom: 0; z-index: 0; display: flex; align-items: center; gap: 6px; padding: 0 16px; color: #fff; overflow: hidden; white-space: nowrap; border-radius: inherit; }
   .desl-fundo svg { width: 18px; height: 18px; flex: none; transition: transform .15s; } .desl-fundo b { font-size: 13px; }
   .desl-fundo.pronto svg { transform: scale(1.25); }
-  .desl-on > :not(.desl-fundo) { position: relative; z-index: 1; }
+  .desl-on > :not(.desl-fundo):not(.desl-cobre) { position: relative; z-index: 2; }
+  .desl-cobre { position: absolute; inset: 0; z-index: 1; background: var(--card); border-radius: inherit; pointer-events: none; }
   .todo.desl-on, .pg2.desl-on, .ch2.desl-on, .ch-r.desl-on, .row.desl-on, .tr-serie.desl-on, .est-curso.desl-on { background: var(--card); }
   .fab.gira svg.i { animation: none !important; } .fab, .fab svg { transform: none !important; }
   .ch-pes { display: grid; gap: 4px; min-height: 60px; margin: 6px 0 4px; }
@@ -4847,7 +4848,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '164', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '165', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11131,10 +11132,10 @@ addEventListener('touchstart', e => {
 addEventListener('touchmove', e => {
   const d = dItem; if (!d) return; const dx = e.touches[0].clientX - d.x, dy = e.touches[0].clientY - d.y;
   if (!d.ativo) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { dItem = null; return; } if (Math.abs(dx) < 14) return;
-    d.ativo = true; d.el.classList.add('desl-on'); d.fundo = document.createElement('div'); d.fundo.className = 'desl-fundo'; d.el.prepend(d.fundo); }
+    d.ativo = true; d.el.classList.add('desl-on'); d.fundo = document.createElement('div'); d.fundo.className = 'desl-fundo'; d.cobre = document.createElement('div'); d.cobre.className = 'desl-cobre'; d.el.prepend(d.cobre); d.el.prepend(d.fundo); }
   const lado = dx > 0 ? 'dir' : 'esq', a = d.ac[lado], lim = Math.min(110, d.el.offsetWidth * .32);
   const x = a ? dx : dx * .15; d.dx = x;
-  [...d.el.children].forEach(c => { if (c !== d.fundo) c.style.transform = `translateX(${x}px)`; });
+  [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'none'; c.style.transform = `translateX(${x}px)`; } });
   if (a) { const rot = typeof a[0] === 'function' ? a[0](d.el) : a[0], pronto = Math.abs(x) >= lim;
     if (d.lado !== lado || d.rot !== rot) { d.fundo.innerHTML = `${ic(a[1])}<b>${esc(rot)}</b>`; d.lado = lado; d.rot = rot; }
     d.fundo.style.cssText = `background:${a[2]};${lado === 'dir' ? 'left:0;justify-content:flex-start' : 'right:0;justify-content:flex-end'};width:${Math.abs(x)}px`;
@@ -11144,7 +11145,7 @@ addEventListener('touchmove', e => {
 addEventListener('touchend', () => {
   const d = dItem; dItem = null; if (!d || !d.ativo) return; E.arrastou = Date.now();
   const lado = d.dx > 0 ? 'dir' : 'esq', a = d.ac[lado], ok = a && Math.abs(d.dx) >= Math.min(110, d.el.offsetWidth * .32);
-  const volta = () => { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.transform = ''; setTimeout(() => { c.style.transition = ''; }, 220); } }); if (d.fundo) { d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '0'; setTimeout(() => { d.fundo.remove(); d.el.classList.remove('desl-on'); }, 220); } };
+  const volta = () => { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.transform = ''; setTimeout(() => { c.style.transition = ''; }, 220); } }); if (d.fundo) { d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '0'; setTimeout(() => { d.fundo.remove(); if (d.cobre) d.cobre.remove(); d.el.classList.remove('desl-on'); }, 220); } };
   if (!ok) return volta();
   if (a[1] === 'trash') { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.transform = `translateX(${lado === 'dir' ? 110 : -110}%)`; } }); d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '100%'; setTimeout(() => a[3](d.id), 200); }
   else { volta(); setTimeout(() => a[3](d.id), 120); }
