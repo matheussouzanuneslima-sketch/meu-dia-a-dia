@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excluir conta · Meu Dia</title>
+<meta name="description" content="Como excluir a sua conta do app Meu Dia e todos os dados dela.">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f7f3ee; --card: #fffdf9; --tx: #2a2420; --sub: #6f655d; --line: #e9e1d8; --pri: #c2410c; --soft: #f3ece4; --red: #dc2626; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15120f; --card: #1f1b17; --tx: #f3ede7; --sub: #b3a89e; --line: #332c26; --pri: #fb923c; --soft: #29231e; --red: #f87171; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 500 16px/1.6 Urbanist, system-ui, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 28px 16px 60px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  header img { width: 56px; height: 56px; border-radius: 16px; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 0; font-weight: 800; letter-spacing: -.5px; }
+  header small { color: var(--sub); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin: 16px 0; }
+  h2 { font-size: 19px; margin: 0 0 8px; font-weight: 800; }
+  ol { padding-left: 22px; margin: 8px 0 0; } li { margin: 6px 0; }
+  .btn { display: block; text-align: center; margin-top: 14px; background: var(--red); color: #fff; text-decoration: none; font-weight: 800; padding: 14px 18px; border-radius: 999px; }
+  .btn.sec { background: var(--soft); color: var(--tx); }
+  .lista { list-style: none; padding: 0; display: grid; gap: 8px; } .lista li { background: var(--soft); border-radius: 12px; padding: 10px 12px; margin: 0; }
+  .nota { color: var(--sub); font-size: 14.5px; }
+  a { color: var(--pri); font-weight: 700; }
+  footer { margin-top: 30px; color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icone-192.png" alt=""><div><h1>Excluir sua conta</h1><small>Meu Dia</small></div></header>
+
+  <div class="card">
+    <h2>Pelo app (mais rápido)</h2>
+    <ol>
+      <li>Abra o Meu Dia e entre na conta que você quer excluir.</li>
+      <li>Vá em <b>Ajustes → Sua conta</b>.</li>
+      <li>Toque em <b>Excluir minha conta</b>, digite <b>EXCLUIR</b> e confirme.</li>
+    </ol>
+    <a class="btn" href="./?excluir=1">Abrir o app e excluir minha conta</a>
+    <p class="nota">O botão abre o Meu Dia no navegador. Depois de entrar com a sua conta Google, a tela de exclusão aparece sozinha.</p>
+  </div>
+
+  <div class="card">
+    <h2>O que é apagado</h2>
+    <ul class="lista">
+      <li>🗂️ Todos os seus dados: presença, finanças, hábitos, estudos, leitura, filmes, lugares, diário, remédios, treinos e anotações</li>
+      <li>🖼️ Suas fotos e capas</li>
+      <li>💬 O conteúdo das mensagens que você enviou (elas viram “mensagem apagada”) e seu nome e foto nas conversas</li>
+      <li>🎲 Suas partidas online e placares; você sai dos desafios</li>
+      <li>👤 Seu perfil, os números de uso e o seu login (fica só um registro sem nome de que uma conta foi excluída, e quando)</li>
+    </ul>
+    <p class="nota">A exclusão é imediata e não dá para desfazer. Cópias de segurança automáticas do Google podem levar até 30 dias para sumir de vez. Links de itens que você compartilhou antes continuam abrindo para quem já os recebeu.</p>
+    <p class="nota">Antes de excluir, se quiser, baixe uma cópia em <b>Ajustes → Sua conta → Baixar cópia</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Precisa de ajuda?</h2>
+    <p class="nota">Fale com o Adm do Meu Dia por mensagem, dentro do app: <b>Ajustes → Sua conta → Falar com o Adm</b>. Se não conseguir excluir sozinho, conte o que aconteceu que a exclusão é feita em até 7 dias.</p>
+    <a class="btn sec" href="./?suporte=1">Mandar mensagem para o Adm</a>
+  </div>
+
+  <footer><a href="privacidade.html">Política de Privacidade</a> · <a href="./">Abrir o app</a></footer>
+</main>
+</body>
+</html>
