@@ -4268,6 +4268,59 @@
   .tb-xz .tb-pc { font-size: 17px; color: #111; } .tb-dm .tb-pc { box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 0 0 2px rgba(255,255,255,.12); }
   .xz > .tb-modos, .xz-novo > .tb-modos { margin: 0 0 12px; width: 100%; }
   .jg-msg b { color: #f59e0b; }
+
+  /* lançar falando */
+  .voz-b { flex: none; width: 44px; height: 44px; color: var(--pri); }
+  .voz { text-align: center; padding: 8px 4px 4px; } .voz h2 { margin: 16px 0 6px; } .voz .nota { margin: 14px auto 10px; max-width: 300px; }
+  .voz-tx { font-size: 18px; font-weight: 700; min-height: 48px; margin: 0 auto; max-width: 340px; color: var(--tx); } .voz-tx small { display: block; font-size: 13px; font-weight: 600; color: var(--r, #dc2626); margin-top: 6px; }
+  .voz-mic { width: 92px; height: 92px; border-radius: 50%; border: 0; background: var(--pri); color: #fff; display: grid; place-items: center; margin: 6px auto 0; position: relative; box-shadow: 0 14px 30px -12px var(--pri); }
+  .voz-mic svg.i { width: 36px; height: 36px; }
+  .voz-mic.ouvindo::before, .voz-mic.ouvindo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--pri); opacity: .35; z-index: -1; animation: vozOnda 1.6s ease-out infinite; } .voz-mic.ouvindo::after { animation-delay: .8s; }
+  @keyframes vozOnda { to { transform: scale(1.9); opacity: 0; } }
+
+  /* placar com amigos */
+  .tb-plac { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.7); margin: 8px 0 0; } .tb-plac b { color: #fff; }
+  .pl-am { margin: 0 0 14px; } .pl-l { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 2px; border: 0; background: none; color: inherit; text-align: left; border-bottom: 1px solid var(--line); cursor: pointer; } .pl-l:last-child { border-bottom: 0; }
+  .pl-l .av3 { width: 42px; height: 42px; flex: none; } .pl-l .t { flex: 1; min-width: 0; } .pl-l .t b { display: block; font-size: 15px; } .pl-l .t small { display: block; color: var(--sub); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-n { flex: none; display: grid; grid-template-columns: auto auto auto; align-items: baseline; gap: 6px; text-align: center; } .pl-n b { font-size: 22px; font-weight: 800; min-width: 18px; } .pl-n i { font-style: normal; color: var(--sub); font-size: 13px; }
+  .pl-n small { grid-column: 1 / -1; font-size: 10.5px; color: var(--sub); font-weight: 700; margin-top: -2px; } .pl-n.eu b:first-child, .pl-n.ele b:nth-of-type(2) { color: #16a34a; }
+
+  /* dividir conta */
+  .dv-c { display: block; margin: 12px 0 0; } .dv-c span, .dv-t { display: block; font-size: 12px; font-weight: 800; color: var(--sub); letter-spacing: .3px; margin-bottom: 6px; } .dv-t { margin-top: 16px; }
+  .dv-c input, .dv-add input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--inp); background: var(--card); color: var(--tx); font-size: 16px; }
+  #dvTot { font-size: 22px; font-weight: 800; }
+  .dv-ps { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 7px 6px 6px; margin: -5px -4px 0; } .dv-ps::-webkit-scrollbar { display: none; }
+  .dv-p { flex: none; display: grid; justify-items: center; gap: 5px; width: 64px; border: 0; background: none; color: var(--tx); font-size: 12px; font-weight: 700; padding: 0; cursor: pointer; }
+  .dv-p .av3 { width: 50px; height: 50px; box-shadow: 0 0 0 2px transparent; transition: box-shadow .2s, transform .2s; } .dv-p.on .av3 { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--sel); transform: scale(1.04); }
+  .dv-add { display: flex; gap: 8px; margin-top: 8px; } .dv-add .btns { flex: none; }
+  .dv-l { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; } .dv-r { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); min-height: 50px; } .dv-r:last-child { border-bottom: 0; }
+  .dv-r > b { flex: 1; min-width: 0; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dv-eu { font-weight: 800; font-size: 15px; padding-right: 40px; }
+  .dv-v { display: flex; align-items: center; gap: 4px; background: var(--soft); border-radius: 10px; padding: 0 8px; } .dv-v small { color: var(--sub); font-weight: 700; } .dv-v input { width: 76px; border: 0; background: none; padding: 8px 0; font-weight: 800; font-size: 15px; text-align: right; color: var(--tx); }
+  .dv-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--sub); display: grid; place-items: center; } .dv-x svg.i { width: 15px; height: 15px; }
+  .dv-n { margin: 8px 2px 0; } .dv-n .neg { color: var(--r, #dc2626); }
+  .dv-ck { display: flex; gap: 10px; align-items: flex-start; margin: 14px 2px 0; font-size: 13.5px; color: var(--sub); } .dv-ck input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--sel); flex: none; }
+  .dv-sec .sec { display: flex; justify-content: space-between; align-items: baseline; } .dv-tot { font-size: 12px; color: var(--sel); font-weight: 800; letter-spacing: 0; text-transform: none; }
+  .dv-d + .dv-d { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); } .dv-dh b { display: block; font-size: 15px; } .dv-dh small { color: var(--sub); font-size: 12px; }
+  .dv-pr { display: flex; align-items: center; gap: 10px; margin-top: 10px; } .dv-pr .av3 { width: 36px; height: 36px; flex: none; font-size: 14px; } .dv-pr .t { flex: 1; min-width: 0; } .dv-pr .t b { display: block; font-size: 14px; } .dv-pr .t small { color: var(--sub); font-size: 12.5px; } .dv-pr .t em { font-style: normal; color: #d97706; font-weight: 700; }
+  .dv-pr.ok { opacity: .6; } .dv-pr .btns { flex: none; padding: 7px 12px; font-size: 12.5px; } .dv-pr .btnp { flex: none; padding: 7px 14px; font-size: 12.5px; }
+  .dv-sem { display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--sub); font-weight: 800; }
+  .ch-cta { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; padding: 10px 12px 8px; min-width: 220px; max-width: 260px; }
+  .ch-cta-i { font-size: 26px; grid-row: span 1; } .ch-cta b { display: block; font-size: 14px; } .ch-cta small { display: block; font-size: 12px; opacity: .75; }
+  .ch-cta-v { grid-column: 1 / -1; font-size: 24px; font-weight: 900; letter-spacing: -.5px; margin-top: 4px; }
+  .ch-cta button { grid-column: 1 / -1; margin-top: 6px; border: 0; border-radius: 12px; padding: 10px; font-weight: 800; background: #16a34a; color: #fff; cursor: pointer; }
+  .ch-cta-st { grid-column: 1 / -1; font-weight: 800; opacity: .85 !important; } .ch-cta.pg { grid-template-columns: auto 1fr; min-width: 0; }
+
+  .dv-gs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; } .dv-gs::-webkit-scrollbar { display: none; }
+  .dv-gl { flex: none; text-align: left; border: 1px solid var(--inp); background: var(--card); color: var(--tx); border-radius: 14px; padding: 9px 12px; max-width: 170px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .dv-gl b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dv-gl small { color: var(--sub); font-size: 12px; } .dv-gl.on { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel); }
+  .dv-ou { display: flex; align-items: center; gap: 10px; margin: 12px 0 -4px; color: var(--sub); font-size: 12px; font-weight: 700; } .dv-ou::before, .dv-ou::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .dv-lig { margin: 12px 2px 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .dv-lig svg.i { width: 15px; height: 15px; color: #16a34a; }
+  .dv-pg { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; padding: 16px; opacity: 0; transition: opacity .25s; }
+  .dv-pg.on { opacity: 1; } .dv-pg-c { width: 100%; max-width: 400px; background: var(--card); color: var(--tx); border-radius: 24px; padding: 22px 18px 14px; display: grid; gap: 10px; text-align: center; transform: translateY(30px); transition: transform .3s cubic-bezier(.2,1.2,.4,1); margin-bottom: env(safe-area-inset-bottom); }
+  .dv-pg.on .dv-pg-c { transform: none; } .dv-pg-i { font-size: 40px; } .dv-pg-c > b { font-size: 19px; } .dv-pg-c > small { color: var(--sub); margin-top: -6px; } .dv-pg-c .btnp, .dv-pg-c .btns { padding: 13px; font-size: 15px; }
+  .ch-cta-cp { grid-column: 1 / -1; margin-top: 6px; border: 1px dashed currentColor; border-radius: 12px; padding: 8px; font-weight: 800; background: none; color: inherit; opacity: .85; cursor: pointer; }
+  .pl-veu { margin-top: 4px; }
+  .dv-ck[hidden], .dv-lig[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -4493,7 +4546,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '152', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '153', VERSAO_NOME = '70', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4621,7 +4674,7 @@ const CHAVE_FB = { Presenca: 'data', Folgas: 'id', Codigos: 'codigo', Config: 'C
 const ANUAIS_FB = { Presenca: 'data', HabitosLog: 'Data', Lancamentos: 'Data', Diario: 'Data', Treinos: 'Data', Movimentos: 'Data', Foco: 'Data', Checkins: 'Data' };
 const IMAGENS_FB = { Livros: 'Capa', Filmes: 'Capa', Lugares: 'Foto' }; // fotos ficam num documento próprio (cada documento tem limite de 1 MB)
 const TABELAS_APP = ['Compromissos', 'Ferias', 'Habitos', 'HabitosLog', 'Tarefas', 'Lancamentos', 'Recorrentes', 'Orcamentos', 'Reservas', 'Cartoes', 'Desejos',
-  'Movimentos', 'Atividades', 'Cursos', 'Livros', 'Filmes', 'Lugares', 'Notas', 'Foco', 'Remedios', 'Metas', 'Diario', 'Datas', 'Treinos', 'Checkins', 'Config'];
+  'Movimentos', 'Atividades', 'Cursos', 'Livros', 'Filmes', 'Lugares', 'Notas', 'Foco', 'Remedios', 'Metas', 'Diario', 'Datas', 'Treinos', 'Checkins', 'Divisoes', 'Config'];
 
 let FB = null;
 /** Carrega o Firebase (do site do Google, fica guardado no aparelho para abrir sem internet). Nos testes, usa um falso. */
@@ -5112,6 +5165,7 @@ function voltarDoVeu() { if (veuNoHistorico) { veuNoHistorico = false; ignorarPo
 // Tocar fora do painel (ou no "voltar") não joga fora o que você digitou
 const marcaSujo = e => { if (e.target.closest && e.target.closest('#veu') && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.id !== 'busca' && !e.target.closest('.nt-ed, .gy-ao, .ch-p, .nb-menu') && !/^(chItBusca|nbMenBusca|chCod|chPessoa)$/.test(e.target.id)) E.sujo = true; };
 document.addEventListener('input', marcaSujo, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'dvNome') { e.preventDefault(); ACOES.dvAddNome({}); } });
 document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA' && t.closest('#veu') && !CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }, true);
 document.addEventListener('change', marcaSujo, true);
 window.addEventListener('popstate', ev => {
@@ -6486,6 +6540,7 @@ function telaFinanceiro() {
         <button data-a="novaSaida" class="prin"><span>${ic('up')}</span>Saída</button><button data-a="novaEntrada"><span>${ic('down')}</span>Entrada</button>
         <button data-a="irFin" data-v="metas"><span>${ic('piggy')}</span>Guardar</button><button data-a="maisFin"><span>${ic('grid')}</span>Mais</button></div></div>
       ${termometroMes(ym)}
+      ${secDivisoes()}
       ${secLancamentos(ls)}
       ${ym === hojeIso().slice(0, 7) ? cartaoPrevisao(ym, ent, totSai) + cartaoLivre() : ''}
       ${secMetas()}
@@ -6499,6 +6554,81 @@ function telaFinanceiro() {
     </div>
   </div>`;
 }
+
+
+// ---------- Dividir conta com amigos ----------
+// Divisoes: { ID, Data, Descricao, Total, LancID, Pessoas: [{ k, n, uid, v, pago, avisou }] }. A cobrança vai como cartão na conversa.
+const dvAberta = d => (d.Pessoas || []).some(x => !x.pago);
+const dvFalta = d => (d.Pessoas || []).filter(x => !x.pago).reduce((a, x) => a + num(x.v), 0);
+const dvNum = v => { const t = String(v || '').replace(/[^\d,.-]/g, ''); return Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t) || 0; };
+const dvFmt = v => (Math.round(v * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dvLancLivres = () => { const ja = new Set(T('Divisoes').map(d => d.LancID).filter(Boolean)), lim = somaDias(hojeIso(), -45);
+  return T('Lancamentos').filter(l => l.Tipo !== 'Entrada' && !ja.has(l.ID) && String(l.Data) >= lim && num(l.Valor) > 0 && !/\(dividido\)$/.test(l.Descricao || '')).sort((a, b) => String(b.Data).localeCompare(a.Data)).slice(0, 8); };
+function dvUsaLanc(id) { const l = T('Lancamentos').find(x => x.ID === id); if (!l || !E.dv) return; E.dv.lanc = id; E.dv.man = {};
+  $('dvDesc').value = l.Descricao || l.Categoria || ''; $('dvTot').value = dvFmt(num(l.Valor));
+  document.querySelectorAll('.dv-gl').forEach(b => b.classList.toggle('on', b.dataset.id === id)); const ck = $('dvLancL'); if (ck) ck.hidden = true;
+  const nt = $('dvLig'); if (nt) { nt.hidden = false; nt.innerHTML = `${ic('check')} Ligado ao gasto de ${fmtCurto(l.Data)}: o que voltar entra como reembolso. <button class="lk" data-a="dvSoltaLanc">Desfazer</button>`; } dvCalc(); }
+function abrirDividir(lancId) {
+  if (!modoFirebase()) return toast('Dividir conta funciona com a conta Google.', true);
+  E.dv = { sel: [], man: {} }; const cs = convidado() ? [] : contatosChat(), gl = lancId ? [] : dvLancLivres();
+  abrirVeu(`<h2>Dividir conta</h2><p class="sub">O app calcula quanto cada um paga e manda a cobrança pela conversa.</p>
+    ${gl.length ? `<div class="dv-t">Dividir um gasto já lançado</div><div class="dv-gs">${gl.map(l => `<button class="dv-gl" data-a="dvUsaLanc" data-id="${esc(l.ID)}"><b>${esc(l.Descricao || l.Categoria)}</b><small>${fmtCurto(l.Data)} · ${brl(l.Valor)}</small></button>`).join('')}</div><div class="dv-ou"><span>ou digite uma conta nova</span></div>` : ''}
+    <label class="dv-c"><span>O que foi</span><input id="dvDesc" placeholder="Ex.: Pizza de sexta" autocomplete="off"></label>
+    <label class="dv-c"><span>Valor total</span><input id="dvTot" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+    <div class="dv-t">Com quem</div>
+    ${cs.length ? `<div class="dv-ps">${cs.map(c => `<button class="dv-p" data-a="dvPessoa" data-id="${esc(c.id)}">${avatarChat(c.nome, c.foto, c.id)}<span>${esc(c.nome.split(' ')[0])}</span></button>`).join('')}</div>` : ''}
+    <div class="dv-add"><input id="dvNome" placeholder="${cs.length ? 'Outra pessoa (sem o app)' : 'Nome da pessoa'}" autocomplete="off" enterkeyhint="done"><button class="btns" data-a="dvAddNome">Adicionar</button></div>
+    <div id="dvRes"></div>
+    <p class="nota dv-lig" id="dvLig" hidden></p>
+    <label class="dv-ck" id="dvLancL"><input type="checkbox" id="dvLanc" checked><span>Lançar o total como gasto meu (o que voltar entra como reembolso)</span></label>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="dvSalvar">Dividir e cobrar</button></div>`, 'medio dv-painel');
+  dvCalc(); if (lancId) dvUsaLanc(lancId); else if (!gl.length) setTimeout(() => { const i = $('dvDesc'); if (i) i.focus(); }, 300);
+}
+function dvCalc() { const D = E.dv, el = $('dvRes'); if (!D || !el) return; const tot = dvNum(($('dvTot') || {}).value), todos = [{ k: 'eu', n: 'Você' }].concat(D.sel);
+  const fixo = Object.entries(D.man).filter(([k]) => todos.some(x => x.k === k)), somaFixo = fixo.reduce((a, [, v]) => a + v, 0), livres = todos.filter(x => !(x.k in D.man));
+  const parte = livres.length ? Math.max(0, tot - somaFixo) / livres.length : 0; D.vals = Object.fromEntries(todos.map(x => [x.k, x.k in D.man ? D.man[x.k] : Math.round(parte * 100) / 100]));
+  if (livres.length && tot) { const r = Math.round((tot - Object.values(D.vals).reduce((a, v) => a + v, 0)) * 100) / 100; if (Math.abs(r) < .05 * livres.length) D.vals[livres[0].k] = Math.round((D.vals[livres[0].k] + r) * 100) / 100; }
+  const soma = Object.values(D.vals).reduce((a, v) => a + v, 0), dif = Math.round((tot - soma) * 100) / 100;
+  el.innerHTML = D.sel.length ? `<div class="dv-l">${todos.map(x => `<div class="dv-r"><b>${esc(x.n)}</b>${x.k === 'eu' ? `<span class="dv-eu">R$ ${dvFmt(D.vals.eu)}</span>` : `<label class="dv-v"><small>R$</small><input data-k="${esc(x.k)}" class="dvVal" inputmode="decimal" value="${dvFmt(D.vals[x.k])}"></label><button class="dv-x" data-a="dvTira" data-k="${esc(x.k)}" aria-label="Tirar">${ic('x')}</button>`}</div>`).join('')}</div>
+    <p class="nota dv-n">${tot ? (Math.abs(dif) >= .01 ? `<b class="neg">Falta${dif < 0 ? ' tirar' : ''} R$ ${dvFmt(Math.abs(dif))} para fechar o total.</b>` : `${todos.length} pessoas · ${Object.keys(D.man).length ? 'valores ajustados' : 'partes iguais'}. Toque num valor para mudar.`) : 'Digite o valor total.'}</p>` : '<p class="nota dv-n">Escolha com quem dividir.</p>'; }
+document.addEventListener('input', e => { if (!E.dv || !e.target.closest || !e.target.closest('.dv-painel')) return; const t = e.target;
+  if (t.id === 'dvTot') { E.dv.man = {}; if (E.dv.lanc) ACOES.dvSoltaLanc(); dvCalc(); } else if (t.classList.contains('dvVal')) { E.dv.man[t.dataset.k] = dvNum(t.value); clearTimeout(dvCalc.t); dvCalc.t = setTimeout(() => { const f = document.activeElement && document.activeElement.dataset.k; dvCalc(); if (f) { const i = document.querySelector(`.dvVal[data-k="${f}"]`); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } }, 700); } });
+async function dvSalvar() { const D = E.dv; if (!D) return; dvCalc(); const desc = ($('dvDesc').value || '').trim(), tot = dvNum($('dvTot').value);
+  if (!desc) return toast('Diga o que foi, por exemplo “Pizza”.', true); if (!tot) return toast('Digite o valor total.', true); if (!D.sel.length) return toast('Escolha com quem dividir.', true);
+  const soma = Object.values(D.vals).reduce((a, v) => a + v, 0); if (Math.abs(soma - tot) >= .01) return toast('A soma das partes não fecha com o total.', true);
+  const d = { ID: uid(), Data: hojeIso(), Descricao: desc, Total: tot, Pessoas: D.sel.map(x => ({ k: x.k, n: x.n, uid: x.uid || '', v: D.vals[x.k], pago: false })) };
+  if (D.lanc) d.LancID = D.lanc;
+  else if ($('dvLanc').checked) { const o = interpretarLancamento(desc); const l = { ID: uid(), Tipo: 'Saída', Data: hojeIso(), Descricao: desc + ' (dividido)', Valor: tot, Categoria: o.Categoria, Pagamento: o.Pagamento || 'Pix' }; d.LancID = l.ID; await salvarItem('Lancamentos', l, ''); }
+  await salvarItem('Divisoes', d, ''); E.dv = null; fecharVeu();
+  for (const x of d.Pessoas.filter(x => x.uid)) enviarMsg({ tipo: 'conta', did: d.ID, x: `${desc} · R$ ${dvFmt(x.v)}`, desc, v: x.v, tot, n: d.Pessoas.length + 1 }, [meuUid(), x.uid].sort().join('_'));
+  const cob = d.Pessoas.filter(x => x.uid).length; toast(cob ? `Dividido ✓ ${plural(cob, 'cobrança mandada', 'cobranças mandadas')} na conversa` : 'Dividido ✓'); if (E.tela === 'financeiro') render(); }
+function dvReceber(id, k) { const d = T('Divisoes').find(x => x.ID === id); if (!d) return; const x = (d.Pessoas || []).find(y => y.k === k); if (!x || x.pago) return;
+  const nd = Object.assign({}, d, { Pessoas: d.Pessoas.map(y => y.k === k ? Object.assign({}, y, { pago: true, em: hojeIso() }) : y) });
+  salvarItem('Divisoes', nd, `${x.n.split(' ')[0]} pagou ✓`); if (d.LancID) salvarItem('Lancamentos', { ID: uid(), Tipo: 'Entrada', Data: hojeIso(), Descricao: `Reembolso: ${d.Descricao} (${x.n.split(' ')[0]})`, Valor: num(x.v), Categoria: 'Reembolso', Pagamento: 'Pix' }, '');
+  som('ok'); vibrar(10); if (!dvAberta(nd)) setTimeout(() => toast(`“${d.Descricao}” quitada: todo mundo pagou 🎉`), 900); render(); }
+function dvCobrar(id, k) { const d = T('Divisoes').find(x => x.ID === id), x = d && d.Pessoas.find(y => y.k === k); if (!x || !x.uid) return;
+  enviarMsg({ tipo: 'conta', did: d.ID, x: `${d.Descricao} · R$ ${dvFmt(x.v)}`, desc: d.Descricao, v: x.v, tot: d.Total, n: d.Pessoas.length + 1, lembra: 1 }, [meuUid(), x.uid].sort().join('_')); toast(`Lembrete mandado para ${x.n.split(' ')[0]} ✓`); }
+// a outra pessoa avisou que pagou (mensagem "contaPaga" na conversa)
+function dvAvisouPagou(m) { if (!m || m.tipo !== 'contaPaga' || m.de === meuUid()) return; const d = T('Divisoes').find(x => x.ID === m.did); if (!d) return; const x = (d.Pessoas || []).find(y => y.uid === m.de); if (!x || x.pago || x.avisou) return;
+  salvarItem('Divisoes', Object.assign({}, d, { Pessoas: d.Pessoas.map(y => y === x ? Object.assign({}, y, { avisou: true }) : y) }), ''); toast(`${x.n.split(' ')[0]} avisou que pagou “${d.Descricao}”`, false, { txt: 'Ver', fn: () => irPara('financeiro') }); }
+function secDivisoes() { const ds = T('Divisoes').filter(dvAberta).sort((a, b) => String(b.Data).localeCompare(a.Data)); if (!ds.length) return ''; const tot = ds.reduce((a, d) => a + dvFalta(d), 0);
+  return `<div class="card dv-sec"><div class="sec">Contas divididas <span class="dv-tot">a receber ${brl(tot)}</span></div>${ds.map(d => `<div class="dv-d"><div class="dv-dh"><b>${esc(d.Descricao)}</b><small>${fmtCurto(d.Data)} · total ${brl(d.Total)}</small></div>
+    ${d.Pessoas.map(x => `<div class="dv-pr ${x.pago ? 'ok' : ''}">${x.uid ? avatarChat(x.n, (E.perfisChat[x.uid] || {}).foto, x.uid) : `<span class="av3 dv-sem">${esc((x.n[0] || '?').toUpperCase())}</span>`}<span class="t"><b>${esc(x.n.split(' ')[0])}</b><small>${x.pago ? 'Pagou ✓' : x.avisou ? '<em>Disse que pagou · confirme</em>' : 'Deve ' + brl(x.v)}</small></span>
+      ${x.pago ? '' : `${x.uid && !x.avisou ? `<button class="btns dv-cb" data-a="dvCobrar" data-id="${esc(d.ID)}" data-k="${esc(x.k)}">Lembrar</button>` : ''}<button class="btnp dv-ok" data-a="dvReceber" data-id="${esc(d.ID)}" data-k="${esc(x.k)}">Recebi</button>`}</div>`).join('')}</div>`).join('')}</div>`; }
+function cartaoContaChat(m) { const eu = meuUid(), meu = m.de === eu;
+  if (m.tipo === 'contaPaga') { const tem = E.chatMsgs.some(x => x.tipo === 'foto' && x.de === m.de && /^🧾 Comprovante/.test(x.x || '') && num(x.em) >= num(m.em));
+    return `<div class="ch-cta pg"><span class="ch-cta-i">✅</span><div><b>${meu ? 'Você avisou que pagou' : 'Pagou a parte dele(a)'}</b><small>${esc(m.desc || '')} · R$ ${dvFmt(num(m.v))}</small></div>${meu && !tem ? `<button class="ch-cta-cp" data-a="dvComprov" data-id="${esc(m.id)}">📎 Mandar comprovante</button>` : ''}</div>`; }
+  const pago = E.chatMsgs.some(x => x.tipo === 'contaPaga' && x.did === m.did && x.de !== m.de);
+  return `<div class="ch-cta"><span class="ch-cta-i">🧾</span><div><b>${meu ? (m.lembra ? 'Você lembrou da conta' : 'Você dividiu uma conta') : m.lembra ? 'Lembrete da conta' : 'Sua parte da conta'}</b><small>${esc(m.desc || '')} · total R$ ${dvFmt(num(m.tot))} entre ${num(m.n)}</small></div>
+    <div class="ch-cta-v">R$ ${dvFmt(num(m.v))}</div>${meu ? `<small class="ch-cta-st">${pago ? 'Pago ✓' : 'Esperando pagar'}</small>` : pago ? '<small class="ch-cta-st">Você já pagou ✓</small>' : `<button data-a="dvPaguei" data-id="${esc(m.id)}">Já paguei</button>`}</div>`; }
+function dvPaguei(id) { const m = E.chatMsgs.find(x => x.id === id); if (!m) return; enviarMsg({ tipo: 'contaPaga', did: m.did, x: `Paguei: ${m.desc} · R$ ${dvFmt(num(m.v))}`, desc: m.desc, v: m.v }); E.dvPg = m; vibrar(10);
+  const v = document.createElement('div'); v.className = 'dv-pg'; v.innerHTML = `<div class="dv-pg-c"><span class="dv-pg-i">✅</span><b>Avisado!</b><small>${esc(m.desc)} · R$ ${dvFmt(num(m.v))}</small>
+    <button class="btnp" data-a="dvComprov" data-id="${esc(m.id)}">📎 Mandar o comprovante</button><button class="btns" data-a="dvPgLanc">Lançar como gasto meu</button><button class="lk" data-a="dvPgFecha">Agora não</button></div>`;
+  document.body.appendChild(v); requestAnimationFrame(() => v.classList.add('on')); }
+const dvPgFecha = () => { const v = document.querySelector('.dv-pg'); if (v) { v.classList.remove('on'); setTimeout(() => v.parentNode && v.parentNode.removeChild(v), 250); } };
+async function dvComprovante(id) { const m = E.chatMsgs.find(x => x.id === id) || (E.dvPg && E.dvPg.id === id ? E.dvPg : null); dvPgFecha(); if (!m) return;
+  const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); }
+  enviarMsg({ tipo: 'foto', d, x: `🧾 Comprovante: ${m.desc} · R$ ${dvFmt(num(m.v))}` }); toast('Comprovante enviado ✓'); }
 
 function secMetas() {
   const ds = T('Desejos'), f = E.fDesejos;
@@ -6551,7 +6681,7 @@ function secLancamentos(ls) {
         <span class="val ${e ? 'pos' : ''}">${e ? '+' : '−'} ${brl(l.Valor)}</span></div>`; }).join(''); }).join('') || `<div class="vazio">${filtrando || E.tipoExt ? 'Nada com esse filtro.' : 'Nenhum lançamento neste mês.'}</div>`}
     ${!filtrando && ord.length > 12 && !E.verTodosLanc ? `<button class="add" data-a="todosLanc">Ver o extrato todo (${ord.length})</button>` : ''}
     ${filtrando ? '<button class="add" data-a="limparFiltro">Limpar filtro</button>' : ''}
-    <div class="rapido" style="margin:12px 0 0"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div></div>`;
+    <div class="rapido" style="margin:12px 0 0"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div></div>`;
 }
 
 /** Categoria pelo nome: primeiro o que você já lançou com esse nome, depois palavras conhecidas. */
@@ -6811,7 +6941,7 @@ function abrirLanc(id, pre, aviso = '') {
     sub: parcela ? 'Esta é uma parcela. Mudanças valem só para ela.' : aviso,
     campos,
     valores: l || Object.assign({ Tipo: 'Saída', Data: hojeIso(), Categoria: 'Alimentação', Pagamento: 'Pix', Parcelas: 1 }, pre || {}),
-    extras: parcela ? [{ txt: 'Excluir todas as parcelas', fn: () => { const ids = T('Lancamentos').filter(x => x.Origem === l.Origem).map(x => x.ID); fecharVeu(); excluirLista('Lancamentos', ids, plural(ids.length, 'parcela excluída', 'parcelas excluídas')); } }] : [],
+    extras: (l && l.Tipo !== 'Entrada' && modoFirebase() && !convidado() && !T('Divisoes').some(d => d.LancID === l.ID) ? [{ txt: '👥 Dividir com amigos', fn: () => { fecharVeu(); setTimeout(() => abrirDividir(l.ID), 350); } }] : []).concat(parcela ? [{ txt: 'Excluir todas as parcelas', fn: () => { const ids = T('Lancamentos').filter(x => x.Origem === l.Origem).map(x => x.ID); fecharVeu(); excluirLista('Lancamentos', ids, plural(ids.length, 'parcela excluída', 'parcelas excluídas')); } }] : []),
     salvar: o => {
       const k = o.Cartao && T('Cartoes').find(x => x.Nome === o.Cartao); // escolheu o cartão: o pagamento segue o tipo dele
       if (k) { const t = tipoCartao(k); o.Pagamento = t === 'VA/VR' ? 'Voucher' : t === 'Débito' ? 'Débito' : t === 'Crédito' ? 'Crédito' : (['Crédito', 'Débito'].includes(o.Pagamento) ? o.Pagamento : 'Crédito'); }
@@ -8415,7 +8545,7 @@ function abrirRapidas() {
   const btnOp = ([i, c, n, a, x], dest) => `<button data-a="${a}" ${x} ${dest ? 'class="dest"' : ''}>${tile(i, c)}${n}</button>`;
   const rapido = ['inicio', 'financeiro'].includes(E.tela) || !daTela.length;
   abrirVeu(`<h2>Adicionar</h2>
-    ${rapido ? '<div class="rapido"><input id="rapidoTxt" placeholder="Ex.: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="btnp" data-a="rapidoLanc">Lançar</button></div>' : ''}
+    ${rapido ? '<div class="rapido"><input id="rapidoTxt" placeholder="Ex.: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">' + ic('mic') + '</button><button class="btnp" data-a="rapidoLanc">Lançar</button></div>' : ''}
     ${daTela.length ? `<div class="sec" style="margin-top:12px">Nesta tela</div><div class="rapidas" style="margin-top:6px">${daTela.map(a => btnOp(op(a), true)).join('')}</div><div class="sec" style="margin-top:14px">Outros</div>` : ''}
     <div class="rapidas" ${daTela.length ? 'style="margin-top:6px"' : ''}>${ops.filter(o => !daTela.includes(o[3])).map(o => btnOp(o)).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`);
@@ -8492,6 +8622,42 @@ function interpretarLancamento(texto) {
   if (!o.Categoria) o.Categoria = (Object.entries(PALAVRAS_CAT).find(([, re]) => re.test(o.Descricao.toLowerCase())) || [o.Tipo === 'Entrada' ? 'Salário' : 'Outros'])[0];
   if (!o.Pagamento) o.Pagamento = 'Pix';
   return o;
+}
+
+
+// ---------- Lançar gasto falando ("gastei 32 reais no mercado no pix") ----------
+const NUM_FALA = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, 'três': 3, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
+  vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, duzentas: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, seiscentos: 600, setecentos: 700, oitocentos: 800, novecentos: 900 };
+function numerosFalados(t) { // "trinta e dois" → 32; "mil e duzentos" → 1200
+  const ws = Object.keys(NUM_FALA).concat(['mil']).join('|'), re = new RegExp(`\\b(?:${ws})(?:\\s+(?:e\\s+)?(?:${ws}))*\\b`, 'gi');
+  return t.replace(re, (m, pos, all) => { if (/^(um|uma)$/i.test(m) && !/^\s*(reais|real|mil|conto)/i.test(all.slice(pos + m.length))) return m; let tot = 0, cur = 0; m.toLowerCase().split(/\s+/).filter(w => w !== 'e').forEach(w => { if (w === 'mil') { tot += (cur || 1) * 1000; cur = 0; } else cur += NUM_FALA[w] || 0; }); return String(tot + cur); });
+}
+function falaParaLanc(fala) {
+  let t = ' ' + numerosFalados(String(fala || '').toLowerCase()) + ' ';
+  t = t.replace(/r\$\s*/g, ' ');
+  t = t.replace(/(\d+)\s*(?:reais|real|conto|contos|pila)\s*(?:e\s*(\d{1,2})\s*(?:centavos?)?)?/g, (m, a, c) => ` ${a}${c ? ',' + c.padStart(2, '0') : ''} `);
+  t = t.replace(/(\d+)\s*(?:v[ií]rgula|e)\s*(\d{1,2})\s*centavos?/g, (m, a, c) => ` ${a},${c.padStart(2, '0')} `).replace(/(\d+)\s*v[ií]rgula\s*(\d{1,2})/g, '$1,$2');
+  t = t.replace(/(\d+)\s*vezes/g, '$1x').replace(/\b(?:em|no)\s+(\d{1,2}x)\b/g, '$1');
+  t = t.replace(/\s(?:gastei|paguei|comprei|foi|deu|custou|lan[cç]a|lan[cç]ar|anota|anotar|coloca)\s/g, ' ');
+  t = t.replace(/\s(?:no|na|em|com|pelo|pela|de|do|da|o|a|um|uma)(?=\s(?:pix|d[eé]bito|cr[eé]dito|cart[aã]o|dinheiro|boleto|vale|voucher)\s)/g, ' ');
+  let o = interpretarLancamento(t.replace(/\s+/g, ' '));
+  const limpa = d => String(d || '').replace(/^(?:(?:no|na|nos|nas|em|com|pelo|pela|de|do|da|o|a|os|as|um|uma|e)\s+)+/i, '').replace(/(?:\s+(?:no|na|em|com|pelo|pela|de|do|da|o|a|e))+$/i, '').trim();
+  const d = limpa(o.Descricao); if (d !== o.Descricao) { o = interpretarLancamento(t.replace(o.Descricao.toLowerCase(), d.toLowerCase()).replace(/\s+/g, ' ')); o.Descricao = d ? d[0].toUpperCase() + d.slice(1) : ''; }
+  return o;
+}
+function falarLanc() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Este navegador não entende fala. Use o microfone do teclado no campo “Lançar rápido”.', true);
+  const r = new SR(); r.lang = 'pt-BR'; r.interimResults = true; r.maxAlternatives = 1; let final = '', fim = false;
+  abrirVeu(`<div class="voz"><button class="voz-mic ouvindo" data-a="vozParar" aria-label="Parar">${ic('mic')}</button><h2>Fale o gasto</h2><p id="vozTx" class="voz-tx">Ex.: “gastei 32 reais no mercado no pix”</p>
+    <p class="nota">Dá para dizer a forma de pagamento, “ontem”, “em 3 vezes” ou “recebi” para entrada.</p><button class="lk" data-a="fechar">Cancelar</button></div>`, 'medio');
+  E.voz = r; vibrar(10);
+  r.onresult = e => { let tx = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript; else tx += e.results[i][0].transcript; } const el = $('vozTx'); if (el) el.textContent = '“' + (final + tx).trim() + '”'; };
+  r.onerror = e => { fim = true; E.voz = null; if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { fecharVeu(); toast('Libere o microfone para o app nas permissões do navegador.', true); } else if (e.error === 'no-speech') { const el = $('vozTx'); if (el) el.textContent = 'Não ouvi nada. Toque no microfone e tente de novo.'; document.querySelector('.voz-mic') && document.querySelector('.voz-mic').classList.remove('ouvindo'); } };
+  r.onend = () => { E.voz = null; const m = document.querySelector('.voz-mic'); if (m) m.classList.remove('ouvindo'); if (fim && !final) return; if (!final.trim()) { const el = $('vozTx'); if (el && !/Não ouvi/.test(el.textContent)) el.textContent = 'Não ouvi nada. Toque no microfone e tente de novo.'; return; }
+    const o = falaParaLanc(final); if (!o.Valor) { const el = $('vozTx'); if (el) el.innerHTML = `“${esc(final.trim())}”<br><small>Não achei o valor. Tente de novo dizendo quanto foi.</small>`; return; }
+    vibrar(12); abrirLanc(null, o); };
+  try { r.start(); } catch (e) { toast('Não deu para ligar o microfone agora.', true); }
 }
 
 /** Texto compartilhado de um comprovante (Pix, transferência, compra): tira valor, data, destino e tipo. */
@@ -9532,10 +9698,17 @@ const ACOES = {
     el.value = (hs.includes(v) ? hs.filter(x => x !== v) : hs.concat(v)).sort().join(', ');
   },
   novaEntrada: () => abrirLanc(null, { Tipo: 'Entrada', Categoria: 'Salário' }),
-  maisFin: () => abrirVeu(`<h2>Finanças</h2><div class="rapidas">${[['repeat', '#0284c7', 'Gasto ou entrada fixa', 'novoFixo'], ['target', '#7c3aed', 'Nova meta', 'novoDesejo'], ['piggy', '#16a34a', 'Onde guardo', 'novaReserva'],
+  maisFin: () => abrirVeu(`<h2>Finanças</h2><div class="rapidas">${[['users', '#db2777', 'Dividir conta', 'dividirConta'], ['repeat', '#0284c7', 'Gasto ou entrada fixa', 'novoFixo'], ['target', '#7c3aed', 'Nova meta', 'novoDesejo'], ['piggy', '#16a34a', 'Onde guardo', 'novaReserva'],
     ['card', '#c2410c', 'Cartão', 'novoCartao'], ['list', '#d97706', 'Limite de categoria', 'novoOrcamento'], ['refresh', '#64748b', 'Importar extrato do banco', 'importar']].map(([i, c, n, a]) => `<button data-a="${a}">${tile(i, c)}${n}</button>`).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
   importar: () => abrirImportar(), confirmarImportar: () => confirmarImportar(),
+  dividirConta: () => abrirDividir(), dvUsaLanc: ({ id }) => dvUsaLanc(id),
+  dvSoltaLanc: () => { if (!E.dv) return; E.dv.lanc = null; document.querySelectorAll('.dv-gl.on').forEach(b => b.classList.remove('on')); const n = $('dvLig'); if (n) n.hidden = true; const c = $('dvLancL'); if (c) c.hidden = false; },
+  dvComprov: ({ id }) => dvComprovante(id), verPlacar: () => verPlacar(), dvSalvar: () => dvSalvar(), dvReceber: ({ id, k }) => dvReceber(id, k), dvCobrar: ({ id, k }) => dvCobrar(id, k), dvPaguei: ({ id }) => dvPaguei(id),
+  dvPgFecha: () => dvPgFecha(), dvPgLanc: () => { const m = E.dvPg; dvPgFecha(); if (m) abrirLanc(null, Object.assign(interpretarLancamento(m.desc), { Tipo: 'Saída', Valor: num(m.v), Descricao: m.desc, Data: hojeIso() })); },
+  dvPessoa: ({ id }, b) => { const D = E.dv, c = contatosChat().find(x => x.id === id); if (!D || !c) return; const i = D.sel.findIndex(x => x.k === id); if (i >= 0) { D.sel.splice(i, 1); delete D.man[id]; } else D.sel.push({ k: id, n: c.nome, uid: id }); b.classList.toggle('on', i < 0); dvCalc(); },
+  dvAddNome: () => { const D = E.dv, i = $('dvNome'), n = (i.value || '').trim(); if (!D || !n) return; D.sel.push({ k: 'n' + uid(), n }); i.value = ''; dvCalc(); },
+  dvTira: ({ k }) => { const D = E.dv; if (!D) return; D.sel = D.sel.filter(x => x.k !== k); delete D.man[k]; const b = document.querySelector(`.dv-p[data-id="${k}"]`); if (b) b.classList.remove('on'); dvCalc(); },
   rapidas: (o) => E.tela === 'conversas' && modoFirebase() ? abrirNovaConversa() : E.tela === 'notas' ? abrirNota(null) : ACOES.rapidas0(o),
   rapidas0: abrirRapidas,
   fechar: () => pedirFechar(),
@@ -9849,6 +10022,7 @@ const ACOES = {
     abrirVeu(`<textarea id="diaObs">${esc(g.obs || '')}</textarea><input id="diaTit" value="${esc(g.titulo || (fer && /^FERI/.test(c) ? fer : ''))}">`); // painel invisível: reaproveita o salvamento do dia
     fecharVeuSilencioso(); salvarDiaAtual(false);
   },
+  falarLanc: () => falarLanc(), vozParar: () => { if (E.voz) { try { E.voz.stop(); } catch (e) {} } else falarLanc(); },
   rapidoLanc: ({ campo }) => {
     const el = $(campo || 'rapidoTxt');
     if (!el || !el.value.trim()) return toast('Escreva o gasto, por exemplo “mercado 52,30 pix”.', true);
@@ -10443,14 +10617,19 @@ async function iniciar() {
       }
     }
   }
+  let checaConta = null; // com dados no aparelho, a tela abre na hora e a conta é conferida por trás
   if (modoFirebase()) {
     const temCache = ls.get(UID) && (ls.get(CACHE) || {}).codigos;
     if (!temCache) $('main').innerHTML = '<div class="esq"><i></i><i></i><i></i><i></i></div>';
-    try { await carregarFirebase(); await FB.pronto(); } catch (e) { if (!temCache) return telaEntrar(semRede(e) || !navigator.onLine ? 'Sem internet. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + e.message); }
-    const u = FB && FB.usuario();
-    if (!u && !(temCache && !FB)) return telaEntrar();
-    lembrarConta(u);
-    if (u && ls.get(UID) !== u.uid) { [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } }); ls.set(UID, u.uid); }
+    const confere = async () => {
+      try { await carregarFirebase(); await FB.pronto(); } catch (e) { if (!temCache) { telaEntrar(semRede(e) || !navigator.onLine ? 'Sem internet. Na primeira vez, o app precisa de conexão.' : 'Não deu para abrir: ' + e.message); return false; } }
+      const u = FB && FB.usuario();
+      if (!u && !(temCache && !FB)) { telaEntrar(); return false; }
+      lembrarConta(u);
+      if (u && ls.get(UID) !== u.uid) { [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } }); ls.set(UID, u.uid); if (temCache) { location.reload(); return false; } }
+      return true;
+    };
+    if (temCache) checaConta = confere(); else if (!(await confere())) return;
   } else if (!NO_GOOGLE && !(ls.get(CONEXAO) || {}).chave) return telaConectar();
   if (ls.get(TRAVA)) { travar(); destravar(); }
   const hoje = hojeIso();
@@ -10467,6 +10646,7 @@ async function iniciar() {
     abrirAtalho();
   }
   try {
+    if (checaConta && !(await checaConta)) return;
     await enviarFila();
     if ((ls.get(FILA) || []).length) { if (!cache) throw new Error('sem internet'); return; } // ainda offline: fica com o cache
     const d = await chamar('getDados');
@@ -14081,6 +14261,7 @@ async function ligarConversas() {
     if (novas.length) { const c = novas[0], nome = infoChat(c).nome, txt = textoDe(previaMsg(c.ultima)); som('gota'); vibrar([60, 40, 60]);
       if (document.hidden) avisarMsg(c.id, nome, txt);
       else if (E.tela !== 'conversas' || $('veu').classList.contains('aberto')) toast(`${nome}: ${txt}`.slice(0, 90), false, { txt: 'Abrir', fn: () => abrirChatDe(c.id) }); }
+    E.chats.forEach(c => { if (c.ultima && c.ultima.tipo === 'contaPaga') dvAvisouPagou(c.ultima); });
     if (E.chatAberto && $('chSt')) { atualizarStatusChat(); desenharMsgs(); }
     atualizarBadgeChat(); carregarPerfisChat(); if (E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); }
   });
@@ -14147,7 +14328,7 @@ async function criarGrupo() {
 }
 // ---------- Dentro da conversa ----------
 IC.fixa = '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>';
-const previaMsg = m => !m ? '' : m.apagada ? '🚫 Mensagem apagada' : m.tipo === 'foto' ? '📷 Foto' : m.tipo === 'audio' ? `🎤 Áudio · ${fmtDur(m.dur)}` : m.tipo === 'jogo' ? `🎲 Convite: ${(TBJ[m.jogo] || {}).nome || 'jogo'}` : m.tipo === 'item' ? `${({ livro: '📚', filme: '🎬', lugar: '📍', nota: '📝' })[m.env && m.env.tipo] || '📎'} ${esc(((m.env || {}).item || {}).Titulo || ((m.env || {}).item || {}).Nome || 'Item')}` : esc(m.x || '');
+const previaMsg = m => !m ? '' : m.apagada ? '🚫 Mensagem apagada' : m.tipo === 'foto' ? '📷 Foto' : m.tipo === 'audio' ? `🎤 Áudio · ${fmtDur(m.dur)}` : m.tipo === 'jogo' ? `🎲 Convite: ${(TBJ[m.jogo] || {}).nome || 'jogo'}` : m.tipo === 'conta' ? `🧾 ${esc(m.x || 'Conta dividida')}` : m.tipo === 'contaPaga' ? `✅ ${esc(m.x || 'Pagou')}` : m.tipo === 'item' ? `${({ livro: '📚', filme: '🎬', lugar: '📍', nota: '📝' })[m.env && m.env.tipo] || '📎'} ${esc(((m.env || {}).item || {}).Titulo || ((m.env || {}).item || {}).Nome || 'Item')}` : esc(m.x || '');
 const CH_FIX = 'mdd_chfix', chFixas = () => ls.get(CH_FIX) || [];
 const digitandoEm = c => { const eu = meuUid(), d = (c && c.dig) || {}; return Object.keys(d).filter(u => u !== eu && Date.now() - num(d[u]) < 7000); };
 const onlineUid = u => { const v = num((E.perfisChat[u] || {}).visto); return v && Date.now() - v < 4 * 60e3; };
@@ -14209,6 +14390,7 @@ function abrirChat(id) {
 }
 const CH_REAC = ['❤️', '😂', '😮', '😢', '🙏', '👍'];
 function desenharMsgs(busca) {
+  (E.chatMsgs || []).forEach(m => { if (m.tipo === 'contaPaga') dvAvisouPagou(m); });
   const el = $('chMsgs'); if (!el) return; const eu = meuUid(), c = E.chats.find(x => x.id === E.chatAberto) || {}, perto = el.scrollHeight - el.scrollTop - el.clientHeight < 120;
   const q = semAcento(E.chBq || '').trim(), ms = q ? E.chatMsgs.filter(m => !m.apagada && semAcento(m.x || '').includes(q)) : E.chatMsgs;
   if ($('chBqN')) $('chBqN').textContent = q ? plural(ms.length, 'achada', 'achadas') : '';
@@ -14223,7 +14405,7 @@ function desenharMsgs(busca) {
     const corpo = m.apagada ? `<p class="ch-apg">🚫 ${meu ? 'Você apagou esta mensagem' : 'Mensagem apagada'}</p>`
       : m.tipo === 'foto' ? `<img class="ch-foto" src="${esc(m.d)}" alt="Foto" data-a="chVerFoto" data-id="${esc(m.id)}">${m.x ? `<p>${marca(m.x)}</p>` : ''}`
       : m.tipo === 'audio' ? `<div class="ch-aud" data-id="${esc(m.id)}"><button data-a="chTocar" data-id="${esc(m.id)}" aria-label="Tocar">${ic('play')}</button><div class="ch-wv">${[...Array(26)].map((_, i) => `<i style="height:${25 + Math.abs(Math.sin(i * 1.7 + num(m.em) % 7)) * 75}%"></i>`).join('')}</div><small>${fmtDur(m.dur)}</small></div>`
-      : m.tipo === 'jogo' ? cartaoJogoChat(m) : m.tipo === 'item' ? itemChat(m) : `<p>${marca(m.x)}</p>`;
+      : m.tipo === 'jogo' ? cartaoJogoChat(m) : m.tipo === 'conta' || m.tipo === 'contaPaga' ? cartaoContaChat(m) : m.tipo === 'item' ? itemChat(m) : `<p>${marca(m.x)}</p>`;
     const rs = Object.entries(m.reac || {}).filter(([, v]) => v), cont = {}; rs.forEach(([, v]) => { cont[v] = (cont[v] || 0) + 1; });
     const reac = rs.length ? `<div class="ch-rc" data-a="chMsgAcao" data-id="${esc(m.id)}">${Object.entries(cont).map(([e, n]) => `<span class="${(m.reac || {})[eu] === e ? 'meu' : ''}">${e}${n > 1 ? `<small>${n}</small>` : ''}</span>`).join('')}</div>` : '';
     const ck = meu && !m.apagada ? ` <b class="ck ${chLidoPorTodos(c, m.em) ? 'lido' : ''}">✓✓</b>` : '';
@@ -14235,7 +14417,7 @@ function desenharMsgs(busca) {
 async function enviarMsg(m, para) {
   const id = para || E.chatAberto; if (!id) return; m = Object.assign({ de: meuUid(), em: Date.now() }, m);
   if (!para && E.chResp) { m.resp = E.chResp; chResponder(null); }
-  try { await FB.enviarMsg(id, m, { tipo: m.tipo, x: m.tipo === 'txt' ? String(m.x).slice(0, 80) : '', dur: m.dur || '', jogo: m.jogo || '', env: m.tipo === 'item' ? { tipo: m.env.tipo, item: { Titulo: m.env.item.Titulo || '', Nome: m.env.item.Nome || '' } } : null, de: m.de, em: m.em }); vibrar(8);
+  try { await FB.enviarMsg(id, m, { tipo: m.tipo, x: m.tipo === 'txt' || /^conta/.test(m.tipo) ? String(m.x).slice(0, 80) : '', did: m.did || '', dur: m.dur || '', jogo: m.jogo || '', env: m.tipo === 'item' ? { tipo: m.env.tipo, item: { Titulo: m.env.item.Titulo || '', Nome: m.env.item.Nome || '' } } : null, de: m.de, em: m.em }); vibrar(8);
     if (FB.digitando) FB.digitando(id, meuUid(), 0).catch(() => {}); abrirChat.dig = 0; }
   catch (e) { toast('Não foi: ' + (/permission/i.test(String(e.code || e.message)) ? 'falta liberar as Conversas no Firebase' : (e.message || e)), true); }
 }
@@ -14578,7 +14760,7 @@ function telaJogos() {
   const r = jgRec(), xz = ls.get(XZ_LS), xr = r.xadrez || {};
   const card = (a, cls, titulo, sub, info, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><small>${sub}</small><b>${titulo}</b><em>${info}</em></span><span class="jgc-ir">${ic('chev')}</span></button>`;
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
-  return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', '')}
+  return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
   <button class="jg-on" data-a="jgOnline"><span>🌐</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <div class="jg-lista">
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o celular, a dois ou online', `<i>♞</i>`)}
@@ -14764,7 +14946,7 @@ function tbJoga(m) {
   const T0 = E.tb; if (!tbMinhaVez()) return; const n = TBJ[T0.jogo].jogar(T0.s, m); if (!n) return;
   T0.s = n; vibrar(8);
   if (T0.modo === 'on') { const p = (E.partidas || []).find(x => x.id === T0.pid); if (p) { p.est = JSON.stringify(n); p.em = Date.now(); }
-    FB.mudarPartida(T0.pid, { est: JSON.stringify(n), em: Date.now(), vez: n.fim ? '' : (p ? p.membros[n.vez] : ''), fim: !!n.fim }).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
+    FB.mudarPartida(T0.pid, Object.assign({ est: JSON.stringify(n), em: Date.now(), vez: n.fim ? '' : (p ? p.membros[n.vez] : ''), fim: !!n.fim }, tbPlacarFim(p, n))).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
   tbFim(); tbDesenhar(); tbCelTalvez();
 }
 function tbCelTalvez() { const T0 = E.tb; if (T0.modo !== 'cel' || TBJ[T0.jogo].proprio || T0.s.fim || T0.s.vez === T0.eu) return; T0.pensa = true; tbDesenhar();
@@ -14774,6 +14956,8 @@ function tbFim() { const T0 = E.tb, f = T0.s.fim; if (!f || T0.contou || T0.modo
   const q = f.g === '=' ? 'e' : f.g === T0.eu ? 'v' : 'd'; if (q === 'v') { som('festa'); vibrar([30, 40, 60]); }
   if (T0.modo === 'cel' && T0.jogo === 'velha') { const r = Object.assign({ v: 0, e: 0, d: 0 }, jgRec().velha); r[q]++; jgSalvar('velha', r); return; }
   const k = T0.modo === 'on' ? 'online' : T0.jogo, r = Object.assign({ v: 0, e: 0, d: 0 }, (jgRec().tb || {})[k]); r[q]++; const tb = Object.assign({}, jgRec().tb, { [k]: r }); jgSalvar('tb', tb); }
+function tbPlacarLinha() { const T0 = E.tb; if (T0.modo !== 'on') return ''; const p = (E.partidas || []).find(x => x.id === T0.pid); if (!p || !p.placar) return ''; const eu = meuUid(), o = p.membros.find(u => u !== eu), nome = String((p.nomes || {})[o] || 'Alguém');
+  const sq = textoSeq(p.seq, eu, nome); return `<p class="tb-plac">Placar: <b>Você ${num(p.placar[eu])} × ${num(p.placar[o])} ${esc(nome.split(' ')[0])}</b>${p.placar.empates ? ` · ${plural(p.placar.empates, 'empate', 'empates')}` : ''}${sq ? ` · ${sq}` : ''}</p>`; }
 function tbDesenhar() {
   const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = J.cores ? J.cores(s) : TBC_COR[T0.jogo];
   const modos = `<div class="tb-modos">${[['cel', '🤖', 'Celular'], ['2p', '👥', 'A dois'], ['on', '🌐', 'Online']].map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}"><span>${e}</span>${n}</button>`).join('')}</div>`;
@@ -14789,7 +14973,7 @@ function tbDesenhar() {
   const ops = T0.modo === 'cel' ? [['facil', 'Fácil'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${T0.nivel === k ? 'on' : ''}" data-a="tbNivel" data-v="${k}">${n}</button>`).join('') + `<button class="jg-nova" data-a="tbNova">Nova partida</button>`
     : T0.modo === '2p' ? `<button class="jg-nova" data-a="tbNova">Nova partida</button>` : `<button data-a="tbLobby">${ic('chevl')} Partidas</button>${f ? `<button class="jg-nova" data-a="tbNova">Revanche</button>` : `<button data-a="tbDesiste">Desistir</button>`}`;
   abrirVeu(`${jgTopo(J.nome, rec ? `${rec.v || 0}V · ${rec.d || 0}D` : '')}<div class="tbx tb-${T0.jogo}">${modos}
-    <div class="tb-pls">${pl(0)}<em>×</em>${pl(1)}</div>
+    <div class="tb-pls">${pl(0)}<em>×</em>${pl(1)}</div>${tbPlacarLinha()}
     <div class="tb-tab ${minha ? 'pode' : ''}">${J.tela(s, minha)}</div>
     <p class="jg-msg">${msg}</p><div class="jg-op">${ops}</div>
     ${T0.modo === '2p' ? '<p class="nota tb-dica">Passe o celular para a outra pessoa a cada jogada.</p>' : ''}</div>`, 'medio jgx');
@@ -14810,10 +14994,25 @@ function ligarPartidas() { if (!modoFirebase() || !FB || !FB.ouvirPartidas || co
     if (E.tela === 'jogos' && !$('veu').classList.contains('aberto')) render();
   });
 }
+
+// ---------- Placar entre amigos (fica guardado na própria partida online) ----------
+function tbPlacarFim(p, n) { if (!p || !n.fim) return {}; const k = n.fim.g === '=' ? 'empates' : p.membros[n.fim.g], pl = Object.assign({}, p.placar || {}); pl[k] = (pl[k] || 0) + 1;
+  const sq = p.seq || {}, seq = k === 'empates' ? {} : sq.u === k ? { u: k, n: (sq.n || 0) + 1 } : { u: k, n: 1 }; p.placar = pl; p.seq = seq; return { placar: pl, seq }; }
+function placarAmigos() { const eu = meuUid(), por = {};
+  (E.partidas || []).filter(p => TBJ[p.jogo] && p.placar).forEach(p => { const o = p.membros.find(u => u !== eu); if (!o) return; const x = por[o] = por[o] || { o, nome: String((p.nomes || {})[o] || 'Alguém'), eu: 0, ele: 0, emp: 0, jogos: {}, ult: p, seq: null };
+    x.eu += num(p.placar[eu]); x.ele += num(p.placar[o]); x.emp += num(p.placar.empates); x.jogos[p.jogo] = (x.jogos[p.jogo] || 0) + num(p.placar[eu]) + num(p.placar[o]) + num(p.placar.empates);
+    if (num(p.em) >= num(x.ult.em)) { x.ult = p; x.seq = p.seq && p.seq.n >= 2 ? p.seq : null; } });
+  return Object.values(por).filter(x => x.eu + x.ele + x.emp).sort((a, b) => num(b.ult.em) - num(a.ult.em)); }
+function textoSeq(seq, eu, nome) { if (!seq || !seq.u || seq.n < 2) return ''; return seq.u === eu ? `🔥 Você venceu as últimas ${seq.n}` : `${esc(nome.split(' ')[0])} venceu as últimas ${seq.n}`; }
+function verPlacar() { const c = cartaoPlacar(); abrirVeu(`<h2>Placar com amigos</h2>${c ? c.replace('<div class="card pl-am"><div class="sec">Placar com amigos</div>', '<div class="pl-am pl-veu">') : '<p class="vazio">Ainda sem partidas online terminadas. Toque em “Jogar com alguém” e desafie um amigo 🏆</p>'}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
+function cartaoPlacar() { const l = placarAmigos(); if (!l.length) return ''; const eu = meuUid();
+  return `<div class="card pl-am"><div class="sec">Placar com amigos</div>${l.slice(0, 6).map(x => { const lid = x.eu > x.ele ? 'eu' : x.ele > x.eu ? 'ele' : '';
+    return `<button class="pl-l" data-a="tbPartida" data-id="${esc(x.ult.id)}" data-fecha="1">${avatarChat(x.nome, (E.perfisChat[x.o] || {}).foto, x.o)}<span class="t"><b>${esc(x.nome.split(' ')[0])}</b><small>${textoSeq(x.seq, eu, x.nome) || Object.entries(x.jogos).sort((a, b) => b[1] - a[1]).map(([j, n]) => `${TBJ[j].nome} ${n}`).join(' · ')}</small></span>
+      <span class="pl-n ${lid}"><b>${x.eu}</b><i>×</i><b>${x.ele}</b>${x.emp ? `<small>${plural(x.emp, 'empate', 'empates')}</small>` : ''}</span></button>`; }).join('')}</div>`; }
 function tbLobby() {
   const eu = meuUid(), J = E.tb.jogo, ps = (E.partidas || []).filter(p => TBJ[p.jogo]), cs = contatosChat();
   const linha = p => { const o = p.membros.find(u => u !== eu), nome = String((p.nomes || {})[o] || 'Alguém'), minha = p.vez === eu; let fim = ''; try { const s = JSON.parse(p.est); if (s.fim) fim = s.fim.g === '=' ? 'Empate' : p.membros[s.fim.g] === eu ? 'Você venceu' : 'Você perdeu'; } catch (e) {}
-    return `<button class="tb-pr ${minha ? 'minha' : ''}" data-a="tbPartida" data-id="${esc(p.id)}">${avatarChat(nome, (E.perfisChat[o] || {}).foto, o)}<span><b>${esc(nome.split(' ')[0])} · ${TBJ[p.jogo].nome}</b><small>${fim || (minha ? 'Sua vez!' : 'Vez dela(e)')} · ${horaMsg(p.em)}</small></span>${minha && !fim ? '<em>Jogar</em>' : ic('chev')}</button>`; };
+    return `<button class="tb-pr ${minha ? 'minha' : ''}" data-a="tbPartida" data-id="${esc(p.id)}">${avatarChat(nome, (E.perfisChat[o] || {}).foto, o)}<span><b>${esc(nome.split(' ')[0])} · ${TBJ[p.jogo].nome}</b><small>${p.placar ? `${num(p.placar[eu])} × ${num(p.placar[o])} · ` : ''}${fim || (minha ? 'Sua vez!' : 'Vez dela(e)')} · ${horaMsg(p.em)}</small></span>${minha && !fim ? '<em>Jogar</em>' : ic('chev')}</button>`; };
   return `<div class="tb-lobby">${ps.length ? `<h3>Suas partidas</h3><div class="tb-pts">${ps.slice(0, 12).map(linha).join('')}</div>` : ''}
     <h3>Convidar para ${TBJ[J].nome}</h3>
     ${cs.length ? `<div class="tb-pts">${cs.map(c => `<button class="tb-pr" data-a="tbConvida" data-id="${esc(c.id)}">${avatarChat(c.nome, c.foto, c.id)}<span><b>${esc(c.nome)}</b><small>Manda o convite na conversa</small></span><em>Convidar</em></button>`).join('')}</div>`
@@ -14837,7 +15036,7 @@ function tbAbrirPartida(id) {
 function tbRevanche() { const T0 = E.tb, p = (E.partidas || []).find(x => x.id === T0.pid); if (!p) return; const c = 1 - (T0.s.comeca || 0), J = TBJ[T0.jogo], n = J.revanche ? J.revanche(c) : Object.assign(J.ini(), { vez: c, comeca: c }); tbSelLimpa();
   T0.s = n; T0.contou = false; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, { est: p.est, em: Date.now(), vez: p.membros[c], fim: false }).catch(() => {}); tbDesenhar(); }
 function tbDesiste() { const T0 = E.tb, p = (E.partidas || []).find(x => x.id === T0.pid); if (!p || T0.s.fim) return; if (!confirm('Desistir desta partida?')) return;
-  const n = Object.assign({}, T0.s, { fim: { g: 1 - T0.eu, desistiu: T0.eu } }); T0.s = n; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, { est: p.est, em: Date.now(), vez: '', fim: true }).catch(() => {}); tbFim(); tbDesenhar(); }
+  const n = Object.assign({}, T0.s, { fim: { g: 1 - T0.eu, desistiu: T0.eu } }); T0.s = n; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, Object.assign({ est: p.est, em: Date.now(), vez: '', fim: true }, tbPlacarFim(p, n))).catch(() => {}); tbFim(); tbDesenhar(); }
 function cartaoJogoChat(m) { const J = TBJ[m.jogo] || TBJ.velha, meu = m.de === meuUid();
   return `<div class="ch-jg"><span class="ch-jg-a">${({ velha: '✕◯', q4: '🔴🟡', rv: '⚫⚪', pt: '⠿', dm: '⛀⛂', xz: '♞' })[m.jogo] || '🎲'}</span><div><b>${meu ? 'Você chamou para jogar' : 'Bora jogar?'}</b><small>${J.nome}</small></div><button data-a="tbPartida" data-id="${esc(m.pid)}">Jogar</button></div>`; }
 
