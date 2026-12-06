@@ -4847,7 +4847,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '163', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '164', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16003,21 +16003,21 @@ function aparaCapa(src, via) {
   return new Promise(ok => { const im = new Image(); if (!/^(data|blob):/.test(url)) im.crossOrigin = 'anonymous';
     im.onload = () => { try { const W = im.naturalWidth, H = im.naturalHeight; if (W < 40 || H < 40) return ok(''); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
       const px = g.getImageData(0, 0, W, H).data, at = (x, y) => { const i = (y * W + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
-      const lisa = pts => { const r = pts[Math.floor(pts.length / 2)], claro = r[0] + r[1] + r[2] > 540; return claro && pts.filter(p => Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]) + Math.abs(p[2] - r[2]) < 60).length >= pts.length - 1; };
+      const lisa = pts => { const r = pts[Math.floor(pts.length / 2)], claro = r[0] + r[1] + r[2] > 470; return claro && pts.filter(p => Math.abs(p[0] - r[0]) + Math.abs(p[1] - r[1]) + Math.abs(p[2] - r[2]) < 70).length >= pts.length - 1; };
       const am = (n, f) => [...Array(30)].map((_, k) => f(Math.floor(n * (.1 + .8 * k / 29)))); // pula as pontas (cantos arredondados)
       const linha = y => lisa(am(W, x => at(x, y))), coluna = x => lisa(am(H, y => at(x, y)));
       let t = 0, b = H - 1, l = 0, r = W - 1; const mx = .08;
       while (t < H * mx && linha(t)) t++; while (b > H * (1 - mx) && linha(b)) b--; while (l < W * mx && coluna(l)) l++; while (r > W * (1 - mx) && coluna(r)) r--;
-      if (t + l + (H - 1 - b) + (W - 1 - r) < 3) return ok(''); const fol = Math.max(2, Math.round(Math.min(W, H) * .012)); t += fol; l += fol; b -= fol; r -= fol;
+      if (t + l + (H - 1 - b) + (W - 1 - r) < 1) return ok(''); const fol = Math.max(2, Math.round(Math.min(W, H) * .01)); if (t) t += fol; if (l) l += fol; if (b < H - 1) b -= fol; if (r < W - 1) r -= fol;
       const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(cv, l, t, o.width, o.height, 0, 0, o.width, o.height); ok(o.toDataURL('image/jpeg', .86));
     } catch (e) { deNovo().then(ok); } }; im.onerror = () => deNovo().then(ok); im.src = url; });
 }
 /** Uma vez por capa: confere filmes e livros em segundo plano e corta bordas brancas. */
 async function conferirCapas(tb) {
-  if (conferirCapas.ocupado) return; conferirCapas.ocupado = true; let vistos = {}; vistos = ls.get('mdd_capas_ok') || {};
+  if (conferirCapas.ocupado) return; conferirCapas.ocupado = true; let vistos = {}; vistos = ls.get('mdd_capas_ok2') || {};
   try { for (const x of T(tb).slice()) { const c = String(x.Capa || ''); if (!c || vistos[x.ID] === c.length) continue;
     const d = await aparaCapa(c); if (d && x.Capa === c) { x.Capa = d; await salvarItem(tb, x, ''); document.querySelectorAll(`[style*="${c.slice(-60).replace(/"/g, '')}"]`).forEach(e => { e.style.backgroundImage = `url('${d}')`; }); }
-    vistos[x.ID] = String(x.Capa || '').length; ls.set('mdd_capas_ok', vistos); } } catch (e) {}
+    vistos[x.ID] = String(x.Capa || '').length; ls.set('mdd_capas_ok2', vistos); } } catch (e) {}
   conferirCapas.ocupado = false; }
 const fxDet = linhas => { const ls = linhas.filter(([, v]) => v !== '' && v != null && v !== false); return ls.length ? `<div class="fx-det">${ls.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''; };
 function abrirFichaFilme(id) {
