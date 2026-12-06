@@ -3606,7 +3606,8 @@
   .ch-wv { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; background: linear-gradient(90deg, var(--pri) var(--p), color-mix(in srgb, var(--mut) 55%, transparent) var(--p)); -webkit-mask: linear-gradient(#000, #000); }
   .ch-wv i { flex: 1; border-radius: 2px; background: inherit; } .ch-wv { background: none; } .ch-wv i { background: color-mix(in srgb, var(--mut) 55%, transparent); } .ch-aud.toca .ch-wv i { background: var(--pri); }
   .ch-aud small { font-size: 11.5px; color: var(--mut); font-weight: 700; }
-  .ch-it { display: flex; gap: 10px; background: var(--card); border-radius: 12px; padding: 8px; margin: 2px -4px 4px; cursor: pointer; min-width: 220px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ch-it { display: flex; gap: 10px; background: var(--card); color: var(--tx); border-radius: 12px; padding: 8px; margin: 2px -4px 4px; cursor: pointer; min-width: 220px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ch-it b, .ch-it small { color: var(--tx) !important; } .ch-it small { opacity: .7; }
   .ch-it i { width: 50px; height: 72px; flex: none; border-radius: 8px; background: var(--line) center/cover; display: grid; place-items: center; font-size: 22px; font-style: normal; } .ch-it b { display: block; font-size: 13.5px; } .ch-it small { display: block; font-size: 11.5px; color: var(--mut); } .ch-it span { display: block; font-size: 12px; font-weight: 800; color: var(--pri); margin-top: 5px; }
   .ch-car { margin: auto; display: flex; gap: 6px; } .ch-car i { width: 8px; height: 8px; border-radius: 50%; background: var(--mut); opacity: .4; animation: aparece .8s infinite alternate; } .ch-car i:nth-child(2) { animation-delay: .2s; } .ch-car i:nth-child(3) { animation-delay: .4s; }
   .ch-anx { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 12px; background: var(--card); border-top: 1px solid var(--line); }
@@ -4846,7 +4847,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '160', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '161', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
