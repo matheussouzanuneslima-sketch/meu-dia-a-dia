@@ -3175,6 +3175,11 @@
   body.tp-azulmarinho { --t-bg: #EEF2F7; --t-card: #FBFCFE; --t-tx: #16223A; --t-sub: #6B7A90; --t-line: #DCE3EC; --t-soft: #E5EBF3; --t-pri: #1F4E8C; --t-esc: #13233F; --t-esc2: #1F3A66; --t-lima: #9CC3F0; --k: #13233F; }
   body.tp-cereja { --t-bg: #FBF0F0; --t-card: #FFF9F9; --t-tx: #3A1418; --t-sub: #9C7378; --t-line: #F1D9DB; --t-soft: #F7E5E6; --t-pri: #C8102E; --t-esc: #5E0B17; --t-esc2: #8A1424; --t-lima: #FFC9C9; --k: #5E0B17; }
   body.tp-cinzaurbano { --t-bg: #EEEFF1; --t-card: #FAFAFB; --t-tx: #1E2024; --t-sub: #7A7E86; --t-line: #DDDFE3; --t-soft: #E6E7EA; --t-pri: #3F4652; --t-esc: #1E2024; --t-esc2: #343840; --t-lima: #C9CDD4; --k: #1E2024; }
+  body.tp-matcha { --t-bg: #F5F3EA; --t-card: #FCFBF6; --t-tx: #2F3E2C; --t-sub: #7D8873; --t-line: #E3E4D3; --t-soft: #ECEDDD; --t-pri: #5E7D25; --t-esc: #2F3E2C; --t-esc2: #42563C; --t-lima: #D7E3B5; --k: #2F3E2C; }
+  body.tp-sakura { --t-bg: #FDF5F7; --t-card: #FFFBFC; --t-tx: #4A1C2A; --t-sub: #A07583; --t-line: #F5DDE4; --t-soft: #FAE9EE; --t-pri: #C2456A; --t-esc: #5B2333; --t-esc2: #7A3046; --t-lima: #F9D5E0; --k: #5B2333; }
+  body.tp-lavanda { --t-bg: #F7F5FC; --t-card: #FDFCFF; --t-tx: #2E2447; --t-sub: #8A82A6; --t-line: #E6E1F5; --t-soft: #EFEBFA; --t-pri: #6D58AE; --t-esc: #3B2E5A; --t-esc2: #4E3F76; --t-lima: #D9CFF2; --k: #3B2E5A; }
+  body.tp-dourado.tp-on { --t-bg: #0E0C08; --t-card: #18150F; --t-tx: #F7F0DC; --t-sub: #B3A684; --t-line: #2E2818; --t-soft: #221D12; --t-pri: #E0B341; --t-esc: #1C1810; --t-esc2: #2E2716; --t-lima: #F3DC9A; }
+  body.tp-aurora.tp-on { --t-bg: #071318; --t-card: #0E1E24; --t-tx: #E6FBF4; --t-sub: #8FB3AE; --t-line: #1C343B; --t-soft: #142930; --t-pri: #2EE6A6; --t-esc: #0B1C22; --t-esc2: #143038; --t-lima: #9B8CFF; }
   body.tp-meianoite.tp-on { --t-bg: #0B1220; --t-card: #121B2E; --t-tx: #EAF0FA; --t-sub: #93A0B8; --t-line: #233150; --t-soft: #1A2540; --t-pri: #4F8CFF; --t-esc: #101A30; --t-esc2: #1B2A4A; --t-lima: #8FB8FF; }
   body.tp-vinho.tp-on { --t-bg: #140A0D; --t-card: #1E1115; --t-tx: #F6ECEE; --t-sub: #B39AA0; --t-line: #361E25; --t-soft: #2A171D; --t-pri: #D0344F; --t-esc: #2A0F16; --t-esc2: #45182A; --t-lima: #F3A6B5; }
   body.tp-aco.tp-on { --t-bg: #101214; --t-card: #181B1F; --t-tx: #EEF1F4; --t-sub: #9AA3AD; --t-line: #2A2F35; --t-soft: #21252A; --t-pri: #6B8CAE; --t-esc: #171B20; --t-esc2: #232A32; --t-lima: #B8C7D6; }
@@ -3606,6 +3611,81 @@
   .pn-mt-v { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--sub); } .pn-mt-v b { color: var(--tx); } .pn-ok { color: #16a34a; font-weight: 800; }
   .pn-quem { display: flex; flex-wrap: wrap; gap: 4px 14px; } .pn-mt-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .pn-mt .pn-add { margin: 2px 0 0; }
   .pn-nova { display: grid; gap: 8px; border: 1.5px dashed var(--line); border-radius: 18px; padding: 14px; } .pn-nova b { font-size: 14px; }
+  .moe-chip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px 0 8px; border: 0; border-radius: 99px; background: color-mix(in srgb, #facc15 22%, var(--card)); color: var(--tx); font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; flex: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, #eab308 35%, transparent); }
+  @media (max-width: 400px) { .moe-chip { height: 32px; padding: 0 9px 0 6px; font-size: 13px; } .moe-chip i { font-size: 15px; } }
+  .gx-moe { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 99px; background: linear-gradient(135deg, #fde68a, #facc15); color: #422006; font-weight: 900; font-size: 15px; }
+  .moe-voa { position: fixed; z-index: 9999; transform: translate(-50%, -100%); font-style: normal; font-weight: 900; font-size: 14px; color: #a16207; background: #fef3c7; padding: 3px 9px; border-radius: 99px; box-shadow: 0 6px 16px -6px rgba(161,98,7,.5); pointer-events: none; animation: moeVoa 1.1s ease-out forwards; }
+  @keyframes moeVoa { 0% { opacity: 0; transform: translate(-50%, -60%) scale(.6); } 20% { opacity: 1; transform: translate(-50%, -110%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -260%); } }
+  .moe-chip.pula { animation: moePula .45s cubic-bezier(.2,1.6,.4,1); } @keyframes moePula { 40% { transform: scale(1.18); } }
+  .moe-chip i { font-style: normal; font-size: 17px; line-height: 1; }
+  .lj-top { display: flex; align-items: center; gap: 12px; padding-right: 52px; } .lj-top h2 { margin: 0; } .lj-sub { margin: 4px 0 0; color: var(--sub); font-size: 14px; }
+  .lj-saldo { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; background: linear-gradient(135deg, #fde68a, #facc15); color: #422006; font-size: 16px; box-shadow: 0 8px 20px -10px rgba(202,138,4,.7); } .lj-saldo b { font-weight: 900; }
+  .lj-como { margin: 14px 0 12px; background: var(--soft); border-radius: 16px; padding: 10px 14px; } .lj-como summary { cursor: pointer; font-weight: 800; font-size: 14px; list-style: none; } .lj-como summary::before { content: ' ›'; color: var(--sub); }
+  .lj-como div { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--line); } .lj-como div b { color: #a16207; } .lj-como small { display: block; margin-top: 8px; color: var(--sub); font-size: 12px; }
+  .lj-abas { display: flex; gap: 6px; margin-bottom: 12px; } .lj-abas button { flex: 1; border: 0; border-radius: 99px; padding: 10px 6px; font: inherit; font-weight: 800; font-size: 13.5px; background: var(--soft); color: var(--sub); cursor: pointer; white-space: nowrap; } .lj-abas button.on { background: var(--tx); color: var(--card); }
+  /* jardim 3D */
+  .jd-topo { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px 0 11px; border: 0; border-radius: 99px; background: linear-gradient(135deg, #e3f9b4, #9be7b0); color: #14532d; font: inherit; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 8px 18px -10px rgba(22,101,52,.65); transition: transform .15s; } .jd-topo i { font-style: normal; font-size: 18px; line-height: 1; } .jd-topo:active { transform: scale(.94); }
+  :root[data-theme="dark"] .jd-topo { background: linear-gradient(135deg, #3f6212, #166534); color: #ecfccb; }
+  .jd-palco { position: relative; aspect-ratio: 1 / 1.04; max-height: min(64vh, 540px); min-height: 300px; width: 100%; margin: 2px 0 12px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #efe2c8, #dcc39d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); transition: background .6s; }
+  .jd-palco.b-praia { background: linear-gradient(180deg, #e4f1ee, #e6d3ad); } .jd-palco.b-zen { background: linear-gradient(180deg, #f8e6e6, #e7cfb8); } .jd-palco.b-inverno { background: linear-gradient(180deg, #e9eef3, #cfd8e2); } .jd-palco.b-floresta { background: linear-gradient(180deg, #dfe6d2, #b9c7a6); } .jd-palco.b-deserto { background: linear-gradient(180deg, #f6e2c4, #e2b98c); }
+  .jd-palco.noite { background: radial-gradient(120% 85% at 50% 0%, #3d4688, #1b2049 72%); } .jd-palco.noite.b-floresta { background: radial-gradient(120% 85% at 50% 0%, #4b3b88, #1a1538 72%); }
+  .jd-host, .jd-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .jd-cv { cursor: grab; } .jd-cv:active { cursor: grabbing; }
+  .jd-ctl { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 2; } .jd-ctl button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+  .jd-palco.noite .jd-ctl button { background: rgba(255,255,255,.16); }
+  .jd-dica { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; font-weight: 700; color: rgba(70,48,24,.55); pointer-events: none; } .jd-palco.noite .jd-dica { color: rgba(255,255,255,.6); }
+  .jd-carrega { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid rgba(0,0,0,.08); border-top-color: #4fb35a; animation: jdGiro 1s linear infinite; } @keyframes jdGiro { to { transform: rotate(360deg); } }
+  .jd-sem3d { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; } .jd-sem3d svg { width: 150px; height: 165px; } .jd-sem3d small { color: #6b5a44; font-weight: 700; padding: 0 24px; }
+  .jd-card { padding: 14px 16px; margin-bottom: 4px; } .jd-card > b { font-size: 17px; } .jd-card .btnp { margin-top: 10px; }
+  .jd-cab { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 10px; } .jd-cab small { display: block; font-size: 12px; color: var(--sub); font-weight: 800; } .jd-cab b { display: block; font-size: 19px; font-weight: 900; } .jd-cab span { font-size: 13px; color: var(--sub); font-weight: 700; } .jd-cab span.sede { color: #b45309; } .jd-cab .btns { flex: none; }
+  .jd-card .nota { display: block; margin: 6px 0 0; } .jd-card .jd-etapas { grid-template-columns: repeat(3, 1fr); gap: 6px; } @media (min-width: 620px) { .jd-card .jd-etapas { grid-template-columns: repeat(6, 1fr); } }
+  .m3d { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; } .m3d::before { content: attr(data-e); position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; transition: opacity .3s; }
+  .m3d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .35s; } .m3d img.ok { opacity: 1; } .m3d:has(img.ok)::before { opacity: 0; }
+  .jd-ambs { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; } .jd-ambs::-webkit-scrollbar { display: none; }
+  .jd-ambs button { flex: 0 0 124px; scroll-snap-align: start; border: 0; border-radius: 18px; padding: 6px 6px 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: inherit; color: var(--tx); cursor: pointer; text-align: center; } .jd-ambs button.on { box-shadow: inset 0 0 0 2px #4fb35a; background: color-mix(in srgb, #4fb35a 10%, var(--card)); }
+  .jd-ambs b { display: block; font-size: 12.5px; } .jd-ambs small { font-size: 11.5px; font-weight: 800; color: #a16207; } .jd-ambs .bloq .m3d { filter: saturate(.55); opacity: .8; }
+  .jd-meus { display: flex; flex-wrap: wrap; gap: 6px; } .jd-meus .chip:not(.on) { opacity: .5; } .jd-nota { display: block; margin: 6px 2px 0; }
+  .jd-vazio { display: grid; gap: 2px; width: 100%; text-align: center; padding: 16px; font: inherit; color: var(--tx); cursor: pointer; } .jd-vazio span { font-size: 28px; } .jd-vazio small { color: var(--sub); }
+  .jd-col3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .jd-col3 > div { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 16px; padding: 4px 4px 8px; text-align: center; min-width: 0; }
+  .jd-col3 small { display: block; font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .jd-col3 em { font-style: normal; font-size: 11px; color: var(--sub); }
+  .jd-sem { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .jd-sem .bloq { opacity: .85; } .jd-sem .bloq .m3d { filter: grayscale(.5); } .jd-sem em { display: block; font-style: normal; font-size: 11.5px; font-weight: 800; color: #a16207; }
+  /* jardim: ilhas, edição, moeda */
+  .moeda { display: inline-block; flex: none; width: 1.05em; height: 1.05em; border-radius: 50%; vertical-align: -.17em; background: radial-gradient(circle at 34% 30%, #fff6c4 0 12%, #f9d649 32%, #e6a910 78%, #c98a06); box-shadow: inset 0 0 0 .1em #f3c53a, inset 0 0 0 .17em #d99c0b, 0 1px 2px rgba(120,80,0,.25); }
+  .moe-chip .moeda { font-size: 17px; }
+  .jd-topo svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .jd-topo svg path + path { fill: currentColor; fill-opacity: .18; }
+  .jd-ctl button { display: grid; place-items: center; color: #3b2f22; } .jd-ctl svg.i { width: 19px; height: 19px; } .jd-palco.noite .jd-ctl button { color: #fff; } .jd-ctl button.on { background: #4fb35a; color: #fff; }
+  .jd-nav { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 2px; z-index: 2; height: 42px; padding: 0 4px; border-radius: 99px; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); color: #3b2f22; }
+  .jd-nav button { width: 34px; height: 34px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; border-radius: 50%; } .jd-nav button:disabled { opacity: .25; } .jd-nav svg.i { width: 18px; height: 18px; }
+  .jd-nav span { display: grid; line-height: 1.05; text-align: center; min-width: 64px; } .jd-nav b { font-size: 13px; font-weight: 900; white-space: nowrap; } .jd-nav small { font-size: 10.5px; font-weight: 700; opacity: .6; }
+  .jd-palco.noite .jd-nav { background: rgba(255,255,255,.16); color: #fff; }
+  .jd-edbar { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 20px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.4); color: #2b2218; }
+  .jd-edbar > span { font-size: 12.5px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jd-edbar > div { display: flex; gap: 6px; flex: none; }
+  .jd-edbar button { display: grid; justify-items: center; gap: 1px; min-width: 50px; padding: 6px 6px 4px; border: 0; border-radius: 14px; background: rgba(0,0,0,.05); color: inherit; font: inherit; cursor: pointer; } .jd-edbar button small { font-size: 10.5px; font-weight: 800; } .jd-edbar svg.i { width: 18px; height: 18px; }
+  .jd-edbar button.pr { background: #4fb35a; color: #fff; } .jd-palco:not(.com-sel) .jd-edbar button:not(.pr) { opacity: .35; pointer-events: none; }
+  .jd-palco.editando .jd-edbar { display: flex; } .jd-palco.editando .jd-dica, .jd-palco.editando .jd-nav, .jd-palco.editando .jd-ctl button:not([data-a="jdEditar"]) { display: none; } .jd-palco.editando { box-shadow: inset 0 0 0 3px #4fb35a; }
+  .jd-palco.noite .jd-edbar { background: rgba(30,32,60,.82); color: #fff; } .jd-palco.noite .jd-edbar button:not(.pr) { background: rgba(255,255,255,.1); }
+  .jd-palco.b-bruxas { background: linear-gradient(180deg, #e9dcf0, #cdb6d6); } .jd-palco.b-natal { background: linear-gradient(180deg, #eef2f6, #d6e0ea); } .jd-palco.b-pascoa { background: linear-gradient(180deg, #fbeef3, #f0dce6); } .jd-palco.b-outono { background: linear-gradient(180deg, #f6e6cf, #e6c9a0); }
+  .jd-palco.noite.b-bruxas { background: radial-gradient(120% 85% at 50% 0%, #4a2f6e, #1a1030 72%); }
+  .jd-atual { display: flex; gap: 14px; align-items: center; text-align: left; } .jd-inf .btns { padding: 8px 14px; border-radius: 99px; background: var(--soft); font-weight: 800; } .jd-pv { flex: 0 0 136px; } .jd-pv .m3d { aspect-ratio: 1; } .jd-inf { flex: 1; min-width: 0; display: grid; gap: 3px; } .jd-inf > small:first-child { font-size: 12px; font-weight: 800; color: var(--sub); }
+  .jd-inf b { font-size: 19px; font-weight: 900; } .jd-inf > span { font-size: 13px; font-weight: 700; color: var(--sub); } .jd-inf > span.sede { color: #b45309; } .jd-inf .jd-bar { margin: 4px 0 0; } .jd-inf .nota { margin: 0; font-size: 12px; } .jd-inf .btns { justify-self: start; margin-top: 6px; }
+  .jd-ambs button.bloq .m3d { filter: grayscale(.65) brightness(1.04); opacity: .75; } .jd-ambs small { display: inline-flex; align-items: center; gap: 3px; color: var(--sub); } .jd-ambs small svg.i { width: 12px; height: 12px; } .jd-ambs em { display: block; font-style: normal; font-size: 10.5px; color: var(--sub); line-height: 1.2; margin-top: 2px; }
+  .jd-guard { padding: 12px 14px; margin-bottom: 6px; } .jd-guard .tsec { margin: 0 0 8px; } .jd-guard .jd-col3 button { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border: 0; border-radius: 16px; padding: 4px 4px 8px; font: inherit; color: var(--tx); cursor: pointer; min-width: 0; }
+  .m3d:not(.pronto) { border-radius: 14px; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--tx) 6%, transparent) 50%, transparent 70%) 0 0 / 220% 100%; animation: m3dCarrega 1.4s linear infinite; } @keyframes m3dCarrega { to { background-position: -220% 0; } }
+  .m3d::before { content: none !important; }
+  .lj-it .moeda, .jd-sem .moeda { font-size: 12px; } .lj-saldo .moeda { font-size: 16px; }
+  .stk-fogo { fill: #ff6a1f !important; filter: drop-shadow(0 0 10px rgba(255,106,31,.6)) !important; } .stk-d.ok i { background: #ff6a1f !important; box-shadow: 0 0 8px rgba(255,106,31,.5) !important; } .stk-d.meio i { background: conic-gradient(#ff6a1f calc(var(--k) * 1%), var(--sv) 0) !important; } .stk-b i { background: linear-gradient(90deg, #ffa23a, #ff5a1f) !important; box-shadow: 0 0 12px 1px rgba(255,106,31,.45) !important; } .stk::before { background: radial-gradient(circle, rgba(255,106,31,.2), transparent 70%) !important; }
+  .lj-gt { font-weight: 900; font-size: 14px; margin: 14px 2px 8px; } .lj-abas { overflow-x: auto; scrollbar-width: none; } .lj-abas::-webkit-scrollbar { display: none; } .lj-abas button { flex: 0 0 auto; padding: 10px 14px; }
+  .lj-it .m3d { max-width: 130px; } .lj-g2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .lj-g2 .m3d { max-width: none; }
+  .jd-vaso.v3d { width: 100px; height: 96px; } .jd-vaso.v3d .m3d { position: absolute; inset: -4px -8px; width: auto; aspect-ratio: auto; } .jd-vaso.v3d .m3d::before { content: '🌱'; }
+  .gx-3d { display: block; width: min(230px, 58vw); height: min(230px, 58vw); margin: -10px auto -14px; } .gx-flor svg { display: block; width: 140px; height: 150px; margin: 0 auto; }
+  .lj-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; }
+  .lj-it { display: grid; justify-items: center; gap: 4px; border: 0; border-radius: 16px; padding: 12px 6px 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: inherit; color: var(--tx); cursor: pointer; text-align: center; min-width: 0; }
+  .lj-it b { font-size: 13px; line-height: 1.2; } .lj-it small { font-size: 12px; font-weight: 800; color: #a16207; } .lj-it.tem small { color: #16a34a; } .lj-ok { width: 18px; height: 18px; display: block; margin: 0 auto; } .lj-it.falta { opacity: .55; } .lj-it.tem { box-shadow: inset 0 0 0 2px #16a34a; } .lj-it.conf { box-shadow: inset 0 0 0 2px #eab308; background: color-mix(in srgb, #facc15 14%, var(--card)); animation: ljPulse .9s ease-in-out infinite alternate; } .lj-it.conf small { color: #a16207; } @keyframes ljPulse { to { transform: scale(1.03); } }
+  .lj-emo { font-style: normal; font-size: 30px; line-height: 1.2; } .lj-tp { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 62px; height: 44px; padding: 5px; border-radius: 11px; background: var(--d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); } .lj-tp u { border-radius: 5px; } .lj-tp u:nth-child(1) { grid-row: span 2; background: var(--a); } .lj-tp u:nth-child(2) { background: var(--b); } .lj-tp u:nth-child(3) { background: var(--c); } .lj-av { padding: 6px; } .lj-av .av3 { width: 44px; height: 44px; font-size: 18px; } .lj-tira { display: block; margin: 12px auto 0; }
+  .av3[class*="mold-"], .cabeca .avatar[class*="mold-"] { position: relative; overflow: visible; } .cabeca .avatar[class*="mold-"]::after { border-radius: 50%; }
+  .av3[class*="mold-"]::before, .avatar[class*="mold-"]::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); }
+  .mold-ouro::before { background: conic-gradient(#fde68a, #b45309, #fde68a, #ca8a04, #fde68a); } .mold-arcoiris::before { background: conic-gradient(#ef4444, #f59e0b, #facc15, #22c55e, #3b82f6, #a855f7, #ef4444); }
+  .mold-folhas::before { background: conic-gradient(#14532d, #4ade80, #166534, #86efac, #14532d); } .mold-neon::before { background: conic-gradient(#22d3ee, #a855f7, #22d3ee); box-shadow: 0 0 10px #22d3ee; } .mold-fogo::before { background: conic-gradient(#facc15, #ef4444, #f97316, #facc15); }
+  .mold-arcoiris::before, .mold-neon::before { animation: jdGira 5s linear infinite; }
   .ch-fds-h { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; } .ch-fds-h b { font-size: 15px; }
   .ch-fds-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
   .ch-fds-g button { border: 0; background: none; font: inherit; color: var(--tx); display: grid; gap: 5px; justify-items: center; cursor: pointer; padding: 0; }
@@ -4281,7 +4361,7 @@
   .stk-f b { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 6px; line-height: 1; } .stk-f b em { font-style: normal; font-size: 13px; font-weight: 700; color: #c9c9cf; }
   .stk-f small { font-size: 10.5px; color: #8e8e93; font-weight: 600; margin-top: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stk-r { min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 6px 4px 2px 4px; }
-  .stk-n { display: flex; align-items: baseline; gap: 6px; } .stk-n b { font-size: 30px; font-weight: 700; letter-spacing: -1px; line-height: 1; } .stk-n span { color: #8e8e93; font-weight: 600; font-size: 14px; } .stk-n em { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 700; color: #8e8e93; }
+  .stk-n { display: flex; align-items: baseline; gap: 6px; } .stk-n b { font-size: 30px; font-weight: 700; letter-spacing: -1px; line-height: 1; } .stk-n span { color: #8e8e93; font-weight: 600; font-size: 14px; } .stk-n em { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--sub); }
   .stk-b { height: 14px; border-radius: 99px; background: #26262a; overflow: hidden; } .stk-b i { display: block; height: 100%; min-width: 14px; border-radius: inherit; background: #fff; box-shadow: 0 0 16px 3px rgba(255,255,255,.5); transition: width .8s cubic-bezier(.2,1,.3,1); }
   .stk-s { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; background: #1d1d20; border-radius: 18px; padding: 8px 4px 6px; }
   .stk-d { display: flex; flex-direction: column; align-items: center; gap: 3px; } .stk-d i { width: 24px; height: 24px; border-radius: 50%; background: #2c2c30; display: grid; place-items: center; }
@@ -4290,6 +4370,14 @@
   .stk-d.meio i { background: conic-gradient(#ff3d6e calc(var(--k) * 1%), #2c2c30 0); -webkit-mask: radial-gradient(circle, transparent 8px, #000 8.5px); mask: radial-gradient(circle, transparent 8px, #000 8.5px); }
   .stk-d.hoje small { color: #fff; font-weight: 800; } .stk-d.fut i { background: #232326; } .stk-d.fut small { color: #636366; }
   @media (prefers-reduced-motion: reduce) { .stk-fogo { animation: none; } }
+  /* sequência no mesmo tema dos outros cartões */
+  .stk { background: var(--card); color: var(--tx); box-shadow: var(--sh), inset 0 0 0 1px var(--line); --sf: color-mix(in srgb, var(--tx) 5%, transparent); --sv: color-mix(in srgb, var(--tx) 10%, transparent); }
+  .stk::before { background: radial-gradient(circle, color-mix(in srgb, var(--acct) 22%, transparent), transparent 70%); }
+  .stk-f, .stk-s { background: var(--sf); } .stk-fogo { fill: var(--acct); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--acct) 55%, transparent)); }
+  .stk-f b em, .stk-d small { color: var(--sub); } .stk-f small, .stk-n span { color: var(--sub); }
+  .stk-b { background: var(--sv); } .stk-b i { background: var(--acct); box-shadow: 0 0 12px 1px color-mix(in srgb, var(--acct) 45%, transparent); }
+  .stk-d i { background: var(--sv); } .stk-d.ok i { background: var(--acct); box-shadow: 0 0 8px color-mix(in srgb, var(--acct) 45%, transparent); }
+  .stk-d.meio i { background: conic-gradient(var(--acct) calc(var(--k) * 1%), var(--sv) 0); } .stk-d.hoje small { color: var(--tx); } .stk-d.fut i { background: var(--sf); } .stk-d.fut small { color: color-mix(in srgb, var(--sub) 60%, transparent); }
 
   /* ===== Jogos de tabuleiro ===== */
   .jgc.jk-q4 { background: linear-gradient(135deg, #0c1a4a, #1d4ed8 55%, #0c1a4a); } .jgc.jk-rv { background: linear-gradient(135deg, #052e16, #15803d 55%, #052e16); } .jgc.jk-pt { background: linear-gradient(135deg, #3b0764, #be185d 55%, #3b0764); }
@@ -4601,11 +4689,6 @@
   .vis-passarinho { animation-name: jdPousa; top: -10%; }
   @keyframes jdVoa { 0% { transform: translate(420%, -160%) scale(.8); opacity: 0; } 6% { opacity: 1; } 22% { transform: translate(10%, 0) scale(1); } 30% { transform: translate(-8%, -18%); } 38% { transform: translate(6%, 6%); } 46% { transform: translate(-14%, -6%); } 56% { transform: translate(4%, -2%); } 70% { transform: translate(-40%, -40%) scale(1); opacity: 1; } 82%, 100% { transform: translate(-320%, -260%) scale(.7); opacity: 0; } }
   @keyframes jdPousa { 0% { transform: translate(420%, -180%); opacity: 0; } 6% { opacity: 1; } 22%, 30% { transform: translate(-6%, 0); } 34% { transform: translate(-6%, -10%); } 38%, 58% { transform: translate(8%, 0); } 62% { transform: translate(8%, -10%); } 66% { transform: translate(-6%, 0); } 72% { transform: translate(-6%, 0); opacity: 1; } 86%, 100% { transform: translate(-340%, -240%); opacity: 0; } }
-  .jd-palco { position: relative; margin: 10px auto 4px; height: 196px; border-radius: 22px; background: linear-gradient(180deg, #dbeafe, #f0fdf4 70%, #ecfccb); display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
-  :root[data-theme="dark"] .jd-palco { background: linear-gradient(180deg, #1e293b, #1f2e28 70%, #26331f); }
-  .jd-palco.sede { background: linear-gradient(180deg, #f5efe0, #efe6cf); } :root[data-theme="dark"] .jd-palco.sede { background: linear-gradient(180deg, #2a2620, #2e2a1f); }
-  .jd-palco .jd-svg { width: 150px; height: 165px; margin-bottom: 8px; } .jd-palco .jd-vis { left: calc(50% + 0px); top: 4%; width: 46px; }
-  .jd-nome { text-align: center; margin: 6px 0 4px; } .jd-nome b { display: block; font-size: 20px; font-weight: 900; } .jd-nome span { font-size: 13px; color: var(--sub); font-weight: 700; }
   .jd-etapas > div.ok small { color: #3f9142; }
   .jd-sem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 6px; }
   .jd-sem button { background: var(--soft); border: 2px solid transparent; border-radius: 16px; padding: 8px 4px 10px; font: inherit; color: var(--tx); cursor: pointer; text-align: center; transition: transform .15s, border-color .15s; }
@@ -4614,9 +4697,6 @@
   .jd-sem .surp { background: linear-gradient(150deg, color-mix(in srgb, #a855f7 16%, var(--card)), color-mix(in srgb, #f59e0b 16%, var(--card))); }
   .jd-sem .surp em { display: block; font-style: normal; font-size: 11px; color: var(--sub); }
   .jd-q { display: grid; place-items: center; width: 50px; height: 50px; margin: 9px auto 13px; border-radius: 16px; background: linear-gradient(150deg, #a855f7, #f59e0b); color: #fff; font-weight: 900; font-size: 28px; animation: jdPulsa 2.4s ease-in-out infinite; }
-  .jd-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 4px; }
-  .jd-col > div { background: var(--soft); border-radius: 14px; padding: 6px 2px 8px; text-align: center; } .jd-col svg { display: block; width: 46px; height: 50px; margin: 0 auto 2px; }
-  .jd-col small { display: block; font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .jd-col em { font-style: normal; font-size: 11px; color: var(--sub); }
   @media (prefers-reduced-motion: reduce) { .jd-vis, .jd-vis .asa, .jd-cai ellipse, .jd-mais, .jd-q { animation: none !important; } .jd-vis { transform: translate(14%, -6%); } }
   @media (prefers-reduced-motion: reduce) { .jd-planta, .jd-f, .jd-fl, .jd-br, .festa-faixa .fx-e, .fx-varal path, .mos-g i { animation: none !important; } }
 </style>
@@ -4767,6 +4847,11 @@ const TEMAS_PRONTOS = {
   'Meia-noite': { d: 'Sempre escuro, azul da noite', c: ['#0B1220', '#4F8CFF', '#8FB8FF', '#121B2E'], escuro: 1 },
   'Vinho': { d: 'Sempre escuro, vermelho vinho', c: ['#140A0D', '#D0344F', '#F3A6B5', '#1E1115'], escuro: 1 },
   'Aço': { d: 'Sempre escuro, cinza azulado', c: ['#101214', '#6B8CAE', '#B8C7D6', '#181B1F'], escuro: 1 },
+  'Matcha': { d: 'Chá verde e creme', c: ['#2F3E2C', '#6E8F2F', '#D7E3B5', '#F5F3EA'], loja: 1 },
+  'Sakura': { d: 'Flor de cerejeira', c: ['#5B2333', '#D9607F', '#F9D5E0', '#FDF5F7'], loja: 1 },
+  'Lavanda': { d: 'Lilás calmo', c: ['#3B2E5A', '#7C68B8', '#D9CFF2', '#F7F5FC'], loja: 1 },
+  'Dourado': { d: 'Sempre escuro, preto e ouro', c: ['#0E0C08', '#E0B341', '#F3DC9A', '#18150F'], escuro: 1, loja: 1 },
+  'Aurora': { d: 'Sempre escuro, verde e lilás da aurora', c: ['#071318', '#2EE6A6', '#9B8CFF', '#0E1E24'], escuro: 1, loja: 1 },
 };
 const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': 'Nunito', 'Poppins': 'Poppins', 'DM Sans': 'DM Sans', 'Quicksand': 'Quicksand', 'Manrope': 'Manrope',
   'Outfit': 'Outfit', 'Sora': 'Sora', 'Space Grotesk': 'Space Grotesk', 'Syne': 'Syne', 'Josefin Sans': 'Josefin Sans', 'Comfortaa': 'Comfortaa', 'Baloo 2': 'Baloo 2', 'Unbounded': 'Unbounded',
@@ -4908,7 +4993,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '166', VERSAO_NOME = '72', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '167', VERSAO_NOME = '73', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6370,16 +6455,55 @@ const JARDIM_NOMES = ['Semente plantada', 'Brotinho', 'Muda crescendo', 'Cheia d
 const JARDIM_DIAS = [1, 3, 6, 9, 12];
 // espécies: tipo decide o desenho; vis = quem aparece quando ela floresce
 const JARDIM_ESP = {
-  'Girassol': { e: '🌻', t: 'flor', vis: ['borboleta', 'beijaflor'], fim: 'Florido' },
-  'Rosa': { e: '🌹', t: 'flor', vis: ['beijaflor', 'borboleta'] },
-  'Tulipa': { e: '🌷', t: 'flor', vis: ['borboleta', 'beijaflor'] },
-  'Margarida': { e: '🌼', t: 'flor', vis: ['borboleta', 'abelha'] },
-  'Lavanda': { e: '💜', t: 'flor', vis: ['abelha', 'borboleta'] },
-  'Cacto': { e: '🌵', t: 'cacto', vis: ['abelha', 'beijaflor'], fim: 'Florido', n: ['Crescendo', 'Ganhando braços', 'Com botão'] },
-  'Suculenta': { e: '🪴', t: 'cacto', vis: ['abelha', 'borboleta'], n: ['Crescendo', 'Virando roseta', 'Com botão'] },
-  'Ipê-amarelo': { e: '🌳', t: 'arvore', vis: ['passarinho', 'borboleta'], fim: 'Todo amarelo', n: ['Muda crescendo', 'Copa crescendo', 'Cheio de botões'] },
-  'Laranjeira': { e: '🍊', t: 'arvore', vis: ['passarinho', 'beijaflor'], fim: 'Cheia de laranjas', n: ['Muda crescendo', 'Copa crescendo', 'Cheia de flores'] },
+  'Girassol': { e: '🌻', t: 'flor', g: 'Flores', vis: ['borboleta', 'beijaflor'], fim: 'Florido' },
+  'Rosa': { e: '🌹', t: 'flor', g: 'Flores', vis: ['beijaflor', 'borboleta'] },
+  'Tulipa': { e: '🌷', t: 'flor', g: 'Flores', vis: ['borboleta', 'beijaflor'] },
+  'Margarida': { e: '🌼', t: 'flor', g: 'Flores', vis: ['borboleta', 'abelha'] },
+  'Lavanda': { e: '💜', t: 'flor', g: 'Flores', vis: ['abelha', 'borboleta'] },
+  'Papoula': { e: '🌺', t: 'flor', g: 'Flores', p: 60 },
+  'Hortênsia': { e: '💠', t: 'flor', g: 'Flores', p: 80 },
+  'Dente-de-leão': { e: '🌬️', t: 'flor', g: 'Flores', p: 60, fim: 'Cheio de sementinhas' },
+  'Cacto': { e: '🌵', t: 'cacto', g: 'Deserto', vis: ['abelha', 'beijaflor'], fim: 'Florido', n: ['Crescendo', 'Ganhando braços', 'Com botão'] },
+  'Suculenta': { e: '🪴', t: 'cacto', g: 'Deserto', vis: ['abelha', 'borboleta'], n: ['Crescendo', 'Virando roseta', 'Com botão'] },
+  'Babosa': { e: '🌿', t: 'cacto', g: 'Deserto', p: 60, n: ['Crescendo', 'Abrindo folhas', 'Com haste'] },
+  'Cacto-bola': { e: '🟢', t: 'cacto', g: 'Deserto', p: 80, fim: 'Com coroa de flores', n: ['Crescendo', 'Arredondando', 'Com botões'] },
+  'Ipê-amarelo': { e: '🌳', t: 'arvore', g: 'Árvores', vis: ['passarinho', 'borboleta'], fim: 'Todo amarelo', n: ['Muda crescendo', 'Copa crescendo', 'Cheio de botões'] },
+  'Laranjeira': { e: '🍊', t: 'arvore', g: 'Árvores', vis: ['passarinho', 'beijaflor'], fim: 'Cheia de laranjas', n: ['Muda crescendo', 'Copa crescendo', 'Cheia de flores'] },
+  'Ipê-roxo': { e: '🌳', t: 'arvore', g: 'Árvores', p: 120, fim: 'Todo roxo', n: ['Muda crescendo', 'Copa crescendo', 'Cheio de botões'] },
+  'Macieira': { e: '🍎', t: 'arvore', g: 'Árvores', p: 120, fim: 'Cheia de maçãs', n: ['Muda crescendo', 'Copa crescendo', 'Cheia de flores'] },
+  'Limoeiro': { e: '🍋', t: 'arvore', g: 'Árvores', p: 100, fim: 'Cheio de limões', n: ['Muda crescendo', 'Copa crescendo', 'Cheio de flores'] },
+  'Jabuticabeira': { e: '🫐', t: 'arvore', g: 'Árvores', p: 150, fim: 'Carregada de jabuticabas', n: ['Muda crescendo', 'Copa crescendo', 'Quase dando fruta'] },
+  'Carvalho': { e: '🌳', t: 'arvore', g: 'Árvores', p: 100, fim: 'Com bolotas', n: ['Muda crescendo', 'Copa crescendo', 'Copa cheia'] },
+  'Coqueiro': { e: '🌴', t: 'arvore', g: 'Tropicais', p: 150, fim: 'Com cocos', n: ['Muda crescendo', 'Ganhando folhas', 'Quase com cocos'] },
+  'Bananeira': { e: '🍌', t: 'arvore', g: 'Tropicais', p: 150, fim: 'Com cacho de bananas', n: ['Muda crescendo', 'Folhas grandes', 'Quase com cacho'] },
+  'Costela-de-adão': { e: '🍃', t: 'flor', g: 'Tropicais', p: 100, fim: 'Folhagem cheia', n: ['Crescendo', 'Abrindo folhas', 'Folhas grandes'] },
+  'Hibisco': { e: '🌺', t: 'flor', g: 'Tropicais', p: 80 },
+  'Ave-do-paraíso': { e: '🦜', t: 'flor', g: 'Tropicais', p: 120 },
+  'Cerejeira': { e: '🌸', t: 'arvore', g: 'Jardim japonês', p: 180, fim: 'Toda florida', n: ['Muda crescendo', 'Copa crescendo', 'Cheia de botões'] },
+  'Bonsai': { e: '🎍', t: 'arvore', g: 'Jardim japonês', p: 200, fim: 'Bonsai florido', n: ['Ganhando forma', 'Copinhas crescendo', 'Quase pronto'] },
+  'Bambu': { e: '🎋', t: 'flor', g: 'Jardim japonês', p: 120, fim: 'Bambuzal', n: ['Brotando', 'Crescendo alto', 'Quase completo'] },
+  'Bordo-japonês': { e: '🍁', t: 'arvore', g: 'Jardim japonês', p: 160, fim: 'Vermelho de outono', n: ['Muda crescendo', 'Copa crescendo', 'Mudando de cor'] },
+  'Pinheiro': { e: '🌲', t: 'arvore', g: 'Floresta', p: 80, fim: 'Com pinhas', n: ['Muda crescendo', 'Ganhando camadas', 'Quase adulto'] },
+  'Samambaia': { e: '🌿', t: 'flor', g: 'Floresta', p: 80, fim: 'Cheia', n: ['Crescendo', 'Abrindo folhas', 'Quase cheia'] },
+  'Cogumelo-mágico': { e: '🍄', t: 'flor', g: 'Floresta', p: 220, fim: 'Brilhando', n: ['Crescendo', 'Ganhando chapéu', 'Quase brilhando'] },
+  'Lótus': { e: '🪷', t: 'flor', g: 'Água', p: 160 },
+  'Vitória-régia': { e: '🍀', t: 'flor', g: 'Água', p: 200 },
+  'Pinheiro-nevado': { e: '🎄', t: 'arvore', g: 'Inverno', p: 140, fim: 'Com estrela', n: ['Muda crescendo', 'Ganhando camadas', 'Quase adulto'] },
+  'Azevinho': { e: '🍒', t: 'flor', g: 'Inverno', p: 100, fim: 'Cheio de frutinhas' },
+  'Bico-de-papagaio': { e: '❤️', t: 'flor', g: 'Inverno', p: 120 },
+  'Abóbora': { e: '', t: 'flor', g: 'Dia das Bruxas', amb: 'bruxas', fim: 'Com abóboras', n: ['Ramas crescendo', 'Espalhando folhas', 'Abóbora verdinha'] },
+  'Planta-carnívora': { e: '', t: 'flor', g: 'Dia das Bruxas', amb: 'bruxas', fim: 'Bocas abertas', n: ['Crescendo', 'Abrindo bocas', 'Quase vermelha'] },
+  'Lírio-aranha': { e: '', t: 'flor', g: 'Dia das Bruxas', amb: 'bruxas', vis: ['borboleta'] },
+  'Pinheirinho-de-natal': { e: '', t: 'arvore', g: 'Natal', amb: 'natal', fim: 'Enfeitado', n: ['Muda crescendo', 'Ganhando camadas', 'Quase enfeitado'] },
+  'Amarílis': { e: '', t: 'flor', g: 'Natal', amb: 'natal', vis: ['beijaflor'] },
+  'Rosa-de-natal': { e: '', t: 'flor', g: 'Natal', amb: 'natal', vis: ['abelha'] },
+  'Lírio-da-páscoa': { e: '', t: 'flor', g: 'Páscoa', amb: 'pascoa', vis: ['borboleta', 'abelha'] },
+  'Narciso': { e: '', t: 'flor', g: 'Páscoa', amb: 'pascoa', vis: ['abelha', 'borboleta'] },
+  'Jacinto': { e: '', t: 'flor', g: 'Páscoa', amb: 'pascoa', vis: ['borboleta'] },
+  'Flor-lua': { e: '', t: 'flor', g: 'Floresta encantada', amb: 'floresta', fim: 'Brilhando', vis: ['borboleta'] },
+  'Sino-de-fada': { e: '', t: 'flor', g: 'Floresta encantada', amb: 'floresta', fim: 'Brilhando', n: ['Crescendo', 'Curvando hastes', 'Com sininhos'] },
 };
+const semLiberada = e => { const x = JARDIM_ESP[e]; return x.amb ? ambTem(x.amb) : !x.p || lojaTem('sem:' + e); };
 const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'null'); return p && JARDIM_ESP[p.e] ? p : null; } catch (e) { return null; } };
 const jardimColecao = () => { try { return JSON.parse(cfg('JardimColecao', '') || '[]'); } catch (e) { return []; } };
 const jardimEtapa = (p, st) => { const x = JARDIM_ESP[p.e]; return st === 5 ? (x.fim || 'Florida') : st >= 2 && x.n && !(p.s && st < 2) ? x.n[st - 2] : JARDIM_NOMES[st]; };
@@ -6465,7 +6589,7 @@ function svgPlanta(st, sede, mini, esp, surpresa) {
   let corpo = '';
   if (st === 0 || !esp) corpo = '';
   else if (st === 1 && (surpresa || tipo !== 'cacto')) corpo = `<path d="M50 77 V66" stroke="#4fb35a" stroke-width="2.6" stroke-linecap="round"/><path class="jd-f" d="M50 66 c -2 -6 -9 -7 -12 -4 c 4 3 9 5 12 4z" fill="#5cc067"/><path class="jd-f" style="--i:1" d="M50 66 c 2 -6 9 -7 12 -4 c -4 3 -9 5 -12 4z" fill="#4fb35a"/>`;
-  else corpo = d(st);
+  else corpo = d ? d(st) : `<text x="50" y="${80 - st * 4}" text-anchor="middle" font-size="${12 + st * 5}">${JARDIM_ESP[esp].e}</text>`;
   const semente = st === 0 && esp ? `<ellipse cx="50" cy="77" rx="4.5" ry="3" fill="#8b5e34"/><path d="M50 75 q 1 -4 4 -5" stroke="#5cc067" stroke-width="1.6" fill="none" stroke-linecap="round"/>` : '';
   return `<svg class="jd-svg ${mini ? 'mini' : ''} ${sede ? 'murcha' : ''} jt-${tipo}" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="107" rx="26" ry="3" fill="rgba(0,0,0,.12)"/>
     <g class="jd-planta">${corpo}</g>
@@ -6478,7 +6602,7 @@ const JD_VIS = {
   abelha: `<svg viewBox="0 0 30 24"><g class="asa h"><ellipse cx="12" cy="6" rx="5" ry="4" fill="#e0f2fe" opacity=".85"/><ellipse cx="18" cy="6" rx="5" ry="4" fill="#e0f2fe" opacity=".85"/></g><ellipse cx="15" cy="14" rx="9" ry="6.5" fill="#facc15"/><path d="M12 8 v12 M17 8.5 v11" stroke="#1f2937" stroke-width="2.4"/><circle cx="23" cy="13" r="3.6" fill="#1f2937"/><path d="M6 14 l-3 1" stroke="#1f2937" stroke-width="1.4"/></svg>`,
   passarinho: `<svg viewBox="0 0 40 30"><path d="M8 18 C 6 10, 14 5, 22 7 C 28 8, 31 12, 32 16 L 38 15 L 33 19 C 30 25, 18 27, 11 23 L 2 25 L 7 20Z" fill="#92400e"/><path d="M14 18 C 16 24, 26 24, 31 18 C 26 21, 19 21, 14 18Z" fill="#facc15"/><path d="M22 9 C 25 8, 29 10, 30 13 L 22 13Z" fill="#fff"/><circle cx="27" cy="12" r="1.3" fill="#111"/><path d="M32 13 L 38 14 L 32 16Z" fill="#1f2937"/><g class="asa b"><path d="M12 15 C 16 9, 22 10, 24 15 C 20 17, 16 17, 12 15Z" fill="#78350f"/></g><path d="M18 26 v3 M23 26 v3" stroke="#78350f" stroke-width="1.2"/></svg>`,
 };
-function jardimVisitante(p, grande) { const v = JARDIM_ESP[p.e].vis, n = Math.floor(Date.parse(hojeIso()) / 864e5), q = v[n % v.length]; return `<i class="jd-vis vis-${q} ${grande ? 'g' : ''}" aria-hidden="true">${JD_VIS[q]}</i>`; }
+function jardimVisitante(p, grande) { const v = JARDIM_ESP[p.e].vis || ["borboleta", "abelha"], n = Math.floor(Date.parse(hojeIso()) / 864e5), q = v[n % v.length]; return `<i class="jd-vis vis-${q} ${grande ? 'g' : ''}" aria-hidden="true">${JD_VIS[q]}</i>`; }
 function jardimGuardaFlor(j) { // ao florir: entra na coleção e não volta mais a crescer
   if (j.st !== 5 || j.p.f) return; const p = Object.assign({}, j.p, { f: hojeIso() }), col = jardimColecao(); col.push({ e: p.e, d: p.f });
   setTimeout(() => salvarConfig({ Jardim: JSON.stringify(p), JardimColecao: JSON.stringify(col.slice(-60)) }, ''), 0);
@@ -6486,40 +6610,29 @@ function jardimGuardaFlor(j) { // ao florir: entra na coleção e não volta mai
 function cartaoJardim() {
   const j = jardimEstado(); if (!j) return '';
   if (j.vazio) return `<button class="card jardim vazio" data-a="jardimSementes"><div class="jd-vaso">${svgPlanta(0, false)}<i class="jd-mais">${ic('plus')}</i></div>
-    <div class="jd-t"><small>Seu jardim</small><b>Plante uma semente</b><p>Ela cresce com os seus hábitos 🌱</p></div>${ic('chev')}</button>`;
-  const chave = j.p.d + j.p.e, ant = ls.get('mdd_jardim2') || {}, cresceu = ant.k === chave && j.st > ant.st; if (ant.k !== chave || ant.st !== j.st) ls.set('mdd_jardim2', { k: chave, st: j.st });
+    <div class="jd-t"><small>Seu jardim</small><b>Plante uma semente</b><p>Ela cresce com os seus hábitos</p></div>${ic('chev')}</button>`;
+  const chave = j.p.d + j.p.e, ant = ls.get('mdd_jardim2') || {}, cresceu = ant.k === chave && j.st > ant.st; if (ant.k !== chave || ant.st !== j.st) ls.set('mdd_jardim2', { k: chave, st: j.st }); if (cresceu) E.jdCresceu = 1;
   jardimGuardaFlor(j);
-  if (cresceu) setTimeout(() => { const esp = JARDIM_ESP[j.p.e]; toast(j.p.s && j.st >= 2 && ant.st < 2 ? `Surpresa: é ${/a$/.test(j.p.e) ? 'uma' : 'um'} ${j.p.e}! ${esp.e}` : j.st === 5 ? `${/a$/.test(j.p.e) ? 'Sua' : 'Seu'} ${j.p.e.toLowerCase()} floresceu ${esp.e}` : 'Seu jardim cresceu 🌱'); vibrar([20, 40, 20]); }, 600);
-  const frase = j.sede ? 'Está com sede: marque um hábito hoje 💧' : jardimEtapa(j.p, j.st) + (j.st === 5 ? ' ' + JARDIM_ESP[j.p.e].e : '');
+  if (cresceu && j.st === 5 && grande('flor', { e: j.p.e })) {} else if (cresceu) setTimeout(() => { const esp = JARDIM_ESP[j.p.e]; toast(j.p.s && j.st >= 2 && ant.st < 2 ? `Surpresa: é ${/a$/.test(j.p.e) ? 'uma' : 'um'} ${j.p.e}!` : j.st === 5 ? `${/a$/.test(j.p.e) ? 'Sua' : 'Seu'} ${j.p.e.toLowerCase()} floresceu` : 'Seu jardim cresceu'); vibrar([20, 40, 20]); }, 600);
+  const frase = j.sede ? 'Está com sede: marque um hábito hoje' : jardimEtapa(j.p, j.st);
   const pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
-  return `<button class="card jardim ${j.sede ? 'sede' : ''} ${cresceu ? 'cresceu' : ''} st-${j.st}" data-a="jardimInfo"><div class="jd-vaso">${svgPlanta(j.st, j.sede, false, j.p.e, j.p.s)}${j.st === 5 && !j.sede ? jardimVisitante(j.p) : ''}${j.hojeTudo && !j.sede ? '<i class="jd-br"></i><i class="jd-br"></i><i class="jd-br"></i>' : ''}</div>
+  return `<button class="card jardim ${j.sede ? 'sede' : ''} ${cresceu ? 'cresceu' : ''} st-${j.st}" data-a="jardimAbre"><div class="jd-vaso ${tem3D() ? 'v3d' : ''}">${tem3D() ? img3d('card:' + (j.p.s && j.st < 2 ? '' : j.p.e) + ':' + j.st + ':' + (j.sede ? 1 : 0)) : svgPlanta(j.st, j.sede, false, j.p.e, j.p.s) + (j.st === 5 && !j.sede ? jardimVisitante(j.p) : '')}${j.hojeTudo && !j.sede ? '<i class="jd-br"></i><i class="jd-br"></i><i class="jd-br"></i>' : ''}</div>
     <div class="jd-t"><small>Seu jardim</small><b>${esc(jardimNome(j.p, j.st))}</b><p>${frase}</p><div class="jd-bar"><i style="width:${pct}%"></i></div></div>${ic('chev')}</button>`;
 }
-function jardimColecaoHtml() {
-  const col = jardimColecao(); if (!col.length) return '';
-  const cont = {}; col.forEach(c => { cont[c.e] = (cont[c.e] || 0) + 1; });
-  return `<div class="sec">Já floresceram</div><div class="jd-col">${Object.entries(cont).map(([e, n]) => `<div>${svgPlanta(5, false, true, e)}<small>${esc(e)}</small>${n > 1 ? `<em>× ${n}</em>` : ''}</div>`).join('')}</div>`;
-}
-function jardimInfo() {
-  const j = jardimEstado(); if (!j || j.vazio) return jardimSementes();
-  const nome = jardimNome(j.p, j.st), esp = j.p.s && j.st < 2 ? null : j.p.e;
-  abrirVeu(`<h2>Seu jardim ${j.st === 5 ? JARDIM_ESP[j.p.e].e : '🌱'}</h2>
-    <div class="jd-palco ${j.sede ? 'sede' : ''}">${svgPlanta(j.st, j.sede, false, j.p.e, j.p.s)}${j.st === 5 && !j.sede ? jardimVisitante(j.p, true) : ''}</div>
-    <div class="jd-nome"><b>${esc(nome)}</b><span>${j.sede ? 'Com sede 💧' : jardimEtapa(j.p, j.st)}</span></div>
-    <div class="jd-etapas">${JARDIM_NOMES.map((n, i) => `<div class="${i === j.st ? 'on' : ''} ${i < j.st ? 'ok' : ''}">${svgPlanta(i, false, true, esp || (i < 2 ? j.p.e : null), j.p.s)}<small>${esp ? jardimEtapa(j.p, i) : n}</small></div>`).join('')}</div>
-    ${jardimColecaoHtml()}
-    <div class="botoes"><button class="btns" data-a="jardimSementes">${j.st === 5 ? 'Plantar outra' : 'Trocar semente'}</button><button class="btnp" data-a="fechar">Fechar</button></div>`);
-}
+function jardimInfo() { ACOES.ir({ v: 'jardim' }); }
 function jardimSementes() {
-  const j = jardimEstado(); const atual = j && j.p ? j.p : null;
-  abrirVeu(`<h2>Escolha uma semente</h2><p class="nota">${atual && !atual.f ? 'A planta de agora será trocada e a nova começa do zero.' : 'Cuide dela marcando seus hábitos.'}</p>
-    <div class="jd-sem">${Object.keys(JARDIM_ESP).map(e => `<button data-a="jardimPlantar" data-v="${e}">${svgPlanta(5, false, true, e)}<small>${e}</small></button>`).join('')}
-    <button class="surp" data-a="jardimPlantar" data-v="Surpresa"><span class="jd-q">?</span><small>Surpresa</small><em>Sortida</em></button></div>
+  const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {};
+  Object.keys(JARDIM_ESP).forEach(e => (grupos[JARDIM_ESP[e].g] = grupos[JARDIM_ESP[e].g] || []).push(e));
+  abrirVeu(`<h2>Escolha uma semente</h2><p class="nota">${atual && !atual.f ? 'A planta de agora será trocada e a nova começa do zero.' : 'Cuide dela marcando seus hábitos. Quando florir, ela fica no seu jardim.'}</p>
+    <div class="jd-sem"><button class="surp" data-a="jardimPlantar" data-v="Surpresa"><span class="jd-q">?</span><small>Surpresa</small><em>Sortida</em></button></div>
+    ${Object.entries(grupos).map(([g, es]) => `<div class="lj-gt">${esc(g)}</div><div class="jd-sem">${es.map(e => semLiberada(e) ? `<button data-a="jardimPlantar" data-v="${e}">${img3d('sem:' + e)}<small>${e}</small></button>`
+      : `<button class="bloq" data-a="lojaAba" data-v="${JARDIM_ESP[e].amb ? 'ambientes' : 'sementes'}">${img3d('sem:' + e)}<small>${e}</small>${JARDIM_ESP[e].amb ? '' : `<em>${MOEDA} ${JARDIM_ESP[e].p}</em>`}</button>`).join('')}</div>`).join('')}
     ${atual ? '' : '<div class="botoes"><button class="btns" data-a="fechar">Agora não</button></div>'}`);
+  pintar3D($('veu'));
 }
 function jardimPlantar(v) {
-  const nomes = Object.keys(JARDIM_ESP), s = v === 'Surpresa', e = s ? nomes[Math.floor(Math.random() * nomes.length)] : v;
-  fecharVeu(); salvarConfig({ Jardim: JSON.stringify({ e, s: s ? 1 : 0, d: hojeIso() }) }, s ? 'Semente surpresa plantada 🎁' : `${e} plantado ${JARDIM_ESP[e].e}`.replace(/^(Rosa|Tulipa|Margarida|Lavanda|Suculenta|Laranjeira) plantado/, '$1 plantada'));
+  const nomes = Object.keys(JARDIM_ESP).filter(semLiberada), s = v === 'Surpresa', e = s ? nomes[Math.floor(Math.random() * nomes.length)] : v;
+  fecharVeu(); salvarConfig({ Jardim: JSON.stringify({ e, s: s ? 1 : 0, d: hojeIso() }) }, s ? 'Semente surpresa plantada' : `${e} plantado`.replace(/^(.+a) plantado/, '$1 plantada'));
   ls.set('mdd_jardim2', null); render();
 }
 
@@ -6594,7 +6707,7 @@ async function mosaicoImagem(ano) {
 function telaHabitos() {
   const hoje = hojeIso(), hab = habitosAtivos(), feitos = hab.filter(h => feito(hoje, h.ID)).length, p = pctSemana(inicioSemana(hoje));
   const melhor = hab.map(h => ({ h, n: parseInt(sequencia(h), 10) || 0, sem: !!metaSemana(h) })).sort((a, b) => b.n - a.n)[0];
-  return `${cabeca('Hábitos', 'Rotina, semana e to-dos', ``)}
+  return `${cabeca('Hábitos', 'Rotina, semana e to-dos', `<button class="jd-topo" data-a="jardimAbre" aria-label="Abrir o jardim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg><span>Jardim</span></button>`)}
   ${widgetSequencia(hab, feitos, p, melhor, hoje)}
   ${cartaoJardim()}
   <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
@@ -8983,7 +9096,7 @@ function telaInicio() {
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
       <button class="btns" data-a="novoFixo">${ic('money')} Salário e contas fixas</button><button class="btns" data-a="ir" data-v="manual">${ic('book')} Manual</button></div></div>` : '';
-  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="irAjustes" aria-label="Configurações">${ic('dots')}</button><button class="avatar" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
+  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="irAjustes" aria-label="Configurações">${ic('dots')}</button><button class="avatar ${cfg('Moldura', '') ? 'mold-' + cfg('Moldura', '') : ''}" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
   ${faixaFesta()}${passos} <div class="inicio">${cartoes.map(([k, h]) => `<section class="ci ci-${k}">${h}</section>`).join('')}</div>${blocoBem() ? `<div class="ini-desc">${blocoBem()}</div>` : ''}`;
 }
 
@@ -9092,7 +9205,7 @@ function abrirConfig(grupo) {
   }); perfilModo(false); }
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
-    campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS), prev: o => { const t = TEMAS_PRONTOS[o];
+    campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS).filter(k => !(TEMAS_PRONTOS[k] || {}).loja || lojaTem('tema:' + k) || cfg('TemaPronto', '') === k), prev: o => { const t = TEMAS_PRONTOS[o];
         return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i>`; } },
       { k: 'CeuTema', l: 'Céu do Início (o topo muda de cor com a hora)', t: 'visual', cls: 'ceu-op', op: ['Desligado', 'Minimalista', 'Com sol e lua', 'Paisagem'], prev: o => `<i class="ceu-pv ${o === 'Desligado' ? 'off' : o === 'Com sol e lua' ? 'sol' : o === 'Paisagem' ? 'sol pais' : ''}"><u></u></i>` },
       { k: 'Fundo', l: 'Efeito de fundo', t: 'visual', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
@@ -9758,7 +9871,7 @@ function semelhanca(texto, q) {
   return achou / qs.length * .8 - Math.min(.15, Math.max(0, ws.length - qs.length) * .02);
 }
 const pertoDe = (q, ...xs) => xs.some(x => x && semelhanca(x, q) >= .99) || palavras(q).every(p => xs.some(x => palavras(x).some(w => palavraPerto(p, w))));
-const TELAS_BUSCA = [['Início', 'inicio', 'home', 'hoje começo'], ['Agenda', 'presenca', 'calendar', 'presença calendário folga férias compromisso'], ['Finanças', 'financeiro', 'wallet', 'dinheiro gasto extrato cartão fatura orçamento salário'], ['Hábitos', 'habitos', 'habits', 'rotina'],
+const TELAS_BUSCA = [['Início', 'inicio', 'home', 'hoje começo'], ['Jardim', 'jardim', 'drop', 'planta loja moedas bichinhos animais enfeites'], ['Agenda', 'presenca', 'calendar', 'presença calendário folga férias compromisso'], ['Finanças', 'financeiro', 'wallet', 'dinheiro gasto extrato cartão fatura orçamento salário'], ['Hábitos', 'habitos', 'habits', 'rotina'],
   ['Estudos', 'estudos', 'cap', 'faculdade matéria prova nota semestre curso'], ['Leitura', 'leitura', 'book', 'livro'], ['Filmes e séries', 'filmes', 'film', 'filme série roleta'], ['Anotações', 'notas', 'note', 'nota lista'], ['Diário', 'diario', 'pen', 'humor'],
   ['Treinos', 'treinos', 'dumb', 'academia exercício'], ['Lugares', 'lugares', 'pin', 'viagem mapa'], ['Farmácia', 'farmacia', 'pill', 'remédio'], ['Datas', 'datas', 'gift', 'aniversário'], ['Metas', 'metas', 'target', 'objetivo'], ['Conquistas', 'conquistas', 'trophy', 'medalha'],
   ['Ajustes', 'ajustes', 'gear', 'configuração'], ['Aparência', '@aparencia', 'wand', 'tema cor fonte logo escuro claro vidro'], ['Perfil', '@perfil', 'user', 'nome foto avatar e-mail'], ['Manual', 'manual', 'book', 'manual ajuda'], ['Frase do dia', '@frase', 'quote', 'frase']];
@@ -9897,7 +10010,7 @@ const GUIAS = [
 ];
 
 // ---------- Dúvidas rápidas: perguntas frequentes + uma busca que entende a pergunta do seu jeito ----------
-const FAQ = [["Como lanço um gasto falando?", "voz falar falando microfone audio gasto lancar", "Toque no **+** e depois no **microfone**. Fale, por exemplo, “gastei 32 reais no mercado no pix”: o app preenche valor, descrição, categoria e pagamento, e você só confere. Também entende “ontem”, “em 3 vezes” e “recebi” para entrada.", ["Lançar falando", "falarLanc"]], ["Dá para lançar um gasto escrevendo rápido?", "escrever texto rapido lancar gasto despesa digitar", "Sim: no **+** ou no fim do Extrato, em Finanças, escreva algo como “mercado 52,30 pix” e toque em **Lançar**. O app preenche o resto.", null], ["Como lanço uma compra parcelada?", "parcela parcelado parcelas vezes cartao credito compra", "No lançamento, escolha o cartão (ou Crédito) e o número de **parcelas**: o app cria uma parcela por mês, cada uma no mês certo. Por texto também funciona: “tênis 300 em 3x cartão”.", null], ["Como divido uma conta com amigos?", "dividir divisao conta rachar amigos amigo cobrar dever", "Finanças → **Mais** → **Dividir conta**. Escolha um gasto já lançado ou digite um novo, marque quem estava junto e confira as partes. Quem tem o app recebe a cobrança na conversa.", ["Dividir conta", "dividirConta"]], ["Como faço uma lista de compras com alguém?", "lista compras mercado dupla casal juntos compartilhar", "Abra a conversa com a pessoa, toque nos **três pontinhos** e em **Lista de compras**. O que um põe ou marca como comprado aparece na hora para o outro.", ["Abrir Conversas", "ir", "conversas"]], ["Como juntamos dinheiro numa meta a dois?", "meta dupla juntos casal guardar viagem poupar dividir", "Na conversa, toque nos **três pontinhos** → **Metas juntos**. Crie a meta e, a cada valor guardado, toque em **+ Guardei**: a barra mostra quanto cada um já colocou.", ["Abrir Conversas", "ir", "conversas"]], ["Onde vejo minhas assinaturas?", "assinatura assinaturas streaming musica renovar cancelar mensalidade", "Cadastre como **gasto fixo** (Finanças → **Mais** → **Gasto ou entrada fixa**) com a categoria **Assinaturas**. Em **Fixos do mês** aparece em quantos dias cada uma renova e quanto elas somam por mês e por ano, e o app avisa 3 dias antes de renovar.", ["Abrir Finanças", "ir", "financeiro"]], ["Como mando o comprovante de um pagamento?", "comprovante pix pagamento paguei pagar foto recibo", "Na conversa, toque em **Já paguei** no cartão da conta e depois em **Mandar o comprovante**. Se deixar para depois, o botão continua no cartão “Você avisou que pagou”.", null], ["Como cadastro um gasto ou salário fixo?", "fixo fixa recorrente mensal aluguel salario assinatura todo mes", "Finanças → **Mais** → **Gasto ou entrada fixa**. Ele entra sozinho todo mês, no dia certo.", ["Abrir Finanças", "ir", "financeiro"]], ["Como escondo os valores de Finanças?", "esconder ocultar valores olho saldo mostrar", "Toque no **olho** no cartão do saldo, em Finanças. Os valores ficam escondidos até você tocar de novo.", null], ["Como guardo dinheiro numa meta?", "guardar meta metas poupar economizar reserva objetivo cofrinho", "Em Finanças, toque em **Guardar**. Para criar um objetivo novo: Finanças → **Mais** → **Nova meta**.", ["Abrir Finanças", "ir", "financeiro"]], ["Dá para importar o extrato do banco?", "importar extrato banco ofx csv arquivo", "Sim: Finanças → **Mais** → **Importar extrato do banco**.", ["Importar extrato", "importar"]], ["Como leio uma nota fiscal?", "nota fiscal cupom escanear camera ler foto", "Em Finanças, toque no ícone de **escanear**, no topo, e tire a foto da nota. O app lê a nota e preenche o lançamento.", ["Escanear nota", "escanearNota"]], ["Como marco a presença de hoje?", "presenca marcar trabalho ponto hoje falta", "No Início, em **Para resolver hoje**, arraste a presença para a direita. Ou toque no **+** → **Presença de hoje**.", ["Abrir a Agenda", "ir", "presenca"]], ["Como lanço uma folga ou férias?", "folga folgas ferias compensatoria banco horas descanso", "Toque no **+** → **Folga**, ou abra a Agenda e toque duas vezes no dia. As férias ficam na própria Agenda.", ["Abrir a Agenda", "ir", "presenca"]], ["Como crio um compromisso com lembrete?", "compromisso evento lembrete lembrar consulta reuniao marcar horario", "Toque no **+** → **Compromisso**. Escolha a data, a hora e quando lembrar. Com as notificações ligadas, o aviso chega no celular.", null], ["Os avisos não chegam. O que faço?", "notificacao notificacoes aviso avisos chegam alerta som lembrete", "Vá em Ajustes → **Notificações**, ligue e permita quando o celular perguntar. Confira também se o celular não bloqueou as notificações do app.", ["Abrir Ajustes", "ir", "ajustes"]], ["Como crio ou edito um hábito?", "habito habitos criar editar rotina excluir apagar mudar", "Na aba **Hábitos**, o **+** preto cria um hábito. Para editar ou excluir, toque em **Editar** ao lado de “Rotina de hoje”, toque no hábito e depois em **Pronto**.", ["Abrir Hábitos", "ir", "habitos"]], ["Como registro meu humor ou escrevo no diário?", "humor diario sentimento carinha escrever dia", "No Início, toque numa carinha do cartão **Seu dia**. Para escrever, toque em “escrever no diário”.", ["Abrir o Diário", "ir", "diario"]], ["Como adiciono um livro com capa?", "livro livros leitura capa estante ler pagina", "Em Leitura, toque no **+**, escreva o nome e use a busca: o app traz capa, autor e páginas. Em “Lendo agora”, **Atualizar página** guarda onde você parou.", ["Abrir Leitura", "ir", "leitura"]], ["Como adiciono um filme ou série?", "filme filmes serie series assistir poster episodio", "Em Filmes, toque no **+**, escreva o nome e use **Procurar pelo nome**. Nas séries que você está vendo, o **+1** avança o episódio.", ["Abrir Filmes", "ir", "filmes"]], ["Como lanço uma nota e vejo quanto preciso tirar?", "nota notas prova media estudos faculdade materia passar boletim", "Em Estudos, abra a matéria e toque no quadrado da avaliação para lançar a nota. O app calcula a média com os pesos e diz quanto falta tirar para passar.", ["Abrir Estudos", "ir", "estudos"]], ["Como cadastro um remédio?", "remedio remedios farmacia medicamento tomar validade", "Em **Farmácia** (menu Mais), toque no **+** e preencha o remédio, a dose e a validade.", ["Abrir Farmácia", "ir", "farmacia"]], ["Como registro um treino?", "treino treinos academia exercicio serie musculacao", "Em **Treinos** (menu Mais), registre as séries de hoje. **Repetir o treino** copia o último treino inteiro num toque.", ["Abrir Treinos", "ir", "treinos"]], ["Como jogo com um amigo?", "jogo jogos jogar amigo online xadrez damas velha partida placar", "Em Jogos, toque em **Jogar com alguém** e escolha a pessoa. O convite vai pela conversa e a vez passa sozinha. O 🏆 no canto mostra o placar com cada amigo.", ["Abrir Jogos", "ir", "jogos"]], ["Como começo uma conversa com alguém?", "conversa conversas mensagem chat conversar codigo pessoa adicionar", "Em Conversas, toque em **Nova conversa** e procure pelo nome, ou use o código ou o QR da pessoa.", ["Abrir Conversas", "ir", "conversas"]], ["Como mando um filme, livro ou lugar para alguém?", "compartilhar enviar mandar recomendar link indicar", "Abra a ficha do item e toque em **Compartilhar**. Vai um link, e quem recebe pode salvar no app dele.", null], ["Não aparece o que fiz no outro aparelho", "sincronizar sincronia outro aparelho computador celular sumiu aparece dados", "Confira se os dois estão na **mesma conta Google** e toque em **Sincronizar agora** (Ajustes → Sua conta). Sem internet, o app guarda tudo e envia quando a conexão voltar.", ["Sincronizar agora", "sincronizarAgora"]], ["O app funciona sem internet?", "internet offline conexao aviao funciona rede", "Sim. Ele abre com os dados da última sincronização e guarda o que você fizer; uma faixa laranja mostra o que espera a internet. Só na primeira vez em cada aparelho precisa de conexão.", null], ["Como instalo o app no celular?", "instalar baixar icone tela inicial", "Abra o app no **Chrome** e toque em **⋮ → Instalar app** (ou Ajustes → **Instalar app**). O ícone vai para a tela inicial.", ["Instalar app", "instalarApp"]], ["Como atualizo o app?", "atualizar atualizacao versao nova novidade", "Ele se atualiza sozinho. Para conferir na hora: Ajustes → **Atualizar**. Se nada mudar, feche o app por completo e abra de novo.", null], ["Como mudo o tema, a cor ou o tamanho da letra?", "tema cor escuro claro fonte letra tamanho aparencia logo", "Ajustes → **Aparência**: tema, cor, fonte, logo e tamanho do texto.", ["Abrir Aparência", "editarCfg", "", "aparencia"]], ["Como bloqueio o app com a digital?", "digital bloquear bloqueio senha rosto biometria trava", "Ajustes → Sua conta → **Bloquear com digital**. O app pede a digital ou o rosto ao abrir.", null], ["Como faço backup dos meus dados?", "backup copia exportar baixar dados salvar", "Ajustes → Sua conta → **Baixar cópia** baixa um arquivo com tudo. Com a conta Google, seus dados já ficam salvos na nuvem.", ["Baixar cópia", "baixarCopia"]], ["Usei sem conta. Como não perco nada?", "sem conta convidado anonimo criar perder", "Ajustes → Sua conta → **Criar conta com Google**. Tudo o que você salvou vai junto para a conta.", null], ["Como saio ou troco de conta?", "sair trocar conta outra entrar login", "Ajustes → Sua conta → **Sair**. Seus dados continuam na nuvem: é só entrar de novo com a mesma conta Google.", null], ["Como excluo minha conta?", "excluir apagar deletar conta remover cancelar", "Ajustes → Sua conta → **Excluir minha conta**. Apaga seus dados e o login para sempre; se quiser, baixe uma cópia antes.", ["Excluir minha conta", "abrirExcluir"]], ["Alguém vê os meus dados?", "privacidade dados ver seguranca seguro dono adm", "Não. Só a sua conta lê os seus dados. O Adm vê apenas números de uso (por exemplo, qual tela é mais aberta), nunca o conteúdo.", null], ["Como convido alguém para usar o app?", "convidar indicar amigo app link chamar", "Ajustes → Atualizações → **Convidar alguém**. A pessoa entra com a própria conta e vê só os dados dela.", ["Convidar", "convidar"]]];
+const FAQ = [["Como lanço um gasto falando?", "voz falar falando microfone audio gasto lancar", "Toque no **+** e depois no **microfone**. Fale, por exemplo, “gastei 32 reais no mercado no pix”: o app preenche valor, descrição, categoria e pagamento, e você só confere. Também entende “ontem”, “em 3 vezes” e “recebi” para entrada.", ["Lançar falando", "falarLanc"]], ["Dá para lançar um gasto escrevendo rápido?", "escrever texto rapido lancar gasto despesa digitar", "Sim: no **+** ou no fim do Extrato, em Finanças, escreva algo como “mercado 52,30 pix” e toque em **Lançar**. O app preenche o resto.", null], ["Como lanço uma compra parcelada?", "parcela parcelado parcelas vezes cartao credito compra", "No lançamento, escolha o cartão (ou Crédito) e o número de **parcelas**: o app cria uma parcela por mês, cada uma no mês certo. Por texto também funciona: “tênis 300 em 3x cartão”.", null], ["Como divido uma conta com amigos?", "dividir divisao conta rachar amigos amigo cobrar dever", "Finanças → **Mais** → **Dividir conta**. Escolha um gasto já lançado ou digite um novo, marque quem estava junto e confira as partes. Quem tem o app recebe a cobrança na conversa.", ["Dividir conta", "dividirConta"]], ["Como ganho moedas e o que faço com elas?", "moedas moeda loja comprar ganhar jardim enfeite tema moldura", "Você ganha 🪙 marcando hábitos (+5), quando uma planta floresce (+30), ao desbloquear uma conquista (+50) e vencendo jogos (+3). Toque nas moedas, no topo do Início, para abrir a **Loja**: enfeites para o jardim, temas exclusivos e molduras para a sua foto.", ["Abrir a loja", "loja"]], ["Como faço uma lista de compras com alguém?", "lista compras mercado dupla casal juntos compartilhar", "Abra a conversa com a pessoa, toque nos **três pontinhos** e em **Lista de compras**. O que um põe ou marca como comprado aparece na hora para o outro.", ["Abrir Conversas", "ir", "conversas"]], ["Como juntamos dinheiro numa meta a dois?", "meta dupla juntos casal guardar viagem poupar dividir", "Na conversa, toque nos **três pontinhos** → **Metas juntos**. Crie a meta e, a cada valor guardado, toque em **+ Guardei**: a barra mostra quanto cada um já colocou.", ["Abrir Conversas", "ir", "conversas"]], ["Onde vejo minhas assinaturas?", "assinatura assinaturas streaming musica renovar cancelar mensalidade", "Cadastre como **gasto fixo** (Finanças → **Mais** → **Gasto ou entrada fixa**) com a categoria **Assinaturas**. Em **Fixos do mês** aparece em quantos dias cada uma renova e quanto elas somam por mês e por ano, e o app avisa 3 dias antes de renovar.", ["Abrir Finanças", "ir", "financeiro"]], ["Como mando o comprovante de um pagamento?", "comprovante pix pagamento paguei pagar foto recibo", "Na conversa, toque em **Já paguei** no cartão da conta e depois em **Mandar o comprovante**. Se deixar para depois, o botão continua no cartão “Você avisou que pagou”.", null], ["Como cadastro um gasto ou salário fixo?", "fixo fixa recorrente mensal aluguel salario assinatura todo mes", "Finanças → **Mais** → **Gasto ou entrada fixa**. Ele entra sozinho todo mês, no dia certo.", ["Abrir Finanças", "ir", "financeiro"]], ["Como escondo os valores de Finanças?", "esconder ocultar valores olho saldo mostrar", "Toque no **olho** no cartão do saldo, em Finanças. Os valores ficam escondidos até você tocar de novo.", null], ["Como guardo dinheiro numa meta?", "guardar meta metas poupar economizar reserva objetivo cofrinho", "Em Finanças, toque em **Guardar**. Para criar um objetivo novo: Finanças → **Mais** → **Nova meta**.", ["Abrir Finanças", "ir", "financeiro"]], ["Dá para importar o extrato do banco?", "importar extrato banco ofx csv arquivo", "Sim: Finanças → **Mais** → **Importar extrato do banco**.", ["Importar extrato", "importar"]], ["Como leio uma nota fiscal?", "nota fiscal cupom escanear camera ler foto", "Em Finanças, toque no ícone de **escanear**, no topo, e tire a foto da nota. O app lê a nota e preenche o lançamento.", ["Escanear nota", "escanearNota"]], ["Como marco a presença de hoje?", "presenca marcar trabalho ponto hoje falta", "No Início, em **Para resolver hoje**, arraste a presença para a direita. Ou toque no **+** → **Presença de hoje**.", ["Abrir a Agenda", "ir", "presenca"]], ["Como lanço uma folga ou férias?", "folga folgas ferias compensatoria banco horas descanso", "Toque no **+** → **Folga**, ou abra a Agenda e toque duas vezes no dia. As férias ficam na própria Agenda.", ["Abrir a Agenda", "ir", "presenca"]], ["Como crio um compromisso com lembrete?", "compromisso evento lembrete lembrar consulta reuniao marcar horario", "Toque no **+** → **Compromisso**. Escolha a data, a hora e quando lembrar. Com as notificações ligadas, o aviso chega no celular.", null], ["Os avisos não chegam. O que faço?", "notificacao notificacoes aviso avisos chegam alerta som lembrete", "Vá em Ajustes → **Notificações**, ligue e permita quando o celular perguntar. Confira também se o celular não bloqueou as notificações do app.", ["Abrir Ajustes", "ir", "ajustes"]], ["Como crio ou edito um hábito?", "habito habitos criar editar rotina excluir apagar mudar", "Na aba **Hábitos**, o **+** preto cria um hábito. Para editar ou excluir, toque em **Editar** ao lado de “Rotina de hoje”, toque no hábito e depois em **Pronto**.", ["Abrir Hábitos", "ir", "habitos"]], ["Como registro meu humor ou escrevo no diário?", "humor diario sentimento carinha escrever dia", "No Início, toque numa carinha do cartão **Seu dia**. Para escrever, toque em “escrever no diário”.", ["Abrir o Diário", "ir", "diario"]], ["Como adiciono um livro com capa?", "livro livros leitura capa estante ler pagina", "Em Leitura, toque no **+**, escreva o nome e use a busca: o app traz capa, autor e páginas. Em “Lendo agora”, **Atualizar página** guarda onde você parou.", ["Abrir Leitura", "ir", "leitura"]], ["Como adiciono um filme ou série?", "filme filmes serie series assistir poster episodio", "Em Filmes, toque no **+**, escreva o nome e use **Procurar pelo nome**. Nas séries que você está vendo, o **+1** avança o episódio.", ["Abrir Filmes", "ir", "filmes"]], ["Como lanço uma nota e vejo quanto preciso tirar?", "nota notas prova media estudos faculdade materia passar boletim", "Em Estudos, abra a matéria e toque no quadrado da avaliação para lançar a nota. O app calcula a média com os pesos e diz quanto falta tirar para passar.", ["Abrir Estudos", "ir", "estudos"]], ["Como cadastro um remédio?", "remedio remedios farmacia medicamento tomar validade", "Em **Farmácia** (menu Mais), toque no **+** e preencha o remédio, a dose e a validade.", ["Abrir Farmácia", "ir", "farmacia"]], ["Como registro um treino?", "treino treinos academia exercicio serie musculacao", "Em **Treinos** (menu Mais), registre as séries de hoje. **Repetir o treino** copia o último treino inteiro num toque.", ["Abrir Treinos", "ir", "treinos"]], ["Como jogo com um amigo?", "jogo jogos jogar amigo online xadrez damas velha partida placar", "Em Jogos, toque em **Jogar com alguém** e escolha a pessoa. O convite vai pela conversa e a vez passa sozinha. O 🏆 no canto mostra o placar com cada amigo.", ["Abrir Jogos", "ir", "jogos"]], ["Como começo uma conversa com alguém?", "conversa conversas mensagem chat conversar codigo pessoa adicionar", "Em Conversas, toque em **Nova conversa** e procure pelo nome, ou use o código ou o QR da pessoa.", ["Abrir Conversas", "ir", "conversas"]], ["Como mando um filme, livro ou lugar para alguém?", "compartilhar enviar mandar recomendar link indicar", "Abra a ficha do item e toque em **Compartilhar**. Vai um link, e quem recebe pode salvar no app dele.", null], ["Não aparece o que fiz no outro aparelho", "sincronizar sincronia outro aparelho computador celular sumiu aparece dados", "Confira se os dois estão na **mesma conta Google** e toque em **Sincronizar agora** (Ajustes → Sua conta). Sem internet, o app guarda tudo e envia quando a conexão voltar.", ["Sincronizar agora", "sincronizarAgora"]], ["O app funciona sem internet?", "internet offline conexao aviao funciona rede", "Sim. Ele abre com os dados da última sincronização e guarda o que você fizer; uma faixa laranja mostra o que espera a internet. Só na primeira vez em cada aparelho precisa de conexão.", null], ["Como instalo o app no celular?", "instalar baixar icone tela inicial", "Abra o app no **Chrome** e toque em **⋮ → Instalar app** (ou Ajustes → **Instalar app**). O ícone vai para a tela inicial.", ["Instalar app", "instalarApp"]], ["Como atualizo o app?", "atualizar atualizacao versao nova novidade", "Ele se atualiza sozinho. Para conferir na hora: Ajustes → **Atualizar**. Se nada mudar, feche o app por completo e abra de novo.", null], ["Como mudo o tema, a cor ou o tamanho da letra?", "tema cor escuro claro fonte letra tamanho aparencia logo", "Ajustes → **Aparência**: tema, cor, fonte, logo e tamanho do texto.", ["Abrir Aparência", "editarCfg", "", "aparencia"]], ["Como bloqueio o app com a digital?", "digital bloquear bloqueio senha rosto biometria trava", "Ajustes → Sua conta → **Bloquear com digital**. O app pede a digital ou o rosto ao abrir.", null], ["Como faço backup dos meus dados?", "backup copia exportar baixar dados salvar", "Ajustes → Sua conta → **Baixar cópia** baixa um arquivo com tudo. Com a conta Google, seus dados já ficam salvos na nuvem.", ["Baixar cópia", "baixarCopia"]], ["Usei sem conta. Como não perco nada?", "sem conta convidado anonimo criar perder", "Ajustes → Sua conta → **Criar conta com Google**. Tudo o que você salvou vai junto para a conta.", null], ["Como saio ou troco de conta?", "sair trocar conta outra entrar login", "Ajustes → Sua conta → **Sair**. Seus dados continuam na nuvem: é só entrar de novo com a mesma conta Google.", null], ["Como excluo minha conta?", "excluir apagar deletar conta remover cancelar", "Ajustes → Sua conta → **Excluir minha conta**. Apaga seus dados e o login para sempre; se quiser, baixe uma cópia antes.", ["Excluir minha conta", "abrirExcluir"]], ["Alguém vê os meus dados?", "privacidade dados ver seguranca seguro dono adm", "Não. Só a sua conta lê os seus dados. O Adm vê apenas números de uso (por exemplo, qual tela é mais aberta), nunca o conteúdo.", null], ["Como convido alguém para usar o app?", "convidar indicar amigo app link chamar", "Ajustes → Atualizações → **Convidar alguém**. A pessoa entra com a própria conta e vê só os dados dela.", ["Convidar", "convidar"]]];
 const FAQ_PARA = new Set('a o as os um uma de do da dos das no na nos nas em e eu meu minha meus minhas como que qual quais para pra pro por com sem se ou da dar faco fazer faz consigo consegue posso pode tem ter ta esta isso esse essa onde quando porque nao sim app aplicativo ai la ja so mais muito vou queria quero gostaria preciso'.split(' '));
 const faqRaiz = w => { w = w.replace(/(oes|aes|ais|eis|ns|s)$/, m => m === 'oes' || m === 'aes' ? 'ao' : m === 'ais' ? 'al' : m === 'eis' ? 'el' : m === 'ns' ? 'm' : ''); return w.length > 5 ? w.slice(0, 5) : w; };
 const faqPalavras = t => semAcento(String(t || '').toLowerCase()).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !FAQ_PARA.has(w)).map(faqRaiz);
@@ -9954,7 +10067,7 @@ const MANUAL = [["Privacidade", "Seus dados são seus. Veja o que acontece com e
 const TELAS = {
   inicio: telaInicio, presenca: telaPresenca, financeiro: telaFinanceiro, faculdade: telaFaculdade,
   cursos: telaCursos, leitura: telaLeitura, filmes: telaFilmes, diario: telaDiario, treinos: telaTreinos, lugares: telaLugares, notas: telaNotas, conversas: telaConversas, jogos: telaJogos, foco: telaFoco, farmacia: telaFarmacia, datas: telaDatas,
-  conquistas: telaConquistas, mais: telaMais, ajustes: telaAjustes, manual: telaManual, habitos: telaHabitos, estudos: telaEstudos, metas: telaMetas,
+  conquistas: telaConquistas, jardim: telaJardim, mais: telaMais, ajustes: telaAjustes, manual: telaManual, habitos: telaHabitos, estudos: telaEstudos, metas: telaMetas,
 };
 // ---------- Menu do computador: grupos que abrem e fecham, contadores e modo recolhido ----------
 const NAV_TOPO = [['inicio', 'home', 'Início'], ['presenca', 'calendar', 'Agenda'], ['financeiro', 'wallet', 'Finanças'], ['habitos', 'habits', 'Hábitos']];
@@ -10095,7 +10208,7 @@ function proximaGrande() {
   gAtiva = true;
   const [tipo, d] = it, g = GRANDES[tipo](d), el = document.createElement('div');
   el.className = 'gx ' + (g.cls || 'gx-claro') + ' gxt-' + tipo; el.innerHTML = g.html;
-  document.body.appendChild(el); vibrar && vibrar();
+  document.body.appendChild(el); vibrar && vibrar(); try { gx3D(el, tipo, d); } catch (e) {}
   let fechou = false;
   const fechar = () => { if (fechou) return; fechou = true; el.classList.add('sai'); setTimeout(() => { el.remove(); proximaGrande(); }, 480); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { const f = g.acoes && g.acoes[b.dataset.g]; if (f) f(); fechar(); } else if (!g.html.includes('data-g=')) fechar(); });
@@ -10125,6 +10238,8 @@ const GRANDES = {
     depois: el => gContar(el, '.gx-val', num(d.Preco)) }),
   sequencia: d => ({ cls: 'gx-quente', html: `<div class="gx-c"><div class="gx-num"><div class="gx-sol-r"></div><b>0</b></div>${gTexto(d.n + ' dias seguidos!', esc(d.nome) + ' todos os dias', [d.n >= 100 ? 'Lendário' : d.n >= 30 ? 'Hábito de ferro' : 'Pegando o ritmo'])}</div>`,
     depois: el => gContar(el, '.gx-num b', d.n, 500, 1200, v => String(Math.round(v))) }),
+  flor: d => ({ cls: 'gx-claro', brilho: 1300, dura: 7000, html: `<div class="gx-c"><div class="gx-flor">${svgPlanta(5, false, false, d.e)}</div><div class="gx-rot">FLORESCEU</div>${gTexto(esc(d.e) + ' ' + JARDIM_ESP[d.e].e, 'Ela agora fica no seu jardim para sempre', [], 'Ver jardim', 'Fechar')}</div>`,
+    acoes: { ok: () => ACOES.ir({ v: 'jardim' }) } }),
   conquista: c => ({ cls: 'gx-escuro', brilho: 1500, html: `${'<i class="gx-luz"></i>'.repeat(14)}<div class="gx-c"><div class="gx-medalha"><i>${ic('trophy')}</i></div><div class="gx-rot">NOVA CONQUISTA</div>${gTexto(esc(c.nome), esc(c.desc || ''), [], 'Ver conquistas', 'Fechar')}</div>`,
     acoes: { ok: () => ACOES.ir({ v: 'conquistas' }) } }),
   livro: l => ({ html: `<div class="gx-c"><div class="gx-livro"><div class="gx-capa" style="--cor:${esc(l.Cor || '#8d5fcf')}">${l.Capa ? `<img src="${esc(l.Capa)}" alt="">` : `<span>${esc(l.Titulo)}</span>`}</div><div class="gx-pags"></div></div>
@@ -10266,6 +10381,7 @@ function estiloSolto() {
 let revelador = null;
 const CASCATA = '.faixa > div, .nums4 > div, .kpi, .chips .chip, .abas button, .row, .cfg, .appi, .lugar, .med, .conq, .tr-grade i, .hum, .pill, .ext, .ext-dia, .cat-r, .lg > div, .partes span, .rot .it, .rg, .faces button, .ops-ag button, .tk, .anoGrid > *, .evg, .mfin, .io2 span, .wk .h, .tr-ex, .tr-serie, .conqs > *, .est-atalhos button, .est-sem, .est-disc, .est-av, .card.solto > *, .fm-it, .est-curso, .bol-l, .cc-it, .cc-l';
 function depoisDeDesenhar() {
+  try { jardimMontar(); pintar3D($('main')); } catch (e) {}
   // bolinha que desliza até a aba ativa
   const bn = $('bnav'), on = bn && bn.querySelector('button.on');
   if (on && bn.offsetParent) { bn.style.setProperty('--x', (on.offsetLeft + on.offsetWidth / 2) + 'px'); bn.classList.add('com-ind'); }
@@ -10456,7 +10572,8 @@ const ACOES = {
     const marcando = !T('HabitosLog').some(l => l.ID === id); if (marcando) som('ok');
     if (!marcando) excluirItem('HabitosLog', id, '');
     else salvarItem('HabitosLog', { ID: id, Data: d, HabitoID: h }, '');
-    if (marcando) requestAnimationFrame(() => document.querySelectorAll(`[data-a="hab"][data-h="${h}"][data-d="${d}"]`).forEach(el => el.classList.add('pop')));
+    if (marcando) requestAnimationFrame(() => document.querySelectorAll(`[data-a="hab"][data-h="${h}"][data-d="${d}"]`).forEach((el, i) => { el.classList.add('pop'); }));
+    else moedasGanhas.k = '';
   },
   habMais: ({ d, h }) => { vibrar(); const x = habPorId(h), v = qtdDe(d, h) + passoDe(x); gravarQtd(d, h, v); if (v >= metaDia(x) && v - passoDe(x) < metaDia(x)) toast(`${x.Icone || '✓'} ${x.Nome}: meta do dia batida!`); },
   qtdPasso: ({ n }) => { vibrar(); E.qtd.v = Math.max(0, Math.round((E.qtd.v + +n * passoDe(habPorId(E.qtd.hid))) * 100) / 100); E.qtd.pintar(); },
@@ -14922,7 +15039,7 @@ const meuUid = () => { try { return PonteFB.uid(); } catch (e) { return ''; } };
 const meuCodigo = () => (meuUid().replace(/[^a-z0-9]/gi, '').slice(0, 6) || '').toUpperCase();
 const CORES_AV = ['#db2777', '#0891b2', '#7c3aed', '#16a34a', '#ea580c', '#475569', '#ca8a04', '#dc2626'];
 const corAv = s => CORES_AV[[...String(s || 'x')].reduce((a, c) => a + c.charCodeAt(0), 0) % CORES_AV.length];
-const avatarChat = (nome, foto, id, cls = '') => foto ? `<span class="av3 ${cls}" style="background-image:url('${esc(foto)}')"></span>` : `<span class="av3 ${cls}" style="background:${corAv(id || nome)}">${esc((nome || '?').trim()[0].toUpperCase())}</span>`;
+const avatarChat = (nome, foto, id, cls = '') => (cls = cls + (/mold-/.test(cls) ? '' : (m => m ? ' mold-' + m : '')(moldDe(id))), foto) ? `<span class="av3 ${cls}" style="background-image:url('${esc(foto)}')"></span>` : `<span class="av3 ${cls}" style="background:${corAv(id || nome)}">${esc((nome || '?').trim()[0].toUpperCase())}</span>`;
 const NOME_ADM = 'Adm · Meu Dia';
 function infoChat(c) {
   const eu = meuUid(); if (c.grupo) return { nome: c.nome || 'Grupo', foto: '', id: c.id };
@@ -14937,7 +15054,7 @@ function perfilPublico() {
   const nome = String(cfg('Nome', '')).trim() || meuNome() || 'Eu', ws = semAcento(nome).toLowerCase().split(/\s+/).filter(Boolean), pre = new Set();
   ws.forEach(w => { for (let i = 2; i <= Math.min(w.length, 15); i++) pre.add(w.slice(0, i)); });
   const vis = cfg('ChatVisivel', 'sim') !== 'não';
-  return { nome: meuNome() || 'Eu', nomeCompleto: nome, foto: E.fotoMini || '', codigo: meuCodigo(), visivel: vis, prefixos: vis ? [...pre].slice(0, 60) : [], em: Date.now() };
+  return { nome: meuNome() || 'Eu', nomeCompleto: nome, foto: E.fotoMini || '', codigo: meuCodigo(), mold: cfg('Moldura', ''), visivel: vis, prefixos: vis ? [...pre].slice(0, 60) : [], em: Date.now() };
 }
 function fotoMini() { const f = String(cfg('FotoPerfil', '')); if (!f) return Promise.resolve('');
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), k = Math.min(im.width, im.height);
@@ -14946,7 +15063,7 @@ async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E
   for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch (e) {} }
   if (falta.length && E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); } }
 /** Manda o perfil (nome e foto pequena) quando a foto ou o nome mudam, e de vez em quando para garantir. */
-async function sincronizarPerfil() { const eu = meuUid(); if (!eu || !FB || !FB.salvarPerfil || convidado()) return; const f = String(cfg('FotoPerfil', '')), marca = f.length + ':' + f.slice(-40) + ':' + cfg('Nome', '') + ':' + cfg('ChatVisivel', 'sim');
+async function sincronizarPerfil() { const eu = meuUid(); if (!eu || !FB || !FB.salvarPerfil || convidado()) return; const f = String(cfg('FotoPerfil', '')), marca = f.length + ':' + f.slice(-40) + ':' + cfg('Nome', '') + ':' + cfg('ChatVisivel', 'sim') + ':' + cfg('Moldura', '');
   if (sincronizarPerfil.ocupado || (sincronizarPerfil.marca === marca && Date.now() - (sincronizarPerfil.em || 0) < 6 * 3600e3)) return; sincronizarPerfil.ocupado = true;
   try { E.fotoMini = await fotoMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch (e) {} sincronizarPerfil.ocupado = false; }
 async function ligarConversas() {
@@ -16160,6 +16277,205 @@ function proxAssin(r, feitos) {
   if (!d || d < hoje || feitos.has('fixo:' + r.ID + ':' + ym)) { const prox = somaMes(ym, 1); d = fixoValeEm(r, prox) ? dataDoFixo(r, prox) : ''; }
   return d ? { d, n: Math.round((new Date(d + 'T12:00') - new Date(hoje + 'T12:00')) / 864e5) } : null;
 }
+
+/* ===== Moedas e loja ===== */
+const LOJA = {
+  animais: [['borboletas', '', 'Borboletas', 80], ['abelhas', '', 'Abelhas', 80], ['passaros', '', 'Passarinhos', 100], ['coelho', '', 'Coelho', 120], ['sapo', '', 'Sapo', 120], ['galinha', '', 'Galinha e pintinhos', 140], ['caranguejo', '', 'Caranguejo', 140],
+    ['peixes', '', 'Peixes koi', 150], ['tartaruga', '', 'Tartaruga', 150], ['esquilo', '', 'Esquilo', 160], ['gato', '', 'Gato', 180], ['ovelha', '', 'Ovelha', 180], ['cachorro', '', 'Cachorro', 200], ['pinguim', '', 'Pinguim', 220], ['raposa', '', 'Raposa', 240], ['coruja', '', 'Coruja', 260]],
+  jardim: [['cogumelos', '', 'Cogumelos', 40], ['pedras', '', 'Pedras', 80], ['catavento', '', 'Cata-vento', 90], ['cerca', '', 'Cerquinha', 100], ['banco', '', 'Banco', 120], ['espantalho', '', 'Espantalho', 140], ['passarinho', '', 'Casinha de passarinho', 150],
+    ['colmeia', '', 'Colmeia', 160], ['luzes', '', 'Varal de luzes', 180], ['poste', '', 'Poste', 120], ['lanterna', '', 'Lanterna de pedra', 220], ['fogueira', '', 'Fogueira', 240], ['lago', '', 'Laguinho com pato', 250], ['balanco', '', 'Balanço', 280],
+    ['fonte', '', 'Fonte', 300], ['pergola', '', 'Pérgola florida', 320], ['moinho', '', 'Moinho', 400]],
+  temas: [['Matcha', 200], ['Sakura', 200], ['Lavanda', 200], ['Dourado', 350], ['Aurora', 350]],
+  molduras: [['folhas', '', 'Folhas', 120], ['ouro', '', 'Ouro', 150], ['neon', '', 'Neon', 200], ['fogo', '', 'Fogo', 220], ['arcoiris', '', 'Arco-íris', 260]],
+};
+/* Ambientes: o Campo é o começo; alguns chegam com conquistas, outros são especiais (alguns só aparecem na época certa) */
+const AMBIENTES = [
+  { id: 'campo', n: 'Campo' },
+  { id: 'praia', n: 'Praia', meta: ['hab', 10, 'Marque 10 hábitos'] },
+  { id: 'outono', n: 'Outono', meta: ['flores', 1, 'Faça a primeira planta florir'] },
+  { id: 'deserto', n: 'Deserto', meta: ['hab', 50, 'Marque 50 hábitos'] },
+  { id: 'zen', n: 'Jardim japonês', meta: ['flores', 5, 'Tenha 5 plantas floridas'] },
+  { id: 'inverno', n: 'Inverno', meta: ['hab', 150, 'Marque 150 hábitos'] },
+  { id: 'floresta', n: 'Floresta encantada', p: 600 },
+  { id: 'bruxas', n: 'Dia das Bruxas', p: 450, epoca: 'bruxas', quando: 'de 15/10 a 5/11' },
+  { id: 'natal', n: 'Natal', p: 450, epoca: 'natal', quando: 'de 1/12 a 6/1' },
+  { id: 'pascoa', n: 'Páscoa', p: 450, epoca: 'pascoa', quando: 'nas semanas da Páscoa' },
+];
+const ambDe = id => AMBIENTES.find(a => a.id === id) || AMBIENTES[0];
+const ambNaEpoca = k => { const h = hojeIso(), md = h.slice(5); if (k === 'bruxas') return md >= '10-15' && md <= '11-05'; if (k === 'natal') return md >= '12-01' || md <= '01-06'; if (k === 'pascoa') { const d = difDias(pascoaDe(+h.slice(0, 4)), h); return d >= -21 && d <= 7; } return true; };
+const ambMeta = a => { const g = moedasGanhas(), v = num(g[a.meta[0]]); return { v: Math.min(v, a.meta[1]), alvo: a.meta[1], ok: v >= a.meta[1] }; };
+const ambTem = id => { const a = ambDe(id); if (!a.p && !a.meta) return true; if (a.meta) return ambMeta(a).ok; return lojaDados().t.includes('amb:' + id); };
+const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas'], ['molduras', 'Molduras']];
+const MOEDA_REGRAS = [['Cada hábito marcado', 5], ['Cada planta que floresce', 30], ['Cada conquista desbloqueada', 50], ['Cada vitória nos jogos', 3]];
+const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch (e) { return { t: [], g: 0 }; } };
+const lojaTem = id => id.startsWith('amb:') ? ambTem(id.slice(4)) : lojaDados().t.includes(id);
+function moedasGanhas() {
+  const k = T('HabitosLog').length + ':' + cfg('JardimColecao', '').length + ':' + JSON.stringify(jgRec()).length;
+  if (moedasGanhas.k === k && Date.now() - moedasGanhas.em < 60e3) return moedasGanhas.v;
+  const hab = T('HabitosLog').filter(feitoLog).length, flores = jardimColecao().length;
+  let conq = 0; try { conq = conquistas().filter(c => c.atual >= c.alvo).length; } catch (e) {}
+  const vit = Object.values(jgRec()).reduce((a, r) => a + (r && typeof r === 'object' ? num(r.v) : 0), 0);
+  const v = { hab, flores, conq, vit, total: hab * 5 + flores * 30 + conq * 50 + vit * 3 };
+  moedasGanhas.k = k; moedasGanhas.em = Date.now(); moedasGanhas.v = v; return v;
+}
+const MOEDA = '<i class="moeda" aria-hidden="true"></i>';
+const moedas = () => Math.max(0, moedasGanhas().total - num(lojaDados().g));
+const chipMoedas = () => `<button class="moe-chip" data-a="loja" aria-label="Moedas e loja">${MOEDA}${moedas().toLocaleString('pt-BR')}</button>`;
+function lojaComprar(id, preco) {
+  const d = lojaDados(); if (d.t.includes(id)) return true; if (moedas() < preco) { toast(`Faltam ${preco - moedas()} moedas`, true); return false; }
+  d.t.push(id); d.g = num(d.g) + preco; salvarConfig({ Loja: JSON.stringify(d) }, ''); som('festa'); vibrar([20, 30, 20]); return true;
+}
+/* ----- 3D: carregado só quando precisa (three.min.js + jardim3d.js ficam guardados no aparelho) ----- */
+let _tem3D = null;
+const tem3D = () => { if (_tem3D === null) { try { const c = document.createElement('canvas'); _tem3D = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { _tem3D = false; } } return _tem3D; };
+let _p3D = null;
+function carregar3D() {
+  if (window.Lote3D) return Promise.resolve(); if (_p3D) return _p3D;
+  const sc = src => new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+  _p3D = (window.THREE ? Promise.resolve() : sc('three.min.js?v=160')).then(() => sc('jardim3d.js?v=' + APP_VERSAO)).catch(e => { _p3D = null; throw e; }); return _p3D;
+}
+const M3D = {};
+const img3d = k => `<span class="m3d ${M3D[k] ? 'pronto' : ''}"><img data-m3d="${esc(k)}" class="${M3D[k] ? 'ok' : ''}" ${M3D[k] ? `src="${M3D[k]}"` : ''} alt=""></span>`;
+function pintar3D(raiz) {
+  const els = [...(raiz || document).querySelectorAll('img[data-m3d]:not(.ok)')]; if (!els.length || !tem3D()) return;
+  carregar3D().then(() => { let i = 0; const passo = () => { const t0 = performance.now();
+    while (i < els.length && performance.now() - t0 < 28) { const el = els[i++]; if (!el.isConnected) continue; const k = el.dataset.m3d; try { if (!M3D[k]) M3D[k] = Lote3D.miniatura(k, 220, 176); el.src = M3D[k]; el.classList.add('ok'); el.parentNode.classList.add('pronto'); } catch (e) {} }
+    if (i < els.length) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }).catch(() => {});
+}
+const LJ_OK = '<svg class="lj-ok" viewBox="0 0 24 24" aria-label="Desbloqueado"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function telaLoja(aba) {
+  if (aba && aba !== E.lojaAba) E.ljConf = ''; E.lojaAba = aba || E.lojaAba || 'ambientes'; const a = E.lojaAba, saldo = moedas(), g = moedasGanhas(), mold = cfg('Moldura', '');
+  const item = (id, nome, preco, extra, aviso, travado) => { const tem = lojaTem(id), pode = saldo >= preco, conf = !tem && E.ljConf === id;
+    const usando = id === 'mold:' + mold || id === 'tema:' + cfg('TemaPronto', '');
+    return `<button class="lj-it ${tem ? 'tem' : ''} ${conf ? 'conf' : ''} ${!tem && (!pode || travado) ? 'falta' : ''}" data-a="lojaItem" data-v="${esc(id)}" data-p="${preco}">${extra}<b>${esc(nome)}</b>
+      <small>${conf ? 'Toque de novo para comprar' : tem ? (usando ? 'Usando' : /^(jd|ani|sem|amb):/.test(id) ? LJ_OK : 'Tocar para usar') : aviso || `${MOEDA} ${preco}`}</small></button>`; };
+  const nota = t => `<p class="lj-dica">${t}</p>`;
+  let corpo = '';
+  if (a === 'ambientes') { const esp = AMBIENTES.filter(x => x.p), cq = AMBIENTES.filter(x => x.meta);
+    corpo = nota('Cada ambiente vira uma nova ilha no seu jardim, ligada às outras por um caminho.') + `<div class="lj-gt">Especiais</div><div class="lj-g lj-g2">${esp.map(x => { const fora = x.epoca && !ambNaEpoca(x.epoca) && !ambTem(x.id);
+      return item('amb:' + x.id, x.n, x.p, img3d('amb:' + x.id), fora ? `Disponível ${x.quando}` : '', fora); }).join('')}</div>
+      <div class="lj-gt">Com conquistas</div><div class="lj-g lj-g2">${cq.map(x => { const m = ambMeta(x); return `<div class="lj-it ${m.ok ? 'tem' : 'falta'}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b><small>${m.ok ? LJ_OK : `${x.meta[2]} · ${m.v} de ${m.alvo}`}</small></div>`; }).join('')}</div>`; }
+  if (a === 'animais') corpo = nota('Eles andam, pulam e voam pela ilha. Toque neles lá dentro.') + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id))).join('')}</div>`;
+  if (a === 'jardim') corpo = nota('Depois de comprar, você escolhe o lugar e gira do jeito que quiser.') + `<div class="lj-g">${LOJA.jardim.map(([id, , n, p]) => item('jd:' + id, n, p, img3d('jd:' + id))).join('')}</div>`;
+  if (a === 'sementes') corpo = nota('Sementes raras para plantar. Depois de comprar, aparecem na hora de escolher a semente.') + Object.entries(Object.keys(JARDIM_ESP).filter(e => JARDIM_ESP[e].p).reduce((m, e) => ((m[JARDIM_ESP[e].g] = m[JARDIM_ESP[e].g] || []).push(e), m), {}))
+    .map(([gr, es]) => `<div class="lj-gt">${esc(gr)}</div><div class="lj-g">${es.map(e => item('sem:' + e, e, JARDIM_ESP[e].p, img3d('sem:' + e))).join('')}</div>`).join('');
+  if (a === 'temas') corpo = nota('Temas que só existem na loja. Depois de comprar, ficam também em Ajustes, Aparência.') + `<div class="lj-g">${LOJA.temas.map(([n, p]) => { const t = TEMAS_PRONTOS[n];
+    return item('tema:' + n, n, p, `<i class="tp-pv lj-tp" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>`); }).join('')}</div>`;
+  if (a === 'molduras') corpo = nota('Um contorno na sua foto. Seus amigos veem nas Conversas.') + `<div class="lj-g">${LOJA.molduras.map(([id, , n, p]) => item('mold:' + id, n, p, `<span class="lj-av">${avatarChat(meuNome() || 'Eu', E.fotoMini || '', meuUid() || 'eu', 'mold-' + id)}</span>`)).join('')}</div>
+    ${mold ? '<button class="lk lj-tira" data-a="lojaTiraMold">Ficar sem moldura</button>' : ''}`;
+  abrirVeu(`<div class="lj-top"><h2>Loja</h2><span class="lj-saldo">${MOEDA} <b>${saldo.toLocaleString('pt-BR')}</b></span></div><p class="lj-sub">Troque suas moedas por coisas para o seu jardim e o seu app.</p>
+    <details class="lj-como"><summary>Como ganhar moedas</summary>${MOEDA_REGRAS.map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}
+      <small>Até agora: ${g.hab} hábitos · ${g.flores} flores · ${g.conq} conquistas · ${g.vit} vitórias = ${g.total.toLocaleString('pt-BR')} moedas</small></details>
+    <div class="lj-abas">${LOJA_ABAS.map(([k, t]) => `<button class="${a === k ? 'on' : ''}" data-a="lojaAba" data-v="${k}">${t}</button>`).join('')}</div>
+    ${corpo}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'largo');
+  pintar3D($('veu')); const on = $('veu').querySelector('.lj-abas .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function lojaItem(id, preco) {
+  const tem = lojaTem(id);
+  if (!tem) { if (id.startsWith('amb:')) { const x = ambDe(id.slice(4)); if (x.epoca && !ambNaEpoca(x.epoca)) return toast(`${x.n}: disponível ${x.quando}`); }
+    if (moedas() < preco) return toast(`Faltam ${preco - moedas()} moedas`, true);
+    if (E.ljConf !== id) { E.ljConf = id; vibrar(8); return telaLoja(); } E.ljConf = ''; if (!lojaComprar(id, preco)) return; toast('Comprado'); }
+  if (id.startsWith('tema:')) { salvarConfig({ TemaPronto: id.slice(5) }, ''); try { aplicarCor(); } catch (e) {} toast('Tema aplicado'); }
+  if (id.startsWith('mold:')) { salvarConfig({ Moldura: id.slice(5) }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); if (tem) toast('Moldura trocada'); }
+  if (id.startsWith('amb:')) E.jdIlha = Math.max(0, jdIlhas().indexOf(id.slice(4)));
+  if (/^(jd|ani):/.test(id) && tem) { const off = jdOff(); if (off.includes(id)) { salvarConfig({ JardimOff: JSON.stringify(off.filter(x => x !== id)) }, ''); toast('Voltou para o jardim'); } }
+  setTimeout(() => { telaLoja(); if (E.tela === 'jardim') render(); }, 60);
+}
+Object.assign(ACOES, {
+  loja: () => telaLoja(), lojaAba: ({ v }) => telaLoja(v), lojaItem: ({ v, p }) => lojaItem(v, num(p)),
+  lojaTiraMold: () => { salvarConfig({ Moldura: '' }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); telaLoja(); },
+});
+const moldDe = id => id && id === meuUid() ? cfg('Moldura', '') : ((E.perfisChat || {})[id] || {}).mold || '';
+
+/* ===== Tela do jardim (3D): ilhas ligadas por caminho; cada coisa tem lugar e giro escolhidos pela pessoa ===== */
+const jdOff = () => { try { return JSON.parse(cfg('JardimOff', '') || '[]'); } catch (e) { return []; } };
+const jdMapa = () => { try { return JSON.parse(cfg('JardimMapa', '') || '{}'); } catch (e) { return {}; } };
+const jdNoite = () => E.jdNoite ?? (h => h >= 19 || h < 6)(new Date().getHours());
+const jdIlhas = () => AMBIENTES.filter(a => ambTem(a.id)).map(a => a.id);
+const JD_NOMES = () => Object.fromEntries([].concat(LOJA.animais, LOJA.jardim).map(([id, , n]) => [id, n]));
+function jdNomeK(k) { if (k === 'atual') { const p = jardimPlanta(); return p ? p.e : 'Planta'; } const [t, id] = k.split(':'); return t === 'pl' ? id : JD_NOMES()[id] || id; }
+function jdColocaveis() { const d = lojaDados(), j = jardimEstado(), out = [];
+  if (j && j.p && j.st < 5) out.push('atual');
+  d.t.filter(i => /^(jd|ani):/.test(i)).forEach(k => out.push(k));
+  jardimColecao().forEach((c, i) => { if (JARDIM_ESP[c.e]) out.push('pl:' + c.e + ':' + i); }); return out; }
+function jdOpcoes() {
+  const ilhas = jdIlhas(), mapa = jdMapa(), off = jdOff(), todos = jdColocaveis(), postos = new Set(), j = jardimEstado();
+  // a planta que floresceu fica no lugar onde estava o canteiro
+  if (!todos.includes('atual')) ilhas.forEach(b => (mapa[b] || []).forEach(e => { if (e[0] !== 'atual') return; const nova = todos.filter(k => k.startsWith('pl:')).pop(); if (nova && !Object.values(mapa).some(l => l.some(x => x[0] === nova))) e[0] = nova; }));
+  ilhas.forEach(b => (mapa[b] || []).forEach(e => postos.add(e[0])));
+  const cur = Math.max(0, Math.min(ilhas.length - 1, E.jdIlha || 0)), novos = todos.filter(k => !postos.has(k) && !off.includes(k));
+  return { atual: cur, noite: jdNoite(), planta: j && j.p ? { nome: j.p.s && j.st < 2 ? '' : j.p.e, st: j.st, sede: !!j.sede } : null,
+    ilhas: ilhas.map((b, i) => ({ bioma: b, mapa: (mapa[b] || []).filter(e => todos.includes(e[0]) && !off.includes(e[0])).map(([k, x, z, r]) => ({ k, x, z, r }))
+      .concat(novos.filter(k => k === 'atual' ? i === 0 : i === cur).map(k => ({ k }))) })) };
+}
+const jdChave = () => { const o = jdOpcoes(); return JSON.stringify([o.ilhas.map(i => i.bioma + ':' + i.mapa.map(e => e.k).sort().join(',')), o.planta]); };
+function jdSalvaIlha(i, lista) { const b = jdIlhas()[i]; if (!b) return; const m = jdMapa(); m[b] = lista.map(e => [e.k, e.x, e.z, e.r || 0]); salvarConfig({ JardimMapa: JSON.stringify(m) }, ''); if (JD3) JD3.chave = jdChave(); }
+let JD3 = null;
+function jdAtualizaNav(i) { const il = jdIlhas(), b = il[i] || 'campo', p = $('jdPalcoW'); if (!p) return; p.className = p.className.replace(/\bb-\w+/, 'b-' + b);
+  const n = $('jdNome'), c = $('jdNum'); if (n) n.textContent = ambDe(b).n; if (c) c.textContent = il.length > 1 ? `${i + 1} de ${il.length}` : '';
+  p.querySelectorAll('[data-a="jdIr"]').forEach(x => { x.disabled = x.dataset.v === '-1' ? i <= 0 : i >= il.length - 1; });
+  document.querySelectorAll('.jd-ambs [data-i]').forEach(x => x.classList.toggle('on', +x.dataset.i === i)); }
+function jardimMontar() {
+  const host = $('jdPalco'); if (!host) return;
+  if (!tem3D()) { host.classList.add('sem3d'); host.innerHTML = `<div class="jd-sem3d">${(() => { const j = jardimEstado(); return j && j.p ? svgPlanta(j.st, j.sede, false, j.p.e, j.p.s) : svgPlanta(0, false); })()}<small>Seu aparelho não mostra o jardim em 3D</small></div>`; return; }
+  if (!host.firstChild) host.innerHTML = '<i class="jd-carrega"></i>';
+  carregar3D().then(() => { const h = $('jdPalco'); if (!h) return; const chave = jdChave();
+    if (JD3 && JD3.chave === chave && JD3.api.ativo()) { if (JD3.canvas.parentNode !== h) h.replaceChildren(JD3.canvas); JD3.api.setNoite(jdNoite()); jdAtualizaNav(JD3.api.ilha()); return; }
+    if (JD3) JD3.api.parar(); const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.replaceChildren(cv); E.jdEdit = false; $('jdPalcoW') && $('jdPalcoW').classList.remove('editando');
+    const op = jdOpcoes(), cresceu = !!E.jdCresceu; E.jdCresceu = 0;
+    JD3 = { chave, canvas: cv, api: Lote3D.criarMundo(cv, Object.assign(op, { cresceu,
+      onToque: n => { vibrar(8); const nm = JD_NOMES()[n]; if (nm) toast(nm); else if (JARDIM_ESP[n]) toast(n); },
+      onMapa: (i, lista) => jdSalvaIlha(i, lista),
+      onIlha: i => { E.jdIlha = i; jdAtualizaNav(i); },
+      onSel: k => { const p = $('jdPalcoW'); if (!p) return; p.classList.toggle('com-sel', !!k); const d = $('jdEdDica'); if (d) d.textContent = k ? `${jdNomeK(k)}: arraste para mover` : 'Toque em algo para escolher'; } })) };
+    JD3.chave = jdChave(); jdAtualizaNav(op.atual);
+  }).catch(() => { const h = $('jdPalco'); if (h) h.innerHTML = '<div class="jd-sem3d"><small>Não deu para abrir o jardim agora. Confira a internet.</small></div>'; });
+}
+function telaJardim() {
+  const j = jardimEstado(), il = jdIlhas(), cur = Math.max(0, Math.min(il.length - 1, E.jdIlha || 0)), amb = il[cur] || 'campo', noite = jdNoite(), ed = !!E.jdEdit, off = jdOff().filter(k => jdColocaveis().includes(k));
+  let info = '';
+  if (!j) info = `<div class="card jd-card"><b>Seu jardim começa com um hábito</b><p class="nota">Crie um hábito e cada dia que você marcar faz sua planta crescer.</p><button class="btnp" data-a="ir" data-v="habitos">Ir para Hábitos</button></div>`;
+  else if (j.vazio) info = `<div class="card jd-card"><b>Plante sua primeira semente</b><p class="nota">Ela cresce com os seus hábitos e, quando florir, fica no jardim para sempre.</p><button class="btnp" data-a="jardimSementes">Escolher semente</button></div>`;
+  else { const esp = j.p.s && j.st < 2 ? '' : j.p.e, pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
+    info = `<div class="card jd-card jd-atual"><div class="jd-pv">${img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0))}</div><div class="jd-inf"><small>Plantando agora</small><b>${esc(jardimNome(j.p, j.st))}</b>
+      <span class="${j.sede ? 'sede' : ''}">${j.sede ? 'Com sede: marque um hábito hoje' : jardimEtapa(j.p, j.st)}</span><div class="jd-bar"><i style="width:${pct}%"></i></div>
+      <small class="nota">${j.st === 5 ? 'Floresceu e foi para a sua coleção' : `${j.n} de ${j.prox} dias com hábito para a próxima etapa`}</small>
+      <button class="btns" data-a="jardimSementes">${j.st === 5 ? 'Plantar outra' : 'Trocar semente'}</button></div></div>`; }
+  const ambs = AMBIENTES.map(x => { const tem = ambTem(x.id), i = il.indexOf(x.id), m = x.meta ? ambMeta(x) : null, fora = x.epoca && !ambNaEpoca(x.epoca);
+    const sub = tem ? '' : m ? `${m.v} de ${m.alvo}` : fora ? `Só ${x.quando}` : `${MOEDA} ${x.p}`;
+    return `<button class="${tem ? '' : 'bloq'} ${i === cur ? 'on' : ''}" ${tem ? `data-a="jdVaiIlha" data-i="${i}"` : `data-a="lojaAba" data-v="ambientes"`}>${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${tem ? '' : `<small>${m ? ic('lock') + ' ' : ''}${sub}</small>`}${m && !tem ? `<em>${esc(x.meta[2])}</em>` : ''}</button>`; }).join('');
+  const cont = {}; jardimColecao().forEach(c => { if (JARDIM_ESP[c.e]) cont[c.e] = (cont[c.e] || 0) + 1; });
+  const guardados = ed ? `<div class="card jd-guard"><div class="tsec"><b>Guardados</b><small>Toque para colocar nesta ilha</small></div>${off.length ? `<div class="jd-col3">${off.map(k => `<button data-a="jdPor" data-v="${esc(k)}">${img3d(k.startsWith('pl:') ? 'sem:' + k.split(':')[1] : k === 'atual' ? 'sem:' + (jardimPlanta() || {}).e : k)}<small>${esc(jdNomeK(k))}</small></button>`).join('')}</div>` : '<p class="nota">Nada guardado. Escolha algo no jardim e toque em Guardar para tirar dele.</p>'}</div>` : '';
+  return `${cabeca('Jardim', 'Cresce com os seus hábitos', chipMoedas())}
+  <div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
+    <div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
+    <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(ambDe(amb).n)}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
+    <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
+    <small class="jd-dica">Arraste para girar · toque nos bichinhos</small></div>
+  ${guardados}${ed ? '' : info}
+  <div class="tsec"><b>Ambientes</b><button class="lk" data-a="lojaAba" data-v="ambientes">Loja</button></div>
+  <div class="jd-ambs">${ambs}</div>
+  ${Object.keys(cont).length ? `<div class="tsec"><b>Coleção</b><small>${plural(jardimColecao().length, 'planta', 'plantas')}</small></div><div class="jd-col3">${Object.entries(cont).map(([e, n]) => `<div>${img3d('sem:' + e)}<small>${esc(e)}</small>${n > 1 ? `<em>${n} vezes</em>` : ''}</div>`).join('')}</div>` : ''}`;
+}
+Object.assign(ACOES, {
+  jdNoite: () => { E.jdNoite = !jdNoite(); render(); },
+  jdIr: ({ v }) => { if (JD3 && JD3.api.ativo()) JD3.api.irIlha(JD3.api.ilha() + num(v)); },
+  jdVaiIlha: ({ i }) => { scrollTo({ top: 0, behavior: 'smooth' }); if (JD3 && JD3.api.ativo()) JD3.api.irIlha(num(i)); else { E.jdIlha = num(i); render(); } },
+  jdEditar: () => { E.jdEdit = !E.jdEdit; if (JD3 && JD3.api.ativo()) JD3.api.editar(E.jdEdit); if (!E.jdEdit) toast('Jardim arrumado'); render(); if (E.jdEdit) scrollTo({ top: 0, behavior: 'smooth' }); },
+  jdGirar: () => { if (JD3) JD3.api.girarSel(45); vibrar(6); },
+  jdGuardar: () => { if (!JD3) return; const k = JD3.api.guardarSel(); if (!k) return toast('Toque em algo no jardim primeiro'); const off = jdOff(); if (!off.includes(k)) off.push(k); salvarConfig({ JardimOff: JSON.stringify(off) }, ''); JD3.chave = jdChave(); vibrar(10); render(); },
+  jdPor: ({ v }) => { if (!JD3) return; salvarConfig({ JardimOff: JSON.stringify(jdOff().filter(x => x !== v)) }, ''); JD3.api.adicionar(v); JD3.chave = jdChave(); vibrar(10); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
+  jdFoto: () => { if (!JD3 || !JD3.api.ativo()) return; try { const a = document.createElement('a'); a.href = JD3.api.foto(); a.download = 'meu-jardim.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Foto do jardim salva'); } catch (e) { toast('Não deu para salvar a foto', true); } },
+  jardimAbre: () => ACOES.ir({ v: 'jardim' }),
+});
+/* ----- flor que floresceu aparece em 3D (se o aparelho mostra 3D; senão fica o desenho) ----- */
+const GX3D = { flor: ['.gx-flor', d => 'planta:' + d.e] };
+function gx3D(el, tipo, d) {
+  const m = GX3D[tipo]; if (!m || !window.Lote3D || semMovimento()) return; const alvo = el.querySelector(m[0]); if (!alvo) return;
+  const cv = document.createElement('canvas'); cv.className = 'gx-3d gx3-' + tipo; alvo.replaceWith(cv); el.classList.add('com3d');
+  try { Lote3D.objeto(cv, typeof m[1] === 'function' ? m[1](d) : m[1]); } catch (e) { cv.remove(); }
+}
+setTimeout(() => { try { if (tem3D() && navigator.onLine !== false && !semMovimento()) carregar3D().catch(() => {}); } catch (e) {} }, 7000);
 
 Object.assign(ACOES, {
   jogoVelha: () => tbAbrir('velha'), jogoQ4: () => tbAbrir('q4'), jogoRv: () => tbAbrir('rv'), jogoPt: () => tbAbrir('pt'),
