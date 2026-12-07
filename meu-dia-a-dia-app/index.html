@@ -5006,7 +5006,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '170', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '171', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11176,8 +11176,7 @@ function telaEntrar(erro) {
     ${erro ? `<p class="nota ent-erro">${esc(erro)}</p>` : ''}
     <div class="ch-ou">ou</div>
     <button class="btn sec2 ent-conv" data-a="entrarConvidado">${ic('user')} Usar sem conta</button>
-    <p class="nota ent-n">Tudo fica guardado só neste aparelho. Quando quiser, crie a conta sem perder nada. Sem conta não tem Conversas, Desafios nem jogos online.</p>
-    <button class="lk" data-a="modoPlanilha" style="margin-top:18px">Usar com uma planilha do Google (avançado)</button></div>`;
+    <p class="nota ent-n">Tudo fica guardado só neste aparelho. Quando quiser, crie a conta sem perder nada. Sem conta não tem Conversas, Desafios nem jogos online.</p></div>`;
 }
 function textoVirar() { return `<ul class="vc-l"><li><span>💬</span>Conversas com amigos e família</li><li><span>🎲</span>Jogos online com outra pessoa</li><li><span>🏆</span>Desafios em grupo</li><li><span>☁️</span>Seus dados no celular e no computador</li></ul>`; }
 function cartaoSemConta(oque) { return `<div class="card vc"><div class="vc-ic">🔐</div><b>Crie sua conta para ${esc(oque)}</b><p class="nota">É grátis e rápido: toque e escolha uma conta Google do aparelho. Tudo o que você já salvou continua aqui.</p>${textoVirar()}<button class="btnp entrar-g" data-a="virarConta">${G_SVG} Continuar com Google</button></div>`; }
@@ -11454,18 +11453,7 @@ async function iniciar() {
   travaDisponivel().then(ok => { E.travaOk = ok; });
   // Link do QR code da planilha (Meu Dia → Conectar): #conectar=<ponte>&chave=<chave>
   const h = new URLSearchParams(location.hash.slice(1));
-  if (!NO_GOOGLE && h.get('conectar') && h.get('chave')) {
-    history.replaceState(null, '', location.pathname + location.search); // tira a chave da barra de endereço
-    ls.set(MODO, 'planilha'); // o QR code da planilha escolhe o modo planilha
-    const atual = ls.get(CONEXAO) || {};
-    if (atual.url !== h.get('conectar') || atual.chave !== h.get('chave')) {
-      if (!atual.chave || confirm('Conectar este aparelho à planilha do link? A conexão atual será trocada.')) {
-        [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } });
-        E.rascunhoConexao = { url: h.get('conectar'), chave: h.get('chave') };
-        telaConectar(); return conectar();
-      }
-    }
-  }
+  if (h.get('conectar')) history.replaceState(null, '', location.pathname + location.search); // a planilha foi desvinculada: o link antigo só é limpo
   let checaConta = null; // com dados no aparelho, a tela abre na hora e a conta é conferida por trás
   if (modoFirebase()) {
     const temCache = ls.get(UID) && (ls.get(CACHE) || {}).codigos;
