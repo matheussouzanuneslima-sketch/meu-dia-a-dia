@@ -3636,7 +3636,7 @@
   :root[data-theme="dark"] .jd-topo { background: linear-gradient(135deg, #3f6212, #166534); color: #ecfccb; }
   .jd-palco { position: relative; aspect-ratio: 1 / 1.04; max-height: min(64vh, 540px); min-height: 300px; width: 100%; margin: 2px 0 12px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #efe2c8, #dcc39d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); transition: background .6s; }
   .jd-palco.b-praia { background: linear-gradient(180deg, #e4f1ee, #e6d3ad); } .jd-palco.b-zen { background: linear-gradient(180deg, #f8e6e6, #e7cfb8); } .jd-palco.b-inverno { background: linear-gradient(180deg, #e9eef3, #cfd8e2); } .jd-palco.b-floresta { background: linear-gradient(180deg, #dfe6d2, #b9c7a6); } .jd-palco.b-deserto { background: linear-gradient(180deg, #f6e2c4, #e2b98c); }
-  .jd-palco.noite { background: radial-gradient(120% 85% at 50% 0%, #3d4688, #1b2049 72%); } .jd-palco.noite.b-floresta { background: radial-gradient(120% 85% at 50% 0%, #4b3b88, #1a1538 72%); }
+  .jd-palco.noite.noite { background: radial-gradient(120% 85% at 50% 0%, #3d4688, #1b2049 72%); } .jd-palco.noite.b-floresta { background: radial-gradient(120% 85% at 50% 0%, #4b3b88, #1a1538 72%); }
   .jd-host, .jd-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .jd-cv { cursor: grab; } .jd-cv:active { cursor: grabbing; }
   .jd-ctl { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 2; } .jd-ctl button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
   .jd-palco.noite .jd-ctl button { background: rgba(255,255,255,.16); }
@@ -3668,6 +3668,7 @@
   .jd-nav button { width: 34px; height: 34px; border: 0; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; border-radius: 50%; } .jd-nav button:disabled { opacity: .25; } .jd-nav svg.i { width: 18px; height: 18px; }
   .jd-nav span { display: grid; line-height: 1.05; text-align: center; min-width: 64px; } .jd-nav b { font-size: 13px; font-weight: 900; white-space: nowrap; } .jd-nav small { font-size: 10.5px; font-weight: 700; opacity: .6; }
   .jd-palco.noite .jd-nav { background: rgba(255,255,255,.16); color: #fff; }
+  .jd-nav { max-width: calc(100% - 178px); height: auto; min-height: 42px; } .jd-nav span { min-width: 0; flex: 1; } .jd-nav b { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .jd-nav button { flex: none; }
   .jd-edbar { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 20px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 24px -12px rgba(0,0,0,.4); color: #2b2218; }
   .jd-edbar > span { font-size: 12.5px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jd-edbar > div { display: flex; gap: 6px; flex: none; }
   .jd-edbar button { display: grid; justify-items: center; gap: 1px; min-width: 50px; padding: 6px 6px 4px; border: 0; border-radius: 14px; background: rgba(0,0,0,.05); color: inherit; font: inherit; cursor: pointer; } .jd-edbar button small { font-size: 10.5px; font-weight: 800; } .jd-edbar svg.i { width: 18px; height: 18px; }
@@ -3676,6 +3677,11 @@
   .jd-palco.noite .jd-edbar { background: rgba(30,32,60,.82); color: #fff; } .jd-palco.noite .jd-edbar button:not(.pr) { background: rgba(255,255,255,.1); }
   .jd-palco.b-bruxas { background: linear-gradient(180deg, #e9dcf0, #cdb6d6); } .jd-palco.b-natal { background: linear-gradient(180deg, #eef2f6, #d6e0ea); } .jd-palco.b-pascoa { background: linear-gradient(180deg, #fbeef3, #f0dce6); } .jd-palco.b-outono { background: linear-gradient(180deg, #f6e6cf, #e6c9a0); }
   .jd-palco.noite.b-bruxas { background: radial-gradient(120% 85% at 50% 0%, #4a2f6e, #1a1030 72%); }
+  .ini-pg { padding: 2px 14px; display: grid; } .ipg { display: flex; align-items: center; gap: 13px; width: 100%; border: 0; background: none; color: inherit; text-align: left; padding: 9px 0; font: inherit; }
+  .ipg + .ipg { border-top: 1px solid var(--line); } .ipg-f { flex: none; width: 46px; height: 46px; border-radius: 8px; background: var(--soft) center / cover no-repeat; display: grid; place-items: center; font-style: normal; font-size: 22px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .ipg-t { min-width: 0; display: grid; gap: 3px; justify-items: start; font-family: ui-monospace, 'SF Mono', 'Courier New', monospace; }
+  .ipg-t small { font-size: 11px; letter-spacing: .08em; color: var(--mut); } .ipg-t b { font-weight: 600; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ipg-t em { font-style: normal; font-size: 11.5px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ini-jd { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px 10px 10px; } .ini-jd > svg { flex: none; width: 18px; height: 18px; color: var(--sub); }
   .ini-jd-pv { flex: 0 0 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--soft); } .ini-jd-pv .m3d { display: block; width: 100%; height: 100%; } .ini-jd-pv img { width: 100%; height: 100%; object-fit: cover; }
   .ini-jd-t { flex: 1; min-width: 0; display: grid; gap: 3px; } .ini-jd-t small { font-size: 12px; font-weight: 700; color: var(--sub); } .ini-jd-t b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ini-jd-t .sede { color: #c2410c; } .ini-jd-t .jd-bar { margin: 2px 0; }
@@ -5113,7 +5119,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '181', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '182', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9128,7 +9134,7 @@ function rotinaGrade() {
 }
 
 const CARTOES_INICIO = [
-  ['semana', 'Semana (datas)'], ['dia', 'Seu dia (placar, humor e frase)'], ['agenda', 'Sua agenda'], ['resolver', 'Para resolver hoje'], ['rotina', 'Rotina de hoje'], ['jardim', 'Plantando agora'],
+  ['semana', 'Semana (datas)'], ['dia', 'Seu dia (placar, humor e frase)'], ['agenda', 'Sua agenda'], ['resolver', 'Para resolver hoje'], ['rotina', 'Rotina de hoje'], ['jardim', 'Plantando agora'], ['paginas', 'Páginas fixadas'],
   ['provas', 'Provas da semana'], ['estacao', 'Tema da estação'], ['leitura', 'Lendo agora'], ['evolucao', 'Últimos 12 meses (gráficos)'], ['conquista', 'Conquistas'],
 ];
 const OCULTOS_PADRAO = 'leitura,evolucao,conquista';
@@ -9192,6 +9198,15 @@ const CARTAO = {
     const img = c && c.k === k ? `<span class="m3d pronto"><img class="ok" src="${c.src}" alt=""></span>` : img3d(k);
     return `<button class="card ini-jd" data-a="ir" data-v="jardim"><span class="ini-jd-pv">${img}</span><span class="ini-jd-t"><small>Plantando agora</small><b>${esc(jardimNome(j.p, j.st))}</b>
       <span class="jd-bar"><i style="width:${pct}%"></i></span><small class="${j.sede ? 'sede' : ''}">${j.sede ? 'Com sede' : j.st === 5 ? 'Floresceu' : `${j.n} de ${j.prox} dias`}</small></span>${ic('chev')}</button>`;
+  },
+  paginas() {
+    const ns = T('Notas').filter(n => n.Inicio).sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))); if (!ns.length) return '';
+    const fs = ns.map(fotoDaNota); carregarFotos(fs.filter(x => x && x.f).map(x => x.f));
+    const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+    const quando = n => { const q = String(n.Atualizado || n.Data || ''), d = q.slice(0, 10); if (!/^\d{4}-\d\d-\d\d/.test(d)) return ''; return `${+d.slice(8)} ${MES[+d.slice(5, 7) - 1]}${q.length > 11 ? ' · ' + q.slice(11, 16) : ''}`; };
+    return `<div class="card ini-pg">${ns.map((n, i) => { const ft = fs[i], src = ft ? ft.d || E.fotos[ft.f] || '' : '', capa = capaNotaBg(n), pai = n.Pai && T('Notas').find(x => x.ID === n.Pai), et = n.Pasta || (pai ? tituloNota(pai) : '');
+      const mini = ft ? `<i class="ipg-f" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : `<i class="ipg-f ipg-c" style="background:${capa || corNota(n.Cor)[0]}">${capa ? '' : esc(iconeNota(n))}</i>`;
+      return `<button class="ipg" data-a="verNota" data-id="${esc(n.ID)}">${mini}<span class="ipg-t"><small>${quando(n)}</small><b>${esc(tituloNota(n))}</b>${et ? `<em>${esc(et)}</em>` : ''}</span></button>`; }).join('')}</div>`;
   },
   provas() {
     const ps = provasSemana(); if (!ps.length) return '';
@@ -10964,6 +10979,7 @@ const ACOES = {
   novaNotaPasta: ({ v }) => { fecharVeu(true); const antes = E.nPasta; E.nPasta = v; E.nAb = Object.assign(E.nAb || {}, { ['pasta:' + v]: 1 }); abrirNota(null); E.nPasta = antes; },
   nbAbrirArq: ({ id }, el) => abrirArquivoNota(id, el),
   notaCor: ({ v }) => { E.nota.Cor = v; gravarNota(true); desenharNota(); },
+  notaInicio: () => { E.nota.Inicio = E.nota.Inicio ? '' : 'sim'; gravarNota(true); notaMaisOpcoes(); toast(E.nota.Inicio ? 'Fixada na tela inicial' : 'Tirada da tela inicial'); },
   notaFixar: () => { E.nota.Fixa = E.nota.Fixa ? '' : 'sim'; gravarNota(true); desenharNota(); toast(E.nota.Fixa ? 'Nota fixada no topo' : 'Nota solta'); },
   notaLista: () => { const it = itensNota(E.nota); if (it.length) { if (it.some(x => String(x.t).trim())) { E.nota.Texto = [E.nota.Texto, it.filter(x => String(x.t).trim()).map(x => '- ' + x.t).join('\n')].filter(Boolean).join('\n'); } E.nota.Itens = []; gravarNota(true); desenharNota(); }
     else { const linhas = String(E.nota.Texto || '').split('\n').map(x => x.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean); E.nota.Itens = linhas.length > 1 ? linhas.map(t => ({ t, ok: false })) : [{ t: '', ok: false }]; if (linhas.length > 1) E.nota.Texto = ''; gravarNota(true); desenharNota(linhas.length > 1 ? undefined : 0); } },
@@ -14859,6 +14875,7 @@ function notaMaisOpcoes() {
       <button data-a="notaCapa">${ic('camera')} ${n.Capa ? 'Trocar a capa' : 'Colocar capa'}</button>
       <button data-a="notaIcone">${ic('smile')} ${n.Icone ? 'Trocar o ícone' : 'Colocar ícone'}</button>
       <button data-a="notaFixar">${ic('pinf')} ${n.Fixa ? 'Desafixar do mural' : 'Fixar no mural'}</button>
+      <button data-a="notaInicio">${ic('home')} ${n.Inicio ? 'Tirar da tela inicial' : 'Fixar na tela inicial'}</button>
       <button data-a="notaLista">${ic('list')} ${itensNota(n).length ? 'Tirar a lista simples' : 'Lista simples no topo'}</button>
       <button data-a="notaMover">${ic('folder')} Mover para dentro de outra página</button>
       <button data-a="notaDuplicar">${ic('repeat')} Duplicar</button>
