@@ -4719,6 +4719,14 @@
   .rn-painel .rn-slot .rn-acao > span, .rn-painel .rn-slot .rn-mov > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
   .rn-painel .rn-log { height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rn-painel .rn-fases { height: 20px; } .rn-painel .rn-obj { height: 34px; box-sizing: border-box; } .rn-painel .rn-obj span { font-size: min(13px, 3.4vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  .rn-painel .rn-pls { display: grid !important; grid-template-columns: repeat(var(--np, 6), minmax(0, 1fr)) !important; gap: 5px; }
+  .rn-painel .rn-pls .rn-pl { justify-content: center; gap: 5px; padding: 4px 4px !important; position: relative; }
+  .rn-painel .rn-pl i { width: 14px; height: 14px; flex: none; } .rn-painel .rn-pl.eu i { box-shadow: 0 0 0 2px #0b1f33, 0 0 0 3.5px #fff; }
+  .rn-painel .rn-pl span { display: flex; align-items: baseline; gap: 3px; } .rn-painel .rn-pl b { font-size: 13px; } .rn-painel .rn-pl small { font-size: 10px; }
+  .rn-painel .rn-pl em { position: absolute; top: -5px; right: -3px; min-width: 15px; height: 15px; border-radius: 99px; background: #eab308; color: #1c1917 !important; font-size: 9.5px !important; font-weight: 900; display: grid; place-items: center; }
+  .rn-painel .jgx-h { margin-bottom: 8px; }
+  .rn-tb { display: flex; gap: 6px; justify-content: flex-end; } .rn-tb button { width: 36px; height: 36px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: #e2e8f0; cursor: pointer; }
+  .rn-tb button svg { width: 17px; height: 17px; } .rn-tb .ff path { fill: currentColor; stroke: none; } .rn-tb button.on { background: #eab308; color: #1c1917; }
   .rn-cbt.troca { background: #eab308 !important; color: #1c1917 !important; }
   .rn-painel .rn-mapa { min-height: 0; height: 100%; display: grid; place-items: center; }
   .rn-painel .rn-svg { width: 100%; height: 100%; max-height: 100%; }
@@ -5359,7 +5367,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '196', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '197', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16657,9 +16665,9 @@ const rnAlvoN = np => np <= 2 ? [30, 24] : np === 3 ? [25, 20] : [21, 16];
 const rnValTroca = t => t < RN_TROCA.length ? RN_TROCA[t] : 15 + 5 * (t - RN_TROCA.length + 1);
 const RN_SIMB = ['M0 -4.6L4.4 3.4H-4.4z', 'M-3.6 -3.6h7.2v7.2h-7.2z', 'M0 -4.1a4.1 4.1 0 1 0 .01 0z', 'M0 -5l1.5 3.3 3.6.4-2.7 2.4.8 3.6L0 2.9l-3.2 1.8.8-3.6-2.7-2.4 3.6-.4z'];
 const rnSimb = id => id < RN_N ? id % 3 : 3;
-let RN_G = null;
+let RN_G = null, RN_EXT = { x: 0, y: 0 }, RN_VB0 = null;
 function rnGeo() { if (RN_G) return RN_G; const R = 10, sq = Math.sqrt(3), hx = [], at = {}, reg = RN_NOMES.map(() => ({ hx: [], viz: new Set() }));
-  RN_MAPA.forEach((l, r) => [...l].forEach((ch, c) => { if (ch === '.') return; const k = RN_CH.indexOf(ch), h = { c, r, k, x: sq * R * (c + .5 * (r & 1)) + sq * R / 2 + 6, y: 1.5 * R * r + R + 6 }; hx.push(h); at[c + ',' + r] = h; reg[k].hx.push(h); }));
+  RN_MAPA.forEach((l, r) => [...l].forEach((ch, c) => { if (ch === '.') return; const k = RN_CH.indexOf(ch), h = { c, r, k, x: sq * R * (c + .5 * (r & 1)) + sq * R / 2 + 6 + (RN_CDE[k] % 2) * RN_EXT.x, y: 1.5 * R * r + R + 6 + Math.floor(RN_CDE[k] / 2) * RN_EXT.y }; hx.push(h); at[c + ',' + r] = h; reg[k].hx.push(h); }));
   const OFF = r => r & 1 ? [[1, 0], [1, 1], [0, 1], [-1, 0], [0, -1], [1, -1]] : [[1, 0], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1]];
   const canto = (h, i) => { const a = Math.PI / 180 * (60 * i - 30); return [h.x + R * Math.cos(a), h.y + R * Math.sin(a)]; }, f = n => n.toFixed(1);
   let costa = '', borda = ''; const costaC = RN_CONT.map(() => '');
@@ -16722,6 +16730,9 @@ const RN_MINI = [0, 1, 0, 4, 2, 3, 1, 5, 1, 2, 0, 3, 4, 2, 4, 0, 5, 3, 2, 3, 1, 
 function rnMini() { const G = rnGeo(); return `<svg viewBox="0 0 ${G.W.toFixed(0)} ${G.H.toFixed(0)}" aria-hidden="true">${G.hx.map(h => { const c = RN_COR[RN_MINI[h.k]]; return `<polygon points="${h.poly}" fill="${c}" stroke="${c}" stroke-width=".6"/>`; }).join('')}<path d="${G.borda}" fill="none" stroke="rgba(15,23,42,.45)" stroke-width="1"/><path d="${G.costa}" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/></svg>`; }
 const rnCartaHtml = (S, id, j) => { const s = rnSimb(id), c = id < RN_N ? RN_CONT[RN_CDE[id]][2] : '#eab308', meu = id < RN_N && S.dono[id] === j;
   return `<i class="rn-ct ${meu ? 'meu' : ''}" style="--k:${c}" title="${id < RN_N ? RN_NOMES[id] : 'Coringa'}"><svg viewBox="-6 -6 12 12"><path d="${RN_SIMB[s]}"/></svg></i>`; };
+function rnVB(G) { if (G.vb) return G.vb; const sq = Math.sqrt(3), xs = G.hx.map(h => h.x), ys = G.hx.map(h => h.y), ry = G.rot.map(p => p.y - 8);
+  const x0 = Math.min(...xs) - G.R * sq / 2 - 7, x1 = Math.max(...xs) + G.R * sq / 2 + 7, y0 = Math.min(Math.min(...ys) - G.R, ...ry) - 3, y1 = Math.max(...ys) + G.R + 4;
+  return G.vb = `${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1 - x0).toFixed(1)} ${(y1 - y0).toFixed(1)}`; }
 function rnSvg() { const S = E.rn, G = rnGeo(), sel = S.sel, alvos = new Set(rnAlvos(S)), meu = S.vez === 0 && !S.fim, ult = S.ult || [];
   const tinta = k => { const c = RN_COR[S.dono[k]], v = [0, 9, 16][(k * 7) % 3]; return v ? `color-mix(in srgb, ${c} ${100 - v}%, #fff)` : c; };
   const nomes = G.rot.map((p, k) => { const d = rnContDe(S, k), nm = RN_CONT[k][0].toUpperCase(), w = nm.length * 5.1 + 28;
@@ -16731,7 +16742,7 @@ function rnSvg() { const S = E.rn, G = rnGeo(), sel = S.sel, alvos = new Set(rnA
   const regs = G.reg.map((g, k) => `<g class="rn-r ${k === sel ? 'sel' : ''} ${alvos.has(k) ? 'alvo' : ''} ${meu && rnPodeTocar(S, k) ? 'toca' : ''} ${ult.includes(k) ? 'ult' : ''}" data-a="rnToca" data-k="${k}" style="--c:${RN_COR[S.dono[k]]}">${g.hx.map(h => `<polygon points="${h.poly}" fill="${tinta(k)}" stroke="${tinta(k)}" stroke-width=".7"/>`).join('')}</g>`).join('');
   const fichas = G.reg.map((g, k) => { const x = g.ctr.x.toFixed(1), y = g.ctr.y.toFixed(1), t = S.tr[k], r = t > 99 ? 10.5 : t > 9 ? 9.4 : 8.2;
     return `<g class="rn-f ${k === sel ? 'sel' : ''}" data-f="${k}" transform="translate(${x} ${y})"><circle r="${r}" style="--c:${RN_COR[S.dono[k]]}"/><text y="3.4">${t}</text></g>`; }).join('');
-  return `<svg class="rn-svg" id="rnMapa" viewBox="0 0 ${G.W.toFixed(0)} ${G.H.toFixed(0)}"><defs><pattern id="rnOnda" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q4-4 8 0t8 0" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></pattern>
+  return `<svg class="rn-svg" id="rnMapa" viewBox="${rnVB(G)}"><defs><pattern id="rnOnda" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q4-4 8 0t8 0" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></pattern>
     <filter id="rnSom" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#020617" flood-opacity=".55"/></filter></defs>
     <rect width="100%" height="100%" fill="url(#rnOnda)"/>${rotas}<g filter="url(#rnSom)">${regs}</g>${dom}<path d="${G.borda}" class="rn-borda"/><path d="${G.costa}" class="rn-costa"/>${nomes}${fichas}</svg>`; }
 const rnAlvos = S => { if (S.fase !== 'atk' || S.sel < 0 || S.vez !== 0) return []; return rnGeo().viz[S.sel].filter(k => S.dono[k] !== 0); };
@@ -16742,7 +16753,7 @@ function rnPodeTocar(S, k) { if (S.mover) return false; const G = rnGeo(); if (S
 function desenharReinos() { const S = E.rn, r = jgRec().reinos || {};
   if (!S) return abrirVeu(`${jgTopo('Reinos', '')}<div class="rnx">${rnTelaIni()}</div>`, 'medio jgx rn-painel');
   const pls = Array.from({ length: S.np }, (_, j) => { const ms = rnMeus(S, j), tt = ms.reduce((a, i) => a + S.tr[i], 0), nc = S.cartas[j].length;
-    return `<div class="rn-pl ${S.vez === j && !S.fim ? 'vez' : ''} ${ms.length ? '' : 'fora'}" style="--c:${RN_COR[j]}" ${j === 0 ? 'data-a="rnCartas"' : ''}><i></i><span><b>${rnQuem(j)}</b><small>${ms.length} terr. · ${tt}</small></span>${nc ? `<em title="Cartas">${nc}</em>` : ''}</div>`; }).join('');
+    return `<div class="rn-pl ${S.vez === j && !S.fim ? 'vez' : ''} ${ms.length ? '' : 'fora'} ${j === 0 ? 'eu' : ''}" style="--c:${RN_COR[j]}" title="${esc(rnQuem(j))}: ${ms.length} territórios, ${tt} tropas" ${j === 0 ? 'data-a="rnCartas"' : ''}><i></i><span><b>${ms.length}</b><small>${tt}</small></span>${nc ? `<em title="Cartas">${nc}</em>` : ''}</div>`; }).join('');
   const meu = S.vez === 0 && !S.fim, fases = [['ref', 'Reforço'], ['atk', 'Ataque'], ['mov', 'Mover']];
   const passo = S.fim ? '' : `<div class="rn-fases">${fases.map(([k, n]) => `<span class="${S.fase === k ? 'on' : ''}">${n}</span>`).join('<i></i>')}${S.turno === 1 ? '<em>1ª rodada</em>' : ''}</div>`;
   const obj = S.fim ? '' : `<div class="rn-obj"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 14V2.5M4 3h8l-2 3 2 3H4"/></svg><span title="${esc(rnObjTxt(S.obj && S.obj[0]))}">${rnObjTxt(S.obj && S.obj[0])}</span><b>${rnObjProg(S, 0)}</b></div>`;
@@ -16756,16 +16767,24 @@ function desenharReinos() { const S = E.rn, r = jgRec().reinos || {};
 `; if (cs.length) barra = barra.replace('<button data-a="rnAuto">', `<button class="rn-cbt ${set && !S.trocou ? 'troca' : ''}" data-a="rnCartas">${set && !S.trocou ? `Trocar +${rnValTroca(S.trocas)}` : `Cartas ${cs.length}`}</button><button data-a="rnAuto">`); }
   else if (S.fase === 'atk') barra = `<div class="rn-acao"><span>${S.sel < 0 ? 'Toque num território seu com 2 ou mais tropas' : rnAlvos(S).length ? `Atacando de <b>${RN_NOMES[S.sel]}</b>: toque no inimigo` : 'Sem vizinhos inimigos aqui'}</span>${S.sel >= 0 && E.rnAlvo != null && rnAlvos(S).includes(E.rnAlvo) && S.tr[S.sel] > 1 ? '<button data-a="rnBlitz">Até o fim</button>' : ''}<button class="rn-ok" data-a="rnFase">Terminar ataques</button></div>`;
   else barra = `<div class="rn-acao"><span>${S.sel < 0 ? 'Mova tropas entre territórios vizinhos seus' : `De <b>${RN_NOMES[S.sel]}</b>: toque num vizinho seu`}</span><button class="rn-ok" data-a="rnFase">Encerrar vez</button></div>`;
-  abrirVeu(`${jgTopo('Reinos', `<span>${r.v ? plural(r.v, 'vitória', 'vitórias') : ''}</span>`)}<div class="rnx ${S.fim ? 'fim' : ''}" id="rnX"><div class="rn-mapa" id="rnBox">${rnSvg()}<div class="rn-bat" id="rnBat"></div></div><div class="rn-slot">${barra}</div><p class="rn-log">${S.log || ''}</p>${passo}${obj}<div class="rn-pls n${S.np}">${pls}</div>${E.rnFolha ? rnFolha(S) : ''}
-    ${S.fim ? '' : `<div class="jg-op"><button data-a="rnNovo">Novo jogo</button>${S.vez === 0 ? '' : `<button data-a="rnRapido" class="${E.rnRap ? 'on' : ''}">Rápido</button>`}</div>`}</div>`, 'medio jgx rn-painel');
-  if (S.vez !== 0 && !S.fim && !E.rnIA) rnIA(); }
+  const topoD = S.fim ? '' : `<span class="rn-tb">${S.vez === 0 ? '' : `<button data-a="rnRapido" class="${E.rnRap ? 'on' : ''}" aria-label="Rápido" title="Rápido"><svg class="ff" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></button>`}<button data-a="rnNovo" aria-label="Novo jogo" title="Novo jogo">${ic('redo')}</button></span>`;
+  abrirVeu(`${jgTopo('Reinos', topoD)}<div class="rnx ${S.fim ? 'fim' : ''}" id="rnX"><div class="rn-mapa" id="rnBox">${rnSvg()}<div class="rn-bat" id="rnBat"></div></div><div class="rn-slot">${barra}</div><p class="rn-log">${S.log || ''}</p>${passo}${obj}<div class="rn-pls n${S.np}" style="--np:${S.np}">${pls}</div>${E.rnFolha ? rnFolha(S) : ''}
+    </div>`, 'medio jgx rn-painel');
+  rnAjusta(); if (S.vez !== 0 && !S.fim && !E.rnIA) rnIA(); }
 const rnCartaG = (S, id, on) => { const s = rnSimb(id), jk = id >= RN_N, c = jk ? '#eab308' : RN_CONT[RN_CDE[id]][2], meu = !jk && S.dono[id] === 0;
   return `<button class="rn-cg ${on ? 'on' : ''}" data-a="rnCSel" data-v="${id}" style="--k:${c}"><small>${jk ? '' : RN_CONT[RN_CDE[id]][0]}</small><svg viewBox="-6 -6 12 12"><path d="${RN_SIMB[s]}"/></svg><b>${jk ? 'Coringa' : RN_NOMES[id]}</b>${meu ? '<i>+2</i>' : ''}</button>`; };
 function rnFolha(S) { const cs = S.cartas[0], sel = (E.rnSel || []).filter(id => cs.includes(id)), pode = S.vez === 0 && S.fase === 'ref' && !S.trocou && !S.fim && !S.mover, ok = rnSetOk(sel);
   return `<div class="rn-folha"><div class="rn-fl"><div class="rn-flh"><b>Cartas</b><span>Próxima troca <em>+${rnValTroca(S.trocas)}</em></span><button data-a="rnCartasX" aria-label="Fechar">×</button></div>
     <div class="rn-fcs">${cs.length ? cs.map(id => rnCartaG(S, id, sel.includes(id))).join('') : '<p>Nenhuma carta ainda</p>'}</div>
     ${pode && cs.length >= 3 ? `<button class="rn-jogar" data-a="rnTrocaSel" ${ok ? '' : 'disabled'}>${ok ? `Trocar por ${rnValTroca(S.trocas)} tropas` : '3 iguais ou 3 diferentes'}</button>` : ''}</div></div>`; }
-function rnPt(k) { const sv = $('rnMapa'), G = rnGeo(); if (!sv) return null; const b = sv.getBoundingClientRect(), c = G.reg[k].ctr; return [b.left + c.x / G.W * b.width, b.top + c.y / G.H * b.height]; }
+function rnPt(k) { const sv = $('rnMapa'), G = rnGeo(); if (!sv) return null; const c = G.reg[k].ctr, m = sv.getScreenCTM(); if (!m) return null; const q = new DOMPoint(c.x, c.y).matrixTransform(m); return [q.x, q.y]; }
+/** Espalha os continentes para o mapa ocupar todo o espaço da tela (sem esticar os hexágonos). */
+function rnAjusta() { const bx = $('rnBox'), sv = $('rnMapa'); if (!bx || !sv || !E.rn) return; const w = bx.clientWidth, h = bx.clientHeight; if (w < 50 || h < 50) return;
+  if (!RN_VB0) { const ant = RN_EXT; RN_EXT = { x: 0, y: 0 }; RN_G = null; RN_VB0 = rnVB(rnGeo()).split(' ').map(Number); RN_EXT = ant; RN_G = null; }
+  const [, , vw, vh] = RN_VB0, k = Math.min(w / vw, h / vh), ex = Math.min(90, Math.max(0, (w / k - vw) / 1)), ey = Math.min(70, Math.max(0, (h / k - vh) / 2));
+  const nx = Math.round(ex), ny = Math.round(ey); if (Math.abs(nx - RN_EXT.x) < 2 && Math.abs(ny - RN_EXT.y) < 2) return;
+  RN_EXT = { x: nx, y: ny }; RN_G = null; sv.outerHTML = rnSvg(); }
+addEventListener('resize', () => { clearTimeout(rnAjusta.t); rnAjusta.t = setTimeout(rnAjusta, 150); });
 function rnFlutua(k, txt, cor) { const p = rnPt(k); if (!p) return; const e = document.createElement('b'); e.className = 'rn-flut'; e.textContent = txt; e.style.cssText = `left:${p[0]}px;top:${p[1]}px;color:${cor || '#fff'}`; document.body.append(e); setTimeout(() => e.remove(), 1100); }
 function rnPulsa(k) { const f = document.querySelector(`#rnMapa .rn-f[data-f="${k}"]`); if (f && !semMovimento()) f.animate([{ transform: f.getAttribute('transform') + ' scale(1)' }, { transform: f.getAttribute('transform') + ' scale(1.45)' }, { transform: f.getAttribute('transform') + ' scale(1)' }], { duration: 320 }); }
 const rnRola = n => Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 6)).sort((a, b) => b - a);
