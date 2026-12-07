@@ -710,6 +710,8 @@
   .nums div { background: var(--soft); border-radius: 12px; padding: 8px 2px; }
   .nums b { display: block; font-size: 16px; font-weight: 800; }
   .nums small { font-size: 10.5px; color: var(--sub); font-weight: 700; }
+  #cal-ferias .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } #cal-ferias .nums div { border-radius: 8px; padding: 6px 4px; display: grid; gap: 1px; }
+  #cal-ferias .nums b { font-size: 17px; line-height: 1.1; } #cal-ferias .nums small { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ano-res { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--sub); font-weight: 600; line-height: 1.6; }
   .ano-res b { color: var(--tx); }
   .day .cdot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; }
@@ -5125,7 +5127,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '184', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '185', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
