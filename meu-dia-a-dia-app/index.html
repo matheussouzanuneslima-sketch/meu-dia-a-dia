@@ -5113,7 +5113,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '176', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '177', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16519,11 +16519,21 @@ function carregar3D() {
 }
 const M3D = {};
 const img3d = k => `<span class="m3d ${M3D[k] ? 'pronto' : ''}"><img data-m3d="${esc(k)}" class="${M3D[k] ? 'ok' : ''}" ${M3D[k] ? `src="${M3D[k]}"` : ''} alt=""></span>`;
+// miniaturas 3D: ficam guardadas no aparelho; as que faltam são desenhadas uma por vez, só quando o celular está livre
+let _m3dC = null;
+const m3dCache = () => _m3dC || (_m3dC = 'caches' in window && location.protocol.startsWith('http') ? caches.open('m3d-' + APP_VERSAO).catch(() => null) : Promise.resolve(null));
+async function m3dLer(k) { try { const c = await m3dCache(), r = c && await c.match('m3d/' + encodeURIComponent(k)); return r ? URL.createObjectURL(await r.blob()) : ''; } catch (e) { return ''; } }
+function m3dGuardar(k, url) { m3dCache().then(c => c && fetch(url).then(r => r.blob()).then(b => c.put('m3d/' + encodeURIComponent(k), new Response(b, { headers: { 'Content-Type': b.type || 'image/png' } })))).catch(() => {}); }
+const m3dPoe = (el, u) => { el.src = u; el.classList.add('ok'); if (el.parentNode) el.parentNode.classList.add('pronto'); };
+const ocioso = () => new Promise(ok => { const vai = () => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 700 }) : setTimeout(ok, 40); const espera = () => E.jd3Pronto === false ? setTimeout(espera, 150) : vai(); espera(); });
 function pintar3D(raiz) {
   const els = [...(raiz || document).querySelectorAll('img[data-m3d]:not(.ok)')]; if (!els.length || !tem3D()) return;
-  carregar3D().then(() => { let i = 0; const passo = () => { const t0 = performance.now();
-    while (i < els.length && performance.now() - t0 < 28) { const el = els[i++]; if (!el.isConnected) continue; const k = el.dataset.m3d; try { if (!M3D[k]) M3D[k] = Lote3D.miniatura(k, 220, 176); el.src = M3D[k]; if (el.closest('.ini-jd')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} el.classList.add('ok'); el.parentNode.classList.add('pronto'); } catch (e) {} }
-    if (i < els.length) requestAnimationFrame(passo); }; requestAnimationFrame(passo); }).catch(() => {});
+  (async () => { const falta = [];
+    for (const el of els) { const k = el.dataset.m3d; if (M3D[k]) { m3dPoe(el, M3D[k]); continue; } const u = await m3dLer(k); if (u) { M3D[k] = u; m3dPoe(el, u); } else falta.push(el); }
+    if (!falta.length) return; await carregar3D();
+    for (const el of falta) { if (!el.isConnected || el.classList.contains('ok')) continue; const k = el.dataset.m3d; if (!M3D[k]) { await ocioso(); if (!el.isConnected) continue; }
+      try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.ini-jd') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} } catch (e) {} }
+  })().catch(() => {});
 }
 const LJ_OK = '<svg class="lj-ok" viewBox="0 0 24 24" aria-label="Desbloqueado"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function telaLoja(aba) {
@@ -16639,8 +16649,8 @@ function jardimMontar() {
   carregar3D().then(() => { const h = $('jdPalco'); if (!h) return; const chave = jdChave();
     if (JD3 && JD3.chave === chave && JD3.api.ativo()) { if (JD3.canvas.parentNode !== h) h.replaceChildren(JD3.canvas); JD3.api.setNoite(jdNoite()); jdAtualizaNav(JD3.api.ilha()); const sk = E.jdEdit && JD3.api.selK && JD3.api.selK(); if (sk) { const p = $('jdPalcoW'), d = $('jdEdDica'); if (p) p.classList.add('com-sel'); if (d) d.textContent = `${jdNomeK(sk)}: arraste para mover`; } return; }
     if (JD3) JD3.api.parar(); const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.replaceChildren(cv);
-    const op = jdOpcoes(), cresceu = !!E.jdCresceu; E.jdCresceu = 0;
-    JD3 = { chave, canvas: cv, api: Lote3D.criarMundo(cv, Object.assign(op, { cresceu,
+    const op = jdOpcoes(), cresceu = !!E.jdCresceu; E.jdCresceu = 0; E.jd3Pronto = false; setTimeout(() => { E.jd3Pronto = true; }, 6000);
+    JD3 = { chave, canvas: cv, api: Lote3D.criarMundo(cv, Object.assign(op, { cresceu, onPronto: () => { E.jd3Pronto = true; },
       onToque: n => { vibrar(8); const nm = JD_NOMES()[n]; if (nm) toast(nm); else if (JARDIM_ESP[n]) toast(n); },
       onMapa: (i, lista) => jdSalvaIlha(i, lista),
       onIlha: i => { E.jdIlha = i; jdAtualizaNav(i); },

@@ -113,11 +113,13 @@ function texTerra(cor, faixa) { const k = 't' + cor + faixa; if (TX[k]) return T
   x.globalAlpha = .9; for (let i = 0; i < 140; i++) { const s = 1.5 + r() * 4; x.fillStyle = '#' + tom(cor, r() > .5 ? .25 : -.25).getHexString(); x.beginPath(); x.ellipse(r() * 512, r() * 128, s, s * .7, r() * 3, 0, 6.28); x.fill(); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.18, 1.25); t.colorSpace = THREE.SRGBColorSpace; return (TX[k] = t); }
 // luz ambiente suave (ambiente gerado: céu claro e chão quente)
-function ambiente(r, cena, noite) { const pm = new THREE.PMREMGenerator(r), s = new THREE.Scene(), geo = new THREE.SphereGeometry(10, 32, 16), cs = [], p = geo.attributes.position;
+const ENVS = new WeakMap(); // a luz de ambiente é calculada uma vez por desenhista e reaproveitada
+function ambiente(r, cena, noite) { let ce = ENVS.get(r); if (!ce) ENVS.set(r, ce = {}); const kk = noite ? 'n' : 'd'; if (ce[kk]) { cena.environment = ce[kk]; return ce[kk]; }
+  const pm = new THREE.PMREMGenerator(r), s = new THREE.Scene(), geo = new THREE.SphereGeometry(10, 32, 16), cs = [], p = geo.attributes.position;
   const ceu = new THREE.Color(noite ? 0x4a5a9a : 0xdfeaf7), chao = new THREE.Color(noite ? 0x2a2438 : 0xb59a78), hor = new THREE.Color(noite ? 0x6a6a9a : 0xfff4e4);
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 10, c = y > 0 ? hor.clone().lerp(ceu, Math.min(1, y * 1.6)) : hor.clone().lerp(chao, Math.min(1, -y * 3)); cs.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-  const env = pm.fromScene(s, .02).texture; pm.dispose(); geo.dispose(); cena.environment = env; return env; }
+  const env = pm.fromScene(s, .02).texture; pm.dispose(); geo.dispose(); ce[kk] = env; cena.environment = env; return env; }
 /* ===== Plantas: cada uma cresce em 6 etapas (0 semente, 1 broto, 2-3 crescendo, 4 botões, 5 florida) ===== */
 const VERDE = 0x6db14f, VERDE2 = 0x5a9e45, HASTE = 0x5a9e45;
 const K = st => [0, .25, .5, .72, .88, 1][st] || 0; // tamanho relativo de cada etapa
@@ -1219,7 +1221,9 @@ function criarMundo(canvas, op = {}) {
       if (!k.startsWith('ani:')) { o.position.x = e.x; o.position.z = e.z; } x.M.coisas.add(o); o.traverse(c => { if (c.userData.tick) x.ticks.push(c); }); aplicaNoite(o, L, noite, x.M.B.magica); envInt(o, .45); toquesG().push({ t: 0, alvo: o, tipo: 'cresce', s0: o.scale.x }); o.scale.multiplyScalar(.01); selecionar(o); salvar(); },
     parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancela); cena.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); try { r.forceContextLoss(); } catch (e) {} } };
   setTimeout(() => { if (!vivo) return; constroi(cur + 1); constroi(cur - 1); visiveis(); setNoite(noite); }, 1200);
-  quadro(t0); return api;
+  // prepara os materiais sem travar a tela e só então mostra a ilha
+  canvas.style.opacity = 0; const comeca = () => { if (!vivo) return; canvas.style.transition = 'opacity .35s'; canvas.style.opacity = 1; quadro(performance.now()); if (op.onPronto) op.onPronto(); };
+  const pre = r.compileAsync ? r.compileAsync(cena, cam) : null; if (pre && pre.then) pre.then(comeca, comeca); else comeca(); return api;
 }
 window.Lote3D = { criarLote, criarMundo, miniatura, objeto, plantas: Object.keys(PLANTAS), biomas: Object.keys(BIOMAS), animais: Object.keys(ANIMAIS), coresBicho: Object.fromEntries(Object.keys(ANIMAIS).map(id => [id, nCoresBicho(id)])), enfeites: Object.keys(LUGAR).concat(['poste','cerca','luzes','lago','pergola','moinho']) };
 })();
