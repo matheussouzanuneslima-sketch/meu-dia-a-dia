@@ -143,7 +143,7 @@ function florDeHaste(cab, cor, n, alt, st, rnd, folhaCor = VERDE, larg = .045) {
   const g = G(), k = K(st), nh = Math.max(1, Math.round(n * (st >= 3 ? 1 : .5)));
   for (let i = 0; i < nh; i++) { const a = i / nh * 6.28 + rnd() * .5, d = nh > 1 ? .05 + rnd() * .05 : 0, h = alt * k * (.85 + rnd() * .3), x = Math.cos(a) * d, z = Math.sin(a) * d;
     g.add(tubo([[0, 0, 0], [x * .4, h * .5, z * .4], [x, h, z]], .009, HASTE, 10, 6));
-    if (st === 5) { const c = CAB[cab](Array.isArray(cor) ? cor[i % cor.length] : cor); if (c.rotation.x) { c.rotation.x = -c.rotation.x; } const pv = em(G(c), x, h, z); pv.rotation.y = Math.PI / 4 + (rnd() - .5) * 1.2; g.add(pv); }
+    if (st === 5) { const c = CAB[cab](Array.isArray(cor) ? cor[i % cor.length] : cor); if (c.rotation.x) { c.rotation.x = -c.rotation.x; } const pv = em(G(c), x, h, z); pv.rotation.y = Math.PI / 4 + (rnd() - .5) * 1.2; pv.userData.cab = 1; g.add(pv); }
     else if (st === 4) g.add(em(botao(Array.isArray(cor) ? cor[i % cor.length] : cor), x, h, z));
     else if (st >= 2) g.add(em(esfera(.016 + .006 * (st - 2), VERDE2, 1, 1.4, 1, 8), x, h, z));
     if (st >= 2) [.38, .62].forEach((t, j) => { const fl = folha(.07 + .03 * k, larg * .8, folhaCor, .3); fl.position.set(x * t, h * t, z * t); fl.rotation.y = a + (j ? 2.4 : -.6); fl.rotation.z = .55; g.add(fl); }); }
@@ -311,7 +311,7 @@ function planta(nome, st, rnd, sede) {
   g.userData.planta = nome; return sombra(g);
 }
 /* ===== Animais: cada um tem um jeito de se mexer (tick) e reage ao toque ===== */
-const olho = (x, y, z, r = .012) => em(esfera(r, 0x1d1b22, 1, 1, 1, 8), x, y, z);
+const olho = (x, y, z, r = .012) => { const o = em(esfera(r, 0x1d1b22, 1, 1, 1, 8), x, y, z); o.userData.olho = 1; return o; };
 const brilhoOlho = (x, y, z) => em(esfera(.004, 0xffffff, 1, 1, 1, 6), x, y, z);
 const pata = (x, z, h, cor, r = .014) => { const p = cil(r, r * 1.1, h, cor, 8); p.geometry.translate(0, -h, 0); p.position.set(x, h, z); return p; }; // gira pelo quadril
 // passeio: anda até pontos aleatórios perto de casa, para, olha em volta (modo pulo = coelho, sapo)
@@ -319,7 +319,12 @@ function andarilho(g, o) {
   const rnd = rng(o.semente || 7), casa = new THREE.Vector2(o.x, o.z); let alvo = casa.clone(), parado = 1 + rnd() * 2, fase = 0, pulo = 0, vy = 0, yb = 0;
   const pernas = g.userData.pernas || []; g.userData.casa = casa; g.userData.irPara = (x, z) => { casa.set(x, z); alvo.set(x, z); g.position.x = x; g.position.z = z; parado = 1; };
   g.userData.toque = () => { vy = 2.2; g.userData.giro = 1; };
-  g.userData.tick = (s, dt) => {
+  let olhos = null, pisca = 1 + rnd() * 3, b0 = 0; const fr = rnd() * 6;
+  const vive = (s, dt, quieto) => { if (!olhos) { olhos = []; g.traverse(x => { if (x.userData.olho) olhos.push(x); }); b0 = g.scale.y; }
+    pisca -= dt; const fech = pisca < 0 && pisca > -.13; olhos.forEach(x => x.scale.y = fech ? .12 : 1); if (pisca < -.13) pisca = 1.5 + rnd() * 3.5;
+    if (b0 && !vy && !(g.userData.giro)) g.scale.y = (g.scale.x / (g.userData.bx || (g.userData.bx = g.scale.x))) * b0 * (1 + Math.sin(s * (quieto ? 2.2 : 4) + fr) * (quieto ? .03 : .015));
+    if (quieto && !g.userData.giro) g.rotation.y += Math.sin(s * .9 + fr) * dt * .5; };
+  g.userData.tick = (s, dt) => { vive(s, dt, parado > 0);
     if (vy || yb > 0) { vy -= 9 * dt; yb = Math.max(0, yb + vy * dt); if (yb === 0) vy = 0; if (g.userData.giro) { g.userData.giro -= dt * 2; g.rotation.y += dt * 12; if (g.userData.giro <= 0) g.userData.giro = 0; } }
     if (o.noite && o.noite() && o.dorme) { g.position.y = yb; o.dorme(g, s, true); return; } else if (o.dorme) o.dorme(g, s, false);
     const p = new THREE.Vector2(g.position.x, g.position.z), d = alvo.clone().sub(p);
@@ -796,12 +801,19 @@ function ilhota(rnd, cor = 0x5fb544, terra = 0x7a4a2e) { const g = G(), R = .66,
   [[-.42, .18], [.44, -.05], [.12, .46], [-.2, -.44]].forEach(([x, z], i) => { const t = touceira(rnd, .9 + i * .1); t.position.set(x, -.02, z); g.add(t); });
   [[.38, .3, .06], [-.46, -.2, .045], [.3, -.38, .04]].forEach(([x, z, r]) => g.add(em(rocha(rnd, r, r * .7, r * .9, 0xd8d2c8), x, -.04, z)));
   g.add(em(ao(.42, .34), 0, -.025, 0)); return sombra(g); }
+// gracinhas na beirada da base das miniaturas de semente
+function enfeiteBase(rnd) { const g = G(), y = -.03, pos = a => [Math.cos(a) * (.44 + rnd() * .06), Math.sin(a) * (.44 + rnd() * .06)];
+  [.4, 2.3, 3.6, 5.2].forEach((a, i) => { const t = touceira(rnd, 1.2 + rnd() * .3, [0x5fae40, 0x4a9434, 0x78c04e]); const [x, z] = pos(a + rnd() * .3); t.position.set(x, y, z); g.add(t); });
+  { const [x, z] = pos(1.2); g.add(em(rocha(rnd, .08, .06, .07, 0xd8d2c8), x, y, z)); g.add(em(rocha(rnd, .05, .04, .045, 0xe9e5ee), x + .1, y, z + .05)); }
+  { const [x, z] = pos(4.4), c = G(); [[0, 0, .035], [.03, .02, .025]].forEach(([dx, dz, h]) => { c.add(em(cil(.005, .007, h, 0xf6efe2, 6), dx, 0, dz)); c.add(em(new THREE.Mesh(new THREE.SphereGeometry(.016, 10, 6, 0, 6.29, 0, Math.PI / 2), mat(0xe0463e)), dx, h, dz)); c.add(em(esfera(.0035, 0xffffff), dx + .006, h + .011, dz + .004)); }); c.position.set(x, y, z); c.scale.setScalar(2.1); g.add(c); }
+  { const [x, z] = pos(2.95); const f = P.florzinha(rnd, 0xf5a9c3); f.scale.setScalar(1.7); f.position.set(x, y, z); g.add(f); const f2 = P.florzinha(rnd, 0xffffff); f2.scale.setScalar(1.35); f2.position.set(x + .09, y, z - .07); g.add(f2); }
+  return sombra(g, true, true); }
 function miniatura(chave, w = 200, h = 160) {
   garante(); const [tipo, id, st, sede] = chave.split(':'), cena = new THREE.Scene(), rnd = rng(5); luzes(cena, 3); let o, alvoY = .42, zoom = 1.5;
   if (tipo === 'amb') { const M = montarMundo({ bioma: id, planta: { nome: 'Girassol', st: 5 }, itens: [], animais: [], semente: 4 }); M.mundo.rotation.y = -.15; cena.add(M.mundo); if (M.B.magica) { cena.traverse(x => { if (x.isMesh && x.userData.luzDia) x.material.emissiveIntensity = x.userData.luzDia; }); } zoom = 4; alvoY = -.25; }
   else if (tipo === 'sem' || tipo === 'st' || tipo === 'card') { const n = tipo === 'sem' ? 5 : +st, p = planta(id, n, rng(3), sede === '1'); const arv = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro/.test(id);
     const esc = escalaPlanta(id); p.scale.multiplyScalar(esc); if (tipo === 'card') { cena.add(ilhota(rng(7))); p.scale.multiplyScalar(n < 2 ? 1.6 : 1.12); p.position.y = -.02; cena.add(p); zoom = 1.06; alvoY = .3; }
-    else { cena.add(base(true, 0x9fd27f)); cena.add(p); zoom = 1.02; alvoY = .5; } }
+    else { cena.add(base(true, 0x4a9434, 0x5e3a28)); cena.add(enfeiteBase(rng(id.length * 3 + 1))); cena.add(p); zoom = 1.02; alvoY = .5; } }
   else if (tipo === 'ani') { const agua = id === 'peixes' || id === 'sapo'; cena.add(base(false, agua ? 0x8dcb69 : 0x8dcb69)); if (agua) { const lg = P.lago(rnd); lg.scale.setScalar(.85); cena.add(lg); }
     o = ANIMAIS[id]({ x: 0, z: 0, noite: () => false }); if (o.userData.tick) o.userData.tick(.6, 0); cena.add(o);
     if (id === 'borboletas' || id === 'abelhas' || id === 'passaros') o.children.forEach((c, i) => { c.position.set((i - 1) * .35, .55 + (i % 2) * .2, (i % 2 - .5) * .3); c.rotation.set(0, .6 + i, 0); c.scale.setScalar(id === 'abelhas' ? 3.4 : 2.4); });
@@ -881,6 +893,110 @@ function objeto(canvas, tipo, op = {}) {
   function parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); cena.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
   raf = requestAnimationFrame(q); return { parar };
 }
+/* ===== vida: detalhes pequenos e grandes + animações (aplicado em cada ilha) ===== */
+// detalhes miúdos espalhados pelo chão
+const MIUDO = {
+  pedrinhas(rnd, cor = 0xb9b4ad) { const g = G(); for (let i = 0; i < 3; i++) g.add(em(esfera(.018 + rnd() * .014, tom(cor, (rnd() - .5) * .2).getHex(), 1, .55, 1, 8), (rnd() - .5) * .08, .004, (rnd() - .5) * .08)); return g; },
+  trevo(rnd) { const g = G(); for (let k = 0; k < 2; k++) { const c = G(); for (let i = 0; i < 3; i++) { const a = i / 3 * 6.28; c.add(em(esfera(.014, 0x4f9e3c, 1, .35, 1, 8), Math.cos(a) * .013, .028, Math.sin(a) * .013)); } c.add(tubo([[0, 0, 0], [0, .028, 0]], .003, 0x5a9e45, 3, 4)); c.position.set(k * .03, 0, k * .02); g.add(c); } return g; },
+  cogumelinho(rnd) { const g = G(); for (let i = 0; i < 1 + (rnd() * 2 | 0); i++) { const h = .03 + rnd() * .02, x = i * .03; g.add(em(cil(.006, .008, h, 0xf6efe2, 6), x, 0, 0)); g.add(em(new THREE.Mesh(new THREE.SphereGeometry(.018, 10, 6, 0, 6.29, 0, Math.PI / 2), mat(0xd8383a)), x, h, 0)); g.add(em(esfera(.004, 0xffffff), x + .007, h + .012, .004)); } return g; },
+  graveto(rnd) { const a = rnd() * 3; return tubo([[0, .006, 0], [Math.cos(a) * .05, .008, Math.sin(a) * .05], [Math.cos(a + .4) * .1, .006, Math.sin(a + .4) * .1]], .005, 0x7a5a3e, 6, 4); },
+  folhinha(rnd, cores) { const g = G(); for (let i = 0; i < 3; i++) { const f = esfera(.02, cores[(rnd() * cores.length) | 0], 1, .12, .6, 8); f.position.set((rnd() - .5) * .08, .004, (rnd() - .5) * .08); f.rotation.y = rnd() * 6; g.add(f); } return g; },
+  concha(rnd) { const g = G(em(esfera(.016, [0xf6d6c8, 0xf2e6d6, 0xf5b5a5][(rnd() * 3) | 0], 1, .45, 1.2, 8), 0, .005, 0)); return g; },
+  montinhoNeve(rnd) { return em(esfera(.05 + rnd() * .03, 0xf8fbff, 1, .35, 1, 10), 0, 0, 0); },
+};
+function miudos(M, bioma, tam, rnd) {
+  const B = M.B, lista = B.neve ? ['montinhoNeve', 'pedrinhas', 'graveto'] : B.mar ? ['concha', 'concha', 'pedrinhas'] : B.rola ? ['pedrinhas', 'pedrinhas', 'graveto'] :
+    bioma === 'outono' || bioma === 'bruxas' ? ['folhinha', 'folhinha', 'graveto', 'cogumelinho', 'pedrinhas'] : ['trevo', 'trevo', 'pedrinhas', 'cogumelinho', 'graveto', 'folhinha'];
+  const folhas = bioma === 'bruxas' ? [0x8a4a2a, 0x6b3a5a, 0xc96a2a] : bioma === 'outono' ? [0xe8803a, 0xd8583a, 0xf2b84a] : [0x8fcf68, 0x6ab14e, 0xa3b85c];
+  const corP = B.rola ? 0xc9895a : B.neve ? 0xc9d2dc : 0xb9b4ad, g = G();
+  for (let i = 0; i < 70; i++) { const x = (rnd() - .5) * (tam - .5), z = (rnd() - .5) * (tam - .5); if (!M.livre(x, z, .06)) continue; const k = lista[(rnd() * lista.length) | 0];
+    const o = k === 'folhinha' ? MIUDO.folhinha(rnd, folhas) : k === 'pedrinhas' ? MIUDO.pedrinhas(rnd, corP) : MIUDO[k](rnd); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28; g.add(o); }
+  sombra(g, false, true); M.mundo.add(g); }
+// passarinhos voando em bando de vez em quando
+function bando(rnd, cor = 0x3a3a48, gaivota) { const g = G(), aves = [];
+  for (let i = 0; i < (gaivota ? 3 : 5); i++) { const a = G(), corpo = esfera(.035, gaivota ? 0xf6f6f2 : cor, 1.8, .8, .9, 8); a.add(corpo); [-1, 1].forEach(s => { const w = G(), f = esfera(.05, gaivota ? 0xe9ecef : cor, 1.6, .18, .7, 8); f.position.set(0, 0, s * .045); w.add(f); w.userData.s = s; a.add(w); a.userData.asas = (a.userData.asas || []).concat(w); });
+    a.position.set(-Math.abs(i - 2) * .22, (i % 2) * .05, (i - 2) * .2); a.userData.f = rnd() * 6; g.add(a); aves.push(a); }
+  let t = -rnd() * 12; const dur = 9; g.visible = false;
+  g.userData.tick = (s, dt) => { t += dt; if (t < 0) { g.visible = false; return; } const k = t / dur; if (k > 1) { t = -(12 + rnd() * 14); g.visible = false; return; }
+    if (g.parent && g.parent.userData.noite) { g.visible = false; return; } g.visible = true; g.position.set(-6 + k * 12, 2.6 + Math.sin(k * 3) * .3, -2 + k * 3); g.rotation.y = -.25;
+    aves.forEach(a => a.userData.asas.forEach(w => { w.rotation.x = w.userData.s * Math.sin(s * (gaivota ? 6 : 14) + a.userData.f) * .7; })); };
+  return g; }
+// ondinhas no lago
+function ondinhas(lago, rnd) { const an = [], mt = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });
+  for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.1, .006, 4, 28), mt()); r.rotation.x = Math.PI / 2; r.userData.t = -i * .9; lago.add(r); an.push(r); }
+  const g = G(); g.userData.tick = (s, dt) => an.forEach(r => { r.userData.t += dt; const t = r.userData.t; if (t < 0) return; if (t > 2.4) { r.userData.t = -rnd() * 1.5; const a = rnd() * 6.28, d = rnd() * .45; r.position.set(Math.cos(a) * d, .04, Math.sin(a) * d * .65); return; }
+    r.scale.setScalar(.3 + t * .9); r.material.opacity = Math.max(0, .55 * (1 - t / 2.4)); }); lago.add(g); return g; }
+// pólen/sementinhas flutuando, poeira, névoa, raios de luz
+function flutuantes(tipo, n, tam, rnd) { const cfg = { polen: [0xfff7c2, .016], semente: [0xffffff, .02], poeira: [0xe9c088, .02], vagalume: [0xd9f99d, .02] }[tipo];
+  const m = new THREE.MeshBasicMaterial({ color: cfg[0], transparent: true, opacity: .85, depthWrite: false }), im = new THREE.InstancedMesh(new THREE.SphereGeometry(cfg[1], 6, 4), m, n), d = new THREE.Object3D();
+  const ps = [...Array(n)].map(() => ({ x: (rnd() - .5) * tam, y: .2 + rnd() * 1.6, z: (rnd() - .5) * tam, f: rnd() * 6, v: .1 + rnd() * .15 }));
+  im.userData.tick = (s, dt) => { ps.forEach((p, i) => { p.x += dt * p.v * (tipo === 'poeira' ? 1.6 : .6); p.y += Math.sin(s * 1.3 + p.f) * dt * .12; if (p.x > tam / 2) { p.x = -tam / 2; p.z = (rnd() - .5) * tam; }
+    d.position.set(p.x, p.y, p.z + Math.sin(s * .7 + p.f) * .2); const k = .7 + Math.sin(s * 2 + p.f) * .3; d.scale.setScalar(k); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.instanceMatrix.needsUpdate = true; };
+  im.castShadow = false; return im; }
+function redemoinho(rnd, tam) { const g = G(), n = 36, m = new THREE.MeshBasicMaterial({ color: 0xe2b07a, transparent: true, opacity: .7, depthWrite: false }), im = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 5, 4), m, n), d = new THREE.Object3D(); g.add(im);
+  let cx = -tam / 2, cz = (rnd() - .5) * 2;
+  g.userData.tick = (s, dt) => { cx += dt * .35; if (cx > tam / 2 + 1) { cx = -tam / 2 - 1; cz = (rnd() - .5) * 3; } for (let i = 0; i < n; i++) { const h = (i / n + s * .15) % 1, a = s * 5 + i * 1.7, r = .05 + h * .35; d.position.set(cx + Math.cos(a) * r, h * 1.3, cz + Math.sin(a) * r); d.scale.setScalar(1 - h * .5); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+    im.instanceMatrix.needsUpdate = true; m.opacity = Math.min(.7, Math.max(0, (tam / 2 + .6 - Math.abs(cx)) * .7)); }; return g; }
+function nevoa(rnd, tam, cor = 0xc9b6e6) { const g = G(), ms = [];
+  for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(.5 + rnd() * .35, 24), new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: .16, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.scale.y = .55; m.position.set((rnd() - .5) * (tam - 2.4), .08 + i * .015, (rnd() - .5) * (tam - 2.4)); m.userData.v = .08 + rnd() * .1; m.userData.f = rnd() * 6; g.add(m); ms.push(m); }
+  g.userData.tick = (s, dt) => ms.forEach(m => { m.position.x += dt * m.userData.v; if (m.position.x > tam / 2 - 1.3) m.position.x = -tam / 2 + 1.3; const borda = Math.min(1, (tam / 2 - 1.3 - Math.abs(m.position.x)) * 2); m.material.opacity = (.08 + Math.sin(s * .6 + m.userData.f) * .04) * borda; }); return g; }
+function raiosLuz(rnd, tam) { const g = G(), rs = [];
+  for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.18, .5, 3.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff6c8, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+    c.position.set((rnd() - .5) * (tam - 1.5), 1.5, (rnd() - .5) * (tam - 1.5)); c.rotation.z = .35; c.rotation.x = -.2; c.userData.f = rnd() * 6; g.add(c); rs.push(c); }
+  g.userData.tick = (s) => { const n = g.parent && g.parent.userData.noite; rs.forEach(c => { c.visible = !n; c.material.opacity = .06 + Math.sin(s * .5 + c.userData.f) * .045; }); }; return g; }
+function brilhosNeve(rnd, tam) { const n = 40, m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }), im = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.018, 0), m, n), d = new THREE.Object3D(), ps = [...Array(n)].map(() => [(rnd() - .5) * tam, (rnd() - .5) * tam, rnd() * 6, 1 + rnd() * 2]);
+  im.userData.tick = (s) => { ps.forEach(([x, z, f, v], i) => { const k = Math.max(0, Math.sin(s * v + f)); d.position.set(x, .03, z); d.scale.setScalar(Math.pow(k, 6) + .001); d.rotation.y = s; d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.instanceMatrix.needsUpdate = true; }; return im; }
+// pétalas caindo das árvores floridas
+function chuvaPetalas(arvore, cor, rnd) { const n = 10, m = new THREE.MeshStandardMaterial({ color: cor, roughness: .6, side: THREE.DoubleSide }), im = new THREE.InstancedMesh(new THREE.CircleGeometry(.022, 6), m, n), d = new THREE.Object3D();
+  arvore.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(arvore), h = Math.max(.4, b.max.y - arvore.getWorldPosition(new THREE.Vector3()).y), ps = [...Array(n)].map(() => ({ a: rnd() * 6.28, r: .1 + rnd() * .3, y: rnd() * h, f: rnd() * 6, v: .12 + rnd() * .1 }));
+  const sx = 1 / (arvore.scale.x || 1); im.userData.tick = (s, dt) => { ps.forEach((p, i) => { p.y -= dt * p.v; if (p.y < 0) { p.y = h * (.7 + rnd() * .3); p.a = rnd() * 6.28; } const r = p.r + (h - p.y) * .25;
+    d.position.set((Math.cos(p.a) * r + Math.sin(s + p.f) * .08) * sx, p.y * sx, (Math.sin(p.a) * r) * sx); d.rotation.set(s * 2 + p.f, s * 1.3 + p.f, 0); d.scale.setScalar(sx); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.instanceMatrix.needsUpdate = true; };
+  im.castShadow = false; arvore.add(im); return im; }
+
+// peças médias que enchem cada ambiente (ficam fora do caminho, perto das bordas)
+const MEDIO = {
+  toco(rnd, musgo) { const g = G(cil(.09, .11, .1, 0x7a5236, 14)); g.add(em(cil(.085, .085, .006, 0xd9b48a, 14), 0, .1, 0)); g.add(em(new THREE.Mesh(new THREE.TorusGeometry(.05, .004, 4, 18), mat(0xb48a5e)), 0, .107, 0)).children; g.children[2].rotation.x = Math.PI / 2;
+    if (musgo) g.add(em(esfera(.06, 0x4f9a3f, 1.4, .3, 1.2, 10), .02, .105, 0)); for (let i = 0; i < 3; i++) { const a = i * 2.1; g.add(em(tubo([[0, 0, 0], [Math.cos(a) * .08, -.01, Math.sin(a) * .08]], .02, 0x6b4a30, 4, 6), Math.cos(a) * .08, .02, Math.sin(a) * .08)); } return g; },
+  tronco(rnd, musgo) { const g = G(), t = cil(.06, .06, .42, 0x7a5236, 12); t.rotation.z = Math.PI / 2; t.position.set(.21, .06, 0); g.add(t); [-.21, .21].forEach(x => { const c = cil(.056, .056, .004, 0xd9b48a, 12); c.rotation.z = Math.PI / 2; c.position.set(x + (x > 0 ? .002 : -.002), .06, 0); g.add(c); });
+    if (musgo) g.add(em(esfera(.07, 0x4f9a3f, 2.2, .35, .8, 10), 0, .11, 0)); for (let i = 0; i < 3; i++) { const x = -.12 + i * .1; g.add(em(cil(.004, .005, .03, 0xf6efe2, 6), x, .1, .04)); g.add(em(new THREE.Mesh(new THREE.SphereGeometry(.016, 10, 6, 0, 6.29, 0, Math.PI / 2), mat(musgo ? 0xf2c14a : 0xc98a4a)), x, .13, .04)); } return g; },
+  castelo() { const s = 0xe9c98f, g = G(cil(.14, .16, .08, s, 16)); [[0, 0, .07, .16], [-.09, .05, .05, .11], [.09, -.04, .05, .11]].forEach(([x, z, r, h]) => { g.add(em(cil(r, r * 1.1, h, s, 12), x, .08, z)); const c = new THREE.Mesh(new THREE.ConeGeometry(r * 1.1, .06, 12), mat(0xdcb878)); c.position.set(x, .08 + h + .03, z); g.add(c); });
+    g.add(em(cil(.003, .003, .1, 0x7a5a3e, 4), 0, .3, 0)); const b = new THREE.Mesh(new THREE.PlaneGeometry(.05, .03), mat(0xe8415a, { side: THREE.DoubleSide })); b.position.set(.025, .38, 0); g.add(b); g.add(em(cil(.035, .03, .05, 0x2f7de0, 10), .22, 0, .08)); return g; },
+  toalha() { const g = G(); for (let i = 0; i < 5; i++) g.add(em(caixaRedonda(.08, .008, .5, .01, mat([0xf25c6e, 0xffffff, 0x2f9ad8, 0xffffff, 0xf25c6e][i]), .002), -.16 + i * .08, .004, 0)); const p = capsula(.035, .45, 0xf6b53a); p.rotation.x = Math.PI / 2; p.scale.y = .25; p.position.set(.32, .015, 0); g.add(p); return g; },
+  madeira(rnd) { return tubo([[0, .02, 0], [.12, .03, .04], [.26, .02, -.02], [.34, .025, .05]], .022, 0xb3a48f, 10, 6); },
+  arbustoSeco(rnd) { const g = G(); for (let i = 0; i < 9; i++) { const a = rnd() * 6.28, h = .1 + rnd() * .12; g.add(tubo([[0, 0, 0], [Math.cos(a) * .04, h * .6, Math.sin(a) * .04], [Math.cos(a) * .1, h, Math.sin(a) * .1]], .005, 0x9a7a52, 6, 4)); } return g; },
+  osso() { const g = G(), b = capsula(.012, .14, 0xf3ecd8); b.rotation.z = Math.PI / 2; b.position.y = .012; g.add(b); [-.08, .08].forEach(x => [-.012, .012].forEach(z => g.add(em(esfera(.016, 0xf3ecd8), x, .012, z)))); return g; },
+  treno() { const g = G(); [-.06, .06].forEach(z => g.add(em(tubo([[-.18, .0, 0], [.14, 0, 0], [.2, .04, 0], [.17, .07, 0]], .006, 0x8a8f98, 12, 5), 0, .01, z)));
+    g.add(em(caixaRedonda(.3, .02, .16, .02, mat(0xd8323a), .006), -.02, .06, 0)); [-.1, .06].forEach(x => [-.06, .06].forEach(z => g.add(em(cil(.006, .006, .05, 0x8a5a3c, 5), x, .01, z)))); return g; },
+  gelo(rnd) { const m = new THREE.Mesh(new THREE.CircleGeometry(.36, 28), new THREE.MeshStandardMaterial({ color: 0xcfe8f6, roughness: .05, metalness: .1 })); m.rotation.x = -Math.PI / 2; m.scale.y = .62; m.position.y = .006; const g = G(m); for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(.12 + rnd() * .1, .004), new THREE.MeshBasicMaterial({ color: 0xffffff })); r.rotation.x = -Math.PI / 2; r.rotation.z = rnd() * 3; r.position.set((rnd() - .5) * .3, .008, (rnd() - .5) * .15); g.add(r); } return g; },
+  monteNeve(rnd) { const g = G(); for (let i = 0; i < 3; i++) g.add(em(esfera(.12 - i * .025, 0xf8fbff, 1, .5, 1, 12), i * .1 - .1, 0, (rnd() - .5) * .08)); return g; },
+  floresMix(rnd, cores) { const g = G(); for (let i = 0; i < 7; i++) { const f = P.florzinha(rnd, cores[i % cores.length]); f.scale.setScalar(1.3 + rnd() * .5); f.position.set((rnd() - .5) * .25, 0, (rnd() - .5) * .25); g.add(f); } return g; },
+};
+const MEDIOS = { campo: ['toco', 'floresMix', 'floresMix', 'tronco', 'floresMix', 'toco'], outono: ['tronco', 'toco', 'toco', 'tronco', 'toco'], floresta: ['toco:1', 'tronco:1', 'toco:1', 'tronco:1', 'floresMix', 'toco:1', 'floresMix'],
+  praia: ['castelo', 'toalha', 'madeira', 'madeira', 'castelo'], deserto: ['arbustoSeco', 'arbustoSeco', 'osso', 'arbustoSeco', 'osso', 'arbustoSeco'], inverno: ['treno', 'gelo', 'monteNeve', 'monteNeve', 'monteNeve', 'tronco'],
+  natal: ['treno', 'monteNeve', 'monteNeve'], pascoa: ['floresMix', 'floresMix', 'toco', 'floresMix'], zen: ['floresMix', 'floresMix'], bruxas: ['toco', 'tronco', 'toco'] };
+function medios(M, bioma, tam, rnd) { const l = MEDIOS[bioma]; if (!l) return; let n = 0;
+  for (let i = 0; i < 160 && n < l.length; i++) { const a = rnd() * 6.28, r = tam / 2 - .75 - rnd() * .7, x = Math.max(-tam / 2 + .6, Math.min(tam / 2 - .6, Math.cos(a) * r * 1.2)), z = Math.max(-tam / 2 + .6, Math.min(tam / 2 - .6, Math.sin(a) * r * 1.2)), rr = l[n] === 'gelo' ? .55 : .34;
+    if (!M.livre(x, z, rr)) continue; const [k, arg] = l[n].split(':'); const o = k === 'floresMix' ? MEDIO.floresMix(rnd, M.B.flores || [0xffffff]) : MEDIO[k](rnd, !!arg); o.scale.multiplyScalar(k === 'gelo' || k === 'toalha' ? 1.7 : 2.3); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28; M.ocupa(x, z, rr); M.mundo.add(sombra(o)); n++; } }
+const PETALA = { 'Cerejeira': 0xf9c0d3, 'Ipê-amarelo': 0xf9e07a, 'Ipê-roxo': 0xd9a8e8, 'Bordo-japonês': 0xd8583a };
+function vida(M, bioma, tam, semente) { const rnd = rng(semente || 3), B = M.B;
+  medios(M, bioma, tam, rnd); miudos(M, bioma, tam, rnd);
+  // capim, florzinhas e moitas do chão balançam com o vento
+  M.coisas.children.forEach(o => { if (o.userData.k || o.userData.tick || o.userData.nome) return; const b = new THREE.Box3().setFromObject(o), h = b.max.y - b.min.y; if (h > 0 && h < .35) vento(o, .06 + rnd() * .04, 1.6 + rnd() * .8); });
+  // flores balançando cada uma no seu ritmo
+  M.mundo.traverse(o => { if (o.userData.cab && !o.userData.tick) { const f = rnd() * 6, r0x = o.rotation.x, r0z = o.rotation.z; o.userData.tick = s => { o.rotation.z = r0z + Math.sin(s * 1.7 + f) * .12; o.rotation.x = r0x + Math.cos(s * 1.3 + f) * .08; }; } });
+  // pétalas caindo das árvores floridas e ondinhas no lago
+  M.mundo.traverse(o => { const nm = o.userData.nome; if (nm && PETALA[nm] && !o.userData.plv && o !== M.plv) chuvaPetalas(o, PETALA[nm], rnd); });
+  M.mundo.traverse(o => { if (o.userData.nome === 'lago' && !o.userData.ondas) { o.userData.ondas = 1; ondinhas(o, rnd); } });
+  // grandes: bando de pássaros, e o clima de cada ambiente
+  M.mundo.add(B.mar ? bando(rnd, 0, true) : bando(rnd, bioma === 'bruxas' ? 0x2a2030 : 0x3a3a48));
+  if (bioma === 'campo' || bioma === 'pascoa' || bioma === 'zen') M.mundo.add(flutuantes(bioma === 'campo' ? 'semente' : 'polen', 26, tam - .6, rnd));
+  if (B.rola) { M.mundo.add(redemoinho(rnd, tam)); M.mundo.add(flutuantes('poeira', 22, tam - .6, rnd)); }
+  if (B.mar) M.mundo.add(flutuantes('polen', 12, tam - .6, rnd));
+  if (bioma === 'bruxas') M.mundo.add(nevoa(rnd, tam));
+  if (bioma === 'floresta') M.mundo.add(nevoa(rnd, tam, 0xd6f5e6));
+  if (B.neve) M.mundo.add(brilhosNeve(rnd, tam - .5));
+  if (bioma === 'outono') M.mundo.add(flutuantes('polen', 14, tam - .6, rnd));
+}
 /* ===== Mundo de ilhas: cada ambiente é uma ilha, ligadas por um caminho de pedras. A câmera mostra uma ilha por vez. ===== */
 const ILHA_D = 15; // distância entre ilhas
 function posIlha(i) { const zig = i % 2 ? 2.6 : -2.6; return new THREE.Vector3(i * ILHA_D * .7071 + zig * .7071, 0, i * ILHA_D * .7071 - zig * .7071); }
@@ -900,7 +1016,7 @@ function criarMundo(canvas, op = {}) {
   const raiz = G(), arq = G(); raiz.add(arq); cena.add(raiz);
   const L = luzes(cena, 7.5); ambiente(r, cena, false);
   const chao = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .2 })); chao.rotation.x = -Math.PI / 2; chao.position.y = -1.05; chao.receiveShadow = true; cena.add(chao);
-  function enquadra() { const a = W() / H(), v = Math.max(tam * .62, tam * .76 / a); cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix(); r.setSize(W(), H(), false); }
+  let ZM = 1; function enquadra() { const a = W() / H(), v = Math.max(tam * .62, tam * .76 / a) / ZM; cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix(); r.setSize(W(), H(), false); }
   cam.position.set(10, 8.4, 10); cam.lookAt(0, .05, 0); enquadra();
   const ilhas = op.ilhas || [{ bioma: 'campo', mapa: [] }], I = [];
   let cur = Math.max(0, Math.min(ilhas.length - 1, op.atual || 0)), noite = !!op.noite;
@@ -910,6 +1026,7 @@ function criarMundo(canvas, op = {}) {
     const M = montarMundo({ bioma: il.bioma, mapa: il.mapa, planta: op.planta, semente: 11 + i * 7, onAuto: novos => op.onMapa && op.onMapa(i, il.mapa) });
     M.mundo.position.copy(posIlha(i)); arq.add(M.mundo); envInt(M.mundo, .45);
     const part = M.B.part ? particulas(M.B.part, M.B.part === 'neve' ? 70 : 34, tam - .6) : null; if (part) M.mundo.add(part);
+    try { vida(M, il.bioma, tam, 31 + i * 5); } catch (e) { console.warn('vida', e); }
     const ticks = []; M.mundo.traverse(o => { if (o.userData.tick) ticks.push(o); }); aplicaNoite(M.mundo, L, noite, M.B.magica);
     return (I[i] = { M, ticks }); }
   function visiveis() { I.forEach((x, i) => { if (x) x.M.mundo.visible = Math.abs(i - cur) <= 1; }); }
@@ -923,18 +1040,24 @@ function criarMundo(canvas, op = {}) {
   const foco = posIlha(cur).clone(); arq.position.copy(foco).negate();
   function irIlha(i) { if (i < 0 || i >= ilhas.length || i === cur) return; selecionar(null); cur = i; constroi(i); visiveis(); setTimeout(() => { constroi(i + 1); constroi(i - 1); visiveis(); setNoite(noite); }, 900); if (op.onIlha) op.onIlha(i); }
   // ----- gestos: arrastar gira; tocar faz o bicho reagir; no modo editar, arrastar move a coisa escolhida -----
-  let ang = op.angulo ?? -.15, alvo = ang, arr = false, x0 = 0, mov = 0, ultimo = performance.now(), editando = false, sel = null, arrastando = false; raiz.rotation.y = ang;
+  let y0 = 0, dOff = null, ang = op.angulo ?? -.15, alvo = ang, arr = false, x0 = 0, mov = 0, ultimo = performance.now(), editando = false, sel = null, arrastando = false; raiz.rotation.y = ang;
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.02), pp = new THREE.Vector3();
   const anel = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, depthTest: false })); anel.rotation.x = Math.PI / 2; anel.renderOrder = 9; anel.visible = false;
   const raioPt = e => { const b = canvas.getBoundingClientRect(); pt.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(pt, cam); };
-  const editavelEm = e => { if (!I[cur]) return null; raioPt(e); const hits = ray.intersectObjects(I[cur].M.coisas.children, true); for (const h of hits) { let o = h.object; while (o && !o.userData.k) o = o.parent; if (o) return o; } return null; };
+  const editavelEm = e => { if (!I[cur]) return null;
+    // item pequeno bem perto do dedo ganha de um grande que esteja na frente
+    let pq = null, dp = 34; I[cur].M.coisas.children.forEach(o => { if (!o.userData.k || raioDe(o.userData.k) > .32) return; const p = naTela(o), d = Math.hypot(p.x - e.clientX, p.y - e.clientY + 8); if (d < dp) { dp = d; pq = o; } }); if (pq) return pq;
+    raioPt(e); const hits = ray.intersectObjects(I[cur].M.coisas.children, true); for (const h of hits) { let o = h.object; while (o && !o.userData.k) o = o.parent; if (o) return o; }
+    // itens pequenos: pega o mais perto do dedo, mesmo sem acertar em cheio
+    let melhor = null, dm = 46; I[cur].M.coisas.children.forEach(o => { if (!o.userData.k) return; const p = naTela(o), d = Math.hypot(p.x - e.clientX, p.y - e.clientY + 8); if (d < dm) { dm = d; melhor = o; } }); return melhor; };
+  const pertoSel = e => { if (!sel) return false; const p = naTela(sel); return Math.hypot(p.x - e.clientX, p.y - e.clientY) < 70; };
   function selecionar(o) { sel = o; if (anel.parent) anel.parent.remove(anel); anel.visible = !!o; if (o) { I[cur].M.coisas.add(anel); anel.scale.setScalar(raioDe(o.userData.k) + .08); } if (op.onSel) op.onSel(o ? o.userData.k : null); }
   const salvar = () => { if (op.onMapa) op.onMapa(cur, ilhas[cur].mapa); };
-  const down = e => { arr = true; x0 = e.clientX; mov = 0; ultimo = performance.now(); arrastando = false; if (editando) { const o = editavelEm(e); if (o && o === sel) arrastando = true; } };
-  const move = e => { if (!arr) return; mov += Math.abs(e.clientX - x0); ultimo = performance.now();
-    if (arrastando && sel) { raioPt(e); if (ray.ray.intersectPlane(plano, pp)) { const l = I[cur].M.coisas.worldToLocal(pp.clone()), lim = tam / 2 - .3, x = Math.max(-lim, Math.min(lim, l.x)), z = Math.max(-lim, Math.min(lim, l.z)); const ed = sel.userData.e; ed.x = +x.toFixed(2); ed.z = +z.toFixed(2); if (sel.userData.mover) sel.userData.mover(x, z); else { sel.position.x = x; sel.position.z = z; } } e.preventDefault && e.preventDefault(); }
+  const down = e => { arr = true; x0 = e.clientX; y0 = e.clientY; mov = 0; dOff = null; ultimo = performance.now(); arrastando = false; if (editando) { const o = editavelEm(e); if (o && o !== sel && !pertoSel(e)) selecionar(o); if ((o && o === sel) || pertoSel(e)) { arrastando = true; if (e.cancelable) e.preventDefault(); } } };
+  const move = e => { if (!arr) return; mov += Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0); y0 = e.clientY; ultimo = performance.now();
+    if (arrastando && sel) { raioPt(e); if (ray.ray.intersectPlane(plano, pp)) { const l = I[cur].M.coisas.worldToLocal(pp.clone()); if (!dOff) dOff = { x: sel.position.x - l.x, z: sel.position.z - l.z }; l.x += dOff.x; l.z += dOff.z; const lim = tam / 2 - .3, x = Math.max(-lim, Math.min(lim, l.x)), z = Math.max(-lim, Math.min(lim, l.z)); const ed = sel.userData.e; ed.x = +x.toFixed(2); ed.z = +z.toFixed(2); if (sel.userData.mover) sel.userData.mover(x, z); else { sel.position.x = x; sel.position.z = z; } } e.preventDefault && e.preventDefault(); }
     else alvo += (e.clientX - x0) * .012; x0 = e.clientX; };
-  const up = e => { if (!arr) return; arr = false; if (arrastando) { arrastando = false; salvar(); return; } if (mov > 8) return;
+  const up = e => { if (!arr) return; arr = false; if (arrastando) { arrastando = false; if (mov > 8) salvar(); return; } if (mov > 8) return;
     if (editando) { selecionar(editavelEm(e)); return; }
     raioPt(e); if (!I[cur]) return; const hit = ray.intersectObjects(I[cur].M.coisas.children, true)[0]; let o = hit && hit.object; while (o && !o.userData.toque) o = o.parent; if (!o) return; o.userData.toque(); coracoes(o.getWorldPosition(new THREE.Vector3())); if (op.onToque) op.onToque(o.userData.nome || (o.parent && o.parent.userData.nome) || ''); };
   canvas.addEventListener('pointerdown', down); addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); canvas.style.touchAction = 'pan-y';
@@ -959,9 +1082,9 @@ function criarMundo(canvas, op = {}) {
   const ro = new ResizeObserver(() => enquadra()); ro.observe(canvas);
   function reconstruir(i) { const x = I[i]; if (!x) return; arq.remove(x.M.mundo); x.M.mundo.traverse(o => { if (o.geometry) o.geometry.dispose(); }); I[i] = null; constroi(i); visiveis(); setNoite(noite); }
   const naTela = o => { const v = o.getWorldPosition(new THREE.Vector3()); v.y += .15; v.project(cam); const b = canvas.getBoundingClientRect(); return { x: b.left + (v.x + 1) / 2 * b.width, y: b.top + (1 - v.y) / 2 * b.height }; };
-  const api = { ativo: () => vivo, ondeSel: () => sel ? naTela(sel) : null, ondeK: k => { const x = I[cur]; if (!x) return null; const o = x.M.coisas.children.find(c => c.userData.k === k); return o ? naTela(o) : null; }, setNoite: n => setNoite(n), irIlha, ilha: () => cur, total: () => ilhas.length,
+  const api = { zoom: z => { ZM = z || 1; enquadra(); }, ativo: () => vivo, ondeSel: () => sel ? naTela(sel) : null, selK: () => sel ? sel.userData.k : null, ondeK: k => { const x = I[cur]; if (!x) return null; const o = x.M.coisas.children.find(c => c.userData.k === k); return o ? naTela(o) : null; }, setNoite: n => setNoite(n), irIlha, ilha: () => cur, total: () => ilhas.length,
     foto: () => { r.render(cena, cam); return canvas.toDataURL('image/png'); }, girar: d => { alvo += d; ultimo = performance.now(); },
-    editar(on) { editando = !!on; if (!on) { selecionar(null); reconstruir(cur); } },
+    editar(on) { editando = !!on; canvas.style.touchAction = editando ? 'none' : 'pan-y'; if (!on) { selecionar(null); reconstruir(cur); } },
     girarSel(g = 45) { if (!sel) return; const e = sel.userData.e; e.r = ((e.r || 0) + g) % 360; if (!sel.userData.k.startsWith('ani:') || sel.userData.k === 'ani:peixes') sel.rotation.y = e.r * Math.PI / 180; else sel.rotation.y += g * Math.PI / 180; salvar(); },
     guardarSel() { if (!sel) return null; const k = sel.userData.k, il = ilhas[cur]; il.mapa.splice(il.mapa.indexOf(sel.userData.e), 1); const o = sel; selecionar(null); o.parent.remove(o); salvar(); return k; },
     adicionar(k) { const x = I[cur]; if (!x) return; const e = { k }, rr = raioDe(k); let v = null; for (let i = 0; i < 90 && !v; i++) { const a = i * 2.39996, d = Math.sqrt(i / 90) * 2.5, px = Math.cos(a) * d, pz = Math.sin(a) * d; if (Math.abs(px) < tam / 2 - .35 && Math.abs(pz) < tam / 2 - .35 && ilhas[cur].mapa.every(m => Math.hypot(m.x - px, m.z - pz) > raioDe(m.k) + rr)) v = [px, pz]; }

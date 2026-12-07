@@ -52,7 +52,7 @@
   }
   html, body { background: var(--bg); color: var(--tx); font: 14px/1.4 Urbanist, system-ui, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
-  body { overscroll-behavior-y: none; padding-top: env(safe-area-inset-top); }
+  html { overscroll-behavior-y: none; } body { overscroll-behavior-y: none; padding-top: env(safe-area-inset-top); }
   button, .day, .row, .appi, .chip { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; border: 0; background: none; }
@@ -3679,7 +3679,7 @@
   .gx-3d { display: block; width: min(230px, 58vw); height: min(230px, 58vw); margin: -10px auto -14px; } .gx-flor svg { display: block; width: 140px; height: 150px; margin: 0 auto; }
   .lj-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; }
   .lj-it { display: grid; justify-items: center; gap: 4px; border: 0; border-radius: 16px; padding: 12px 6px 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font: inherit; color: var(--tx); cursor: pointer; text-align: center; min-width: 0; }
-  .lj-it b { font-size: 13px; line-height: 1.2; } .lj-it small { font-size: 12px; font-weight: 800; color: #a16207; } .lj-it.tem small { color: #16a34a; } .lj-ok { width: 18px; height: 18px; display: block; margin: 0 auto; } .lj-it.falta { opacity: .55; } .lj-it.tem { box-shadow: inset 0 0 0 2px #16a34a; } .lj-it.conf { box-shadow: inset 0 0 0 2px #eab308; background: color-mix(in srgb, #facc15 14%, var(--card)); animation: ljPulse .9s ease-in-out infinite alternate; } .lj-it.conf small { color: #a16207; } @keyframes ljPulse { to { transform: scale(1.03); } }
+  .lj-it b { font-size: 13px; line-height: 1.2; } .lj-it small { font-size: 12px; font-weight: 800; color: #a16207; } .lj-it.tem small { color: #16a34a; } .jd-troca { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 12px; font-weight: 800; font-size: 15px; } .jd-troca span { font-weight: 600; font-size: 13px; color: var(--sub, #888); margin-left: 6px; } .jd-sem .conf { box-shadow: inset 0 0 0 2px #eab308; } .lj-ok { width: 18px; height: 18px; display: block; margin: 0 auto; } .lj-it.falta { opacity: .55; } .lj-it.tem { box-shadow: inset 0 0 0 2px #16a34a; } .lj-it.conf { box-shadow: inset 0 0 0 2px #eab308; background: color-mix(in srgb, #facc15 14%, var(--card)); animation: ljPulse .9s ease-in-out infinite alternate; } .lj-it.conf small { color: #a16207; } @keyframes ljPulse { to { transform: scale(1.03); } }
   .lj-emo { font-style: normal; font-size: 30px; line-height: 1.2; } .lj-tp { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 62px; height: 44px; padding: 5px; border-radius: 11px; background: var(--d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); } .lj-tp u { border-radius: 5px; } .lj-tp u:nth-child(1) { grid-row: span 2; background: var(--a); } .lj-tp u:nth-child(2) { background: var(--b); } .lj-tp u:nth-child(3) { background: var(--c); } .lj-av { padding: 6px; } .lj-av .av3 { width: 44px; height: 44px; font-size: 18px; } .lj-tira { display: block; margin: 12px auto 0; }
   .av3[class*="mold-"], .cabeca .avatar[class*="mold-"] { position: relative; overflow: visible; } .cabeca .avatar[class*="mold-"]::after { border-radius: 50%; }
   .av3[class*="mold-"]::before, .avatar[class*="mold-"]::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); }
@@ -4993,7 +4993,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '168', VERSAO_NOME = '73', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '169', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6620,10 +6620,11 @@ function cartaoJardim() {
     <div class="jd-t"><small>Seu jardim</small><b>${esc(jardimNome(j.p, j.st))}</b><p>${frase}</p><div class="jd-bar"><i style="width:${pct}%"></i></div></div>${ic('chev')}</button>`;
 }
 function jardimInfo() { ACOES.ir({ v: 'jardim' }); }
+const TROCA_SEM = 100, trocaPaga = () => { const j = jardimEstado(); return !E.dono && !!(j && j.p && j.st < 5); };
 function jardimSementes() {
-  const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {};
+  const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {}, paga = trocaPaga(); E.semConf = '';
   Object.keys(JARDIM_ESP).forEach(e => (grupos[JARDIM_ESP[e].g] = grupos[JARDIM_ESP[e].g] || []).push(e));
-  abrirVeu(`<h2>Escolha uma semente</h2><p class="nota">${atual && !atual.f ? 'A planta de agora será trocada e a nova começa do zero.' : 'Cuide dela marcando seus hábitos. Quando florir, ela fica no seu jardim.'}</p>
+  abrirVeu(`<h2>Escolha uma semente</h2>${paga ? `<p class="jd-troca">Trocar ${MOEDA} ${TROCA_SEM}<span>Você tem ${moedas()}</span></p>` : `<p class="nota">Cuide dela marcando seus hábitos. Quando florir, ela fica no seu jardim.</p>`}
     <div class="jd-sem"><button class="surp" data-a="jardimPlantar" data-v="Surpresa"><span class="jd-q">?</span><small>Surpresa</small><em>Sortida</em></button></div>
     ${Object.entries(grupos).map(([g, es]) => `<div class="lj-gt">${esc(g)}</div><div class="jd-sem">${es.map(e => semLiberada(e) ? `<button data-a="jardimPlantar" data-v="${e}">${img3d('sem:' + e)}<small>${e}</small></button>`
       : `<button class="bloq" data-a="lojaAba" data-v="${JARDIM_ESP[e].amb ? 'ambientes' : 'sementes'}">${img3d('sem:' + e)}<small>${e}</small>${JARDIM_ESP[e].amb ? '' : `<em>${MOEDA} ${JARDIM_ESP[e].p}</em>`}</button>`).join('')}</div>`).join('')}
@@ -6631,6 +6632,10 @@ function jardimSementes() {
   pintar3D($('veu'));
 }
 function jardimPlantar(v) {
+  if (trocaPaga()) { if (moedas() < TROCA_SEM) return toast(`Faltam ${TROCA_SEM - moedas()} moedas para trocar`, true);
+    if (E.semConf !== v) { vibrar(8); E.semConf = v; $('veu').querySelectorAll('[data-a="jardimPlantar"]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('conf', on); let em = b.querySelector('em.tq2'); if (on && !em) { em = document.createElement('em'); em.className = 'tq2'; em.textContent = 'Toque de novo'; b.appendChild(em); } if (!on && em) em.remove(); b.querySelectorAll('em:not(.tq2)').forEach(x => x.hidden = on); }); return; }
+    const d = lojaDados(); d.g = num(d.g) + TROCA_SEM; salvarConfig({ Loja: JSON.stringify(d) }, ''); }
+  E.semConf = '';
   const nomes = Object.keys(JARDIM_ESP).filter(semLiberada), s = v === 'Surpresa', e = s ? nomes[Math.floor(Math.random() * nomes.length)] : v;
   fecharVeu(); salvarConfig({ Jardim: JSON.stringify({ e, s: s ? 1 : 0, d: hojeIso() }) }, s ? 'Semente surpresa plantada' : `${e} plantado`.replace(/^(.+a) plantado/, '$1 plantada'));
   ls.set('mdd_jardim2', null); render();
@@ -16424,15 +16429,15 @@ function jardimMontar() {
   if (!tem3D()) { host.classList.add('sem3d'); host.innerHTML = `<div class="jd-sem3d">${(() => { const j = jardimEstado(); return j && j.p ? svgPlanta(j.st, j.sede, false, j.p.e, j.p.s) : svgPlanta(0, false); })()}<small>Seu aparelho não mostra o jardim em 3D</small></div>`; return; }
   if (!host.firstChild) host.innerHTML = '<i class="jd-carrega"></i>';
   carregar3D().then(() => { const h = $('jdPalco'); if (!h) return; const chave = jdChave();
-    if (JD3 && JD3.chave === chave && JD3.api.ativo()) { if (JD3.canvas.parentNode !== h) h.replaceChildren(JD3.canvas); JD3.api.setNoite(jdNoite()); jdAtualizaNav(JD3.api.ilha()); return; }
-    if (JD3) JD3.api.parar(); const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.replaceChildren(cv); E.jdEdit = false; $('jdPalcoW') && $('jdPalcoW').classList.remove('editando');
+    if (JD3 && JD3.chave === chave && JD3.api.ativo()) { if (JD3.canvas.parentNode !== h) h.replaceChildren(JD3.canvas); JD3.api.setNoite(jdNoite()); jdAtualizaNav(JD3.api.ilha()); const sk = E.jdEdit && JD3.api.selK && JD3.api.selK(); if (sk) { const p = $('jdPalcoW'), d = $('jdEdDica'); if (p) p.classList.add('com-sel'); if (d) d.textContent = `${jdNomeK(sk)}: arraste para mover`; } return; }
+    if (JD3) JD3.api.parar(); const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.replaceChildren(cv);
     const op = jdOpcoes(), cresceu = !!E.jdCresceu; E.jdCresceu = 0;
     JD3 = { chave, canvas: cv, api: Lote3D.criarMundo(cv, Object.assign(op, { cresceu,
       onToque: n => { vibrar(8); const nm = JD_NOMES()[n]; if (nm) toast(nm); else if (JARDIM_ESP[n]) toast(n); },
       onMapa: (i, lista) => jdSalvaIlha(i, lista),
       onIlha: i => { E.jdIlha = i; jdAtualizaNav(i); },
       onSel: k => { const p = $('jdPalcoW'); if (!p) return; p.classList.toggle('com-sel', !!k); const d = $('jdEdDica'); if (d) d.textContent = k ? `${jdNomeK(k)}: arraste para mover` : 'Toque em algo para escolher'; } })) };
-    JD3.chave = jdChave(); jdAtualizaNav(op.atual);
+    JD3.chave = jdChave(); jdAtualizaNav(op.atual); if (E.jdEdit) JD3.api.editar(true);
   }).catch(() => { const h = $('jdPalco'); if (h) h.innerHTML = '<div class="jd-sem3d"><small>Não deu para abrir o jardim agora. Confira a internet.</small></div>'; });
 }
 function telaJardim() {
@@ -16444,7 +16449,7 @@ function telaJardim() {
     info = `<div class="card jd-card jd-atual"><div class="jd-pv">${img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0))}</div><div class="jd-inf"><small>Plantando agora</small><b>${esc(jardimNome(j.p, j.st))}</b>
       <span class="${j.sede ? 'sede' : ''}">${j.sede ? 'Com sede: marque um hábito hoje' : jardimEtapa(j.p, j.st)}</span><div class="jd-bar"><i style="width:${pct}%"></i></div>
       <small class="nota">${j.st === 5 ? 'Floresceu e foi para a sua coleção' : `${j.n} de ${j.prox} dias com hábito para a próxima etapa`}</small>
-      <button class="btns" data-a="jardimSementes">${j.st === 5 ? 'Plantar outra' : 'Trocar semente'}</button></div></div>`; }
+      <button class="btns" data-a="jardimSementes">${j.st === 5 ? 'Plantar outra' : E.dono ? 'Trocar semente' : `Trocar semente · ${MOEDA} ${TROCA_SEM}`}</button></div></div>`; }
   const ambs = AMBIENTES.map(x => { const tem = ambTem(x.id), i = il.indexOf(x.id), m = x.meta ? ambMeta(x) : null, fora = x.epoca && !ambNaEpoca(x.epoca);
     const sub = tem ? '' : m ? `${m.v} de ${m.alvo}` : fora ? `Só ${x.quando}` : `${MOEDA} ${x.p}`;
     return `<button class="${tem ? '' : 'bloq'} ${i === cur ? 'on' : ''}" ${tem ? `data-a="jdVaiIlha" data-i="${i}"` : `data-a="lojaAba" data-v="ambientes"`}>${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${tem ? '' : `<small>${m ? ic('lock') + ' ' : ''}${sub}</small>`}${m && !tem ? `<em>${esc(x.meta[2])}</em>` : ''}</button>`; }).join('');
@@ -16470,7 +16475,7 @@ Object.assign(ACOES, {
   jdGuardar: () => { if (!JD3) return; const k = JD3.api.guardarSel(); if (!k) return toast('Toque em algo no jardim primeiro'); const off = jdOff0(); if (!off.includes(k)) off.push(k); salvarConfig({ JardimOff: JSON.stringify(off) }, ''); JD3.chave = jdChave(); vibrar(10); render(); },
   jdPor: ({ v }) => { if (!JD3) return; donoPega(v); salvarConfig({ JardimOff: JSON.stringify(jdOff0().filter(x => x !== v)) }, ''); JD3.api.adicionar(v); JD3.chave = jdChave(); vibrar(10); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
   jdFoto: () => { if (!JD3 || !JD3.api.ativo()) return; try { const a = document.createElement('a'); a.href = JD3.api.foto(); a.download = 'meu-jardim.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Foto do jardim salva'); } catch (e) { toast('Não deu para salvar a foto', true); } },
-  jardimAbre: () => ACOES.ir({ v: 'jardim' }),
+  jardimAbre: () => { E.jdEdit = false; ACOES.ir({ v: 'jardim' }); },
 });
 /* ----- flor que floresceu aparece em 3D (se o aparelho mostra 3D; senão fica o desenho) ----- */
 const GX3D = { flor: ['.gx-flor', d => 'planta:' + d.e] };
