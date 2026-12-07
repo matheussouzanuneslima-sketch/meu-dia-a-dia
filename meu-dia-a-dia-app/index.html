@@ -3686,6 +3686,7 @@
   .jd-edbar button.pr { background: #4fb35a; color: #fff; } .jd-edbar .jd-so-ani { display: none; } .lj-hab { display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--sub); margin: -2px 0 2px; } .lj-hab svg.i { width: 11px; height: 11px; } .jd-palco.sel-ani .jd-edbar .jd-so-ani { display: grid; } .jd-col3 button.bloq .m3d { filter: grayscale(.8); opacity: .55; } .jd-col3 button em { display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal; font-size: 10px; font-weight: 800; color: var(--sub); } .jd-col3 button em svg.i { width: 11px; height: 11px; } .jd-cores { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } .jd-palco:not(.com-sel) .jd-edbar button:not(.pr) { opacity: .35; pointer-events: none; }
   .jd-palco.editando .jd-edbar { display: flex; } .jd-palco.editando .jd-dica, .jd-palco.editando .jd-nav, .jd-palco.editando .jd-ctl button:not([data-a="jdEditar"]) { display: none; } .jd-palco.editando { box-shadow: inset 0 0 0 3px #4fb35a; }
   .jd-palco.noite .jd-edbar { background: rgba(30,32,60,.82); color: #fff; } .jd-palco.noite .jd-edbar button:not(.pr) { background: rgba(255,255,255,.1); }
+  .jd-palco.b-selva { background: linear-gradient(180deg, #e3f2d9, #c3dfb0); } .jd-palco.b-lagoa { background: linear-gradient(180deg, #e2f0f4, #c9e2cf); } .jd-palco.b-colinas { background: linear-gradient(180deg, #eef6e2, #d6ebc0); } .jd-palco.b-coral { background: linear-gradient(180deg, #dff4f4, #f1e3c4); } .jd-palco.b-pantano { background: linear-gradient(180deg, #e4e9dc, #c8d2b8); } .jd-palco.b-doces { background: linear-gradient(180deg, #fde8f1, #f3d0e2); } .jd-palco.b-vulcao { background: linear-gradient(180deg, #efe2dc, #cdb8b4); } .jd-palco.b-cristal { background: linear-gradient(180deg, #ece6f8, #cfc4ea); } .jd-palco.b-geleira { background: linear-gradient(180deg, #eef4fa, #d4e2f0); }
   .jd-palco.b-bruxas { background: linear-gradient(180deg, #e9dcf0, #cdb6d6); } .jd-palco.b-natal { background: linear-gradient(180deg, #eef2f6, #d6e0ea); } .jd-palco.b-pascoa { background: linear-gradient(180deg, #fbeef3, #f0dce6); } .jd-palco.b-outono { background: linear-gradient(180deg, #f6e6cf, #e6c9a0); }
   .jd-palco.noite.b-bruxas { background: radial-gradient(120% 85% at 50% 0%, #4a2f6e, #1a1030 72%); }
   .ini-pg { padding: 2px 14px; display: grid; } .ipg { display: flex; align-items: center; gap: 13px; width: 100%; border: 0; background: none; color: inherit; text-align: left; padding: 9px 0; font: inherit; }
@@ -5342,7 +5343,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '193', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '194', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6860,6 +6861,24 @@ const JARDIM_ESP = {
   'Jacinto': { e: '', t: 'flor', g: 'Páscoa', amb: 'pascoa', vis: ['borboleta'] },
   'Flor-lua': { e: '', t: 'flor', g: 'Floresta encantada', amb: 'floresta', fim: 'Brilhando', vis: ['borboleta'] },
   'Sino-de-fada': { e: '', t: 'flor', g: 'Floresta encantada', amb: 'floresta', fim: 'Brilhando', n: ['Crescendo', 'Curvando hastes', 'Com sininhos'] },
+  'Helicônia': { e: '', t: 'flor', g: 'Selva', amb: 'selva', vis: ['beijaflor'] },
+  'Bromélia': { e: '', t: 'flor', g: 'Selva', amb: 'selva', vis: ['beijaflor', 'borboleta'] },
+  'Íris': { e: '', t: 'flor', g: 'Lago da montanha', amb: 'lagoa', vis: ['borboleta'] },
+  'Taboa': { e: '', t: 'flor', g: 'Lago da montanha', amb: 'lagoa', vis: ['passarinho'], fim: 'Com espigas' },
+  'Tremoço': { e: '', t: 'flor', g: 'Colina das flores', amb: 'colinas', vis: ['abelha', 'borboleta'] },
+  'Camomila': { e: '', t: 'flor', g: 'Colina das flores', amb: 'colinas', vis: ['abelha'] },
+  'Plumeria': { e: '', t: 'arvore', g: 'Ilha de coral', amb: 'coral', vis: ['beijaflor'] },
+  'Flor-de-coral': { e: '', t: 'flor', g: 'Ilha de coral', amb: 'coral', vis: ['borboleta'] },
+  'Mangue': { e: '', t: 'arvore', g: 'Pântano', amb: 'pantano', vis: ['passarinho'] },
+  'Planta-jarro': { e: '', t: 'flor', g: 'Pântano', amb: 'pantano', fim: 'Jarros abertos', n: ['Crescendo', 'Fazendo jarros', 'Quase vermelha'] },
+  'Pirulito-flor': { e: '', t: 'flor', g: 'Terra dos doces', amb: 'doces', fim: 'Docinho', vis: ['borboleta'] },
+  'Algodão-doce': { e: '', t: 'arvore', g: 'Terra dos doces', amb: 'doces', vis: ['borboleta', 'abelha'] },
+  'Flor-de-fogo': { e: '', t: 'flor', g: 'Vulcão', amb: 'vulcao', fim: 'Brilhando', vis: ['borboleta'] },
+  'Cacto-de-brasa': { e: '', t: 'cacto', g: 'Vulcão', amb: 'vulcao', fim: 'Em brasa' },
+  'Flor-de-cristal': { e: '', t: 'flor', g: 'Caverna de cristal', amb: 'cristal', fim: 'Brilhando', vis: ['borboleta'] },
+  'Lírio-azul': { e: '', t: 'flor', g: 'Caverna de cristal', amb: 'cristal', fim: 'Brilhando', vis: ['borboleta'] },
+  'Flor-de-gelo': { e: '', t: 'flor', g: 'Geleira', amb: 'geleira', fim: 'Brilhando', vis: ['passarinho'] },
+  'Edelvais': { e: '', t: 'flor', g: 'Geleira', amb: 'geleira', vis: ['abelha'] },
 };
 const semLiberada = e => { const x = JARDIM_ESP[e]; return x.amb ? ambTem(x.amb) : !x.p || lojaTem('sem:' + e); };
 const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'null'); return p && JARDIM_ESP[p.e] ? p : null; } catch (e) { return null; } };
@@ -16986,7 +17005,7 @@ const LOJA = {
   animais: [['borboletas', '', 'Borboletas', 80], ['abelhas', '', 'Abelhas', 80], ['passaros', '', 'Passarinhos', 100], ['coelho', '', 'Coelho', 120], ['sapo', '', 'Sapo', 120], ['galinha', '', 'Galinha e pintinhos', 140], ['caranguejo', '', 'Caranguejo', 140],
     ['peixes', '', 'Peixes koi', 150], ['tartaruga', '', 'Tartaruga', 150], ['esquilo', '', 'Esquilo', 160], ['gato', '', 'Gato', 180], ['ovelha', '', 'Ovelha', 180], ['cachorro', '', 'Cachorro', 200], ['pinguim', '', 'Pinguim', 220], ['raposa', '', 'Raposa', 240], ['coruja', '', 'Coruja', 260],
     ['pato', '', 'Pato', 150], ['lagarto', '', 'Lagarto', 160], ['porco', '', 'Porquinho', 170], ['rena', '', 'Rena', 260], ['urso', '', 'Urso-polar', 300],
-    ['qpinto', '', 'Pintinho de cubo', 130], ['qcoelho', '', 'Coelho de cubo', 140], ['qsapo', '', 'Sapo de cubo', 140], ['qporco', '', 'Porquinho de cubo', 160], ['qovelha', '', 'Ovelha de cubo', 170], ['qvaca', '', 'Vaquinha de cubo', 190], ['qpanda', '', 'Panda de cubo', 210], ['qtigre', '', 'Tigre de cubo', 230], ['qdragao', '', 'Dragãozinho de cubo', 260]],
+    ['vagalumes', '', 'Vagalumes', 120], ['cabra', '', 'Cabrinha', 180], ['lontra', '', 'Lontra', 190], ['macaco', '', 'Macaquinho', 220], ['flamingo', '', 'Flamingo', 220], ['foca', '', 'Foca', 230], ['jacare', '', 'Jacaré', 240], ['unicornio', '', 'Unicórnio', 320], ['dragao', '', 'Dragãozinho', 340]],
   jardim: [['cogumelos', '', 'Cogumelos', 40], ['pedras', '', 'Pedras', 80], ['catavento', '', 'Cata-vento', 90], ['cerca', '', 'Cerquinha', 100], ['banco', '', 'Banco', 120], ['espantalho', '', 'Espantalho', 140], ['passarinho', '', 'Casinha de passarinho', 150],
     ['colmeia', '', 'Colmeia', 160], ['luzes', '', 'Varal de luzes', 180], ['poste', '', 'Poste', 120], ['lanterna', '', 'Lanterna de pedra', 220], ['fogueira', '', 'Fogueira', 240], ['lago', '', 'Laguinho com pato', 250], ['balanco', '', 'Balanço', 280],
     ['fonte', '', 'Fonte', 300], ['pergola', '', 'Pérgola florida', 320], ['moinho', '', 'Moinho', 400],
@@ -17003,6 +17022,15 @@ const AMBIENTES = [
   { id: 'zen', n: 'Jardim japonês', meta: ['flores', 5, 'Tenha 5 plantas floridas'] },
   { id: 'inverno', n: 'Inverno', meta: ['hab', 150, 'Marque 150 hábitos'] },
   { id: 'floresta', n: 'Floresta encantada', p: 600 },
+  { id: 'selva', n: 'Selva', p: 500 },
+  { id: 'lagoa', n: 'Lago da montanha', p: 500 },
+  { id: 'colinas', n: 'Colina das flores', p: 450 },
+  { id: 'coral', n: 'Ilha de coral', p: 550 },
+  { id: 'pantano', n: 'Pântano', p: 500 },
+  { id: 'doces', n: 'Terra dos doces', p: 600 },
+  { id: 'vulcao', n: 'Vulcão', p: 650 },
+  { id: 'cristal', n: 'Caverna de cristal', p: 700 },
+  { id: 'geleira', n: 'Geleira', p: 600 },
   { id: 'bruxas', n: 'Dia das Bruxas', p: 450, epoca: 'bruxas', quando: 'de 15/10 a 5/11' },
   { id: 'natal', n: 'Natal', p: 450, epoca: 'natal', quando: 'de 1/12 a 6/1' },
   { id: 'pascoa', n: 'Páscoa', p: 450, epoca: 'pascoa', quando: 'nas semanas da Páscoa' },
@@ -17119,16 +17147,17 @@ const jdIlhas = () => AMBIENTES.filter(a => ambTem(a.id)).map(a => a.id).concat(
 const jdIlhaNome = id => ambDe(jdBio(id)).n + (id.includes('#') ? ' ' + id.split('#')[1] : '');
 const jdCopias = () => { try { return JSON.parse(cfg('JardimCopias', '') || '[]'); } catch (e) { return []; } };
 const JD_ILHA_P = 200, JD_MAX_ANI = 5;
-const FRIO = ['inverno', 'natal'];
-const ANI_HAB = { pinguim: FRIO, urso: FRIO, rena: FRIO, caranguejo: ['praia'], lagarto: ['deserto'], tartaruga: ['campo', 'praia', 'zen', 'floresta', 'pascoa', 'outono'], sapo: ['campo', 'zen', 'floresta', 'pascoa', 'outono', 'bruxas'] };
+const FRIO = ['inverno', 'natal', 'geleira'];
+const ANI_HAB = { pinguim: FRIO, urso: FRIO, rena: FRIO, caranguejo: ['praia', 'coral'], lagarto: ['deserto', 'selva', 'vulcao'], tartaruga: ['campo', 'praia', 'zen', 'floresta', 'pascoa', 'outono', 'coral', 'lagoa', 'pantano', 'selva'], sapo: ['campo', 'zen', 'floresta', 'pascoa', 'outono', 'bruxas', 'lagoa', 'pantano', 'selva'],
+  macaco: ['selva'], dragao: ['vulcao'], vagalumes: ['cristal', 'pantano', 'floresta', 'lagoa', 'selva'], lontra: ['lagoa', 'pantano'], flamingo: ['coral', 'praia'], unicornio: ['doces', 'floresta'], jacare: ['pantano', 'selva'], cabra: ['colinas', 'campo', 'lagoa'], foca: ['geleira', 'inverno'] };
 const aniId = k => String(k).split(':')[1];
 const aniPode = (id, bio) => !ANI_HAB[id] || ANI_HAB[id].includes(bio);
-const aniOnde = id => (ANI_HAB[id] || []).map(b => ambDe(b).n).join(' e ');
+const aniOnde = id => { const l = (ANI_HAB[id] || []).map(b => ambDe(b).n); return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join(''); };
 const jdCores = () => { try { return JSON.parse(cfg('JardimCores', '') || '{}'); } catch (e) { return {}; } };
 const nCoresAni = id => (window.Lote3D && Lote3D.coresBicho && Lote3D.coresBicho[id]) || 1;
 // plantas de clima quente não vão para a neve, e as de frio não vão para o deserto e a praia
 const PL_QUENTE = ['Cacto', 'Suculenta', 'Babosa', 'Cacto-bola', 'Coqueiro', 'Bananeira', 'Costela-de-adão', 'Hibisco', 'Ave-do-paraíso', 'Ipê-amarelo', 'Ipê-roxo', 'Jabuticabeira', 'Laranjeira', 'Limoeiro', 'Lótus', 'Vitória-régia', 'Girassol'];
-const PL_FRIA = ['Pinheiro-nevado', 'Azevinho', 'Pinheirinho-de-natal', 'Rosa-de-natal'], BIO_QUENTE = ['deserto', 'praia'];
+const PL_FRIA = ['Pinheiro-nevado', 'Azevinho', 'Pinheirinho-de-natal', 'Rosa-de-natal'], BIO_QUENTE = ['deserto', 'praia', 'coral', 'vulcao', 'selva'];
 const plEsp = k => String(k).startsWith('pl:') ? k.split(':')[1] : null;
 const plPode = (e, bio) => !e || (PL_QUENTE.includes(e) ? !FRIO.includes(bio) : PL_FRIA.includes(e) ? !BIO_QUENTE.includes(bio) : true);
 const plOnde = e => PL_QUENTE.includes(e) ? 'Não aguenta neve' : 'Não aguenta calor';
@@ -17140,7 +17169,7 @@ const JD_NOMES = () => Object.fromEntries([].concat(LOJA.animais, LOJA.jardim).m
 function jdNomeK(k) { if (k === 'atual') { const p = jardimPlanta(); return p ? p.e : 'Planta'; } const [t, id] = k.split(':'); return t === 'pl' ? id : JD_NOMES()[id] || id; }
 function jdColocaveis() { const d = lojaDados(), j = jardimEstado(), out = [];
   if (j && j.p && j.st < 5) out.push('atual');
-  d.t.filter(i => /^(jd|ani):/.test(i)).concat(donoExtras()).forEach(k => out.push(k));
+  d.t.filter(i => /^(jd|ani):/.test(i) && !/^ani:q[a-z]/.test(i)).concat(donoExtras()).forEach(k => out.push(k));
   jdCopias().forEach(k => out.push(k));
   jardimColecao().forEach((c, i) => { if (JARDIM_ESP[c.e]) out.push('pl:' + c.e + ':' + i); }); return out; }
 function jdOpcoes() {
