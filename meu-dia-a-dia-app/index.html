@@ -5125,7 +5125,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '183', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '184', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9211,7 +9211,7 @@ const CARTAO = {
     const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
     const quando = n => { const q = String(n.Atualizado || n.Data || ''), d = q.slice(0, 10); if (!/^\d{4}-\d\d-\d\d/.test(d)) return ''; return `${+d.slice(8)} ${MES[+d.slice(5, 7) - 1]}${q.length > 11 ? ' · ' + q.slice(11, 16) : ''}`; };
     return `<div class="card ini-pg">${ns.map((n, i) => { const ft = fs[i], src = ft ? ft.d || E.fotos[ft.f] || '' : '', capa = capaNotaBg(n), pai = n.Pai && T('Notas').find(x => x.ID === n.Pai), et = n.Pasta || (pai ? tituloNota(pai) : '');
-      const mini = ft ? `<i class="ipg-f" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : `<i class="ipg-f ipg-c" style="background:${capa || corNota(n.Cor)[0]}">${capa ? '' : esc(iconeNota(n))}</i>`;
+      const mini = ft ? `<i class="ipg-f" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : `<i class="ipg-f ipg-c" style="background:${capa || corNota(n.Cor)[0]}">${capa && !n.Icone ? '' : esc(iconeNota(n))}</i>`;
       return `<button class="ipg" data-a="verNota" data-id="${esc(n.ID)}">${mini}<span class="ipg-t"><small>${quando(n)}</small><b>${esc(tituloNota(n))}</b>${et ? `<em>${esc(et)}</em>` : ''}</span></button>`; }).join('')}</div>`;
   },
   provas() {
