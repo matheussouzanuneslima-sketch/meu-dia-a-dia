@@ -1,6 +1,6 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v190';
+const VERSAO = 'mdd-v191';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
