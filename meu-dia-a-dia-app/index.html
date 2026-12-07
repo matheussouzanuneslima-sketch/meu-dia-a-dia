@@ -5127,7 +5127,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '187', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '188', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14305,12 +14305,12 @@ function ligarDoc() {
     if (b.classList.contains('nb-ck')) { e.preventDefault(); if (!b.textContent.trim()) { const p = document.createElement('p'); p.innerHTML = '<br>'; b.replaceWith(p); caretEm(p); } else { const t = document.createElement('template'); t.innerHTML = ck(); const n = t.content.firstChild; b.after(n); caretEm(n.querySelector('.nb-ct'), false); } salvarDoc(); }
     else if (b.classList.contains('nb-call') || b.tagName === 'BLOCKQUOTE' || b.tagName === 'H2' || b.tagName === 'H3') { e.preventDefault(); const p = document.createElement('p'); p.innerHTML = '<br>'; b.after(p); caretEm(p); salvarDoc(); }
   });
-  const pega = (x, y, alvo, toque) => { const td = alvo && alvo.closest && alvo.closest('#ntDoc td'); if (!td) return null; const tb = td.closest('table'), r = td.getBoundingClientRect(), z = toque ? 16 : 6, ref = !tb.classList.contains('sem-ref'), tr = td.parentNode;
-    const modo = ref && tr.rowIndex === 0 && y < r.top ? 'col' : ref && td.cellIndex === 0 && x < r.left ? 'lin' : r.right - x <= z && td.nextElementSibling ? 'col' : r.bottom - y <= z ? 'lin' : null;
+  const pega = (x, y, alvo, toque) => { const td = alvo && alvo.closest && alvo.closest('#ntDoc td'); if (!td) return null; const tb = td.closest('table'), r = td.getBoundingClientRect(), z = toque ? 16 : 9, ref = !tb.classList.contains('sem-ref'), tr = td.parentNode;
+    const modo = ref && tr.rowIndex === 0 && y < r.top ? 'col' : ref && td.cellIndex === 0 && x < r.left ? 'lin' : r.right - x <= z ? (td.nextElementSibling ? 'col' : 'tab') : r.bottom - y <= z ? 'lin' : null;
     return modo && { modo, tb, tr, i: td.cellIndex }; };
-  const comeca = a => Object.assign(a, { ws: nbLarguras(a.tb), W: a.tb.getBoundingClientRect().width, h0: a.tr.getBoundingClientRect().height });
-  const mexe = (a, x, y) => { if (a.modo === 'col') nbMudaCol(a.tb, a.i, (x - a.x0) / a.W * 100, a.ws); else a.tr.style.height = Math.round(Math.max(26, a.h0 + y - a.y0)) + 'px'; };
-  d.addEventListener('mousemove', e => { if (e.buttons) return; const a = pega(e.clientX, e.clientY, e.target); d.style.cursor = a ? (a.modo === 'col' ? 'col-resize' : 'row-resize') : ''; });
+  const comeca = a => Object.assign(a, { ws: nbLarguras(a.tb), W: a.tb.getBoundingClientRect().width, P: (a.tb.parentElement || d).getBoundingClientRect().width, h0: a.tr.getBoundingClientRect().height });
+  const mexe = (a, x, y) => { if (a.modo === 'tab') { const w = Math.max(25, Math.min(100, (a.W + x - a.x0) / a.P * 100)); a.tb.style.width = w >= 99 ? '' : w.toFixed(1) + '%'; } else if (a.modo === 'col') nbMudaCol(a.tb, a.i, (x - a.x0) / a.W * 100, a.ws); else a.tr.style.height = Math.round(Math.max(26, a.h0 + y - a.y0)) + 'px'; };
+  d.addEventListener('mousemove', e => { if (e.buttons) return; const a = pega(e.clientX, e.clientY, e.target); d.style.cursor = a ? (a.modo === 'lin' ? 'row-resize' : 'col-resize') : ''; });
   d.addEventListener('mousedown', e => { if (e.button) return; const a = pega(e.clientX, e.clientY, e.target); if (!a) return; e.preventDefault(); comeca(a); a.x0 = e.clientX; a.y0 = e.clientY; document.body.classList.add('nb-arr');
     const mv = ev => mexe(a, ev.clientX, ev.clientY), up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); document.body.classList.remove('nb-arr'); salvarDoc(); }; addEventListener('mousemove', mv); addEventListener('mouseup', up); });
   d.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; const t = e.touches[0], a = pega(t.clientX, t.clientY, e.target, true); if (!a) return; e.preventDefault(); comeca(a); a.x0 = t.clientX; a.y0 = t.clientY; vibrar(8); a.tb.classList.add('arrastando');
