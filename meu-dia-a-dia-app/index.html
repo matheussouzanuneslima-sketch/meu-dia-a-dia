@@ -5367,7 +5367,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '197', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '198', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6193,8 +6193,10 @@ function resumoMes(ym) {
     const reg = E.dias[iso(a, m, d)];
     const c = reg && E.porCodigo[reg.codigo];
     if (!c) continue;
-    if (mapa[c.categoria]) r[mapa[c.categoria]]++;
     if (c.comExtra) r.extra++;
+    const base = /\+$/.test(reg.codigo) && E.porCodigo[reg.codigo.slice(0, -1)];
+    if (base && base.categoria === 'Não trabalha') { r.nt++; continue; } // sábado, domingo ou feriado trabalhado: conta só como extra, não como dia útil
+    if (mapa[c.categoria]) r[mapa[c.categoria]]++;
   }
   r.previstos = n - r.nt - r.folga - r.ferias;
   return r;
@@ -6284,8 +6286,7 @@ function telaPresenca() {
       <div class="card" id="cardCal">
         <div class="mhead"><b>${maiuscula(MESES[+ym.slice(5) - 1])}<select class="anosel" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
           <div class="navcal">${sel !== hojeIso() || !hojeIso().startsWith(ym) ? '<button class="hojeb" data-a="hojePres">Hoje</button>' : ''}<div class="arrows so-pc"><button data-a="mesPres" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="mesPres" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div></div>
-        <div class="ag-vista"><button class="${E.vistaAg !== 'semana' ? 'on' : ''}" data-a="vistaAg" data-v="mes">Mês</button><button class="${E.vistaAg === 'semana' ? 'on' : ''}" data-a="vistaAg" data-v="semana">Semana</button></div>
-        <div id="calArrasto" class="${E.animCal || ''} ${E.vistaAg === 'semana' ? 'so-semana' : ''}">${E.vistaAg === 'semana' ? semanaAgenda(sel) : calendarioMes(ym, sel)}</div>${E.vistaAg === 'semana' ? '' : legendaPresenca(ym)}
+        <div id="calArrasto" class="${E.animCal || ''}">${calendarioMes(ym, sel)}</div>
         <p class="dica"><span class="so-cel"> · arraste para os lados para trocar de mês</span></p>
         ${anotacoesMes(ym)}</div>
     ${daquiAPouco()}
