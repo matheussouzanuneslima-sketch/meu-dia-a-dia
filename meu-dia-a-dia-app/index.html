@@ -5127,7 +5127,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '185', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '186', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -8460,6 +8460,7 @@ function carregarFotos(ids) {
     .then(ch => { if (!ch.some(Boolean)) return; if ($('galEd')) desenharGaleria();
       document.querySelectorAll('img[data-f]').forEach(i => { const d = E.fotos[i.dataset.f]; if (d && !i.getAttribute('src')) i.src = d; });
       document.querySelectorAll('[data-fb]').forEach(i => { const d = E.fotos[i.dataset.fb]; if (d && !i.style.backgroundImage) i.style.backgroundImage = `url('${d}')`; });
+      document.querySelectorAll('[data-fcapa]').forEach(i => { const d = E.fotos[i.dataset.fcapa]; if (d) { i.style.background = `center / cover no-repeat url('${d}')`; i.removeAttribute('data-fcapa'); } });
       if (!$('veu').classList.contains('aberto')) render(); });
 }
 function desenharGaleria() {
@@ -9213,7 +9214,8 @@ const CARTAO = {
     const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
     const quando = n => { const q = String(n.Atualizado || n.Data || ''), d = q.slice(0, 10); if (!/^\d{4}-\d\d-\d\d/.test(d)) return ''; return `${+d.slice(8)} ${MES[+d.slice(5, 7) - 1]}${q.length > 11 ? ' · ' + q.slice(11, 16) : ''}`; };
     return `<div class="card ini-pg">${ns.map((n, i) => { const ft = fs[i], src = ft ? ft.d || E.fotos[ft.f] || '' : '', capa = capaNotaBg(n), pai = n.Pai && T('Notas').find(x => x.ID === n.Pai), et = n.Pasta || (pai ? tituloNota(pai) : '');
-      const mini = ft ? `<i class="ipg-f" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : `<i class="ipg-f ipg-c" style="background:${capa || corNota(n.Cor)[0]}">${capa && !n.Icone ? '' : esc(iconeNota(n))}</i>`;
+      const fotoCapa = String(n.Capa || '').startsWith('foto:');
+      const mini = fotoCapa ? `<i class="ipg-f" ${capaFotoAttr(n)} style="background:${capa}"></i>` : ft ? `<i class="ipg-f" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : `<i class="ipg-f ipg-c" style="background:${capa || corNota(n.Cor)[0]}">${capa && !n.Icone ? '' : esc(iconeNota(n))}</i>`;
       return `<button class="ipg" data-a="verNota" data-id="${esc(n.ID)}">${mini}<span class="ipg-t"><small>${quando(n)}</small><b>${esc(tituloNota(n))}</b>${et ? `<em>${esc(et)}</em>` : ''}</span></button>`; }).join('')}</div>`;
   },
   provas() {
@@ -14194,7 +14196,7 @@ function paginasNotas() {
     return `<div class="pg2 pasta" style="--n:${nv}"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(ch)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${ab ? '📂' : '📁'}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(ch)}">${esc(p.n)} <small>${subs.length + lista.length}</small></span><button class="pg2-mais" data-a="pastaMais" data-v="${esc(p.n)}" aria-label="Opções da pasta">${ic('dots')}</button></div>${ab ? subs.map(x => pastaRec(x, nv + 1)).join('') + lista.sort(ord).map(n => linhaPagina(n, nv + 1)).join('') + (subs.length + lista.length ? '' : `<div class="pg2 vz" style="--n:${nv + 1}"><small>Pasta vazia</small></div>`) : ''}`; };
   const ps = pastasNotas(), soltas = raiz.filter(n => !n.Ref && (!n.Pasta || !ps.some(p => p.n === n.Pasta))).sort(ord), lig = raiz.filter(n => n.Ref && !n.Pasta);
   const rapido = `<div class="sh2"><b>Começar rápido</b></div><div class="mod-r"><button data-a="novaNota"><span>📄</span>Em branco</button>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaNovaModelo" data-v="${esc(k)}"><span>${e}</span>${esc(k)}</button>`).join('')}</div>`;
-  return `${rapido}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i style="background:${capaNotaBg(n) || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
+  return `${rapido}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc2">${recentes.map(n => `<button class="rc2-c" data-a="verNota" data-id="${esc(n.ID)}"><i ${capaFotoAttr(n)} style="background:${capaNotaBg(n) || corNota(n.Cor)[0]}"></i><span class="rc2-e">${iconeNota(n)}</span><b>${esc(tituloNota(n))}</b><small>${esc([caminhoNota(n).map(tituloNota).pop() || (origemNota(n) || [])[1] || n.Pasta, quandoNota(n)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : ''}
     ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
     ${ps.length || soltas.length || lig.length ? '' : '<p class="nota pg2-vz">Nenhuma página ainda. Comece por um modelo acima ou toque em + Adicionar.</p>'}<div class="card pg2-l" ${ps.length || soltas.length || lig.length ? '' : 'hidden'}>${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
@@ -14213,7 +14215,7 @@ function desenharNota(focar) {
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed" style="--nb:${bg};--nt:${tx}">
     <div class="nb-top"><div class="nb-cam">${cam.map(p => `<button data-a="verNota" data-id="${esc(p.ID)}">${p.Icone || '📄'} ${esc(tituloNota(p).slice(0, 18))}</button><span>›</span>`).join('')}<b>${esc((n.Titulo || 'Sem título').slice(0, 24))}</b></div>
       <div class="nb-acs"><button class="ibtn ${n.Fav ? 'on' : ''}" data-a="notaFav" aria-label="Favorito">${ic('star')}</button>${salva ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button>` : ''}<button class="ibtn" data-a="notaMais" aria-label="Mais opções">${ic('dots')}</button><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div></div>
-    ${capaNotaBg(n) ? `<div class="nb-capa" style="background:${capaNotaBg(n)}"></div>` : ''}
+    ${capaNotaBg(n) ? `<div class="nb-capa" ${capaFotoAttr(n)} style="background:${capaNotaBg(n)}"></div>` : ''}
     <div class="nb-cab ${n.Capa ? 'com-capa' : ''}">${n.Icone ? `<button class="nb-ico" data-a="notaIcone">${n.Icone}</button>` : ''}
 </div>
     <input id="ntTit" class="nt-tit" placeholder="Sem título" value="${esc(n.Titulo || '')}" autocomplete="off">
@@ -14890,6 +14892,7 @@ function notaMaisOpcoes() {
       ${T('Notas').some(x => x.ID === n.ID) ? `<button class="perigo" data-a="notaApagar">${ic('trash')} Apagar página</button>` : ''}</div></div>
     <div class="acoes"><button class="btn pri" data-a="notaVoltar">Voltar para a página</button></div>`, 'medio');
 }
+const capaFotoAttr = n => { const c = String(n && n.Capa || ''); return c.startsWith('foto:') && !E.fotos[c.slice(5)] ? `data-fcapa="${esc(c.slice(5))}"` : ''; };
 const capaNotaBg = n => { const c = String(n && n.Capa || ''); if (CAPAS_NOTA[c]) return CAPAS_NOTA[c];
   if (c.startsWith('foto:')) { const f = c.slice(5); if (!E.fotos[f]) carregarFotos([f]); return E.fotos[f] ? `center / cover no-repeat url('${E.fotos[f]}')` : 'linear-gradient(120deg,#e7e5e4,#d6d3d1)'; } return ''; };
 function notaEscolher(titulo, itens, acao) {
