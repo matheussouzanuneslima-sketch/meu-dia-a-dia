@@ -4070,11 +4070,24 @@
   .fx-estrelas b::after, .fx-brilho b::after { rotate: 90deg; }
   @keyframes fdPisca { from { transform: scale(.25) rotate(0); opacity: .15; } to { transform: scale(1) rotate(45deg); opacity: 1; } }
   .fx-brilho { --estrela: #f5d77a; --brilho: rgba(245,215,122,.6); }
+  .fx-estrelas { --estrela: #4d5c9c; --brilho: rgba(77,92,156,.35); }
+  .fx-estrelas.esc { --estrela: #fff; --brilho: rgba(200,215,255,.6); }
+  .fxc.fx-estrelas.esc:not(.mini) { background: radial-gradient(120% 70% at 75% 115%, #22305e 0, transparent 60%), radial-gradient(90% 60% at 10% -10%, #1a1440 0, transparent 60%), linear-gradient(180deg, #04060f 0%, #070c20 50%, #0e1736 100%); }
+  .fxc canvas.fdceu { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fxc i.fdtw { animation: none; } .fxc i.fdtw b { border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 calc(var(--s) * 1.2px) color-mix(in srgb, var(--c, #fff) 60%, transparent); animation-name: fdTwinkle; }
+  .fx-estrelas:not(.esc) i.fdtw b { background: var(--estrela); }
+  @keyframes fdTwinkle { 0%, 100% { opacity: .25; transform: scale(.7); } 45% { opacity: 1; transform: scale(1); } 55% { opacity: .55; } }
+  .fx-estrelas i.fdgr b { animation-name: fdBrilhaSuave; animation-direction: alternate; }
+  .fx-estrelas i.fdgr b::before, .fx-estrelas i.fdgr b::after { width: 1px; opacity: .8; }
+  @keyframes fdBrilhaSuave { from { transform: scale(.55); opacity: .55; } to { transform: scale(1); opacity: 1; } }
   .fx-brilho i.fdbk b { border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.38), transparent 68%); filter: blur(calc(3px * var(--k))); animation: none; }
   .fx-brilho i.fdbk b::before, .fx-brilho i.fdbk b::after { display: none; }
   .fxc i.fdca { animation: fdCadente var(--d) linear var(--dl) infinite; }
   .fxc i.fdca b { width: calc(130px * var(--k)); height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--estrela)); box-shadow: 0 0 6px var(--brilho); }
   @keyframes fdCadente { 0% { transform: translate3d(0, 0, 0) rotate(28deg); opacity: 0; } 2% { opacity: 1; } 10%, 100% { transform: translate3d(46cqw, 24cqw, 0) rotate(28deg); opacity: 0; } }
+  .fx-estrelas i.fdca { animation-name: fdCadente2; } .fx-estrelas i.fdca b { width: calc(170px * var(--k)); height: 1.5px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--estrela) 85%, transparent)); box-shadow: none; position: relative; }
+  .fx-estrelas i.fdca b::after { content: ''; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; translate: 0 -50%; border-radius: 50%; background: var(--estrela); box-shadow: 0 0 8px 2px var(--brilho); }
+  @keyframes fdCadente2 { 0% { transform: translate3d(0, 0, 0) rotate(26deg) scaleX(.3); opacity: 0; } 1% { opacity: 1; } 5% { transform: translate3d(34cqw, 17cqw, 0) rotate(26deg) scaleX(1); opacity: 0; } 100% { transform: translate3d(34cqw, 17cqw, 0) rotate(26deg); opacity: 0; } }
   /* vaga-lumes */
   .fx-vagalumes i { animation-timing-function: ease-in-out; }
   .fx-vagalumes b { border-radius: 50%; background: radial-gradient(circle, #fefce8 0 25%, #d9f99d 45%, rgba(190,242,100,0) 72%); box-shadow: 0 0 calc(12px * var(--k)) calc(4px * var(--k)) rgba(190,242,100,.45); animation-name: fdAcende; animation-direction: alternate; }
@@ -4924,7 +4937,12 @@ function fundoHtml(k, mini) {
     case 'coracoes': return rep(20, () => { const s = r(12, 30); return p('fdSobe', r(10, 18), `--s:${s};--h:${pega([0, 0, -18, 14, -40, 22])}deg;animation-duration:${r(1.6, 2.8)}s;opacity:${s < 17 ? .45 : .85};${s < 17 ? 'filter:blur(1px) hue-rotate(var(--h))' : ''}`, `--dx:${r(-50, 50)}`); });
     case 'chuva': return rep(70, () => { const s = r(40, 95); return p('fdCai', r(.55, 1.05), `--s:${s};opacity:${r(.35, 1)}`, `--dx:${r(150, 190)}`); }) +
       rep(14, () => `<i class="fdsp" style="--fx:${r(0, 1)};--fy:${r(.86, .99)}"><b style="animation-duration:${r(.7, 1.2)}s;animation-delay:-${r(0, 1.2)}s"></b></i>`);
-    case 'estrelas': case 'brilho': return rep(k === 'brilho' ? 30 : 46, () => `<i class="fdpt" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(5, k === 'brilho' ? 18 : 13)};animation-duration:${r(1.6, 3.8)}s;animation-delay:-${r(0, 3.8)}s"></b></i>`) +
+    case 'estrelas': { setTimeout(pintarCeus, 0); const noite = mini || escuro();
+      return `<canvas class="fdceu" data-noite="${noite ? 1 : ''}"></canvas>` +
+        rep(28, () => `<i class="fdtw" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(1.6, 3.2)};animation-duration:${r(2.5, 6)}s;animation-delay:-${r(0, 6)}s;--c:${pega(['#fff', '#fff', '#dbe6ff', '#fff1dc'])}"></b></i>`) +
+        rep(6, () => `<i class="fdpt fdgr" style="--fx:${r(.03, .97)};--fy:${r(.03, .9)}"><b style="--s:${r(9, 16)};animation-duration:${r(3.5, 7)}s;animation-delay:-${r(0, 7)}s"></b></i>`) +
+        [0, 1].map(i => `<i class="fdca" style="--fx:${r(.1, .65)};--fy:${r(.02, .3)};--d:${r(13, 19)}s;--dl:-${i * 8 + r(0, 5)}s"><b></b></i>`).join(''); }
+    case 'brilho': return rep(30, () => `<i class="fdpt" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(5, k === 'brilho' ? 18 : 13)};animation-duration:${r(1.6, 3.8)}s;animation-delay:-${r(0, 3.8)}s"></b></i>`) +
       (k === 'estrelas' ? [0, 1].map(i => `<i class="fdca" style="--fx:${r(.05, .6)};--fy:${r(.02, .35)};--d:${r(7, 11)}s;--dl:-${i * 4 + r(0, 3)}s"><b></b></i>`).join('') : rep(8, () => `<i class="fdbk" style="--an:fdVaga;--d:${r(18, 30)}s;--dl:-${r(0, 20)}s;--fx:${r(0, 1)};--fy:${r(0, 1)};--a:${r(-80, 80)}px;--b:${r(-80, 80)}px;--c:${r(-80, 80)}px;--e:${r(-80, 80)}px"><b style="--s:${r(40, 90)}"></b></i>`));
     case 'vagalumes': return rep(24, () => p('fdVaga', r(12, 22), `--s:${r(4, 9)};animation-duration:${r(1.8, 4)}s;animation-delay:-${r(0, 4)}s`, `--fy:${r(.08, .95)};--a:${r(-90, 90)}px;--b:${r(-90, 90)}px;--c:${r(-90, 90)}px;--e:${r(-90, 90)}px`));
     case 'folhas': return rep(16, () => { const s = r(16, 30); return p('fdCai', r(10, 17), `--s:${s};--h:${pega([0, -14, 10, -28, 18])}deg;--sw:${r(30, 70)};animation-duration:${r(3, 5.5)}s;opacity:${s < 20 ? .6 : 1};${s < 20 ? 'filter:blur(.8px) hue-rotate(var(--h))' : ''}`, `--dx:${r(-80, 120)}`); });
@@ -4936,6 +4954,28 @@ function fundoHtml(k, mini) {
     case 'ovo': return rep(16, () => { const s = r(11, 18); return p('fdCai', r(11, 18), `--s:${s};--c:${pega(['#f9a8d4', '#93c5fd', '#fde68a', '#86efac', '#c4b5fd', '#fdba74'])};animation-duration:${r(2.4, 4)}s`, `--dx:${r(-40, 40)}`); });
   }
   return '';
+}
+// céu noturno: o campo de estrelas é pintado uma vez (leve), com a Via Láctea no escuro
+function pintarCeus() {
+  document.querySelectorAll('canvas.fdceu:not([data-ok])').forEach(cv => {
+    const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; cv.dataset.ok = 1;
+    const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext('2d'); g.scale(dpr, dpr); const noite = !!cv.dataset.noite, rnd = Math.random, area = W * H;
+    // faixa da Via Láctea: diagonal suave, de canto a canto
+    const x0 = W * (.05 + rnd() * .2), y0 = H * 1.02, x1 = W * (.8 + rnd() * .2), y1 = -H * .02, larg = Math.max(W, H) * .16;
+    const naFaixa = () => { const t = rnd(), sp = (rnd() + rnd() + rnd() - 1.5) * larg; const nx = -(y1 - y0), ny = x1 - x0, l = Math.hypot(nx, ny); return [x0 + (x1 - x0) * t + nx / l * sp, y0 + (y1 - y0) * t + ny / l * sp]; };
+    if (noite) {
+      for (let i = 0; i < 26; i++) { const [x, y] = naFaixa(), rr = larg * (.5 + rnd() * .9), cor = ['170,190,255', '255,226,236', '200,180,255', '150,200,255'][i % 4];
+        const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(${cor},${.035 + rnd() * .035})`); gr.addColorStop(1, `rgba(${cor},0)`); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      for (let i = 0; i < 6; i++) { const [x, y] = naFaixa(), rr = larg * (.2 + rnd() * .3), gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(5,8,22,.28)'); gr.addColorStop(1, 'rgba(5,8,22,0)'); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+      for (let i = 0; i < area / 380; i++) { const [x, y] = naFaixa(); g.fillStyle = `rgba(235,240,255,${.1 + rnd() * .45})`; g.fillRect(x, y, .6, .6); }
+    }
+    const cores = noite ? ['255,255,255', '255,255,255', '214,226,255', '190,208,255', '255,240,214', '255,214,180'] : ['70,84,140', '90,100,160', '150,120,60'];
+    const n = Math.round(area / (noite ? 1500 : 2600));
+    for (let i = 0; i < n; i++) { const x = rnd() * W, y = rnd() * H, rr = .35 + Math.pow(rnd(), 7) * 1.7, a = noite ? .3 + rnd() * .7 : .18 + rnd() * .35, c = cores[Math.floor(rnd() * cores.length)];
+      if (rr > 1.2) { const gr = g.createRadialGradient(x, y, 0, x, y, rr * 4); gr.addColorStop(0, `rgba(${c},${a * .32})`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - rr * 4, y - rr * 4, rr * 8, rr * 8); }
+      g.fillStyle = `rgba(${c},${a})`; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill(); }
+  });
 }
 function tipoFundo(tema) { const f = cfg('Fundo', 'Do tema'); if (f === 'Nenhum') return ''; if (FUNDOS[f] && FUNDOS[f].k) return FUNDOS[f].k; return PARTICULAS_TEMA[tema] || ''; }
 function fundoFx(tipo) {
@@ -5006,7 +5046,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '171', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '172', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
