@@ -4455,6 +4455,42 @@
   .stk-d.meio i { background: conic-gradient(var(--acct) calc(var(--k) * 1%), var(--sv) 0); } .stk-d.hoje small { color: var(--tx); } .stk-d.fut i { background: var(--sf); } .stk-d.fut small { color: color-mix(in srgb, var(--sub) 60%, transparent); }
 
   /* ===== Jogos de tabuleiro ===== */
+  /* Ludo */
+  .jgc.jk-ld { background: linear-gradient(135deg, #2b1a0c, #7a4b22 55%, #2b1a0c); }
+  .ld-arte { display: block; width: 104px; height: 104px; border-radius: 12px; overflow: hidden; transform: perspective(320px) rotateX(24deg) rotate(-10deg); box-shadow: 0 0 0 4px #9a6630, 0 14px 26px rgba(0,0,0,.5); font-style: normal; } .ld-arte svg { display: block; width: 100%; height: 100%; }
+  .ld-pp { position: relative; display: block; width: 100%; height: 100%; font-style: normal; pointer-events: none; }
+  .ld-pp > i:first-child { position: absolute; left: 4%; right: 4%; bottom: 4%; height: 40%; border-radius: 50%; background: radial-gradient(70% 80% at 38% 30%, var(--l), var(--c) 52%, var(--e)); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 3px rgba(40,20,4,.45); }
+  .ld-pp > i:last-child { position: absolute; left: 29%; right: 29%; bottom: 22%; top: 2%; border-radius: 45% 45% 22% 22% / 34% 34% 14% 14%; background: linear-gradient(90deg, var(--e), var(--c) 30%, var(--l) 52%, var(--c) 74%, var(--e)); box-shadow: 0 1px 1px rgba(0,0,0,.25); }
+  .ldx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ld-js { display: flex; gap: 6px; } .ld-j { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 12px; background: rgba(148,163,184,.1); border: 1.5px solid transparent; transition: background .25s, border-color .25s; }
+  .ld-j .ld-pp { width: 16px; height: 20px; flex: none; } .ld-j > span { flex: 1; min-width: 0; display: grid; line-height: 1.15; } .ld-j b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ld-j em { font-style: normal; font-size: 11px; font-weight: 700; color: #94a3b8; }
+  .ld-j.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 22%, transparent); } .ld-j.ven { border-color: #e7c766; background: rgba(231,199,102,.18); }
+  .ld-tab { width: 100%; max-width: 560px; margin: 0 auto; padding: 3.2%; border-radius: 16px; background: linear-gradient(160deg, #b98447, #8a5628 60%, #6d421d); box-shadow: inset 0 2px 0 rgba(255,236,200,.35), inset 0 -3px 0 rgba(40,20,4,.35), 0 18px 40px rgba(0,0,0,.45); }
+  .ld-in { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: visible; box-shadow: inset 0 0 0 1px rgba(60,30,8,.4), 0 0 0 2px rgba(60,30,8,.25); }
+  .ld-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 6px; }
+  .ld-ps { position: absolute; inset: 0; pointer-events: none; }
+  .ld-p { position: absolute; width: 6.667%; height: 8.2%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform: translate(-50%, -66%) scale(var(--s, 1)); transition: left .17s ease-out, top .17s ease-out, transform .22s; -webkit-tap-highlight-color: transparent; }
+  .ld-p.volta { transition: left .55s cubic-bezier(.3,.6,.2,1), top .55s cubic-bezier(.3,.6,.2,1), transform .22s; }
+  .ld-p.pula .ld-pp { animation: ldPula .18s ease-out; } @keyframes ldPula { 50% { transform: translateY(-34%); } }
+  .ld-p.pode { z-index: 300 !important; } .ld-p.pode::after { content: ''; position: absolute; left: -28%; right: -28%; bottom: -16%; height: 52%; border-radius: 50%; border: 2px solid #fff6d8; box-shadow: 0 0 10px rgba(255,236,170,.9); animation: ldAnel 1s ease-in-out infinite; pointer-events: none; }
+  .ld-p.pode .ld-pp { animation: ldSobe 1s ease-in-out infinite; } @keyframes ldSobe { 50% { transform: translateY(-14%); } } @keyframes ldAnel { 50% { transform: scale(1.15); opacity: .6; } }
+  .ld-p.chegou { pointer-events: none; }
+  .ld-bar { display: flex; align-items: center; gap: 14px; min-height: 76px; } .ld-bar .jg-msg { flex: 1; text-align: left; font-size: 15px; min-width: 0; }
+  .ld-dado { --c: #e7c766; flex: none; width: 72px; height: 72px; border-radius: 20px; border: 2px solid var(--c); background: radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--c) 30%, transparent), rgba(15,23,42,.6)); display: grid; place-items: center; perspective: 260px; cursor: pointer; padding: 0; transition: border-color .3s, opacity .3s; }
+  .ld-dado:disabled { cursor: default; opacity: .78; }
+  .ld-dado.pode { animation: ldChama 1.4s ease-in-out infinite; } @keyframes ldChama { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 55%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+  .ld-dado.joga { animation: ldJoga .82s cubic-bezier(.3,.7,.3,1); } @keyframes ldJoga { 30% { transform: translateY(-14px) scale(1.06); } 60% { transform: translateY(2px); } 80% { transform: translateY(-3px); } }
+  .ld-dado.treme { animation: ldTreme .35s; } @keyframes ldTreme { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .ld-cubo { position: relative; width: 38px; height: 38px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.75,.25,1); }
+  .ld-f { position: absolute; inset: 0; border-radius: 8px; background: radial-gradient(90% 90% at 30% 25%, #f8e6c2, #e3c28c 70%, #cfa86c); box-shadow: inset 0 0 0 1px rgba(120,72,26,.45), inset 0 0 6px rgba(120,72,26,.25); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 5px; backface-visibility: hidden; }
+  .ld-f i { width: 7px; height: 7px; border-radius: 50%; place-self: center; background: radial-gradient(circle at 40% 35%, #6b3d16, #2e1606); box-shadow: 0 .5px 0 rgba(255,240,210,.6); }
+  .ld-f.f1 { transform: translateZ(19px); } .ld-f.f2 { transform: rotateY(90deg) translateZ(19px); } .ld-f.f3 { transform: rotateX(90deg) translateZ(19px); } .ld-f.f4 { transform: rotateX(-90deg) translateZ(19px); } .ld-f.f5 { transform: rotateY(-90deg) translateZ(19px); } .ld-f.f6 { transform: rotateY(180deg) translateZ(19px); }
+  .ld-novo .ld-capa { width: 150px; height: 150px; margin: 4px auto 8px; border-radius: 14px; overflow: hidden; transform: perspective(420px) rotateX(28deg) rotate(-8deg); box-shadow: 0 0 0 5px #9a6630, 0 22px 34px rgba(0,0,0,.5); } .ld-novo .ld-capa svg { display: block; width: 100%; height: 100%; }
+  .ld-cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .ld-cores button { border: 1px solid rgba(148,163,184,.22); background: rgba(255,255,255,.04); color: #e2e8f0; border-radius: 16px; padding: 10px 4px 8px; font: inherit; display: grid; justify-items: center; gap: 4px; cursor: pointer; }
+  .ld-cores button .ld-pp { width: 26px; height: 32px; } .ld-cores small { font-size: 11.5px; color: #cbd5e1; } .ld-cores button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+  @media (max-width: 420px) { .ld-js { gap: 5px; } .ld-j { padding: 5px 6px; gap: 4px; } .ld-j b { font-size: 11.5px; } .ld-j .ld-pp { width: 12px; height: 16px; } .ld-bar { min-height: 68px; } .ld-dado { width: 64px; height: 64px; } }
+  @media (max-width: 899px) { .painel.jgx:has(.ldx) { display: flex; flex-direction: column; } .painel.jgx .ldx { flex: 1; align-content: center; padding-bottom: 24px; } }
+  @media (min-width: 900px) { .painel.jgx .ld-tab { width: min(100% - 14px, calc(100vh - 330px)); } .painel.jgx:has(.ld-novo) { overflow-y: auto !important; } }
   .jgc.jk-q4 { background: linear-gradient(135deg, #0c1a4a, #1d4ed8 55%, #0c1a4a); } .jgc.jk-rv { background: linear-gradient(135deg, #052e16, #15803d 55%, #052e16); } .jgc.jk-pt { background: linear-gradient(135deg, #3b0764, #be185d 55%, #3b0764); }
   .q4-arte, .rv-arte { display: grid; gap: 6px; font-style: normal; } .q4-arte { grid-template-columns: repeat(3, 26px); } .q4-arte b { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.14); }
   .q4-arte b.a { background: #fb7185; box-shadow: 0 0 14px rgba(251,113,133,.6); } .q4-arte b.b { background: #facc15; box-shadow: 0 0 14px rgba(250,204,21,.5); }
@@ -5127,7 +5163,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '188', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '189', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -15853,6 +15889,7 @@ function telaJogos() {
   <div class="jg-lista">
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o sistema, a dois ou online', `<i>♞</i>`)}
     ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o sistema, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
+    ${card('jogoLudo', 'jk-ld', 'Ludo', 'TABULEIRO', ls.get(LD_LS) && !ls.get(LD_LS).fim ? 'Partida em andamento · continuar' : (jgRec().ludo || {}).v ? plural(jgRec().ludo.v, 'vitória', 'vitórias') : 'De 2 a 4 jogadores', `<i class="ld-arte">${ldSvg('ldc', true)}</i>`)}
     ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
     ${card('jogoQ4', 'jk-q4', 'Quatro em linha', 'TABULEIRO', tbInfo('q4', 'Solte as peças e faça 4 em linha'), `<i class="q4-arte">${'abxbaxabb'.split('').map(c => `<b class="${c === 'x' ? '' : c}"></b>`).join('')}</i>`)}
     ${card('jogoRv', 'jk-rv', 'Reversi', 'TABULEIRO', tbInfo('rv', 'Cerque e vire as peças do outro'), `<i class="rv-arte"><b></b><b></b><b></b><b></b></i>`)}
@@ -16758,6 +16795,145 @@ Object.assign(ACOES, {
   tbIrMsgs: () => { fecharVeu(); irPara('conversas'); }, jgOnline: () => { if (!podeOnline('jogar online')) return; const p = (E.partidas || []).find(x => x.vez === meuUid() && !x.fim) || (E.partidas || [])[0]; if (p) tbAbrirPartida(p.id); else tbAbrir('q4', 'on'); },
   jogoMemoria: () => jogoMemoria(), mmVira: ({ i }) => mmVira(+i),
   jogoSudoku: () => jogoSudoku(), sdEscolha: () => sdEscolha(), sdNovo: ({ v }) => sdNovo(v), sdSel: ({ i }) => { E.sd.sel = +i; desenharSudoku(); }, sdNum: ({ v }) => sdNum(+v),
+});
+// ---------- Ludo: 2 a 4 jogadores, contra o celular ou todos no mesmo celular ----------
+const LD_LS = 'mdd_ludo', LD_ORD = ['g', 'y', 'r', 'b'];
+const LD_C = { g: { n: 'Verde', c: '#2f9e57', e: '#17633a', l: '#8be0a8', i: 0, br: 0, bc: 0, fx: 6.62, fy: 7.5 },
+  y: { n: 'Amarelo', c: '#e5ac16', e: '#9a6a05', l: '#fbe08a', i: 13, br: 0, bc: 9, fx: 7.5, fy: 6.62 },
+  r: { n: 'Vermelho', c: '#d33a2f', e: '#861c15', l: '#f59b92', i: 26, br: 9, bc: 9, fx: 8.38, fy: 7.5 },
+  b: { n: 'Azul', c: '#2a6fd8', e: '#163f8c', l: '#8fb8f5', i: 39, br: 9, bc: 0, fx: 7.5, fy: 8.38 } };
+const LD_PISTA = (() => { const p = [], s = (r, c, dr, dc, n) => { for (let k = 0; k < n; k++) p.push([r + dr * k, c + dc * k]); };
+  s(6, 1, 0, 1, 5); s(5, 6, -1, 0, 6); p.push([0, 7]); s(0, 8, 1, 0, 6); s(6, 9, 0, 1, 6); p.push([7, 14]); s(8, 14, 0, -1, 6); s(9, 8, 1, 0, 6); p.push([14, 7]); s(14, 6, -1, 0, 6); s(8, 5, 0, -1, 6); p.push([7, 0], [6, 0]); return p; })();
+const LD_CASA = { g: k => [7, 1 + k], y: k => [1 + k, 7], r: k => [7, 13 - k], b: k => [13 - k, 7] };
+const LD_SEG = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const ldT = (c, p) => (LD_C[c].i + p) % 52;
+function ldPonto(c, k, p) { const C = LD_C[c];
+  if (p < 0) return [C.bc + (k % 2 ? 4 : 2), C.br + (k < 2 ? 2 : 4)];
+  if (p === 56) return [C.fx, C.fy];
+  const [r, cc] = p <= 50 ? LD_PISTA[ldT(c, p)] : LD_CASA[c](p - 51); return [cc + .5, r + .5]; }
+function ldSvg(pre = 'ld', mini = false) {
+  const q = (r, c, f, x = '') => `<rect x="${c * 10 + .5}" y="${r * 10 + .5}" width="9" height="9" rx="1.4" fill="${f}" ${x}/>`;
+  const estrela = (r, c, cor) => { const cx = c * 10 + 5, cy = r * 10 + 5; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 1.5 : 3.4; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return `<path d="${d}Z" fill="none" stroke="${cor}" stroke-width=".65" stroke-linejoin="round"/>`; };
+  let s = `<svg class="ld-svg" viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="${pre}M" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset=".55" stop-color="#e7c48c"/><stop offset="1" stop-color="#d7ac72"/></linearGradient>`;
+  LD_ORD.forEach(c => { const C = LD_C[c]; s += `<linearGradient id="${pre}${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.l}"/><stop offset=".35" stop-color="${C.c}"/><stop offset="1" stop-color="${C.e}"/></linearGradient>`; });
+  s += `</defs><rect width="150" height="150" fill="url(#${pre}M)"/>`;
+  if (!mini) for (let i = 0; i < 22; i++) { const y = 3 + i * 7 + Math.sin(i * 7.3) * 2.5, a = Math.sin(i * 3.1) * 4; s += `<path d="M0 ${y.toFixed(1)}C40 ${(y + a).toFixed(1)} 95 ${(y - a).toFixed(1)} 150 ${(y + a * .4).toFixed(1)}" fill="none" stroke="#9a6428" stroke-opacity="${(.06 + (i % 3) * .025).toFixed(3)}" stroke-width="${i % 4 ? .45 : .9}"/>`; }
+  const traco = 'rgba(110,66,24,.32)';
+  LD_ORD.forEach(c => { const C = LD_C[c], x = C.bc * 10, y = C.br * 10;
+    s += `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="${C.c}" fill-opacity=".1" stroke="${C.c}" stroke-opacity=".55" stroke-width=".9"/>`;
+    if (!mini) { s += `<rect x="${x + 9}" y="${y + 9}" width="42" height="42" rx="9" fill="none" stroke="${traco}" stroke-width=".7"/><rect x="${x + 11}" y="${y + 11}" width="38" height="38" rx="7" fill="none" stroke="${traco}" stroke-width=".35" stroke-dasharray="1.2 1.4"/>`;
+      [[x + 9, y + 30], [x + 51, y + 30], [x + 30, y + 9], [x + 30, y + 51]].forEach(([a, b]) => { s += `<circle cx="${a}" cy="${b}" r="1.6" fill="#f0d6a6" stroke="${traco}" stroke-width=".6"/>`; }); }
+    [0, 1, 2, 3].forEach(k => { const [a, b] = ldPonto(c, k, -1); s += `<circle cx="${a * 10}" cy="${b * 10 + .8}" r="4.6" fill="${C.e}" fill-opacity=".55"/><circle cx="${a * 10}" cy="${b * 10}" r="4.6" fill="url(#${pre}${c})"/><ellipse cx="${a * 10 - 1.2}" cy="${b * 10 - 1.7}" rx="2" ry="1.1" fill="#fff" fill-opacity=".35"/>`; });
+  });
+  LD_PISTA.forEach(([r, c], t) => { const dono = LD_ORD.find(k => LD_C[k].i === t);
+    s += dono ? q(r, c, `url(#${pre}${dono})`) + (mini ? '' : estrela(r, c, 'rgba(255,255,255,.75)')) : q(r, c, 'rgba(255,250,236,.38)', `stroke="${traco}" stroke-width=".45"`) + (LD_SEG.has(t) && !mini ? estrela(r, c, 'rgba(120,72,26,.5)') : ''); });
+  LD_ORD.forEach(c => { for (let k = 0; k < 5; k++) { const [r, cc] = LD_CASA[c](k); s += `<rect x="${cc * 10 + .5}" y="${r * 10 + 1.3}" width="9" height="9" rx="1.4" fill="${LD_C[c].e}"/>` + q(r, cc, `url(#${pre}${c})`) + `<rect x="${cc * 10 + 1.6}" y="${r * 10 + 1.2}" width="6.8" height=".9" rx=".45" fill="#fff" fill-opacity=".35"/>`; } });
+  if (!mini) [[7, 0, 0], [0, 7, 90], [7, 14, 180], [14, 7, 270]].forEach(([r, c, g]) => { s += `<path transform="translate(${c * 10 + 5} ${r * 10 + 5}) rotate(${g})" d="M-2.8 0H2.2M.4-1.9 2.4 0 .4 1.9" fill="none" stroke="rgba(110,66,24,.6)" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  const tri = { g: '60 60,60 90,75 75', y: '60 60,90 60,75 75', r: '90 60,90 90,75 75', b: '60 90,90 90,75 75' };
+  LD_ORD.forEach(c => { s += `<polygon points="${tri[c]}" fill="url(#${pre}${c})" stroke="#e9c993" stroke-width=".8" stroke-linejoin="round"/>`; });
+  s += `<circle cx="75" cy="75" r="3.2" fill="#ecd09d" stroke="${traco}" stroke-width=".6"/><rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
+  return s; }
+const LD_PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+const LD_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+const ldCubo = L => `<span class="ld-cubo" id="ldCubo" style="transform:rotateX(${L.rx || 0}deg) rotateY(${L.ry || 0}deg)">${[1, 2, 3, 4, 5, 6].map(n => `<span class="ld-f f${n}">${LD_PIPS[n].map(i => `<i style="grid-area:${Math.ceil(i / 3)}/${(i - 1) % 3 + 1}"></i>`).join('')}</span>`).join('')}</span>`;
+const ldNome = (L, j) => j.t === 'eu' ? 'Você' : LD_C[j.c].n;
+const ldSalva = () => ls.set(LD_LS, E.ld);
+function jogoLudo() { const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
+function ldEscolha() {
+  const s = ls.get(LD_LS) || {}; E.ldEsc = E.ldEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4, cor: (s.js && s.js[0].c) || 'b' }; const o = E.ldEsc;
+  const op = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
+  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa">${ldSvg('ldk', true)}</div><h3>Nova partida</h3>
+    <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o celular')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
+    <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
+    <small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="--c:${LD_C[c].c};--e:${LD_C[c].e};--l:${LD_C[c].l}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>
+    <button class="jg-nova xz-jogar" data-a="ldComecar">Começar partida</button></div>`, 'medio jgx');
+}
+function ldComecar() { const { modo, n, cor } = E.ldEsc, i0 = LD_ORD.indexOf(cor);
+  const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
+  const js = cores.map((c, i) => ({ c, t: modo === 'cel' ? 'p' : i ? 'ia' : 'eu' })), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
+  E.ld = { modo, js, ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
+function desenharLudo() { const L = E.ld, r = jgRec().ludo || {};
+  E.ldVis = null; E.ldMostra = null;
+  abrirVeu(`${jgTopo('Ludo', r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '')}<div class="ldx">
+    <div class="ld-js" id="ldJs"></div>
+    <div class="ld-tab"><div class="ld-in" id="ldTab">${ldSvg()}<div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="--c:${LD_C[j.c].c};--e:${LD_C[j.c].e};--l:${LD_C[j.c].l}" aria-label="Peão ${LD_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
+    <div class="ld-bar"><p class="jg-msg" id="ldMsg"></p><button class="ld-dado" id="ldDado" data-a="ldRolar" aria-label="Jogar o dado">${ldCubo(L)}</button></div>
+    <div class="jg-op" id="ldOp"></div></div>`, 'medio jgx');
+  ldAtualiza(); ldSegue(); }
+function ldAtualiza() { const L = E.ld, tab = $('ldTab'); if (!L || !tab) return;
+  const vez = E.ldMostra != null ? E.ldMostra : L.vez, j = L.js[vez], vis = E.ldVis || {}, grupos = {};
+  L.js.forEach(({ c }) => L.ps[c].forEach((p0, k) => { const p = vis[c + k] != null ? vis[c + k] : p0, [x, y] = ldPonto(c, k, p), ch = p < 0 ? `${c}b${k}` : x.toFixed(2) + ',' + y.toFixed(2); (grupos[ch] = grupos[ch] || []).push({ c, k, x, y, p }); }));
+  const OFF = { 2: [[-.14, -.08], [.14, .08]], 3: [[-.2, .1], [.2, .1], [0, -.16]], 4: [[-.2, -.14], [.2, -.14], [-.2, .16], [.2, .16]] };
+  Object.values(grupos).forEach(g => g.forEach((it, i) => { const el = $('ldp' + it.c + it.k); if (!el) return; const n = Math.min(g.length, 4), o = n > 1 ? OFF[n][i % 4] : [0, 0];
+    el.style.left = ((it.x + o[0]) / 15 * 100) + '%'; el.style.top = ((it.y + o[1]) / 15 * 100) + '%';
+    el.style.setProperty('--s', it.p === 56 ? .62 : n > 1 ? .74 : 1); el.style.zIndex = Math.round((it.y + o[1]) * 10) + (vis[it.c + it.k] != null ? 200 : 0);
+    el.classList.toggle('pode', L.fase === 'escolher' && !E.ldVis && j.c === it.c && (L.esc || []).includes(it.k)); el.classList.toggle('chegou', it.p === 56); }));
+  $('ldJs').innerHTML = L.js.map((jj, i) => `<span class="ld-j ${i === vez && !L.fim ? 'on' : ''} ${L.fim === jj.c ? 'ven' : ''}" style="--c:${LD_C[jj.c].c};--e:${LD_C[jj.c].e};--l:${LD_C[jj.c].l}"><i class="ld-pp"><i></i><i></i></i><span><b>${ldNome(L, jj)}</b><em>${L.ps[jj.c].filter(p => p === 56).length} de 4</em></span></span>`).join('');
+  const d = $('ldDado'), humano = j.t !== 'ia', minha = !L.fim && L.fase === 'rolar' && humano && !E.ldVis;
+  d.style.setProperty('--c', LD_C[j.c].c); d.classList.toggle('pode', minha); d.disabled = !minha;
+  const quem = j.t === 'eu' ? 'Sua vez' : L.modo === 'cel' ? `Vez do ${LD_C[j.c].n}` : `${LD_C[j.c].n} jogando`;
+  $('ldMsg').innerHTML = L.fim ? (L.js.find(x => x.c === L.fim).t === 'eu' ? 'Você venceu!' : `<b style="color:${LD_C[L.fim].l}">${LD_C[L.fim].n}</b> venceu`) : L.msg || (L.fase === 'escolher' ? 'Escolha um peão' : minha ? `${quem} · toque no dado` : quem);
+  $('ldOp').innerHTML = L.fim ? `<button data-a="ldTrocar">Mudar jogadores</button><button class="jg-nova" data-a="ldDeNovo">Jogar de novo</button>` : `<button data-a="ldNova">Nova partida</button>`; }
+function ldTimer(fn, ms) { const L = E.ld; setTimeout(() => { if (E.ld === L && $('ldTab')) fn(); }, ms); }
+function ldSegue() { const L = E.ld; if (!L || L.fim) return; const j = L.js[L.vez];
+  if (L.fase === 'escolher' && j.t !== 'ia') return ldAtualiza();
+  L.fase = 'rolar'; L.esc = null; ldAtualiza(); if (j.t === 'ia') ldTimer(ldRolar, 750); }
+function ldRolar() { const L = E.ld; if (!L || L.fase !== 'rolar' || L.fim || E.ldVis) return;
+  const v = 1 + Math.floor(Math.random() * 6), [ax, ay] = LD_ROT[v], md = a => ((a % 360) + 360) % 360, vai = (cur, t, gir) => cur - md(cur) + 360 * gir + md(t);
+  L.fase = 'rolando'; L.msg = ''; L.rx = vai(L.rx || 0, ax, 2); L.ry = vai(L.ry || 0, ay, 3);
+  const cb = $('ldCubo'), d = $('ldDado'); if (cb) cb.style.transform = `rotateX(${L.rx}deg) rotateY(${L.ry}deg)`; if (d) { d.disabled = true; d.classList.remove('pode', 'joga'); void d.offsetWidth; d.classList.add('joga'); }
+  $('ldMsg').textContent = ''; vibrar(12); ldTimer(() => ldAposDado(v), semMovimento() ? 150 : 820); }
+function ldMovs(c, v) { const L = E.ld, ms = []; L.ps[c].forEach((p, k) => { if (p === 56) return; if (p < 0) { if (v === 6) ms.push({ k, de: -1, para: 0 }); } else if (p + v <= 56) ms.push({ k, de: p, para: p + v }); }); return ms; }
+function ldAlvos(c, t) { const L = E.ld, r = []; if (LD_SEG.has(t)) return r; L.js.forEach(({ c: c2 }) => { if (c2 !== c) L.ps[c2].forEach((q, k) => { if (q >= 0 && q <= 50 && ldT(c2, q) === t) r.push([c2, k]); }); }); return r; }
+function ldPerigo(c, t) { const L = E.ld; if (LD_SEG.has(t)) return false;
+  return L.js.some(({ c: c2 }) => c2 !== c && L.ps[c2].some(q => { if (q < 0 || q > 50) return false; const d = (t - ldT(c2, q) + 52) % 52; return d >= 1 && d <= 6 && q + d <= 50; })); }
+function ldIA(c, ms) { let melhor = ms[0], top = -1e9;
+  ms.forEach(m => { let s = Math.random() * 4; if (m.de < 0) s += 42; if (m.para === 56) s += 58; else if (m.para > 50) s += m.de <= 50 ? 30 : 6;
+    if (m.para <= 50) { const t = ldT(c, m.para); if (ldAlvos(c, t).length) s += 95; if (LD_SEG.has(t)) s += 14; if (ldPerigo(c, t)) s -= 38; }
+    if (m.de >= 0 && m.de <= 50 && ldPerigo(c, ldT(c, m.de))) s += 24; s += Math.max(m.de, 0) * .18; if (s > top) { top = s; melhor = m; } });
+  return melhor; }
+function ldAposDado(v) { const L = E.ld, j = L.js[L.vez], c = j.c, quem = j.t === 'eu' ? 'Você' : LD_C[c].n;
+  L.dado = v; L.seis = v === 6 ? L.seis + 1 : 0; som('gota');
+  if (L.seis === 3) { L.msg = `Três 6 seguidos: passa a vez`; return ldPassa(1300); }
+  const ms = ldMovs(c, v);
+  if (!ms.length) { L.msg = L.ps[c].every(p => p < 0 || p === 56) ? `Tirou ${v}. Precisa de 6 para sair` : `Tirou ${v}. Sem jogada`; return ldPassa(1200); }
+  if (j.t === 'ia') { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ldIA(c, ms)), 520); }
+  const tipos = new Set(ms.map(m => m.de)); if (tipos.size === 1) { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ms[0]), 380); }
+  L.fase = 'escolher'; L.esc = ms.map(m => m.k); L.msg = `Tirou ${v}. Escolha um peão`; ldSalva(); ldAtualiza(); void quem; }
+function ldPassa(ms) { const L = E.ld; L.fase = 'espera'; ldAtualiza(); ldTimer(() => { L.vez = (L.vez + 1) % L.js.length; L.seis = 0; L.msg = ''; L.fase = 'rolar'; ldSalva(); ldSegue(); }, ms); }
+function ldMover(m) { const L = E.ld, de = L.vez, j = L.js[de], c = j.c, v = L.dado; if (!m) return;
+  L.esc = null; L.ps[c][m.k] = m.para;
+  const comidos = m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
+  const chegou = m.para === 56, venceu = L.ps[c].every(p => p === 56), extra = v === 6 || comidos.length || chegou;
+  if (venceu) { L.fim = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; } L.fase = 'rolar'; }
+  const quem = j.t === 'eu' ? 'Você' : LD_C[c].n;
+  L.msg = comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${LD_C[comidos[0][0]].n}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '';
+  ldSalva();
+  const passos = m.de < 0 ? [0] : Array.from({ length: m.para - m.de }, (_, i) => m.de + 1 + i), id = c + m.k;
+  E.ldMostra = de; E.ldVis = { [id]: m.de }; comidos.forEach(([c2, k], i) => { E.ldVis[c2 + k] = velhos[i]; });
+  const el = $('ldp' + id), dt = semMovimento() ? 40 : m.de < 0 ? 260 : 175; let i = 0;
+  const passo = () => { if (E.ld !== L || !$('ldTab')) { E.ldVis = null; E.ldMostra = null; return; }
+    if (i < passos.length) { E.ldVis[id] = passos[i++]; ldAtualiza(); if (el) { el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); } if (i === passos.length || i % 2) vibrar(5); return setTimeout(passo, dt); }
+    delete E.ldVis[id];
+    if (comidos.length) { comidos.forEach(([c2, k]) => { const e2 = $('ldp' + c2 + k); if (e2) e2.classList.add('volta'); delete E.ldVis[c2 + k]; }); vibrar([30, 40, 30]); som('aviso'); setTimeout(() => document.querySelectorAll('.ld-p.volta').forEach(e => e.classList.remove('volta')), 700); }
+    else if (chegou) som('ok');
+    E.ldVis = null; E.ldMostra = null; ldAtualiza();
+    if (venceu) return ldFim();
+    ldTimer(ldSegue, comidos.length ? 800 : 380); };
+  passo(); }
+function ldFim() { const L = E.ld; ldAtualiza(); if (L.modo !== 'ia') { som('festa'); if (!semMovimento()) setTimeout(() => brilhos(), 250); return; }
+  const r = jgRec().ludo || { v: 0, d: 0 }, ganhei = L.js.find(x => x.c === L.fim).t === 'eu'; r[ganhei ? 'v' : 'd'] = (r[ganhei ? 'v' : 'd'] || 0) + 1; jgSalvar('ludo', r);
+  if (ganhei) { som('festa'); vibrar([30, 40, 60]); if (!semMovimento()) setTimeout(() => brilhos(), 250); } else vibrar([40, 40, 40]); }
+Object.assign(ACOES, {
+  jogoLudo: () => jogoLudo(), ldComecar: () => ldComecar(),
+  ldModo: ({ v }) => { E.ldEsc.modo = v; ldEscolha(); }, ldN: ({ v }) => { E.ldEsc.n = +v; ldEscolha(); }, ldCor: ({ v }) => { E.ldEsc.cor = v; ldEscolha(); },
+  ldRolar: () => { const L = E.ld; if (L && L.js[L.vez].t !== 'ia') ldRolar(); },
+  ldPeca: ({ c, k }) => { const L = E.ld; if (!L || E.ldVis) return; const j = L.js[L.vez];
+    if (L.fase === 'rolar' && j.t !== 'ia' && j.c === c) { const d = $('ldDado'); if (d) { d.classList.remove('treme'); void d.offsetWidth; d.classList.add('treme'); } return; }
+    if (L.fase !== 'escolher' || j.t === 'ia' || j.c !== c || !(L.esc || []).includes(+k)) return;
+    const m = ldMovs(c, L.dado).find(x => x.k === +k); if (m) { L.fase = 'anda'; ldMover(m); } },
+  ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirm('Começar uma partida nova?')) return; ldEscolha(); },
+  ldDeNovo: () => { const L = E.ld; E.ldEsc = { modo: L.modo, n: L.js.length, cor: L.js[0].c }; ldComecar(); }, ldTrocar: () => ldEscolha(),
 });
 // ---------- Xadrez ----------
 function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
