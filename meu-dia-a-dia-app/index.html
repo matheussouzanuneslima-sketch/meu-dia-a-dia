@@ -4056,7 +4056,7 @@
   .fxc { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; container-type: size; --k: 1; --gota: rgba(71,105,150,.38); --estrela: #e2a90b; --brilho: rgba(226,169,11,.55); --bb: rgba(110,140,185,.55); }
   .fxc.esc { --gota: rgba(190,210,240,.55); --estrela: #fff; --brilho: rgba(255,255,255,.7); --bb: rgba(255,255,255,.55); }
   .fxc.mini.fx-aurora b { filter: blur(7px); opacity: .85; } .fxc.mini.fx-luzes b { filter: blur(2px); }
-  @media (pointer: coarse) { .fxc:not(.mini) { bottom: auto; height: max(var(--fxh, 100lvh), 100lvh); } } /* o teclado não encolhe nem sobe o fundo */
+  @media (pointer: coarse) { .fxc:not(.mini) { bottom: auto; height: calc(max(var(--fxh, 100lvh), 100lvh) + 32px); } } /* o teclado não encolhe nem sobe o fundo */
   .fxc.mini { position: absolute; border-radius: inherit; --k: .5; }
   html.leve *, html.leve *::before, html.leve *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html.leve body.fosco { --fv: color-mix(in srgb, var(--card) 97%, transparent); } html.leve .fxc i { will-change: auto; } html.leve #veu .painel { background-color: var(--card) !important; }
@@ -5113,7 +5113,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '178', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '179', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5711,7 +5711,7 @@ if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarTe
 // altura fixa do fundo animado: só muda ao girar a tela, nunca quando o teclado abre
 // em celular simples, o fundo animado descansa enquanto a tela rola
 if (fraco()) { let tR; addEventListener('scroll', () => { const h = document.documentElement; if (!h.classList.contains('rolando')) h.classList.add('rolando'); clearTimeout(tR); tR = setTimeout(() => h.classList.remove('rolando'), 160); }, { passive: true }); }
-const fundoAltura = (() => { const alto = () => Math.max(innerHeight, (screen && screen.height) || 0, document.documentElement.clientHeight || 0); let w = innerWidth, h = alto(); const set = () => document.documentElement.style.setProperty('--fxh', h + 'px'); set(); addEventListener('load', () => { h = Math.max(h, alto()); set(); });
+const fundoAltura = (() => { const alto = () => Math.max(innerHeight, outerHeight || 0, (screen && screen.height) || 0, document.documentElement.clientHeight || 0); let w = innerWidth, h = alto(); const set = () => document.documentElement.style.setProperty('--fxh', h + 'px'); set(); addEventListener('load', () => { h = Math.max(h, alto()); set(); });
   addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; h = alto(); } else h = Math.max(h, innerHeight); set(); }); return set; })();
 function ajustarSide() {
   const sd = $('side'); if (!sd || innerWidth < 900 || document.body.classList.contains('side-mini')) return; const its = sd.querySelectorAll('.navi'); if (!its.length) return;
