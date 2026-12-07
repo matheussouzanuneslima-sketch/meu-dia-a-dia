@@ -4321,7 +4321,7 @@
   @media (max-width: 400px) { .nb-bar > .nb-ins span { display: none; } .nb-bar > .nb-ins { padding: 0 12px !important; } .nb-bar > button small { font-size: 9.5px; } .nb-g { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); } }
   @media (max-width: 340px) { .nb-cols { grid-template-columns: 1fr; } }
   /* v123 nota maior */
-  @media (min-width: 700px) { .painel.nb-painel { max-width: min(1040px, 94vw) !important; width: min(1040px, 94vw) !important; max-height: 94vh !important; min-height: min(760px, 94vh); display: flex; flex-direction: column; }
+  @media (min-width: 700px) { .painel.nb-painel { max-width: min(1480px, 94vw) !important; width: min(1480px, 94vw) !important; max-height: 94vh !important; min-height: 94vh; display: flex; flex-direction: column; }
     .painel.nb-painel > .nb-ed { flex: 1 0 auto; display: flex; flex-direction: column; } .painel.nb-painel > .nb-ed > #ntDoc { flex: 1 0 auto; } .painel.nb-painel > .nb-ed > .nb-bar { margin-top: auto; } }
   .nb-cab:not(:has(*)) { min-height: 0; margin: 0; }
   .lg-busca + .nt-vis { margin-top: 12px; } .nt-vis { margin-top: 2px; }
@@ -5127,7 +5127,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '186', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '187', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
