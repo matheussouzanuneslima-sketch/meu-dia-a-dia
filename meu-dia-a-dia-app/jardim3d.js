@@ -120,6 +120,17 @@ function ambiente(r, cena, noite) { let ce = ENVS.get(r); if (!ce) ENVS.set(r, c
   for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 10, c = y > 0 ? hor.clone().lerp(ceu, Math.min(1, y * 1.6)) : hor.clone().lerp(chao, Math.min(1, -y * 3)); cs.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
   const env = pm.fromScene(s, .02).texture; pm.dispose(); geo.dispose(); ce[kk] = env; cena.environment = env; return env; }
+
+// ondinhas de água: anéis que abrem e somem (um punhado reaproveitado)
+function aneisAgua(pai, n = 8, cor = 0xffffff, alfa = .55) { const ls = [], geo = new THREE.RingGeometry(.8, 1, 32); geo.rotateX(-Math.PI / 2);
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0, depthWrite: false })); m.visible = false; m.renderOrder = 2; pai.add(m); ls.push({ m, t: 9, d: 1, r: .1 }); }
+  return { solta(x, y, z, r = .12, d = 1.4) { const a = ls.reduce((b, c) => c.t / c.d > b.t / b.d ? c : b); a.t = 0; a.d = d; a.r = r; a.m.position.set(x, y, z); a.m.visible = true; },
+    tick(dt) { ls.forEach(a => { if (a.t >= a.d) { a.m.visible = false; return; } a.t += dt; const k = Math.min(1, a.t / a.d), e = 1 - Math.pow(1 - k, 2); a.m.scale.setScalar(a.r * (.25 + e)); a.m.material.opacity = alfa * (1 - k); }); } }; }
+// pinguinhos de água que pulam e caem
+function respingos(pai, n = 14, cor = 0xeaf8ff) { const ls = [], geo = new THREE.SphereGeometry(.014, 6, 4);
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: .9, depthWrite: false })); m.visible = false; pai.add(m); ls.push({ m, v: new THREE.Vector3(), y0: 0, vivo: false }); }
+  let q = 0; return { solta(x, y, z, k = 5, f = 1) { for (let j = 0; j < k; j++) { const a = ls[q++ % n], ang = Math.random() * 6.28, h = (.25 + Math.random() * .35) * f; a.m.position.set(x, y, z); a.y0 = y; a.v.set(Math.cos(ang) * h * .5, .5 + Math.random() * .5 * f, Math.sin(ang) * h * .5); a.vivo = true; a.m.visible = true; } },
+    tick(dt) { ls.forEach(a => { if (!a.vivo) return; a.v.y -= 4 * dt; a.m.position.addScaledVector(a.v, dt); if (a.m.position.y < a.y0) { a.vivo = false; a.m.visible = false; } }); } }; }
 /* ===== Plantas: cada uma cresce em 6 etapas (0 semente, 1 broto, 2-3 crescendo, 4 botões, 5 florida) ===== */
 const VERDE = 0x6db14f, VERDE2 = 0x5a9e45, HASTE = 0x5a9e45;
 const K = st => [0, .25, .5, .72, .88, 1][st] || 0; // tamanho relativo de cada etapa
@@ -532,8 +543,8 @@ const P = {
     if (neve) ramos.forEach(([p, q, r]) => { if (q.y - p.y < .02) return; const t = tubo([p.clone().add(new THREE.Vector3(0, r * .8, 0)), q.clone().add(new THREE.Vector3(0, r * .8, 0))], r * .7, 0xf7fafc, 4, 5); g.add(t); });
     g.add(ao(.35)); g.scale.setScalar(esc); return sombra(g); },
   pisadas(rnd, pts, cor = 0xf1ede6) { const g = G(); pts.forEach(([x, z]) => { const r = .13 + rnd() * .05, m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.02, .045, 28), mat(cor, { roughness: .7 })); m.scale.z = .72 + rnd() * .2; m.position.set(x + (rnd() - .5) * .06, .02, z + (rnd() - .5) * .04); m.rotation.y = (rnd() - .5) * .6; g.add(m); }); return sombra(g, false, true); },
-  canteiroRedondo(cor = 0xd8d2c8) { const g = G(), n = 14; for (let i = 0; i < n; i++) { const a = i / n * 6.28; const p = rocha(rng(i + 3), .085, .07, .065, i % 2 ? cor : 0xe9e7ee); p.position.set(Math.cos(a) * .5, -.01, Math.sin(a) * .5); p.rotation.y = -a + Math.PI / 2; g.add(p); }
-    const t = cil(.47, .49, .07, 0x6b4a33, 32); g.add(t); g.add(ao(.7, .25)); return sombra(g); },
+  canteiroRedondo(cor = 0xd8d2c8, terra = 0x6b4a33, cor2 = 0xe9e7ee) { const g = G(), n = 14; for (let i = 0; i < n; i++) { const a = i / n * 6.28; const p = rocha(rng(i + 3), .085, .07, .065, i % 2 ? cor : cor2); p.position.set(Math.cos(a) * .5, -.01, Math.sin(a) * .5); p.rotation.y = -a + Math.PI / 2; g.add(p); }
+    const t = cil(.47, .49, .07, terra, 32); g.add(t); g.add(ao(.7, .25)); return sombra(g); },
   canteiro(rnd, w, d, cores) { const g = G(), mad = mat(0xb98257), e = .08;
     [[w + e, e, 0, d / 2], [w + e, e, 0, -d / 2], [e, d, w / 2, 0], [e, d, -w / 2, 0]].forEach(([a, b, x, z]) => { const m = caixaRedonda(a, .17, b, .03, mad, .025); m.position.set(x, .085, z); g.add(m); });
     const terra = caixaRedonda(w - .02, .1, d - .02, .03, mat(0x6b4a33), .02); terra.position.y = .08; g.add(terra);
@@ -750,7 +761,7 @@ const RAIO = { pergola: .85, lago: .9, moinho: .55, fogueira: .45, balanco: .5, 
 const ARV = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro/;
 function raioDe(k) { const [t, id] = k.split(':'); if (k === 'atual') return .6; if (t === 'jd') return RAIO[id] || .3; if (t === 'pl') return ARV.test(id) ? .42 : .22; if (t === 'ani') return id === 'peixes' ? .75 : .2; return .3; }
 function fazerCoisa(e, rnd, B, op, mundo, toques) { const [t, id] = e.k.split(':'), pula = g => { g.userData.toque = () => toques.push({ t: 0, alvo: g, tipo: 'pula' }); return g; };
-  if (e.k === 'atual') { const pl = op.planta || {}, g = G(P.canteiroRedondo(B.neve ? 0xe6edf5 : 0xd8d2c8)), p = planta(pl.nome || '', pl.st || 0, rng(3), pl.sede); p.scale.setScalar(ARV.test(pl.nome || '') ? 1.25 : 1.7); p.position.y = .07; vento(p, .03, 1.5); g.add(p);
+  if (e.k === 'atual') { const pl = op.planta || {}, g = G(canteiroDe(B)), p = planta(pl.nome || '', pl.st || 0, rng(3), pl.sede); p.scale.setScalar(ARV.test(pl.nome || '') ? 1.25 : 1.7); p.position.y = .07; vento(p, .03, 1.5); g.add(p);
     p.userData.toque = () => toques.push({ t: 0, alvo: p, tipo: 'pula' }); p.userData.nome = pl.nome || ''; g.userData.plv = p; g.userData.nome = pl.nome || ''; return g; }
   if (t === 'pl') { const arv = ARV.test(id), p = planta(id, 5, rng(id.length * 7 + (+e.k.split(':')[2] || 0) * 13)); p.scale.setScalar(arv ? .9 : 1.15); const g = pula(G(p, ao(raioDe(e.k)))); g.userData.nome = id; return arv ? vento(g, .02) : g; }
   if (t === 'ani') { if (id === 'peixes') { const g = G(P.lago(rnd)), f = ANIMAIS.peixes({ x: 0, z: 0 }); g.add(f); g.userData.nome = 'peixes'; g.position.set(e.x, 0, e.z); g.rotation.y = (e.r || 0) * Math.PI / 180; g.userData.mover = (x, z) => { g.position.x = x; g.position.z = z; }; return g; }
@@ -768,6 +779,7 @@ function nevar(o) { if (!o || /lago|peixes|gelo/.test(o.userData.nome || '') || 
     let n = NEVE_M.get(m); if (!n) { n = m.clone(); n.userData = Object.assign({}, m.userData, { neve: 1 });
       n.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  float nvY = (vec4(normal, 0.0) * viewMatrix).y; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95, .97, 1.0), smoothstep(.8, .97, nvY) * .8);'); };
       n.customProgramCacheKey = () => 'neve'; NEVE_M.set(m, n); } x.material = n; }); return o; }
+function canteiroDe(B) { const c = B.mar ? [0xf4ecdc, 0xd8b47c, 0xe6d3ae] : B.rola ? [0xe2b07a, 0xc27e4a, 0xd49a66] : [B.neve ? 0xe6edf5 : 0xd8d2c8, 0x6b4a33, 0xe9e7ee]; return P.canteiroRedondo(c[0], c[1], c[2]); }
 function montarMundo(op) {
   const B = BIOMAS[op.bioma] || BIOMAS.campo, tam = op.tam || 6, mundo = G(), coisas = G(), rnd = rng(op.semente || 11), ocup = [], toques = [];
   // lote: terra com lados retos, faixas e topo arredondado
@@ -798,7 +810,7 @@ function montarMundo(op) {
     if (novos.length && op.onAuto) op.onAuto(novos);
   } else {
   // centro: canteiro redondo com a planta atual + caminho
-  poe(P.canteiroRedondo(B.neve ? 0xe6edf5 : 0xd8d2c8), 0, 0); ocupa(0, 0, .62);
+  poe(canteiroDe(B), 0, 0); ocupa(0, 0, .62);
   const pl = op.planta; plv = planta(pl ? pl.nome : '', pl ? pl.st : 0, rng(3), pl && pl.sede); plv.scale.setScalar(pl && /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro/.test(pl.nome) ? 1.25 : 1.7);
   plv.position.y = .07; vento(plv, .03, 1.5); coisas.add(plv); plv.userData.toque = () => toques.push({ t: 0, alvo: plv, tipo: 'pula' }); plv.userData.nome = pl ? pl.nome : '';
   poe(P.pisadas(rnd, [[0, 2.6], [.08, 2.2], [-.06, 1.82], [.05, 1.44], [-.04, 1.06]], B.neve ? 0xdfe6ee : B.mar || B.rola ? 0xf7efe0 : 0xf1ede6), 0, 0); [[0, 2.6], [0, 2.2], [0, 1.82], [0, 1.44], [0, 1.06]].forEach(([x, z]) => ocupa(x, z, .2));

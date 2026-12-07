@@ -5113,7 +5113,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '179', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '180', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16531,7 +16531,7 @@ function pintar3D(raiz) {
   (async () => { const falta = [];
     for (const el of els) { const k = el.dataset.m3d; if (M3D[k]) { m3dPoe(el, M3D[k]); continue; } const u = await m3dLer(k); if (u) { M3D[k] = u; m3dPoe(el, u); } else falta.push(el); }
     if (!falta.length) return; await carregar3D();
-    for (const el of falta) { if (!el.isConnected || el.classList.contains('ok')) continue; const k = el.dataset.m3d; if (!M3D[k]) { await ocioso(); if (!el.isConnected) continue; }
+    for (const el of falta) { if (!el.isConnected || el.classList.contains('ok')) continue; const k = el.dataset.m3d; if (!M3D[k]) { await (el.closest('#veu') ? new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0))) : ocioso()); if (!el.isConnected) continue; }
       try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.ini-jd') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} } catch (e) {} }
   })().catch(() => {});
 }
