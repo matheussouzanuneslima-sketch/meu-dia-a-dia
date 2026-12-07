@@ -3679,7 +3679,7 @@
   .jd-palco.noite.b-bruxas { background: radial-gradient(120% 85% at 50% 0%, #4a2f6e, #1a1030 72%); }
   .ini-pg { padding: 2px 14px; display: grid; } .ipg { display: flex; align-items: center; gap: 13px; width: 100%; border: 0; background: none; color: inherit; text-align: left; padding: 9px 0; font: inherit; }
   .ipg + .ipg { border-top: 1px solid var(--line); } .ipg-f { flex: none; width: 46px; height: 46px; border-radius: 8px; background: var(--soft) center / cover no-repeat; display: grid; place-items: center; font-style: normal; font-size: 22px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .ipg-t { min-width: 0; display: grid; gap: 3px; justify-items: start; font-family: ui-monospace, 'SF Mono', 'Courier New', monospace; }
+  .ipg-t { min-width: 0; display: grid; gap: 3px; justify-items: start; }
   .ipg-t small { font-size: 11px; letter-spacing: .08em; color: var(--mut); } .ipg-t b { font-weight: 600; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ipg-t em { font-style: normal; font-size: 11.5px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ini-jd { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px 10px 10px; } .ini-jd > svg { flex: none; width: 18px; height: 18px; color: var(--sub); }
@@ -4946,13 +4946,19 @@ const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': '
   'Outfit': 'Outfit', 'Sora': 'Sora', 'Space Grotesk': 'Space Grotesk', 'Syne': 'Syne', 'Josefin Sans': 'Josefin Sans', 'Comfortaa': 'Comfortaa', 'Baloo 2': 'Baloo 2', 'Unbounded': 'Unbounded',
   'Lora (serifada)': 'Lora', 'Playfair Display': 'Playfair Display', 'Fraunces': 'Fraunces', 'Merriweather': 'Merriweather', 'DM Serif Display': 'DM Serif Display', 'Abril Fatface': 'Abril Fatface',
   'Bebas Neue': 'Bebas Neue', 'Archivo Black': 'Archivo Black', 'Righteous': 'Righteous', 'Lobster': 'Lobster',
-  'Dancing Script': 'Dancing Script', 'Pacifico': 'Pacifico', 'Caveat': 'Caveat', 'Satisfy': 'Satisfy', 'Kalam': 'Kalam', 'Patrick Hand': 'Patrick Hand', 'Permanent Marker': 'Permanent Marker' };
+  'Dancing Script': 'Dancing Script', 'Pacifico': 'Pacifico', 'Caveat': 'Caveat', 'Satisfy': 'Satisfy', 'Kalam': 'Kalam', 'Patrick Hand': 'Patrick Hand', 'Permanent Marker': 'Permanent Marker',
+  'Plus Jakarta Sans': 'Plus Jakarta Sans', 'Lexend': 'Lexend', 'Fredoka': 'Fredoka', 'Bricolage Grotesque': 'Bricolage Grotesque',
+  'Courier Prime': 'Courier Prime', 'Space Mono': 'Space Mono', 'IBM Plex Mono': 'IBM Plex Mono', 'Special Elite': 'Special Elite', 'VT323': 'VT323',
+  'Cormorant Garamond': 'Cormorant Garamond', 'EB Garamond': 'EB Garamond', 'Instrument Serif': 'Instrument Serif',
+  'Amatic SC': 'Amatic SC', 'Indie Flower': 'Indie Flower', 'Shadows Into Light': 'Shadows Into Light', 'Bungee': 'Bungee', 'Shrikhand': 'Shrikhand' };
 // pesos que cada fonte tem no Google Fonts (pedir um peso que não existe quebra o carregamento)
 const PESOS_FONTE = { 'DM Serif Display': '400', 'Abril Fatface': '400', 'Bebas Neue': '400', 'Archivo Black': '400', 'Righteous': '400', 'Lobster': '400', 'Pacifico': '400', 'Satisfy': '400', 'Patrick Hand': '400', 'Permanent Marker': '400',
-  'Kalam': '400;700', 'Merriweather': '400;700;900', 'Dancing Script': '400;500;600;700', 'Caveat': '400;500;600;700', 'Lora': '400;500;600;700', 'Comfortaa': '400;500;600;700', 'Josefin Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700' };
+  'Kalam': '400;700', 'Merriweather': '400;700;900', 'Dancing Script': '400;500;600;700', 'Caveat': '400;500;600;700', 'Lora': '400;500;600;700', 'Comfortaa': '400;500;600;700', 'Josefin Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700',
+  'Fredoka': '400;500;600;700', 'Courier Prime': '400;700', 'Space Mono': '400;700', 'IBM Plex Mono': '400;500;600;700', 'Special Elite': '400', 'VT323': '400', 'Cormorant Garamond': '400;500;600;700',
+  'Instrument Serif': '400', 'Amatic SC': '400;700', 'Indie Flower': '400', 'Shadows Into Light': '400', 'Bungee': '400', 'Shrikhand': '400' };
 // fontes de enfeite: vão só nos títulos, o texto continua fácil de ler
-const FONTE_TITULO = ['DM Serif Display', 'Abril Fatface', 'Bebas Neue', 'Archivo Black', 'Righteous', 'Lobster', 'Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Unbounded'];
-const FONTE_TIPO = f => ['Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Lobster'].includes(f) ? 'Cursiva' : ['Lora', 'Playfair Display', 'Fraunces', 'Merriweather', 'DM Serif Display', 'Abril Fatface'].includes(f) ? 'Serifada' : ['Bebas Neue', 'Archivo Black', 'Righteous', 'Unbounded'].includes(f) ? 'Forte' : 'Moderna';
+const FONTE_TITULO = ['DM Serif Display', 'Abril Fatface', 'Bebas Neue', 'Archivo Black', 'Righteous', 'Lobster', 'Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Unbounded', 'Special Elite', 'VT323', 'Instrument Serif', 'Amatic SC', 'Indie Flower', 'Shadows Into Light', 'Bungee', 'Shrikhand'];
+const FONTE_TIPO = f => ['Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Lobster', 'Indie Flower', 'Shadows Into Light', 'Amatic SC'].includes(f) ? 'Cursiva' : ['Courier Prime', 'Space Mono', 'IBM Plex Mono', 'Special Elite', 'VT323'].includes(f) ? 'Máquina' : ['Lora', 'Playfair Display', 'Fraunces', 'Merriweather', 'DM Serif Display', 'Abril Fatface', 'Cormorant Garamond', 'EB Garamond', 'Instrument Serif'].includes(f) ? 'Serifada' : ['Bebas Neue', 'Archivo Black', 'Righteous', 'Unbounded', 'Bungee', 'Shrikhand'].includes(f) ? 'Forte' : 'Moderna';
 const urlFonte = fs => 'https://fonts.googleapis.com/css2?' + fs.map(f => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@' + (PESOS_FONTE[f] || '400;500;600;700;800')).join('&') + '&display=swap';
 const LOGOS = { 'Check': 'check', 'Sol': 'sun', 'Lua': 'moon', 'Estrela': 'star', 'Coração': 'heart', 'Alvo': 'target', 'Livro': 'book', 'Sorriso': 'smile', 'Troféu': 'trophy', 'Calendário': 'calendar' };
 const logoIc = () => LOGOS[cfg('Logo', 'Check')] || 'check';
@@ -5119,7 +5125,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '182', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '183', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
