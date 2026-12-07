@@ -200,6 +200,7 @@
   .dot.hj { box-shadow: inset 0 0 0 2px var(--acct); }
   .dot.y.hj { box-shadow: none; }
   .dot.fut { background: transparent; border: 1.5px dashed var(--line); cursor: default; }
+  .dot.pre { visibility: hidden; }
   .todo { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
   .todo:first-child { border-top: 0; }
   .todo .tx { flex: 1; min-width: 0; }
@@ -2575,6 +2576,8 @@
   .bn-h b { display: flex; align-items: center; gap: 7px; font-size: 14.5px; } .bn-h b svg.i { width: 17px; height: 17px; color: var(--sub); }
   .bn-h b em { font-style: normal; font-size: 11px; background: var(--soft); color: var(--sub); border-radius: 999px; padding: 1px 7px; }
   .bn-h .lk { font-weight: 800; font-size: 12.5px; color: var(--pri); }
+  .bn-ac { display: flex; gap: 12px; } .bn-ac .lk { display: inline-flex; gap: 4px; align-items: center; } .bn-ac .lk svg.i { width: 14px; height: 14px; }
+  .bn-n.com-foto { padding-top: 0; overflow: hidden; } .bn-ft { display: block; height: 76px; margin: 0 -11px 7px; background: color-mix(in srgb, currentColor 10%, transparent) center / cover no-repeat; }
   .bn-vazio { width: 100%; text-align: left; border: 1.5px dashed var(--line); background: transparent; border-radius: 14px; padding: 11px 12px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--sub); }
   .bn-esc .bn-h b { color: #fff; } .bn-esc .bn-h b svg.i { color: #9a9a9a; } .bn-esc .bn-h b em { background: rgba(255,255,255,.12); color: #ddd; } .bn-esc .bn-h .lk { color: #fff; } .bn-esc .bn-vazio { border-color: rgba(255,255,255,.18); color: #9a9a9a; }
   .nt-c .pa { flex-wrap: wrap; gap: 4px 9px; } .nt-c .pa span { display: inline-flex; align-items: center; gap: 4px; }
@@ -3323,7 +3326,7 @@
   .ocr-fr button.on { background: color-mix(in srgb, var(--pri) 14%, var(--card)); border-color: var(--pri); font-weight: 700; }
   .ocr-bar { height: 6px; border-radius: 6px; background: var(--soft); overflow: hidden; } .ocr-bar i { display: block; height: 100%; width: 3%; background: var(--pri); transition: width .3s; }
   .cit-b { margin-top: 4px; } .cit-b .bn-h span { display: flex; gap: 12px; } .cit-b .bn-h .lk { display: inline-flex; gap: 4px; align-items: center; } .cit-b .bn-h .lk svg.i { width: 14px; height: 14px; }
-  .cit { position: relative; background: color-mix(in srgb, var(--pri) 7%, var(--card)); border-left: 3px solid var(--pri); border-radius: 4px 14px 14px 4px; padding: 10px 40px 10px 12px; margin-bottom: 8px; } .cit p { margin: 0; font-style: italic; font-family: Georgia, 'Lora', serif; font-size: 14.5px; line-height: 1.5; } .cit small { font-size: 11px; font-weight: 800; color: var(--sub); } .cit .ibtn { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; background: none; border: 0; box-shadow: none; color: var(--sub); } .cit .ibtn svg.i { width: 14px; height: 14px; }
+  .cit { position: relative; cursor: pointer; background: color-mix(in srgb, var(--pri) 7%, var(--card)); border-left: 3px solid var(--pri); border-radius: 4px 14px 14px 4px; padding: 10px 12px; margin-bottom: 8px; } .cit p { margin: 0; font-style: italic; font-family: Georgia, 'Lora', serif; font-size: 14.5px; line-height: 1.5; } .cit small { font-size: 11px; font-weight: 800; color: var(--sub); } .cit .ibtn { position: absolute; right: 4px; top: 4px; width: 30px; height: 30px; background: none; border: 0; box-shadow: none; color: var(--sub); } .cit .ibtn svg.i { width: 14px; height: 14px; }
   .card.sz { position: relative; overflow: hidden; color: #fff; background: linear-gradient(150deg, #14532d, #991b1b) !important; } .sz b { display: block; font-size: 20px; } .sz p { opacity: .9; font-size: 13px; margin: 4px 0 12px; } .sz-b { display: flex; gap: 12px; align-items: center; } .sz-b .btn { background: #fff !important; color: #14532d !important; } .sz-b .lk { color: #fff; opacity: .85; }
   .sz-v i, body.tp-natal::before { pointer-events: none; } .sz-v i { position: absolute; top: -20px; font-style: normal; opacity: .7; animation: neve 6s linear infinite; } .sz-v i:nth-child(1) { left: 10%; } .sz-v i:nth-child(2) { left: 30%; animation-delay: 1.5s; } .sz-v i:nth-child(3) { left: 55%; animation-delay: 3s; } .sz-v i:nth-child(4) { left: 75%; animation-delay: .7s; } .sz-v i:nth-child(5) { left: 90%; animation-delay: 4s; }
   @keyframes neve { to { transform: translateY(220px) rotate(180deg); } }
@@ -4004,9 +4007,13 @@
   .fx-abas { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--tx) 6%, transparent); justify-self: start; flex-wrap: wrap; }
   .fx-abas button { border: 0; background: none; font: inherit; font-weight: 800; font-size: 13px; color: var(--sub); padding: 7px 14px; border-radius: 999px; } .fx-abas button.on { background: var(--card); color: var(--tx); box-shadow: 0 2px 8px -4px rgba(0,0,0,.25); }
   .fx-h { font-size: 15px; } .fx-tab .fl-txt { margin: 0; font-size: 15px; line-height: 1.65; }
+  .fx-kpis.mini { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+  .fx-kpis.mini > div { grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 0; justify-content: center; align-items: center; padding: 8px 10px; border-radius: 14px; text-align: left; }
+  .fx-kpis.mini i { grid-row: span 2; } .fx-kpis.mini b { font-size: 16px; line-height: 1.1; } .fx-kpis.mini small { font-size: 10.5px; }
+  .fx-pilha { display: grid; gap: 4px; } .cit-g { padding: 14px 16px; margin: 8px 0 4px; cursor: default; } .cit-g p { font-size: 17px; }
   .fx-det { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
-  .fx-det > div { background: var(--card); padding: 10px 12px; min-width: 0; } .fx-det small { display: block; font-size: 11px; font-weight: 700; color: var(--sub); } .fx-det b { font-size: 13.5px; overflow-wrap: anywhere; }
-  @media (max-width: 760px) { .fx-corpo { grid-template-columns: 1fr; } }
+  .fx-det > div:last-child:nth-child(odd) { grid-column: span 2; } .fx-det > div { background: var(--card); padding: 10px 12px; min-width: 0; } .fx-det small { display: block; font-size: 11px; font-weight: 700; color: var(--sub); } .fx-det b { font-size: 13.5px; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .fx-corpo { grid-template-columns: 1fr; display: flex; flex-direction: column; gap: 12px; } .fx-main { display: contents; } .fx-lado { order: 2; } .fx-main > .bn { order: 3; } }
   @media (max-width: 599px) {
     .painel.fx-painel { padding: 0 0 18px !important; } .fx-hero { grid-template-columns: 140px minmax(0, 1fr); gap: 14px; padding: 60px 16px 18px; border-radius: 0 0 26px 26px; }
     .fx-kpis, .fx-corpo { margin-left: 14px; margin-right: 14px; } .fx-b1 { flex: 1; padding: 0 12px; } .fx-tit { font-size: 22px; }
@@ -4116,6 +4123,7 @@
   .fx-det > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* fichas: sem "testa" em cima, sem X no computador (tocar fora fecha) */
   @media (min-width: 600px) { .painel.fx-painel > .x-veu { display: none !important; } }
+  @media (min-width: 600px) and (max-height: 920px) { .fx-hero { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 18px 22px; } .fx-corpo { margin-top: 12px; } }
   @media (max-width: 599px) { .fx-hero { padding: 18px 14px 18px !important; padding-top: max(18px, env(safe-area-inset-top)) !important; align-items: center !important; }
     .painel.fx-painel > .x-veu { top: 10px !important; right: 10px !important; width: 30px !important; height: 30px !important; } .fx-info { padding-right: 26px; } }
   /* telas pequenas: textos e tamanhos que cabem */
@@ -4772,6 +4780,11 @@ const botaoOlho = () => `<button class="ibtn olho" data-a="olho" aria-label="${E
 const num = v => Number(v) || 0;
 const uid = () => Math.random().toString(16).slice(2, 10);
 const T = n => E.t[n] || (E.t[n] = []);
+// índice por chave (busca instantânea em listas grandes); refeito quando a lista muda ou a cada desenho
+const IDX = new Map(); let idxVer = 0;
+function idxPor(tab, chave = 'ID') { const arr = T(tab), k = tab + '|' + chave; let c = IDX.get(k);
+  if (!c || c.arr !== arr || c.n !== arr.length || c.v !== idxVer) { const m = new Map(); for (const x of arr) { const v = x && x[chave]; if (v != null && !m.has(v)) m.set(v, x); } c = { arr, n: arr.length, v: idxVer, m }; IDX.set(k, c); }
+  return c.m; }
 const cfg = (k, padrao) => { const c = T('Config').find(x => x.Chave === k); return c && c.Valor !== '' ? c.Valor : padrao; };
 /** Controle de presença no trabalho: quem já usa continua com ele; quem começa agora liga em Ajustes. */
 const usaPresenca = () => { const v = String(cfg('Presenca', '')).trim(); if (v) return !/^(não|nao)$/i.test(v); return !!(cfg('Admissao', '') || Object.keys(E.dias || {}).some(k => E.dias[k] && E.dias[k].codigo)); };
@@ -4993,7 +5006,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '169', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '170', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5313,7 +5326,7 @@ const PonteFB = {
   async buscarLivro(termo) {
     const j = await this.json('https://www.googleapis.com/books/v1/volumes?maxResults=6&printType=books&q=' + encodeURIComponent(termo));
     return (j.items || []).map(it => { const v = it.volumeInfo || {};
-      return { Titulo: v.title || '', Autor: (v.authors || []).join(', '), Ano: String(v.publishedDate || '').slice(0, 4), Paginas: v.pageCount || '', Genero: generoPt((v.categories || [])[0] || ''),
+      return { Titulo: v.title || '', Autor: (v.authors || []).join(', '), Ano: String(v.publishedDate || '').slice(0, 4), Editora: v.publisher || '', Paginas: v.pageCount || '', Genero: generoPt((v.categories || [])[0] || ''),
         Sintese: String(v.description || '').slice(0, 700), Capa: String((v.imageLinks || {}).thumbnail || '').replace('http://', 'https://') }; });
   },
   async buscarCapas(titulo, autor) {
@@ -5499,6 +5512,7 @@ async function salvarItem(tab, obj, msg = 'Salvo ✓') {
 }
 
 async function salvarLista(tab, objs, msg = 'Salvo ✓') {
+  idxVer++;
   const k = CHAVE[tab] || 'ID';
   const lista = T(tab);
   const antes = [];
@@ -5522,6 +5536,7 @@ async function salvarLista(tab, objs, msg = 'Salvo ✓') {
 }
 
 async function excluirItem(tab, chave, msg = 'Excluído') {
+  idxVer++;
   return excluirLista(tab, [chave], msg);
 }
 
@@ -6427,7 +6442,7 @@ function mapaHabitos() {
   const comeco = datas[0] || hoje, desde = Math.ceil(difDias(inicioSemana(comeco), hoje) / 7) + 1, semanas = 53; // a grade mostra as semanas que couberem, das mais novas para trás
   const ini = somaDias(inicioSemana(hoje), -7 * (semanas - 1)), dias = [], porSem = [0, 0, 0, 0, 0, 0, 0], totSem = [0, 0, 0, 0, 0, 0, 0];
   for (let k = ini; k <= somaDias(inicioSemana(hoje), 6); k = somaDias(k, 1)) {
-    const fut = k > hoje, n = fut ? 0 : hab.filter(h => feito(k, h.ID)).length, p = hab.length ? n / hab.length : 0, w = paraDate(k).getDay();
+    const fut = k > hoje, hk = hab.filter(h => inicioHab(h) <= k), n = fut ? 0 : hk.filter(h => feito(k, h.ID)).length, p = hk.length ? n / hk.length : 0, w = paraDate(k).getDay();
     if (!fut && k >= comeco) { porSem[w] += p; totSem[w]++; } dias.push({ k, fut, lv: fut ? -1 : k < comeco ? -2 : p === 0 ? 0 : p < .34 ? 1 : p < .67 ? 2 : p < 1 ? 3 : 4 });
   }
   const pct = porSem.map((v, i) => totSem[i] ? v / totSem[i] : 0), nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
@@ -6441,7 +6456,7 @@ function mapaHabitos() {
 /** Widget de sequência (estilo widget de passos): chama, dias seguidos, barra de hoje e a semana em bolinhas. */
 function widgetSequencia(hab, feitos, p, melhor, hoje) {
   const ini = inicioSemana(hoje), n = melhor && melhor.n || 0, tot = hab.length || 0, fr = tot ? feitos / tot : 0;
-  const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((nm, i) => { const d = somaDias(ini, i), k = tot ? hab.filter(h => feito(d, h.ID)).length / tot : 0;
+  const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((nm, i) => { const d = somaDias(ini, i), hd = hab.filter(h => inicioHab(h) <= d), k = hd.length ? hd.filter(h => feito(d, h.ID)).length / hd.length : 0;
     const c = d > hoje ? 'fut' : k >= 1 ? 'ok' : k > 0 ? 'meio' : d === hoje ? 'hj' : 'nada';
     return `<span class="stk-d ${c}${d === hoje ? ' hoje' : ''}" style="--k:${Math.round(k * 100)}"><i>${k >= 1 ? ic('check') : ''}</i><small>${nm}</small></span>`; }).join('');
   return `<div class="stk"><div class="stk-f"><svg viewBox="0 0 24 24" class="stk-fogo"><path d="M12 1.8c.8 3.4 5.6 5.3 5.6 11a5.6 5.6 0 0 1-11.2 0c0-2.4 1.1-4.1 2.3-5.2.1 2 1.1 3.2 2.2 3.4-.5-3.3-.3-6.3 1.1-9.2z"/><path class="in" d="M12 13.2c1.2 1.1 2.3 2.2 2.3 3.6a2.3 2.3 0 0 1-4.6 0c0-1.4 1.1-2.5 2.3-3.6z"/></svg>
@@ -7060,9 +7075,9 @@ const inicioSemana = s => { const d = paraDate(s); d.setDate(d.getDate() - (d.ge
 const habitosAtivos = () => T('Habitos').filter(h => h.Ativo !== false).sort((a, b) => num(a.Ordem) - num(b.Ordem));
 const metaSemana = h => { const m = num(h.MetaSemana); return m > 0 && m < 7 ? m : 0; };
 // Hábito com quantidade (ex.: 2 L de água): o registro do dia guarda Qtd; conta como feito quando chega na meta
-const habPorId = id => T('Habitos').find(h => h.ID === id);
+const habPorId = id => idxPor('Habitos').get(id);
 const metaDia = h => num(h && h.MetaDia);
-const logDe = (data, hid) => T('HabitosLog').find(l => l.ID === data + '_' + hid);
+const logDe = (data, hid) => idxPor('HabitosLog').get(data + '_' + hid);
 const feitoLog = l => !!l && (l.Qtd === undefined || l.Qtd === null || l.Qtd === '' || !metaDia(habPorId(l.HabitoID)) || num(l.Qtd) >= metaDia(habPorId(l.HabitoID)));
 const feito = (data, hid) => feitoLog(logDe(data, hid));
 const qtdDe = (data, hid) => { const l = logDe(data, hid); return !l ? 0 : l.Qtd === undefined || l.Qtd === null || l.Qtd === '' ? metaDia(habPorId(hid)) : num(l.Qtd); };
@@ -7098,19 +7113,24 @@ function sequencia(h) {
   while (datas.has(d)) { n++; d = somaDias(d, -1); }
   return String(n);
 }
+// hábito só conta a partir do dia em que foi criado
+const inicioHab = h => h && h.Inicio ? String(h.Inicio).slice(0, 10) : '';
 function pctSemana(ini) {
   const hab = habitosAtivos(), hoje = hojeIso();
   const decorridos = Math.max(0, Math.min(7, difDias(ini, hoje) + 1));
   if (!hab.length || !decorridos) return null;
   let alvo = 0, ok = 0;
   hab.forEach(h => {
+    const i0 = inicioHab(h), dd = i0 > ini ? (i0 > hoje ? 0 : Math.max(0, Math.min(7 - difDias(ini, i0), difDias(i0, hoje) + 1))) : decorridos;
+    if (!dd) return;
     const meta = metaSemana(h), feitos = feitosNaSemana(ini, h.ID);
-    const a = meta || decorridos;
+    const a = meta ? (i0 > ini ? Math.min(meta, dd) : meta) : dd;
     alvo += a; ok += Math.min(feitos, a);
   });
   return alvo ? ok / alvo : null;
 }
-const periodo = escopo => escopo === 'semana' ? E.semHab : escopo === 'mes' ? E.semHab.slice(0, 7) : E.semHab.slice(0, 4);
+// os to-dos ficam sempre na semana/mês/ano de hoje (não acompanham a navegação dos hábitos)
+const periodo = escopo => { const h = hojeIso(); return escopo === 'semana' ? inicioSemana(h) : escopo === 'mes' ? h.slice(0, 7) : h.slice(0, 4); };
 
 function listaTarefas(escopo, titulo, topo = '') {
   const per = periodo(escopo);
@@ -7136,7 +7156,7 @@ function secaoHabitos(parte) {
       ${hab.length ? `<div class="hab"><div></div>${dias.map(d => `<div class="h ${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}<br>${+d.slice(8)}</div>`).join('')}
       ${hab.map(h => { const meta = metaSemana(h);
         return `<div class="n" data-a="editarHabito" data-id="${esc(h.ID)}">${icHabTxt(h)}<span>${esc(h.Nome)}</span><small>${meta ? feitosNaSemana(ini, h.ID) + '/' + meta : sequencia(h) + ' d'}</small></div>` +
-        dias.map(d => { if (d > hoje) return '<div class="dot fut"></div>';
+        dias.map(d => { if (d < inicioHab(h)) return '<div class="dot pre"></div>'; if (d > hoje) return '<div class="dot fut"></div>';
           const ok = feito(d, h.ID), q = metaDia(h) && !ok ? qtdDe(d, h.ID) : 0;
           return `<div class="dot ${ok ? 'y' : q ? 'meio' : ''} ${d === hoje ? 'hj' : ''}" role="button" aria-label="${esc(h.Nome)}, ${fmtCurto(d)}${ok ? ', feito' : ''}" data-a="hab" data-d="${d}" data-h="${esc(h.ID)}">${ok ? '✓' : q ? fmtQtd(q) : ''}</div>`; }).join(''); }).join('')}</div>
       ${p == null ? '' : `${bar(p * 100, '#16a34a')}<small class="nota" style="font-weight:600">${Math.round(p * 100)}% da semana cumprida${pAnt == null ? '' : ` · semana anterior: ${Math.round(pAnt * 100)}%`}</small>`}`
@@ -7145,8 +7165,9 @@ function secaoHabitos(parte) {
     const ym = E.semHab.slice(0, 7), [a, m] = ym.split('-').map(Number);
     const ate = ym === hoje.slice(0, 7) ? +hoje.slice(8) : ym > hoje.slice(0, 7) ? 0 : diasNoMes(a, m);
     corpo = `<div class="mhead"><b style="font-size:14px">${nomeMes(ym)}</b><div class="arrows so-pc"><button data-a="mesHab" data-n="-1" aria-label="Mês anterior">‹</button><button data-a="mesHab" data-n="1" aria-label="Próximo mês">›</button></div></div>
-      ${hab.map(h => { const n = T('HabitosLog').filter(l => l.HabitoID === h.ID && String(l.Data).slice(0, 7) === ym && feitoLog(l)).length;
-        const alvo = metaSemana(h) ? Math.round(metaSemana(h) * ate / 7) : ate;
+      ${hab.filter(h => !inicioHab(h) || inicioHab(h).slice(0, 7) <= ym).map(h => { const n = T('HabitosLog').filter(l => l.HabitoID === h.ID && String(l.Data).slice(0, 7) === ym && feitoLog(l)).length;
+        const i0 = inicioHab(h), at = i0.slice(0, 7) === ym ? Math.max(0, ate - +i0.slice(8) + 1) : ate;
+        const alvo = metaSemana(h) ? Math.max(at ? 1 : 0, Math.round(metaSemana(h) * at / 7)) : at;
         return `<div style="margin-bottom:12px"><div class="lin"><span>${icHabTxt(h)} ${esc(h.Nome)}</span><span>${n}/${alvo} ${metaSemana(h) ? '(meta ' + metaSemana(h) + 'x/sem)' : 'dias'}</span></div>${bar(alvo ? n / alvo * 100 : 0, '#16a34a')}</div>`; }).join('') || '<div class="vazio">Nenhum hábito.</div>'}`;
   }
   const esc_ = E.abaTodo || 'semana', titulos = { semana: 'Da semana', mes: 'Do mês', ano: 'Metas do ano' };
@@ -7169,7 +7190,7 @@ function abrirHabito(id) {
     valores: Object.assign({}, h || {}, { Icone: icAtual, Freq: freq }),
     extras: h ? [{ txt: h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE' ? 'Retomar hábito' : 'Pausar hábito', fn: () => { fecharVeu(); const pausado = h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE'; salvarItem('Habitos', Object.assign({}, h, { Ativo: pausado }), pausado ? 'Hábito retomado ✓' : 'Hábito pausado (ele some da rotina até você retomar)'); } }] : [],
     salvar: o => { const f = o.Freq; delete o.Freq; o.MetaSemana = f in FREQ_HAB ? FREQ_HAB[f] : num(f) || '';
-      fecharVeu(); salvarItem('Habitos', Object.assign({ Ativo: true, Ordem: T('Habitos').length + 1 }, h || {}, o)); },
+      fecharVeu(); salvarItem('Habitos', Object.assign({ Ativo: true, Ordem: T('Habitos').length + 1 }, h ? {} : { Inicio: hojeIso() }, h || {}, o)); },
     excluir: h && (() => { fecharVeu(); excluirItem('Habitos', h.ID, 'Hábito excluído'); }),
   });
 }
@@ -8276,7 +8297,7 @@ function abrirLivro(id, valoresTemp) {
   abrirForm({
     titulo: l ? 'Editar livro' : 'Novo livro',
     campos: [{ k: 'Titulo', l: 'Nome', obr: 1 }, { k: 'Autor', l: 'Autor', meia: 1 }, { k: 'Genero', l: 'Gênero', meia: 1 },
-      { k: 'Ano', l: 'Ano', t: 'num', meia: 1 }, { k: 'Paginas', l: 'Páginas', t: 'num', meia: 1 },
+      { k: 'Ano', l: 'Ano', t: 'num', meia: 1 }, { k: 'Editora', l: 'Editora', meia: 1 }, { k: 'Paginas', l: 'Páginas', t: 'num', meia: 1 },
       { k: 'Status', l: 'Status', t: 'sel', op: ['Quero ler', 'Lendo', 'Lido'], meia: 1 }, 
       { k: 'Inicio', l: 'Início', t: 'date', meia: 1 }, { k: 'Fim', l: 'Fim', t: 'date', meia: 1 },
       { k: 'Formato', l: 'Como leu', t: 'sel', op: ['', 'Físico', 'E-book', 'Audiobook'], meia: 1 }, { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas', meia: 1 },
@@ -8296,13 +8317,23 @@ function abrirLivro(id, valoresTemp) {
 }
 // ---------- Galeria de fotos dos lugares (Firebase: cada foto num documento, baixada só quando aparece) ----------
 E.fotos = {}; E.fotosPedidas = {};
-const gravarFotoNuvem = (fid, d) => { try { if (FB) FB.gravarFoto(PonteFB.uid(), fid, d).catch(erroFb); } catch (e) { erroFb(e); } if (d) E.fotos[fid] = d; else delete E.fotos[fid]; };
+// cópia das fotos no aparelho: a capa aparece na hora, sem esperar a nuvem
+const FotoLocal = (() => { let db = null;
+  const abre = () => db || (db = new Promise((ok, no) => { try { const r = indexedDB.open('mdd-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } }));
+  const op = (modo, f) => abre().then(b => new Promise(ok => { try { const t = b.transaction('f', modo), q = f(t.objectStore('f')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ok(''); } catch (e) { ok(''); } })).catch(() => '');
+  const k = id => { try { return (PonteFB.uid() || '') + ':' + id; } catch (e) { return ':' + id; } };
+  return { ler: id => op('readonly', st => st.get(k(id))), gravar: (id, d) => op('readwrite', st => d ? st.put(d, k(id)) : st.delete(k(id))) }; })();
+const gravarFotoNuvem = (fid, d) => { try { if (FB) FB.gravarFoto(PonteFB.uid(), fid, d).catch(erroFb); } catch (e) { erroFb(e); } if (d) E.fotos[fid] = d; else delete E.fotos[fid]; FotoLocal.gravar(fid, d); };
 function carregarFotos(ids) {
-  const falta = ids.filter(f => !E.fotos[f] && !E.fotosPedidas[f]);
-  if (!falta.length || !FB || !modoFirebase()) return;
+  const falta = ids.filter(f => f && !E.fotos[f] && !E.fotosPedidas[f]);
+  if (!falta.length) return;
   falta.forEach(f => { E.fotosPedidas[f] = 1; });
-  Promise.all(falta.map(f => FB.lerFoto(PonteFB.uid(), f).then(d => { if (d) E.fotos[f] = d; }).catch(() => {})))
-    .then(() => { if ($('galEd')) desenharGaleria(); if (E.tela === 'lugares' && !$('veu').classList.contains('aberto')) render(); });
+  const nuvem = f => FB && modoFirebase() ? FB.lerFoto(PonteFB.uid(), f).then(d => { if (d) FotoLocal.gravar(f, d); return d; }).catch(() => '') : '';
+  Promise.all(falta.map(f => FotoLocal.ler(f).then(d => d || nuvem(f)).then(d => { if (d) E.fotos[f] = d; else if (!(FB && modoFirebase())) delete E.fotosPedidas[f]; return !!d; })))
+    .then(ch => { if (!ch.some(Boolean)) return; if ($('galEd')) desenharGaleria();
+      document.querySelectorAll('img[data-f]').forEach(i => { const d = E.fotos[i.dataset.f]; if (d && !i.getAttribute('src')) i.src = d; });
+      document.querySelectorAll('[data-fb]').forEach(i => { const d = E.fotos[i.dataset.fb]; if (d && !i.style.backgroundImage) i.style.backgroundImage = `url('${d}')`; });
+      if (!$('veu').classList.contains('aberto')) render(); });
 }
 function desenharGaleria() {
   const g = E.gal, el = $('galEd'); if (!g || !el) return;
@@ -8352,12 +8383,12 @@ async function buscarLivroNet(titulo, autor) {
   try {
     const j = await pegaJson('https://www.googleapis.com/books/v1/volumes?maxResults=8&printType=books&q=' + encodeURIComponent('intitle:' + titulo + (autor ? ' inauthor:' + autor : '')));
     res = (j.items || []).map(it => { const v = it.volumeInfo || {};
-      return { Titulo: v.title || '', Autor: (v.authors || []).join(', '), Ano: String(v.publishedDate || '').slice(0, 4), Paginas: v.pageCount || '', Genero: generoPt((v.categories || [])[0] || ''),
+      return { Titulo: v.title || '', Autor: (v.authors || []).join(', '), Ano: String(v.publishedDate || '').slice(0, 4), Editora: v.publisher || '', Paginas: v.pageCount || '', Genero: generoPt((v.categories || [])[0] || ''),
         Sintese: String(v.description || '').slice(0, 900), Capa: String((v.imageLinks || {}).thumbnail || '').replace('http://', 'https://').replace('&edge=curl', ''), pt: v.language === 'pt' }; });
   } catch (e) { /* Google Livros fora: segue com a Open Library */ }
   if (!res.length) {
-    const j = await pegaJson('https://openlibrary.org/search.json?limit=8&fields=key,title,author_name,first_publish_year,number_of_pages_median,subject,cover_i,language&q=' + encodeURIComponent(titulo + (autor ? ' ' + autor : '')));
-    res = (j.docs || []).map(d => ({ Titulo: d.title || '', Autor: (d.author_name || []).slice(0, 2).join(', '), Ano: d.first_publish_year ? String(d.first_publish_year) : '', Paginas: d.number_of_pages_median || '',
+    const j = await pegaJson('https://openlibrary.org/search.json?limit=8&fields=key,title,author_name,first_publish_year,number_of_pages_median,subject,cover_i,language,publisher&q=' + encodeURIComponent(titulo + (autor ? ' ' + autor : '')));
+    res = (j.docs || []).map(d => ({ Titulo: d.title || '', Autor: (d.author_name || []).slice(0, 2).join(', '), Ano: d.first_publish_year ? String(d.first_publish_year) : '', Editora: (d.publisher || [])[0] || '', Paginas: d.number_of_pages_median || '',
       Genero: (d.subject || [])[0] || '', Sintese: '', Capa: d.cover_i ? 'https://covers.openlibrary.org/b/id/' + d.cover_i + '-L.jpg' : '', chave: d.key, pt: (d.language || []).includes('por') }));
   }
   res.sort((a, b) => parecido(b.Titulo, titulo) - parecido(a.Titulo, titulo) || (b.pt - a.pt) || (!!b.Capa - !!a.Capa) || (!!b.Sintese - !!a.Sintese));
@@ -8405,7 +8436,7 @@ async function buscarLivroUI(id, atual) {
 }
 async function preencherLivro(i) {
   const b = E.buscaLivro, r = Object.assign({}, b.res[i], { Ano: b.res[i].Ano ? Number(b.res[i].Ano) : '' });
-  const v = juntarVazios(b.atual, r, ['Autor', 'Ano', 'Paginas', 'Genero', 'Sintese']);
+  const v = juntarVazios(b.atual, r, ['Autor', 'Ano', 'Editora', 'Paginas', 'Genero', 'Sintese']);
   abrirLivro(b.id, v); E.sujo = true;
   if (!b.atual.Capa) { const c = (await buscarCapasNet(r.Titulo || b.atual.Titulo, r.Autor).catch(() => []))[0]; const u = c && c.nota >= 20 ? c.u : r.Capa || (c && c.u); if (u) await usarCapaDaInternet(u); } // capa do título mais parecido
   toast(`Preenchido com “${r.Titulo}”${r.Autor ? ' · ' + r.Autor : ''}`, false, b.res.length > 1 ? { txt: 'Não é esse', fn: () => escolherResultado('livro') } : null);
@@ -8663,11 +8694,13 @@ function origemNota(n) {
   return null;
 }
 const notasDe = ref => T('Notas').filter(n => n.Ref === ref).sort((a, b) => String(b.Atualizado || '').localeCompare(String(a.Atualizado || '')));
+// primeira foto da nota (id na nuvem ou a própria imagem), para a miniatura
+const fotoDaNota = n => { const h = String(n.Html || ''), f = h.match(/data-f="([^"]+)"/), d = h.match(/<img[^>]*src="(data:image[^"]+)"/); return f ? { f: f[1] } : d ? { d: d[1] } : null; };
 function blocoNotas(ref, titulo = 'Anotações', escuro = false) {
-  const ns = notasDe(ref);
-  return `<div class="bn ${escuro ? 'bn-esc' : ''}"><div class="bn-h"><b>${ic('note')}${titulo}</b><button class="lk" data-a="novaNotaRef" data-r="${esc(ref)}">+ nota</button></div>
-    ${ns.length ? `<div class="bn-row">${ns.map((n, i) => { const [bg, tx] = corNota(n.Cor), it = itensNota(n);
-      return `<button class="bn-n" data-a="verNota" data-id="${esc(n.ID)}" style="--i:${i};background:${bg};color:${tx}"><small>${esc(quandoNota(n))}</small>${n.Titulo ? `<b>${esc(n.Titulo)}</b>` : ''}<p>${esc(it.length ? it.map(x => (x.ok ? '✓ ' : '· ') + x.t).join('  ') : String(n.Texto || '')).slice(0, 90)}</p></button>`; }).join('')}</div>`
+  const ns = notasDe(ref), fs = ns.map(fotoDaNota); carregarFotos(fs.filter(x => x && x.f).map(x => x.f));
+  return `<div class="bn ${escuro ? 'bn-esc' : ''}" data-ref="${esc(ref)}" data-tit="${esc(titulo)}"><div class="bn-h"><b>${ic('note')}${titulo}</b><span class="bn-ac"><button class="lk" data-a="notaFotoRef" data-r="${esc(ref)}" aria-label="Adicionar foto">${ic('camera')} foto</button><button class="lk" data-a="novaNotaRef" data-r="${esc(ref)}">+ nota</button></span></div>
+    ${ns.length ? `<div class="bn-row">${ns.map((n, i) => { const [bg, tx] = corNota(n.Cor), it = itensNota(n), ft = fs[i], src = ft ? ft.d || E.fotos[ft.f] || '' : '', txt = esc(it.length ? it.map(x => (x.ok ? '✓ ' : '· ') + x.t).join('  ') : String(n.Texto || '')).slice(0, 90);
+      return `<button class="bn-n ${ft ? 'com-foto' : ''}" data-a="verNota" data-id="${esc(n.ID)}" style="--i:${i};background:${bg};color:${tx}">${ft ? `<i class="bn-ft" ${ft.f ? `data-fb="${esc(ft.f)}"` : ''} style="${src ? `background-image:url('${src}')` : ''}"></i>` : ''}<small>${esc(quandoNota(n))}</small>${n.Titulo ? `<b>${esc(n.Titulo)}</b>` : ''}${txt ? `<p>${txt}</p>` : ''}</button>`; }).join('')}</div>`
       : `<button class="bn-vazio" data-a="novaNotaRef" data-r="${esc(ref)}">Nenhuma nota.</button>`}</div>`;
 }
 // A nota aberta: salva sozinha enquanto você escreve
@@ -10421,6 +10454,7 @@ const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 're
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
 function render() {
+  idxVer++;
   document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
   if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
   if (!render.chatOk && modoFirebase() && meuUid() && funcao('conversas')) { render.chatOk = true; setTimeout(() => { ligarConversas(); const q = new URLSearchParams(location.search).get('chat'); if (q) { history.replaceState(history.state, '', location.pathname); setTimeout(() => abrirChatDe(q), 1500); } }, 2500); }
@@ -10744,6 +10778,9 @@ const ACOES = {
   citFoto: async ({ id }) => { try { const t = await lerTextoFoto('Lendo a página'); if (t == null) return; escolherFrases(id, t); } catch (e) { toast(e.message, true); } },
   frTroca: ({ v }, el) => { const o = E.frOcr; if (!o) return; o.sel.has(+v) ? o.sel.delete(+v) : o.sel.add(+v); el.classList.toggle('on', o.sel.has(+v)); vibrar(6); const b = $('frOk'); if (b) { b.disabled = !o.sel.size; b.textContent = o.sel.size ? `Usar ${plural(o.sel.size, 'frase', 'frases')}` : 'Usar as frases'; } },
   frUsar: ({ v }) => { const o = E.frOcr; if (!o) return; const t = v === 'tudo' ? o.fr.join(' ') : [...o.sel].sort((a, b) => a - b).map(i => o.fr[i]).join(' '); fecharVeu(); setTimeout(() => abrirCitacao(o.id, t), 300); },
+  notaFotoRef: ({ r }) => notaFotoRef(r),
+  citVer: ({ id, k }) => { const l = T('Livros').find(x => x.ID === id), c = l && (l.Citacoes || [])[+k]; if (!c) return;
+    abrirVeu(`<div class="cit cit-g"><p>“${esc(c.t)}”</p>${c.p ? `<small>p. ${esc(c.p)}</small>` : ''}</div><div class="acoes"><button class="btn perigo" data-a="citApagar" data-id="${esc(id)}" data-k="${+k}">${ic('trash')} Apagar</button><button class="btn sec2" data-a="verLivro" data-id="${esc(id)}">Voltar</button></div>`, 'medio'); },
   citApagar: ({ id, k }) => { const l = T('Livros').find(x => x.ID === id); const c = (l.Citacoes || []).slice(); c.splice(+k, 1); salvarItem('Livros', Object.assign({}, l, { Citacoes: c }), 'Citação apagada'); abrirFichaLivro(id); },
   usarEstacao: ({ v }) => { const tp = cfg('TemaPronto', 'Nenhum'); salvarConfig({ TemaPronto: v, TemaEstacao: v, TemaAntesEstacao: ESTACOES[tp] ? cfg('TemaAntesEstacao', 'Nenhum') : tp }, 'Tema ' + v + ' ligado ✓ Depois ele volta ao de antes'); aplicarCor(); },
   semEstacao: ({ v }) => { salvarConfig({ ['Sug' + v + hojeIso().slice(0, 4)]: 'nao' }, ''); render(); },
@@ -14170,7 +14207,7 @@ async function nbArquivo(b) {
   caretEm(p); salvarDoc(); toast('Arquivo anexado ✓');
 }
 async function abrirArquivoNota(id, el) {
-  let d = E.fotos[id]; if (!d) { toast('Abrindo o arquivo…'); try { d = await FB.lerFoto(PonteFB.uid(), id); if (d) E.fotos[id] = d; } catch (e) {} }
+  let d = E.fotos[id] || await FotoLocal.ler(id); if (!d) { toast('Abrindo o arquivo…'); try { d = await FB.lerFoto(PonteFB.uid(), id); if (d) { E.fotos[id] = d; FotoLocal.gravar(id, d); } } catch (e) {} }
   if (!d) return toast('Não deu para abrir esse arquivo agora. Confira a internet.', true);
   const nome = (el && el.textContent || 'arquivo').replace(/^\S+\s/, '').replace(/\s·\s[\d.,]+\s[KM]B$/, '').trim() || 'arquivo';
   const b = await (await fetch(d)).blob(), url = URL.createObjectURL(b), a = document.createElement('a');
@@ -15484,7 +15521,7 @@ async function excluirConta() {
     if (falhas.length) console.warn('Excluir: não deu para apagar', falhas);
     const outras = (ls.get(CONTAS_LS) || []).filter(c => c.email !== u0.email);
     try { Object.keys(localStorage).filter(k => /^mdd/.test(k)).forEach(k => localStorage.removeItem(k)); if (outras.length) localStorage.setItem(CONTAS_LS, JSON.stringify(outras)); } catch (e) { /* sem armazenamento */ }
-    try { indexedDB.databases && (await indexedDB.databases()).filter(d => /firestore/i.test(d.name || '')).forEach(d => indexedDB.deleteDatabase(d.name)); } catch (e) { /* ok */ }
+    try { indexedDB.databases && (await indexedDB.databases()).filter(d => /firestore|mdd-fotos/i.test(d.name || '')).forEach(d => indexedDB.deleteDatabase(d.name)); } catch (e) { /* ok */ }
     try { sessionStorage.setItem('mdd_excluida', '1'); } catch (e) { /* ok */ }
     location.replace(location.pathname);
   } catch (e) {
@@ -16650,8 +16687,8 @@ function corDaCapa(src, cb) { if (!src) return; const im = new Image(); im.cross
   im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 12; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 12, 12); const d = g.getImageData(0, 0, 12, 12).data; let r = 0, gg = 0, b = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx < 30 || mn > 235) continue; const w = 1 + (mx - mn) / 40; r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; n += w; }
     if (n) cb(`rgb(${Math.round(r / n)}, ${Math.round(gg / n)}, ${Math.round(b / n)})`); } catch (e) {} }; im.src = src; }
-function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado }) {
-  const abasOk = abas.filter(a => a[2]);
+function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado, empilha, kpiMini, fim }) {
+  const abasOk = abas.filter(a => a[2]), texto = t => `<p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}`;
   abrirVeu(`<div class="fx" style="--c:${cor}">
     <div class="fx-hero ${capaSrc ? '' : 'sem-capa'}">${capaSrc ? `<div class="fx-bg" style="background-image:url('${esc(capaSrc)}')"></div>` : ''}
       ${capaSrc ? `<div class="fx-capa">${capaHtml}</div>` : ''}
@@ -16659,10 +16696,10 @@ function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, sta
         <h2 class="fx-tit" lang="pt-BR">${esc(titulo)}</h2>${sub ? `<div class="fx-sub">${sub}</div>` : ''}
         <div class="fl-est fx-est">${estrelas}</div>${status ? `<p class="fx-st">${status}</p>` : ''}
         <div class="fx-acoes">${acoes}</div></div></div>
-    ${kpis.length ? `<div class="fx-kpis">${kpis.map(([i, v, l]) => `<div><i>${ic(i)}</i><b>${v}</b><small>${l}</small></div>`).join('')}</div>` : ''}
+    ${kpis.length ? `<div class="fx-kpis ${kpiMini ? 'mini' : ''}">${kpis.map(([i, v, l]) => `<div><i>${ic(i)}</i><b>${v}</b><small>${l}</small></div>`).join('')}</div>` : ''}
     <div class="fx-corpo"><div class="fx-main">${extra || ''}
-      ${abasOk.length ? `${abasOk.length > 1 ? `<div class="fx-abas">${abasOk.map(([id, n], k) => `<button class="${k ? '' : 'on'}" data-a="fxAba" data-v="${id}">${n}</button>`).join('')}</div>` : `<b class="fx-h">${abasOk[0][1]}</b>`}
-        ${abasOk.map(([id, , t], k) => `<div class="fx-tab" id="${id}" ${k ? 'hidden' : ''}><p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}</div>`).join('')}` : ''}
+      ${empilha ? abasOk.map(([id, n, t]) => `<div class="fx-tab fx-pilha" id="${id}"><b class="fx-h">${n}</b>${texto(t)}</div>`).join('') : abasOk.length ? `${abasOk.length > 1 ? `<div class="fx-abas">${abasOk.map(([id, n], k) => `<button class="${k ? '' : 'on'}" data-a="fxAba" data-v="${id}">${n}</button>`).join('')}</div>` : `<b class="fx-h">${abasOk[0][1]}</b>`}
+        ${abasOk.map(([id, , t], k) => `<div class="fx-tab" id="${id}" ${k ? 'hidden' : ''}>${texto(t)}</div>`).join('')}` : ''}${fim || ''}
       </div><div class="fx-lado">${lado}</div></div></div>`, 'medio ficha fx-painel');
   if (capaSrc) corDaCapa(capaSrc, c => { const el = $('veu').querySelector('.fx'); if (el) el.style.setProperty('--c', c); });
   if (capaSrc) aparaCapa(capaSrc).then(d => { if (!d) return; const el = $('veu').querySelector('.fx-capa .fm-po, .fx-capa .cover');
@@ -16710,18 +16747,18 @@ function abrirFichaFilme(id) {
 }
 function abrirFichaLivro(id) {
   const l = T('Livros').find(x => x.ID === id); if (!l) return; const tot = num(l.Paginas);
-  const ritmo = l.Status === 'Lido' ? 'Lido' + (l.Fim ? ' em ' + fmt(l.Fim) : '') : l.Status === 'Lendo' ? 'Lendo' + (l.Inicio ? ' desde ' + fmt(l.Inicio) : '') : 'Na sua fila';
+  const ritmo = [l.Ano, l.Editora].filter(Boolean).map(esc).join(' · ');
   const dias = l.Inicio ? Math.max(1, difDias(l.Inicio, l.Status === 'Lido' && l.Fim ? l.Fim : hojeIso()) + 1) : 0;
   const acao = l.Status === 'Lido' ? '' : l.Status === 'Lendo' ? `<button class="fx-b1" data-a="livroLido" data-id="${esc(l.ID)}">${ic('check')} Terminei</button>` : `<button class="fx-b1" data-a="livroComecar" data-id="${esc(l.ID)}">${ic('book')} Comecei a ler</button>`;
   const cits = (l.Citacoes || []);
   montarFicha({ cor: corLivro(l), capaHtml: capa(l), capaSrc: l.Capa, chips: [l.Formato, l.Ano].filter(Boolean), titulo: l.Titulo, sub: l.Autor ? esc(l.Autor) : '',
-    estrelas: [1, 2, 3, 4, 5].map(n => `<button data-a="estrelaLivro" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join(''), status: ritmo,
+    estrelas: [1, 2, 3, 4, 5].map(n => `<button data-a="estrelaLivro" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join(''), status: ritmo, kpiMini: 1,
     acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="livro" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3" data-a="editarLivro" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button>`,
     kpis: [tot ? ['book', tot, 'páginas'] : null, dias ? ['calendar', dias, dias === 1 ? 'dia de leitura' : 'dias de leitura'] : null, ['quote', cits.length, cits.length === 1 ? 'citação' : 'citações']].filter(Boolean),
-    extra: linhaRecomendado(l), abas: [['fxSin', 'Sobre', l.Sintese], ['fxRes', 'Minha resenha', l.Resenha], ['fxFav', 'Trechos favoritos', l.Favoritos]],
-    lado: fxDet([['Tipo', 'Livro'], ['Gênero', l.Genero], ['Autor', l.Autor], ['Formato', l.Formato], ['Começou', l.Inicio ? fmt(l.Inicio) : ''], ['Terminou', l.Fim ? fmt(l.Fim) : ''], ['Ano', l.Ano]])
-      + `<div class="bn cit-b"><div class="bn-h"><b>${ic('quote')}Citações</b><span><button class="lk" data-a="citFoto" data-id="${esc(l.ID)}">${ic('camera')} foto</button> <button class="lk" data-a="citNova" data-id="${esc(l.ID)}">+ escrever</button></span></div>${cits.length ? cits.map((c, k) => `<div class="cit"><p>“${esc(c.t)}”</p>${c.p ? `<small>p. ${esc(c.p)}</small>` : ''}<button class="ibtn" data-a="citApagar" data-id="${esc(l.ID)}" data-k="${k}" aria-label="Apagar citação">${ic('x')}</button></div>`).join('') : '<p class="nota">Nenhuma citação ainda.</p>'}</div>`
-      + blocoNotas('livro:' + l.ID, 'Notas do livro') });
+    extra: linhaRecomendado(l), empilha: 1, abas: [['fxSin', 'Sobre', l.Sintese], ['fxRes', 'Minha resenha', l.Resenha], ['fxFav', 'Trechos favoritos', l.Favoritos]],
+    lado: fxDet([['Gênero', l.Genero], ['Formato', l.Formato], ['Começou', l.Inicio ? fmt(l.Inicio) : ''], ['Terminou', l.Fim ? fmt(l.Fim) : '']])
+      + `<div class="bn cit-b"><div class="bn-h"><b>${ic('quote')}Citações</b><span><button class="lk" data-a="citFoto" data-id="${esc(l.ID)}">${ic('camera')} foto</button> <button class="lk" data-a="citNova" data-id="${esc(l.ID)}">+ escrever</button></span></div>${cits.length ? cits.map((c, k) => `<div class="cit" role="button" data-a="citVer" data-id="${esc(l.ID)}" data-k="${k}"><p>“${esc(c.t)}”</p>${c.p ? `<small>p. ${esc(c.p)}</small>` : ''}</div>`).join('') : '<p class="nota">Nenhuma citação ainda.</p>'}</div>`
+      , fim: blocoNotas('livro:' + l.ID, 'Notas do livro') });
 }
 
 // =====================================================================
@@ -16909,6 +16946,16 @@ async function abrirMapa() {
 // ---------- 5 + 10 · Ler texto de foto (nota fiscal e página de livro) ----------
 let TESS = null;
 function carregarTesseract() { if (TESS) return TESS; TESS = new Promise((ok, er) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; s.onload = () => ok(window.Tesseract); s.onerror = () => { TESS = null; er(new Error('Precisa de internet na primeira vez.')); }; document.head.appendChild(s); }); return TESS; }
+// fotos para uma nota ligada a um livro/filme/lugar: câmera ou galeria, uma ou várias
+function escolherFotos() { return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = () => ok([...(i.files || [])]); i.click(); }); }
+async function notaFotoRef(ref) {
+  const arqs = await escolherFotos(); if (!arqs.length) return;
+  const imgs = []; for (const a of arqs.slice(0, 12)) { try { const src = await reduzirGaleria(a); if (modoFirebase()) { const fid = 'n' + uid(); gravarFotoNuvem(fid, src); imgs.push(`<figure class="nb-img" contenteditable="false"><img data-f="${fid}" src=""></figure>`); } else imgs.push(`<figure class="nb-img" contenteditable="false"><img src="${src}"></figure>`); } catch (e) { /* imagem que não abriu */ } }
+  if (!imgs.length) return toast('Não deu para abrir essa imagem.', true);
+  const n = { ID: uid(), Titulo: '', Texto: '', Html: imgs.join('') + '<p><br></p>', Itens: [], Cor: 'Padrão', Pasta: '', Ref: ref, Pai: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() };
+  salvarItem('Notas', n, imgs.length > 1 ? imgs.length + ' fotos guardadas ✓' : 'Foto guardada ✓');
+  document.querySelectorAll('.bn[data-ref]').forEach(b => { if (b.dataset.ref === ref) b.outerHTML = blocoNotas(ref, b.dataset.tit, b.classList.contains('bn-esc')); });
+}
 function escolherFoto() { return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.onchange = () => ok(i.files[0] || null); i.click(); }); }
 /** Antes de ler: gira conforme a câmera, ajusta o tamanho e deixa em preto e branco com contraste (foto de celular vem grande, torta e escura). */
 async function prepararFotoOcr(arq) {
