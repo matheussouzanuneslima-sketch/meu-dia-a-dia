@@ -3706,7 +3706,7 @@
   .lj-it .moeda, .jd-sem .moeda { font-size: 12px; } .lj-saldo .moeda { font-size: 16px; }
   .stk-fogo { fill: #ff6a1f !important; filter: drop-shadow(0 0 10px rgba(255,106,31,.6)) !important; } .stk-d.ok i { background: #ff6a1f !important; box-shadow: 0 0 8px rgba(255,106,31,.5) !important; } .stk-d.meio i { background: conic-gradient(#ff6a1f calc(var(--k) * 1%), var(--sv) 0) !important; } .stk-b i { background: linear-gradient(90deg, #ffa23a, #ff5a1f) !important; box-shadow: 0 0 12px 1px rgba(255,106,31,.45) !important; } .stk::before { background: radial-gradient(circle, rgba(255,106,31,.2), transparent 70%) !important; }
   .lj-gt { font-weight: 900; font-size: 14px; margin: 14px 2px 8px; } .lj-abas { overflow-x: auto; scrollbar-width: none; } .lj-abas::-webkit-scrollbar { display: none; } .lj-abas button { flex: 0 0 auto; padding: 10px 14px; }
-  .lj-it .m3d { max-width: 130px; } .lj-g2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .lj-g2 .m3d { max-width: none; } .lj-it { overflow: hidden; } .lj-g2 .lj-it { padding-left: 10px; padding-right: 10px; }
+  .lj-it .m3d { max-width: 130px; } .lj-g2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .lj-g2 .m3d { max-width: none; } .lj-it { overflow: hidden; } .lj-g2 .lj-it { padding-left: 10px; padding-right: 10px; } .lj-it { align-content: start; } .lj-it > b { min-height: 2.4em; display: flex; align-items: center; justify-content: center; } .lj-it small { display: flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lj-it small svg { width: 12px; height: 12px; flex: none; }
   .jd-vaso.v3d { width: 100px; height: 96px; } .jd-vaso.v3d .m3d { position: absolute; inset: -4px -8px; width: auto; aspect-ratio: auto; } .jd-vaso.v3d .m3d::before { content: '🌱'; }
   .gx-3d { display: block; width: min(230px, 58vw); height: min(230px, 58vw); margin: -10px auto -14px; } .gx-flor svg { display: block; width: 140px; height: 150px; margin: 0 auto; }
   .lj-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; }
@@ -4711,6 +4711,17 @@
   .jk-rn .jgc-arte { right: 58px; }
   .jgx:has(.rnx) .painel, .painel:has(.rnx) { background: radial-gradient(130% 80% at 50% 0, #0e3a5c, #071a2c 70%) !important; }
   .rnx { display: grid; gap: 10px; }
+  /* jogo inteiro numa tela só: o mapa ocupa o que sobra */
+  .painel.rn-painel:has(.rnx) { display: flex; flex-direction: column; overflow: hidden; }
+  .rn-painel .rnx { flex: 1; min-height: 0; gap: 7px; grid-template-rows: auto auto auto minmax(0, 1fr); align-content: start; }
+  .rn-painel .rnx > :nth-child(n+5) { min-height: 0; }
+  .rn-painel .rn-mapa { min-height: 0; height: 100%; display: grid; place-items: center; }
+  .rn-painel .rn-svg { width: 100%; height: 100%; max-height: 100%; }
+  .rn-painel .rn-pls.n4 .rn-pl, .rn-painel .rn-pls.n5 .rn-pl, .rn-painel .rn-pls.n6 .rn-pl { padding-top: 3px; padding-bottom: 3px; }
+  .rn-painel .rn-obj { padding: 6px 12px; }
+  .rn-painel .rn-log { min-height: 0; margin: -2px 0; }
+  .rn-painel .rnx .jg-op { margin: 0; }
+  .rn-painel .rnx .jg-op button { padding-top: 7px; padding-bottom: 7px; }
   .rn-pls { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; } .rn-pl { display: flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1.5px solid transparent; transition: .25s; }
   .rn-pl i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); } .rn-pl span { display: grid; line-height: 1.1; } .rn-pl b { font-size: 12.5px; color: #f1f5f9; } .rn-pl small { font-size: 10.5px; color: #94a3b8; } .rn-pl em { font-style: normal; color: #fde047; font-size: 11px; }
   .rn-pl.vez { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: 0 0 18px -4px var(--c); } .rn-pl.fora { opacity: .35; text-decoration: line-through; }
@@ -5343,7 +5354,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '194', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '195', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7783,7 +7794,8 @@ function secLancamentos(ls) {
   if (f.cartao) base = base.filter(l => l.Cartao === f.cartao);
   if (E.tipoExt) base = base.filter(l => E.tipoExt === 'ent' ? l.Tipo === 'Entrada' : l.Tipo !== 'Entrada');
   const ord = base.slice().sort((a, b) => String(b.Data).localeCompare(String(a.Data)));
-  const mostrar = E.verTodosLanc || filtrando ? ord.slice(0, 400) : ord.slice(0, 12);
+  const _ont = somaDias(hojeIso(), -1), _rec = ord.filter(l => String(l.Data).slice(0, 10) >= _ont);
+  const mostrar = E.verTodosLanc || filtrando ? ord.slice(0, 400) : _rec.length ? _rec : ord.filter(l => ord.length && String(l.Data).slice(0, 10) === String(ord[0].Data).slice(0, 10));
   const tot = base.reduce((a, l) => a + (l.Tipo === 'Entrada' ? 1 : -1) * num(l.Valor), 0);
   const cats = ['Entradas'].concat(CATEGORIAS.filter(c => c !== 'Salário'));
   const hoje = hojeIso(), nomeDia = k => k === hoje ? 'Hoje' : k === somaDias(hoje, -1) ? 'Ontem' : `${semCurta(k)}, ${fmtCurto(k)}${k.slice(0, 4) !== hoje.slice(0, 4) ? '/' + k.slice(2, 4) : ''}`;
@@ -7792,6 +7804,7 @@ function secLancamentos(ls) {
   const origem = l => String(l.Origem).startsWith('fixo:') ? 'Fixo' : String(l.Origem).startsWith('parc:') ? 'Parcela' : String(l.Origem).startsWith('imp:') ? 'Do extrato' : '';
   return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span><button class="lk" data-a="importar">Importar</button> · <button class="lk" data-a="todosLanc">${E.verTodosLanc ? 'ver menos' : 'ver tudo'}</button></span></div>
     <div class="chips mini">${[['', 'Tudo'], ['ent', 'Entradas'], ['sai', 'Saídas']].map(([v, l]) => `<button class="chip ${(E.tipoExt || '') === v ? 'on' : ''}" data-a="tipoExt" data-v="${v}">${l}</button>`).join('')}<button class="chip ${E.filtrosExt || filtrando ? 'on' : ''}" data-a="filtrosExt">${ic('search')} Filtrar</button></div>
+    <div class="rapido" style="margin:0 0 10px"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div>
     ${E.filtrosExt || filtrando ? `<div class="filtros"><input id="fLancQ" class="todo" placeholder="Procurar (ex.: mercado, uber)" value="${esc(f.q || '')}" autocomplete="off">
       <select id="fLancCat" aria-label="Categoria"><option value="">Categorias</option>${cats.map(c => `<option ${f.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
       <select id="fLancPag" aria-label="Pagamento"><option value="">Pagamentos</option>${PAGAMENTOS.map(p => `<option ${f.pag === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
@@ -7805,9 +7818,9 @@ function secLancamentos(ls) {
         return `<div class="ext" data-a="editarLanc" data-id="${esc(l.ID)}"><span class="seta ${e ? 'e' : 's'}" style="--cc:${cc}">${e ? ic('down') : ICONE_CAT[l.Categoria] || ic('box')}</span>
         <div class="t"><b>${esc(l.Descricao || l.Categoria)}</b><small>${[e ? 'Entrada' : l.Categoria, l.Pagamento + (l.Cartao ? ' ' + l.Cartao : ''), origem(l)].filter(Boolean).map(esc).join(' · ')}</small></div>
         <span class="val ${e ? 'pos' : ''}">${e ? '+' : '−'} ${brl(l.Valor)}</span></div>`; }).join(''); }).join('') || `<div class="vazio">${filtrando || E.tipoExt ? 'Nada com esse filtro.' : 'Nenhum lançamento neste mês.'}</div>`}
-    ${!filtrando && ord.length > 12 && !E.verTodosLanc ? `<button class="add" data-a="todosLanc">Ver o extrato todo (${ord.length})</button>` : ''}
+    ${!filtrando && ord.length > mostrar.length && !E.verTodosLanc ? `<button class="add" data-a="todosLanc">Ver o extrato todo (${ord.length})</button>` : ''}
     ${filtrando ? '<button class="add" data-a="limparFiltro">Limpar filtro</button>' : ''}
-    <div class="rapido" style="margin:12px 0 0"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div></div>`;
+    </div>`;
 }
 
 /** Categoria pelo nome: primeiro o que você já lançou com esse nome, depois palavras conhecidas. */
@@ -17098,9 +17111,9 @@ function telaLoja(aba) {
   let corpo = '';
   if (a === 'ambientes') { const esp = AMBIENTES.filter(x => x.p), cq = AMBIENTES.filter(x => x.meta);
     corpo = nota('Cada ambiente vira uma nova ilha no seu jardim, ligada às outras por um caminho.') + `<div class="lj-gt">Especiais</div><div class="lj-g lj-g2">${esp.map(x => { const fora = x.epoca && !ambNaEpoca(x.epoca) && !ambTem(x.id);
-      return item('amb:' + x.id, x.n, x.p, img3d('amb:' + x.id), fora ? `Disponível ${x.quando}` : '', fora); }).join('')}</div>
-      <div class="lj-gt">Com conquistas</div><div class="lj-g lj-g2">${cq.map(x => { const m = ambMeta(x); return `<div class="lj-it ${m.ok ? 'tem' : 'falta'}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b><small>${m.ok ? LJ_OK : `${x.meta[2]} · ${m.v} de ${m.alvo}`}</small></div>`; }).join('')}</div>`; }
-  if (a === 'animais') corpo = nota('Eles andam, pulam e voam pela ilha. Toque neles lá dentro.') + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id) + (ANI_HAB[id] ? `<em class="lj-hab">${ic('pin')}${esc(aniOnde(id))}</em>` : ''))).join('')}</div>`;
+      return item('amb:' + x.id, x.n, x.p, img3d('amb:' + x.id), fora ? `${ic('lock')} ${esc(x.quando.replace(/^de /, '').replace('nas semanas da Páscoa', 'Em breve'))}` : '', fora); }).join('')}</div>
+      <div class="lj-gt">Com conquistas</div><div class="lj-g lj-g2">${cq.map(x => { const m = ambMeta(x); return `<div class="lj-it ${m.ok ? 'tem' : 'falta'}" title="${esc(x.meta[2])}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b><small>${m.ok ? LJ_OK : `${ic('lock')} ${Math.min(m.v, m.alvo)}/${m.alvo}`}</small></div>`; }).join('')}</div>`; }
+  if (a === 'animais') corpo = nota('Eles andam, pulam e voam pela ilha. Toque neles lá dentro.') + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id))).join('')}</div>`;
   if (a === 'jardim') corpo = nota('Depois de comprar, você escolhe o lugar e gira do jeito que quiser.') + `<div class="lj-g">${LOJA.jardim.map(([id, , n, p]) => item('jd:' + id, n, p, img3d('jd:' + id))).join('')}</div>`;
   if (a === 'sementes') corpo = nota('Sementes raras para plantar. Depois de comprar, aparecem na hora de escolher a semente.') + Object.entries(Object.keys(JARDIM_ESP).filter(e => JARDIM_ESP[e].p).reduce((m, e) => ((m[JARDIM_ESP[e].g] = m[JARDIM_ESP[e].g] || []).push(e), m), {}))
     .map(([gr, es]) => `<div class="lj-gt">${esc(gr)}</div><div class="lj-g">${es.map(e => item('sem:' + e, e, JARDIM_ESP[e].p, img3d('sem:' + e))).join('')}</div>`).join('');
@@ -17448,7 +17461,7 @@ Object.assign(ACOES, {
 Object.assign(TBJ, { ld: { nome: 'Ludo', p: ['', '', '', ''], proprio: true, ini: np => ldEstadoOn(np || 2), revanche: (c, np) => Object.assign(ldEstadoOn(np), { vez: c, comeca: c }), jogar: () => null, tela: () => '' } });
 TB_MULTI.push('ld');
 // ---------- Ilhas no céu: bichinho em quadradinhos pulando de ilha em ilha (as moedas vão para o jardim) ----------
-const IL_MAX_DIA = 30;
+const IL_MAX_DIA = 150;
 let IL = null, _pIl = null;
 function carregarIlhas() { if (window.Ilhas3D) return Promise.resolve(); if (_pIl) return _pIl;
   const sc = src => new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
@@ -17489,7 +17502,7 @@ function ilFim(res) { E.ilFase = 'fim'; const r = ilRec(), antes = r.rec, ganha 
   if (novo && antes) { som('festa'); if (!semMovimento()) setTimeout(() => brilhos(), 200); }
   const cx = $('ilCx'); if (!cx) return; cx.className = 'il-cx on fim'; cx.innerHTML = `<div class="il-card"><small class="il-k">${novo && antes ? 'Novo recorde' : 'Caiu!'}</small><div class="il-big">${res.pontos}</div>
     <div class="il-res"><span><small>Recorde</small><b>${r.rec}</b></span><span><small>Moedas</small><b>${MOEDA}+${ganha}</b></span></div>
-    ${libera.length ? `<p class="il-novo">${ic('star')} ${libera.map(b => b.n).join(' e ')} liberado${libera.length > 1 ? 's' : ''}!</p>` : ganha < res.moedas ? `<p class="il-dia">Limite de ${IL_MAX_DIA} moedas por dia</p>` : ''}
+    ${libera.length ? `<p class="il-novo">${ic('star')} ${libera.map(b => b.n).join(' e ')} liberado${libera.length > 1 ? 's' : ''}!</p>` : ganha < res.moedas ? `<p class="il-dia">Limite de hoje atingido (${IL_MAX_DIA})</p>` : ''}
     <div class="il-bts"><button class="il-sec" data-a="ilTrocar">Trocar bicho</button><button class="il-jogar" data-a="ilDeNovo">De novo</button></div></div>`; }
 function ilComeca() { const cx = $('ilCx'); if (cx) cx.className = 'il-cx'; E.ilFase = 'jogo'; $('ilPts').textContent = '0'; $('ilMoe').textContent = '0'; const l = $('ilLados'); if (l) l.classList.add('on'); }
 Object.assign(ACOES, {
