@@ -996,9 +996,65 @@ function miniatura(chave, w = 200, h = 160) {
     if (!/borboletas|abelhas|passaros|peixes|coruja/.test(id)) { o.scale.setScalar(4); o.rotation.y = .6; o.position.set(0, 0, 0); if (id === 'galinha') o.children.forEach((c, i) => { if (i) c.position.set(.25 + i * .12, 0, .2 - i * .05); else c.position.set(-.15, 0, 0); }); }
     if (id === 'coruja') { o.scale.setScalar(1.9); o.position.set(0, 0, 0); } zoom = .95; alvoY = .4; }
   else { cena.add(base(false)); o = id === 'pedras' ? G(...[[-.25, 0, 1.4], [.18, -.12, 1], [.05, .28, .8], [.38, .22, .9]].map(([x, z, s]) => em(P.pedra(rnd, s), x, 0, z))) : id === 'cerca' ? em(P.cerca(5), -.34, 0, 0) : id === 'luzes' ? P.varal(new THREE.Vector3(-.75, .88, 0), new THREE.Vector3(.75, .88, 0)) : id === 'lago' ? P.lago(rnd) : P[id] ? P[id](rnd) : G();
-    if (o.userData.tick) o.userData.tick(.8, 0); const esc = { cogumelos: 2.2, catavento: 1.5, cerca: 1.5, banco: 1.5, poste: 1.2, passarinho: 1.15, pedras: 1.4, lanterna: 2, fogueira: 1.7, espantalho: 1.4, colmeia: 2, fonte: 1.6, balanco: 1.3, lago: .8, pergola: .85, moinho: 1 }[id] || 1; o.scale.multiplyScalar(esc); o.position.y += .02; cena.add(o); }
+    if (o.userData.tick) o.userData.tick(.8, 0); const esc = { cogumelos: 2.2, catavento: 1.5, cerca: 1.5, banco: 1.5, poste: 1.2, passarinho: 1.15, pedras: 1.4, lanterna: 2, fogueira: 1.7, espantalho: 1.4, colmeia: 2, fonte: 1.6, balanco: 1.3, lago: .8, pergola: .85, moinho: 1, qarvore: 1.6, qpinheiro: 1.6, qilha: 1.2 }[id] || 1; o.scale.multiplyScalar(esc); o.position.y += .02; cena.add(o); }
   const r = rendMini(w, h); if (!cena.environment) { ambiente(r, cena, false); envInt(cena, .45); } const cam = new THREE.OrthographicCamera(-zoom * w / h, zoom * w / h, zoom, -zoom, .1, 60); cam.position.set(6, 5, 6); cam.position.y += alvoY; cam.lookAt(0, alvoY, 0); r.render(cena, cam); const url = r.domElement.toDataURL('image/png');
   cena.traverse(x => { if (x.geometry) x.geometry.dispose(); }); return url; }
+/* ===== Quadradinhos: bichos em cubo que pulam pelo jardim e enfeites de blocos ===== */
+const qb = (w, h, d, c, r = .006) => caixaRedonda(w, h, d, Math.min(r, w / 2.2, d / 2.2), typeof c === 'object' ? c : mat(c), Math.min(r, h / 3));
+const qOlho = (x, y, z, s = 1) => { const o = em(qb(.017 * s, .023 * s, .006, 0x1d1b22, .004), x, y, z); o.userData.olho = 1; o.add(em(qb(.006 * s, .006 * s, .003, 0xffffff, .002), .004 * s, .006 * s, .004)); return o; };
+const qCone = (r, h, c) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 4), mat(c, { flatShading: true })); m.rotation.y = Math.PI / 4; return m; };
+function bichoCubo(o, d) {
+  const S = .17, H = S * (d.h || .92), y0 = .034 + H / 2, g = G(), corpo = qb(S, H, S, d.c, d.r || .03); corpo.position.y = y0; g.add(corpo);
+  const f = G(); f.position.set(0, y0, S / 2 + .002); g.add(f);
+  if (!d.semOlho) [-1, 1].forEach(s => { f.add(qOlho(s * .036, .016, 0)); f.add(em(qb(.022, .01, .003, 0xff9fb4, .003), s * .062, -.012, 0)); });
+  const pernas = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, z]) => { const p = G(em(qb(.034, .036, .034, d.p || d.c, .008), 0, -.018, 0)); p.position.set(x * .048, .036, z * .05); g.add(p); return p; });
+  const top = y0 + H / 2, add = (m, x, y, z, rx = 0, ry = 0, rz = 0) => { m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m; };
+  d.extra({ g, f, S, H, y0, top, add });
+  g.userData.pernas = pernas; if (g.userData.caudaQ) { g.userData.cauda = g.userData.caudaQ; }
+  return andarilho(sombra(g), Object.assign({ vel: .55, raio: .85, pulo: .07, pausa: 2.8 }, o));
+}
+Object.assign(ANIMAIS, {
+  qpinto: o => bichoCubo(o, { c: 0xffd84a, p: 0xff9a2e, extra: ({ f, S, top, add, y0 }) => { f.add(em(qb(.032, .022, .03, 0xff9a2e, .005), 0, -.004, .01)); add(qb(.02, .03, .04, 0xff4d5a, .006), 0, top + .012, .02); add(qb(.02, .024, .03, 0xff4d5a, .006), 0, top + .009, -.015);
+    [-1, 1].forEach(s => add(qb(.014, .05, .07, 0xffc531, .006), s * (S / 2 + .004), y0 - .005, -.005)); } }),
+  qporco: o => bichoCubo(o, { c: 0xffb3c4, extra: ({ f, S, top, add }) => { f.add(em(qb(.06, .038, .02, 0xff8fab, .008), 0, -.02, .008)); [-1, 1].forEach(s => { f.add(em(qb(.009, .014, .004, 0xc4506e, .002), s * .013, -.02, .02)); add(qb(.04, .034, .014, 0xff8fab, .005), s * .052, top + .006, .02, 0, 0, s * -.5); });
+    add(qb(.014, .014, .03, 0xff8fab, .004), .02, .1, -S / 2 - .012); } }),
+  qvaca: o => bichoCubo(o, { c: 0xfbfbfb, p: 0x3a3a3a, extra: ({ f, S, top, add, y0 }) => { f.add(em(qb(.09, .042, .022, 0xffb8c8, .01), 0, -.03, .008)); [-1, 1].forEach(s => { f.add(em(qb(.01, .014, .004, 0xc4506e, .002), s * .022, -.028, .02)); add(qb(.018, .03, .018, 0xf3e3c3, .005), s * .045, top + .012, .02); add(qb(.04, .02, .02, 0x3a3a3a, .005), s * (S / 2 + .012), y0 + .045, .02); });
+    add(qb(.06, .05, .004, 0x2f2f35, .006), .03, y0 + .03, -S / 2 - .001); add(qb(.004, .05, .07, 0x2f2f35, .006), S / 2 + .001, y0, -.03); add(qb(.004, .04, .05, 0x2f2f35, .006), -S / 2 - .001, y0 - .02, .03); add(qb(.07, .004, .05, 0x2f2f35, .006), -.03, top + .001, -.04); } }),
+  qpanda: o => bichoCubo(o, { c: 0xf8f8f4, p: 0x2b2b33, semOlho: true, extra: ({ f, S, top, add }) => { [-1, 1].forEach(s => { add(qb(.04, .036, .03, 0x2b2b33, .01), s * .055, top + .01, 0); f.add(em(qb(.04, .034, .004, 0x2b2b33, .01), s * .036, .014, 0));
+      const e = em(qb(.012, .014, .004, 0xffffff, .003), s * .036, .016, .004); e.userData.olho = 1; e.add(em(qb(.006, .007, .003, 0x1d1b22, .002), 0, 0, .002)); f.add(e); f.add(em(qb(.022, .01, .003, 0xff9fb4, .003), s * .064, -.016, 0)); });
+    f.add(em(qb(.022, .014, .008, 0x2b2b33, .004), 0, -.014, .004)); } }),
+  qtigre: o => bichoCubo(o, { c: 0xf59a3a, extra: ({ f, S, top, add, y0 }) => { f.add(em(qb(.07, .036, .014, 0xfff3e2, .008), 0, -.026, .004)); f.add(em(qb(.018, .012, .008, 0x2a1f1c, .003), 0, -.012, .012));
+    [-1, 1].forEach(s => { add(qb(.036, .034, .016, 0xf59a3a, .006), s * .055, top + .01, .01); add(qb(.004, .016, .05, 0x2a1f1c, .002), s * (S / 2 + .001), y0 + .03, -.02); add(qb(.004, .016, .05, 0x2a1f1c, .002), s * (S / 2 + .001), y0 - .01, -.03); });
+    [-.035, 0, .035].forEach(x => add(qb(.012, .004, .06, 0x2a1f1c, .002), x, top + .001, -.03)); const r = G(em(qb(.02, .02, .07, 0xf59a3a, .006), 0, 0, -.035), em(qb(.021, .021, .015, 0x2a1f1c, .005), 0, 0, -.05)); add(r, 0, y0 + .02, -S / 2, .6); } }),
+  qcoelho: o => bichoCubo(o, { c: 0xf2c2ea, p: 0xe6a8dc, extra: ({ f, S, top, add }) => { f.add(em(qb(.02, .014, .006, 0xff7fa8, .004), 0, -.008, .004)); f.add(em(qb(.022, .016, .004, 0xffffff, .002), 0, -.024, .002));
+    [-1, 1].forEach(s => { const e = G(em(qb(.032, .1, .02, 0xf2c2ea, .01), 0, .05, 0), em(qb(.018, .07, .004, 0xffb3c8, .006), 0, .05, .011)); e.position.set(s * .04, top, 0); e.rotation.z = s * -.12; add(e, s * .04, top - .002, 0, 0, 0, s * -.12); }); } }),
+  qovelha: o => bichoCubo(o, { c: 0xfbf8f2, p: 0x3a3438, r: .055, h: 1, semOlho: true, extra: ({ f, S, add, y0 }) => { const cara = G(em(qb(.1, .08, .03, 0x3a3438, .014), 0, 0, 0)); [-1, 1].forEach(s => { cara.add(qOlho(s * .024, .01, .017, .8)); cara.add(em(qb(.04, .018, .016, 0x3a3438, .006), s * .066, .018, -.004)); }); cara.position.set(0, -.01, .012); f.add(cara); } }),
+  qsapo: o => bichoCubo(o, { c: 0x7fd05c, p: 0x5fb544, h: .78, semOlho: true, extra: ({ f, S, top, add }) => { f.add(em(qb(.08, .004, .004, 0x2f6a22, .002), 0, -.012, .002)); f.add(em(qb(.11, .04, .004, 0xc8ef98, .006), 0, -.04, 0));
+    [-1, 1].forEach(s => { add(qb(.05, .04, .045, 0x7fd05c, .014), s * .045, top + .012, .045); const e = em(qb(.026, .026, .004, 0xffffff, .006), s * .045, top + .014, .07); const p = qOlho(0, -.002, .004, .7); e.add(p); add(e, s * .045, top + .014, .069); f.add(em(qb(.022, .01, .003, 0xff9fb4, .003), s * .066, .0, 0)); }); } }),
+  qdragao: o => bichoCubo(o, { c: 0x3fae9a, p: 0x2f8a7a, extra: ({ f, S, top, add, y0 }) => { f.add(em(qb(.08, .04, .018, 0x7fd8c4, .008), 0, -.028, .006)); [-1, 1].forEach(s => { f.add(em(qb(.008, .01, .004, 0x1d4a40, .002), s * .016, -.022, .016)); add(qb(.012, .05, .012, 0xf2b13a, .004), s * .045, top + .022, 0, -.3, 0, s * .25); });
+    [-.05, 0, .05].forEach((z, i) => add(qCone(.016, .04, 0xf2683a), 0, top + .015, z - .02)); const r = G(em(qb(.05, .04, .08, 0x3fae9a, .01), 0, 0, -.04), em(qCone(.014, .03, 0xf2683a), 0, .028, -.05)); add(r, 0, y0 - .03, -S / 2, .2); } }),
+});
+// enfeites de blocos
+Object.assign(P, {
+  qarvore(rnd) { const t = rnd(), cs = [0x6cc24a, 0x5fb43f, 0x7fd35a], g = G(em(qb(.07, .34, .07, 0x8b5a35, .012), 0, .17, 0)), c = cs[Math.floor(rnd() * 3)], luz = m => { m.add(em(qb(.06, .012, .012, 0xffffff, .004), -.06, .02, 0)); return m; };
+    const copa = (w, h, x, y, z) => { const m = qb(w, h, w, c, .045); m.position.set(x, y, z); m.add(em(qb(w * .3, .014, .014, mat(0xffffff, { transparent: true, opacity: .5 }), .005), -w * .18, h * .3, w / 2 + .002)); g.add(m); return m; };
+    if (t < .34) { copa(.42, .34, 0, .5, 0); copa(.2, .16, .2, .42, .12); }
+    else if (t < .67) { copa(.22, .5, 0, .55, 0); }
+    else { copa(.38, .16, 0, .36, 0); copa(.28, .14, 0, .52, 0); copa(.18, .12, 0, .66, 0); g.add(em(qb(.18, .05, .05, 0x8b5a35, .012), .1, .3, 0, 0, 0, .5)); }
+    void luz; return g; },
+  qpinheiro(rnd) { const g = G(em(qb(.07, .14, .07, 0x8b5a35, .012), 0, .07, 0)), c = rnd() < .5 ? 0x3f9a6a : 0x4fae74;
+    [[.42, .14], [.32, .3], [.22, .45], [.12, .58]].forEach(([w, y]) => g.add(em(qb(w, .15, w, c, .03), 0, y, 0))); return g; },
+  qilha(rnd) { const g = G(), ilha = G(), B = em(qb(.42, .07, .42, 0x8fd65a, .03), 0, 0, 0); ilha.add(B, em(qb(.4, .12, .4, 0xa06c44, .03), 0, -.09, 0));
+    const pe = new THREE.Mesh(new THREE.ConeGeometry(.2, .3, 4), mat(0x8d7f75, { flatShading: true })); pe.rotation.set(Math.PI, Math.PI / 4, 0); pe.position.y = -.3; ilha.add(pe);
+    [[.1, -.06], [-.09, .08]].forEach(([x, z], i) => { const c = new THREE.Mesh(new THREE.ConeGeometry(.06, .12, 4), mat(0x8d7f75, { flatShading: true })); c.rotation.set(Math.PI, Math.PI / 4, 0); c.position.set(x, -.2 - i * .02, z); ilha.add(c); });
+    const arv = G(em(qb(.04, .14, .04, 0x8b5a35, .008), 0, .07, 0), em(qb(.16, .14, .16, 0x5fb43f, .03), 0, .19, 0)); arv.position.set(-.08, .035, -.06); ilha.add(arv); ilha.add(em(qb(.06, .05, .06, 0x79cf52, .015), .1, .06, .08));
+    const agua = em(qb(.05, .26, .02, mat(0x8fd8ff, { transparent: true, opacity: .8, emissive: 0x5ab8f0, emissiveIntensity: .2 }), .008), .14, -.14, .21); ilha.add(agua);
+    ilha.position.y = .95; g.add(ilha); const somb = new THREE.Mesh(new THREE.CircleGeometry(.22, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .12, depthWrite: false })); somb.rotation.x = -Math.PI / 2; somb.position.y = .01; g.add(somb);
+    sombra(ilha); const f0 = rnd() * 6; g.userData.tick = s => { ilha.position.y = .95 + Math.sin(s * 1.2 + f0) * .05; ilha.rotation.y = Math.sin(s * .4 + f0) * .25; somb.scale.setScalar(1 - Math.sin(s * 1.2 + f0) * .08); };
+    return g; },
+});
+[['qarvore', 1.6], ['qpinheiro', 1.7], ['qilha', 1.5]].forEach(([k, e]) => { const f = P[k]; P[k] = rnd => { const g = f(rnd); g.scale.setScalar(e); return g; }; });
+Object.assign(RAIO, { qarvore: .45, qpinheiro: .4, qilha: .45 });
 /* ===== Objetos 3D das comemorações ===== */
 const OURO = () => mat(0xf6c84e, { roughness: .32, metalness: .12 });
 const OBJ = {
@@ -1277,5 +1333,5 @@ function criarMundo(canvas, op = {}) {
   canvas.style.opacity = 0; const comeca = () => { if (!vivo) return; canvas.style.transition = 'opacity .35s'; canvas.style.opacity = 1; quadro(performance.now()); if (op.onPronto) op.onPronto(); };
   const pre = r.compileAsync ? r.compileAsync(cena, cam) : null; if (pre && pre.then) pre.then(comeca, comeca); else comeca(); return api;
 }
-window.Lote3D = { criarLote, criarMundo, miniatura, objeto, plantas: Object.keys(PLANTAS), biomas: Object.keys(BIOMAS), animais: Object.keys(ANIMAIS), coresBicho: Object.fromEntries(Object.keys(ANIMAIS).map(id => [id, nCoresBicho(id)])), enfeites: Object.keys(LUGAR).concat(['poste','cerca','luzes','lago','pergola','moinho']) };
+window.Lote3D = { criarLote, criarMundo, miniatura, objeto, plantas: Object.keys(PLANTAS), biomas: Object.keys(BIOMAS), animais: Object.keys(ANIMAIS), coresBicho: Object.fromEntries(Object.keys(ANIMAIS).map(id => [id, nCoresBicho(id)])), enfeites: Object.keys(LUGAR).concat(['poste','cerca','luzes','lago','pergola','moinho','qarvore','qpinheiro','qilha']) };
 })();
