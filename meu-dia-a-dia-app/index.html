@@ -1348,6 +1348,8 @@
   body.com-ceu .cabeca .mesano small { color: inherit; opacity: .7; }
   body.com-ceu.ceu-escuro .cabeca h1, body.com-ceu.ceu-escuro .cabeca .mesano { color: #fff; }
   body.com-ceu.ceu-escuro .cabeca .ibtn { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.18); color: #fff; }
+  .cabeca .ibtn, body.fosco .cabeca .ibtn:not(.escuro) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; isolation: isolate; }
+  body.com-ceu .cabeca .ibtn { background: rgba(255,255,255,.72); } body.com-ceu.ceu-escuro .cabeca .ibtn { background: rgba(28,32,48,.72); }
   body.com-ceu.ceu-escuro .semana button { color: rgba(255,255,255,.88); }
   @media (prefers-reduced-motion: reduce) { .ceu .luz, .ceu .est { animation: none; } body.com-ceu { transition: none; } }
   /* v30 · Finanças: cartão escuro do saldo, extrato com círculo por categoria, teclado de valor, metas em cartões */
@@ -4053,7 +4055,7 @@
   .fxc { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; container-type: size; --k: 1; --gota: rgba(71,105,150,.38); --estrela: #e2a90b; --brilho: rgba(226,169,11,.55); --bb: rgba(110,140,185,.55); }
   .fxc.esc { --gota: rgba(190,210,240,.55); --estrela: #fff; --brilho: rgba(255,255,255,.7); --bb: rgba(255,255,255,.55); }
   .fxc.mini.fx-aurora b { filter: blur(7px); opacity: .85; } .fxc.mini.fx-luzes b { filter: blur(2px); }
-  .fxc:not(.mini) { bottom: auto; height: var(--fxh, 100lvh); } /* o teclado não encolhe nem sobe o fundo */
+  @media (pointer: coarse) { .fxc:not(.mini) { bottom: auto; height: var(--fxh, 100lvh); } } /* o teclado não encolhe nem sobe o fundo */
   .fxc.mini { position: absolute; border-radius: inherit; --k: .5; }
   html.leve *, html.leve *::before, html.leve *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   html.leve body.fosco { --fv: color-mix(in srgb, var(--card) 97%, transparent); } html.leve .fxc i { will-change: auto; } html.leve #veu .painel { background-color: var(--card) !important; }
@@ -5099,7 +5101,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '174', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '175', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9309,7 +9311,6 @@ function telaAjustesBase() {
         ${linha('E-mail para avisos', esc(cfg('Email', '') || 'O da conta Google'), 'editarCfg', 'data-g="perfil"')}</div>`}
       <div class="card"><div class="sec">Aparência</div>
         ${linha('Tema, cor, fonte e logo', [cfg('Tema', 'Claro'), cfg('Cor', 'Caramelo'), String(cfg('Fonte', 'Urbanist')).replace(' (padrão)', '').replace(' (serifada)', ''), cfg('Logo', 'Check')].map(esc).join(' · '), 'editarCfg', 'data-g="aparencia"')}
-        ${moldurasHtml()}
         <div class="cfg" data-a="presencaTog"><div class="t"><b>Presença no trabalho</b><small>Marcar presença, folgas, extras e faltas na agenda</small></div><span class="pill ${usaPresenca() ? 'pg' : 'pn'}">${usaPresenca() ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Sons"><div class="t"><b>Sons</b><small>Som suave nos avisos, hábitos e água</small></div><span class="pill ${liga('Sons') ? 'pg' : 'pn'}">${liga('Sons') ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="avisosCel"><div class="t"><b>Notificações</b><small>Mensagens, compromisso, remédio, fatura e fim do foco</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
@@ -9353,7 +9354,7 @@ function abrirConfig(grupo) {
     ].concat(modoFirebase() ? [] : [{ k: 'Email', l: 'E-mail para avisos', ph: 'Vazio = e-mail da conta Google' }]),
     valores: { Nome: cfg('Nome', ''), FotoPerfil: cfg('FotoPerfil', ''), Email: cfg('Email', '') },
     salvar: o => { const cp = $('f_CapaPerfil'); if (cp) o.CapaPerfil = cp.value; fecharVeu(); o.Avatar = 'Inicial do nome'; salvarConfig(o, 'Perfil salvo ✓'); E.auto = null; },
-  }); perfilModo(false); }
+  }); perfilModo(false); const nc = $('f_Nome'); if (nc && !$('pfMold')) nc.closest('.campo').insertAdjacentHTML('afterend', moldurasHtml()); }
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
     campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS).filter(k => !(TEMAS_PRONTOS[k] || {}).loja || lojaTem('tema:' + k) || cfg('TemaPronto', '') === k), prev: o => { const t = TEMAS_PRONTOS[o];
