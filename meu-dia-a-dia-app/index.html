@@ -4085,7 +4085,7 @@
   .fxc i.fdca { animation: fdCadente var(--d) linear var(--dl) infinite; }
   .fxc i.fdca b { width: calc(130px * var(--k)); height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--estrela)); box-shadow: 0 0 6px var(--brilho); }
   @keyframes fdCadente { 0% { transform: translate3d(0, 0, 0) rotate(28deg); opacity: 0; } 2% { opacity: 1; } 10%, 100% { transform: translate3d(46cqw, 24cqw, 0) rotate(28deg); opacity: 0; } }
-  .fx-estrelas i.fdca { animation-name: fdCadente2; } .fx-estrelas i.fdca b { width: calc(170px * var(--k)); height: 1.5px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--estrela) 85%, transparent)); box-shadow: none; position: relative; }
+  .fx-estrelas i.fdca { animation-name: fdCadente2; opacity: 0; animation-fill-mode: both; } .fx-estrelas i.fdca b { width: calc(170px * var(--k)); height: 1.5px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--estrela) 85%, transparent)); box-shadow: none; position: relative; }
   .fx-estrelas i.fdca b::after { content: ''; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; translate: 0 -50%; border-radius: 50%; background: var(--estrela); box-shadow: 0 0 8px 2px var(--brilho); }
   @keyframes fdCadente2 { 0% { transform: translate3d(0, 0, 0) rotate(26deg) scaleX(.3); opacity: 0; } 1% { opacity: 1; } 5% { transform: translate3d(34cqw, 17cqw, 0) rotate(26deg) scaleX(1); opacity: 0; } 100% { transform: translate3d(34cqw, 17cqw, 0) rotate(26deg); opacity: 0; } }
   /* vaga-lumes */
@@ -5046,7 +5046,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '172', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '173', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
