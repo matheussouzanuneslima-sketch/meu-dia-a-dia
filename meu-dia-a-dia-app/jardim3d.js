@@ -483,7 +483,12 @@ const ANIMAIS = {
     g.userData.tick = s => bs.forEach((b, i) => { const t = s * 1.1 + i * 2; b.position.set(o.x + Math.sin(t) * .5 + Math.sin(t * 5) * .05, .4 + Math.sin(t * 3) * .08, o.z + Math.cos(t * 1.3) * .5); b.rotation.y = t; b.userData.asas.forEach((a, k) => a.rotation.z = Math.sin(s * 60) * .6 * (k ? 1 : -1)); });
     return sombra(g, true, false); },
   peixes(o) { const g = G(), cs = [[0xf28a3a, 0xffffff], [0xffffff, 0xe8483a], [0xf6c63a, 0xf28a3a]]; const ps = cs.map(([a, b], i) => { const p = G(em(esfera(.035, a, .7, .6, 1.6)), em(esfera(.02, b, .8, .7, 1), 0, .012, .01)); const cauda = em(esfera(.025, a, .2, .7, 1), 0, 0, -.07); p.add(cauda); p.userData.c = cauda; g.add(p); return p; });
-    g.userData.tick = s => ps.forEach((p, i) => { const t = s * .5 + i * 2.1, r = .35 + i * .08; p.position.set(o.x + Math.cos(t) * r, .012, o.z + Math.sin(t) * r * .6); p.rotation.y = -t; p.userData.c.rotation.y = Math.sin(s * 8 + i) * .5; }); return g; },
+    const an = aneisAgua(g, 9, 0xffffff, .5), rs = respingos(g, 12), prox = ps.map((_, i) => .4 + i * .5); let pula = -1, pt = 0, prxPulo = 3 + Math.random() * 3;
+    g.userData.tick = (s, dt = .016) => { ps.forEach((p, i) => { const t = s * .5 + i * 2.1, r = .35 + i * .08, x = o.x + Math.cos(t) * r, z = o.z + Math.sin(t) * r * .6; p.position.set(x, .012, z); p.rotation.y = -t; p.rotation.z = 0; p.userData.c.rotation.y = Math.sin(s * 8 + i) * .5;
+        if (i === pula) { pt += dt; const k = pt / .7; p.position.y = .012 + Math.sin(Math.min(1, k) * Math.PI) * .22; p.rotation.z = (k - .5) * 2.2; if (k >= 1) { an.solta(x, .04, z, .14, 1.2); rs.solta(x, .04, z, 6); pula = -1; } }
+        prox[i] -= dt; if (prox[i] < 0 && i !== pula) { prox[i] = .9 + Math.random() * .8; an.solta(x, .038, z, .07 + Math.random() * .04, 1.6); } });
+      prxPulo -= dt; if (prxPulo < 0 && pula < 0) { pula = Math.floor(Math.random() * ps.length); pt = 0; prxPulo = 4 + Math.random() * 4; const p = ps[pula]; an.solta(p.position.x, .04, p.position.z, .12, 1); rs.solta(p.position.x, .04, p.position.z, 5, .8); }
+      an.tick(dt); rs.tick(dt); }; return g; },
   sapo(o) { const c = 0x7cc05a, g = G(em(bolha(.06, c, rng(8), .03), 0, .05, 0), em(esfera(.045, 0xd9ecb0, 1, .7, .8), 0, .03, .03)); [-1, 1].forEach(s => { g.add(em(esfera(.022, c), s * .03, .1, .02), em(esfera(.016, 0xffffff), s * .03, .11, .03), olho(s * .03, .112, .043, .008), em(esfera(.025, c, 1, .6, 1.6), s * .055, .02, -.01)); });
     const papo = em(esfera(.025, 0xe9f5c8), 0, .04, .05); g.add(papo); const w = andarilho(sombra(g), Object.assign({ vel: .6, raio: .4, pulo: .14, pausa: 4, parado: (g, s) => { papo.scale.setScalar(1 + Math.max(0, Math.sin(s * 5)) * .5); } }, o)); return w; },
 };
@@ -570,7 +575,7 @@ const P = {
     const ondas = [0, 1].map(i => { const o = new THREE.Mesh(new THREE.TorusGeometry(.1, .006, 6, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .5 })); o.rotation.x = Math.PI / 2; o.position.set(-.2 + i * .35, .04, -.1 + i * .15); g.add(o); return o; });
     const pato = G(em(esfera(.085, 0xfbe08a, 1.35, .8, 1), 0, .07, 0), em(esfera(.052, 0xfbe08a), .085, .15, 0), em(esfera(.026, 0xf39a4c, 1.5, .5, 1), .14, .145, 0), olho(.11, .165, .03, .008), olho(.11, .165, -.03, .008));
     pato.add(em(esfera(.04, 0xf6d06a, 1, .5, 1.4), -.11, .1, 0)); g.add(sombra(pato)); let vy = 0, py = 0;
-    g.userData.tick = (s, dt) => { pato.position.x = .2 + Math.sin(s * .5) * .32; pato.position.z = .05 + Math.cos(s * .5) * .14; pato.rotation.y = -s * .5 + Math.PI / 2; vy -= 9 * dt; py = Math.max(0, py + vy * dt); pato.position.y = .02 + py + Math.sin(s * 2) * .006;
+    g.userData.tick = (s, dt) => { pato.position.x = .2 + Math.sin(s * .5) * .32; pato.position.z = .05 + Math.cos(s * .5) * .14; pato.rotation.y = Math.atan2(Math.sin(s * .5) * .07, Math.cos(s * .5) * .16); vy -= 9 * dt; py = Math.max(0, py + vy * dt); pato.position.y = .02 + py + Math.sin(s * 2) * .006;
       ondas.forEach((o, i) => { const k = ((s * .4 + i * .5) % 1); o.scale.setScalar(.5 + k * 2.2); o.material.opacity = .5 * (1 - k); }); };
     g.userData.toque = () => { vy = 2; }; g.userData.lago = 1; return sombra(g, true, true); },
   cerca(n, cor = 0xf7f3ec) { const g = G(), b = mat(cor);
@@ -654,8 +659,14 @@ const P = {
     g.userData.tick = (s) => { const k = (s * .08) % 1; g.position.x = -2.6 + k * 5.2; b.rotation.z = -s * 3; b.position.y = .09 + Math.abs(Math.sin(s * 3)) * .08; g.visible = k > .02 && k < .98; }; return g; },
   boneco() { const g = G(em(bolha(.17, 0xf7fafc, rng(3), .02), 0, .15, 0), em(bolha(.12, 0xf7fafc, rng(4), .02), 0, .38, 0), em(bolha(.085, 0xf7fafc, rng(5), .02), 0, .55, 0), olho(.03, .58, .075, .01), olho(-.03, .58, .075, .01));
     const nariz = new THREE.Mesh(new THREE.ConeGeometry(.015, .08, 8), mat(0xf2862a)); nariz.rotation.x = Math.PI / 2; nariz.position.set(0, .55, .11); g.add(nariz);
-    const cach = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 8, 20), mat(0xe8483a)); cach.rotation.x = Math.PI / 2; cach.position.y = .47; g.add(cach); g.add(em(cil(.08, .08, .02, 0x2b2f3a, 16), 0, .62, 0), em(cil(.055, .055, .1, 0x2b2f3a, 16), 0, .63, 0));
-    [-1, 1].forEach(s => { const b = tubo([[0, 0, 0], [s * .12, .06, 0], [s * .18, .12, 0]], .008, 0x6b4a33, 6, 5); b.position.set(s * .1, .4, 0); g.add(b); }); g.add(ao(.25, .3)); return sombra(g); },
+    const cach = new THREE.Mesh(new THREE.TorusGeometry(.09, .025, 8, 20), mat(0xe8483a)); cach.rotation.x = Math.PI / 2; cach.position.y = .47; g.add(cach);
+    // bracinhos de graveto presos no ombro: o direito dá tchau de tempos em tempos (e quando tocam nele)
+    const braco = l => { const b = G(tubo([[0, 0, 0], [l * .12, .06, 0], [l * .18, .12, 0]], .008, 0x6b4a33, 6, 5)); b.position.set(l * .1, .4, 0); g.add(b); return b; };
+    const bE = braco(-1), bD = braco(1); let fase = 1 + Math.random() * 4, sAnt = 0;
+    g.userData.tick = s => { const c = (s + fase) % 7, oi = c < 2.4, k = oi ? Math.sin(Math.min(1, c / .3, (2.4 - c) / .3) * Math.PI / 2) : 0; sAnt = s;
+      bD.rotation.z = k * (.75 + Math.sin(c * 12) * .35) + (1 - k) * Math.sin(s * 1.3) * .04; bE.rotation.z = -Math.sin(s * 1.1 + 1) * .05; g.rotation.z = k * Math.sin(c * 6) * .03; };
+    g.userData.toque = () => { fase = 7 - sAnt % 7 + .01; }; g.add(em(cil(.08, .08, .02, 0x2b2f3a, 16), 0, .62, 0), em(cil(.055, .055, .1, 0x2b2f3a, 16), 0, .63, 0));
+    g.add(ao(.25, .3)); return sombra(g); },
   abobora(rnd) { const g = G(); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; g.add(em(esfera(.07, 0xf2862a, .7, .85, .8, 12), Math.cos(a) * .04, .06, Math.sin(a) * .04)).children; } g.add(em(cil(.01, .012, .05, 0x6b8a3a, 6), 0, .1, 0)); g.scale.setScalar(.8 + rnd() * .5); g.add(ao(.12, .3)); return sombra(g); },
   montinhoFolhas(rnd) { const g = G(); for (let i = 0; i < 14; i++) g.add(em(esfera(.04, [0xe8803a, 0xd8583a, 0xf2b84a][i % 3], 1, .25, 1.4, 8), (rnd() - .5) * .22, .02 + rnd() * .04, (rnd() - .5) * .18)); return sombra(g); },
   torii() { const g = G(), c = 0xd9483a; [-1, 1].forEach(s => g.add(em(cil(.04, .05, .9, c), s * .38, 0, 0))); g.add(em(caixaRedonda(1.0, .07, .1, .04, 0x2b2f3a), 0, .95, 0), em(caixaRedonda(.9, .05, .08, .03, c), 0, .78, 0)); return sombra(g); },
@@ -755,7 +766,7 @@ const BIOMAS = {
 const LUGAR = { pergola: [[1.5, -1.3, .85]], lago: [[1.55, .75, .95]], moinho: [[2.25, -2.25, .6], [-2.2, 2.1, .6]], fogueira: [[-1.25, 1.1, .55], [-1.1, -1.2, .55]], balanco: [[-1.3, 1.65, .55], [1.9, 2.0, .55], [-1.2, -1.3, .55]],
   fonte: [[-1.1, -1.2, .45], [0, -1.6, .45], [-1.2, 1.2, .45]], pedras: [[-1.0, -1.15, .5], [-.9, 1.3, .5], [1.0, 2.2, .5]], banco: [[1.4, -1.7, .45], [-1.3, -1.0, .45], [1.2, 2.1, .45]], passarinho: [[.1, -2.3, .2], [-1.2, -2.35, .2]],
   catavento: [[2.55, 1.05, .15], [2.6, -.6, .15]], cogumelos: [[-2.1, -.15, .25], [-.8, .9, .25]], lanterna: [[.85, -.85, .2], [-.75, .8, .2]], espantalho: [[2.3, 2.2, .25], [-2.0, 2.2, .25]], colmeia: [[-2.2, 1.6, .25], [2.4, -1.0, .25]] };
-const ANI_LUGAR = { coelho: [-1.2, .8], gato: [-.9, -1.55], cachorro: [-.6, 1.6], ovelha: [1.0, -.6], galinha: [-1.4, -.4], raposa: [1.4, 1.4], esquilo: [-1.5, -1.6], tartaruga: [.7, 2.0], caranguejo: [1.8, 2.3], pinguim: [-.9, 2.0], coruja: [2.6, -1.6], pato: [1.2, .2], porco: [.8, -1.2], urso: [-1.3, 1.3], rena: [1.3, -1.6], lagarto: [-.4, 1.9], borboletas: [0, 0], passaros: [0, 0], abelhas: [-.9, 1.0] };
+const ANI_LUGAR = { coelho: [-1.2, .8], gato: [-.9, -1.55], cachorro: [-.6, 1.6], ovelha: [1.0, -.6], galinha: [-1.4, -.4], raposa: [1.4, 1.4], esquilo: [-1.5, -1.6], tartaruga: [.7, 2.0], caranguejo: [2.35, 1.3], pinguim: [-.9, 2.0], coruja: [2.6, -1.6], pato: [1.2, .2], porco: [.8, -1.2], urso: [-1.3, 1.3], rena: [1.3, -1.6], lagarto: [-.4, 1.9], borboletas: [0, 0], passaros: [0, 0], abelhas: [-.9, 1.0] };
 // tamanho que cada coisa ocupa no chão
 const RAIO = { pergola: .85, lago: .9, moinho: .55, fogueira: .45, balanco: .5, fonte: .42, pedras: .42, banco: .35, passarinho: .2, catavento: .15, cogumelos: .22, lanterna: .2, espantalho: .25, colmeia: .22, poste: .14, cerca: .45, luzes: .2 };
 const ARV = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro/;
@@ -779,6 +790,33 @@ function nevar(o) { if (!o || /lago|peixes|gelo/.test(o.userData.nome || '') || 
     let n = NEVE_M.get(m); if (!n) { n = m.clone(); n.userData = Object.assign({}, m.userData, { neve: 1 });
       n.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  float nvY = (vec4(normal, 0.0) * viewMatrix).y; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95, .97, 1.0), smoothstep(.8, .97, nvY) * .8);'); };
       n.customProgramCacheKey = () => 'neve'; NEVE_M.set(m, n); } x.material = n; }); return o; }
+// mar vivo: ondas que chegam, molham a areia e voltam; brilhinhos; bichos na beira fazem ondinhas
+function texOnda() { const c = document.createElement('canvas'); c.width = 128; c.height = 8; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 128, 0);
+  gr.addColorStop(0, 'rgba(150,215,232,0)'); gr.addColorStop(.25, 'rgba(150,215,232,.5)'); gr.addColorStop(.8, 'rgba(215,242,250,.8)'); gr.addColorStop(.9, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 8);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function vidaMar(tam, coisas) { const g = G(), e = tam / 2, L = .9, nz = 28;
+  // lençol de onda na areia: a frente é ondulada e avança/recua
+  const geo = new THREE.PlaneGeometry(1, tam - .14, 1, nz); geo.rotateX(-Math.PI / 2); geo.translate(-.5, 0, 0); const pos = geo.attributes.position, fr = []; for (let i = 0; i < pos.count; i++) if (pos.getX(i) < -.5) fr.push(i);
+  const lencol = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texOnda(), transparent: true, depthWrite: false, opacity: .9 })); lencol.position.set(e + .02, .016, 0); lencol.renderOrder = 3; g.add(lencol);
+  const molhado = new THREE.Mesh(new THREE.PlaneGeometry(1, tam - .14).rotateX(-Math.PI / 2).translate(-.5, 0, 0), new THREE.MeshBasicMaterial({ color: 0x9c7446, transparent: true, opacity: 0, depthWrite: false })); molhado.position.set(e + .02, .013, 0); g.add(molhado);
+  // cristas que vêm do fundo do mar
+  const cr = [0, 1, 2].map(i => { const c = capsula(.022, tam * .7, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, .35); g.add(c); return c; });
+  // brilhinhos do sol na água
+  const nb = 26, bp = new Float32Array(nb * 3), rb = rng(21); for (let i = 0; i < nb; i++) { bp[i * 3] = e + .2 + rb() * 1.4; bp[i * 3 + 1] = -.055; bp[i * 3 + 2] = (rb() - .5) * (tam - .4); }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3)); const brilho = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xffffff, size: .05, transparent: true, opacity: .8, depthWrite: false })); g.add(brilho);
+  const an = aneisAgua(g, 10, 0xffffff, .6), rs = respingos(g, 14); let prox = 0, molha = 0; const P_ONDA = 5.2;
+  g.userData.tick = (s, dt = .016) => { const c = (s % P_ONDA) / P_ONDA, chega = c < .32, k = chega ? 1 - Math.pow(1 - c / .32, 3) : Math.max(0, 1 - Math.pow((c - .32) / .68, 1.4));
+    const alc = .06 + k * L; lencol.scale.x = alc; lencol.material.opacity = chega ? .95 : .25 + k * .7;
+    for (let j = 0; j < fr.length; j++) { const i = fr[j], z = pos.getZ(i); pos.setX(i, -1 - (Math.sin(z * 3.1 + s * .7) * .07 + Math.sin(z * 7.3 - s) * .03) / Math.max(.15, alc)); } pos.needsUpdate = true;
+    if (chega) molha = Math.max(molha, alc); else molha = Math.max(alc, molha - dt * .05); molhado.scale.x = molha; molhado.material.opacity = Math.min(.3, (molha - alc) * 1.2 + .1);
+    cr.forEach((m, i) => { const q = ((s / P_ONDA) + .32 - i / 3 + 1) % 1, x = e + 1.6 - q * 1.55; m.position.set(x, -.06 + Math.sin(s * 1.2) * .015, 0); m.material.opacity = Math.sin(q * Math.PI) * .75; m.scale.set(1, .4 + q * .6, .3 + q * .5); });
+    const bA = brilho.material; bA.opacity = .35 + Math.abs(Math.sin(s * 2.3)) * .55; brilho.position.y = Math.sin(s * 1.2) * .015;
+    // bichos na beira: onde a água chega, fazem ondinhas e respingos ao andar
+    prox -= dt; if (prox < 0) { prox = .28; coisas.children.forEach(o => { const id = (o.userData.k || o.userData.nome || '').replace('ani:', ''); if (!/caranguejo|tartaruga|pato|pinguim|cachorro|gato|coelho|porco|galinha|ovelha|raposa|urso|lagarto|esquilo|rena/.test(id)) return;
+      const x = o.position.x, z = o.position.z; if (x > e + .02 - alc - .04 && Math.abs(z) < e) { an.solta(x, .03, z, .1 + Math.random() * .05, 1.1); if (Math.random() < .35) rs.solta(x, .04, z, 3, .6); } }); }
+    an.tick(dt); rs.tick(dt); };
+  return g; }
+// o canteiro combina com o chão: areia na praia, terra avermelhada no deserto
 function canteiroDe(B) { const c = B.mar ? [0xf4ecdc, 0xd8b47c, 0xe6d3ae] : B.rola ? [0xe2b07a, 0xc27e4a, 0xd49a66] : [B.neve ? 0xe6edf5 : 0xd8d2c8, 0x6b4a33, 0xe9e7ee]; return P.canteiroRedondo(c[0], c[1], c[2]); }
 function montarMundo(op) {
   const B = BIOMAS[op.bioma] || BIOMAS.campo, tam = op.tam || 6, mundo = G(), coisas = G(), rnd = rng(op.semente || 11), ocup = [], toques = [];
@@ -792,7 +830,7 @@ function montarMundo(op) {
   if (B.neve) for (let i = 0; i < 26; i++) { const lado = i % 4, t = (rnd() - .5) * (tam - .3), b = bolha(.12 + rnd() * .08, 0xf4f7fb, rnd, .05, 2); b.scale.y = .6; const e = tam / 2 + .01; b.position.set(lado === 0 ? e : lado === 1 ? -e : t, -.12, lado === 2 ? e : lado === 3 ? -e : t); mundo.add(b); }
   let mar = null; if (B.mar) { const m = new THREE.MeshStandardMaterial({ color: 0x7cc8e0, roughness: .15, transparent: true, opacity: .85 }); mar = caixaRedonda(1.7, .7, tam, .1, m, .05); mar.position.set(tam / 2 + .85, -.42, 0); mar.receiveShadow = true; mundo.add(mar);
     const areia = caixaRedonda(1.7, .5, tam - .04, .1, mat(0xe2c08a), .03); areia.position.set(tam / 2 + .85, -.62, 0); mundo.add(areia);
-    const espuma = G(); for (let i = 0; i < 14; i++) espuma.add(em(esfera(.07, 0xffffff, 1.6, .35, 1, 10), tam / 2 + .05, -.06, -tam / 2 + .3 + i * (tam - .6) / 13)); mundo.add(espuma); mar.userData.espuma = espuma; }
+    const espuma = G(); for (let i = 0; i < 14; i++) espuma.add(em(esfera(.07, 0xffffff, 1.6, .35, 1, 10), tam / 2 + .05, -.06, -tam / 2 + .3 + i * (tam - .6) / 13)); mundo.add(espuma); mar.userData.espuma = espuma; mundo.add(vidaMar(tam, coisas)); }
   coisas.position.y = .02; mundo.add(coisas);
   const livre = (x, z, r) => Math.abs(x) < tam / 2 - .15 && Math.abs(z) < tam / 2 - .15 && ocup.every(([a, b, c]) => Math.hypot(a - x, b - z) > c + r);
   const ocupa = (x, z, r) => ocup.push([x, z, r]);
@@ -949,7 +987,9 @@ function miniatura(chave, w = 200, h = 160) {
   else if (tipo === 'sem' || tipo === 'st' || tipo === 'card') { const n = tipo === 'sem' ? 5 : +st, p = planta(id, n, rng(3), sede === '1'); const arv = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro/.test(id);
     const esc = escalaPlanta(id); p.scale.multiplyScalar(esc); if (tipo === 'card') { cena.add(ilhota(rng(7))); p.scale.multiplyScalar(n < 2 ? 1.6 : 1.12); p.position.y = -.02; cena.add(p); zoom = 1.06; alvoY = .3; }
     else { cena.add(base(true, 0x4a9434, 0x5e3a28)); cena.add(enfeiteBase(rng(id.length * 3 + 1))); cena.add(p); zoom = 1.02; alvoY = .5; } }
-  else if (tipo === 'ani') { const agua = id === 'peixes' || id === 'sapo'; cena.add(base(false, agua ? 0x8dcb69 : 0x8dcb69)); if (agua) { const lg = P.lago(rnd); lg.scale.setScalar(.85); cena.add(lg); }
+  else if (tipo === 'ani') { const agua = id === 'peixes' || id === 'sapo', chao = { caranguejo: [0xf2dcae, 0xe2c08a], tartaruga: [0xf2dcae, 0xe2c08a], pinguim: [0xf4f7fb, 0x9aa7b8], urso: [0xf4f7fb, 0x9aa7b8], rena: [0xf4f7fb, 0x9aa7b8], lagarto: [0xe9c088, 0xd9825a] }[id];
+    cena.add(chao ? base(false, chao[0], chao[1]) : base(false)); if (agua) { const lg = P.lago(rnd); lg.scale.setScalar(.85); cena.add(lg); }
+    if (id === 'caranguejo' || id === 'tartaruga') { const lg = P.lago(rnd); lg.children.slice(22).forEach(x => x.visible = false); lg.scale.set(.5, 1, .34); lg.position.set(-.3, 0, -.62); cena.add(lg); const an = aneisAgua(cena, 2, 0xffffff, .7); an.solta(-.3, .04, -.62, .16, 1); an.solta(-.3, .04, -.62, .28, 1); an.tick(.35); }
     o = pintaBicho(ANIMAIS[id]({ x: 0, z: 0, noite: () => false }), id, st); if (o.userData.tick) o.userData.tick(.6, 0); cena.add(o);
     if (id === 'borboletas' || id === 'abelhas' || id === 'passaros') o.children.forEach((c, i) => { c.position.set((i - 1) * .35, .55 + (i % 2) * .2, (i % 2 - .5) * .3); c.rotation.set(0, .6 + i, 0); c.scale.setScalar(id === 'abelhas' ? 3.4 : 2.4); });
     if (id === 'peixes') o.children.forEach((c, i) => { c.position.set((i - 1) * .25, .03, (i % 2 - .5) * .2); c.scale.setScalar(1.6); });
