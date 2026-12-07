@@ -3674,7 +3674,7 @@
   .lj-it .moeda, .jd-sem .moeda { font-size: 12px; } .lj-saldo .moeda { font-size: 16px; }
   .stk-fogo { fill: #ff6a1f !important; filter: drop-shadow(0 0 10px rgba(255,106,31,.6)) !important; } .stk-d.ok i { background: #ff6a1f !important; box-shadow: 0 0 8px rgba(255,106,31,.5) !important; } .stk-d.meio i { background: conic-gradient(#ff6a1f calc(var(--k) * 1%), var(--sv) 0) !important; } .stk-b i { background: linear-gradient(90deg, #ffa23a, #ff5a1f) !important; box-shadow: 0 0 12px 1px rgba(255,106,31,.45) !important; } .stk::before { background: radial-gradient(circle, rgba(255,106,31,.2), transparent 70%) !important; }
   .lj-gt { font-weight: 900; font-size: 14px; margin: 14px 2px 8px; } .lj-abas { overflow-x: auto; scrollbar-width: none; } .lj-abas::-webkit-scrollbar { display: none; } .lj-abas button { flex: 0 0 auto; padding: 10px 14px; }
-  .lj-it .m3d { max-width: 130px; } .lj-g2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .lj-g2 .m3d { max-width: none; }
+  .lj-it .m3d { max-width: 130px; } .lj-g2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .lj-g2 .m3d { max-width: none; } .lj-it { overflow: hidden; } .lj-g2 .lj-it { padding-left: 10px; padding-right: 10px; }
   .jd-vaso.v3d { width: 100px; height: 96px; } .jd-vaso.v3d .m3d { position: absolute; inset: -4px -8px; width: auto; aspect-ratio: auto; } .jd-vaso.v3d .m3d::before { content: '🌱'; }
   .gx-3d { display: block; width: min(230px, 58vw); height: min(230px, 58vw); margin: -10px auto -14px; } .gx-flor svg { display: block; width: 140px; height: 150px; margin: 0 auto; }
   .lj-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 8px; }
@@ -4993,7 +4993,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '167', VERSAO_NOME = '73', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '168', VERSAO_NOME = '73', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16304,11 +16304,11 @@ const AMBIENTES = [
 const ambDe = id => AMBIENTES.find(a => a.id === id) || AMBIENTES[0];
 const ambNaEpoca = k => { const h = hojeIso(), md = h.slice(5); if (k === 'bruxas') return md >= '10-15' && md <= '11-05'; if (k === 'natal') return md >= '12-01' || md <= '01-06'; if (k === 'pascoa') { const d = difDias(pascoaDe(+h.slice(0, 4)), h); return d >= -21 && d <= 7; } return true; };
 const ambMeta = a => { const g = moedasGanhas(), v = num(g[a.meta[0]]); return { v: Math.min(v, a.meta[1]), alvo: a.meta[1], ok: v >= a.meta[1] }; };
-const ambTem = id => { const a = ambDe(id); if (!a.p && !a.meta) return true; if (a.meta) return ambMeta(a).ok; return lojaDados().t.includes('amb:' + id); };
+const ambTem = id => { if (E.dono) return true; const a = ambDe(id); if (!a.p && !a.meta) return true; if (a.meta) return ambMeta(a).ok; return lojaDados().t.includes('amb:' + id); };
 const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas'], ['molduras', 'Molduras']];
 const MOEDA_REGRAS = [['Cada hábito marcado', 5], ['Cada planta que floresce', 30], ['Cada conquista desbloqueada', 50], ['Cada vitória nos jogos', 3]];
 const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch (e) { return { t: [], g: 0 }; } };
-const lojaTem = id => id.startsWith('amb:') ? ambTem(id.slice(4)) : lojaDados().t.includes(id);
+const lojaTem = id => E.dono || id.startsWith('amb:') ? ambTem(id.slice(4)) : lojaDados().t.includes(id);
 function moedasGanhas() {
   const k = T('HabitosLog').length + ':' + cfg('JardimColecao', '').length + ':' + JSON.stringify(jgRec()).length;
   if (moedasGanhas.k === k && Date.now() - moedasGanhas.em < 60e3) return moedasGanhas.v;
@@ -16378,7 +16378,7 @@ function lojaItem(id, preco) {
   if (id.startsWith('tema:')) { salvarConfig({ TemaPronto: id.slice(5) }, ''); try { aplicarCor(); } catch (e) {} toast('Tema aplicado'); }
   if (id.startsWith('mold:')) { salvarConfig({ Moldura: id.slice(5) }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); if (tem) toast('Moldura trocada'); }
   if (id.startsWith('amb:')) E.jdIlha = Math.max(0, jdIlhas().indexOf(id.slice(4)));
-  if (/^(jd|ani):/.test(id) && tem) { const off = jdOff(); if (off.includes(id)) { salvarConfig({ JardimOff: JSON.stringify(off.filter(x => x !== id)) }, ''); toast('Voltou para o jardim'); } }
+  if (/^(jd|ani):/.test(id) && tem) { const off = jdOff(); donoPega(id); if (off.includes(id)) { salvarConfig({ JardimOff: JSON.stringify(jdOff0().filter(x => x !== id)) }, ''); toast('Voltou para o jardim'); } }
   setTimeout(() => { telaLoja(); if (E.tela === 'jardim') render(); }, 60);
 }
 Object.assign(ACOES, {
@@ -16388,7 +16388,11 @@ Object.assign(ACOES, {
 const moldDe = id => id && id === meuUid() ? cfg('Moldura', '') : ((E.perfisChat || {})[id] || {}).mold || '';
 
 /* ===== Tela do jardim (3D): ilhas ligadas por caminho; cada coisa tem lugar e giro escolhidos pela pessoa ===== */
-const jdOff = () => { try { return JSON.parse(cfg('JardimOff', '') || '[]'); } catch (e) { return []; } };
+const jdOff0 = () => { try { return JSON.parse(cfg('JardimOff', '') || '[]'); } catch (e) { return []; } };
+// conta do dono: tudo liberado; o que ele ainda não colocou fica em Guardados
+const donoExtras = () => E.dono ? [].concat(LOJA.animais.map(x => 'ani:' + x[0]), LOJA.jardim.map(x => 'jd:' + x[0])).filter(k => !lojaDados().t.includes(k)) : [];
+const donoPega = k => { if (!E.dono || !/^(jd|ani):/.test(k)) return; const d = lojaDados(); if (!d.t.includes(k)) { d.t.push(k); salvarConfig({ Loja: JSON.stringify(d) }, ''); } };
+const jdOff = () => { const o = jdOff0(); donoExtras().forEach(k => { if (!o.includes(k)) o.push(k); }); return o; };
 const jdMapa = () => { try { return JSON.parse(cfg('JardimMapa', '') || '{}'); } catch (e) { return {}; } };
 const jdNoite = () => E.jdNoite ?? (h => h >= 19 || h < 6)(new Date().getHours());
 const jdIlhas = () => AMBIENTES.filter(a => ambTem(a.id)).map(a => a.id);
@@ -16396,7 +16400,7 @@ const JD_NOMES = () => Object.fromEntries([].concat(LOJA.animais, LOJA.jardim).m
 function jdNomeK(k) { if (k === 'atual') { const p = jardimPlanta(); return p ? p.e : 'Planta'; } const [t, id] = k.split(':'); return t === 'pl' ? id : JD_NOMES()[id] || id; }
 function jdColocaveis() { const d = lojaDados(), j = jardimEstado(), out = [];
   if (j && j.p && j.st < 5) out.push('atual');
-  d.t.filter(i => /^(jd|ani):/.test(i)).forEach(k => out.push(k));
+  d.t.filter(i => /^(jd|ani):/.test(i)).concat(donoExtras()).forEach(k => out.push(k));
   jardimColecao().forEach((c, i) => { if (JARDIM_ESP[c.e]) out.push('pl:' + c.e + ':' + i); }); return out; }
 function jdOpcoes() {
   const ilhas = jdIlhas(), mapa = jdMapa(), off = jdOff(), todos = jdColocaveis(), postos = new Set(), j = jardimEstado();
@@ -16451,7 +16455,7 @@ function telaJardim() {
     <div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
     <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(ambDe(amb).n)}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
     <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
-    <small class="jd-dica">Arraste para girar · toque nos bichinhos</small></div>
+    </div>
   ${guardados}${ed ? '' : info}
   <div class="tsec"><b>Ambientes</b><button class="lk" data-a="lojaAba" data-v="ambientes">Loja</button></div>
   <div class="jd-ambs">${ambs}</div>
@@ -16463,8 +16467,8 @@ Object.assign(ACOES, {
   jdVaiIlha: ({ i }) => { scrollTo({ top: 0, behavior: 'smooth' }); if (JD3 && JD3.api.ativo()) JD3.api.irIlha(num(i)); else { E.jdIlha = num(i); render(); } },
   jdEditar: () => { E.jdEdit = !E.jdEdit; if (JD3 && JD3.api.ativo()) JD3.api.editar(E.jdEdit); if (!E.jdEdit) toast('Jardim arrumado'); render(); if (E.jdEdit) scrollTo({ top: 0, behavior: 'smooth' }); },
   jdGirar: () => { if (JD3) JD3.api.girarSel(45); vibrar(6); },
-  jdGuardar: () => { if (!JD3) return; const k = JD3.api.guardarSel(); if (!k) return toast('Toque em algo no jardim primeiro'); const off = jdOff(); if (!off.includes(k)) off.push(k); salvarConfig({ JardimOff: JSON.stringify(off) }, ''); JD3.chave = jdChave(); vibrar(10); render(); },
-  jdPor: ({ v }) => { if (!JD3) return; salvarConfig({ JardimOff: JSON.stringify(jdOff().filter(x => x !== v)) }, ''); JD3.api.adicionar(v); JD3.chave = jdChave(); vibrar(10); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
+  jdGuardar: () => { if (!JD3) return; const k = JD3.api.guardarSel(); if (!k) return toast('Toque em algo no jardim primeiro'); const off = jdOff0(); if (!off.includes(k)) off.push(k); salvarConfig({ JardimOff: JSON.stringify(off) }, ''); JD3.chave = jdChave(); vibrar(10); render(); },
+  jdPor: ({ v }) => { if (!JD3) return; donoPega(v); salvarConfig({ JardimOff: JSON.stringify(jdOff0().filter(x => x !== v)) }, ''); JD3.api.adicionar(v); JD3.chave = jdChave(); vibrar(10); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
   jdFoto: () => { if (!JD3 || !JD3.api.ativo()) return; try { const a = document.createElement('a'); a.href = JD3.api.foto(); a.download = 'meu-jardim.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Foto do jardim salva'); } catch (e) { toast('Não deu para salvar a foto', true); } },
   jardimAbre: () => ACOES.ir({ v: 'jardim' }),
 });
