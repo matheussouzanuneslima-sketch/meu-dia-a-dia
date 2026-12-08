@@ -4544,7 +4544,22 @@
   .il-card { pointer-events: auto; width: min(100%, 400px); background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 28px; padding: 18px 18px 14px; display: grid; gap: 12px; text-align: center; box-shadow: 0 24px 50px -20px rgba(31,42,68,.45); animation: ilSobe .35s cubic-bezier(.2,.9,.3,1.2) both; color: #1f2a44; }
   @keyframes ilSobe { from { transform: translateY(30px); opacity: 0; } }
   .il-card h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.3px; color: #1f2a44; }
-  .il-sel { display: flex; align-items: center; gap: 10px; } .il-sel button { flex: none; width: 46px; height: 46px; border-radius: 16px; border: 0; background: #eef3fb; color: #1f2a44; display: grid; place-items: center; cursor: pointer; } .il-sel button svg.i { width: 20px; height: 20px; }
+  .il-sel { display: flex; align-items: center; gap: 10px; }
+.il-esq { display: flex; gap: 8px; } .il-pers { overflow: hidden; padding: 0; } .il-pers img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25) translateY(4%); }
+.ilx[data-f="jogo"] .il-pers { opacity: 0; pointer-events: none; } .il-pers { transition: opacity .25s; }
+.il-esc { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; padding: 14px 14px max(16px, env(safe-area-inset-bottom)); background: rgba(15,23,42,.28); animation: ilEscIn .22s ease both; }
+@keyframes ilEscIn { from { opacity: 0; } to { opacity: 1; } }
+.il-escc { width: min(100%, 460px); max-height: 82%; overflow: auto; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 26px; padding: 14px; box-shadow: 0 24px 50px -20px rgba(31,42,68,.5); animation: ilEscSobe .3s cubic-bezier(.2,.9,.3,1.1) both; }
+@keyframes ilEscSobe { from { transform: translateY(30px); } to { transform: none; } }
+.il-esch { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; } .il-esch b { font-size: 18px; font-weight: 900; color: #1f2a44; }
+.il-esch button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #eef3fb; color: #1f2a44; display: grid; place-items: center; cursor: pointer; } .il-esch button svg.i { width: 16px; height: 16px; }
+.il-escg { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.il-pc { display: grid; justify-items: center; gap: 2px; border: 0; border-radius: 18px; padding: 8px 6px 8px; background: #fff; box-shadow: inset 0 0 0 1.5px #e3e9f3; font: inherit; color: #1f2a44; cursor: pointer; min-width: 0; }
+.il-pc.on { box-shadow: inset 0 0 0 2.5px #2563eb; background: #f3f7ff; }
+.il-pf { width: 100%; aspect-ratio: 1; border-radius: 14px; background: radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--c) 35%, #fff), #eef4fb 70%); display: grid; place-items: center; overflow: hidden; }
+.il-pf img { width: 100%; height: 100%; object-fit: contain; }
+.il-pc b { font-size: 13px; font-weight: 800; } .il-pc small { font-size: 11px; font-weight: 800; color: #2563eb; display: inline-flex; align-items: center; gap: 3px; min-height: 14px; }
+.il-pc.bloq .il-pf img { filter: brightness(0) opacity(.28); } .il-pc.bloq small { color: #64748b; } .il-pc small svg.i { width: 11px; height: 11px; } .il-sel button { flex: none; width: 46px; height: 46px; border-radius: 16px; border: 0; background: #eef3fb; color: #1f2a44; display: grid; place-items: center; cursor: pointer; } .il-sel button svg.i { width: 20px; height: 20px; }
   .il-sel span { flex: 1; min-width: 0; display: grid; gap: 2px; } .il-sel b { font-size: 18px; font-weight: 900; } .il-sel small { font-size: 12.5px; font-weight: 700; color: #55607a; display: inline-flex; align-items: center; justify-content: center; gap: 4px; } .il-sel small svg.i { width: 13px; height: 13px; }
   .il-jogar { border: 0; border-radius: 18px; padding: 15px; font: inherit; font-size: 17px; font-weight: 900; color: #fff; background: linear-gradient(180deg, #4cc46a, #2f9e57); box-shadow: 0 5px 0 #23784a; cursor: pointer; } .il-jogar:active { transform: translateY(3px); box-shadow: 0 2px 0 #23784a; } .il-jogar:disabled { background: #b8c0cf; box-shadow: 0 5px 0 #98a1b3; cursor: default; }
   .il-sec { border: 0; border-radius: 18px; padding: 15px; font: inherit; font-size: 15px; font-weight: 800; color: #1f2a44; background: #eef3fb; cursor: pointer; }
@@ -5379,7 +5394,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '200', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '201', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17605,7 +17620,7 @@ function jogoIlhas() {
   if (!tem3D()) return toast('Este aparelho não mostra 3D.', true);
   E.ilFase = 'carrega';
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="ilx" id="ilX"><div class="il-host" id="ilHost"></div>
-    <div class="il-hud"><button class="il-b" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><b id="ilPts"></b><span class="il-m">${MOEDA}<em id="ilMoe">0</em></span></div>
+    <div class="il-hud"><span class="il-esq"><button class="il-b" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><button class="il-b il-pers" id="ilPers" data-a="ilEscolher" aria-label="Trocar personagem"></button></span><b id="ilPts"></b><span class="il-m">${MOEDA}<em id="ilMoe">0</em></span></div>
     <div class="il-bio" id="ilBio"></div><div class="il-lados" id="ilLados"><i>${ic('chevl')}</i><i>${ic('chev')}</i></div>
     <div class="il-cx" id="ilCx"><div class="il-carrega">${IL_ARTE}</div></div></div>`, 'jgx il-painel');
   carregarIlhas().then(() => { const host = $('ilHost'); if (!host) return;
@@ -17617,29 +17632,42 @@ function jogoIlhas() {
       aoBioma: (b, ini) => { const x = $('ilX'); if (x) { x.style.setProperty('--c1', b.ceu[0]); x.style.setProperty('--c2', b.ceu[1]); x.dataset.b = b.id; }
         if (!ini) { const e = $('ilBio'); if (e) { e.textContent = b.n; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); } } },
       aoPulo: () => vibrar(4), aoQueda: () => vibrar([40, 40, 40]), aoFim: ilFim });
-    ilTelaIni(); }).catch(() => { toast('Não deu para abrir o jogo agora.', true); });
+    ilTelaIni(); setTimeout(ilFotoTopo, 60); }).catch(() => { toast('Não deu para abrir o jogo agora.', true); });
 }
-function ilTelaIni() { const cx = $('ilCx'); if (!cx || !IL) return; E.ilFase = 'ini'; const r = ilRec(), B = Ilhas3D.BICHOS, i = Math.max(0, B.findIndex(b => b.id === (E.ilBicho || r.bicho))), b = B[i], livre = ilLivre(b);
+function ilTelaIni() { const cx = $('ilCx'); if (!cx || !IL) return; E.ilFase = 'ini'; ilFaseX(); const r = ilRec(), B = Ilhas3D.BICHOS, i = Math.max(0, B.findIndex(b => b.id === (E.ilBicho || r.bicho))), b = B[i], livre = ilLivre(b);
   $('ilPts').textContent = ''; $('ilMoe').textContent = '0';
   cx.className = 'il-cx on'; cx.innerHTML = `<div class="il-card"><h2>Ilhas no céu</h2>
-    <div class="il-sel"><button data-a="ilBicho" data-v="-1" aria-label="Bicho anterior">${ic('chevl')}</button><span><b>${b.n}</b><small>${livre ? r.rec ? `Recorde ${r.rec}` : 'Toque nos lados para pular' : `${ic('lock')} Faça ${b.r} pontos`}</small></span><button data-a="ilBicho" data-v="1" aria-label="Próximo bicho">${ic('chev')}</button></div>
+    <div class="il-sel"><span><b>${b.n}</b><small>${livre ? r.rec ? `Recorde ${r.rec}` : 'Toque nos lados para pular' : `${ic('lock')} Faça ${b.r} pontos`}</small></span></div>
     <button class="il-jogar" data-a="ilJogar" ${livre ? '' : 'disabled'}>Jogar</button>
     <p class="il-dia">${MOEDA} ${r.hoje} de ${IL_MAX_DIA} hoje</p></div>`; }
-function ilFim(res) { E.ilFase = 'fim'; const r = ilRec(), antes = r.rec, ganha = Math.max(0, Math.min(res.moedas, IL_MAX_DIA - r.hoje)), novo = res.pontos > antes;
+function ilFim(res) { E.ilFase = 'fim'; ilFaseX(); const r = ilRec(), antes = r.rec, ganha = Math.max(0, Math.min(res.moedas, IL_MAX_DIA - r.hoje)), novo = res.pontos > antes;
   r.hoje += ganha; r.moe += ganha; r.rec = Math.max(r.rec, res.pontos); r.jogos++; jgSalvar('ilhas', r);
   const libera = Ilhas3D.BICHOS.filter(b => !E.dono && b.r > antes && b.r <= r.rec);
   if (novo && antes) { som('festa'); if (!semMovimento()) setTimeout(() => brilhos(), 200); }
   const cx = $('ilCx'); if (!cx) return; cx.className = 'il-cx on fim'; cx.innerHTML = `<div class="il-card"><small class="il-k">${novo && antes ? 'Novo recorde' : 'Caiu!'}</small><div class="il-big">${res.pontos}</div>
     <div class="il-res"><span><small>Recorde</small><b>${r.rec}</b></span><span><small>Moedas</small><b>${MOEDA}+${ganha}</b></span></div>
     ${libera.length ? `<p class="il-novo">${ic('star')} ${libera.map(b => b.n).join(' e ')} liberado${libera.length > 1 ? 's' : ''}!</p>` : ganha < res.moedas ? `<p class="il-dia">Limite de hoje atingido (${IL_MAX_DIA})</p>` : ''}
-    <div class="il-bts"><button class="il-sec" data-a="ilTrocar">Trocar bicho</button><button class="il-jogar" data-a="ilDeNovo">De novo</button></div></div>`; }
-function ilComeca() { const cx = $('ilCx'); if (cx) cx.className = 'il-cx'; E.ilFase = 'jogo'; $('ilPts').textContent = '0'; $('ilMoe').textContent = '0'; const l = $('ilLados'); if (l) l.classList.add('on'); }
+    <div class="il-bts"><button class="il-sec" data-a="ilEscolher">Trocar bicho</button><button class="il-jogar" data-a="ilDeNovo">De novo</button></div></div>`; }
+const ilFaseX = () => { const x = $('ilX'); if (x) x.dataset.f = E.ilFase; };
+const ilFotos = () => ilFotos.c || (ilFotos.c = (() => { try { return Ilhas3D.retratos(); } catch (e) { return {}; } })());
+function ilFotoTopo() { const bt = $('ilPers'); if (!bt || !window.Ilhas3D) return; const id = E.ilBicho || ilRec().bicho, f = ilFotos()[id]; bt.innerHTML = f ? `<img src="${f}" alt="">` : ic('user'); }
+function ilFecharEsc() { const e = $('ilEsc'); if (e) e.remove(); }
+/** Cards com todos os bichos: toque num liberado para jogar com ele. */
+function ilEscolher() { if (!IL || E.ilFase === 'jogo') return; ilFecharEsc(); const r = ilRec(), sel = E.ilBicho || r.bicho, F = ilFotos();
+  if (E.ilFase === 'fim') { IL.novo(); ilTelaIni(); }
+  $('ilX').insertAdjacentHTML('beforeend', `<div class="il-esc" id="ilEsc"><div class="il-escc"><div class="il-esch"><b>Personagens</b><button data-a="ilEscX" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="il-escg">${Ilhas3D.BICHOS.map(b => { const ok = ilLivre(b); return `<button class="il-pc ${b.id === sel ? 'on' : ''} ${ok ? '' : 'bloq'}" data-a="ilEscolhe" data-v="${b.id}" style="--c:${b.c}">
+      <span class="il-pf">${F[b.id] ? `<img src="${F[b.id]}" alt="">` : ''}</span><b>${b.n}</b><small>${ok ? b.id === sel ? 'Escolhido' : '&nbsp;' : `${ic('lock')} ${b.r} pts`}</small></button>`; }).join('')}</div></div></div>`); }
+function ilComeca() { const cx = $('ilCx'); if (cx) cx.className = 'il-cx'; E.ilFase = 'jogo'; ilFaseX(); ilFecharEsc(); $('ilPts').textContent = '0'; $('ilMoe').textContent = '0'; const l = $('ilLados'); if (l) l.classList.add('on'); }
 Object.assign(ACOES, {
   jogoIlhas: () => jogoIlhas(),
   ilJogar: () => { const r = ilRec(), b = Ilhas3D.BICHOS.find(x => x.id === (E.ilBicho || r.bicho)); if (b && ilLivre(b)) { r.bicho = b.id; jgSalvar('ilhas', r); } ilComeca(); },
   ilBicho: ({ v }) => { const B = Ilhas3D.BICHOS, i = B.findIndex(b => b.id === (E.ilBicho || ilRec().bicho)), n = B[(Math.max(0, i) + num(v) + B.length) % B.length]; E.ilBicho = n.id; if (IL) IL.bicho(n.id); vibrar(6); ilTelaIni(); },
   ilDeNovo: () => { if (!IL) return; IL.novo(); ilComeca(); },
   ilTrocar: () => { if (!IL) return; IL.novo(); ilTelaIni(); },
+  ilEscolher: () => ilEscolher(), ilEscX: () => ilFecharEsc(),
+  ilEscolhe: ({ v }) => { const b = Ilhas3D.BICHOS.find(x => x.id === v); if (!b) return; if (!ilLivre(b)) { vibrar(20); return toast(`Faça ${b.r} pontos para liberar ${b.n}`); }
+    const r = ilRec(); r.bicho = v; jgSalvar('ilhas', r); E.ilBicho = v; if (IL) IL.bicho(v); vibrar(6); som('ok'); ilFecharEsc(); ilTelaIni(); ilFotoTopo(); },
 });
 // ---------- Xadrez ----------
 function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }

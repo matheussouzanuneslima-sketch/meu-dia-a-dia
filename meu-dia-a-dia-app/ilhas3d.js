@@ -198,5 +198,13 @@ function criar(host, o = {}) {
   };
   return api;
 }
-window.Ilhas3D = { criar, BICHOS, BIOMAS };
+/** Foto de cada bicho (para os cards de escolha): um renderizador pequeno, usado uma vez e jogado fora. */
+function retratos(px = 220) { T = window.THREE; if (!T) return {}; const out = {};
+  const ren = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); ren.setPixelRatio(1); ren.setSize(px, px, false); ren.outputColorSpace = T.SRGBColorSpace;
+  const cena = new T.Scene(), cam = new T.OrthographicCamera(-.5, .5, .5, -.5, .1, 20); cam.position.set(1.5, 1.35, 2.6); cam.lookAt(0, .34, 0);
+  const hemi = new T.HemisphereLight('#ffffff', '#b89a7a', 1.3), sol = new T.DirectionalLight('#fff6e8', 1.8); sol.position.set(2, 4, 3); cena.add(hemi, sol);
+  BICHOS.forEach(B => { const b = bicho(B.id); b.g.rotation.y = -.35; cena.add(b.g); ren.render(cena, cam); out[B.id] = ren.domElement.toDataURL('image/png'); cena.remove(b.g);
+    b.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); });
+  ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); return out; }
+window.Ilhas3D = { criar, BICHOS, BIOMAS, retratos };
 })();
