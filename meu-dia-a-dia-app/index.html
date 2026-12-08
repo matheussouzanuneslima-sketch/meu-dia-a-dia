@@ -3638,6 +3638,16 @@
   .pn-bar { display: flex; gap: 2px; height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; } .pn-bar i { display: block; height: 100%; transition: width .5s ease; }
   .pn-mt-v { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--sub); } .pn-mt-v b { color: var(--tx); } .pn-ok { color: #16a34a; font-weight: 800; }
   .pn-quem { display: flex; flex-wrap: wrap; gap: 4px 14px; } .pn-mt-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .pn-mt .pn-add { margin: 2px 0 0; }
+  .pj-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pj-2 input { min-width: 0; } .pj-bts { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  .pn-it > i.pj-dt { width: auto; min-width: 54px; height: auto; padding: 5px 6px; display: grid; gap: 0; color: var(--tx); box-shadow: none; background: var(--card); border-radius: 10px; text-align: center; } .pj-dt b { font-size: 12px; } .pj-dt small { font-size: 11px; color: var(--sub); }
+  .pj-ag.on { box-shadow: inset 0 0 0 2px var(--pri); }
+  .pj-hb { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 14px; background: var(--soft); } .pj-hb > span:not(.pj-ou) { flex: 1; min-width: 0; display: grid; gap: 1px; } .pj-hb b { font-size: 15px; overflow-wrap: anywhere; } .pj-hb small { font-size: 12px; color: var(--sub); }
+  .pj-ck, .pj-ck2 { flex: none; width: 28px; height: 28px; border: 0; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--line); background: none; display: grid; place-items: center; color: #fff; cursor: pointer; font-weight: 900; padding: 0; } .pj-ck.ok, .pj-vs.ok .pj-ck2 { background: #16a34a; box-shadow: none; } .pj-ck svg { width: 16px; height: 16px; }
+  .pj-ou { display: flex; gap: 4px; flex: none; } .pj-ou i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 11px/1 inherit; font-style: normal; color: var(--c); box-shadow: inset 0 0 0 2px var(--c); opacity: .55; } .pj-ou i.ok { background: var(--c); color: #fff; opacity: 1; }
+  .pj-x { flex: none; width: 32px; height: 32px; opacity: .6; } .pj-dupla { display: grid; gap: 6px; padding: 8px; }
+  .pj-cs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 10px; } .pj-cs > div { background: var(--soft); border-radius: 14px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; } .pj-cs small { font-size: 12px; color: var(--sub); } .pj-cs b { font-size: 17px; } .pj-dv .btn { margin-top: 6px; padding: 7px 12px; justify-self: start; }
+  .pn-add .pj-v { flex: 0 0 84px; } .pn-it.pj-g { cursor: default; } .pn-it.pj-g > i { width: 10px; height: 10px; border-radius: 50%; box-shadow: none; } .pj-g > span { flex: 1; } .pj-gv { font-style: normal; font-weight: 800; font-size: 14px; flex: none; }
+  .pj-tp { margin-bottom: 8px; } .pn-it.pj-vs { cursor: default; } .pj-vs > span { flex: 1; } .pj-vs.ok { opacity: .6; } .pj-vs.ok b { text-decoration: line-through; } .pj-vs .lk { flex: none; font-size: 13px; } .pj-tem { color: #16a34a; flex: none; display: grid; } .pj-tem svg { width: 18px; height: 18px; }
   .pn-nova { display: grid; gap: 8px; border: 1.5px dashed var(--line); border-radius: 18px; padding: 14px; } .pn-nova b { font-size: 14px; }
   .jd-cab { justify-content: flex-start; } .jd-vt { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: var(--card); color: var(--tx); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px -6px rgba(0,0,0,.3); } .jd-vt svg { width: 20px; height: 20px; }
   .jd-loja { height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border: 0; border-radius: 99px; background: var(--pri); color: #fff; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; flex: none; box-shadow: 0 6px 16px -8px var(--pri); } .jd-loja svg { width: 17px; height: 17px; } .jd-cab .jd-loja span { color: inherit; font-size: inherit; font-weight: inherit; }
@@ -5394,7 +5404,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '201', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '202', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7154,7 +7164,7 @@ function telaHabitos() {
   return `${cabeca('Hábitos', 'Rotina, semana e to-dos', `<button class="jd-topo" data-a="jardimAbre" aria-label="Abrir o jardim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg><span>Jardim</span></button>`)}
   ${widgetSequencia(hab, feitos, p, melhor, hoje)}
   ${cartaoJardim()}
-  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
+  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${secaoDupla()}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
 }
 
 
@@ -11361,7 +11371,7 @@ const ACOES = {
   flMais: (_, el) => { const p = el.previousElementSibling; p.classList.toggle('corta'); el.textContent = p.classList.contains('corta') ? 'Ler tudo' : 'Mostrar menos'; },
   capaFoto: () => $('capaArq').click(),
   chMenu: () => { let m = $('chMenu'); if (m) return m.remove(); const c = E.chats.find(x => x.id === E.chatAberto) || {}; m = document.createElement('div'); m.id = 'chMenu'; m.className = 'ch-menu';
-    m.innerHTML = `${!c.suporte ? `<button data-a="chLista">🛒 Lista de compras${pnConta(c, 'lista')}</button><button data-a="chMetas">🎯 Metas juntos${pnConta(c, 'metas')}</button>` : ''}<button data-a="chFundo">🖼️ Fundo de tela</button>${!c.grupo && !c.suporte ? '<button data-a="chJogar">🎲 Chamar para jogar</button>' : ''}`; document.querySelector('#veu .ch-p').appendChild(m); },
+    m.innerHTML = `${!c.suporte ? `<button data-a="chLista">🛒 Lista de compras${pnConta(c, 'lista')}</button><button data-a="chMetas">🎯 Metas juntos${pnConta(c, 'metas')}</button>${['agenda', 'habs', 'casa', 'vers'].map(q => `<button data-a="pjAbre" data-q="${q}">${PJ_TIT[q]}${pnConta(c, q)}</button>`).join('')}` : ''}<button data-a="chFundo">🖼️ Fundo de tela</button>${!c.grupo && !c.suporte ? '<button data-a="chJogar">🎲 Chamar para jogar</button>' : ''}`; document.querySelector('#veu .ch-p').appendChild(m); },
   chFundo: () => { $('chMenu')?.remove(); $('chPn')?.remove(); abrirFundosChat(); }, chFundoUsar: ({ v }) => usarFundoChat(v),
   pfCapa: () => $('pfCapaArq').click(), pfCapaTirar: () => { $('f_CapaPerfil').value = ''; capaPerfilPrev(''); },
   dtMeu: () => { E.sujo = true; E.dt.Meu = E.dt.Meu === 'sim' ? '' : 'sim'; $('dtMeuTgl').classList.toggle('on', E.dt.Meu === 'sim'); },
@@ -11446,10 +11456,10 @@ const ACOES = {
     if (modoFirebase() && o.NaAgenda !== false && mudou) window.open(linkGoogleAgenda(o), '_blank', 'noopener');
     fecharVeu();
     E.diaAgenda = o.Data; E.mesPres = o.Data.slice(0, 7);
-    salvarItem('Compromissos', o, 'Compromisso salvo ✓');
+    salvarItem('Compromissos', o, 'Compromisso salvo ✓'); if (o.Junto && mudou) pjCompMudou(o);
   },
   baixarIcs: () => baixarAgendaIcs(),
-  cpExcluir: () => { const id = E.comp.ID; fecharVeu(); excluirItem('Compromissos', id, 'Compromisso excluído'); },
+  cpExcluir: () => { const id = E.comp.ID; if (E.comp.Junto && !confirm('Apagar da agenda de todos?')) return; pjCompMudou(E.comp, true); fecharVeu(); excluirItem('Compromissos', id, 'Compromisso excluído'); },
   tamanho: ({ v }) => { ls.set('mdd_tamanho', v); aplicarTamanho(); abrirTamanho(); },
   texto: () => abrirTamanho(),
   olho: () => { E.ocultar = !E.ocultar; ls.set('mdd_ocultar', E.ocultar); vibrar(); render(); },
@@ -15649,7 +15659,7 @@ async function ligarConversas() {
     if (novas.length) { const c = novas[0], nome = infoChat(c).nome, txt = textoDe(previaMsg(c.ultima)); som('gota'); vibrar([60, 40, 60]);
       if (document.hidden) avisarMsg(c.id, nome, txt);
       else if (E.tela !== 'conversas' || $('veu').classList.contains('aberto')) toast(`${nome}: ${txt}`.slice(0, 90), false, { txt: 'Abrir', fn: () => abrirChatDe(c.id) }); }
-    E.chats.forEach(c => { if (c.ultima && c.ultima.tipo === 'contaPaga') dvAvisouPagou(c.ultima); });
+    E.chats.forEach(c => { if (c.ultima && c.ultima.tipo === 'contaPaga') dvAvisouPagou(c.ultima); }); pjSyncAgenda(); if (E.tela === 'habitos' && !$('veu').classList.contains('aberto')) render();
     if (E.chatAberto && $('chSt')) { atualizarStatusChat(); desenharMsgs(); const ca = E.chats.find(x => x.id === E.chatAberto); if (ca && (FUNDOS_CHAT[ca.fundo] ? ca.fundo : 'Padrão') !== E.chFundoAtual) aplicarFundoChat(ca.fundo); pnDesenhar(); }
     atualizarBadgeChat(); carregarPerfisChat(); if (E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); }
   });
@@ -17074,7 +17084,7 @@ Object.assign(ACOES, {
 });
 /* ===== Lista de compras e metas a dois (dentro da conversa) ===== */
 const PN_CORES = ['#8b5cf6', '#ec4899', '#10b981', '#f59e0b', '#3b82f6', '#ef4444'];
-const pnConta = (c, q) => { const n = q === 'lista' ? Object.values((c.lista || {}).itens || {}).filter(o => o && !o.x && !o.ok).length : Object.values(c.metas || {}).filter(o => o && !o.x).length; return n ? `<em class="pn-n">${n}</em>` : ''; };
+const pnConta = (c, q) => { const n = q === 'lista' ? Object.values((c.lista || {}).itens || {}).filter(o => o && !o.x && !o.ok).length : q === 'agenda' ? Object.values(c.agenda || {}).filter(o => o && !o.x && o.d >= hojeIso()).length : q === 'habs' ? Object.values(c.habs || {}).filter(o => o && !o.x && !(((o.f || {})[meuUid()] || {})[hojeIso()])).length : q === 'vers' ? Object.values(c.vers || {}).filter(o => o && !o.x && !o.ok).length : q === 'casa' ? 0 : Object.values(c.metas || {}).filter(o => o && !o.x).length; return n ? `<em class="pn-n">${n}</em>` : ''; };
 const pnChat = () => E.chats.find(x => x.id === E.chatAberto);
 const pnId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const pnNome = (c, uid) => uid === meuUid() ? 'Você' : String(((c.nomes || {})[uid]) || 'Alguém').split(' ')[0];
@@ -17093,7 +17103,7 @@ function pnAbrir(qual) {
 function pnDesenhar() {
   const s = $('chPn'), c = pnChat(); if (!s || !c) return;
   const foco = document.activeElement && s.contains(document.activeElement) ? document.activeElement.id : '', val = foco ? document.activeElement.value : '';
-  s.innerHTML = s.dataset.q === 'lista' ? pnLista(c) : pnMetas(c);
+  const q = s.dataset.q; s.innerHTML = q === 'lista' ? pnLista(c) : q === 'metas' ? pnMetas(c) : q === 'agenda' ? pjAgenda(c) : q === 'habs' ? pjHabs(c) : q === 'casa' ? pjCasa(c) : pjVers(c);
   if (foco && $(foco)) { $(foco).value = val; $(foco).focus({ preventScroll: true }); }
 }
 function pnLista(c) {
@@ -17143,6 +17153,111 @@ Object.assign(ACOES, {
     if (Object.keys(d).length) pnGravar({ lista: { itens: d } }); },
   mtAbrir: ({ id }) => { E.mtJunta = id; pnDesenhar(); setTimeout(() => $('mtVal')?.focus(), 50); },
   mtTirar: ({ id }) => { const c = pnChat(), m = c && (c.metas || {})[id]; if (!m) return; if (!confirm(`Apagar a meta "${m.nome}" para todos?`)) return; pnGravar({ metas: { [id]: { x: 1 } } }); },
+});
+
+/* ===== Mais coisas a dois na conversa: compromissos, hábito, gastos da casa, queremos ver ===== */
+const PJ_TIT = { agenda: '📅 Compromissos juntos', habs: '🔁 Hábito em dupla', casa: '🏠 Gastos da casa', vers: '🍿 Queremos ver' };
+const pjVivos = (c, q) => Object.entries((c && c[q]) || {}).filter(([, o]) => o && !o.x).map(([k, o]) => Object.assign({ k }, o));
+async function pjGravar(c, d) { if (!c) return; pnFundir(c, JSON.parse(JSON.stringify(d))); if (c.id === E.chatAberto) pnDesenhar(); if (E.tela === 'habitos') render();
+  try { await FB.criarChat(c.id, d); } catch (e) { toast('Não deu para salvar agora.', true); } }
+const pjDataTxt = d => { if (!d) return ''; const [a, m, dd] = d.split('-'); const h = hojeIso(); if (d === h) return 'Hoje'; const am = new Date(h + 'T12:00'); am.setDate(am.getDate() + 1);
+  if (d === am.toISOString().slice(0, 10)) return 'Amanhã'; return `${dd}/${m}${a !== h.slice(0, 4) ? '/' + a.slice(2) : ''}`; };
+function pjAgenda(c) {
+  const hoje = hojeIso(), its = pjVivos(c, 'agenda').filter(o => o.d >= hoje).sort((a, b) => (a.d + (a.h || '')).localeCompare(b.d + (b.h || ''))), ed = E.pjEd && c.agenda && c.agenda[E.pjEd];
+  return `<div class="ch-fds-h"><b>${PJ_TIT.agenda}</b><button class="ibtn" data-a="pjAbre" data-q="agenda" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="pn-ls">${its.map(o => `<button class="pn-it pj-ag ${E.pjEd === o.k ? 'on' : ''}" data-a="pjEdita" data-id="${esc(o.k)}"><i class="pj-dt"><b>${esc(pjDataTxt(o.d))}</b>${o.h ? `<small>${esc(o.h)}</small>` : ''}</i><span><b>${esc(o.t)}</b><small><em style="background:${pnCor(c, o.por)}"></em>${o.l ? esc(o.l) : (o.por === meuUid() ? 'Você marcou' : esc(pnNome(c, o.por)) + ' marcou')}</small></span></button>`).join('')}</div>
+    <form class="pn-nova" data-f="pjAg"><b>${ed ? 'Mudar compromisso' : 'Novo compromisso'}</b><input id="pjAgT" placeholder="Ex.: Jantar com a família" maxlength="60" autocomplete="off" value="${ed ? esc(ed.t) : ''}">
+      <div class="pj-2"><input id="pjAgD" type="date" value="${esc(ed ? ed.d : hoje)}"><input id="pjAgH" type="time" value="${esc(ed ? ed.h || '' : '')}"></div>
+      <input id="pjAgL" placeholder="Onde (opcional)" maxlength="60" autocomplete="off" value="${ed ? esc(ed.l || '') : ''}">
+      <div class="pj-bts">${ed ? `<button class="lk" type="button" data-a="pjAgTira" data-id="${esc(E.pjEd)}">Apagar</button>` : ''}<button class="btn pri" type="submit">${ed ? 'Salvar' : 'Pôr na agenda dos dois'}</button></div></form>`;
+}
+const pjFez = (o, u, d) => !!(((o.f || {})[u] || {})[d]);
+function pjSeq(o, u) { let n = 0; const d = new Date(hojeIso() + 'T12:00'); if (!pjFez(o, u, hojeIso())) d.setDate(d.getDate() - 1);
+  while (pjFez(o, u, d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); } return n; }
+function pjHabLinha(c, o, chat) {
+  const h = hojeIso(), eu = meuUid(), fiz = pjFez(o, eu, h), outros = (c.membros || []).filter(u => u !== eu);
+  return `<div class="pj-hb"><button class="pj-ck ${fiz ? 'ok' : ''}" data-a="pjHab" data-c="${esc(c.id)}" data-id="${esc(o.k)}" aria-label="${fiz ? 'Desmarcar' : 'Marcar'} hoje">${fiz ? ic('check') : ''}</button>
+    <span><b>${esc(o.nome)}</b><small>${chat ? '' : esc(infoChat(c).nome) + ' · '}${(n => n > 1 ? n + ' dias seguidos' : n ? '1 dia' : 'Comece hoje')(pjSeq(o, eu))}</small></span>
+    <span class="pj-ou">${outros.map(u => `<i class="${pjFez(o, u, h) ? 'ok' : ''}" title="${esc(pnNome(c, u))}" style="--c:${pnCor(c, u)}">${esc(pnNome(c, u).slice(0, 1))}</i>`).join('')}</span>
+    ${chat ? `<button class="ibtn pj-x" data-a="pjHabTira" data-id="${esc(o.k)}" aria-label="Apagar hábito">${ic('trash')}</button>` : ''}</div>`;
+}
+function pjHabs(c) {
+  const hs = pjVivos(c, 'habs').sort((a, b) => num(a.em) - num(b.em));
+  return `<div class="ch-fds-h"><b>${PJ_TIT.habs}</b><button class="ibtn" data-a="pjAbre" data-q="habs" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="pn-ls">${hs.map(o => pjHabLinha(c, o, true)).join('')}</div>
+    <form class="pn-add" data-f="pjHb"><input id="pjHbN" placeholder="Ex.: Beber 2 L de água" maxlength="40" autocomplete="off"><button class="btn pri" type="submit">Criar</button></form>`;
+}
+function pjSaldos(c) {
+  const ms = c.membros || [], s = Object.fromEntries(ms.map(u => [u, 0])), gs = pjVivos(c, 'casa');
+  gs.forEach(o => { if (o.ac) { s[o.de] = (s[o.de] || 0) + num(o.v); s[o.para] = (s[o.para] || 0) - num(o.v); return; }
+    const parte = num(o.v) / (ms.length || 1); s[o.de] = (s[o.de] || 0) + num(o.v); ms.forEach(u => s[u] -= parte); });
+  const dev = ms.filter(u => s[u] < -.009).map(u => ({ u, v: -s[u] })), cre = ms.filter(u => s[u] > .009).map(u => ({ u, v: s[u] })), out = [];
+  dev.forEach(d => cre.forEach(r => { const v = Math.min(d.v, r.v); if (v > .009) { out.push({ de: d.u, para: r.u, v: Math.round(v * 100) / 100 }); d.v -= v; r.v -= v; } }));
+  return out;
+}
+function pjCasa(c) {
+  const eu = meuUid(), gs = pjVivos(c, 'casa').sort((a, b) => num(b.em) - num(a.em)), mes = hojeIso().slice(0, 7);
+  const doMes = gs.filter(o => !o.ac && new Date(num(o.em)).toISOString().slice(0, 7) === mes).reduce((a, o) => a + num(o.v), 0), dv = pjSaldos(c);
+  return `<div class="ch-fds-h"><b>${PJ_TIT.casa}</b><button class="ibtn" data-a="pjAbre" data-q="casa" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="pj-cs"><div><small>Este mês</small><b>${brl(doMes)}</b></div>${dv.length ? dv.map(x => `<div class="pj-dv"><small>${x.de === eu ? 'Você deve' : esc(pnNome(c, x.de)) + ' deve'}${x.para === eu ? ' a você' : ' a ' + esc(pnNome(c, x.para))}</small><b>${brl(x.v)}</b>${x.de === eu ? `<button class="btn sec2" data-a="pjAcerta" data-p="${esc(x.para)}" data-v="${x.v}">Paguei</button>` : ''}</div>`).join('') : `<div class="pj-dv"><small>Contas</small><b class="pos">Em dia</b></div>`}</div>
+    <form class="pn-add" data-f="pjCs"><input id="pjCsT" placeholder="Ex.: Luz" maxlength="40" autocomplete="off"><input id="pjCsV" class="pj-v" inputmode="decimal" placeholder="R$" autocomplete="off"><button class="btn pri" type="submit">Lançar</button></form>
+    <div class="pn-ls">${gs.slice(0, 40).map(o => `<div class="pn-it pj-g"><i style="background:${pnCor(c, o.de)}"></i><span><b>${o.ac ? `${esc(pnNome(c, o.de))} pagou ${esc(pnNome(c, o.para))}` : esc(o.t)}</b><small>${o.ac ? 'Acerto' : (o.de === eu ? 'Você pagou' : esc(pnNome(c, o.de)) + ' pagou')} · ${new Date(num(o.em)).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</small></span><em class="pj-gv">${brl(o.v)}</em>${o.de === eu ? `<button class="ibtn pj-x" data-a="pjCsTira" data-id="${esc(o.k)}" aria-label="Apagar">${ic('trash')}</button>` : ''}</div>`).join('')}</div>`;
+}
+const PJ_TV = ['Filme', 'Série', 'Livro'];
+function pjVers(c) {
+  const eu = meuUid(), tp = E.pjTipo || 'Filme', its = pjVivos(c, 'vers').sort((a, b) => (!!a.ok - !!b.ok) || num(b.em) - num(a.em));
+  const tenho = o => T(o.tipo === 'Livro' ? 'Livros' : 'Filmes').some(x => semAcento(x.Titulo || '') === semAcento(o.t));
+  return `<div class="ch-fds-h"><b>${PJ_TIT.vers}</b><button class="ibtn" data-a="pjAbre" data-q="vers" aria-label="Fechar">${ic('x')}</button></div>
+    <div class="chips pj-tp">${PJ_TV.map(t => `<button class="chip ${tp === t ? 'on' : ''}" data-a="pjTipo" data-v="${t}">${t}</button>`).join('')}</div>
+    <form class="pn-add" data-f="pjVs"><input id="pjVsT" placeholder="${tp === 'Livro' ? 'Nome do livro' : tp === 'Série' ? 'Nome da série' : 'Nome do filme'}" maxlength="60" autocomplete="off"><button class="btn pri" type="submit">Pôr</button></form>
+    <div class="pn-ls">${its.map(o => `<div class="pn-it pj-vs ${o.ok ? 'ok' : ''}"><button class="pj-ck2" data-a="pjVsOk" data-id="${esc(o.k)}" aria-label="${o.ok ? 'Desmarcar' : 'Já vimos'}">${o.ok ? '✓' : ''}</button><span><b>${esc(o.t)}</b><small><em style="background:${pnCor(c, o.por)}"></em>${esc(o.tipo)} · ${o.ok ? (o.tipo === 'Livro' ? 'lido' : 'visto') : (o.por === eu ? 'você pôs' : esc(pnNome(c, o.por)) + ' pôs')}</small></span>${tenho(o) ? `<em class="pj-tem">${ic('check')}</em>` : `<button class="lk" data-a="pjVsMeu" data-id="${esc(o.k)}">Pôr na minha</button>`}</div>`).join('')}</div>
+    ${its.some(o => o.ok) ? `<button class="lk pn-limpa" data-a="pjVsLimpa">Tirar os já ${tp === 'Livro' ? 'lidos' : 'vistos'}</button>` : ''}`;
+}
+/* compromissos juntos entram na agenda de cada um */
+function pjSyncAgenda() {
+  if (!E.t || !Array.isArray(E.t.Compromissos) || !E.chats) return; const loc = T('Compromissos'), salvar = [], tirar = [];
+  E.chats.forEach(c => Object.entries(c.agenda || {}).forEach(([k, o]) => { if (!o) return; const id = 'cj_' + k, l = loc.find(x => x.ID === id);
+    if (o.x) { if (l) tirar.push(id); return; }
+    const novo = Object.assign({ Tipo: 'Pessoal', Lembrar: '1 h antes', Repetir: 'Não', Obs: '' }, l || {}, { ID: id, Titulo: o.t, Data: o.d, Hora: o.h || '', Local: o.l || '', NaAgenda: false, Junto: c.id, JuntoK: k });
+    if (!l || ['Titulo', 'Data', 'Hora', 'Local'].some(f => String(l[f] || '') !== String(novo[f] || ''))) salvar.push(novo); }));
+  if (salvar.length) salvarLista('Compromissos', salvar, ''); if (tirar.length) excluirLista('Compromissos', tirar, '');
+}
+function pjCompMudou(o, apagar) { const c = o && o.Junto && E.chats.find(x => x.id === o.Junto); if (!c || !o.JuntoK) return;
+  pjGravar(c, { agenda: { [o.JuntoK]: apagar ? { x: 1 } : { t: o.Titulo, d: o.Data, h: o.Hora || '', l: o.Local || '', mod: meuUid() } } }); }
+/* hábitos em dupla na tela de Hábitos */
+function secaoDupla() {
+  const hs = []; (E.chats || []).forEach(c => pjVivos(c, 'habs').forEach(o => hs.push([c, o]))); if (!hs.length) return '';
+  return `<div class="tsec"><b>Em dupla</b></div><div class="card pj-dupla">${hs.map(([c, o]) => pjHabLinha(c, o, false)).join('')}</div>`;
+}
+document.addEventListener('submit', e => {
+  const f = e.target.closest && e.target.closest('#chPn form'); if (!f || !/^pj/.test(f.dataset.f || '')) return; e.preventDefault(); const c = pnChat(); if (!c) return; const eu = meuUid(), q = f.dataset.f;
+  if (q === 'pjAg') { const t = $('pjAgT').value.trim(), d = $('pjAgD').value; if (!t) return $('pjAgT').focus(); if (!d) return $('pjAgD').focus();
+    const k = E.pjEd || pnId(), novo = !E.pjEd, o = { t: t.slice(0, 60), d, h: $('pjAgH').value, l: $('pjAgL').value.trim().slice(0, 60), mod: eu }; if (novo) Object.assign(o, { por: eu, em: Date.now() });
+    E.pjEd = null; pjGravar(c, { agenda: { [k]: o } }).then(pjSyncAgenda); som('gota'); toast(novo ? 'Está na agenda de vocês ✓' : 'Mudou para todos ✓');
+    enviarMsg({ tipo: 'txt', x: `📅 ${novo ? 'Marquei' : 'Mudei'}: ${o.t} · ${pjDataTxt(d)}${o.h ? ' às ' + o.h : ''}${o.l ? ' · ' + o.l : ''}` }); }
+  if (q === 'pjHb') { const n = $('pjHbN').value.trim(); if (!n) return $('pjHbN').focus(); $('pjHbN').value = '';
+    pjGravar(c, { habs: { [pnId()]: { nome: n.slice(0, 40), por: eu, em: Date.now() } } }); enviarMsg({ tipo: 'txt', x: `🔁 Bora fazer juntos: ${n.slice(0, 40)}` }); }
+  if (q === 'pjCs') { const t = $('pjCsT').value.trim(), v = pnValor($('pjCsV').value); if (!t) return $('pjCsT').focus(); if (!(v > 0)) return $('pjCsV').focus();
+    $('pjCsT').value = ''; $('pjCsV').value = ''; pjGravar(c, { casa: { [pnId()]: { t: t.slice(0, 40), v, de: eu, em: Date.now() } } }); som('gota'); }
+  if (q === 'pjVs') { const t = $('pjVsT').value.trim(); if (!t) return $('pjVsT').focus(); $('pjVsT').value = '';
+    pjGravar(c, { vers: { [pnId()]: { t: t.slice(0, 60), tipo: E.pjTipo || 'Filme', por: eu, em: Date.now() } } }); som('gota'); }
+});
+Object.assign(ACOES, {
+  pjAbre: ({ q }) => { E.pjEd = null; pnAbrir(q); },
+  pjEdita: ({ id }) => { E.pjEd = E.pjEd === id ? null : id; pnDesenhar(); if (E.pjEd) setTimeout(() => $('pjAgT')?.focus({ preventScroll: true }), 30); },
+  pjAgTira: ({ id }) => { const c = pnChat(), o = c && (c.agenda || {})[id]; if (!o || !confirm(`Apagar "${o.t}" da agenda de todos?`)) return; E.pjEd = null; pjGravar(c, { agenda: { [id]: { x: 1 } } }).then(pjSyncAgenda); },
+  pjHab: ({ c: cid, id }) => { const c = E.chats.find(x => x.id === cid), o = c && (c.habs || {})[id]; if (!o) return; const eu = meuUid(), h = hojeIso(), fiz = !pjFez(o, eu, h);
+    if (fiz) { vibrar(12); som('gota'); } pjGravar(c, { habs: { [id]: { f: { [eu]: { [h]: fiz ? 1 : 0 } } } } }); },
+  pjHabTira: ({ id }) => { const c = pnChat(), o = c && (c.habs || {})[id]; if (!o || !confirm(`Apagar o hábito "${o.nome}" para todos?`)) return; pjGravar(c, { habs: { [id]: { x: 1 } } }); },
+  pjAcerta: ({ p, v }) => { const c = pnChat(); if (!c) return; pjGravar(c, { casa: { [pnId()]: { ac: 1, de: meuUid(), para: p, v: num(v), em: Date.now() } } }); som('festa');
+    enviarMsg({ tipo: 'txt', x: `🏠 Te paguei ${brl(num(v))} das contas da casa` }); },
+  pjCsTira: ({ id }) => { const c = pnChat(); if (c) pjGravar(c, { casa: { [id]: { x: 1 } } }); },
+  pjTipo: ({ v }) => { E.pjTipo = v; pnDesenhar(); },
+  pjVsOk: ({ id }) => { const c = pnChat(), o = c && (c.vers || {})[id]; if (!o) return; const ok = !o.ok; if (ok) vibrar(10); pjGravar(c, { vers: { [id]: { ok, okPor: ok ? meuUid() : '' } } }); },
+  pjVsLimpa: () => { const c = pnChat(), d = {}; pjVivos(c, 'vers').forEach(o => { if (o.ok) d[o.k] = { x: 1 }; }); if (Object.keys(d).length) pjGravar(c, { vers: d }); },
+  pjVsMeu: ({ id }) => { const c = pnChat(), o = c && (c.vers || {})[id]; if (!o) return;
+    if (o.tipo === 'Livro') salvarItem('Livros', { Titulo: o.t, Status: o.ok ? 'Lido' : 'Quero ler' }, 'Está na sua estante ✓');
+    else salvarItem('Filmes', { Titulo: o.t, Tipo: o.tipo, Status: o.ok ? 'Visto' : 'Quero ver' }, 'Está na sua lista ✓'); setTimeout(pnDesenhar, 50); },
 });
 
 /* ===== Assinaturas (Finanças) ===== */
