@@ -5404,7 +5404,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '202', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '203', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11821,7 +11821,7 @@ addEventListener('touchmove', e => {
     d.ativo = true; d.el.classList.add('desl-on'); d.fundo = document.createElement('div'); d.fundo.className = 'desl-fundo'; d.cobre = document.createElement('div'); d.cobre.className = 'desl-cobre'; d.el.prepend(d.cobre); d.el.prepend(d.fundo); }
   const lado = dx > 0 ? 'dir' : 'esq', a = d.ac[lado], lim = Math.min(110, d.el.offsetWidth * .32);
   const x = a ? dx : dx * .15; d.dx = x;
-  [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'none'; c.style.transform = `translateX(${x}px)`; } });
+  [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'none'; c.style.setProperty('transform', `translateX(${x}px)`, 'important'); } });
   if (a) { const rot = typeof a[0] === 'function' ? a[0](d.el) : a[0], pronto = Math.abs(x) >= lim;
     if (d.lado !== lado || d.rot !== rot) { d.fundo.innerHTML = `${ic(a[1])}<b>${esc(rot)}</b>`; d.lado = lado; d.rot = rot; }
     d.fundo.style.cssText = `background:${a[2]};${lado === 'dir' ? 'left:0;justify-content:flex-start' : 'right:0;justify-content:flex-end'};width:${Math.abs(x)}px`;
@@ -11831,9 +11831,9 @@ addEventListener('touchmove', e => {
 addEventListener('touchend', () => {
   const d = dItem; dItem = null; if (!d || !d.ativo) return; E.arrastou = Date.now();
   const lado = d.dx > 0 ? 'dir' : 'esq', a = d.ac[lado], ok = a && Math.abs(d.dx) >= Math.min(110, d.el.offsetWidth * .32);
-  const volta = () => { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.transform = ''; setTimeout(() => { c.style.transition = ''; }, 220); } }); if (d.fundo) { d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '0'; setTimeout(() => { d.fundo.remove(); if (d.cobre) d.cobre.remove(); d.el.classList.remove('desl-on'); }, 220); } };
+  const volta = () => { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.removeProperty('transform'); setTimeout(() => { c.style.transition = ''; }, 220); } }); if (d.fundo) { d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '0'; setTimeout(() => { d.fundo.remove(); if (d.cobre) d.cobre.remove(); d.el.classList.remove('desl-on'); }, 220); } };
   if (!ok) return volta();
-  if (a[1] === 'trash') { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.transform = `translateX(${lado === 'dir' ? 110 : -110}%)`; } }); d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '100%'; setTimeout(() => a[3](d.id), 200); }
+  if (a[1] === 'trash') { [...d.el.children].forEach(c => { if (c !== d.fundo) { c.style.transition = 'transform .2s'; c.style.setProperty('transform', `translateX(${lado === 'dir' ? 110 : -110}%)`, 'important'); } }); d.fundo.style.transition = 'width .2s'; d.fundo.style.width = '100%'; setTimeout(() => a[3](d.id), 200); }
   else { volta(); setTimeout(() => a[3](d.id), 120); }
 });
 // Arrastar os cartões de "Para resolver": → conclui, ← fica para amanhã
@@ -11852,7 +11852,7 @@ addEventListener('touchmove', e => {
   }
   arrasto.dx = dx;
   arrasto.sw.classList.toggle('dir', dx > 0); arrasto.sw.classList.toggle('esq', dx < 0);
-  arrasto.tk.style.transform = `translateX(${dx}px)`;
+  arrasto.tk.style.setProperty('transform', `translateX(${dx}px)`, 'important');
 }, { passive: true });
 function soltarArrasto() {
   if (!arrasto) return;
@@ -11860,8 +11860,8 @@ function soltarArrasto() {
   arrasto = null;
   if (!ativo) return;
   E.arrastou = Date.now(); sw.classList.remove('arrastando');
-  if (Math.abs(dx) < Math.min(110, sw.offsetWidth * 0.3)) { tk.style.transform = ''; setTimeout(() => sw.classList.remove('dir', 'esq'), 200); return; }
-  tk.style.transform = `translateX(${dx > 0 ? 110 : -110}%)`; vibrar(18);
+  if (Math.abs(dx) < Math.min(110, sw.offsetWidth * 0.3)) { tk.style.removeProperty('transform'); setTimeout(() => sw.classList.remove('dir', 'esq'), 200); return; }
+  tk.style.setProperty('transform', `translateX(${dx > 0 ? 110 : -110}%)`, 'important'); vibrar(18);
   setTimeout(() => (dx > 0 ? concluirAlerta : adiarAlerta)(sw.dataset.k), 200);
 }
 addEventListener('touchend', soltarArrasto);
