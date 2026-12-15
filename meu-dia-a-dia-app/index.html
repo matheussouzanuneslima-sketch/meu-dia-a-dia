@@ -5062,6 +5062,25 @@
   .jd-q { display: grid; place-items: center; width: 50px; height: 50px; margin: 9px auto 13px; border-radius: 16px; background: linear-gradient(150deg, #a855f7, #f59e0b); color: #fff; font-weight: 900; font-size: 28px; animation: jdPulsa 2.4s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .jd-vis, .jd-vis .asa, .jd-cai ellipse, .jd-mais, .jd-q { animation: none !important; } .jd-vis { transform: translate(14%, -6%); } }
   @media (prefers-reduced-motion: reduce) { .jd-planta, .jd-f, .jd-fl, .jd-br, .festa-faixa .fx-e, .fx-varal path, .mos-g i { animation: none !important; } }
+  /* v204 · fotos em tela cheia */
+  .gv { --sai: 0; background: #000; overflow: hidden; }
+  .gv-fundo { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) brightness(.45) saturate(1.3); opacity: calc(1 - var(--sai)); transition: background-image .4s; }
+  .gv-trilho { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-x; } .gv-trilho::-webkit-scrollbar { display: none; }
+  .gv.zoom .gv-trilho { overflow: hidden; }
+  .gv-s { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; place-items: center; overflow: hidden; }
+  .gv-s img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .28s cubic-bezier(.2,.8,.2,1); -webkit-user-drag: none; user-select: none; }
+  .gv .mf-top { opacity: calc(1 - var(--sai)); } .gv .mf-top .gv-n { font-variant-numeric: tabular-nums; }
+  .gv.zoom .mf-top, .gv.zoom .gv-rod { opacity: 0; pointer-events: none; }
+  .gv-rod { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 70px 16px calc(16px + max(env(safe-area-inset-bottom), var(--sab, 0px))); background: linear-gradient(180deg, transparent, rgba(0,0,0,.7)); opacity: calc(1 - var(--sai)); transition: opacity .2s; pointer-events: none; }
+  .gv-rod > b { display: block; font-size: 21px; letter-spacing: -.3px; } .gv-rod > span { font-weight: 700; opacity: .8; font-size: 13.5px; }
+  .gv-ths { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; pointer-events: auto; padding: 3px 2px; } .gv-ths::-webkit-scrollbar { display: none; }
+  .gv-ths button { position: relative; flex: 0 0 52px; height: 52px; padding: 0; border: 0; border-radius: 12px; background-size: cover; background-position: center; opacity: .55; overflow: hidden; transition: opacity .2s, box-shadow .2s; }
+  .gv-ths button.on { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+  .gv-ths button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #fff; }
+  .gv.tocando .gv-ths button.on i { animation: gvConta 4s linear both; } @keyframes gvConta { to { width: 100%; } }
+  .gv .gv-play svg.i { width: 16px; height: 16px; }
+  @media (prefers-reduced-motion: no-preference) { .gv { animation: gxFundo .25s ease both; } .gv.saindo { animation: gvSai .25s ease both; } @keyframes gvSai { to { opacity: 0; } } }
+  .gv.saindo { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -5404,7 +5423,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '203', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '204', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9192,15 +9211,56 @@ function mostrarFotos(id, ini) {
   const ids = Array.isArray(l.Fotos) ? l.Fotos : []; carregarFotos(ids);
   const lista = () => [l.Foto].concat(ids.map(f => E.fotos[f])).filter(Boolean);
   if (!lista().length && !ids.length) return toast('Esse lugar ainda não tem fotos.');
-  let i = +ini || 0; const el = document.createElement('div'); el.className = 'mfotos';
-  const pintar = () => { const fs = lista(); if (i >= fs.length) i = 0;
-    el.innerHTML = `<div class="mf-img" style="background-image:url('${esc(fs[i] || '')}')"></div><div class="mf-top"><button class="mf-x" aria-label="Fechar">${ic('x')}</button><span>${fs.length ? i + 1 : 0} de ${fs.length}</span></div>
-      <div class="mf-rod"><b>${esc(l.Nome)}</b><span>${esc([l.Cidade, l.Data ? nomeMes(String(l.Data).slice(0, 7)).toLowerCase() + ' de ' + String(l.Data).slice(0, 4) : ''].filter(Boolean).join(' · '))}</span><div class="mf-dots">${fs.map((_, n) => `<i class="${n === i ? 'on' : ''}"></i>`).join('')}</div></div>
-      <button class="mf-ant" aria-label="Anterior"></button><button class="mf-prox" aria-label="Próxima"></button>`; };
-  el.addEventListener('click', e => { const fs = lista().length; if (e.target.closest('.mf-x')) { el.remove(); return; } if (e.target.closest('.mf-ant')) i = (i - 1 + fs) % fs; else if (e.target.closest('.mf-prox')) i = (i + 1) % fs; pintar(); });
-  let x0 = null; el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, fs = lista().length; if (Math.abs(dx) > 40 && fs) { i = (i + (dx < 0 ? 1 : -1) + fs) % fs; pintar(); } x0 = null; });
+  const SEG = 4000, PLAY = '<svg viewBox="0 0 24 24" class="i"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>', PAUSA = '<svg viewBox="0 0 24 24" class="i"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg>';
+  let i = +ini || 0, n = 0, auto = null, z = { k: 1, x: 0, y: 0 }, pintadas = '';
+  const el = document.createElement('div'); el.className = 'mfotos gv';
+  el.innerHTML = `<div class="gv-fundo"></div><div class="gv-trilho"></div>
+    <div class="mf-top"><button class="mf-x" aria-label="Fechar">${ic('x')}</button><span class="gv-n"></span><button class="mf-x gv-play" aria-label="Passar sozinho">${PLAY}</button></div>
+    <div class="gv-rod"><b>${esc(l.Nome)}</b><span>${esc([l.Cidade, l.Data ? nomeMes(String(l.Data).slice(0, 7)).toLowerCase() + ' de ' + String(l.Data).slice(0, 4) : ''].filter(Boolean).join(' · '))}</span><div class="gv-ths"></div></div>`;
+  const tr = el.querySelector('.gv-trilho'), ths = el.querySelector('.gv-ths');
+  const atual = () => tr.children[i] && tr.children[i].firstElementChild;
+  const aplicaZoom = () => { const im = atual(); if (!im) return; im.style.transform = z.k > 1 ? `translate(${z.x}px, ${z.y}px) scale(${z.k})` : ''; el.classList.toggle('zoom', z.k > 1); };
+  const semZoom = () => { if (z.k === 1) return; z = { k: 1, x: 0, y: 0 }; [...tr.querySelectorAll('img')].forEach(im => { im.style.transform = ''; }); el.classList.remove('zoom'); };
+  const marcar = () => { const fs = lista();
+    el.querySelector('.gv-n').textContent = `${i + 1} de ${fs.length}`;
+    el.querySelector('.gv-fundo').style.backgroundImage = `url('${fs[i] || ''}')`;
+    [...ths.children].forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) { ths.scrollTo({ left: b.offsetLeft - (ths.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); const c = b.querySelector('i'); if (c) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; } } }); };
+  const pintar = () => { const fs = lista(), chave = fs.map(f => f.length + f.slice(-12)).join('|'); if (chave === pintadas) return; pintadas = chave; n = fs.length; if (i >= n) i = 0;
+    tr.innerHTML = fs.map((f, j) => `<div class="gv-s"><img src="${esc(f)}" alt="Foto ${j + 1} de ${esc(l.Nome)}" draggable="false"></div>`).join('');
+    ths.innerHTML = fs.length > 1 ? fs.map((f, j) => `<button style="background-image:url('${esc(f)}')" data-j="${j}" aria-label="Foto ${j + 1}"><i></i></button>`).join('') : '';
+    tr.scrollLeft = i * tr.clientWidth; marcar(); };
+  const ir = (j, suave = true) => { if (!n) return; i = (j + n) % n; semZoom(); tr.scrollTo({ left: i * tr.clientWidth, behavior: suave ? 'smooth' : 'auto' }); marcar(); };
+  const parar = () => { clearInterval(auto); auto = null; el.classList.remove('tocando'); el.querySelector('.gv-play').innerHTML = PLAY; };
+  const tocar = () => { if (auto) return parar(); if (n < 2) return; el.classList.add('tocando'); el.querySelector('.gv-play').innerHTML = PAUSA; marcar(); auto = setInterval(() => ir(i + 1), SEG); };
+  const fechar = () => { parar(); removeEventListener('keydown', tecla); el.classList.add('saindo'); setTimeout(() => el.remove(), 260); };
+  const tecla = e => { if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowRight') { parar(); ir(i + 1); } else if (e.key === 'ArrowLeft') { parar(); ir(i - 1); } else if (e.key === ' ') { e.preventDefault(); tocar(); } };
+  addEventListener('keydown', tecla);
+  let rolando; tr.addEventListener('scroll', () => { clearTimeout(rolando); rolando = setTimeout(() => { const j = Math.round(tr.scrollLeft / tr.clientWidth); if (j !== i && j >= 0 && j < n) { i = j; semZoom(); marcar(); } }, 70); }, { passive: true });
+  el.addEventListener('click', e => { if (e.target.closest('.mf-x:not(.gv-play)')) return fechar(); if (e.target.closest('.gv-play')) return tocar();
+    const b = e.target.closest('.gv-ths button'); if (b) { parar(); ir(+b.dataset.j); } });
+  // dois toques: aproxima onde tocou; de novo: volta
+  let ultimo = 0;
+  const duplo = (x, y) => { const im = atual(); if (!im) return; if (z.k > 1) return semZoom(); const r = im.getBoundingClientRect();
+    z = { k: 2.5, x: (r.left + r.width / 2 - x) * 1.5, y: (r.top + r.height / 2 - y) * 1.5 }; parar(); aplicaZoom(); };
+  let tocou = 0; tr.addEventListener('dblclick', e => { if (Date.now() - tocou > 900) duplo(e.clientX, e.clientY); });
+  // pinça, arrastar com zoom e puxar para baixo para fechar
+  let g = null;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  tr.addEventListener('touchstart', e => { const t = e.touches;
+    if (t.length === 2) { g = { pin: true, d0: dist(t), k0: z.k }; return; }
+    const agora = tocou = Date.now(); if (agora - ultimo < 280) { duplo(t[0].clientX, t[0].clientY); ultimo = 0; g = null; return; } ultimo = agora;
+    g = { x0: t[0].clientX, y0: t[0].clientY, zx: z.x, zy: z.y, modo: z.k > 1 ? 'pan' : null }; }, { passive: true });
+  tr.addEventListener('touchmove', e => { if (!g) return; const t = e.touches;
+    if (g.pin && t.length === 2) { e.preventDefault(); parar(); z.k = Math.max(1, Math.min(4, g.k0 * dist(t) / g.d0)); if (z.k === 1) { z.x = z.y = 0; } aplicaZoom(); return; }
+    if (t.length !== 1 || g.pin) return; const dx = t[0].clientX - g.x0, dy = t[0].clientY - g.y0;
+    if (g.modo === 'pan') { e.preventDefault(); z.x = g.zx + dx; z.y = g.zy + dy; aplicaZoom(); return; }
+    if (!g.modo) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.3 && dy > 0) g.modo = 'desce'; else if (Math.abs(dx) > 10) g.modo = 'lado'; }
+    if (g.modo === 'desce') { e.preventDefault(); parar(); const im = atual(); if (im) { im.style.transition = 'none'; im.style.transform = `translateY(${dy}px) scale(${1 - Math.min(.25, dy / 1600)})`; } el.style.setProperty('--sai', Math.min(1, dy / 320)); g.dy = dy; } }, { passive: false });
+  tr.addEventListener('touchend', e => { if (!g) return; const gg = g; g = e.touches.length ? g : null;
+    if (gg.pin && z.k < 1.05) semZoom();
+    if (gg.modo === 'desce') { const im = atual(); el.style.removeProperty('--sai'); if (im) { im.style.transition = ''; im.style.transform = ''; } if ((gg.dy || 0) > 110) fechar(); } }, { passive: true });
   document.body.appendChild(el); pintar(); setTimeout(pintar, 900); setTimeout(pintar, 2500);
+  requestAnimationFrame(() => { tr.scrollLeft = i * tr.clientWidth; });
 }
 
 // =====================================================================
