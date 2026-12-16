@@ -1065,6 +1065,27 @@
   .dt2-ano i { width: 100%; border-radius: 10px; background: linear-gradient(180deg, #f9a8d4, #db2777); } .dt2-ano button.hj span { box-shadow: inset 0 0 0 2px #db2777; } .dt2-ano button.hj small { color: #db2777; }
   .dt2-ano small { font-size: 10.5px; font-weight: 800; text-transform: capitalize; } .dt2-ano em { position: absolute; top: 4px; font-style: normal; font-size: 10px; font-weight: 800; color: #fff; }
   @media (max-width: 420px) { .dt2-ano small { font-size: 9px; } .dt2-st b { font-size: 16px; } }
+  .lj-it { position: relative; } .lj-n { position: absolute; top: 8px; right: 8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 800; background: var(--sel); color: var(--sel-tx); }
+  .jd-vende { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 14px; background: color-mix(in srgb, #dc2626 9%, transparent); color: #dc2626; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; } .jd-vende .moeda { vertical-align: -3px; }
+  /* v211 · botão de ilha sempre do mesmo tamanho (as setas não mudam de lugar) */
+  .jd-nav { width: 176px !important; max-width: calc(100% - 178px) !important; height: 46px !important; min-height: 0 !important; } .jd-nav span { flex: 1; min-width: 0; overflow: hidden; }
+  .jd-nav b { display: block !important; -webkit-line-clamp: unset !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; } .jd-nav button { width: 38px; height: 38px; flex: none; }
+  .jd-fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
+  .jd-fila button { position: relative; aspect-ratio: 1; border: 0; border-radius: 18px; display: grid; place-items: center; padding: 4px; cursor: pointer; font: inherit; color: var(--sub); background: color-mix(in srgb, var(--tx) 4%, transparent); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .jd-fila button:not(.tem) { box-shadow: inset 0 0 0 1.5px var(--line); border: 1.5px dashed color-mix(in srgb, var(--tx) 18%, transparent); } .jd-fila button.tem { background: var(--card); }
+  .jd-fila .m3d { width: 100%; height: 100%; } .jd-fila .m3d img { width: 100%; height: 100%; object-fit: contain; } .jd-fila .jd-q { font-size: 26px; font-weight: 900; color: var(--sub); }
+  .jd-fila button i { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--tx); color: var(--bg); } .jd-fila button i svg.i { width: 12px; height: 12px; }
+  .jd-fila-c { margin: -4px 2px 12px; } .jd-fila-c > b { display: block; font-size: 13px; font-weight: 800; color: var(--sub); margin: 0 2px 6px; } .jd-fila-c .jd-fila { margin: 0; grid-template-columns: repeat(4, 64px); }
+  /* v211 · Datas segue a cor do tema do app */
+  .dt2-hero, .dt2-it { --c: var(--sel) !important; } .dt2-hero { color: var(--sel-tx); } .dt2-hero .dt2-av { color: var(--sel-tx); }
+  .dt2-b1 { color: var(--sel) !important; } .dt2-b2 { color: var(--sel-tx) !important; }
+  .dt2-ano i { background: linear-gradient(180deg, color-mix(in srgb, var(--sel) 55%, #fff), var(--sel)) !important; } .dt2-ano button.hj span { box-shadow: inset 0 0 0 2px var(--sel) !important; } .dt2-ano button.hj small { color: var(--sel) !important; }
+  .dt2-em.hj { color: var(--sel-tx) !important; }
+  .dt2-hero { background: linear-gradient(140deg, var(--sel), color-mix(in srgb, var(--sel) 82%, var(--bg))) !important; box-shadow: 0 20px 40px -26px color-mix(in srgb, var(--sel) 70%, transparent) !important; }
+  .dt2-fx { background: radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--sel-tx) 22%, transparent), transparent 32%), radial-gradient(circle, color-mix(in srgb, var(--sel-tx) 35%, transparent) 1.2px, transparent 1.6px) 0 0 / 22px 22px !important; }
+  .dt2-hero .dt2-av, .dt2-tags span { background: color-mix(in srgb, var(--sel-tx) 18%, transparent) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sel-tx) 40%, transparent) !important; }
+  .dt2-cd, .dt2-b1 { background: var(--sel-tx) !important; color: var(--sel) !important; }
+  .dt2-b2 { background: color-mix(in srgb, var(--sel-tx) 14%, transparent) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sel-tx) 40%, transparent) !important; }
   .dt-ano { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
   .dt-meses { align-items: start; } .dt-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 8px 8px; }
   .dt-cab b { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--sub); }
@@ -5570,7 +5591,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '210', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '211', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7118,7 +7139,7 @@ const JARDIM_ESP = {
   'Flor-de-gelo': { e: '', t: 'flor', g: 'Geleira', amb: 'geleira', fim: 'Brilhando', vis: ['passarinho'] },
   'Edelvais': { e: '', t: 'flor', g: 'Geleira', amb: 'geleira', vis: ['abelha'] },
 };
-const semLiberada = e => { const x = JARDIM_ESP[e]; return x.amb ? ambTem(x.amb) : !x.p || lojaTem('sem:' + e); };
+const semLiberada = e => { const x = JARDIM_ESP[e]; return x.amb ? ambTem(x.amb) || (ENFEITE_DE[x.amb] && ambNaEpoca(x.amb)) : !x.p || lojaTem('sem:' + e); };
 const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'null'); return p && JARDIM_ESP[p.e] ? p : null; } catch (e) { return null; } };
 const jardimColecao = () => { try { return JSON.parse(cfg('JardimColecao', '') || '[]'); } catch (e) { return []; } };
 const jardimEtapa = (p, st) => { const x = JARDIM_ESP[p.e]; return st === 5 ? (x.fim || 'Florida') : st >= 2 && x.n && !(p.s && st < 2) ? x.n[st - 2] : JARDIM_NOMES[st]; };
@@ -7226,6 +7247,8 @@ const JD_VIS = {
 };
 function jardimVisitante(p, grande) { const v = JARDIM_ESP[p.e].vis || ["borboleta", "abelha"], n = Math.floor(Date.parse(hojeIso()) / 864e5), q = v[n % v.length]; return `<i class="jd-vis vis-${q} ${grande ? 'g' : ''}" aria-hidden="true">${JD_VIS[q]}</i>`; }
 function jardimGuardaFlor(j) { // ao florir: entra na coleção e não volta mais a crescer
+  if (j.p && j.p.f && j.p.f < hojeIso()) { const f = jdFila(); if (f.length && !jardimGuardaFlor.ia) { jardimGuardaFlor.ia = 1; const x = f.shift(), nomes = Object.keys(JARDIM_ESP).filter(semLiberada), e = x.s || !JARDIM_ESP[x.e] ? nomes[Math.floor(Math.random() * nomes.length)] : x.e;
+    setTimeout(() => { salvarConfig({ Jardim: JSON.stringify({ e, s: x.s ? 1 : 0, d: hojeIso() }), JardimFila: JSON.stringify(f) }, ''); jardimGuardaFlor.ia = 0; ls.set('mdd_jardim2', null); }, 0); } return; }
   if (j.st !== 5 || j.p.f) return; const p = Object.assign({}, j.p, { f: hojeIso() }), col = jardimColecao(); col.push({ e: p.e, d: p.f });
   setTimeout(() => salvarConfig({ Jardim: JSON.stringify(p), JardimColecao: JSON.stringify(col.slice(-60)) }, ''), 0);
 }
@@ -7242,18 +7265,27 @@ function cartaoJardim() {
     <div class="jd-t"><small>Seu jardim</small><b>${esc(jardimNome(j.p, j.st))}</b><p>${frase}</p><div class="jd-bar"><i style="width:${pct}%"></i></div></div>${ic('chev')}</button>`;
 }
 function jardimInfo() { ACOES.ir({ v: 'jardim' }); }
-const TROCA_SEM = 100, trocaPaga = () => { const j = jardimEstado(); return !E.dono && !!(j && j.p && j.st < 5); };
+const TROCA_SEM = 100, trocaPaga = () => false;
+// v211 · fila de vasos: com uma planta crescendo não dá para trocar; as próximas esperam na fila (até 4)
+const JD_FILA_MAX = 4, jdFila = () => { try { return JSON.parse(cfg('JardimFila', '') || '[]'); } catch (e) { return []; } };
+const jdCrescendo = () => { const j = jardimEstado(); return !!(j && j.p && j.st < 5); };
+function jdFilaHtml(edita) { const f = jdFila(); return `<div class="jd-fila">${[...Array(JD_FILA_MAX)].map((_, i) => { const x = f[i];
+  return x ? `<button class="tem" ${edita ? `data-a="jdFilaTira" data-i="${i}" aria-label="Tirar da fila"` : 'data-a="jardimSementes"'}>${x.s ? '<span class="jd-q">?</span>' : img3d('sem:' + x.e)}${edita ? `<i>${ic('x')}</i>` : ''}</button>` : `<button data-a="jardimSementes" aria-label="Escolher a próxima semente">${ic('plus')}</button>`; }).join('')}</div>`; }
 function jardimSementes() {
   const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {}, paga = trocaPaga(); E.semConf = '';
   Object.keys(JARDIM_ESP).forEach(e => (grupos[JARDIM_ESP[e].g] = grupos[JARDIM_ESP[e].g] || []).push(e));
-  abrirVeu(`<h2>Escolha uma semente</h2>${paga ? `<p class="jd-troca">Trocar ${MOEDA} ${TROCA_SEM}<span>Você tem ${moedas()}</span></p>` : `<p class="nota">Cuide dela marcando seus hábitos. Quando florir, ela fica no seu jardim.</p>`}
+  const fila = jdCrescendo();
+  abrirVeu(`<h2>${fila ? 'Seus vasos' : 'Escolha uma semente'}</h2>${fila ? `<div class="lj-gt">Próximas a cuidar</div>${jdFilaHtml(true)}<div class="lj-gt">Catálogo</div>` : ''}
     <div class="jd-sem"><button class="surp" data-a="jardimPlantar" data-v="Surpresa"><span class="jd-q">?</span><small>Surpresa</small><em>Sortida</em></button></div>
     ${Object.entries(grupos).map(([g, es]) => `<div class="lj-gt">${esc(g)}</div><div class="jd-sem">${es.map(e => semLiberada(e) ? `<button data-a="jardimPlantar" data-v="${e}">${img3d('sem:' + e)}<small>${e}</small></button>`
       : `<button class="bloq" data-a="lojaAba" data-v="${JARDIM_ESP[e].amb ? 'ambientes' : 'sementes'}">${img3d('sem:' + e)}<small>${e}</small>${JARDIM_ESP[e].amb ? '' : `<em>${MOEDA} ${JARDIM_ESP[e].p}</em>`}</button>`).join('')}</div>`).join('')}
-    ${atual ? '' : '<div class="botoes"><button class="btns" data-a="fechar">Agora não</button></div>'}`);
+    ${atual && !fila ? '' : '<div class="botoes"><button class="btns" data-a="fechar">' + (fila ? 'Pronto' : 'Agora não') + '</button></div>'}`);
   pintar3D($('veu'));
 }
 function jardimPlantar(v) {
+  if (jdCrescendo()) { const f = jdFila(); if (f.length >= JD_FILA_MAX) return toast('A fila já tem 4 vasos', true);
+    f.push({ e: v === 'Surpresa' ? '' : v, s: v === 'Surpresa' ? 1 : 0 }); salvarConfig({ JardimFila: JSON.stringify(f) }, ''); vibrar(10); som('gota'); toast(v === 'Surpresa' ? 'Surpresa na fila' : v + ' na fila');
+    const box = $('veu').querySelector('.jd-fila'); if (box) { box.outerHTML = jdFilaHtml(true); pintar3D($('veu')); } return; }
   if (trocaPaga()) { if (moedas() < TROCA_SEM) return toast(`Faltam ${TROCA_SEM - moedas()} moedas para trocar`, true);
     if (E.semConf !== v) { vibrar(8); E.semConf = v; $('veu').querySelectorAll('[data-a="jardimPlantar"]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('conf', on); let em = b.querySelector('em.tq2'); if (on && !em) { em = document.createElement('em'); em.className = 'tq2'; em.textContent = 'Toque de novo'; b.appendChild(em); } if (!on && em) em.remove(); b.querySelectorAll('em:not(.tq2)').forEach(x => x.hidden = on); }); return; }
     const d = lojaDados(); d.g = num(d.g) + TROCA_SEM; salvarConfig({ Loja: JSON.stringify(d) }, ''); }
@@ -11214,7 +11246,7 @@ const ACOES = {
     ['card', '#c2410c', 'Cartão', 'novoCartao'], ['list', '#d97706', 'Limite de categoria', 'novoOrcamento'], ['refresh', '#64748b', 'Importar extrato do banco', 'importar']].map(([i, c, n, a]) => `<button data-a="${a}">${tile(i, c)}${n}</button>`).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
   importar: () => abrirImportar(), confirmarImportar: () => confirmarImportar(),
-  dividirConta: () => abrirDividir(), jardimInfo: () => jardimInfo(), jardimSementes: () => jardimSementes(), jardimPlantar: ({ v }) => jardimPlantar(v), festaDe: () => enfeitarFesta(true), mosaicoAbrir: ({ v }) => mosaicoAbrir(v), mosaicoImagem: ({ v }) => mosaicoImagem(v), dvUsaLanc: ({ id }) => dvUsaLanc(id),
+  dividirConta: () => abrirDividir(), jardimInfo: () => jardimInfo(), jardimSementes: () => jardimSementes(), jdFilaTira: ({ i }) => { const f = jdFila(); f.splice(num(i), 1); salvarConfig({ JardimFila: JSON.stringify(f) }, ''); vibrar(6); const box = $('veu') && $('veu').querySelector('.jd-fila'); if (box) { box.outerHTML = jdFilaHtml(true); pintar3D($('veu')); } else render(); }, jardimPlantar: ({ v }) => jardimPlantar(v), festaDe: () => enfeitarFesta(true), mosaicoAbrir: ({ v }) => mosaicoAbrir(v), mosaicoImagem: ({ v }) => mosaicoImagem(v), dvUsaLanc: ({ id }) => dvUsaLanc(id),
   dvSoltaLanc: () => { if (!E.dv) return; E.dv.lanc = null; document.querySelectorAll('.dv-gl.on').forEach(b => b.classList.remove('on')); const n = $('dvLig'); if (n) n.hidden = true; const c = $('dvLancL'); if (c) c.hidden = false; },
   dvComprov: ({ id }) => dvComprovante(id), verPlacar: () => verPlacar(), dvSalvar: () => dvSalvar(), dvReceber: ({ id, k }) => dvReceber(id, k), dvCobrar: ({ id, k }) => dvCobrar(id, k), dvPaguei: ({ id }) => dvPaguei(id),
   dvPgFecha: () => dvPgFecha(), dvPgLanc: () => { const m = E.dvPg; dvPgFecha(); if (m) abrirLanc(null, Object.assign(interpretarLancamento(m.desc), { Tipo: 'Saída', Valor: num(m.v), Descricao: m.desc, Data: hojeIso() })); },
@@ -17547,41 +17579,44 @@ const LOJA = {
   jardim: [['cogumelos', '', 'Cogumelos', 40], ['pedras', '', 'Pedras', 80], ['catavento', '', 'Cata-vento', 90], ['cerca', '', 'Cerquinha', 100], ['banco', '', 'Banco', 120], ['espantalho', '', 'Espantalho', 140], ['passarinho', '', 'Casinha de passarinho', 150],
     ['colmeia', '', 'Colmeia', 160], ['luzes', '', 'Varal de luzes', 180], ['poste', '', 'Poste', 120], ['lanterna', '', 'Lanterna de pedra', 220], ['fogueira', '', 'Fogueira', 240], ['lago', '', 'Laguinho com pato', 250], ['balanco', '', 'Balanço', 280],
     ['fonte', '', 'Fonte', 300], ['pergola', '', 'Pérgola florida', 320], ['moinho', '', 'Moinho', 400],
-    ['qarvore', '', 'Árvore de blocos', 150], ['qpinheiro', '', 'Pinheiro de blocos', 150], ['qilha', '', 'Ilha flutuante', 350]],
+    ['qarvore', '', 'Árvore de blocos', 150], ['qpinheiro', '', 'Pinheiro de blocos', 150], ['qilha', '', 'Ilha flutuante', 350],
+    ['arvoreNatal', '', 'Árvore de Natal', 220], ['casaDoce', '', 'Casinha de gengibre', 260], ['presentes', '', 'Presentes', 120], ['bonecoNeve', '', 'Boneco de neve', 180], ['aboboras', '', 'Abóboras', 120], ['caldeiraoB', '', 'Caldeirão', 160], ['lapides', '', 'Lápides', 120], ['ovosPascoa', '', 'Ovos de Páscoa', 100], ['cestaPascoa', '', 'Cesta de Páscoa', 140]],
   temas: [['Matcha', 200], ['Sakura', 200], ['Lavanda', 200], ['Dourado', 350], ['Aurora', 350]],
   molduras: [['folhas', '', 'Folhas', 120], ['ouro', '', 'Ouro', 150], ['neon', '', 'Neon', 200], ['fogo', '', 'Fogo', 220], ['arcoiris', '', 'Arco-íris', 260]],
 };
 /* Ambientes: o Campo é o começo; alguns chegam com conquistas, outros são especiais (alguns só aparecem na época certa) */
 const AMBIENTES = [
-  { id: 'campo', n: 'Campo' },
-  { id: 'praia', n: 'Praia', meta: ['hab', 10, 'Marque 10 hábitos'] },
-  { id: 'outono', n: 'Outono', meta: ['flores', 1, 'Faça a primeira planta florir'] },
-  { id: 'deserto', n: 'Deserto', meta: ['hab', 50, 'Marque 50 hábitos'] },
-  { id: 'zen', n: 'Jardim japonês', meta: ['flores', 5, 'Tenha 5 plantas floridas'] },
-  { id: 'inverno', n: 'Inverno', meta: ['hab', 150, 'Marque 150 hábitos'] },
+  { id: 'campo', n: 'Campo', p: 150 },
+  { id: 'praia', n: 'Praia', p: 300, meta: ['hab', 10, 'Marque 10 hábitos'] },
+  { id: 'outono', n: 'Outono', p: 300, meta: ['flores', 1, 'Faça a primeira planta florir'] },
+  { id: 'deserto', n: 'Deserto', p: 350, meta: ['hab', 50, 'Marque 50 hábitos'] },
+  { id: 'zen', n: 'Jardim japonês', p: 400, meta: ['flores', 5, 'Tenha 5 plantas floridas'] },
+  { id: 'inverno', n: 'Inverno', p: 450, meta: ['hab', 150, 'Marque 150 hábitos'] },
   { id: 'floresta', n: 'Floresta encantada', p: 600 },
   { id: 'selva', n: 'Selva', p: 500 },
   { id: 'lagoa', n: 'Lago da montanha', p: 500 },
   { id: 'colinas', n: 'Colina das flores', p: 450 },
-  { id: 'coral', n: 'Ilha de coral', p: 550 },
   { id: 'pantano', n: 'Pântano', p: 500 },
   { id: 'doces', n: 'Terra dos doces', p: 600 },
   { id: 'vulcao', n: 'Vulcão', p: 650 },
   { id: 'cristal', n: 'Caverna de cristal', p: 700 },
   { id: 'geleira', n: 'Geleira', p: 600 },
-  { id: 'bruxas', n: 'Dia das Bruxas', p: 450, epoca: 'bruxas', quando: 'de 15/10 a 5/11' },
-  { id: 'natal', n: 'Natal', p: 450, epoca: 'natal', quando: 'de 1/12 a 6/1' },
-  { id: 'pascoa', n: 'Páscoa', p: 450, epoca: 'pascoa', quando: 'nas semanas da Páscoa' },
 ];
+// v211 · Praia e Ilha de coral viraram um só; os ambientes de datas especiais viraram enfeites
+const BIO_ALIAS = { coral: 'praia', natal: 'inverno', bruxas: 'floresta', pascoa: 'colinas' };
+const ENFEITE_DE = { natal: ['arvoreNatal', 'casaDoce', 'presentes', 'bonecoNeve'], bruxas: ['aboboras', 'caldeiraoB', 'lapides'], pascoa: ['ovosPascoa', 'cestaPascoa'] };
+const EPOCA_ENF = { arvoreNatal: 'natal', casaDoce: 'natal', presentes: 'natal', bonecoNeve: 'natal', aboboras: 'bruxas', caldeiraoB: 'bruxas', lapides: 'bruxas', ovosPascoa: 'pascoa', cestaPascoa: 'pascoa' };
+const EPOCA_QUANDO = { bruxas: 'de 15/10 a 5/11', natal: 'de 1/12 a 6/1', pascoa: 'nas semanas da Páscoa' };
 const ambDe = id => AMBIENTES.find(a => a.id === id) || AMBIENTES[0];
 const ambNaEpoca = k => { const h = hojeIso(), md = h.slice(5); if (k === 'bruxas') return md >= '10-15' && md <= '11-05'; if (k === 'natal') return md >= '12-01' || md <= '01-06'; if (k === 'pascoa') { const d = difDias(pascoaDe(+h.slice(0, 4)), h); return d >= -21 && d <= 7; } return true; };
 const ambMeta = a => { const g = moedasGanhas(), v = num(g[a.meta[0]]); return { v: Math.min(v, a.meta[1]), alvo: a.meta[1], ok: v >= a.meta[1] }; };
-const ambTem = id => { if (E.dono) return true; const a = ambDe(id); if (!a.p && !a.meta) return true; if (a.meta) return ambMeta(a).ok; return lojaDados().t.includes('amb:' + id); };
+const ambLivre = id => { if (E.dono) return true; const a = ambDe(id); return !a.meta || ambMeta(a).ok; }; // pode comprar
+const ambTem = id => E.dono || jdIlhas().some(x => jdBio(x) === (BIO_ALIAS[id] || id)); // tem uma ilha desse ambiente
 const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas']];
 const IL_ON = true; // Ilhas no céu
 const MOEDA_REGRAS = [['Cada hábito marcado', 5], ['Cada planta que floresce', 30], ['Cada conquista desbloqueada', 50], ['Cada vitória nos jogos', 3]].concat(IL_ON ? [['Cada moeda nas Ilhas no céu', 1]] : []);
 const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch (e) { return { t: [], g: 0 }; } };
-const lojaTem = id => E.dono || id.startsWith('amb:') ? ambTem(id.slice(4)) : lojaDados().t.includes(id);
+const lojaTem = id => id.startsWith('amb:') ? false : E.dono || lojaDados().t.includes(id);
 function moedasGanhas() {
   const k = T('HabitosLog').length + ':' + cfg('JardimColecao', '').length + ':' + JSON.stringify(jgRec()).length;
   if (moedasGanhas.k === k && Date.now() - moedasGanhas.em < 60e3) return moedasGanhas.v;
@@ -17634,12 +17669,12 @@ function telaLoja(aba) {
       <small>${conf ? 'Toque de novo para comprar' : tem ? (usando ? 'Usando' : /^(jd|ani|sem|amb):/.test(id) ? LJ_OK : 'Tocar para usar') : aviso || `${MOEDA} ${preco}`}</small></button>`; };
   const nota = t => `<p class="lj-dica">${t}</p>`;
   let corpo = '';
-  if (a === 'ambientes') { const esp = AMBIENTES.filter(x => x.p), cq = AMBIENTES.filter(x => x.meta);
-    corpo = nota('Cada ambiente vira uma nova ilha no seu jardim, ligada às outras por um caminho.') + `<div class="lj-gt">Especiais</div><div class="lj-g lj-g2">${esp.map(x => { const fora = x.epoca && !ambNaEpoca(x.epoca) && !ambTem(x.id);
-      return item('amb:' + x.id, x.n, x.p, img3d('amb:' + x.id), fora ? `${ic('lock')} ${esc(x.quando.replace(/^de /, '').replace('nas semanas da Páscoa', 'Em breve'))}` : '', fora); }).join('')}</div>
-      <div class="lj-gt">Com conquistas</div><div class="lj-g lj-g2">${cq.map(x => { const m = ambMeta(x); return `<div class="lj-it ${m.ok ? 'tem' : 'falta'}" title="${esc(x.meta[2])}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b><small>${m.ok ? LJ_OK : `${ic('lock')} ${Math.min(m.v, m.alvo)}/${m.alvo}`}</small></div>`; }).join('')}</div>`; }
+  if (a === 'ambientes') { const il = jdIlhas();
+    corpo = nota('Cada compra vira uma ilha nova no seu jardim. Dá para ter mais de uma do mesmo ambiente.') + `<div class="lj-g lj-g2">${AMBIENTES.map(x => { const livre = ambLivre(x.id), m = x.meta ? ambMeta(x) : null, n = il.filter(k => jdBio(k) === x.id).length, conf = E.ljConf === 'amb:' + x.id, preco = E.dono ? 0 : x.p;
+      return `<button class="lj-it ${conf ? 'conf' : ''} ${!livre || moedas() < preco ? 'falta' : ''}" data-a="lojaItem" data-v="amb:${x.id}" data-p="${preco}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${n ? `<i class="lj-n">${n}</i>` : ''}
+        <small>${!livre ? `${ic('lock')} ${Math.min(m.v, m.alvo)}/${m.alvo}` : conf ? 'Toque de novo para comprar' : preco ? `${MOEDA} ${preco}` : 'Grátis'}</small></button>`; }).join('')}</div>`; }
   if (a === 'animais') corpo = nota('Eles andam, pulam e voam pela ilha. Toque neles lá dentro.') + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id))).join('')}</div>`;
-  if (a === 'jardim') corpo = nota('Depois de comprar, você escolhe o lugar e gira do jeito que quiser.') + `<div class="lj-g">${LOJA.jardim.map(([id, , n, p]) => item('jd:' + id, n, p, img3d('jd:' + id))).join('')}</div>`;
+  if (a === 'jardim') corpo = nota('Depois de comprar, você escolhe o lugar e gira do jeito que quiser.') + `<div class="lj-g">${LOJA.jardim.map(([id, , n, p]) => { const ep = EPOCA_ENF[id], fora = ep && !E.dono && !ambNaEpoca(ep); return item('jd:' + id, n, p, img3d('jd:' + id), fora ? `${ic('lock')} ${esc(EPOCA_QUANDO[ep].replace(/^de /, '').replace('nas semanas da Páscoa', 'Na Páscoa'))}` : '', fora); }).join('')}</div>`;
   if (a === 'sementes') corpo = nota('Sementes raras para plantar. Depois de comprar, aparecem na hora de escolher a semente.') + Object.entries(Object.keys(JARDIM_ESP).filter(e => JARDIM_ESP[e].p).reduce((m, e) => ((m[JARDIM_ESP[e].g] = m[JARDIM_ESP[e].g] || []).push(e), m), {}))
     .map(([gr, es]) => `<div class="lj-gt">${esc(gr)}</div><div class="lj-g">${es.map(e => item('sem:' + e, e, JARDIM_ESP[e].p, img3d('sem:' + e))).join('')}</div>`).join('');
   if (a === 'temas') corpo = nota('Temas que só existem na loja. Depois de comprar, ficam também em Ajustes, Aparência.') + `<div class="lj-g">${LOJA.temas.map(([n, p]) => { const t = TEMAS_PRONTOS[n];
@@ -17653,12 +17688,16 @@ function telaLoja(aba) {
 }
 function lojaItem(id, preco) {
   const tem = lojaTem(id);
-  if (!tem) { if (id.startsWith('amb:')) { const x = ambDe(id.slice(4)); if (x.epoca && !ambNaEpoca(x.epoca)) return toast(`${x.n}: disponível ${x.quando}`); }
+  if (id.startsWith('amb:')) { const x = ambDe(id.slice(4)); if (!ambLivre(x.id)) return toast(x.meta[2] + ' para liberar');
+    if (moedas() < preco) return toast(`Faltam ${preco - moedas()} moedas`, true); if (E.ljConf !== id) { E.ljConf = id; vibrar(8); return telaLoja(); } E.ljConf = '';
+    const l = jdIlhas().slice(), nid = jdNovaId(x.id, l); l.push(nid); const d = lojaDados(); d.g = num(d.g) + preco; salvarConfig({ JardimIlhas: JSON.stringify(l), Loja: JSON.stringify(d) }, ''); som('festa'); vibrar([20, 30, 20]);
+    E.jdIlha = l.length - 1; if (JD3) JD3.chave = ''; toast(jdIlhaNome(nid) + ' no seu jardim'); return telaLoja(); }
+  if (id.startsWith('jd:') && EPOCA_ENF[id.slice(3)] && !tem && !E.dono && !ambNaEpoca(EPOCA_ENF[id.slice(3)])) return toast('Disponível ' + EPOCA_QUANDO[EPOCA_ENF[id.slice(3)]]);
+  if (!tem) {
     if (moedas() < preco) return toast(`Faltam ${preco - moedas()} moedas`, true);
     if (E.ljConf !== id) { E.ljConf = id; vibrar(8); return telaLoja(); } E.ljConf = ''; if (!lojaComprar(id, preco)) return; toast('Comprado'); }
   if (id.startsWith('tema:')) { salvarConfig({ TemaPronto: id.slice(5) }, ''); try { aplicarCor(); } catch (e) {} toast('Tema aplicado'); }
   if (id.startsWith('mold:')) { salvarConfig({ Moldura: id.slice(5) }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); if (tem) toast('Moldura trocada'); }
-  if (id.startsWith('amb:')) E.jdIlha = Math.max(0, jdIlhas().indexOf(id.slice(4)));
   if (/^(jd|ani):/.test(id) && tem) { const off = jdOff(); donoPega(id); if (off.includes(id)) { salvarConfig({ JardimOff: JSON.stringify(jdOff0().filter(x => x !== id)) }, ''); toast('Voltou para o jardim'); } }
   setTimeout(() => { telaLoja(); if (E.tela === 'jardim') render(); }, 60);
 }
@@ -17681,9 +17720,24 @@ const jdMapa = () => { try { return JSON.parse(cfg('JardimMapa', '') || '{}'); }
 const jdDeco = () => { try { return JSON.parse(cfg('JardimDeco', '') || '{}'); } catch (e) { return {}; } };
 const jdNoite = () => E.jdNoite ?? (h => h >= 19 || h < 6)(new Date().getHours());
 const jdExtras = () => { try { return JSON.parse(cfg('JardimIlhasExtra', '') || '[]'); } catch (e) { return []; } };
-const jdBio = id => String(id || 'campo').split('#')[0];
-const jdIlhas = () => AMBIENTES.filter(a => ambTem(a.id)).map(a => a.id).concat(jdExtras().filter(x => ambTem(jdBio(x))));
-const jdIlhaNome = id => ambDe(jdBio(id)).n + (id.includes('#') ? ' ' + id.split('#')[1] : '');
+const jdBio = id => { const b = String(id || 'campo').split('#')[0]; return BIO_ALIAS[b] || b; };
+// v211 · as ilhas são compradas na loja: começa só com o Campo; dá para ter vários do mesmo e vender
+const jdNovaId = (bio, l) => { if (!l.includes(bio)) return bio; let n = 2; while (l.includes(bio + '#' + n)) n++; return bio + '#' + n; };
+function jdIlhas() { let l = null; try { l = JSON.parse(cfg('JardimIlhas', '') || 'null'); } catch (e) {} if (Array.isArray(l) && l.length) return l;
+  // migração: Campo + ambientes que a pessoa comprou + repetidos; especiais viram enfeites
+  l = ['campo']; const d = lojaDados(), mapa = jdMapa(), novos = [], antes = [];
+  if (!E.dono) { d.t.filter(x => x.startsWith('amb:')).map(x => x.slice(4)).concat(jdExtras()).forEach(id => { const b = String(id).split('#')[0];
+      if (ENFEITE_DE[b]) ENFEITE_DE[b].forEach(k => { if (!d.t.includes('jd:' + k)) novos.push('jd:' + k); });
+      const nb = BIO_ALIAS[b] || b; if (!AMBIENTES.some(a => a.id === nb) || (nb === 'campo' && !String(id).includes('#'))) return; const nid = jdNovaId(nb, l); l.push(nid); antes.push([id, nid]); }); }
+  const m2 = {}; Object.keys(mapa).forEach(k => { const par = antes.find(([a]) => a === k); if (k === 'campo') m2.campo = mapa[k]; else if (par) m2[par[1]] = mapa[k]; });
+  const salvar = { JardimIlhas: JSON.stringify(l), JardimMapa: JSON.stringify(m2) }; if (novos.length) salvar.Loja = JSON.stringify(Object.assign(d, { t: d.t.concat(novos) }));
+  if (T('Config').length) setTimeout(() => salvarConfig(salvar, ''), 0); return l; }
+const jdIlhaPreco = id => (ambDe(jdBio(id)) || {}).p || 0;
+// vender uma ilha devolve metade do que custou: o ambiente e as coisas compradas que estão nela
+function jdValorIlha(id) { const d = lojaDados(), lista = (jdMapa()[id] || []).map(e => e[0]), preco = k => { const [t, x] = k.split(':'), l = t === 'ani' ? LOJA.animais : t === 'jd' ? LOJA.jardim : []; const r = l.find(z => z[0] === x); return r ? r[3] : 0; };
+  const itens = lista.filter(k => /^(jd|ani):[^:]+$/.test(k) && d.t.includes(k)), copias = lista.filter(k => /^ani:[^:]+:c\d+$/.test(k));
+  const total = E.dono ? 0 : Math.round((jdIlhaPreco(id) + itens.reduce((a, k) => a + preco(k), 0)) / 2); return { itens, copias, total }; }
+const jdIlhaNome = id => ambDe(jdBio(id)).n + (String(id).includes('#') ? ' ' + id.split('#')[1] : '');
 const jdCopias = () => { try { return JSON.parse(cfg('JardimCopias', '') || '[]'); } catch (e) { return []; } };
 const JD_ILHA_P = 200, JD_MAX_ANI = 5;
 const FRIO = ['inverno', 'natal', 'geleira'];
@@ -17762,16 +17816,13 @@ function telaJardim() {
   if (!j) info = `<div class="card jd-card"><b>Seu jardim começa com um hábito</b><p class="nota">Crie um hábito e cada dia que você marcar faz sua planta crescer.</p><button class="btnp" data-a="ir" data-v="habitos">Ir para Hábitos</button></div>`;
   else if (j.vazio) info = `<div class="card jd-card"><b>Plante sua primeira semente</b><p class="nota">Ela cresce com os seus hábitos e, quando florir, fica no jardim para sempre.</p><button class="btnp" data-a="jardimSementes">Escolher semente</button></div>`;
   else { const esp = j.p.s && j.st < 2 ? '' : j.p.e, pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
-    info = cartaoPlanta(j, img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0)), 'data-a="jardimSementes"'); }
-  const ambs = AMBIENTES.map(x => { const tem = ambTem(x.id), i = il.indexOf(x.id), m = x.meta ? ambMeta(x) : null, fora = x.epoca && !ambNaEpoca(x.epoca);
-    const sub = tem ? '' : m ? `${m.v} de ${m.alvo}` : fora ? `Só ${x.quando}` : `${MOEDA} ${x.p}`;
-    return `<button class="${tem ? '' : 'bloq'} ${i === cur ? 'on' : ''}" ${tem ? `data-a="jdVaiIlha" data-i="${i}"` : `data-a="lojaAba" data-v="ambientes"`}>${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${tem ? '' : `<small>${m ? ic('lock') + ' ' : ''}${sub}</small>`}${m && !tem ? `<em>${esc(x.meta[2])}</em>` : ''}</button>`; }).join('')
-    + il.map((x, i) => x.includes('#') ? `<button class="${i === cur ? 'on' : ''}" data-a="jdVaiIlha" data-i="${i}">${img3d('amb:' + jdBio(x))}<b>${esc(jdIlhaNome(x))}</b></button>` : '').join('')
-    + `<button class="jd-rept" data-a="jdMaisIlha"><span>${ic('plus')}</span><b>Repetir</b></button>`;
+    info = cartaoPlanta(j, img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0)), 'data-a="jardimSementes"'); jardimGuardaFlor(j); }
+  const ambs = il.map((x, i) => `<button class="${i === cur ? 'on' : ''}" data-a="jdVaiIlha" data-i="${i}">${img3d('amb:' + jdBio(x))}<b>${esc(jdIlhaNome(x))}</b></button>`).join('')
+    + `<button class="jd-rept" data-a="lojaAba" data-v="ambientes"><span>${ic('plus')}</span><b>Comprar</b></button>`;
   const podeK = k => plPode(plEsp(k), amb) && (!k.startsWith('ani:') || aniPode(aniId(k), amb)), decoG = Object.entries(jdDeco()[ambId] || {}).filter(([, v]) => v && !Array.isArray(v));
   off.sort((a, b) => podeK(b) - podeK(a));
   const guardados = ed ? `<div class="card jd-guard"><div class="tsec"><b>Guardados</b><small>Toque para colocar nesta ilha</small></div>${off.length || decoG.length ? `<div class="jd-col3">${decoG.map(([k, v]) => `<button data-a="jdPorDeco" data-v="${esc(k)}">${v.f ? `<span class="m3d pronto"><img class="ok" src="${v.f}" alt=""></span>` : `<span class="m3d jd-dc">${ic('box')}</span>`}<small>Enfeite</small></button>`).join('')}${off.map(k => `<button class="${plPode(plEsp(k), amb) && (!k.startsWith('ani:') || aniPode(aniId(k), amb)) ? '' : 'bloq'}" data-a="jdPor" data-v="${esc(k)}">${img3d(k.startsWith('pl:') ? 'sem:' + k.split(':')[1] : k === 'atual' ? 'sem:' + (jardimPlanta() || {}).e : k.startsWith('ani:') ? 'ani:' + aniId(k) + (jdCores()[k] ? ':' + jdCores()[k] : '') : k)}<small>${esc(jdNomeK(k))}</small></button>`).join('')}</div>` : '<p class="nota">Nada guardado. Escolha algo no jardim e toque em Guardar para tirar dele.</p>'}${(() => { const bichos = LOJA.animais.map(x => x[0]).filter(id => E.dono || lojaDados().t.includes('ani:' + id)), bio = jdBio(il[cur]);
-    bichos.sort((a, b) => aniPode(b, bio) - aniPode(a, bio)); return bichos.length ? `<div class="tsec"><b>Bichos</b><small>${JD_MAX_ANI} por habitat</small></div><div class="jd-col3">${bichos.flatMap(id => { const pode = aniPode(id, bio); return [...Array(nCoresAni(id))].map((_, c) => `<button class="${pode ? '' : 'bloq'}" data-a="jdBicho" data-v="${id}" data-c="${c}">${img3d('ani:' + id + (c ? ':' + c : ''))}<small>${esc(JD_NOMES()[id] || id)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`); }).join('')}</div>` : ''; })()}${(() => { const esp = (E.dono ? Object.keys(JARDIM_ESP) : Object.keys(cont)).sort((a, b) => plPode(b, jdBio(il[cur])) - plPode(a, jdBio(il[cur]))); return esp.length ? `<div class="tsec"><b>Plantas</b><small>Toque para plantar mais uma</small></div><div class="jd-col3">${esp.map(e => { const pode = plPode(e, jdBio(il[cur])); return `<button class="${pode ? '' : 'bloq'}" data-a="jdCopia" data-v="${esc(e)}">${img3d('sem:' + e)}<small>${esc(e)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`; }).join('')}</div>` : ''; })()}</div>` : '';
+    bichos.sort((a, b) => aniPode(b, bio) - aniPode(a, bio)); return bichos.length ? `<div class="tsec"><b>Bichos</b><small>${JD_MAX_ANI} por habitat</small></div><div class="jd-col3">${bichos.flatMap(id => { const pode = aniPode(id, bio); return [...Array(nCoresAni(id))].map((_, c) => `<button class="${pode ? '' : 'bloq'}" data-a="jdBicho" data-v="${id}" data-c="${c}">${img3d('ani:' + id + (c ? ':' + c : ''))}<small>${esc(JD_NOMES()[id] || id)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`); }).join('')}</div>` : ''; })()}${(() => { const esp = (E.dono ? Object.keys(JARDIM_ESP) : Object.keys(cont)).sort((a, b) => plPode(b, jdBio(il[cur])) - plPode(a, jdBio(il[cur]))); return esp.length ? `<div class="tsec"><b>Plantas</b><small>Toque para plantar mais uma</small></div><div class="jd-col3">${esp.map(e => { const pode = plPode(e, jdBio(il[cur])); return `<button class="${pode ? '' : 'bloq'}" data-a="jdCopia" data-v="${esc(e)}">${img3d('sem:' + e)}<small>${esc(e)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`; }).join('')}</div>` : ''; })()}${il.length > 1 ? `<button class="jd-vende" data-a="jdVender">Vender esta ilha · ${MOEDA} ${jdValorIlha(ambId).total}</button>` : ''}</div>` : '';
   return `<div class="cabeca jd-cab"><button class="jd-vt" data-a="jdVoltar" aria-label="Voltar">${ic('chevl')}</button><div style="min-width:0;flex:1"><h1>Jardim</h1><div class="mesano">Cresce com os seus hábitos</div></div><div class="topo-acoes"><button class="jd-loja" data-a="loja">${ic('cart')}<span>Loja</span></button>${chipMoedas()}</div></div>
   <div class="jd-ws ${ed ? 'ed' : ''}"><div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
     <div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
@@ -17802,10 +17853,11 @@ Object.assign(ACOES, {
   jdCorSel: () => { if (!JD3) return; const k = JD3.api.selK && JD3.api.selK(); if (!k || !k.startsWith('ani:')) return; const n = nCoresAni(aniId(k)); if (n < 2) return; const co = jdCores(); co[k] = ((co[k] || 0) + 1) % n; if (!co[k]) delete co[k];
     salvarConfig({ JardimCores: JSON.stringify(co) }, ''); JD3.chave = ''; vibrar(8); render(); },
   jdCopia: ({ v }) => { if (!JD3 || !JARDIM_ESP[v]) return; { const erro = jdPodePl(v, JD3.api.ilha()); if (erro) return toast(erro, true); } const c = jdCopias(), k = 'pl:' + v + ':' + (10000 + c.length); c.push(k); salvarConfig({ JardimCopias: JSON.stringify(c) }, ''); JD3.api.adicionar(k); JD3.chave = jdChave(); vibrar(10); som('gota'); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
-  jdMaisIlha: () => { const tem = AMBIENTES.filter(a => ambTem(a.id)), preco = E.dono ? 0 : JD_ILHA_P;
-    abrirVeu(`<div class="cabp"><h2>Repetir ambiente</h2></div><div class="jd-ambs jd-rep">${tem.map(a => `<button data-a="jdRepetir" data-v="${a.id}">${img3d('amb:' + a.id)}<b>${esc(a.n)}</b><small>${preco ? MOEDA + ' ' + preco : 'Grátis'}</small></button>`).join('')}</div>`, 'medio'); },
-  jdRepetir: ({ v }) => { const ex = jdExtras(); let n = 2; while (ex.includes(v + '#' + n)) n++; const id = v + '#' + n;
-    if (!E.dono && !lojaComprar('ilha:' + id, JD_ILHA_P)) return; ex.push(id); salvarConfig({ JardimIlhasExtra: JSON.stringify(ex) }, ''); fecharVeu(); E.jdIlha = jdIlhas().indexOf(id); if (JD3) JD3.chave = ''; toast(jdIlhaNome(id) + ' no seu jardim'); render(); scrollTo({ top: 0, behavior: 'smooth' }); },
+  jdVender: () => { const il = jdIlhas(), cur = JD3 ? JD3.api.ilha() : (E.jdIlha || 0), id = il[cur]; if (!id || il.length < 2) return toast('Você precisa de pelo menos uma ilha');
+    const v = jdValorIlha(id); if (E.jdVenda !== id) { E.jdVenda = id; vibrar(8); const b = document.querySelector('[data-a="jdVender"]'); if (b) b.innerHTML = `${ic('coin')} Toque de novo para vender por ${v.total}`; return; } E.jdVenda = '';
+    const d = lojaDados(), mapa = jdMapa(), deco = jdDeco(), cp = jdCopias().filter(k => !v.copias.includes(k)); d.t = d.t.filter(k => !v.itens.includes(k)); d.g = num(d.g) - v.total; delete mapa[id]; delete deco[id];
+    const l = il.filter(k => k !== id); salvarConfig({ JardimIlhas: JSON.stringify(l), JardimMapa: JSON.stringify(mapa), JardimDeco: JSON.stringify(deco), JardimCopias: JSON.stringify(cp), Loja: JSON.stringify(d) }, '');
+    E.jdIlha = Math.max(0, cur - 1); E.jdEdit = false; if (JD3) JD3.chave = ''; som('festa'); toast(`${jdIlhaNome(id)} vendida: +${v.total} moedas`); render(); },
   jardimAbre: () => { E.jdEdit = false; ACOES.ir({ v: 'jardim' }); },
   jdVoltar: () => { E.jdEdit = false; if (E.telaAnt && E.telaAnt !== 'jardim' && history.state && history.state.tela === 'jardim') history.back(); else ACOES.ir({ v: E.telaAnt && E.telaAnt !== 'jardim' ? E.telaAnt : 'inicio' }); },
 });

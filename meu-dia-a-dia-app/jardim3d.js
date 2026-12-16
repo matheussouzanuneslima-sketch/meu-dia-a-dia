@@ -777,7 +777,8 @@ const BIOMAS = {
       c.tenta(P.pedra(c.rnd, 1.4), 2.55, 2.2, .3); c.tenta(P.pedra(c.rnd, .9), 2.25, 2.5, .2); } },
   praia: { topo: 0xf2dcae, terra: 0xe2c08a, faixa: 0xc99a5c, tufo: 0x9cc46a, mar: 1, flores: [0xf06a5a, 0xf6d44a, 0xf5a9c3],
     deco(c) { c.tenta(P.coqueiro(c.rnd, 1.1), -2.3, -2.2, .4); c.tenta(P.coqueiro(c.rnd, .9), -2.5, -.6, .35); c.tenta(P.coqueiro(c.rnd, 1), 2.2, -2.4, .4); c.tenta(P.guardasol(), 1.6, 2.0, .45);
-      for (let i = 0; i < 6; i++) c.tenta(i % 2 ? P.estrela(c.rnd) : P.concha(c.rnd), (c.rnd() - .5) * 5, (c.rnd() - .5) * 5, .1); c.tenta(P.pedra(c.rnd, 1.2, false), 2.5, 2.4, .3); c.tenta(P.arbusto(c.rnd, PAL.menta), -1.5, -2.6, .25); } },
+      for (let i = 0; i < 6; i++) c.tenta(i % 2 ? P.estrela(c.rnd) : P.concha(c.rnd), (c.rnd() - .5) * 5, (c.rnd() - .5) * 5, .1); c.tenta(P.pedra(c.rnd, 1.2, false), 2.5, 2.4, .3); c.tenta(P.arbusto(c.rnd, PAL.menta), -1.5, -2.6, .25);
+      [[2.5, -1.3, 0xf97366, 0], [2.45, -.35, 0xfbbf24, 1], [-2.45, 1.6, 0xf472b6, 0]].forEach(([x, z, cor, b]) => { const o = b ? P.coralBola(c.rnd, cor) : P.coral(c.rnd, cor); o.scale.setScalar(b ? 1.5 : 2); c.tenta(o, x, z, .25); }); } }, // v211: a Ilha de coral virou parte da Praia
   deserto: { topo: 0xe9c088, borda: 'rochaD', terra: 0xd9825a, faixa: 0xb8603a, banda: 0xe8a06a, tufo: 0xc9b26a, flores: [0xf472b6, 0xf6d44a, 0xf2865a], rola: 1,
     deco(c) { { const m1 = P.mesa(c.rnd); m1.scale.setScalar(1.8); c.tenta(m1, -2.1, -2.1, .55); const m2 = P.mesa(c.rnd); m2.scale.setScalar(1.4); c.tenta(m2, 2.2, -2.3, .5); } const cs = ['Cacto', 'Cacto-bola', 'Babosa', 'Cacto']; [[-2.5, -.6], [-2.4, .8], [1.6, -2.6], [2.5, 2.3]].forEach(([x, z], i) => { const p = planta(cs[i], 5, c.rnd); p.scale.setScalar(2.2); c.tenta(sombra(G(p, ao(.3))), x, z, .3); });
       c.tenta(P.pedra(c.rnd, 1.2, false, [0xd99a6a, 0xc9895a]), -1.2, -2.6, .3); c.tenta(P.pedra(c.rnd, .8, false, [0xd99a6a, 0xc9895a]), 2.4, 1.4, .2); } },
@@ -816,6 +817,15 @@ const ANI_LUGAR = { coelho: [-1.2, .8], gato: [-.9, -1.55], cachorro: [-.6, 1.6]
 // tamanho que cada coisa ocupa no chão
 const RAIO = { pergola: .85, lago: .9, moinho: .55, fogueira: .45, balanco: .5, fonte: .42, pedras: .42, banco: .35, passarinho: .2, catavento: .15, cogumelos: .22, lanterna: .2, espantalho: .25, colmeia: .22, poste: .14, cerca: .45, luzes: .2 };
 const ARV = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro|Mangue|Algodão-doce/;
+// v211 · enfeites das datas especiais (antes eram ambientes)
+Object.assign(P, {
+  arvoreNatal: rnd => P.pinheiroNatal(rnd, 1.2), casaDoce: () => esc(P.casaGengibre(), 1.6), bonecoNeve: () => P.boneco(),
+  presentes: rnd => G(...[[0, 0], [.16, .1], [-.1, .15]].map(([x, z], i) => em(esc(P.presente(rnd), 1.9 - i * .3), x, 0, z))),
+  aboboras: rnd => G(...[[0, 0, 1.9], [.2, .12, 1.4], [-.16, .16, 1.2]].map(([x, z, k]) => em(esc(P.aboboraLuz(rnd), k), x, 0, z))),
+  caldeiraoB: () => esc(P.caldeirao(), 1.5), lapides: rnd => G(...[[0, 0], [.26, .05], [-.24, .08]].map(([x, z]) => em(esc(P.lapide(rnd), 1.6), x, 0, z))),
+  ovosPascoa: rnd => G(...[[0, 0], [.14, .1], [-.12, .12], [.04, -.14]].map(([x, z]) => { const o = P.ovo(rnd); o.scale.setScalar(2.2 + rnd() * .6); return em(o, x, 0, z); })),
+  cestaPascoa: rnd => esc(P.cesta(rnd), 1.9) });
+Object.assign(RAIO, { arvoreNatal: .45, casaDoce: .5, bonecoNeve: .3, presentes: .25, aboboras: .25, caldeiraoB: .25, lapides: .3, ovosPascoa: .22, cestaPascoa: .2 });
 const DECO_R = {};
 function raioDe(k) { const [t, id] = k.split(':'); if (k === 'atual') return .6; if (t === 'deco') return Math.min(.5, DECO_R[k] || .3); if (t === 'jd') return RAIO[id] || .3; if (t === 'pl') return ARV.test(id) ? .42 : .22; if (t === 'ani') return id === 'peixes' ? .75 : .2; return .3; }
 function fazerCoisa(e, rnd, B, op, mundo, toques) { const [t, id] = e.k.split(':'), pula = g => { g.userData.toque = () => toques.push({ t: 0, alvo: g, tipo: 'pula' }); return g; };
@@ -1006,7 +1016,7 @@ function montarMundo(op) {
       if (!ps.length) return null; const o = ps[Math.floor(r() * ps.length)], lg = o.userData.nome === 'lago' || o.userData.k === 'jd:lago'; return [o.position.x, o.position.z, lg ? .95 : .24]; } };
   coisas.traverse(x => { if (x.userData.casa) x.userData.mundo = vidaM; });
   if (op.bioma === 'doces') { const fs = []; mundo.traverse(o => { if (o.userData.folhas) fs.push(o); }); fs.forEach(o => o.parent.remove(o)); } // algodão-doce não tem folha
-  return { mundo, coisas, B, mar, toques, plv, editaveis, livre, ocupa, vidaM };
+  return { mundo, coisas, B, mar, toques, plv, editaveis, livre, ocupa, vidaM, deco: op.deco || {} };
 }
 // partículas que caem (pétalas, folhas, neve) ou sobem (brilhos)
 function particulas(tipo, n, tam) { const cor = { petala: 0xf9c0d3, folha: 0xe8803a, neve: 0xffffff, brilho: 0xd9f99d, brasa: 0xff8a3a }[tipo], sobe = tipo === 'brilho' || tipo === 'brasa';
@@ -1359,7 +1369,10 @@ const MEDIOS = { campo: ['toco', 'floresMix', 'floresMix', 'tronco', 'floresMix'
   natal: ['treno', 'monteNeve', 'monteNeve', 'monteNeve'], pascoa: ['floresMix', 'floresMix', 'toco', 'floresMix'], zen: ['floresMix', 'floresMix'], bruxas: ['toco', 'tronco', 'toco'] };
 function medios(M, bioma, tam, rnd) { const l = MEDIOS[bioma]; if (!l) return; let n = 0;
   for (let i = 0; i < 160 && n < l.length; i++) { const a = rnd() * 6.28, r = tam / 2 - .75 - rnd() * .7, x = Math.max(-tam / 2 + .6, Math.min(tam / 2 - .6, Math.cos(a) * r * 1.2)), z = Math.max(-tam / 2 + .6, Math.min(tam / 2 - .6, Math.sin(a) * r * 1.2)), rr = l[n] === 'gelo' ? .55 : .34;
-    if (!M.livre(x, z, rr)) continue; const [k, arg] = l[n].split(':'); const o = k === 'floresMix' ? MEDIO.floresMix(rnd, M.B.flores || [0xffffff]) : MEDIO[k](rnd, !!arg); o.scale.multiplyScalar(k === 'gelo' || k === 'toalha' ? 1.7 : 2.3); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28; M.ocupa(x, z, rr); M.mundo.add(sombra(o)); n++; } }
+    if (!M.livre(x, z, rr)) continue; const [k, arg] = l[n].split(':'); const o = k === 'floresMix' ? MEDIO.floresMix(rnd, M.B.flores || [0xffffff]) : MEDIO[k](rnd, !!arg); o.scale.multiplyScalar(k === 'gelo' || k === 'toalha' ? 1.7 : 2.3); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28; M.ocupa(x, z, rr); n++;
+    // v211 · tocos, troncos, castelos e afins também podem ser mexidos e guardados
+    const kk = 'deco:m' + n, ov = (M.deco || {})[kk], e = { k: kk, x: +x.toFixed(2), z: +z.toFixed(2), r: Math.round(o.rotation.y * 180 / Math.PI) }; DECO_R[kk] = Math.min(.4, rr); Object.assign(o.userData, { k: kk, e, deco: 1, d0: Object.assign({}, e) });
+    if (ov && !Array.isArray(ov)) continue; if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.set(e.x, 0, e.z); o.rotation.y = e.r * Math.PI / 180; } M.coisas.add(sombra(o)); } }
 const PETALA = { 'Cerejeira': 0xf9c0d3, 'Ipê-amarelo': 0xf9e07a, 'Ipê-roxo': 0xd9a8e8, 'Bordo-japonês': 0xd8583a };
 function vida(M, bioma, tam, semente) { const rnd = rng(semente || 3), B = M.B;
   medios(M, bioma, tam, rnd); miudos(M, bioma, tam, rnd);
@@ -1640,7 +1653,7 @@ function criarMundo(canvas, op = {}) {
   const raiz = G(), arq = G(); raiz.add(arq); cena.add(raiz);
   const L = luzes(cena, 7.5); ambiente(r, cena, false);
   const chao = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .2 })); chao.rotation.x = -Math.PI / 2; chao.position.y = -1.05; chao.receiveShadow = true; cena.add(chao);
-  let ZM = 1; function enquadra() { const a = W() / H(), v = Math.max(tam * .55, tam * .69 / a) / ZM; cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix(); r.setSize(W(), H(), false); }
+  let ZM = 1, PX = 0, PY = 0; const camZ = () => { const a = W() / H(), v = Math.max(tam * .55, tam * .69 / a) / ZM; if (ZM <= 1.05) PX = PY = 0; cam.left = -v * a + PX; cam.right = v * a + PX; cam.top = v + PY; cam.bottom = -v + PY; cam.updateProjectionMatrix(); }; function enquadra() { camZ(); r.setSize(W(), H(), false); }
   cam.position.set(10, 8.4, 10); cam.lookAt(0, .05, 0); enquadra();
   const ilhas = op.ilhas || [{ bioma: 'campo', mapa: [] }], I = [];
   let cur = Math.max(0, Math.min(ilhas.length - 1, op.atual || 0)), noite = !!op.noite;
@@ -1667,9 +1680,9 @@ function criarMundo(canvas, op = {}) {
   function setNoite(n) { noite = n; I.forEach(x => { if (x) { x.M.mundo.userData.noite = n; aplicaNoite(x.M.mundo, L, n, x.M.B.magica); } }); aplicaNoite(new THREE.Group(), L, n, false); chao.material.opacity = n ? .32 : .2; r.toneMappingExposure = n ? 1.25 : 1.05; }
   setNoite(noite);
   const foco = posIlha(cur).clone(); arq.position.copy(foco).negate();
-  function irIlha(i) { if (i < 0 || i >= ilhas.length || i === cur) return; selecionar(null); cur = i; constroi(i); visiveis(); setTimeout(() => { constroi(i + 1); constroi(i - 1); visiveis(); setNoite(noite); }, 900); if (op.onIlha) op.onIlha(i); }
+  function irIlha(i) { if (i < 0 || i >= ilhas.length || i === cur) return; selecionar(null); cur = i; constroi(i); ang = alvo = bAng = ANG0 + (I[i] ? I[i].M.mundo.rotation.y : 0); PX = PY = 0; camZ(); visiveis(); setTimeout(() => { constroi(i + 1); constroi(i - 1); visiveis(); setNoite(noite); }, 900); if (op.onIlha) op.onIlha(i); }
   // ----- gestos: arrastar gira; tocar faz o bicho reagir; no modo editar, arrastar move a coisa escolhida -----
-  let pan = 0, panT = 0, y0 = 0, dOff = null, ang = op.angulo ?? -.15, alvo = ang, bAng = ang, arr = false, x0 = 0, mov = 0, ultimo = performance.now(), editando = false, sel = null, arrastando = false; raiz.rotation.y = ang;
+  let pan = 0, panT = 0, y0 = 0, dOff = null, ang = op.angulo ?? -.15, alvo = ang, bAng = ang, arr = false, ANG0 = ang, x0 = 0, mov = 0, ultimo = performance.now(), editando = false, sel = null, arrastando = false; raiz.rotation.y = ang;
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.02), pp = new THREE.Vector3();
   const anel = new THREE.Mesh(new THREE.TorusGeometry(1, .03, 8, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, depthTest: false })); anel.rotation.x = Math.PI / 2; anel.renderOrder = 9; anel.visible = false;
   const raioPt = e => { const b = canvas.getBoundingClientRect(); pt.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(pt, cam); };
@@ -1684,9 +1697,10 @@ function criarMundo(canvas, op = {}) {
   const salvaDeco = () => { const il = ilhas[cur]; if (!I[cur]) return; const d = Object.assign({}, il.deco || {}); I[cur].M.coisas.children.forEach(o => { if (!o.userData.deco) return; const e = o.userData.e, a = o.userData.d0; if (e.x !== a.x || e.z !== a.z || (e.r || 0) !== (a.r || 0)) d[o.userData.k] = [e.x, e.z, e.r || 0]; else delete d[o.userData.k]; }); il.deco = d; if (op.onDeco) op.onDeco(cur, d); };
   const salvar = () => { if (sel && sel.userData.deco) return salvaDeco(); if (op.onMapa) op.onMapa(cur, ilhas[cur].mapa); };
   const down = e => { arr = true; x0 = e.clientX; y0 = e.clientY; mov = 0; pan = 0; panT = performance.now(); dOff = null; ultimo = performance.now(); arrastando = false; if (editando) { const o = editavelEm(e); if (o && o !== sel && !pertoSel(e)) selecionar(o); if ((o && o === sel) || pertoSel(e)) { arrastando = true; if (e.cancelable) e.preventDefault(); } } };
-  const move = e => { if (!arr) return; mov += Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0); y0 = e.clientY; ultimo = performance.now();
+  const move = e => { if (!arr) return; const dX = e.clientX - x0, dY = e.clientY - y0; mov += Math.abs(dX) + Math.abs(dY); y0 = e.clientY; ultimo = performance.now();
     if (arrastando && sel) { raioPt(e); if (ray.ray.intersectPlane(plano, pp)) { const l = I[cur].M.coisas.worldToLocal(pp.clone()); if (!dOff) dOff = { x: sel.position.x - l.x, z: sel.position.z - l.z }; l.x += dOff.x; l.z += dOff.z; const lim = tam / 2 - .3, x = Math.max(-lim, Math.min(lim, l.x)), z = Math.max(-lim, Math.min(lim, l.z)); const ed = sel.userData.e; ed.x = +x.toFixed(2); ed.z = +z.toFixed(2); if (sel.userData.mover) sel.userData.mover(x, z); else { sel.position.x = x; sel.position.z = z; } } e.preventDefault && e.preventDefault(); }
-    else { alvo += (e.clientX - x0) * .011; bAng = alvo; } // arrastar para os lados gira a ilha (trocar de ilha fica nas setas)
+    else if (ZM > 1.05) { const k = 2 * Math.max(tam * .55, tam * .69 / (W() / H())) / ZM / H(); PX = Math.max(-tam * .6, Math.min(tam * .6, PX - dX * k)); PY = Math.max(-tam * .5, Math.min(tam * .5, PY + dY * k)); camZ(); e.preventDefault && e.preventDefault(); } // com zoom, arrastar anda pela ilha
+    else { alvo += dX * .011; bAng = alvo; } // sem zoom, arrastar para os lados gira a ilha
     x0 = e.clientX; };
   const up = e => { if (!arr) return; arr = false; if (arrastando) { arrastando = false; if (mov > 8) salvar(); return; }
     if (pan) { const rap = Math.abs(pan) / Math.max(.05, (performance.now() - panT) / 1000), dir = Math.sign(pan), p = pan; pan = 0; if ((Math.abs(p) > .2 || (rap > .9 && Math.abs(p) > .06)) && ilhas[cur + dir]) irIlha(cur + dir); return; }
@@ -1705,7 +1719,7 @@ function criarMundo(canvas, op = {}) {
     if (++nq % 15 === 1) { const rc = canvas.getBoundingClientRect(); visto = rc.bottom > 0 && rc.top < innerHeight; } if (!visto) { tAnt = t; return; } if (FRACO && nq % 2 && !arr) return; // fora da tela não desenha; em celular simples, 30 quadros por segundo
     const s = (t - t0) / 1000, dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
     if (!arr && !editando && t - ultimo > 2500) alvo += (bAng + Math.sin(s * .25) * .12 - alvo) * dt * .3;
-    ang += (alvo - ang) * .12; raiz.rotation.y = ang;
+    ang += (alvo - ang) * .12; if (I[cur]) I[cur].M.mundo.rotation.y = ang - ANG0; // gira só a ilha da frente
     if (pal) { const gx = Math.round(ang / 6.283 * (pal.clientWidth || 360)); if (gx !== gx0) { gx0 = gx; pal.style.setProperty('--gx', gx + 'px'); } } // o céu do fundo gira junto
     arcoProx -= dt; if (arcoT < 0 && arcoProx < 0 && !noite && !editando && !B().neve) arcoT = 0; if (arcoProx < 0 && arcoT < 0) arcoProx = 20;
     if (arcoT >= 0) { arcoT += dt; arco.visible = true; arco.material.opacity = Math.min(1, arcoT / 2, Math.max(0, (10 - arcoT) / 2)) * .42; if (arcoT > 10) { arcoT = -1; arco.visible = false; arcoProx = 70 + Math.random() * 60; } }
