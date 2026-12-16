@@ -1022,6 +1022,9 @@
   .bt-esc { background: var(--pessego-tx); color: var(--pessego); } .bt-cl { background: var(--pessego2); color: var(--pessego-tx); }
   .av-d { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; flex: none; }
   .dt-ano { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+  .dt-meses { align-items: start; } .dt-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 8px 8px; }
+  .dt-cab b { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--sub); }
+  .dt-cab span { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: var(--sub); background: color-mix(in srgb, var(--tx) 7%, transparent); }
   .dt-ano button { display: flex; flex-direction: column; align-items: center; gap: 3px; }
   .dt-ano span { height: 50px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
   .dt-ano i { display: block; width: 12px; border-radius: 4px; background: var(--laranja); }
@@ -5505,7 +5508,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '206', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '207', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -9101,16 +9104,16 @@ function marcaFotoLugar(sl) { const i = Math.round(sl.scrollLeft / Math.max(1, s
   [...g.children].forEach((b, k) => b.classList.toggle('on', k === Math.min(i, 3))); }
 /** Abrir um lugar: a foto do cartão cresce até virar a foto grande da ficha. */
 function abrirLugarExpandindo(id, el) {
-  const ft = el && (el.querySelector('.ft') || (el.classList.contains('lg-foto') ? el : null));
+  const ft = el && (el.querySelector('.ft') || el);
   if (!ft || semMovimento()) return abrirFichaLugar(id);
-  const r1 = ft.getBoundingClientRect(), bg = ft.style.background; abrirFichaLugar(id);
-  const pn = $('veu').querySelector('.painel'), hero = pn && pn.querySelector('.lg-hero'); if (!hero) return;
-  pn.classList.remove('sobe'); pn.classList.add('expande'); const r2 = hero.getBoundingClientRect();
-  const cl = document.createElement('div'); cl.className = 'lg-voa'; cl.style.cssText = `left:${r1.left}px;top:${r1.top}px;width:${r1.width}px;height:${r1.height}px;background:${bg};border-radius:${getComputedStyle(ft).borderRadius}`;
-  document.body.appendChild(cl); hero.style.visibility = 'hidden';
-  const a = cl.animate([{ left: r1.left + 'px', top: r1.top + 'px', width: r1.width + 'px', height: r1.height + 'px', borderRadius: getComputedStyle(ft).borderRadius },
-    { left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderRadius: '0 0 28px 28px' }], { duration: 480, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'forwards' });
-  a.onfinish = () => { hero.style.visibility = ''; cl.remove(); };
+  const r1 = ft.getBoundingClientRect(); abrirFichaLugar(id);
+  const pn = $('veu').querySelector('.painel'); if (!pn) return;
+  // a ficha nasce do cartão tocado: cresce dali até o lugar dela, e a foto entra com um zoom suave
+  pn.classList.remove('sobe', 'expande'); const r2 = pn.getBoundingClientRect(), cx = r1.left + r1.width / 2 - r2.left, cy = r1.top + r1.height / 2 - r2.top;
+  pn.style.transformOrigin = `${cx}px ${Math.max(0, Math.min(r2.height, cy))}px`;
+  const k = Math.max(.25, Math.min(.7, r1.width / r2.width));
+  pn.animate([{ transform: `scale(${k})`, opacity: 0, borderRadius: '40px' }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' }).onfinish = () => { pn.style.transformOrigin = ''; };
+  const hero = pn.querySelector('.lg-hero'); if (hero) hero.animate([{ transform: 'scale(1.06)', filter: 'brightness(1.1) saturate(1.1)' }, { transform: 'scale(1)', filter: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
 function resultadosLugares() {
   const q = semAcento(E.qLug || ''), cat = E.catLug || 'Todos';
@@ -10353,7 +10356,7 @@ function telaDatas() {
   <div class="faixa"><div><b>${todas.filter(o => o.p.slice(0, 7) === hoje.slice(0, 7)).length}</b><small>Este mês</small></div><div><b>${todas.filter(o => o.x.Tipo === 'Aniversário').length}</b><small>Aniversários</small></div>
     <div><b>${todas.filter(o => o.x.Tipo === 'Comemorativa' || o.x.Tipo === 'Casamento').length}</b><small>Outras datas</small></div><div><b class="pos">${brlCurto(presentes)}</b><small>Presentes em ${ano}</small></div></div>
   <div class="chips">${['Todas', 'Aniversário', 'Casamento', 'Comemorativa', 'Outro'].map(t => `<button class="chip ${f === t ? 'on' : ''}" data-a="fDatas" data-v="${t}">${t === 'Todas' ? t : t === 'Outro' ? 'Outras' : t + 's'}</button>`).join('')}</div>
-  <div class="grid g2">${Object.keys(porMes).map(m => `<div class="card" id="dmes-${+m.slice(5)}"><div class="sec">${nomeMes(m)} <span style="text-transform:none;letter-spacing:0">${plural(porMes[m].length, 'data', 'datas')}</span></div>
+  <div class="grid g2 dt-meses">${Object.keys(porMes).map(m => `<div class="card" id="dmes-${+m.slice(5)}"><div class="dt-cab"><b>${nomeMes(m)}</b><span aria-label="${plural(porMes[m].length, 'data', 'datas')}">${porMes[m].length}</span></div>
     ${porMes[m].map(({ x, p }) => { const n = difDias(hoje, p), idade = textoIdade(x, p), [, icT, corT] = tipoData(x.Tipo);
       const meta = x.MetaID && T('Desejos').find(d => d.ID === x.MetaID);
       return `<div class="row" data-a="editarData" data-id="${esc(x.ID)}">${x.Tipo === 'Aniversário' || x.Tipo === 'Casamento' ? `<span class="av-d" style="background:${corNome(x.Nome)}">${esc(iniciais(x.Nome))}</span>` : tile(icT, corT)}
