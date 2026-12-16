@@ -994,16 +994,16 @@ function montarMundo(op) {
     const v = vagas.find(([x, z]) => livre(x, z, r)); if (!v) return; ocupa(v[0], v[1], r); const p = planta(nome, 5, rng(nome.length * 7 + vagas.indexOf(v))); p.scale.setScalar(arv ? .9 : 1.15); const g = G(p, ao(r)); g.userData.toque = () => toques.push({ t: 0, alvo: g, tipo: 'pula' }); g.userData.nome = nome; poe(arv ? vento(g, .02) : g, v[0], v[1]); });
   }
   // v207 · enfeites do ambiente também podem ser mexidos: cada tentativa ganha um nome fixo (deco:n)
-  let nDeco = 0; const decos = [], tentaD = (o, x, z, r, ry) => { const k = 'deco:' + (nDeco++), res = tenta(o, x, z, r, ry); if (res) decos.push([res, k, r]); return res; }; ctx.tenta = tentaD;
+  let nDeco = 0; const tiposFalta = {}, decos = [], tentaD = (o, x, z, r, ry) => { const k = 'deco:' + (nDeco++), res = tenta(o, x, z, r, ry); if (res) decos.push([res, k, r]); return res; }; ctx.tenta = tentaD;
   B.deco(ctx);
   if (B.borda) for (let i = 0; i < 26; i++) { const a = rnd() * 6.28, t = (rnd() - .5) * (tam - .5), lado = i % 4, e = tam / 2 - .3 - rnd() * .25, x = lado < 2 ? (lado ? -e : e) : t, z = lado < 2 ? t : (lado === 2 ? -e : e);
     if (lado === 0 && z > -1 && z < 3 && B.mar) continue; const k = B.borda, r = .16 + rnd() * .1;
     const o = typeof k === 'function' ? k(r, i, rnd) : k === 'moita' ? sombra(G(moita(r, [0x5fae45, 0x4f9e3c, 0x72bd52][i % 3], rnd), ao(r * 1.6))) : k === 'moitaL' ? sombra(G(moita(r, [0xe8803a, 0xd8683a, 0xf2a04a][i % 3], rnd), ao(r * 1.6))) : k === 'moitaE' ? sombra(G(moita(r, [0x3f8a4a, 0x356f3f, 0x4f9a58][i % 3], rnd), ao(r * 1.6))) : k === 'moitaR' ? sombra(G(moita(r, [0x4b3a6b, 0x3a4a2f, 0x5b4a7a][i % 3], rnd), ao(r * 1.6))) : k === 'moitaP' ? sombra(G(moita(r, [0x7cc860, 0xf5b5cf, 0x8fd46a, 0xc4b5fd][i % 4], rnd), ao(r * 1.6))) : k === 'rochaN' ? P.pedra(rnd, 1.3, false, [0xe9eef4, 0xdfe6ee]) : P.pedra(rnd, 1.2, false, [0xd99a6a, 0xc9895a, 0xe3a878]);
-    tentaD(o, x, z, r); }
+    o.userData.tipo = o.userData.tipo || (typeof k === 'string' && /^rocha/.test(k) ? 'pedra' : 'moita'); tentaD(o, x, z, r); }
   ctx.tenta = tenta;
   decos.forEach(([o, k, r]) => { if (!o.parent || o.userData.k || o.userData.casa || ANIMAIS[o.userData.nome]) return; const ov = (op.deco || {})[k]; DECO_R[k] = r;
     const e = { k, x: +o.position.x.toFixed(2), z: +o.position.z.toFixed(2), r: Math.round(o.rotation.y * 180 / Math.PI) }; Object.assign(o.userData, { k, e, deco: 1, d0: Object.assign({}, e) });
-    if (ov && !Array.isArray(ov)) { coisas.remove(o); return; } if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.x = e.x; o.position.z = e.z; o.rotation.y = e.r * Math.PI / 180; ocupa(e.x, e.z, r); } });
+    if (ov && !Array.isArray(ov)) { if (!ov.t && o.userData.tipo) tiposFalta[k] = o.userData.tipo; coisas.remove(o); return; } if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.x = e.x; o.position.z = e.z; o.rotation.y = e.r * Math.PI / 180; ocupa(e.x, e.z, r); } });
   if (!op.mapa && !(op.colecao || []).length && B.flores) { ctx.tenta(P.canteiro(rnd, 1.1, .45, B.flores), -1.4, 1.6, .6); }
   for (let i = 0; i < (B.neve || B.rola || B.mar || B.semGrama ? 110 : 60); i++) { const x = (rnd() - .5) * (tam - .4), z = (rnd() - .5) * (tam - .4); if (!livre(x, z, .08)) continue; poe(rnd() < .25 && !B.neve && !B.rola && !B.mar && !B.semGrama ? P.florzinha(rnd, B.flores[i % B.flores.length]) : P.tufo(rnd, B.tufo), x, z); }
   { const gv = gramaViva(B, tam, livre, rng(91), RB); if (gv) mundo.add(gv); mundo.add(pedrinhas(B, tam, livre, rng(57), RB)); }
@@ -1016,7 +1016,7 @@ function montarMundo(op) {
       if (!ps.length) return null; const o = ps[Math.floor(r() * ps.length)], lg = o.userData.nome === 'lago' || o.userData.k === 'jd:lago'; return [o.position.x, o.position.z, lg ? .95 : .24]; } };
   coisas.traverse(x => { if (x.userData.casa) x.userData.mundo = vidaM; });
   if (op.bioma === 'doces') { const fs = []; mundo.traverse(o => { if (o.userData.folhas) fs.push(o); }); fs.forEach(o => o.parent.remove(o)); } // algodão-doce não tem folha
-  return { mundo, coisas, B, mar, toques, plv, editaveis, livre, ocupa, vidaM, deco: op.deco || {} };
+  return { mundo, coisas, B, mar, toques, plv, editaveis, livre, ocupa, vidaM, deco: op.deco || {}, tiposFalta };
 }
 // partículas que caem (pétalas, folhas, neve) ou sobem (brilhos)
 function particulas(tipo, n, tam) { const cor = { petala: 0xf9c0d3, folha: 0xe8803a, neve: 0xffffff, brilho: 0xd9f99d, brasa: 0xff8a3a }[tipo], sobe = tipo === 'brilho' || tipo === 'brasa';
@@ -1158,7 +1158,9 @@ function miniatura(chave, w = 200, h = 160) {
     if (!/borboletas|abelhas|passaros|peixes|coruja|vagalumes/.test(id)) { o.scale.setScalar(id === 'flamingo' ? 2.7 : 4); o.rotation.y = .6; o.position.set(0, 0, 0); if (id === 'galinha') o.children.forEach((c, i) => { if (i) c.position.set(.25 + i * .12, 0, .2 - i * .05); else c.position.set(-.15, 0, 0); }); }
     if (id === 'coruja') { o.scale.setScalar(1.9); o.position.set(0, 0, 0); } zoom = .95; alvoY = .4; }
   else { cena.add(base(false)); o = id === 'pedras' ? G(...[[-.25, 0, 1.4], [.18, -.12, 1], [.05, .28, .8], [.38, .22, .9]].map(([x, z, s]) => em(P.pedra(rnd, s), x, 0, z))) : id === 'cerca' ? em(P.cerca(5), -.34, 0, 0) : id === 'luzes' ? P.varal(new THREE.Vector3(-.75, .88, 0), new THREE.Vector3(.75, .88, 0)) : id === 'lago' ? P.lago(rnd) : P[id] ? P[id](rnd) : G();
-    if (o.userData.tick) o.userData.tick(.8, 0); const esc = { cogumelos: 2.2, catavento: 1.5, cerca: 1.5, banco: 1.5, poste: 1.2, passarinho: 1.15, pedras: 1.4, lanterna: 2, fogueira: 1.7, espantalho: 1.4, colmeia: 2, fonte: 1.6, balanco: 1.3, lago: .8, pergola: .85, moinho: 1, qarvore: 1.6, qpinheiro: 1.6, qilha: 1.2 }[id] || 1; o.scale.multiplyScalar(esc); o.position.y += .02; cena.add(o); }
+    if (o.userData.tick) o.userData.tick(.8, 0); const esc = { cogumelos: 2.2, catavento: 1.5, cerca: 1.5, banco: 1.5, poste: 1.2, passarinho: 1.15, pedras: 1.4, lanterna: 2, fogueira: 1.7, espantalho: 1.4, colmeia: 2, fonte: 1.6, balanco: 1.3, lago: .8, pergola: .85, moinho: 1, qarvore: 1.6, qpinheiro: 1.6, qilha: 1.2 }[id] || 1; o.scale.multiplyScalar(esc);
+    if (/^e[A-Z]/.test(id)) { const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x * .75, sz.y, sz.z * .75); if (m > 1.35) o.scale.multiplyScalar(1.35 / m); else if (m < .8) o.scale.multiplyScalar(.9 / m); }
+    o.position.y += .02; cena.add(o); }
   const r = rendMini(w, h); if (!cena.environment) { ambiente(r, cena, false); envInt(cena, .45); } const cam = new THREE.OrthographicCamera(-zoom * w / h, zoom * w / h, zoom, -zoom, .1, 60); cam.position.set(6, 5, 6); cam.position.y += alvoY; cam.lookAt(0, alvoY, 0); r.render(cena, cam); const url = r.domElement.toDataURL('image/png');
   cena.traverse(x => { if (x.geometry) x.geometry.dispose(); }); return url; }
 /* ===== Quadradinhos: bichos em cubo que pulam pelo jardim e enfeites de blocos ===== */
@@ -1372,7 +1374,7 @@ function medios(M, bioma, tam, rnd) { const l = MEDIOS[bioma]; if (!l) return; l
     if (!M.livre(x, z, rr)) continue; const [k, arg] = l[n].split(':'); const o = k === 'floresMix' ? MEDIO.floresMix(rnd, M.B.flores || [0xffffff]) : MEDIO[k](rnd, !!arg); o.scale.multiplyScalar(k === 'gelo' || k === 'toalha' ? 1.7 : 2.3); o.position.set(x, 0, z); o.rotation.y = rnd() * 6.28; M.ocupa(x, z, rr); n++;
     // v211 · tocos, troncos, castelos e afins também podem ser mexidos e guardados
     const kk = 'deco:m' + n, ov = (M.deco || {})[kk], e = { k: kk, x: +x.toFixed(2), z: +z.toFixed(2), r: Math.round(o.rotation.y * 180 / Math.PI) }; DECO_R[kk] = Math.min(.4, rr); Object.assign(o.userData, { k: kk, e, deco: 1, d0: Object.assign({}, e) });
-    if (ov && !Array.isArray(ov)) continue; if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.set(e.x, 0, e.z); o.rotation.y = e.r * Math.PI / 180; } M.coisas.add(sombra(o)); } }
+    if (ov && !Array.isArray(ov)) { if (!ov.t && M.tiposFalta) M.tiposFalta[kk] = o.userData.tipo; continue; } if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.set(e.x, 0, e.z); o.rotation.y = e.r * Math.PI / 180; } M.coisas.add(sombra(o)); } }
 const PETALA = { 'Cerejeira': 0xf9c0d3, 'Ipê-amarelo': 0xf9e07a, 'Ipê-roxo': 0xd9a8e8, 'Bordo-japonês': 0xd8583a };
 function vida(M, bioma, tam, semente) { const rnd = rng(semente || 3), B = M.B;
   medios(M, bioma, tam, rnd); miudos(M, bioma, tam, rnd);
@@ -1429,7 +1431,8 @@ Object.assign(P, {
   cachoeira(rnd) { const g = G(), rc = [0x9d9aa8, 0x8c8998, 0xaeabb8];
     g.add(em(caixaRedonda(1.05, 1.05, .5, .12, mat(0x948f9e, { flatShading: true }), .05), 0, .5, -.05));
     [[-.42, .3, .12, .26], [.44, .25, .1, .28], [-.3, .9, .05, .28], [.3, .92, .04, .3], [0, 1.05, -.1, .32], [-.52, .7, 0, .22], [.55, .68, 0, .22]].forEach(([x, y, z, r], i) => { const b = bolha(r, rc[i % 3], rnd, .08, 2); b.position.set(x, y, z); g.add(b); if (y > .6) g.add(em(esfera(r * .85, i % 2 ? 0x5fae45 : 0x4f9e3c, 1.1, .32, 1.1, 10), x, y + r * .62, z)); });
-    const tex = texCai(), agua = new THREE.Mesh(new THREE.PlaneGeometry(.3, 1.02), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .92, depthWrite: false })); agua.position.set(0, .53, .205); agua.renderOrder = 2; g.add(agua);
+    const tex = texCai(), ag = new THREE.PlaneGeometry(.34, 1.06, 1, 12), ap = ag.attributes.position; for (let i = 0; i < ap.count; i++) { const y = ap.getY(i); ap.setZ(i, .03 * Math.max(0, -y)); } ag.computeVertexNormals(); // a queda se curva um pouco para frente embaixo
+    const agua = new THREE.Mesh(ag, new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .95, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); agua.position.set(0, .54, .245); agua.renderOrder = 3; g.add(agua);
     const forma = new THREE.Shape(); forma.absellipse(0, 0, .42, .26, 0, 6.29); const poco = new THREE.Mesh(new THREE.ShapeGeometry(forma, 24), new THREE.MeshStandardMaterial({ color: 0x8fd0e6, roughness: .08, transparent: true, opacity: .85 })); poco.rotation.x = -Math.PI / 2; poco.position.set(0, .03, .42); g.add(poco);
     for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; g.add(em(P.pedra(rnd, .55 + rnd() * .3, false, rc), Math.cos(a) * .46, 0, .42 + Math.sin(a) * .3)); }
     const esp = [0, 1, 2, 3, 4, 5].map(i => { const e = esfera(.04, new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .85 }), 1, .6, 1, 8); g.add(e); return e; });
@@ -1664,6 +1667,7 @@ function criarMundo(canvas, op = {}) {
     M.mundo.position.copy(posIlha(i)); arq.add(M.mundo); envInt(M.mundo, .45);
     const part = M.B.part ? particulas(M.B.part, M.B.part === 'neve' ? 70 : 34, tam - .6) : null; if (part) M.mundo.add(part);
     try { vida(M, il.bioma, tam, 31 + i * 5); } catch (e) { console.warn('vida', e); }
+    if (op.onDecoTipo && Object.keys(M.tiposFalta || {}).length) setTimeout(() => op.onDecoTipo(i, M.tiposFalta), 0); // enfeites guardados antes ganham o nome do tipo
     const ticks = []; M.mundo.traverse(o => { if (o.userData.tick) ticks.push(o); }); aplicaNoite(M.mundo, L, noite, M.B.magica);
     return (I[i] = { M, ticks }); }
   function visiveis() { I.forEach((x, i) => { if (x) x.M.mundo.visible = Math.abs(i - cur) <= 1; }); }
@@ -1744,7 +1748,7 @@ function criarMundo(canvas, op = {}) {
     editar(on) { editando = !!on; canvas.style.touchAction = editando ? 'none' : 'pan-y'; if (!on) { selecionar(null); reconstruir(cur); } },
     girarSel(g = 45) { if (!sel) return; const e = sel.userData.e; e.r = ((e.r || 0) + g) % 360; if (!sel.userData.k.startsWith('ani:') || sel.userData.k === 'ani:peixes') sel.rotation.y = e.r * Math.PI / 180; else sel.rotation.y += g * Math.PI / 180; salvar(); },
     guardarSel() { if (!sel) return null; const k = sel.userData.k, il = ilhas[cur];
-      if (sel.userData.deco) { const o = sel, f = fotoObj(o); selecionar(null); o.parent.remove(o); il.deco = Object.assign({}, il.deco || {}, { [k]: { g: 1, f } }); salvaDeco(); return k; } il.mapa.splice(il.mapa.indexOf(sel.userData.e), 1); const o = sel; selecionar(null); o.parent.remove(o); salvar(); return k; },
+      if (sel.userData.deco) { const o = sel, f = fotoObj(o), t = o.userData.tipo || ''; selecionar(null); o.parent.remove(o); il.deco = Object.assign({}, il.deco || {}, { [k]: { g: 1, f, t } }); salvaDeco(); return k; } il.mapa.splice(il.mapa.indexOf(sel.userData.e), 1); const o = sel; selecionar(null); o.parent.remove(o); salvar(); return k; },
     adicionar(k, cor) { const x = I[cur]; if (!x) return; if (cor) (op.cores = op.cores || {})[k] = cor; /* guarda a cor para quando a ilha for redesenhada */ const e = { k }, rr = raioDe(k); let v = null; for (let i = 0; i < 90 && !v; i++) { const a = i * 2.39996, d = Math.sqrt(i / 90) * 2.5, px = Math.cos(a) * d, pz = Math.sin(a) * d; if (Math.abs(px) < tam / 2 - .35 && Math.abs(pz) < tam / 2 - .35 && ilhas[cur].mapa.every(m => Math.hypot(m.x - px, m.z - pz) > raioDe(m.k) + rr)) v = [px, pz]; }
       v = v || [0, 1.5]; e.x = +v[0].toFixed(2); e.z = +v[1].toFixed(2); e.r = 0; ilhas[cur].mapa.push(e); const o = fazerCoisa(e, rng(Date.now() % 997), x.M.B, { planta: op.planta, cores: { [k]: cor || (op.cores || {})[k] || 0 } }, x.M.mundo, x.M.toques); if (!o) return; o.userData.k = k; o.userData.e = e; if (x.M.B.neve && !k.startsWith('ani:')) nevar(o);
       if (!k.startsWith('ani:')) { o.position.x = e.x; o.position.z = e.z; } x.M.coisas.add(o); o.traverse(c => { if (c.userData.tick) x.ticks.push(c); if (c.userData.casa) c.userData.mundo = x.M.vidaM; }); aplicaNoite(o, L, noite, x.M.B.magica); envInt(o, .45); toquesG().push({ t: 0, alvo: o, tipo: 'cresce', s0: o.scale.x }); o.scale.multiplyScalar(.01); selecionar(o); salvar(); },
@@ -1754,5 +1758,18 @@ function criarMundo(canvas, op = {}) {
   canvas.style.opacity = 0; const comeca = () => { if (!vivo) return; canvas.style.transition = 'opacity .35s'; canvas.style.opacity = 1; quadro(performance.now()); if (op.onPronto) op.onPronto(); };
   const pre = r.compileAsync ? r.compileAsync(cena, cam) : null; if (pre && pre.then) pre.then(comeca, comeca); else comeca(); return api;
 }
+// v213 · os enfeites que existem nos ambientes também estão na loja
+Object.assign(P, {
+  eArvore: rnd => P.arvore(rnd, 'verde', 1), eArvoreRosa: rnd => P.arvore(rnd, 'rosa', .95, 'chapeu'), eCipreste: rnd => P.arvore(rnd, 'oliva', 1, 'coluna'), eChorao: rnd => P.arvore(rnd, 'azulado', 1, 'chorao'),
+  ePinheiro: rnd => P.pinheiro(rnd, 0x5aa86a, 1.1), ePinheiroNeve: rnd => P.pinheiro(rnd, 0x4f7f86, 1.1, true), eBetula: rnd => P.betula(rnd, PAL.laranja, 1), eArvoreSeca: rnd => P.arvoreSeca(rnd, false, 1.1),
+  eCoqueiro: rnd => P.coqueiro(rnd, 1), eArbusto: rnd => P.arbusto(rnd), eMoita: rnd => sombra(G(moita(.2, 0x5fae45, rnd), ao(.32))), ePedra: rnd => P.pedra(rnd, 1.5, false),
+  eToco: rnd => esc(MEDIO.toco(rnd), 2.3), eTronco: rnd => esc(MEDIO.tronco(rnd), 2.3), eFlores: rnd => esc(MEDIO.floresMix(rnd, [0xf472b6, 0xfde047, 0xffffff, 0xa78bfa]), 3),
+  eCachoeira: rnd => P.cachoeira(rnd), eTorii: () => P.torii(), eGuardasol: () => P.guardasol(), eCastelo: rnd => esc(MEDIO.castelo(rnd), 2.3), eIglu: () => P.iglu(),
+  eCristais: rnd => P.cristais(rnd), eCogGigante: rnd => esc(P.cogGigante(rnd), 2), eTaboa: rnd => esc(P.taboal(rnd), 2.2), eCoral: rnd => esc(P.coral(rnd, 0xf97366), 2.8), ePirulito: rnd => esc(P.pirulito(rnd), 1.8),
+  eCupcake: rnd => P.cupcake(rnd), eFardo: () => P.fardo(), ePilar: rnd => P.pilarPedra(rnd) });
+Object.assign(RAIO, { eArvore: .4, eArvoreRosa: .45, eCipreste: .3, eChorao: .45, ePinheiro: .4, ePinheiroNeve: .4, eBetula: .35, eArvoreSeca: .35, eCoqueiro: .4, eArbusto: .3, eMoita: .3, ePedra: .3,
+  eToco: .3, eTronco: .35, eFlores: .3, eCachoeira: .8, eTorii: .5, eGuardasol: .4, eCastelo: .3, eIglu: .5, eCristais: .3, eCogGigante: .3, eTaboa: .2, eCoral: .25, ePirulito: .2, eCupcake: .2, eFardo: .25, ePilar: .3 });
+// cada enfeite guarda o nome do tipo (para agrupar os iguais nos Guardados)
+[P, MEDIO].forEach(obj => Object.keys(obj).forEach(k => { const f = obj[k]; if (typeof f !== 'function') return; obj[k] = function (...a) { const o = f.apply(this, a); if (o && o.userData) o.userData.tipo = k; return o; }; }));
 window.Lote3D = { criarLote, criarMundo, miniatura, objeto, plantas: Object.keys(PLANTAS), biomas: Object.keys(BIOMAS), animais: Object.keys(ANIMAIS), coresBicho: Object.fromEntries(Object.keys(ANIMAIS).map(id => [id, nCoresBicho(id)])), enfeites: Object.keys(LUGAR).concat(['poste','cerca','luzes','lago','pergola','moinho','qarvore','qpinheiro','qilha']) };
 })();
