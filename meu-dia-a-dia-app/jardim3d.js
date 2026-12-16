@@ -71,10 +71,22 @@ function juntar(lista, o = {}) { const pos = [], nor = [], col = [], idx = []; l
   return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: o.rough ?? .85, side: o.dupla ? THREE.DoubleSide : THREE.FrontSide })); }
 const tom = (hex, k) => { const c = new THREE.Color(hex); return k > 0 ? c.lerp(new THREE.Color(0xffffff), k) : c.lerp(new THREE.Color(0x000000), -k); };
 // copa "nuvem": bolha grande coberta de gominhos, mais clara em cima
+// v207 · folhagem: cobre as copas e moitas de folhinhas, para a silhueta ficar recortada e natural (sem bolas lisas)
+let FOLHA_G = null;
+function folhar(m, tam, dens = 1) { if (!m || !m.geometry || !m.geometry.attributes.color) return m;
+  if (!FOLHA_G) { FOLHA_G = folha(1, .62, 0, .22, 0, .65).geometry; }
+  const g = m.geometry, p = g.attributes.position, nr = g.attributes.normal, cl = g.attributes.color; g.computeBoundingSphere(); const cen = g.boundingSphere.center, R = g.boundingSphere.radius, rnd = rng(p.count * 7 + 3);
+  const alvo = Math.round(Math.min(600, 4 * Math.PI * R * R / (tam * tam) * 1.15 * dens) * (FRACO ? .5 : 1)), mat0 = new THREE.MeshStandardMaterial({ roughness: .75, side: THREE.DoubleSide });
+  const im = new THREE.InstancedMesh(FOLHA_G, mat0, alvo), d = new THREE.Object3D(), v = new THREE.Vector3(), n = new THREE.Vector3(), o = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), c = new THREE.Color(), q = new THREE.Quaternion(); let k = 0;
+  for (let t = 0; t < alvo * 8 && k < alvo; t++) { const i = Math.floor(rnd() * p.count); v.fromBufferAttribute(p, i); n.fromBufferAttribute(nr, i).normalize(); o.copy(v).sub(cen); const dist = o.length(); if (dist < R * .45) continue; o.normalize(); if (n.dot(o) < .15) continue;
+    const tg = new THREE.Vector3(0, -1, 0).addScaledVector(n, n.y); if (tg.lengthSq() < .02) tg.set(rnd() - .5, 0, rnd() - .5); tg.normalize(); const dir = tg.multiplyScalar(.75).addScaledVector(n, .55).add(new THREE.Vector3((rnd() - .5) * .5, (rnd() - .5) * .3, (rnd() - .5) * .5)).normalize();
+    q.setFromUnitVectors(X, dir); const yl = new THREE.Vector3(0, 1, 0).applyQuaternion(q), roll = Math.atan2(new THREE.Vector3().crossVectors(yl, n).dot(dir), yl.dot(n)); d.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(X, roll + (rnd() - .5) * .8)); d.position.copy(v).addScaledVector(n, -tam * .08).addScaledVector(dir, -tam * .18); d.scale.setScalar(tam * (.75 + rnd() * .5)); d.updateMatrix(); im.setMatrixAt(k, d.matrix);
+    c.setRGB(cl.getX(i), cl.getY(i), cl.getZ(i)).offsetHSL((rnd() - .5) * .025, .04, (rnd() - .45) * .09 + (o.y > .3 ? .03 : -.02)); im.setColorAt(k, c); k++; }
+  im.count = k; im.castShadow = true; im.receiveShadow = true; im.userData.folhas = 1; if (im.instanceColor) im.instanceColor.needsUpdate = true; m.add(im); return m; }
 function copaNuvem(r, cores, rnd, n = 14) { const ps = [bolha(r, cores[0], rnd, .04, 3)];
   for (let i = 0; i < n; i++) { const u = rnd(), a = rnd() * 6.28, y = -.15 + u * 1.05, rr = Math.sqrt(Math.max(0, 1 - y * y)), s = r * (.34 + rnd() * .2);
     const b = bolha(s, 0, rnd, .03, 2); b.material = new THREE.MeshStandardMaterial({ color: tom(cores[1 + (i % (cores.length - 1))], y * .12) }); b.position.set(Math.cos(a) * rr * r * .82, y * r * .82, Math.sin(a) * rr * r * .82); ps.push(b); }
-  ps[0].material = new THREE.MeshStandardMaterial({ color: new THREE.Color(cores[0]) }); return juntar(ps); }
+  ps[0].material = new THREE.MeshStandardMaterial({ color: new THREE.Color(cores[0]) }); return folhar(juntar(ps), r * .3, 1.3); }
 // copas com silhuetas diferentes (para as árvores não ficarem todas iguais)
 function copaForma(forma, r, cores, rnd) { const B = (rr, cor, x, y, z, sx = 1, sy = 1, sz = 1, amp = .03) => { const b = bolha(rr, 0, rnd, amp, 2); b.material = new THREE.MeshStandardMaterial({ color: new THREE.Color(cor) }); b.position.set(x, y, z); b.scale.set(sx, sy, sz); return b; };
   const c = i => cores[i % cores.length], ps = [];
@@ -87,11 +99,11 @@ function copaForma(forma, r, cores, rnd) { const B = (rr, cor, x, y, z, sx = 1, 
   else if (forma === 'facetada') { const fac = (rr, cor, x, y, z) => { const g = new THREE.IcosahedronGeometry(rr, 1), p = g.attributes.position, mp = {}; for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(3) + p.getY(i).toFixed(3) + p.getZ(i).toFixed(3); mp[k] = mp[k] || 1 + (rnd() - .5) * .22; p.setXYZ(i, p.getX(i) * mp[k], p.getY(i) * mp[k] * .9, p.getZ(i) * mp[k]); } const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(cor) })); m.position.set(x, y, z); return m; };
     ps.push(fac(r, c(0), 0, 0, 0), fac(r * .6, c(1), r * .55, r * .25, r * .1), fac(r * .55, c(2), -r * .45, r * .3, -r * .2), fac(r * .5, tom(c(0), .08), 0, r * .7, 0)); return juntar(ps, { plano: true, rough: .8 }); }
   else return copaNuvem(r, cores, rnd, 14);
-  return juntar(ps); }
+  return forma === 'chorao' ? juntar(ps) : folhar(juntar(ps), r * .3, 1.3); }
 // moita "couve-flor"
 function moita(r, cor, rnd, n = 26) { const ps = [bolha(r, 0, rnd, .03, 2)]; ps[0].material = new THREE.MeshStandardMaterial({ color: tom(cor, -.12) });
   for (let i = 0; i < n; i++) { const a = rnd() * 6.28, y = -.1 + rnd() * 1.05, rr = Math.sqrt(Math.max(0, 1 - y * y)), b = bolha(r * (.28 + rnd() * .12), 0, rnd, .02, 1); b.material = new THREE.MeshStandardMaterial({ color: tom(cor, y * .18 - .04 + (rnd() - .5) * .06) }); b.position.set(Math.cos(a) * rr * r * .9, y * r * .88, Math.sin(a) * rr * r * .9); ps.push(b); }
-  const m = juntar(ps); m.position.y = r * .45; return m; }
+  const m = folhar(juntar(ps), r * .38, 1.3); m.position.y = r * .45; return m; }
 // rocha lapidada (facetas planas, branca)
 function rocha(rnd, w, h, d, cor = 0xe9e7ee) { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, mapa = {};
   for (let i = 0; i < p.count; i++) { const k = p.getX(i).toFixed(3) + p.getY(i).toFixed(3) + p.getZ(i).toFixed(3); if (!mapa[k]) mapa[k] = [1 + (rnd() - .5) * .28, 1 + (rnd() - .5) * .2];
@@ -968,6 +980,7 @@ function montarMundo(op) {
     ponto: (casa, r) => { const ps = coisas.children.filter(o => !o.userData.casa && !String(o.userData.k || '').startsWith('ani:') && !ANIMAIS[o.userData.nome] && (o.userData.nome || o.userData.k) && Math.hypot(o.position.x - casa.x, o.position.z - casa.y) < 1.5);
       if (!ps.length) return null; const o = ps[Math.floor(r() * ps.length)], lg = o.userData.nome === 'lago' || o.userData.k === 'jd:lago'; return [o.position.x, o.position.z, lg ? .95 : .24]; } };
   coisas.traverse(x => { if (x.userData.casa) x.userData.mundo = vidaM; });
+  if (op.bioma === 'doces') { const fs = []; mundo.traverse(o => { if (o.userData.folhas) fs.push(o); }); fs.forEach(o => o.parent.remove(o)); } // algodão-doce não tem folha
   return { mundo, coisas, B, mar, toques, plv, editaveis, livre, ocupa, vidaM };
 }
 // partículas que caem (pétalas, folhas, neve) ou sobem (brilhos)
@@ -982,8 +995,8 @@ function particulas(tipo, n, tam) { const cor = { petala: 0xf9c0d3, folha: 0xe88
   im.castShadow = false; return im; }
 function nuvens(rnd) { const g = G(); const ns = [0, 1, 2].map(i => { const n = G(); for (let k = 0; k < 5; k++) n.add(em(bolha(.28 + rnd() * .18, 0xffffff, rnd, .04, 2), (k - 2) * .3, rnd() * .12, (rnd() - .5) * .3)); n.userData.v = .12 + rnd() * .08; n.scale.setScalar(.75); n.position.set(-6 + i * 4.5, 4 + i * .3, -3.2 + i * .9); g.add(sombra(n, true, false)); return n; });
   g.userData.tick = (s, dt) => ns.forEach(n => { n.position.x += dt * n.userData.v; if (n.position.x > 7) n.position.x = -7; }); return g; }
-function luzes(cena, ext) { const hemi = new THREE.HemisphereLight(0xfff3e3, 0x6b5a48, .24); cena.add(hemi);
-  const sol = new THREE.DirectionalLight(0xfff0dc, 2.6); sol.position.set(-6, 7.5, 4.5); sol.castShadow = true; sol.shadow.mapSize.set(FRACO ? 1024 : 2048, FRACO ? 1024 : 2048); sol.shadow.radius = 3; sol.shadow.bias = -.0004; sol.shadow.normalBias = .025;
+function luzes(cena, ext) { const hemi = new THREE.HemisphereLight(0xfff1dc, 0x4f5f86, .22); cena.add(hemi);
+  const sol = new THREE.DirectionalLight(0xffe4c0, 2.95); sol.position.set(-6, 7.5, 4.5); sol.castShadow = true; sol.shadow.mapSize.set(FRACO ? 1024 : 2048, FRACO ? 1024 : 2048); sol.shadow.radius = 3; sol.shadow.bias = -.0004; sol.shadow.normalBias = .025;
   Object.assign(sol.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 30 }); cena.add(sol);
   const preench = new THREE.DirectionalLight(0xcfe3ff, .28); preench.position.set(6, 4, 6); cena.add(preench); return { hemi, sol, preench }; }
 // tom realista: cores mais naturais (menos saturadas, verdes puxando para oliva), superfícies foscas
@@ -994,8 +1007,25 @@ function realismo(raiz) { const feitos = new Map(), h = {}, ajusta = c => { c.ge
     const ca = o.geometry && o.geometry.attributes.color; if (ca && !o.geometry.userData.real) { o.geometry = o.geometry.clone(); o.geometry.userData.real = 1; const a = o.geometry.attributes.color, c = new THREE.Color(); for (let i = 0; i < a.count; i++) { c.setRGB(a.getX(i), a.getY(i), a.getZ(i)); ajusta(c); a.setXYZ(i, c.r, c.g, c.b); } } }); }
 function prepara(r, w, h) { r.setPixelRatio(Math.min(devicePixelRatio || 1, FRACO ? 1.25 : 2)); r.setSize(w, h, false); r.shadowMap.enabled = true; r.shadowMap.type = FRACO ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.outputColorSpace = THREE.SRGBColorSpace; }
 function envInt(cena, k) { cena.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = k; }); }); }
-function aplicaNoite(cena, L, n, magica) { L.hemi.color.set(n ? 0x8a9be0 : 0xfff3e3); L.hemi.groundColor.set(n ? 0x2a2f4a : 0x6b5a48); L.hemi.intensity = n ? .45 : .24; L.sol.color.set(n ? 0xb4c6ff : 0xfff0dc); L.sol.intensity = n ? .7 : 2.6; envInt(cena, n ? .2 : .45); L.preench.intensity = n ? .2 : .28;
-  cena.traverse(o => { if (o.isPointLight && o.userData.noite !== undefined) { o.intensity = n ? o.userData.noite : (o.userData.dia || 0); o.userData.atual = o.intensity; } if (o.isMesh && o.userData.luzNoite !== undefined) o.material.emissiveIntensity = n || (magica && o.userData.luzDia) ? (n ? o.userData.luzNoite : o.userData.luzDia) : (o.userData.luzDia || 0); if (o.userData.olhos) o.userData.olhos.emissiveIntensity = n ? 2 : 0; }); }
+// v207 · pele natural: granulado fino, manchas grandes de cor, topo que pega sol mais claro e quente, partes de baixo mais escuras e frias
+const PELE_GLSL = `
+float pH(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float pN(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(pH(i), pH(i + vec3(1,0,0)), f.x), mix(pH(i + vec3(0,1,0)), pH(i + vec3(1,1,0)), f.x), f.y), mix(mix(pH(i + vec3(0,0,1)), pH(i + vec3(1,0,1)), f.x), mix(pH(i + vec3(0,1,1)), pH(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
+function pele(m) { if (!m || !m.isMeshStandardMaterial || m.userData.pele || m.transparent || m.roughness < .25) return; m.userData.pele = 1;
+  const prev = m.onBeforeCompile, pk = m.customProgramCacheKey();
+  m.onBeforeCompile = (sh, r) => { if (prev) prev.call(m, sh, r);
+    sh.vertexShader = 'varying vec3 vPw; varying vec3 vPn;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>
+  { vec4 pw = vec4(transformed, 1.); #ifdef USE_INSTANCING
+  pw = instanceMatrix * pw; #endif
+  vPw = (modelMatrix * pw).xyz; vPn = normalize(mat3(modelMatrix) * objectNormal); }`.replace(/#ifdef USE_INSTANCING\n  pw = instanceMatrix \* pw; #endif/, '\n#ifdef USE_INSTANCING\n  pw = instanceMatrix * pw;\n#endif\n'));
+    sh.fragmentShader = 'varying vec3 vPw; varying vec3 vPn;' + PELE_GLSL + '\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  { float g = pN(vPw * 46.), mc = pN(vPw * 1.7 + 3.1), up = smoothstep(-.5, .95, normalize(vPn).y);
+    float g2 = pN(vPw * 140.); diffuseColor.rgb *= (1. + (g - .5) * .16 + (g2 - .5) * .1) * (1. + (mc - .5) * .3);
+    diffuseColor.rgb *= mix(vec3(.62, .68, .86), vec3(1.1, 1.04, .94), up); }`); };
+  m.customProgramCacheKey = () => pk + '|pele'; m.needsUpdate = true; }
+function aplicaNoite(cena, L, n, magica) { L.hemi.color.set(n ? 0x8a9be0 : 0xfff1dc); L.hemi.groundColor.set(n ? 0x2a2f4a : 0x4f5f86); L.hemi.intensity = n ? .45 : .22; L.sol.color.set(n ? 0xb4c6ff : 0xffe4c0); L.sol.intensity = n ? .7 : 2.95; envInt(cena, n ? .2 : .34); L.preench.intensity = n ? .2 : .28;
+  cena.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(pele); if (o.isPointLight && o.userData.noite !== undefined) { o.intensity = n ? o.userData.noite : (o.userData.dia || 0); o.userData.atual = o.intensity; } if (o.isMesh && o.userData.luzNoite !== undefined) o.material.emissiveIntensity = n || (magica && o.userData.luzDia) ? (n ? o.userData.luzNoite : o.userData.luzDia) : (o.userData.luzDia || 0); if (o.userData.olhos) o.userData.olhos.emissiveIntensity = n ? 2 : 0; }); }
 
 const ehBicho = o => String(o.userData.k || '').startsWith('ani:') || !!ANIMAIS[o.userData.nome] || !!(o.parent && ANIMAIS[o.parent.userData.nome]); // só bicho solta coração; planta e enfeite só dão um pulinho
 function criarLote(canvas, op = {}) {
