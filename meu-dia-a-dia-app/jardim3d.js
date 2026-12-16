@@ -718,9 +718,9 @@ const P = {
   torii() { const g = G(), c = 0xd9483a; [-1, 1].forEach(s => g.add(em(cil(.04, .05, .9, c), s * .38, 0, 0))); g.add(em(caixaRedonda(1.0, .07, .1, .04, 0x2b2f3a), 0, .95, 0), em(caixaRedonda(.9, .05, .08, .03, c), 0, .78, 0)); return sombra(g); },
   areia(rnd) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#efe7d8'; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(160,140,110,.35)'; x.lineWidth = 2;
     for (let i = 0; i < 128; i += 8) { x.beginPath(); x.moveTo(0, i); for (let k = 0; k <= 128; k += 8) x.lineTo(k, i + Math.sin(k / 18) * 2); x.stroke(); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = caixaRedonda(1.5, .03, 1.1, .3, new THREE.MeshStandardMaterial({ map: t, roughness: .95 }), .01); m.position.y = .015;
-    const g = G(m); [[.35, .1, 1.1], [-.3, -.2, .8]].forEach(([px, pz, s]) => { const p = P.pedra(rnd, s, false, [0xa8a49c, 0x9c978e]); p.position.set(px, 0, pz); g.add(p); });
-    for (let i = 0; i < 2; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.2 + i * .07, .008, 4, 30), mat(0xd9cfbd)); r.rotation.x = Math.PI / 2; r.position.set(.35, .03, .1); g.add(r); } return sombra(g, false, true); },
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = caixaRedonda(1.5, .05, 1.1, .3, new THREE.MeshStandardMaterial({ map: t, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), .012); m.position.y = .03;
+    const g = G(m); [[.35, .1, 1.1], [-.3, -.2, .8]].forEach(([px, pz, s]) => { const p = P.pedra(rnd, s, false, [0xa8a49c, 0x9c978e]); p.position.set(px, .04, pz); g.add(p); });
+    for (let i = 0; i < 2; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.2 + i * .07, .008, 4, 30), mat(0xd9cfbd)); r.rotation.x = Math.PI / 2; r.position.set(.35, .057, .1); g.add(r); } return sombra(g, false, true); },
   iglu() { const g = G(), bl = mat(0xeef5fc, { roughness: .6 }), cup = new THREE.Mesh(new THREE.SphereGeometry(.32, 24, 14, 0, 6.29, 0, Math.PI / 2), bl); g.add(cup);
     for (let i = 1; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.32 * Math.cos(i * .38), .006, 4, 32), mat(0xc8d8e8)); r.rotation.x = Math.PI / 2; r.position.y = .32 * Math.sin(i * .38); g.add(r); }
     const tun = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .2, 16, 1, false, 0, Math.PI), bl); tun.rotation.z = Math.PI / 2; tun.rotation.y = Math.PI / 2; tun.position.set(0, 0, .3); g.add(tun);
@@ -816,7 +816,8 @@ const ANI_LUGAR = { coelho: [-1.2, .8], gato: [-.9, -1.55], cachorro: [-.6, 1.6]
 // tamanho que cada coisa ocupa no chão
 const RAIO = { pergola: .85, lago: .9, moinho: .55, fogueira: .45, balanco: .5, fonte: .42, pedras: .42, banco: .35, passarinho: .2, catavento: .15, cogumelos: .22, lanterna: .2, espantalho: .25, colmeia: .22, poste: .14, cerca: .45, luzes: .2 };
 const ARV = /Ipê|Laranjeira|Macieira|Limoeiro|Jabuticabeira|Carvalho|Cerejeira|Bordo|Coqueiro|Bananeira|Pinheiro|Mangue|Algodão-doce/;
-function raioDe(k) { const [t, id] = k.split(':'); if (k === 'atual') return .6; if (t === 'jd') return RAIO[id] || .3; if (t === 'pl') return ARV.test(id) ? .42 : .22; if (t === 'ani') return id === 'peixes' ? .75 : .2; return .3; }
+const DECO_R = {};
+function raioDe(k) { const [t, id] = k.split(':'); if (k === 'atual') return .6; if (t === 'deco') return Math.min(.5, DECO_R[k] || .3); if (t === 'jd') return RAIO[id] || .3; if (t === 'pl') return ARV.test(id) ? .42 : .22; if (t === 'ani') return id === 'peixes' ? .75 : .2; return .3; }
 function fazerCoisa(e, rnd, B, op, mundo, toques) { const [t, id] = e.k.split(':'), pula = g => { g.userData.toque = () => toques.push({ t: 0, alvo: g, tipo: 'pula' }); return g; };
   if (e.k === 'atual') { const pl = op.planta || {}, g = G(canteiroDe(B)), p = planta(pl.nome || '', pl.st || 0, rng(3), pl.sede); p.scale.setScalar(ARV.test(pl.nome || '') ? 1.25 : 1.7); p.position.y = .07; vento(p, .03, 1.5); g.add(p);
     p.userData.toque = () => toques.push({ t: 0, alvo: p, tipo: 'pula' }); p.userData.nome = pl.nome || ''; g.userData.plv = p; g.userData.nome = pl.nome || ''; return g; }
@@ -836,30 +837,48 @@ function nevar(o) { if (!o || /lago|peixes|gelo/.test(o.userData.nome || '') || 
     let n = NEVE_M.get(m); if (!n) { n = m.clone(); n.userData = Object.assign({}, m.userData, { neve: 1 });
       n.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  float nvY = (vec4(normal, 0.0) * viewMatrix).y; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95, .97, 1.0), smoothstep(.8, .97, nvY) * .8);'); };
       n.customProgramCacheKey = () => 'neve'; NEVE_M.set(m, n); } x.material = n; }); return o; }
-// mar vivo: ondas que chegam, molham a areia e voltam; brilhinhos; bichos na beira fazem ondinhas
-function texOnda() { const c = document.createElement('canvas'); c.width = 128; c.height = 8; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 128, 0);
-  gr.addColorStop(0, 'rgba(150,215,232,0)'); gr.addColorStop(.25, 'rgba(150,215,232,.5)'); gr.addColorStop(.8, 'rgba(215,242,250,.8)'); gr.addColorStop(.9, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 8);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-function vidaMar(tam, coisas) { const g = G(), e = tam / 2, L = .9, nz = 28;
-  // lençol de onda na areia: a frente é ondulada e avança/recua
-  const geo = new THREE.PlaneGeometry(1, tam - .14, 1, nz); geo.rotateX(-Math.PI / 2); geo.translate(-.5, 0, 0); const pos = geo.attributes.position, fr = []; for (let i = 0; i < pos.count; i++) if (pos.getX(i) < -.5) fr.push(i);
-  const lencol = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: texOnda(), transparent: true, depthWrite: false, opacity: .9 })); lencol.position.set(e + .02, .016, 0); lencol.renderOrder = 3; g.add(lencol);
-  const molhado = new THREE.Mesh(new THREE.PlaneGeometry(1, tam - .14).rotateX(-Math.PI / 2).translate(-.5, 0, 0), new THREE.MeshBasicMaterial({ color: 0x9c7446, transparent: true, opacity: 0, depthWrite: false })); molhado.position.set(e + .02, .013, 0); g.add(molhado);
-  // cristas que vêm do fundo do mar
-  const cr = [0, 1, 2].map(i => { const c = capsula(.018, tam * .55, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, .35); g.add(c); return c; });
-  // brilhinhos do sol na água
-  const nb = 26, bp = new Float32Array(nb * 3), rb = rng(21); for (let i = 0; i < nb; i++) { bp[i * 3] = e + .08 + rb() * .4; bp[i * 3 + 1] = -.105; bp[i * 3 + 2] = (rb() - .5) * (tam - .4); }
-  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3)); const brilho = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xffffff, size: .05, transparent: true, opacity: .8, depthWrite: false })); g.add(brilho);
-  const an = aneisAgua(g, 10, 0xffffff, .6), rs = respingos(g, 14); let prox = 0, molha = 0; const P_ONDA = 5.2;
-  g.userData.tick = (s, dt = .016) => { const c = (s % P_ONDA) / P_ONDA, chega = c < .32, k = chega ? 1 - Math.pow(1 - c / .32, 3) : Math.max(0, 1 - Math.pow((c - .32) / .68, 1.4));
-    const alc = .06 + k * L; lencol.scale.x = alc; lencol.material.opacity = chega ? .95 : .25 + k * .7;
-    for (let j = 0; j < fr.length; j++) { const i = fr[j], z = pos.getZ(i); pos.setX(i, -1 - (Math.sin(z * 3.1 + s * .7) * .07 + Math.sin(z * 7.3 - s) * .03) / Math.max(.15, alc)); } pos.needsUpdate = true;
-    if (chega) molha = Math.max(molha, alc); else molha = Math.max(alc, molha - dt * .05); molhado.scale.x = molha; molhado.material.opacity = Math.min(.3, (molha - alc) * 1.2 + .1);
-    cr.forEach((m, i) => { const q = ((s / P_ONDA) + .32 - i / 3 + 1) % 1, x = e + .5 - q * .45; m.position.set(x, -.105 + Math.sin(s * 1.2) * .015, 0); m.material.opacity = Math.sin(q * Math.PI) * .75; m.scale.set(1, .4 + q * .6, .3 + q * .5); });
-    const bA = brilho.material; bA.opacity = .35 + Math.abs(Math.sin(s * 2.3)) * .55; brilho.position.y = Math.sin(s * 1.2) * .015;
-    // bichos na beira: onde a água chega, fazem ondinhas e respingos ao andar
+// v207 · mar vivo: espuma rendada que respira em volta da ilha, ondinhas finas que chegam pelo mar,
+// lâmina d'água com espuma subindo um pouco na beira da praia, e reflexos do sol mexendo na água
+function texRenda() { if (TX.renda) return TX.renda; const c = document.createElement('canvas'); c.width = 512; c.height = 32; const x = c.getContext('2d'), r = rng(9), gr = x.createLinearGradient(0, 0, 0, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.25, 'rgba(255,255,255,.95)'); gr.addColorStop(.55, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 512, 32);
+  x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 420; i++) { x.globalAlpha = .5 + r() * .5; x.beginPath(); x.ellipse(r() * 512, 4 + r() * 24, 1.5 + r() * 5, 1 + r() * 2.6, r() * .6, 0, 6.283); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return (TX.renda = t); }
+function faixaLote(C, du, nr) { const nu = Math.ceil(C.P / du) + 1, qs = [], pos = new Float32Array(nu * nr * 3), uv = new Float32Array(nu * nr * 2), nn = new Float32Array(nu * nr * 3), idx = [];
+  for (let i = 0; i < nu; i++) { const u = Math.min(C.P, i * du); qs.push(C.em(u)); for (let j = 0; j < nr; j++) { uv[(i * nr + j) * 2] = u / 2.2; uv[(i * nr + j) * 2 + 1] = j / (nr - 1); nn[(i * nr + j) * 3 + 1] = 1; } }
+  for (let i = 0; i < nu - 1; i++) for (let j = 0; j < nr - 1; j++) { const a = i * nr + j, b = a + nr; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); g.setIndex(idx);
+  const poe = (fd, y) => { for (let i = 0; i < nu; i++) { const q = qs[i]; for (let j = 0; j < nr; j++) { const d = fd(i, j), k = (i * nr + j) * 3; pos[k] = q.x + q.nx * d; pos[k + 1] = y; pos[k + 2] = q.z + q.nz * d; } } g.attributes.position.needsUpdate = true; };
+  return { g, poe }; }
+function vidaMar(tam, coisas, RB, mar) { const g = G(), e = tam / 2, C = contorno(tam, RB), WY = -.105, tx = texRenda(), nt = () => g.parent && g.parent.userData.noite ? .45 : 1;
+  const matR = op => new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: op, side: THREE.DoubleSide });
+  // reflexos do sol na água
+  if (mar) { const U = { uT: { value: 0 } }; g.userData.U = U; mar.material.onBeforeCompile = sh => { sh.uniforms.uT = U.uT; sh.vertexShader = 'varying vec3 vMw;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vMw = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    sh.fragmentShader = 'uniform float uT; varying vec3 vMw;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  { vec2 p = vMw.xz; float a = sin(p.x * 3.6 + uT * .9 + sin(p.y * 2.9 - uT * .6) * 1.7), b = sin(p.y * 4.1 - uT * .7 + sin(p.x * 2.6 + uT * .5) * 1.5);
+    diffuseColor.rgb += vec3(.26, .3, .3) * smoothstep(.6, 1., a * b); }`); }; mar.material.customProgramCacheKey = () => 'marv7'; mar.material.needsUpdate = true; }
+  // espuma rendada colada na ilha, respirando
+  const bo = faixaLote(C, .06, 2), borda = new THREE.Mesh(bo.g, matR(.85)); borda.renderOrder = 3; g.add(borda);
+  // ondinhas finas chegando pelo mar
+  const ond = [0, 1].map(n => { const f = faixaLote(C, .06, 2), m = new THREE.Mesh(f.g, matR(0)); m.renderOrder = 3; g.add(m); return { f, m, n }; });
+  // beira da praia (lado de fora em x): lâmina d'água + espuma na frente
+  const nz = 40, zl = e - RB - .02, lam = new THREE.PlaneGeometry(1, 1, 1, nz).rotateX(-Math.PI / 2), lp = lam.attributes.position;
+  const lamina = new THREE.Mesh(lam, new THREE.MeshBasicMaterial({ color: 0xbff3ee, transparent: true, opacity: 0, depthWrite: false })); lamina.renderOrder = 4; g.add(lamina);
+  const fg = new THREE.PlaneGeometry(1, 1, 1, nz).rotateX(-Math.PI / 2), fp = fg.attributes.position, fuv = fg.attributes.uv; for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getY(i) * 6, fuv.getX(i));
+  const frente = new THREE.Mesh(fg, matR(0)); frente.renderOrder = 5; g.add(frente);
+  const nb = 26, bp = new Float32Array(nb * 3), rb = rng(21); for (let i = 0; i < nb; i++) { const q = C.em(rb() * C.P), d = .12 + rb() * .5; bp[i * 3] = q.x + q.nx * d; bp[i * 3 + 1] = WY + .003; bp[i * 3 + 2] = q.z + q.nz * d; }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3)); const brilho = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xffffff, size: .04, transparent: true, opacity: .8, depthWrite: false })); g.add(brilho);
+  const an = aneisAgua(g, 10, 0xffffff, .6), rs = respingos(g, 14); let prox = 0; const P_ONDA = 6.4;
+  g.userData.tick = (s, dt = .016) => { const k0 = nt(); if (g.userData.U) g.userData.U.uT.value = s;
+    const resp = .5 + .5 * Math.sin(s * 1.1); bo.poe((i, j) => j ? .07 + resp * .06 + Math.sin(i * .21 + s * .8) * .012 : -.005, WY + .004); borda.material.opacity = (.55 + .3 * (1 - resp)) * k0;
+    ond.forEach(o => { const c = ((s / P_ONDA) + o.n * .5) % 1, d = .62 - c * .55; o.f.poe((i, j) => d + (j ? .035 + .02 * (1 - c) : 0) + Math.sin(i * .17 + o.n * 2 + s * .3) * .02, WY + .003); o.m.material.opacity = Math.sin(c * Math.PI) * .45 * k0; });
+    // beira: chega rápido, sobe só um pouco e volta devagar
+    const c = (s % P_ONDA) / P_ONDA, chega = c < .3, k = chega ? 1 - Math.pow(1 - c / .3, 3) : Math.max(0, 1 - Math.pow((c - .3) / .55, 1.3)), alc = .02 + k * .34;
+    for (let i = 0; i < lp.count; i++) { const ix = i % 2, iz = (i - ix) / 2, zz = -zl + iz / nz * 2 * zl, fr = alc + Math.sin(zz * 3.3 + s * .7) * .03 * k + Math.sin(zz * 8.1 - s) * .012;
+      lp.setXYZ(i, ix ? e + .04 : e - fr, .013, zz); fp.setXYZ(i, e - fr + (ix ? .055 : -.015), .015, zz); }
+    lp.needsUpdate = fp.needsUpdate = true; lamina.material.opacity = (chega ? .45 : .45 * k) * k0; frente.material.opacity = (chega ? .9 : .9 * k) * k0; lamina.visible = frente.visible = k > .01;
+    brilho.material.opacity = (.3 + Math.abs(Math.sin(s * 2.3)) * .5) * k0;
     prox -= dt; if (prox < 0) { prox = .28; coisas.children.forEach(o => { const id = (o.userData.k || o.userData.nome || '').replace('ani:', ''); if (!/caranguejo|tartaruga|pato|pinguim|cachorro|gato|coelho|porco|galinha|ovelha|raposa|urso|lagarto|esquilo|rena/.test(id)) return;
-      const x = o.position.x, z = o.position.z; if (x > e + .02 - alc - .04 && Math.abs(z) < e) { an.solta(x, .03, z, .1 + Math.random() * .05, 1.1); if (Math.random() < .35) rs.solta(x, .04, z, 3, .6); } }); }
+      const x = o.position.x, z = o.position.z; if (x > e - alc - .04 && Math.abs(z) < zl) { an.solta(x, .03, z, .1 + Math.random() * .05, 1.1); if (Math.random() < .35) rs.solta(x, .04, z, 3, .6); } }); }
     an.tick(dt); rs.tick(dt); };
   return g; }
 // o canteiro combina com o chão: areia na praia, terra avermelhada no deserto
@@ -926,7 +945,7 @@ function montarMundo(op) {
     const m = new THREE.MeshStandardMaterial({ color: 0x6cc4dc, roughness: .1, transparent: true, opacity: .78 }); mar = caixaRedonda(tam + 1.5, .32, tam + 1.5, RB + .75, m, .06); mar.position.set(0, -.27, 0); mar.userData.y0 = -.27; mar.receiveShadow = true; mundo.add(mar);
     { const g = mar.geometry, ps = g.attributes.position, cs = [], a = new THREE.Color(0xb4eef0), b = new THREE.Color(0x2f9ccc), c = new THREE.Color(); for (let i = 0; i < ps.count; i++) { const d = Math.max(Math.abs(ps.getX(i)), Math.abs(ps.getZ(i))), k = Math.min(1, Math.max(0, (d - tam / 2 + .05) / .8)); c.copy(a).lerp(b, Math.pow(k, .8)); cs.push(c.r, c.g, c.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cs, 3)); m.vertexColors = true; m.color.set(0xffffff); } // degradê: raso perto da areia, fundo longe
     const areia = caixaRedonda(tam + 1.46, .5, tam + 1.46, RB + .73, mat(0xe9cf9e), .03); areia.position.set(0, -.68, 0); mundo.add(areia);
-    const espuma = G(), C = contorno(tam, RB); for (let u = 0; u < C.P; u += .15) { const q = C.em(u), b = esfera(.07 + (u * 7 % 1) * .04, 0xffffff, 1.6, .22, 1, 10); b.position.set(q.x + q.nx * .07, -.105, q.z + q.nz * .07); b.rotation.y = Math.atan2(-q.nz, q.nx) + Math.PI / 2; espuma.add(b); } mundo.add(espuma); mar.userData.espuma = espuma; mundo.add(vidaMar(tam, coisas)); }
+    mar.userData.espuma = G(); mundo.add(vidaMar(tam, coisas, RB, mar)); }
   coisas.position.y = .02; mundo.add(coisas);
   const livre = (x, z, r) => Math.abs(x) < tam / 2 - .15 && Math.abs(z) < tam / 2 - .15 && ocup.every(([a, b, c]) => Math.hypot(a - x, b - z) > c + r);
   const ocupa = (x, z, r) => ocup.push([x, z, r]);
@@ -964,11 +983,17 @@ function montarMundo(op) {
   (op.colecao || []).slice(-24).forEach(nome => { const arv = ARV.test(nome), r = arv ? .42 : .22;
     const v = vagas.find(([x, z]) => livre(x, z, r)); if (!v) return; ocupa(v[0], v[1], r); const p = planta(nome, 5, rng(nome.length * 7 + vagas.indexOf(v))); p.scale.setScalar(arv ? .9 : 1.15); const g = G(p, ao(r)); g.userData.toque = () => toques.push({ t: 0, alvo: g, tipo: 'pula' }); g.userData.nome = nome; poe(arv ? vento(g, .02) : g, v[0], v[1]); });
   }
+  // v207 · enfeites do ambiente também podem ser mexidos: cada tentativa ganha um nome fixo (deco:n)
+  let nDeco = 0; const decos = [], tentaD = (o, x, z, r, ry) => { const k = 'deco:' + (nDeco++), res = tenta(o, x, z, r, ry); if (res) decos.push([res, k, r]); return res; }; ctx.tenta = tentaD;
   B.deco(ctx);
   if (B.borda) for (let i = 0; i < 26; i++) { const a = rnd() * 6.28, t = (rnd() - .5) * (tam - .5), lado = i % 4, e = tam / 2 - .3 - rnd() * .25, x = lado < 2 ? (lado ? -e : e) : t, z = lado < 2 ? t : (lado === 2 ? -e : e);
     if (lado === 0 && z > -1 && z < 3 && B.mar) continue; const k = B.borda, r = .16 + rnd() * .1;
     const o = typeof k === 'function' ? k(r, i, rnd) : k === 'moita' ? sombra(G(moita(r, [0x5fae45, 0x4f9e3c, 0x72bd52][i % 3], rnd), ao(r * 1.6))) : k === 'moitaL' ? sombra(G(moita(r, [0xe8803a, 0xd8683a, 0xf2a04a][i % 3], rnd), ao(r * 1.6))) : k === 'moitaE' ? sombra(G(moita(r, [0x3f8a4a, 0x356f3f, 0x4f9a58][i % 3], rnd), ao(r * 1.6))) : k === 'moitaR' ? sombra(G(moita(r, [0x4b3a6b, 0x3a4a2f, 0x5b4a7a][i % 3], rnd), ao(r * 1.6))) : k === 'moitaP' ? sombra(G(moita(r, [0x7cc860, 0xf5b5cf, 0x8fd46a, 0xc4b5fd][i % 4], rnd), ao(r * 1.6))) : k === 'rochaN' ? P.pedra(rnd, 1.3, false, [0xe9eef4, 0xdfe6ee]) : P.pedra(rnd, 1.2, false, [0xd99a6a, 0xc9895a, 0xe3a878]);
-    tenta(o, x, z, r); }
+    tentaD(o, x, z, r); }
+  ctx.tenta = tenta;
+  decos.forEach(([o, k, r]) => { if (!o.parent || o.userData.k || o.userData.casa || ANIMAIS[o.userData.nome]) return; const ov = (op.deco || {})[k]; DECO_R[k] = r;
+    const e = { k, x: +o.position.x.toFixed(2), z: +o.position.z.toFixed(2), r: Math.round(o.rotation.y * 180 / Math.PI) }; Object.assign(o.userData, { k, e, deco: 1, d0: Object.assign({}, e) });
+    if (ov && !Array.isArray(ov)) { coisas.remove(o); return; } if (Array.isArray(ov)) { e.x = ov[0]; e.z = ov[1]; e.r = ov[2] || 0; o.position.x = e.x; o.position.z = e.z; o.rotation.y = e.r * Math.PI / 180; ocupa(e.x, e.z, r); } });
   if (!op.mapa && !(op.colecao || []).length && B.flores) { ctx.tenta(P.canteiro(rnd, 1.1, .45, B.flores), -1.4, 1.6, .6); }
   for (let i = 0; i < (B.neve || B.rola || B.mar || B.semGrama ? 110 : 60); i++) { const x = (rnd() - .5) * (tam - .4), z = (rnd() - .5) * (tam - .4); if (!livre(x, z, .08)) continue; poe(rnd() < .25 && !B.neve && !B.rola && !B.mar && !B.semGrama ? P.florzinha(rnd, B.flores[i % B.flores.length]) : P.tufo(rnd, B.tufo), x, z); }
   { const gv = gramaViva(B, tam, livre, rng(91), RB); if (gv) mundo.add(gv); mundo.add(pedrinhas(B, tam, livre, rng(57), RB)); }
@@ -1078,6 +1103,9 @@ function criarLote(canvas, op = {}) {
 }
 // ===== miniaturas (um renderizador só, reaproveitado) =====
 let RM = null;
+function fotoObj(o) { try { const r = rendMini(112, 112), sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xfff6ea, 0x8c8aa0, 1.3)); const k = new THREE.DirectionalLight(0xfff1dd, 2.4); k.position.set(-3, 4, 4); sc.add(k);
+  const pai = o.parent, p0 = o.position.clone(); sc.add(o); o.position.set(0, 0, 0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z) * .62 || .5;
+  const cam = new THREE.OrthographicCamera(-m, m, m, -m, .1, 60); cam.position.set(c.x + 3, c.y + 2.4, c.z + 3); cam.lookAt(c); r.setClearColor(0, 0); r.render(sc, cam); const url = r.domElement.toDataURL('image/webp', .8); sc.remove(o); o.position.copy(p0); if (pai) pai.add(o); return url; } catch (e) { return ''; } }
 function rendMini(w, h) { if (!RM) { const cv = document.createElement('canvas'); RM = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); RM.setPixelRatio(1); RM.shadowMap.enabled = true; RM.shadowMap.type = THREE.PCFSoftShadowMap; RM.toneMapping = THREE.ACESFilmicToneMapping; RM.toneMappingExposure = 1.1; RM.outputColorSpace = THREE.SRGBColorSpace; }
   RM.setSize(w, h, false); return RM; }
 function base(redondo, cor = 0x8dcb69, terra = 0x7a5238) { if (redondo) { const g = G(em(cil(.62, .6, .26, terra, 40), 0, -.32, 0), em(cil(.64, .64, .1, cor, 40), 0, -.08, 0)); g.children[1].receiveShadow = true;
@@ -1619,7 +1647,7 @@ function criarMundo(canvas, op = {}) {
   // caminho entre as ilhas (e um pedacinho depois da última, sumindo)
   // v206: sem caminho de pedras entre as ilhas (ao girar, ele parecia subir ao céu)
   function constroi(i) { if (I[i] || !ilhas[i]) return I[i]; const il = ilhas[i];
-    const M = montarMundo({ bioma: il.bioma, mapa: il.mapa, cores: op.cores, planta: op.planta, semente: 11 + i * 7, onAuto: novos => op.onMapa && op.onMapa(i, il.mapa) });
+    const M = montarMundo({ bioma: il.bioma, mapa: il.mapa, deco: il.deco, cores: op.cores, planta: op.planta, semente: 11 + i * 7, onAuto: novos => op.onMapa && op.onMapa(i, il.mapa) });
     M.mundo.position.copy(posIlha(i)); arq.add(M.mundo); envInt(M.mundo, .45);
     const part = M.B.part ? particulas(M.B.part, M.B.part === 'neve' ? 70 : 34, tam - .6) : null; if (part) M.mundo.add(part);
     try { vida(M, il.bioma, tam, 31 + i * 5); } catch (e) { console.warn('vida', e); }
@@ -1653,7 +1681,8 @@ function criarMundo(canvas, op = {}) {
     let melhor = null, dm = 46; I[cur].M.coisas.children.forEach(o => { if (!o.userData.k) return; const p = naTela(o), d = Math.hypot(p.x - e.clientX, p.y - e.clientY + 8); if (d < dm) { dm = d; melhor = o; } }); return melhor; };
   const pertoSel = e => { if (!sel) return false; const p = naTela(sel); return Math.hypot(p.x - e.clientX, p.y - e.clientY) < 70; };
   function selecionar(o) { sel = o; if (anel.parent) anel.parent.remove(anel); anel.visible = !!o; if (o) { I[cur].M.coisas.add(anel); anel.scale.setScalar(raioDe(o.userData.k) + .08); } if (op.onSel) op.onSel(o ? o.userData.k : null); }
-  const salvar = () => { if (op.onMapa) op.onMapa(cur, ilhas[cur].mapa); };
+  const salvaDeco = () => { const il = ilhas[cur]; if (!I[cur]) return; const d = Object.assign({}, il.deco || {}); I[cur].M.coisas.children.forEach(o => { if (!o.userData.deco) return; const e = o.userData.e, a = o.userData.d0; if (e.x !== a.x || e.z !== a.z || (e.r || 0) !== (a.r || 0)) d[o.userData.k] = [e.x, e.z, e.r || 0]; else delete d[o.userData.k]; }); il.deco = d; if (op.onDeco) op.onDeco(cur, d); };
+  const salvar = () => { if (sel && sel.userData.deco) return salvaDeco(); if (op.onMapa) op.onMapa(cur, ilhas[cur].mapa); };
   const down = e => { arr = true; x0 = e.clientX; y0 = e.clientY; mov = 0; pan = 0; panT = performance.now(); dOff = null; ultimo = performance.now(); arrastando = false; if (editando) { const o = editavelEm(e); if (o && o !== sel && !pertoSel(e)) selecionar(o); if ((o && o === sel) || pertoSel(e)) { arrastando = true; if (e.cancelable) e.preventDefault(); } } };
   const move = e => { if (!arr) return; mov += Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0); y0 = e.clientY; ultimo = performance.now();
     if (arrastando && sel) { raioPt(e); if (ray.ray.intersectPlane(plano, pp)) { const l = I[cur].M.coisas.worldToLocal(pp.clone()); if (!dOff) dOff = { x: sel.position.x - l.x, z: sel.position.z - l.z }; l.x += dOff.x; l.z += dOff.z; const lim = tam / 2 - .3, x = Math.max(-lim, Math.min(lim, l.x)), z = Math.max(-lim, Math.min(lim, l.z)); const ed = sel.userData.e; ed.x = +x.toFixed(2); ed.z = +z.toFixed(2); if (sel.userData.mover) sel.userData.mover(x, z); else { sel.position.x = x; sel.position.z = z; } } e.preventDefault && e.preventDefault(); }
@@ -1696,7 +1725,8 @@ function criarMundo(canvas, op = {}) {
     foto: () => { r.render(cena, cam); return canvas.toDataURL('image/png'); }, arcoIris: () => { arcoT = 0; }, girar: d => { alvo += d; ultimo = performance.now(); },
     editar(on) { editando = !!on; canvas.style.touchAction = editando ? 'none' : 'pan-y'; if (!on) { selecionar(null); reconstruir(cur); } },
     girarSel(g = 45) { if (!sel) return; const e = sel.userData.e; e.r = ((e.r || 0) + g) % 360; if (!sel.userData.k.startsWith('ani:') || sel.userData.k === 'ani:peixes') sel.rotation.y = e.r * Math.PI / 180; else sel.rotation.y += g * Math.PI / 180; salvar(); },
-    guardarSel() { if (!sel) return null; const k = sel.userData.k, il = ilhas[cur]; il.mapa.splice(il.mapa.indexOf(sel.userData.e), 1); const o = sel; selecionar(null); o.parent.remove(o); salvar(); return k; },
+    guardarSel() { if (!sel) return null; const k = sel.userData.k, il = ilhas[cur];
+      if (sel.userData.deco) { const o = sel, f = fotoObj(o); selecionar(null); o.parent.remove(o); il.deco = Object.assign({}, il.deco || {}, { [k]: { g: 1, f } }); salvaDeco(); return k; } il.mapa.splice(il.mapa.indexOf(sel.userData.e), 1); const o = sel; selecionar(null); o.parent.remove(o); salvar(); return k; },
     adicionar(k, cor) { const x = I[cur]; if (!x) return; const e = { k }, rr = raioDe(k); let v = null; for (let i = 0; i < 90 && !v; i++) { const a = i * 2.39996, d = Math.sqrt(i / 90) * 2.5, px = Math.cos(a) * d, pz = Math.sin(a) * d; if (Math.abs(px) < tam / 2 - .35 && Math.abs(pz) < tam / 2 - .35 && ilhas[cur].mapa.every(m => Math.hypot(m.x - px, m.z - pz) > raioDe(m.k) + rr)) v = [px, pz]; }
       v = v || [0, 1.5]; e.x = +v[0].toFixed(2); e.z = +v[1].toFixed(2); e.r = 0; ilhas[cur].mapa.push(e); const o = fazerCoisa(e, rng(Date.now() % 997), x.M.B, { planta: op.planta, cores: { [k]: cor || (op.cores || {})[k] || 0 } }, x.M.mundo, x.M.toques); if (!o) return; o.userData.k = k; o.userData.e = e; if (x.M.B.neve && !k.startsWith('ani:')) nevar(o);
       if (!k.startsWith('ani:')) { o.position.x = e.x; o.position.z = e.z; } x.M.coisas.add(o); o.traverse(c => { if (c.userData.tick) x.ticks.push(c); if (c.userData.casa) c.userData.mundo = x.M.vidaM; }); aplicaNoite(o, L, noite, x.M.B.magica); envInt(o, .45); toquesG().push({ t: 0, alvo: o, tipo: 'cresce', s0: o.scale.x }); o.scale.multiplyScalar(.01); selecionar(o); salvar(); },
