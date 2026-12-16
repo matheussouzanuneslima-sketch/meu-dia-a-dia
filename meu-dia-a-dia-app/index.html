@@ -5215,7 +5215,7 @@
   .hl-box { margin-bottom: 14px; padding: 6px 10px 8px; border-radius: 22px; background: var(--card); box-shadow: var(--sh), inset 0 0 0 1px var(--line); }
   .hl, .hl-cab { display: flex; align-items: center; gap: 8px; min-height: 40px; } .hl-cab { min-height: 26px; }
   .hl + .hl { border-top: 1px solid color-mix(in srgb, var(--tx) 6%, transparent); }
-  .hl-cab > span { flex: 1; } .hl-cab i { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--sub); text-align: center; } .hl-cab i.hj { color: var(--tx); }
+  .hl-cab > span { flex: 1; } .hl-nav { display: flex; align-items: center; gap: 2px; min-width: 0; } .hl-nav b { font-size: 12px; font-weight: 800; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hl-nav button { width: 26px; height: 26px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--sub); display: grid; place-items: center; cursor: pointer; padding: 0; } .hl-nav button:disabled { opacity: .25; } .hl-nav svg.i { width: 15px; height: 15px; } .hl-cab i { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--sub); text-align: center; } .hl-cab i.hj { color: var(--tx); }
   .hl-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; font: inherit; color: var(--tx); text-align: left; }
   .hl-ic { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 8px; color: var(--cor); background: color-mix(in srgb, var(--cor) 14%, transparent); } .hl-ic svg.i { width: 13px; height: 13px; }
   .hl-n b { font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -5591,7 +5591,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '211', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '212', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11227,6 +11227,7 @@ const ACOES = {
   navGrupo: ({ g }) => { const a = ls.get(NAV_ABERTOS) || {}, its = NAV_GRUPOS.find(x => x[0] === g)[3], agora = a[g] !== undefined ? a[g] : its.some(x => x[0] === E.tela); a[g] = !agora; ls.set(NAV_ABERTOS, a); $('side').innerHTML = menuLateral(); },
   navMini: () => { ls.set(NAV_MINI, !ls.get(NAV_MINI)); $('side').innerHTML = menuLateral(); },
   modoEditarHab: () => { E.editHab = !E.editHab; render(); },
+  habSem: ({ n }) => { E.habSem = Math.max(0, num(E.habSem) + num(n)); vibrar(6); render(); },
   rotModo: () => { ls.set('mdd_rotModo', rotLista() ? 'grade' : 'lista'); vibrar(8); render(); },
   habCal: ({ id }) => abrirCalHab(id),
   habCalMes: ({ n }) => abrirCalHab(E.calHab.id, somaMes(E.calHab.ym, +n)),
@@ -17532,16 +17533,18 @@ function faiscas(el, cor) {
   document.body.appendChild(b); setTimeout(() => b.remove(), 800);
 }
 /** Período em que o hábito costuma ser feito (pela hora marcada nos dias anteriores). */
-function linhaHab(h, i, hoje) {
-  const m = metaDia(h), [n, cor] = iconeHab(h, i), ini = inicioSemana(hoje);
+function linhaHab(h, i, hoje, ini = inicioSemana(hoje)) {
+  const m = metaDia(h), [n, cor] = iconeHab(h, i);
   const bolas = [...Array(7)].map((_, j) => { const d = somaDias(ini, j), pre = d < inicioHab(h), fut = d > hoje, f = !pre && !fut && feito(d, h.ID), q = m && !f && !fut ? qtdDe(d, h.ID) : 0;
     const k = m ? Math.min(1, qtdDe(d, h.ID) / m) : f ? 1 : 0;
     return `<button type="button" class="${f ? 'y' : ''} ${pre ? 'pre' : fut ? 'fut' : ''} ${d === hoje ? 'hj' : ''}" style="--k:${Math.round(k * 100)}" ${pre || fut ? 'disabled' : `data-a="hab" data-d="${d}" data-h="${esc(h.ID)}"`} aria-label="${esc(h.Nome)}, ${fmtCurto(d)}${f ? ', feito' : ''}">${f ? ic('check') : q ? `<em>${fmtQtd(q)}</em>` : ''}</button>`; }).join('');
   return `<div class="hl ${feito(hoje, h.ID) ? 'ok' : ''}" style="--cor:${cor};--i:${i}"><button type="button" class="hl-n" data-a="habCal" data-id="${esc(h.ID)}"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></button><div class="hl-s">${bolas}</div></div>`;
 }
-function linhasHab(hab, hoje) { // uma lista só, na ordem que a pessoa escolheu
-  const ini = inicioSemana(hoje), dias = `<div class="hl-cab"><span></span><div class="hl-s">${[...Array(7)].map((_, j) => { const d = somaDias(ini, j); return `<i class="${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}</i>`; }).join('')}</div></div>`;
-  return `<div class="hl-box">${dias}${hab.map((h, i) => linhaHab(h, i, hoje)).join('')}</div>`;
+function linhasHab(hab, hoje) { // uma lista só, na ordem que a pessoa escolheu; as setas mostram as semanas anteriores
+  const off = Math.max(0, num(E.habSem)), ini = somaDias(inicioSemana(hoje), -7 * off), fim = somaDias(ini, 6);
+  const nav = `<span class="hl-nav"><button type="button" data-a="habSem" data-n="1" aria-label="Semana anterior">${ic('chevl')}</button><b>${off ? `${fmtCurto(ini)} a ${fmtCurto(fim)}` : 'Esta semana'}</b><button type="button" data-a="habSem" data-n="-1" aria-label="Próxima semana" ${off ? '' : 'disabled'}>${ic('chev')}</button></span>`;
+  const dias = `<div class="hl-cab">${nav}<div class="hl-s">${[...Array(7)].map((_, j) => { const d = somaDias(ini, j); return `<i class="${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}</i>`; }).join('')}</div></div>`;
+  return `<div class="hl-box">${dias}${hab.map((h, i) => linhaHab(h, i, hoje, ini)).join('')}</div>`;
 }
 /** Calendário do mês de um hábito. */
 function abrirCalHab(id, ym) {
@@ -17803,6 +17806,7 @@ function jardimMontar() {
     JD3 = { chave, canvas: cv, api: Lote3D.criarMundo(cv, Object.assign(op, { cresceu, onPronto: () => { E.jd3Pronto = true; },
       onToque: n => { vibrar(8); const nm = JD_NOMES()[n]; if (nm) toast(nm); else if (JARDIM_ESP[n]) toast(n); },
       onMapa: (i, lista) => jdSalvaIlha(i, lista),
+      onZoom: z => { E.jdZoom = z; },
       onDeco: (i, d) => { const b = jdIlhas()[i]; if (!b) return; const all = jdDeco(); if (Object.keys(d).length) all[b] = d; else delete all[b]; salvarConfig({ JardimDeco: JSON.stringify(all) }, ''); if (JD3) JD3.chave = jdChave(); },
       onIlha: i => { E.jdIlha = i; jdAtualizaNav(i); },
       onSel: k => { const p = $('jdPalcoW'); if (!p) return; p.classList.toggle('com-sel', !!k); p.classList.toggle('sel-ani', !!k && String(k).startsWith('ani:') && nCoresAni(aniId(k)) > 1); const d = $('jdEdDica'); if (d) d.textContent = k ? `${jdNomeK(k)}: arraste para mover` : 'Toque em algo para escolher'; } })) };
@@ -17827,7 +17831,7 @@ function telaJardim() {
   <div class="jd-ws ${ed ? 'ed' : ''}"><div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
     <div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
     <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(jdIlhaNome(ambId))}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
-    <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><span class="jd-zm"><button class="zm" data-a="jdZoom" data-v="-1" aria-label="Afastar">${ic('minus')}</button><button class="zm" data-a="jdZoom" data-v="1" aria-label="Aproximar">${ic('plus')}</button></span><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdCorSel" class="jd-so-ani">${ic('palette')}<small>Cor</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
+    <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><span class="jd-zm"><button class="zm" data-a="jdZoom" data-v="-1" aria-label="Afastar">${ic('minus')}</button><button class="zm" data-a="jdZoom" data-v="1" aria-label="Aproximar">${ic('plus')}</button></span><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
     </div>
   ${guardados}</div>${ed ? '' : info}
   ${ed || !IL_ON ? '' : `<button class="jd-il" data-a="jogoIlhas"><i class="il-arte">${IL_ARTE}</i><span><b>Ilhas no céu</b><small>${(jgRec().ilhas || {}).rec ? `Recorde ${jgRec().ilhas.rec}` : 'Ganhe moedas pulando'}</small></span><em>Jogar</em></button>`}
