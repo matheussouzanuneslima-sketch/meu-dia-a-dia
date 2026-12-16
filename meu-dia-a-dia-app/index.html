@@ -1176,6 +1176,18 @@
   /* Barra de baixo com vidro fosco */
   .bnav { background: color-mix(in srgb, var(--card) 80%, transparent) !important; -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); }
 
+  /* v206 · agenda (compromisso, folga, férias): sem barra de rolagem; no computador, calendário à esquerda e campos à direita */
+  .painel.ag-larga { scrollbar-width: none; } .painel.ag-larga::-webkit-scrollbar { display: none; }
+  @media (max-width: 699px) { .painel.ag-larga { max-height: 100dvh; } }
+  @media (min-width: 900px) {
+    .painel.ag-larga { max-width: 880px; max-height: 94vh; padding: 18px 22px 22px; }
+    .ag-larga .cp-top { padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .ag-gr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "c f1" "c f"; grid-template-rows: auto 1fr; column-gap: 24px; }
+    .ag-gr > .ag-c { grid-area: c; padding-right: 24px; border-right: 1px solid var(--line); } .ag-gr > .ag-f1 { grid-area: f1; } .ag-gr > .ag-f { grid-area: f; }
+    .ag-gr:not(:has(.ag-f1)) { grid-template-areas: "c f"; grid-template-rows: auto; }
+    .ag-larga .fc-g button { height: 44px; }
+    .ag-larga .cp-l { margin-top: 10px; margin-bottom: 6px; } .ag-larga textarea.cp-in { min-height: 52px; height: 52px; } .ag-larga .cp-salvar { margin-top: 12px; } .ag-larga .cp-sw small { display: none; }
+  }
   .fer-cal { margin-top: 6px; }
   .fer-cal .mhead { margin-bottom: 6px; }
   .fc-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; text-align: center; }
@@ -3670,6 +3682,19 @@
   .jd-palco { position: relative; aspect-ratio: 1 / 1.04; max-height: min(64vh, 540px); min-height: 300px; width: 100%; margin: 2px 0 12px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #efe2c8, #dcc39d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); transition: background .6s; }
   .jd-palco.b-praia { background: linear-gradient(180deg, #e4f1ee, #e6d3ad); } .jd-palco.b-zen { background: linear-gradient(180deg, #f8e6e6, #e7cfb8); } .jd-palco.b-inverno { background: linear-gradient(180deg, #e9eef3, #cfd8e2); } .jd-palco.b-floresta { background: linear-gradient(180deg, #dfe6d2, #b9c7a6); } .jd-palco.b-deserto { background: linear-gradient(180deg, #f6e2c4, #e2b98c); }
   .jd-palco.noite.noite { background: radial-gradient(120% 85% at 50% 0%, #3d4688, #1b2049 72%); } .jd-palco.noite.b-floresta { background: radial-gradient(120% 85% at 50% 0%, #4b3b88, #1a1538 72%); }
+  /* v206 · palco com paisagem ao fundo (céu, sol, nuvens e morros enevoados) e controles de vidro */
+  .jd-palco { background: linear-gradient(180deg, #d6ebf1 0%, #edf2e4 50%, #e7d6b5 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.35), 0 18px 36px -28px rgba(60,40,10,.45); }
+  .jd-palco::before { content: ''; position: absolute; inset: 0; pointer-events: none; transition: opacity .6s;
+    background: radial-gradient(circle at 80% 13%, rgba(255,246,214,.95) 0 4.5%, rgba(255,236,180,.45) 6%, transparent 17%),
+      radial-gradient(22% 5% at 18% 19%, rgba(255,255,255,.85), transparent 70%), radial-gradient(14% 4% at 27% 16%, rgba(255,255,255,.8), transparent 70%),
+      radial-gradient(19% 4.4% at 66% 27%, rgba(255,255,255,.7), transparent 70%), radial-gradient(11% 3.4% at 74% 24.5%, rgba(255,255,255,.7), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C60 30 110 40 160 62 S270 20 330 46 S390 60 400 52 V140 H0Z' fill='%23fff' fill-opacity='.38'/%3E%3Cpath d='M0 96 C70 66 130 80 200 92 S320 64 400 84 V140 H0Z' fill='%23fff' fill-opacity='.42'/%3E%3C/svg%3E") ;
+    background-repeat: repeat-x; background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 52%;
+    background-position: var(--gx, 0px) 0, var(--gx, 0px) 0, var(--gx, 0px) 0, var(--gx, 0px) 0, var(--gx, 0px) 0, calc(var(--gx, 0px) * .6) 100%; }
+  .jd-palco.noite::before { opacity: .12; }
+  .jd-ctl button, .jd-nav { background: linear-gradient(160deg, rgba(255,255,255,.86), rgba(255,255,255,.52)); -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.5), 0 8px 18px -10px rgba(40,30,10,.4); }
+  .jd-palco.noite .jd-ctl button, .jd-palco.noite .jd-nav { background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.14); }
+  .jd-ctl button.on { background: #4fb35a; }
   .jd-host, .jd-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .jd-cv { cursor: grab; } .jd-cv:active { cursor: grabbing; }
   .jd-ctl { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 2; } .jd-ctl button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 18px; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
   .jd-palco.noite .jd-ctl button { background: rgba(255,255,255,.16); }
@@ -3708,6 +3733,16 @@
   .jd-edbar button.pr { background: #4fb35a; color: #fff; } .jd-edbar .jd-so-ani { display: none; } .lj-hab { display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--sub); margin: -2px 0 2px; } .lj-hab svg.i { width: 11px; height: 11px; } .jd-palco.sel-ani .jd-edbar .jd-so-ani { display: grid; } .jd-col3 button.bloq .m3d { filter: grayscale(.8); opacity: .55; } .jd-col3 button em { display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal; font-size: 10px; font-weight: 800; color: var(--sub); } .jd-col3 button em svg.i { width: 11px; height: 11px; } .jd-cores { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } .jd-palco:not(.com-sel) .jd-edbar button:not(.pr) { opacity: .35; pointer-events: none; }
   .jd-palco.editando .jd-edbar { display: flex; } .jd-palco.editando .jd-dica, .jd-palco.editando .jd-nav, .jd-palco.editando .jd-ctl button:not([data-a="jdEditar"]) { display: none; } .jd-palco.editando { box-shadow: inset 0 0 0 3px #4fb35a; }
   .jd-palco.noite .jd-edbar { background: rgba(30,32,60,.82); color: #fff; } .jd-palco.noite .jd-edbar button:not(.pr) { background: rgba(255,255,255,.1); }
+  /* v206 · editar no computador: ilha grande no centro e painel de itens ao lado */
+  @media (min-width: 900px) {
+    .jd-ws.ed { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+    .jd-ws.ed .jd-palco { aspect-ratio: auto; height: calc(100vh - 150px); max-height: none; min-height: 460px; margin: 0; }
+    .jd-ws.ed .jd-guard { position: sticky; top: 16px; max-height: calc(100vh - 150px); overflow: auto; scrollbar-width: none; margin: 0; padding: 16px; border-radius: 24px; background: linear-gradient(180deg, var(--card), color-mix(in srgb, var(--card) 92%, #8ab07a)); box-shadow: var(--sh), inset 0 1px 0 rgba(255,255,255,.6); }
+    .jd-ws.ed .jd-guard::-webkit-scrollbar { display: none; }
+    .jd-ws.ed .jd-guard .jd-col3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .jd-ws.ed .jd-guard .jd-col3 button { transition: transform .2s cubic-bezier(.2,1.6,.4,1), box-shadow .2s; } .jd-ws.ed .jd-guard .jd-col3 button:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px #4fb35a, 0 10px 18px -12px rgba(40,80,30,.5); }
+    .jd-ws.ed .jd-edbar { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); min-width: 440px; border-radius: 99px; background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.6)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 1px 0 #fff, 0 14px 30px -16px rgba(40,30,10,.5); }
+  }
   .jd-palco.b-selva { background: linear-gradient(180deg, #e3f2d9, #c3dfb0); } .jd-palco.b-lagoa { background: linear-gradient(180deg, #e2f0f4, #c9e2cf); } .jd-palco.b-colinas { background: linear-gradient(180deg, #eef6e2, #d6ebc0); } .jd-palco.b-coral { background: linear-gradient(180deg, #dff4f4, #f1e3c4); } .jd-palco.b-pantano { background: linear-gradient(180deg, #e4e9dc, #c8d2b8); } .jd-palco.b-doces { background: linear-gradient(180deg, #fde8f1, #f3d0e2); } .jd-palco.b-vulcao { background: linear-gradient(180deg, #efe2dc, #cdb8b4); } .jd-palco.b-cristal { background: linear-gradient(180deg, #ece6f8, #cfc4ea); } .jd-palco.b-geleira { background: linear-gradient(180deg, #eef4fa, #d4e2f0); }
   .jd-palco.b-bruxas { background: linear-gradient(180deg, #e9dcf0, #cdb6d6); } .jd-palco.b-natal { background: linear-gradient(180deg, #eef2f6, #d6e0ea); } .jd-palco.b-pascoa { background: linear-gradient(180deg, #fbeef3, #f0dce6); } .jd-palco.b-outono { background: linear-gradient(180deg, #f6e6cf, #e6c9a0); }
   .jd-palco.noite.b-bruxas { background: radial-gradient(120% 85% at 50% 0%, #4a2f6e, #1a1030 72%); }
@@ -3716,6 +3751,15 @@
   .ipg-t { min-width: 0; display: grid; gap: 3px; justify-items: start; }
   .ipg-t small { font-size: 11px; letter-spacing: .08em; color: var(--mut); } .ipg-t b { font-weight: 600; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ipg-t em { font-style: normal; font-size: 11.5px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* v206 · cartão da planta (verde-escuro com anel de progresso) */
+  .card.jd-pl { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px 12px 12px; margin-bottom: 12px; border: 0; text-align: left; color: #fff; border-radius: 22px; cursor: pointer;
+    background: linear-gradient(135deg, #4b6b43, #2f4a2c); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 14px 26px -18px rgba(30,60,20,.7); }
+  .card.jd-pl.sede { background: linear-gradient(135deg, #8a6a3c, #5e4524); }
+  .jd-pl-pv { flex: 0 0 64px; height: 64px; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #cfe8f0, #eaf2dc); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); } .jd-pl-pv .m3d { display: block; width: 100%; height: 100%; } .jd-pl-pv img { width: 100%; height: 100%; object-fit: cover; }
+  .jd-pl-t { flex: 1; min-width: 0; display: grid; gap: 3px; } .jd-pl-t b { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .jd-pl-t small { font-size: 13px; font-weight: 600; opacity: .72; }
+  .jd-pl-an { position: relative; flex: 0 0 52px; height: 52px; display: grid; place-items: center; } .jd-pl-an svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .jd-pl-an circle { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 4; } .jd-pl-an circle.v { stroke: #a6e07a; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1); } .jd-pl.sede .jd-pl-an circle.v { stroke: #fbbf6a; }
+  .jd-pl-an i { font-style: normal; font-size: 12.5px; font-weight: 800; }
   .ini-jd { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px 10px 10px; } .ini-jd > svg { flex: none; width: 18px; height: 18px; color: var(--sub); }
   .ini-jd-pv { flex: 0 0 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--soft); } .ini-jd-pv .m3d { display: block; width: 100%; height: 100%; } .ini-jd-pv img { width: 100%; height: 100%; object-fit: cover; }
   .ini-jd-t { flex: 1; min-width: 0; display: grid; gap: 3px; } .ini-jd-t small { font-size: 12px; font-weight: 700; color: var(--sub); } .ini-jd-t b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ini-jd-t .sede { color: #c2410c; } .ini-jd-t .jd-bar { margin: 2px 0; }
@@ -5081,6 +5125,44 @@
   .gv .gv-play svg.i { width: 16px; height: 16px; }
   @media (prefers-reduced-motion: no-preference) { .gv { animation: gxFundo .25s ease both; } .gv.saindo { animation: gvSai .25s ease both; } @keyframes gvSai { to { opacity: 0; } } }
   .gv.saindo { pointer-events: none; }
+  /* v205 · hábitos em linhas finas */
+  .hl-box { margin-bottom: 14px; padding: 6px 10px 8px; border-radius: 22px; background: var(--card); box-shadow: var(--sh), inset 0 0 0 1px var(--line); }
+  .hl, .hl-cab { display: flex; align-items: center; gap: 8px; min-height: 40px; } .hl-cab { min-height: 26px; }
+  .hl + .hl { border-top: 1px solid color-mix(in srgb, var(--tx) 6%, transparent); }
+  .hl-cab > span { flex: 1; } .hl-cab i { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--sub); text-align: center; } .hl-cab i.hj { color: var(--tx); }
+  .hl-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; font: inherit; color: var(--tx); text-align: left; }
+  .hl-ic { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 8px; color: var(--cor); background: color-mix(in srgb, var(--cor) 14%, transparent); } .hl-ic svg.i { width: 13px; height: 13px; }
+  .hl-n b { font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hl-n small { flex: none; font-size: 11px; font-weight: 800; color: #ea580c; } .hl-n small::before { content: '•'; margin-right: 3px; opacity: .5; }
+  .hl-s { flex: none; display: grid; grid-template-columns: repeat(7, 24px); gap: 3px; }
+  .hl-s button { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; color: #fff;
+    background: radial-gradient(closest-side, var(--card) 80%, transparent 84% 100%), conic-gradient(var(--cor) calc(var(--k) * 1%), color-mix(in srgb, var(--tx) 12%, transparent) 0); transition: transform .2s cubic-bezier(.2,1.6,.4,1); }
+  .hl-s button.y { background: var(--cor); } .hl-s button svg.i { width: 13px; height: 13px; stroke-width: 3.2; }
+  .hl-s button.hj:not(.y) { background: radial-gradient(closest-side, var(--card) 80%, transparent 84% 100%), conic-gradient(var(--cor) calc(var(--k) * 1%), color-mix(in srgb, var(--cor) 35%, transparent) 0); }
+  .hl-s button.fut, .hl-s button.pre { opacity: .35; } .hl-s button.pre { background: none; }
+  .hl-s button em { font-style: normal; font-size: 10px; font-weight: 800; color: var(--tx); }
+  .hl-s button:active { transform: scale(.86); }
+  @media (prefers-reduced-motion: no-preference) { .hl-s button.pop { animation: hlPop .45s cubic-bezier(.2,1.6,.4,1); } @keyframes hlPop { 0% { transform: scale(.5); } 60% { transform: scale(1.18); } } }
+  @media (max-width: 340px) { .hl-s { grid-template-columns: repeat(7, 22px); gap: 2px; } .hl-s button { width: 22px; height: 22px; } }
+  .tsec .rot-modo { margin-right: 8px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--tx) 6%, transparent); color: var(--sub); display: grid; place-items: center; } .tsec .rot-modo:first-of-type { margin-left: auto; } .tsec .rot-modo svg.i { width: 15px; height: 15px; }
+  .fsc { position: fixed; z-index: 99990; pointer-events: none; width: 0; height: 0; }
+  .fsc i { position: absolute; left: -3px; top: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--c); animation: fscVoa .6s cubic-bezier(.1,.8,.3,1) forwards; }
+  .fsc u { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid var(--c); animation: fscAnel .5s ease-out forwards; }
+  @keyframes fscVoa { from { transform: rotate(var(--a)) translateX(6px) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateX(var(--l)) scale(.3); opacity: 0; } }
+  @keyframes fscAnel { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+  .cft { position: fixed; inset: 0; z-index: 99991; pointer-events: none; overflow: hidden; }
+  .cft i { position: absolute; bottom: -10px; width: var(--w); height: calc(var(--w) * 1.6); border-radius: 2px; background: var(--c); animation: cftSobe var(--d) cubic-bezier(.15,.7,.3,1) forwards; }
+  @keyframes cftSobe { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) * 1.5)) rotate(var(--r)); opacity: 0; } }
+  .hcal-t { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .hcal-t b { font-size: 18px; } .hcal-t .hl-ic { width: 36px; height: 36px; border-radius: 12px; } .hcal-t .hl-ic svg.i { width: 18px; height: 18px; }
+  .hcal-g { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; margin-top: 8px; }
+  .hcal-g .h { text-align: center; font-size: 11px; font-weight: 800; color: var(--sub); padding-bottom: 4px; }
+  .hcal-g button { height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--tx); border-radius: 50%; }
+  .hcal-g button:disabled { color: color-mix(in srgb, var(--tx) 30%, transparent); }
+  .hcal-g button.y { background: color-mix(in srgb, var(--cor) 22%, transparent); color: color-mix(in srgb, var(--cor) 60%, var(--tx)); }
+  .hcal-g button.y.ea { border-top-left-radius: 0; border-bottom-left-radius: 0; } .hcal-g button.y.ed { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .hcal-g button.hj { box-shadow: inset 0 0 0 2px var(--cor); } .hcal-g button.hj.y { background: var(--cor); color: #fff; }
+  .hcal-bar { position: relative; height: 42px; margin-top: 16px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--tx) 6%, transparent); display: flex; align-items: center; justify-content: flex-end; padding-right: 16px; }
+  .hcal-bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--cor); border-radius: 999px; } .hcal-bar span { position: relative; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -5423,7 +5505,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '204', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '205', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6669,9 +6751,9 @@ function abrirFerias(id, pre) {
   E.ferAntes = f ? Object.assign({}, f) : null;
   E.ferMes = String(E.fer.Inicio || hojeIso()).slice(0, 7); E.ferPasso = E.fer.Inicio ? 0 : 0;
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${f ? 'Editar férias' : pre ? 'Férias do calendário' : 'Programar férias'}</b><button class="ibtn escuro" data-a="ferSalvar" aria-label="Salvar">${ic('check')}</button></div>
-    <input type="hidden" id="ferIni" value="${esc(String(E.fer.Inicio).slice(0, 10))}">
+    <input type="hidden" id="ferIni" value="${esc(String(E.fer.Inicio).slice(0, 10))}"><div class="ag-gr"><div class="ag-c">
     <div class="fer-cal" id="ferCal" data-desliza="ferMes"></div>
-    <div class="cp-2"><div><label class="cp-l">Primeiro dia</label><div class="cp-in fer-v" id="ferVIni"></div></div><div><label class="cp-l">Último dia</label><div class="cp-in fer-v" id="ferVFim"></div></div></div>
+    <div class="cp-2"><div><label class="cp-l">Primeiro dia</label><div class="cp-in fer-v" id="ferVIni"></div></div><div><label class="cp-l">Último dia</label><div class="cp-in fer-v" id="ferVFim"></div></div></div></div><div class="ag-f">
     <label class="cp-l" for="ferDias">Quantos dias</label><div class="cp-ops" id="ferDiasOps"></div>
     <input class="cp-in" id="ferDias" inputmode="numeric" value="${num(E.fer.Dias) || ''}" style="margin-top:6px" placeholder="Outro número">
     <p class="dica-t nota" style="margin-top:6px">${feriasCorridas() ? 'Contando dias corridos (fim de semana e feriado entram).' : 'Contando só dias úteis: sábado, domingo e feriado (também os FERI da agenda) não contam.'} Muda na engrenagem da Agenda.</p>
@@ -6680,7 +6762,7 @@ function abrirFerias(id, pre) {
     <p class="dica-t nota" style="margin-top:6px">“Agendada” marca os dias como ${esc(codigoFerias())} no calendário sozinho. Pretensão e pendente aparecem tracejadas.</p>
     <label class="cp-l" for="ferObs">Observação</label><textarea class="cp-in" id="ferObs" placeholder="Opcional">${esc(E.fer.Obs || '')}</textarea>
     <button class="cp-salvar" data-a="ferSalvar">Salvar férias</button>
-    ${f ? '<button class="cp-excluir" data-a="ferExcluir">Excluir</button>' : ''}`);
+    ${f ? '<button class="cp-excluir" data-a="ferExcluir">Excluir</button>' : ''}</div></div>`, 'ag-larga');
   pintarFerias();
 }
 /** Calendário das férias: o período escolhido fica pintado (dias que não contam aparecem mais claros). */
@@ -6772,20 +6854,20 @@ function abrirComp(id, pre) {
   if (!OPS_COMP.Lembrar.includes(o.Lembrar)) o.Lembrar = '1 h antes';
   if (!OPS_COMP.Repetir.includes(o.Repetir)) o.Repetir = 'Não';
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${c ? 'Editar compromisso' : 'Novo compromisso'}</b><button class="ibtn escuro" data-a="cpSalvar" aria-label="Salvar">${ic('check')}</button></div>
-    ${c ? '' : `<label class="cp-l" for="cpTxt">Escreva do seu jeito</label><input class="cp-in rapido-cp" id="cpTxt" placeholder="Ex.: dentista sexta 14h" autocomplete="off" enterkeyhint="done">`}
+    <div class="ag-gr"><div class="ag-f1">${c ? '' : `<label class="cp-l" for="cpTxt">Escreva do seu jeito</label><input class="cp-in rapido-cp" id="cpTxt" placeholder="Ex.: dentista sexta 14h" autocomplete="off" enterkeyhint="done">`}
     <label class="cp-l" for="cpTit">O que é</label><input class="cp-in big" id="cpTit" value="${esc(o.Titulo)}" placeholder="Dentista, reunião, aula…" autocomplete="off">
-    <label class="cp-l">Tipo</label><div class="cp-tipos" id="cpTipos">${tiposCompHtml()}</div>
+    <label class="cp-l">Tipo</label><div class="cp-tipos" id="cpTipos">${tiposCompHtml()}</div></div><div class="ag-c">
     <input type="hidden" id="cpData" value="${esc(String(o.Data).slice(0, 10))}"><input type="hidden" id="cpHora" value="${esc(horaComp(o))}">
     <label class="cp-l">Quando</label><div class="cp-quando" id="cpQuando"></div>
     <label class="cp-l">Horário</label><div id="cpHorario"></div>
-    <div class="cp-res" id="cpRes"></div>
+    <div class="cp-res" id="cpRes"></div></div><div class="ag-f">
     <label class="cp-l" for="cpLocal">Local</label><input class="cp-in" id="cpLocal" value="${esc(o.Local || '')}" placeholder="Opcional">
     <label class="cp-l">Lembrar</label><div class="cp-ops" id="cpLembrar">${opsCompHtml('Lembrar')}</div>
     <label class="cp-l">Repetir</label><div class="cp-ops" id="cpRepetir">${opsCompHtml('Repetir')}</div>
     <button class="cp-sw" data-a="cpAgenda"><div>Colocar no Google Agenda<small>${modoFirebase() ? 'Ao salvar, abre o Google Agenda já preenchido: é só confirmar lá' : 'Aparece também no calendário do celular'}</small></div><span class="tgl ${o.NaAgenda !== false ? 'on' : ''}" id="cpTgl"></span></button>
     <label class="cp-l" for="cpObs">Observação</label><textarea class="cp-in" id="cpObs" placeholder="Opcional">${esc(o.Obs || '')}</textarea>
     <button class="cp-salvar" data-a="cpSalvar">Salvar compromisso</button>
-    ${c ? '<button class="cp-excluir" data-a="cpExcluir">Excluir compromisso</button>' : ''}`);
+    ${c ? '<button class="cp-excluir" data-a="cpExcluir">Excluir compromisso</button>' : ''}</div></div>`, 'ag-larga');
   E.cpMes = String(o.Data || hojeIso()).slice(0, 7); E.cpPer = null;
   pintarQuando();
   setTimeout(() => { const el = $('cpTxt') || $('cpTit'); if (el && matchMedia('(min-width: 900px)').matches) el.focus(); }, 50);
@@ -6976,6 +7058,13 @@ const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'nu
 const jardimColecao = () => { try { return JSON.parse(cfg('JardimColecao', '') || '[]'); } catch (e) { return []; } };
 const jardimEtapa = (p, st) => { const x = JARDIM_ESP[p.e]; return st === 5 ? (x.fim || 'Florida') : st >= 2 && x.n && !(p.s && st < 2) ? x.n[st - 2] : JARDIM_NOMES[st]; };
 const jardimNome = (p, st) => p.s && st < 2 ? 'Semente surpresa' : p.e;
+/** v206 · cartão da planta: miniatura, nome, idade e anel de progresso até florir (sem textos de ajuda). */
+function cartaoPlanta(j, img, acao) {
+  const tot = JARDIM_DIAS[JARDIM_DIAS.length - 1], pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, tot) / tot * 100), idade = Math.max(0, Math.round((paraDate(hojeIso()) - paraDate(j.p.d)) / 864e5)) + 1;
+  const sub = j.sede ? 'Com sede' : j.st === 5 ? 'Floresceu' : idade < 14 ? `${idade} ${idade === 1 ? 'dia' : 'dias'}` : `${Math.floor(idade / 7)} semanas`, R = 21, C = 2 * Math.PI * R;
+  return `<button type="button" class="card escuro jd-pl ${j.sede ? 'sede' : ''}" ${acao}><span class="jd-pl-pv">${img}</span><span class="jd-pl-t"><b>${esc(jardimNome(j.p, j.st))}</b><small>${sub}</small></span>
+    <span class="jd-pl-an"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="${R}"/><circle class="v" cx="25" cy="25" r="${R}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct / 100)).toFixed(1)}"/></svg><i>${pct}%</i></span></button>`;
+}
 function jardimEstado() {
   const hab = habitosAtivos(); if (!hab.length) return null;
   const p = jardimPlanta(); if (!p) return { vazio: true };
@@ -7183,7 +7272,7 @@ function telaHabitos() {
   return `${cabeca('Hábitos', 'Rotina, semana e to-dos', `<button class="jd-topo" data-a="jardimAbre" aria-label="Abrir o jardim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg><span>Jardim</span></button>`)}
   ${widgetSequencia(hab, feitos, p, melhor, hoje)}
   ${cartaoJardim()}
-  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoHabitos('hab')}${secaoDupla()}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
+  <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoDupla()}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
 }
 
 
@@ -7435,16 +7524,16 @@ function abrirFolga(id, valoresTemp) {
   E.fgId = id; E.fgAlvo = E.fg.tipo === 'FOLGA COMPENSATÓRIA' && !E.fg.trabalhada ? 'trabalhada' : 'folga';
   E.fgMes = String(E.fg.folga || E.fg.trabalhada || hojeIso()).slice(0, 7);
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${f ? 'Editar folga' : 'Nova folga'}</b><button class="ibtn escuro" data-a="fgSalvar" aria-label="Salvar">${ic('check')}</button></div>
-    <label class="cp-l">Tipo</label><div class="cp-ops" id="fgTipo"></div>
-    <div class="fg-alvo" id="fgAlvo"></div>
-    <div class="fer-cal" id="fgCal" data-desliza="fgMes"></div>
+    <div class="ag-gr"><div class="ag-f1"><label class="cp-l">Tipo</label><div class="cp-ops" id="fgTipo"></div></div>
+    <div class="ag-c"><div class="fg-alvo" id="fgAlvo"></div>
+    <div class="fer-cal" id="fgCal" data-desliza="fgMes"></div></div><div class="ag-f">
     <div class="fer-calc" id="fgCalc"></div>
     <label class="fg-ch"><input type="checkbox" id="fgEmail" ${E.fg.email ? 'checked' : ''}> <span>Tem e-mail ou chamado</span></label>
     <input class="cp-in" id="fgCham" value="${esc(E.fg.chamado || '')}" placeholder="Nº do chamado (ex.: HRREQ…)" ${E.fg.email ? '' : 'hidden'} autocomplete="off">
     <label class="cp-l" for="fgObs">Anotações</label><textarea class="cp-in" id="fgObs" placeholder="Opcional">${esc(E.fg.anotacoes || '')}</textarea>
     <button class="fg-rh" data-a="fgEmailRH">${ic('mail')} Escrever e-mail para o RH</button>
     <button class="cp-salvar" data-a="fgSalvar">Salvar folga</button>
-    ${f ? '<button class="cp-excluir" data-a="fgExcluir">Excluir</button>' : ''}`);
+    ${f ? '<button class="cp-excluir" data-a="fgExcluir">Excluir</button>' : ''}</div></div>`, 'ag-larga');
   $('fgEmail').addEventListener('change', e => { $('fgCham').hidden = !e.target.checked; if (e.target.checked) $('fgCham').focus(); });
   pintarFolga();
 }
@@ -7549,7 +7638,7 @@ function abrirQtd(d, hid) {
 function gravarQtd(d, hid, v) {
   const id = d + '_' + hid;
   if (v <= 0) { if (logDe(d, hid)) excluirItem('HabitosLog', id, ''); return; }
-  salvarItem('HabitosLog', { ID: id, Data: d, HabitoID: hid, Qtd: Math.round(v * 100) / 100 }, '');
+  const ant = logDe(d, hid); salvarItem('HabitosLog', Object.assign({ ID: id, Data: d, HabitoID: hid, Qtd: Math.round(v * 100) / 100 }, d === hojeIso() ? { Hora: ant && ant.Hora && feitoLog(ant) ? ant.Hora : agoraHM() } : {}), '');
 }
 const feitosNaSemana = (ini, hid) => [...Array(7)].filter((_, i) => feito(somaDias(ini, i), hid)).length;
 function sequencia(h) {
@@ -9502,14 +9591,15 @@ function rotinaGrade() {
   if (!hab.length) return `<div class="tsec"><b>Rotina de hoje</b></div><div class="vazio-ag">${ic('habits')}<b>Nenhum hábito ainda</b><button class="bt2" data-a="novoHabito">${ic('plus')}Hábito</button></div>`;
   const falta = hab.length - feitos;
   const ed = E.editHab;
-  return `<div class="tsec"><b>Rotina de hoje</b><button class="lk" data-a="modoEditarHab" style="font-weight:800">${ed ? 'Pronto' : 'Editar'}</button></div>
-  <div class="rot-g ${ed ? 'editando' : ''}">${hab.map((h, i) => {
+  const lista = rotLista() && !ed;
+  return `<div class="tsec"><b>Rotina de hoje</b>${ed ? '' : `<button class="rot-modo" data-a="novoHabito" aria-label="Novo hábito">${ic('plus')}</button><button class="rot-modo" data-a="rotModo" aria-label="${lista ? 'Ver em grade' : 'Ver em lista'}">${ic(lista ? 'grid' : 'list')}</button>`}<button class="lk" data-a="modoEditarHab" style="font-weight:800">${ed ? 'Pronto' : 'Editar'}</button></div>
+  ${lista ? linhasHab(hab, hoje) : `<div class="rot-g ${ed ? 'editando' : ''}">${hab.map((h, i) => {
     const ok = feito(hoje, h.ID), m = metaDia(h), ms = metaSemana(h), [n, cor] = iconeHab(h, i), seq = +sequencia(h) || 0;
     const sub = m ? `${fmtQtd(qtdDe(hoje, h.ID))} de ${fmtQtd(m)} ${esc(h.Unidade || '')}` : ms ? `${feitosNaSemana(inicioSemana(hoje), h.ID)} de ${ms} na semana` : `${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}`;
     if (ed) return `<div class="rg ed" data-a="editarHabito" data-id="${esc(h.ID)}">${tile(n, cor)}<span class="ck-ed">${ic('pen')}</span><b>${esc(h.Nome)}</b><small>Editar</small></div>`;
     return `<div class="rg ${ok ? 'ok' : ''} ${!ms && seq >= 7 ? 'brilha' : ''}" data-a="hab" data-d="${hoje}" data-h="${esc(h.ID)}">${tile(n, cor)}<span class="ck">${ok ? ic('check') : ''}</span>
       <b>${esc(h.Nome)}</b><small>${sub}</small>${m && !ok ? `<button class="maisq" data-a="habMais" data-d="${hoje}" data-h="${esc(h.ID)}" aria-label="Somar ${fmtQtd(passoDe(h))}">+${fmtQtd(passoDe(h))}</button>` : ''}
-      ${m ? `<i class="rg-bar"><i style="width:${Math.min(100, qtdDe(hoje, h.ID) / m * 100)}%"></i></i>` : ''}</div>`; }).join('')}</div>`;
+      ${m ? `<i class="rg-bar"><i style="width:${Math.min(100, qtdDe(hoje, h.ID) / m * 100)}%"></i></i>` : ''}</div>`; }).join('')}</div>`}`;
 }
 
 const CARTOES_INICIO = [
@@ -9575,8 +9665,7 @@ const CARTAO = {
     const esp = j.p.s && j.st < 2 ? '' : j.p.e, k = 'card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0), pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
     let c = null; try { c = JSON.parse(localStorage.getItem('mdd_jdIni') || 'null'); } catch (e) {}
     const img = c && c.k === k ? `<span class="m3d pronto"><img class="ok" src="${c.src}" alt=""></span>` : img3d(k);
-    return `<button class="card ini-jd" data-a="ir" data-v="jardim"><span class="ini-jd-pv">${img}</span><span class="ini-jd-t"><small>Plantando agora</small><b>${esc(jardimNome(j.p, j.st))}</b>
-      <span class="jd-bar"><i style="width:${pct}%"></i></span><small class="${j.sede ? 'sede' : ''}">${j.sede ? 'Com sede' : j.st === 5 ? 'Floresceu' : `${j.n} de ${j.prox} dias`}</small></span>${ic('chev')}</button>`;
+    return cartaoPlanta(j, img, 'data-a="ir" data-v="jardim"');
   },
   paginas() {
     const ns = T('Notas').filter(n => n.Inicio).sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))); if (!ns.length) return '';
@@ -11037,6 +11126,10 @@ const ACOES = {
   navGrupo: ({ g }) => { const a = ls.get(NAV_ABERTOS) || {}, its = NAV_GRUPOS.find(x => x[0] === g)[3], agora = a[g] !== undefined ? a[g] : its.some(x => x[0] === E.tela); a[g] = !agora; ls.set(NAV_ABERTOS, a); $('side').innerHTML = menuLateral(); },
   navMini: () => { ls.set(NAV_MINI, !ls.get(NAV_MINI)); $('side').innerHTML = menuLateral(); },
   modoEditarHab: () => { E.editHab = !E.editHab; render(); },
+  rotModo: () => { ls.set('mdd_rotModo', rotLista() ? 'grade' : 'lista'); vibrar(8); render(); },
+  habCal: ({ id }) => abrirCalHab(id),
+  habCalMes: ({ n }) => abrirCalHab(E.calHab.id, somaMes(E.calHab.ym, +n)),
+  habCalDia: ({ d }) => { const h = habPorId(E.calHab.id); if (metaDia(h)) return abrirQtd(d, h.ID); ACOES.hab({ d, h: h.ID }); abrirCalHab(E.calHab.id, E.calHab.ym); },
   confirmarFixo: ({ id }) => confirmarFixo(id),
   rmSalvar: () => salvarRemedio(),
   rmExcluir: () => { const id = E.rm.ID; fecharVeu(); excluirItem('Remedios', id); },
@@ -11130,8 +11223,10 @@ const ACOES = {
     if (metaDia(habPorId(h))) return abrirQtd(d, h);
     const id = d + '_' + h;
     const marcando = !T('HabitosLog').some(l => l.ID === id); if (marcando) som('ok');
+    if (marcando) { const el = document.querySelector(`.hl [data-a="hab"][data-h="${h}"][data-d="${d}"]`); if (el) faiscas(el, getComputedStyle(el.closest('.hl')).getPropertyValue('--cor').trim() || '#22c55e');
+      setTimeout(() => { const hab = habitosAtivos(); if (d === hojeIso() && hab.length > 1 && hab.every(x => feito(d, x.ID))) { confete(null, 60); toast('Dia completo! Todos os hábitos feitos'); } }, 120); }
     if (!marcando) excluirItem('HabitosLog', id, '');
-    else salvarItem('HabitosLog', { ID: id, Data: d, HabitoID: h }, '');
+    else salvarItem('HabitosLog', Object.assign({ ID: id, Data: d, HabitoID: h }, d === hojeIso() ? { Hora: agoraHM() } : {}), '');
     if (marcando) requestAnimationFrame(() => document.querySelectorAll(`[data-a="hab"][data-h="${h}"][data-d="${d}"]`).forEach((el, i) => { el.classList.add('pop'); }));
     else moedasGanhas.k = '';
   },
@@ -17320,6 +17415,48 @@ Object.assign(ACOES, {
     else salvarItem('Filmes', { Titulo: o.t, Tipo: o.tipo, Status: o.ok ? 'Visto' : 'Quero ver' }, 'Está na sua lista ✓'); setTimeout(pnDesenhar, 50); },
 });
 
+/* ===== Hábitos em linhas finas: a semana em bolinhas para marcar direto ===== */
+const agoraHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const minHM = h => { const m = String(h || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+const rotLista = () => ls.get('mdd_rotModo') !== 'grade';
+function confete(onde, n = 40) {
+  const cs = ['#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#facc15'], box = document.createElement('div'); box.className = 'cft';
+  box.innerHTML = [...Array(n)].map((_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 46}vw;--y:${-30 - Math.random() * 50}vh;--r:${Math.random() * 720 - 360}deg;--d:${(.9 + Math.random() * .9).toFixed(2)}s;--c:${cs[i % cs.length]};--w:${5 + Math.random() * 6}px;left:${40 + Math.random() * 20}%"></i>`).join('');
+  (onde || document.body).appendChild(box); setTimeout(() => box.remove(), 2200);
+}
+function faiscas(el, cor) {
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'fsc';
+  b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${cor}`;
+  b.innerHTML = [...Array(9)].map((_, i) => `<i style="--a:${i * 40 + Math.random() * 20}deg;--l:${20 + Math.random() * 16}px"></i>`).join('') + '<u></u>';
+  document.body.appendChild(b); setTimeout(() => b.remove(), 800);
+}
+/** Período em que o hábito costuma ser feito (pela hora marcada nos dias anteriores). */
+function linhaHab(h, i, hoje) {
+  const m = metaDia(h), [n, cor] = iconeHab(h, i), ini = inicioSemana(hoje);
+  const bolas = [...Array(7)].map((_, j) => { const d = somaDias(ini, j), pre = d < inicioHab(h), fut = d > hoje, f = !pre && !fut && feito(d, h.ID), q = m && !f && !fut ? qtdDe(d, h.ID) : 0;
+    const k = m ? Math.min(1, qtdDe(d, h.ID) / m) : f ? 1 : 0;
+    return `<button type="button" class="${f ? 'y' : ''} ${pre ? 'pre' : fut ? 'fut' : ''} ${d === hoje ? 'hj' : ''}" style="--k:${Math.round(k * 100)}" ${pre || fut ? 'disabled' : `data-a="hab" data-d="${d}" data-h="${esc(h.ID)}"`} aria-label="${esc(h.Nome)}, ${fmtCurto(d)}${f ? ', feito' : ''}">${f ? ic('check') : q ? `<em>${fmtQtd(q)}</em>` : ''}</button>`; }).join('');
+  return `<div class="hl ${feito(hoje, h.ID) ? 'ok' : ''}" style="--cor:${cor};--i:${i}"><button type="button" class="hl-n" data-a="habCal" data-id="${esc(h.ID)}"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></button><div class="hl-s">${bolas}</div></div>`;
+}
+function linhasHab(hab, hoje) { // uma lista só, na ordem que a pessoa escolheu
+  const ini = inicioSemana(hoje), dias = `<div class="hl-cab"><span></span><div class="hl-s">${[...Array(7)].map((_, j) => { const d = somaDias(ini, j); return `<i class="${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}</i>`; }).join('')}</div></div>`;
+  return `<div class="hl-box">${dias}${hab.map((h, i) => linhaHab(h, i, hoje)).join('')}</div>`;
+}
+/** Calendário do mês de um hábito. */
+function abrirCalHab(id, ym) {
+  const h = habPorId(id); if (!h) return; E.calHab = { id, ym: ym || hojeIso().slice(0, 7) };
+  const [a, mm] = E.calHab.ym.split('-').map(Number), hoje = hojeIso(), [n, cor] = iconeHab(h, habitosAtivos().indexOf(h)), i0 = inicioHab(h);
+  let g = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('');
+  for (let i = 0; i < new Date(a, mm - 1, 1).getDay(); i++) g += '<span></span>';
+  let feitos = 0, possiveis = 0;
+  for (let d = 1; d <= diasNoMes(a, mm); d++) { const k = iso(a, mm, d), f = feito(k, h.ID), pode = k >= i0 && k <= hoje, w = new Date(a, mm - 1, d).getDay(); if (pode) possiveis++; if (f) feitos++;
+    const ant = f && w !== 0 && feito(somaDias(k, -1), h.ID), dep = f && w !== 6 && feito(somaDias(k, 1), h.ID);
+    g += `<button type="button" class="${f ? 'y' : ''} ${ant ? 'ea' : ''} ${dep ? 'ed' : ''} ${k === hoje ? 'hj' : ''}" ${pode ? `data-a="habCalDia" data-d="${k}"` : 'disabled'}>${d}</button>`; }
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b><button class="ibtn" data-a="editarHabito" data-id="${esc(h.ID)}" aria-label="Editar">${ic('pen')}</button></div>
+    <div class="hcal" style="--cor:${cor}"><div class="hcal-t"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></div>
+    <div class="mhead"><b>${nomeMes(E.calHab.ym)}</b><div class="arrows arrows-sw"><button type="button" data-a="habCalMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="habCalMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
+    <div class="hcal-g">${g}</div><div class="hcal-bar"><i style="--w:${possiveis ? Math.round(feitos / possiveis * 100) : 0}%"></i><span><b>${feitos}</b>/${possiveis}</span></div></div>`);
+}
 /* ===== Assinaturas (Finanças) ===== */
 const ehAssin = r => r && r.Tipo !== 'Entrada' && (r.Assin === true || r.Categoria === 'Assinaturas');
 const ASSIN_EMO = [[/m[uú]sica|spotify|deezer|tidal|som/i, '🎵'], [/filme|s[eé]rie|stream|tv|netflix|prime|disney|max|globo/i, '🎬'], [/jogo|game|xbox|playstation|psn/i, '🎮'], [/nuvem|icloud|drive|armazen|backup|fotos/i, '☁️'],
@@ -17416,7 +17553,7 @@ function pintar3D(raiz) {
     for (const el of els) { const k = el.dataset.m3d; if (M3D[k]) { m3dPoe(el, M3D[k]); continue; } const u = await m3dLer(k); if (u) { M3D[k] = u; m3dPoe(el, u); } else falta.push(el); }
     if (!falta.length) return; await carregar3D();
     for (const el of falta) { if (!el.isConnected || el.classList.contains('ok')) continue; const k = el.dataset.m3d; if (!M3D[k]) { await (el.closest('#veu') ? new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0))) : ocioso()); if (!el.isConnected) continue; }
-      try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.ini-jd') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} } catch (e) {} }
+      try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.jd-pl') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} } catch (e) {} }
   })().catch(() => {});
 }
 const LJ_OK = '<svg class="lj-ok" viewBox="0 0 24 24" aria-label="Desbloqueado"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -17550,10 +17687,7 @@ function telaJardim() {
   if (!j) info = `<div class="card jd-card"><b>Seu jardim começa com um hábito</b><p class="nota">Crie um hábito e cada dia que você marcar faz sua planta crescer.</p><button class="btnp" data-a="ir" data-v="habitos">Ir para Hábitos</button></div>`;
   else if (j.vazio) info = `<div class="card jd-card"><b>Plante sua primeira semente</b><p class="nota">Ela cresce com os seus hábitos e, quando florir, fica no jardim para sempre.</p><button class="btnp" data-a="jardimSementes">Escolher semente</button></div>`;
   else { const esp = j.p.s && j.st < 2 ? '' : j.p.e, pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
-    info = `<div class="card jd-card jd-atual"><div class="jd-pv">${img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0))}</div><div class="jd-inf"><small>Plantando agora</small><b>${esc(jardimNome(j.p, j.st))}</b>
-      <span class="${j.sede ? 'sede' : ''}">${j.sede ? 'Com sede: marque um hábito hoje' : jardimEtapa(j.p, j.st)}</span><div class="jd-bar"><i style="width:${pct}%"></i></div>
-      <small class="nota">${j.st === 5 ? 'Floresceu e foi para a sua coleção' : `${j.n} de ${j.prox} dias com hábito para a próxima etapa`}</small>
-      <button class="btns" data-a="jardimSementes">${j.st === 5 ? 'Plantar outra' : E.dono ? 'Trocar semente' : `Trocar semente · ${MOEDA} ${TROCA_SEM}`}</button></div></div>`; }
+    info = cartaoPlanta(j, img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0)), 'data-a="jardimSementes"'); }
   const ambs = AMBIENTES.map(x => { const tem = ambTem(x.id), i = il.indexOf(x.id), m = x.meta ? ambMeta(x) : null, fora = x.epoca && !ambNaEpoca(x.epoca);
     const sub = tem ? '' : m ? `${m.v} de ${m.alvo}` : fora ? `Só ${x.quando}` : `${MOEDA} ${x.p}`;
     return `<button class="${tem ? '' : 'bloq'} ${i === cur ? 'on' : ''}" ${tem ? `data-a="jdVaiIlha" data-i="${i}"` : `data-a="lojaAba" data-v="ambientes"`}>${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${tem ? '' : `<small>${m ? ic('lock') + ' ' : ''}${sub}</small>`}${m && !tem ? `<em>${esc(x.meta[2])}</em>` : ''}</button>`; }).join('')
@@ -17562,12 +17696,12 @@ function telaJardim() {
   const guardados = ed ? `<div class="card jd-guard"><div class="tsec"><b>Guardados</b><small>Toque para colocar nesta ilha</small></div>${off.length ? `<div class="jd-col3">${off.map(k => `<button class="${plPode(plEsp(k), amb) && (!k.startsWith('ani:') || aniPode(aniId(k), amb)) ? '' : 'bloq'}" data-a="jdPor" data-v="${esc(k)}">${img3d(k.startsWith('pl:') ? 'sem:' + k.split(':')[1] : k === 'atual' ? 'sem:' + (jardimPlanta() || {}).e : k.startsWith('ani:') ? 'ani:' + aniId(k) + (jdCores()[k] ? ':' + jdCores()[k] : '') : k)}<small>${esc(jdNomeK(k))}</small></button>`).join('')}</div>` : '<p class="nota">Nada guardado. Escolha algo no jardim e toque em Guardar para tirar dele.</p>'}${(() => { const bichos = LOJA.animais.map(x => x[0]).filter(id => E.dono || lojaDados().t.includes('ani:' + id)), bio = jdBio(il[cur]);
     return bichos.length ? `<div class="tsec"><b>Bichos</b><small>${JD_MAX_ANI} por habitat</small></div><div class="jd-col3">${bichos.map(id => { const pode = aniPode(id, bio); return `<button class="${pode ? '' : 'bloq'}" data-a="jdBichoAbre" data-v="${id}">${img3d('ani:' + id)}<small>${esc(JD_NOMES()[id] || id)}</small>${pode ? '' : `<em>${ic('lock')} ${esc(aniOnde(id))}</em>`}</button>`; }).join('')}</div>` : ''; })()}${(() => { const esp = E.dono ? Object.keys(JARDIM_ESP) : Object.keys(cont); return esp.length ? `<div class="tsec"><b>Plantas</b><small>Toque para plantar mais uma</small></div><div class="jd-col3">${esp.map(e => { const pode = plPode(e, jdBio(il[cur])); return `<button class="${pode ? '' : 'bloq'}" data-a="jdCopia" data-v="${esc(e)}">${img3d('sem:' + e)}<small>${esc(e)}</small>${pode ? '' : `<em>${ic('lock')} ${plOnde(e)}</em>`}</button>`; }).join('')}</div>` : ''; })()}</div>` : '';
   return `<div class="cabeca jd-cab"><button class="jd-vt" data-a="jdVoltar" aria-label="Voltar">${ic('chevl')}</button><div style="min-width:0;flex:1"><h1>Jardim</h1><div class="mesano">Cresce com os seus hábitos</div></div><div class="topo-acoes"><button class="jd-loja" data-a="loja">${ic('cart')}<span>Loja</span></button>${chipMoedas()}</div></div>
-  <div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
+  <div class="jd-ws ${ed ? 'ed' : ''}"><div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
     <div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
     <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(jdIlhaNome(ambId))}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
     <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdCorSel" class="jd-so-ani">${ic('palette')}<small>Cor</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
     </div>
-  ${guardados}${ed ? '' : info}
+  ${guardados}</div>${ed ? '' : info}
   ${ed || !IL_ON ? '' : `<button class="jd-il" data-a="jogoIlhas"><i class="il-arte">${IL_ARTE}</i><span><b>Ilhas no céu</b><small>${(jgRec().ilhas || {}).rec ? `Recorde ${jgRec().ilhas.rec}` : 'Ganhe moedas pulando'}</small></span><em>Jogar</em></button>`}
   <div class="tsec"><b>Ambientes</b></div>
   <div class="jd-ambs">${ambs}</div>
@@ -18369,6 +18503,23 @@ function lerNotaFiscal(txt) {
 
 // ---------- 4 · Notificações (enquanto o app estiver aberto ou em segundo plano recente) ----------
 let AUDIO = null;
+/** v206 · vozinhas dos bichos do jardim (sintetizadas, baixinhas e espaçadas). */
+let _vozT = 0;
+window.somBicho = id => { if (!liga('Sons') || Date.now() - _vozT < 2500 || document.hidden) return; _vozT = Date.now(); try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO; if (a.state !== 'running') return; const t0 = a.currentTime + .02;
+  const nota = (f0, f1, ini, dur, onda = 'sine', vol = .05, corte = 0) => { const o = a.createOscillator(), g = a.createGain(); o.type = onda; o.frequency.setValueAtTime(f0, t0 + ini); o.frequency.exponentialRampToValueAtTime(f1, t0 + ini + dur);
+    g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); let n = o; if (corte) { const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = corte; o.connect(fl); n = fl; } n.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
+  const v = {
+    gato: () => { nota(620, 880, 0, .16, 'triangle', .045); nota(880, 520, .16, .3, 'triangle', .045); },
+    cachorro: () => { nota(320, 170, 0, .11, 'square', .035, 900); nota(330, 175, .2, .11, 'square', .035, 900); },
+    pato: () => { nota(560, 470, 0, .13, 'sawtooth', .03, 1400); nota(560, 460, .18, .13, 'sawtooth', .03, 1400); },
+    ovelha: () => { for (let i = 0; i < 6; i++) nota(430 + (i % 2) * 18, 420, i * .07, .09, 'sawtooth', .025, 1500); },
+    galinha: () => { [0, .13, .26].forEach((t, i) => nota(760 - i * 40, 640, t, .08, 'square', .025, 1800)); },
+    porco: () => { nota(230, 160, 0, .22, 'sawtooth', .035, 700); },
+    sapo: () => { [0, .09, .18].forEach(t => nota(190, 150, t, .07, 'square', .03, 600)); },
+    coruja: () => { nota(390, 360, 0, .28, 'sine', .05); nota(400, 350, .4, .4, 'sine', .05); },
+    passaros: () => { [0, .1, .19].forEach((t, i) => nota(2400 + i * 300, 3300, t, .07, 'sine', .03)); },
+  }; v.cabra = v.ovelha; v.passarinho = v.passaros;
+  (v[id] || (() => { nota(820, 1300, 0, .1, 'sine', .04); nota(1100, 1500, .12, .08, 'sine', .03); }))(); } catch (e) {} };
 function som(tipo) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO, t0 = a.currentTime;
   const nota = (f, ini, dur, vol = .12, onda = 'sine') => { const o = a.createOscillator(), g = a.createGain(); o.type = onda; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
   ({ ok: () => { nota(880, 0, .18); nota(1320, .08, .22); }, gota: () => { nota(1100, 0, .12, .1); nota(720, .05, .16, .08); }, aviso: () => { nota(660, 0, .25); nota(990, .18, .35); }, festa: () => { [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .3, .1)); } }[tipo] || (() => {}))(); } catch (e) {} }
