@@ -5982,7 +5982,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '222', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '223', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16416,7 +16416,7 @@ async function verJardimDe(uid, nome, o = {}) { const eu = uid === meuUid(); let
   const nm = String(nome || p.nomeCompleto || p.nome || 'Alguém');
   abrirVeu(`<div class="jd-vis-cab">${o.volta ? `<button class="ibtn" data-a="chAbrir" data-id="${esc(o.volta)}" aria-label="Voltar para a conversa">${ic('chevl')}</button>` : ''}${avatarChat(nm, p.foto || '', uid)}<div><b>${esc(nm)}</b><small>${eu ? 'Assim as pessoas veem o seu jardim' : `${plural(j.i.length, 'ilha', 'ilhas')} no jardim`}</small></div></div>${eu ? '' : `<div class="jd-soc"><button data-a="jdRegar" data-u="${esc(uid)}" class="${ls.get('mdd_rega_' + uid) === hojeIso() ? 'feito' : ''}">${ic('drop')}<span>${ls.get('mdd_rega_' + uid) === hojeIso() ? 'Regado hoje' : 'Regar'}</span></button><button data-a="jdDoar">${MOEDA}<span>Doar moedas</span></button></div><div class="jd-doa" id="jdDoa" hidden>${[10, 25, 50, 100].map(v => `<button data-a="jdDoaV" data-u="${esc(uid)}" data-v="${v}" ${moedas() < v ? 'disabled' : ''}>${MOEDA}${v}</button>`).join('')}<small>Você tem ${moedas().toLocaleString('pt-BR')}</small></div>`}<div class="jd-palco jd-visita" id="jdVisW"><div class="jd-host" id="jdVis"></div>${ilhas.length > 1 ? `<div class="jd-nav"><button data-a="jdVisIr" data-v="-1" aria-label="Ilha anterior">${ic('chevl')}</button><span><b id="jdVisNome">${esc(ambDe(ilhas[0].bioma).n)}</b><small id="jdVisNum">1 de ${ilhas.length}</small></span><button data-a="jdVisIr" data-v="1" aria-label="Próxima ilha">${ic('chev')}</button></div>` : ''}</div>`, 'medio');
   await carregar3D(); const h = $('jdVis'); if (!h) return; const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.appendChild(cv);
-  const api = Lote3D.criarMundo(cv, { ilhas, cores: j.c || {}, planta: j.p, atual: 0, noite: jdNoite(), onIlha: i => { const n = $('jdVisNome'), c = $('jdVisNum'); if (n) n.textContent = ambDe(ilhas[i].bioma).n; if (c) c.textContent = `${i + 1} de ${ilhas.length}`; } });
+  const api = Lote3D.criarMundo(cv, { ilhas, cores: j.c || {}, planta: j.p, semTex: true, atual: 0, noite: jdNoite(), onIlha: i => { const n = $('jdVisNome'), c = $('jdVisNum'); if (n) n.textContent = ambDe(ilhas[i].bioma).n; if (c) c.textContent = `${i + 1} de ${ilhas.length}`; } });
   E.jdVis = api; const vigia = setInterval(() => { if (!cv.isConnected) { clearInterval(vigia); try { api.parar(); } catch (e) {} if (E.jdVis === api) E.jdVis = null; } }, 800); }
 function perfilPublico() {
   const nome = String(cfg('Nome', '')).trim() || meuNome() || 'Eu', ws = semAcento(nome).toLowerCase().split(/\s+/).filter(Boolean), pre = new Set();

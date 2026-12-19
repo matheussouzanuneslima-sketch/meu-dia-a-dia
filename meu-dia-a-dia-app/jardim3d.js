@@ -960,10 +960,10 @@ function pedrinhas(B, tam, livre, rnd, R = .07) { const n = B.neve ? 18 : 46, im
 function montarMundo(op) {
   const B = BIOMAS[op.bioma] || BIOMAS.campo, tam = op.tam || 6, RB = .42, mundo = G(), coisas = G(), rnd = rng(op.semente || 11), ocup = [], toques = [];
   // lote: terra com lados retos, faixas e topo arredondado
-  const solo = caixaRedonda(tam - .03, .86, tam - .03, RB - .015, new THREE.MeshStandardMaterial({ map: texTerra(B.terra, B.faixa), roughness: .95 }), .02); solo.position.y = -.52; solo.castShadow = true; mundo.add(solo);
+  const solo = caixaRedonda(tam - .03, .86, tam - .03, RB - .015, new THREE.MeshStandardMaterial(op.semTex ? { color: tom(B.terra, -.03), roughness: .95 } : { map: texTerra(B.terra, B.faixa), roughness: .95 }), .02); solo.position.y = -.52; solo.castShadow = true; mundo.add(solo);
   if (B.banda) { const bd = caixaRedonda(tam - .03, .14, tam - .03, RB, mat(B.banda), .02); bd.position.y = -.45; mundo.add(bd); }
   const faixa = caixaRedonda(tam - .02, .12, tam - .02, RB - .01, mat(B.faixa), .02); faixa.position.y = -.9; faixa.castShadow = true; mundo.add(faixa);
-  const topo = caixaRedonda(tam, .12, tam, RB, new THREE.MeshStandardMaterial({ map: texGrama(B.topo), roughness: .95 }), .025); topo.position.y = -.05; topo.receiveShadow = true; mundo.add(topo);
+  const topo = caixaRedonda(tam, .12, tam, RB, new THREE.MeshStandardMaterial(op.semTex ? { color: new THREE.Color(B.topo), roughness: .95 } : { map: texGrama(B.topo), roughness: .95 }), .025); topo.position.y = -.05; topo.receiveShadow = true; mundo.add(topo);
   if (!B.neve && !B.mar && !B.rola && !B.semGrama) { const bs = []; for (let i = 0; i < 90; i++) { const lado = i % 4, t = (rnd() - .5) * (tam - 2 * RB - .05), e = tam / 2 + .005, f = folha(.05 + rnd() * .05, .02, 0, -.9, 0, .9); f.material = new THREE.MeshStandardMaterial({ color: tom(B.topo, (rnd() - .5) * .2) }); f.rotation.order = 'YXZ';
     f.position.set(lado === 0 ? e : lado === 1 ? -e : t, -.005, lado === 2 ? e : lado === 3 ? -e : t); f.rotation.y = [0, Math.PI, -Math.PI / 2, Math.PI / 2][lado] + (rnd() - .5) * .6; f.rotation.z = -.4 - rnd() * .5; bs.push(f); } const borda = juntar(bs, { dupla: true }); borda.castShadow = true; mundo.add(borda); }
   if (B.neve) for (let i = 0; i < 26; i++) { const lado = i % 4, t = (rnd() - .5) * (tam - 2 * RB - .1), b = bolha(.12 + rnd() * .08, 0xf4f7fb, rnd, .05, 2); b.scale.y = .6; const e = tam / 2 + .01; b.position.set(lado === 0 ? e : lado === 1 ? -e : t, -.12, lado === 2 ? e : lado === 3 ? -e : t); mundo.add(b); }
@@ -1684,7 +1684,7 @@ function criarMundo(canvas, op = {}) {
   // caminho entre as ilhas (e um pedacinho depois da última, sumindo)
   // v206: sem caminho de pedras entre as ilhas (ao girar, ele parecia subir ao céu)
   function constroi(i) { if (I[i] || !ilhas[i]) return I[i]; const il = ilhas[i];
-    const M = montarMundo({ bioma: il.bioma, mapa: il.mapa, deco: il.deco, cores: op.cores, planta: op.planta, semente: 11 + i * 7, onAuto: novos => op.onMapa && op.onMapa(i, il.mapa) });
+    const M = montarMundo({ bioma: il.bioma, mapa: il.mapa, deco: il.deco, cores: op.cores, planta: op.planta, semTex: op.semTex, semente: 11 + i * 7, onAuto: novos => op.onMapa && op.onMapa(i, il.mapa) });
     M.mundo.position.copy(posIlha(i)); arq.add(M.mundo); envInt(M.mundo, .45);
     const part = M.B.part ? particulas(M.B.part, M.B.part === 'neve' ? 70 : 34, tam - .6) : null; if (part) M.mundo.add(part);
     try { vida(M, il.bioma, tam, 31 + i * 5); } catch (e) { console.warn('vida', e); }
