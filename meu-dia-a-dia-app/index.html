@@ -6072,7 +6072,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '226', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '227', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12032,7 +12032,7 @@ const ACOES = {
     if (!ulOk(L, c, i)) { ctTreme(el); return; } if (ctEsp(c)) { E.ulEscCor = i; vibrar(6); return ulAtualiza(); } ulJogar(i); },
   ulCor: ({ v }) => { const i = E.ulEscCor; if (i == null || !ulPodeJ(E.ul)) return; ulJogar(i, v); },
   ulComprar: async () => { const L = E.ul; if (!ulPodeJ(L) || L.comprou) return; E.ulOcup = 1; L.msg = ''; const [c] = await ulDa(L.vez, 1); E.ulOcup = 0; L.comprou = 1; vibrar(8);
-    if (!c || !ctPode(c, ulTopo(L), L.cor)) { ulAtualiza(); E.ulOcup = 1; await ctPausa(700); E.ulOcup = 0; L.msg = `${L.js[L.vez].n} comprou e passou`; L.vez = ulNx(L); return ulPassouVez(); } ulSalva(); ulAtualiza(); },
+    ulSalva(); ulAtualiza(); },
   ulPassar: () => { const L = E.ul; if (!ulPodeJ(L) || !L.comprou) return; L.msg = `${L.js[L.vez].n} passou`; L.vez = ulNx(L); ulPassouVez(); },
   ulGritar: () => { const L = E.ul; if (!L || L.fim) return; const ei = ulEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.ulPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('ulMao'), 'Última!', 'ult'); ulSalva(); ulAtualiza(); },
   ulPegar: async ({ v }) => { const L = E.ul, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.ulPegaT); L.msg = `Pegou! ${L.js[k].n} compra 2`; ctSom('mais'); ctFx($('ulj' + k), '+2', 'mais'); ulAtualiza(); await ulDa(k, 2); ulSalva(); ulAtualiza(); },
@@ -18784,7 +18784,7 @@ function ctFx(el, html, cls = '') { if (!el || !el.isConnected) return ctPausa(5
 function ctSom(t) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO, t0 = a.currentTime;
   const ruido = (dur, f, vol) => { const b = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * dur)), a.sampleRate), dd = b.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dd.length, 2); const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); fl.type = 'bandpass'; fl.frequency.value = f; g.gain.value = vol; s.buffer = b; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t0); };
   const nota = (f, ini, dur, vol = .08) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
-  ({ carta: () => ruido(.09, 2400, .6), compra: () => ruido(.12, 1300, .4), tic: () => ruido(.04, 3200, .5), passo: () => nota(640 + Math.random() * 90, 0, .07, .05),
+  ({ carta: () => {}, compra: () => ruido(.12, 1300, .4), tic: () => ruido(.04, 3200, .5), passo: () => nota(640 + Math.random() * 90, 0, .07, .05),
     pula: () => { nota(520, 0, .14); nota(360, .1, .22); }, mais: () => { nota(300, 0, .16, .1); nota(220, .12, .3, .1); }, ult: () => { nota(784, 0, .1); nota(1047, .09, .24); },
     bate: () => { ruido(.2, 300, .9); nota(110, 0, .25, .14); }, vence: () => { [523, 659, 784].forEach((f, k) => nota(f, k * .08, .25)); } })[t](); } catch (e) {} }
 function ctMaoHtml(mao, ok, pref, sel, novo, pode) { const n = mao.length, sob = n > 5 ? -Math.min(44, Math.ceil((n * 62 - 330) / (n - 1))) : -6;
@@ -18802,7 +18802,7 @@ const ulTopo = L => L.pilha[L.pilha.length - 1];
 const ulEu = L => L.modo === 'on' ? (E.ulOn ? E.ulOn.eu : 0) : L.modo === 'ia' ? 0 : L.vez;
 const ulPodeJ = L => !!L && !L.fim && !E.ulOcup && L.js[L.vez].t !== 'ia' && (L.modo !== 'cel' || E.ulVisto === L.vez) && (L.modo !== 'on' || (!!E.ulOn && L.vez === E.ulOn.eu));
 const ulNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
-const ulOk = (L, c, i) => ulPodeJ(L) && ctPode(c, ulTopo(L), L.cor) && (!L.comprou || i === L.js[L.vez].mao.length - 1);
+const ulOk = (L, c, i) => ulPodeJ(L) && ctPode(c, ulTopo(L), L.cor);
 const ulChave = L => JSON.stringify(Object.assign({}, L, { n: 0, grito: -1 }));
 const ulPartida = () => E.ulOn && (E.partidas || []).find(x => x.id === E.ulOn.pid);
 function ulSalva() { const L = E.ul; if (L.modo !== 'on' || !E.ulOn) return ls.set(UL_LS, L);
@@ -18849,10 +18849,10 @@ function ulAtualiza() { const L = E.ul; if (!L || !$('ulMesa')) return; const ei
     <span class="ul-cor" style="--c:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}">${CT_C[L.cor] ? CT_C[L.cor].n : ''}</span>
     ${E.ulEscCor != null ? ctCoresHtml('ul') : ''}`;
   const temJ = pode && eu.mao.some((c, i) => ulOk(L, c, i)), vezN = L.js[L.vez].n;
-  $('ulMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' || (L.modo === 'on' && L.vez !== ei) ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${L.modo === 'on' ? 'Esperando ' + esc(vezN) : esc(vezN) + ' está jogando'}<i></i><i></i><i></i></span>` : E.ulEscCor != null ? 'Escolha a cor' : oculta ? (L.msg ? esc(L.msg) : '') : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue a carta nova ou passe' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
+  $('ulMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' || (L.modo === 'on' && L.vez !== ei) ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${L.modo === 'on' ? 'Esperando ' + esc(vezN) : esc(vezN) + ' está jogando'}<i></i><i></i><i></i></span>` : E.ulEscCor != null ? 'Escolha a cor' : oculta ? (L.msg ? esc(L.msg) : '') : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue uma carta ou passe a vez' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
   $('ulMao').innerHTML = oculta ? `<button class="tr-ver" data-a="ulVer">Vez de ${esc(vezN)} · mostrar cartas</button>` : ctMaoHtml(eu.mao, (c, i) => ulOk(L, c, i), 'ul', E.ulEscCor, E.ulNovo, pode);
   let op = L.modo === 'on' ? `<button class="tr-b" data-a="ulPartidas">${ic('chevl')} Partidas</button>` : ''; if (L.fim) op += L.modo === 'on' ? `<button class="tr-b ok" data-a="ulRevanche">Revanche</button>` : `<button class="tr-b ok" data-a="ulNova">Nova partida</button>`;
-  else { if (L.modo === 'on' && !pode) op += `<button class="tr-b" data-a="ulDesiste">Desistir</button>`; if (pode && L.comprou) op += `<button class="tr-b" data-a="ulPassar">Passar a vez</button>`;
+  else { if (L.modo === 'on' && !pode) op += `<button class="tr-b" data-a="ulDesiste">Desistir</button>`; if (pode && !L.comprou) op += `<button class="tr-b ${temJ ? '' : 'ok'}" data-a="ulComprar">Comprar carta</button>`; if (pode && L.comprou) op += `<button class="tr-b ${temJ ? '' : 'ok'}" data-a="ulPassar">Passar a vez</button>`;
     if ((pode && eu.mao.length === 2 && temJ && L.disse !== L.vez) || (L.pega === ei && !oculta)) op += `<button class="ul-grita" data-a="ulGritar">Última!</button>`;
     if (L.disse === L.vez && pode) op += `<span class="ul-disse">Você disse Última!</span>`; }
   $('ulOp').innerHTML = op; if (L.fim) ulPlacar(L); }
