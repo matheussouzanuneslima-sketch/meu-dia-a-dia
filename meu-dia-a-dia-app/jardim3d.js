@@ -114,7 +114,7 @@ function touceira(rnd, tam = 1, cores = [0x8fd14f, 0x74c13a, 0xa6df5c]) { const 
   for (let i = 0; i < n; i++) { const f = folha((.1 + rnd() * .1) * tam, .028 * tam, 0, .7 + rnd() * .5, 0, .9); f.material = new THREE.MeshStandardMaterial({ color: new THREE.Color(cores[i % cores.length]) }); f.rotation.order = 'YXZ'; f.rotation.y = i / n * 6.28 + rnd() * .4; f.rotation.z = .9 + rnd() * .5; ps.push(f); }
   return juntar(ps, { dupla: true }); }
 // texturas procedurais
-const TX = {};
+let TX = {};
 function texGrama(cor) { const k = 'g' + cor; if (TX[k]) return TX[k]; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), base = new THREE.Color(cor);
   x.fillStyle = '#' + base.getHexString(); x.fillRect(0, 0, 256, 256); const r = rng(cor & 255);
   x.fillStyle = '#' + tom(cor, .1).getHexString(); x.globalAlpha = .28; for (let i = 0; i < 4; i += 2) x.fillRect(i * 64, 0, 64, 256); x.globalAlpha = 1; // faixas de grama aparada, bem suaves
@@ -546,7 +546,7 @@ const ANIMAIS = {
 
 /* cores de cada bicho: 0 = a original; as outras trocam cada cor da original pela nova */
 // v206 · balõezinhos dos bichos (coração, nota, flor, zzz) desenhados no canvas
-const TXB = {};
+let TXB = {};
 function texBalao(tipo) { if (TXB[tipo]) return TXB[tipo]; const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d');
   x.fillStyle = 'rgba(255,255,255,.94)'; x.shadowColor = 'rgba(40,30,20,.25)'; x.shadowBlur = 6; x.shadowOffsetY = 2; x.beginPath(); x.arc(48, 44, 34, 0, 6.29); x.fill(); x.beginPath(); x.moveTo(40, 74); x.lineTo(48, 90); x.lineTo(57, 73); x.fill(); x.shadowColor = 'transparent';
   if (tipo === 'coracao') { x.fillStyle = '#f472b6'; x.beginPath(); x.moveTo(48, 62); x.bezierCurveTo(22, 46, 30, 22, 48, 34); x.bezierCurveTo(66, 22, 74, 46, 48, 62); x.fill(); }
@@ -1670,6 +1670,9 @@ const COR_CAMINHO = { campo: 0x9fd27f, praia: 0xf3e3c3, deserto: 0xb78a6a, zen: 
 function criarMundo(canvas, op = {}) {
   garante(); const W = () => canvas.clientWidth || 360, H = () => canvas.clientHeight || 300;
   const r = new THREE.WebGLRenderer({ canvas, antialias: !op.pixel, alpha: true, preserveDrawingBuffer: true }); r.__px = op.pixel || 0; canvas.style.imageRendering = op.pixel ? 'pixelated' : ''; prepara(r, W(), H());
+  // v222 · cada mundo tem as próprias texturas (dividir entre desenhistas deixava o chão preto em alguns celulares)
+  const tx = { a: {}, b: {}, ao: null }, comTex = f => function (...x) { const v = [TX, TXB, texAO]; TX = tx.a; TXB = tx.b; texAO = tx.ao; try { return f.apply(this, x); } finally { tx.ao = texAO; TX = v[0]; TXB = v[1]; texAO = v[2]; } };
+  constroi = comTex(constroi); quadro = comTex(quadro); reconstruir = comTex(reconstruir);
   const cena = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 120), tam = 6;
   const raiz = G(), arq = G(); raiz.add(arq); cena.add(raiz);
   const L = luzes(cena, 7.5); ambiente(r, cena, false);
@@ -1776,6 +1779,8 @@ function criarMundo(canvas, op = {}) {
   setTimeout(() => { if (!vivo) return; constroi(cur + 1); constroi(cur - 1); visiveis(); setNoite(noite); }, 1200);
   // prepara os materiais sem travar a tela e só então mostra a ilha
   canvas.style.opacity = 0; const comeca = () => { if (!vivo) return; canvas.style.transition = 'opacity .35s'; canvas.style.opacity = 1; quadro(performance.now()); if (op.onPronto) op.onPronto(); };
+  for (const k of Object.keys(api)) if (typeof api[k] === 'function' && k !== 'parar') api[k] = comTex(api[k]);
+  const par = api.parar; api.parar = function () { par.call(this); [...Object.values(tx.a), ...Object.values(tx.b), tx.ao].forEach(t => { try { t && t.dispose(); } catch (e) {} }); };
   const pre = r.compileAsync ? r.compileAsync(cena, cam) : null; if (pre && pre.then) pre.then(comeca, comeca); else comeca(); return api;
 }
 // v213 · os enfeites que existem nos ambientes também estão na loja
