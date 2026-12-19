@@ -356,7 +356,7 @@ function andarilho(g, o) { veludo(g);
   const U = g.userData, pernas = U.pernas || [], cab = U.cab, cauda = U.cauda, c0 = cab ? cab.rotation.clone() : null, r0 = cauda ? cauda.rotation.clone() : null;
   U.casa = casa; U.irPara = (x, z) => { casa.set(x, z); alvo.set(x, z); g.position.x = x; g.position.z = z; parado = 1; };
   // v206 · vida: cheirar plantas, encontrar outros bichos, balõezinhos e voz de vez em quando
-  let cv = 20 + rnd() * 50, cheira = 0, bal = null, balT = 0, zz = 3 + rnd() * 3, cdEnc = 6 + rnd() * 8, verEnc = 1, alt = 0; const v3 = new THREE.Vector3();
+  let corre = 1, cv = 20 + rnd() * 50, cheira = 0, bal = null, balT = 0, zz = 3 + rnd() * 3, cdEnc = 6 + rnd() * 8, verEnc = 1, alt = 0; const v3 = new THREE.Vector3();
   const voz = () => { try { if (window.somBicho && U.especie) window.somBicho(U.especie); } catch (e) {} };
   U.emote = tipo => { if (bal) g.remove(bal); if (!alt) { const b = new THREE.Box3().setFromObject(g), wy = g.getWorldPosition(v3).y, ws = g.getWorldScale(new THREE.Vector3()).y || 1; alt = Math.min(.45, (b.max.y - wy) / ws) + .07; }
     bal = new THREE.Sprite(new THREE.SpriteMaterial({ map: texBalao(tipo), transparent: true, depthWrite: false })); bal.position.set(0, alt, 0); bal.scale.setScalar(.001); bal.renderOrder = 5; g.add(bal); balT = 0; };
@@ -378,15 +378,18 @@ function andarilho(g, o) { veludo(g);
       if (out) { cdEnc = 18 + rnd() * 14; const dx = out.position.x - p0.x, dz = out.position.z - p0.z; g.rotation.y = Math.atan2(dx, dz) + (o.lado ? Math.PI / 2 : 0); parado = 1.6; alvo.set(p0.x, p0.z); U.pulinho(); U.emote('coracao'); if (out.userData.pulinho) { out.userData.pulinho(); out.rotation.y = Math.atan2(-dx, -dz); } if (rnd() < .5) voz(); } } }
     const p = new THREE.Vector2(g.position.x, g.position.z), d = alvo.clone().sub(p); let andando = false, virando = false;
     if (parado > 0) { parado -= dt; if (o.parado) o.parado(g, s); pernas.forEach(l => l.rotation.x *= .8); fase = 0;
-      if (parado <= 0) { cheira = 0; const pi = U.mundo && rnd() < .45 ? U.mundo.ponto(casa, rnd) : null;
-        if (pi) { const dx = pi[0] - g.position.x, dz = pi[1] - g.position.z, l = Math.hypot(dx, dz) || 1, f = Math.max(0, l - pi[2]) / l; alvo.set(g.position.x + dx * f, g.position.z + dz * f); cheira = 1; }
-        else { const a = rnd() * 6.28, r = rnd() * o.raio; alvo.set(casa.x + Math.cos(a) * r, casa.y + Math.sin(a) * r); } } }
-    else if (d.length() < .03) { parado = (o.pausa || 2) * (.5 + rnd()); if (cheira === 1) { cheira = 2; parado = 2.2 + rnd() * 1.6; if (rnd() < .45) U.emote(rnd() < .6 ? 'flor' : 'nota'); } }
+      if (parado <= 0) { cheira = 0; corre = 1; const M = U.mundo, h = rnd(), px = g.position.x, pz = g.position.z; let feito = false;
+        if (M && h < .3) { const pi = M.ponto({ x: px, y: pz }, rnd, true); if (pi) { const dx = pi[0] - px, dz = pi[1] - pz, l = Math.hypot(dx, dz) || 1, f = Math.max(0, l - pi[2]) / l; alvo.set(px + dx * f, pz + dz * f); cheira = 1; feito = true; } }
+        if (!feito && M && M.tam && h < .66) { const lim = M.tam / 2 - .45; for (let k = 0; k < 10 && !feito; k++) { const x = (rnd() * 2 - 1) * lim, z = (rnd() * 2 - 1) * lim; if (Math.hypot(x - px, z - pz) > .7 && M.livre(x, z)) { alvo.set(x, z); casa.set(x, z); feito = true; } } if (feito && rnd() < .22) corre = 2.1; }
+        if (!feito && M && h < .78) { const os = M.bichos().filter(b => b !== g && b.userData.casa); if (os.length) { const b = os[Math.floor(rnd() * os.length)], a = rnd() * 6.28; alvo.set(b.position.x + Math.cos(a) * .3, b.position.z + Math.sin(a) * .3); feito = true; } }
+        if (!feito) { const a = rnd() * 6.28, r = .2 + rnd() * o.raio; alvo.set(px + Math.cos(a) * r, pz + Math.sin(a) * r); }
+        if (M && M.tam) { const lim = M.tam / 2 - .35; alvo.x = Math.max(-lim, Math.min(lim, alvo.x)); alvo.y = Math.max(-lim, Math.min(lim, alvo.y)); } } }
+    else if (d.length() < .03) { corre = 1; parado = rnd() < .18 ? 5 + rnd() * 4 : (o.pausa || 2) * (.5 + rnd()); if (cheira === 1) { cheira = 2; parado = 2.2 + rnd() * 1.6; if (rnd() < .45) U.emote(rnd() < .6 ? 'flor' : 'nota'); } }
     else { const ang = Math.atan2(d.x, d.y) + (o.lado ? Math.PI / 2 : 0); let dif = ang - g.rotation.y; dif = Math.atan2(Math.sin(dif), Math.cos(dif));
       const vira = Math.sign(dif) * Math.min(Math.abs(dif), dt * (o.giro || 4.5)); g.rotation.y += vira;
       if (Math.abs(dif) > .3 && !o.lado) { virando = true; fase += dt * 9; pernas.forEach((l, i) => l.rotation.x = Math.sin(fase + fase4[i % fase4.length]) * .25); }
-      else { andando = true; const v = o.vel * dt * (o.pulo ? Math.max(.15, Math.abs(Math.sin(fase * .35))) * 1.6 : 1); d.normalize(); g.position.x += d.x * v; g.position.z += d.y * v;
-        fase += dt * Math.max(.3, o.vel) * 24; pernas.forEach((l, i) => l.rotation.x = Math.sin(fase + fase4[i % fase4.length]) * .55);
+      else { andando = true; const v = o.vel * corre * dt * (o.pulo ? Math.max(.15, Math.abs(Math.sin(fase * .35))) * 1.6 : 1); d.normalize(); g.position.x += d.x * v; g.position.z += d.y * v;
+        fase += dt * Math.max(.3, o.vel) * 24 * (corre > 1 ? 1.6 : 1); pernas.forEach((l, i) => l.rotation.x = Math.sin(fase + fase4[i % fase4.length]) * .55);
         if (o.pulo) pulo = Math.abs(Math.sin(fase * .35)) * o.pulo; if (o.anda) o.anda(g, s, fase); } }
     if (!andando && o.pulo) pulo *= .85;
     const bob = andando && !o.pulo && pernas.length ? Math.abs(Math.sin(fase)) * .008 : 0;
@@ -511,7 +514,21 @@ const ANIMAIS = {
     g.userData.toque = () => bs.forEach(b => b.userData.f += 1.2); return sombra(g, true, false); },
   passaros(o) { const g = G(), cores = [0x6fa8e8, 0xe8604a]; const ps = cores.map((c, i) => { const p = G(em(bolha(.05, c, rng(i + 3), .02), 0, 0, 0), em(esfera(.035, c), 0, .03, .05), em(esfera(.035, 0xfbf1e4, 1, .7, 1), 0, -.015, .015), em(new THREE.Mesh(new THREE.ConeGeometry(.01, .03, 5), mat(0xf2a03a)), 0, .03, .09), olho(.017, .04, .075, .006), olho(-.017, .04, .075, .006));
       p.children[3].rotation.x = Math.PI / 2; p.add(em(esfera(.025, c, .5, .2, 1.5), 0, .01, -.07)); p.userData.asas = [-1, 1].map(s => { const a = G(em(esfera(.04, c, 1.3, .2, .8), s * .04, 0, 0)); a.position.x = s * .02; p.add(a); return a; }); p.userData.f = i * 3; g.add(p); return p; });
-    g.userData.tick = s => ps.forEach((p, i) => { const t = s * .5 + p.userData.f; p.position.set(Math.cos(t) * 2.2, 1.7 + Math.sin(t * 2) * .2 + i * .15, Math.sin(t) * 2.2); p.rotation.y = -t; const fl = Math.sin(s * 14 + i) * .8; p.userData.asas[0].rotation.z = fl; p.userData.asas[1].rotation.z = -fl; p.rotation.z = -.25; });
+    const rb = rng(o.semente || 21), ar = () => new THREE.Vector3((rb() * 2 - 1) * 1.9, 1.15 + rb() * 1, (rb() * 2 - 1) * 1.9), chao = () => new THREE.Vector3((rb() * 2 - 1) * 1.5, .03, (rb() * 2 - 1) * 1.5);
+    ps.forEach((p, i) => { const U = p.userData; U.st = 'voa'; U.pos = ar(); U.vel = new THREE.Vector3(); U.alvo = ar(); U.t = 0; U.pulo = 0; U.yaw = 0; });
+    g.userData.tick = (s, dt) => { dt = Math.min(dt || .016, .05); const cx = -g.position.x, cz = -g.position.z;
+      ps.forEach((p, i) => { const U = p.userData, alvoW = U.alvo.clone().add(new THREE.Vector3(cx, 0, cz)), d = alvoW.clone().sub(U.pos), dist = d.length();
+        if (U.st === 'chao') { U.t -= dt; U.pulo -= dt; p.rotation.x = Math.max(0, Math.sin(s * 9 + i)) * .5 * (Math.sin(s * 1.7 + i) > .2 ? 1 : 0); U.asas[0].rotation.z = .35; U.asas[1].rotation.z = -.35;
+          if (U.pulo < 0) { U.pulo = .5 + rb() * .9; const a = rb() * 6.28; U.pos.x += Math.cos(a) * .06; U.pos.z += Math.sin(a) * .06; U.yaw = Math.atan2(Math.cos(a), Math.sin(a)); }
+          const hop = Math.max(0, Math.sin((U.pulo % .5) / .5 * Math.PI)) * .03; p.position.set(U.pos.x, .03 + hop, U.pos.z); p.rotation.y = U.yaw; p.rotation.z = 0;
+          if (U.t < 0) { U.st = 'voa'; U.alvo = ar(); U.vel.set(0, .9, 0); } return; }
+        const vmax = U.st === 'desce' ? Math.max(.25, Math.min(.8, dist * .9)) : .95, quer = d.normalize().multiplyScalar(vmax), y0 = U.yaw;
+        U.vel.lerp(quer, Math.min(1, dt * (U.st === 'desce' ? 3 : 1.8))); U.pos.addScaledVector(U.vel, dt);
+        if (Math.hypot(U.vel.x, U.vel.z) > .05) U.yaw = Math.atan2(U.vel.x, U.vel.z); let dy = U.yaw - y0; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+        p.position.copy(U.pos); p.rotation.y = U.yaw; p.rotation.z += (-dy / Math.max(dt, .001) * .12 - p.rotation.z) * Math.min(1, dt * 4); p.rotation.x = -U.vel.y * .4;
+        const plana = U.st === 'voa' && U.vel.y < -.05 && Math.sin(s * .7 + i * 2) > .3, fl = plana ? .25 + Math.sin(s * 2) * .05 : Math.sin(s * 14 + i) * .8; U.asas[0].rotation.z = fl; U.asas[1].rotation.z = -fl;
+        if (U.st === 'desce' && dist < .06) { U.st = 'chao'; U.t = 3 + rb() * 5; U.pulo = .4; U.vel.set(0, 0, 0); U.pos.y = .03; }
+        else if (U.st === 'voa' && dist < .3) { if (rb() < .35) { U.st = 'desce'; U.alvo = chao(); } else U.alvo = ar(); } }); };
     return sombra(g, true, false); },
   abelhas(o) { const g = G(), bs = [0, 1, 2].map(i => { const b = G(em(esfera(.025, 0xf6d44a, 1, .9, 1.4)), em(esfera(.026, 0x2a2420, 1.02, .5, .3), 0, 0, -.005), em(esfera(.026, 0x2a2420, 1.02, .5, .3), 0, 0, .02)); const asas = [-1, 1].map(s => { const a = em(esfera(.02, new THREE.MeshStandardMaterial({ color: 0xeaf4ff, transparent: true, opacity: .7 }), 1, .15, .7), s * .02, .025, 0); b.add(a); return a; }); b.userData.asas = asas; g.add(b); return b; });
     g.userData.tick = s => bs.forEach((b, i) => { const t = s * 1.1 + i * 2; b.position.set(o.x + Math.sin(t) * .5 + Math.sin(t * 5) * .05, .4 + Math.sin(t * 3) * .08, o.z + Math.cos(t * 1.3) * .5); b.rotation.y = t; b.userData.asas.forEach((a, k) => a.rotation.z = Math.sin(s * 60) * .6 * (k ? 1 : -1)); });
@@ -1012,7 +1029,8 @@ function montarMundo(op) {
   if (B.rola) coisas.add(P.rolante(rnd));
   if (B.neve) coisas.children.forEach(o => { if (String(o.userData.k || '').startsWith('ani:') || ANIMAIS[o.userData.nome]) return; nevar(o); });
   const vidaM = { bichos: () => { const l = []; coisas.traverse(x => { if (x.userData.casa) l.push(x); }); return l; },
-    ponto: (casa, r) => { const ps = coisas.children.filter(o => !o.userData.casa && !String(o.userData.k || '').startsWith('ani:') && !ANIMAIS[o.userData.nome] && (o.userData.nome || o.userData.k) && Math.hypot(o.position.x - casa.x, o.position.z - casa.y) < 1.5);
+    tam, livre: (x, z) => livre(x, z, .14),
+    ponto: (casa, r, longe) => { const ps = coisas.children.filter(o => !o.userData.casa && !String(o.userData.k || '').startsWith('ani:') && !ANIMAIS[o.userData.nome] && (o.userData.nome || o.userData.k) && Math.hypot(o.position.x - casa.x, o.position.z - casa.y) < (longe ? 99 : 1.5));
       if (!ps.length) return null; const o = ps[Math.floor(r() * ps.length)], lg = o.userData.nome === 'lago' || o.userData.k === 'jd:lago'; return [o.position.x, o.position.z, lg ? .95 : .24]; } };
   coisas.traverse(x => { if (x.userData.casa) x.userData.mundo = vidaM; });
   if (op.bioma === 'doces') { const fs = []; mundo.traverse(o => { if (o.userData.folhas) fs.push(o); }); fs.forEach(o => o.parent.remove(o)); } // algodão-doce não tem folha
@@ -1745,7 +1763,7 @@ function criarMundo(canvas, op = {}) {
   const naTela = o => { const v = o.getWorldPosition(new THREE.Vector3()); v.y += .15; v.project(cam); const b = canvas.getBoundingClientRect(); return { x: b.left + (v.x + 1) / 2 * b.width, y: b.top + (1 - v.y) / 2 * b.height }; };
   // v214 · soltar um item arrastado do painel num ponto da ilha
   const localDe = (cx, cy) => { if (!I[cur]) return null; raioPt({ clientX: cx, clientY: cy }); const yc = I[cur].M.coisas.getWorldPosition(new THREE.Vector3()).y, pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -yc); if (!ray.ray.intersectPlane(pl, pp)) return null; const l = I[cur].M.coisas.worldToLocal(pp.clone()), lim = tam / 2 - .3; if (Math.abs(l.x) > tam / 2 + 1.2 || Math.abs(l.z) > tam / 2 + 1.2) return null; return { x: +Math.max(-lim, Math.min(lim, l.x)).toFixed(2), z: +Math.max(-lim, Math.min(lim, l.z)).toFixed(2) }; };
-  const api = { pixel: v => { r.__px = v || 0; canvas.style.imageRendering = v ? 'pixelated' : ''; prepara(r, W(), H()); }, zoom: z => { ZM = z || 1; enquadra(); }, localDe, moverSelPara: (cx, cy) => { const l = localDe(cx, cy); if (!sel || !l) return false; const ed = sel.userData.e; ed.x = l.x; ed.z = l.z; if (sel.userData.mover) sel.userData.mover(l.x, l.z); else { sel.position.x = l.x; sel.position.z = l.z; } salvar(); return true; }, ativo: () => vivo, ondeSel: () => sel ? naTela(sel) : null, selK: () => sel ? sel.userData.k : null, ondeK: k => { const x = I[cur]; if (!x) return null; const o = x.M.coisas.children.find(c => c.userData.k === k); return o ? naTela(o) : null; }, setNoite: n => setNoite(n), irIlha, ilha: () => cur, total: () => ilhas.length,
+  const api = { cena: () => cena, pixel: v => { r.__px = v || 0; canvas.style.imageRendering = v ? 'pixelated' : ''; prepara(r, W(), H()); }, zoom: z => { ZM = z || 1; enquadra(); }, localDe, moverSelPara: (cx, cy) => { const l = localDe(cx, cy); if (!sel || !l) return false; const ed = sel.userData.e; ed.x = l.x; ed.z = l.z; if (sel.userData.mover) sel.userData.mover(l.x, l.z); else { sel.position.x = l.x; sel.position.z = l.z; } salvar(); return true; }, ativo: () => vivo, ondeSel: () => sel ? naTela(sel) : null, selK: () => sel ? sel.userData.k : null, ondeK: k => { const x = I[cur]; if (!x) return null; const o = x.M.coisas.children.find(c => c.userData.k === k); return o ? naTela(o) : null; }, setNoite: n => setNoite(n), irIlha, ilha: () => cur, total: () => ilhas.length,
     foto: () => { r.render(cena, cam); return canvas.toDataURL('image/png'); }, arcoIris: () => { arcoT = 0; }, girar: d => { alvo += d; ultimo = performance.now(); },
     editar(on) { editando = !!on; canvas.style.touchAction = editando ? 'none' : 'pan-y'; if (!on) { selecionar(null); reconstruir(cur); } },
     girarSel(g = 45) { if (!sel) return; const e = sel.userData.e; e.r = ((e.r || 0) + g) % 360; if (!sel.userData.k.startsWith('ani:') || sel.userData.k === 'ani:peixes') sel.rotation.y = e.r * Math.PI / 180; else sel.rotation.y += g * Math.PI / 180; salvar(); },

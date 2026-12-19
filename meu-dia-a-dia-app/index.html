@@ -5982,7 +5982,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '220', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '221', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18399,7 +18399,7 @@ function jdOpcoes() {
   const listas = ilhas.map(b => { let n = 0; return (mapa[b] || []).filter(e => todos.includes(e[0]) && !off.includes(e[0])).filter(e => plPode(plEsp(e[0]), jdBio(b))).filter(e => { if (!String(e[0]).startsWith('ani:')) return true; const ok = aniPode(aniId(e[0]), jdBio(b)) && n < JD_MAX_ANI; if (ok) n++; return ok; }).map(([k, x, z, r]) => ({ k, x, z, r })); });
   listas.forEach(l => l.forEach(e => postos.add(e.k)));
   const sobra = [];
-  todos.filter(k => !postos.has(k) && !off.includes(k)).forEach(k => { const alvo = k === 'atual' ? 0 : cur; if (!listas[alvo]) return;
+  todos.filter(k => !postos.has(k) && !off.includes(k)).forEach(k => { const alvo = k === 'atual' ? (plPode(plEsp(k), jdBio(ilhas[cur])) ? cur : Math.max(0, ilhas.findIndex(b => plPode(plEsp(k), jdBio(b))))) : cur; if (!listas[alvo]) return; // a planta nova nasce na ilha em que você está (se o clima dela permitir)
     if (k.startsWith('ani:') && (!aniPode(aniId(k), jdBio(ilhas[alvo])) || listas[alvo].filter(e => e.k.startsWith('ani:')).length >= JD_MAX_ANI)) { sobra.push(k); return; }
     if (!plPode(plEsp(k), jdBio(ilhas[alvo]))) { sobra.push(k); return; }
     listas[alvo].push({ k }); });
