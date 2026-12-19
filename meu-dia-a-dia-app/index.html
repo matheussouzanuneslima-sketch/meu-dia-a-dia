@@ -5431,11 +5431,6 @@
   }
 
   /* ===== t1 ===== */
-  /* Ludo: visual Terra */
-  .ldx.terra { position: relative; background: linear-gradient(180deg, #e9e4da, #ddd6ca); border-radius: 22px; padding-top: 8px; overflow: hidden; }
-  .ld-pais { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 140px; z-index: 0; } .ldx.terra > *:not(.ld-pais) { position: relative; z-index: 1; }
-  .ldx.terra .ld-tab { margin-top: 70px; }
-  .ldx.terra .ld-in { filter: saturate(.85); }
   /* Jardim pixel */
   .jd-ctl button.on { background: #0ea5e9; color: #fff; }
 
@@ -5982,7 +5977,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '223', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '224', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11931,7 +11926,6 @@ const ACOES = {
   trComprar: () => { const L = E.tr; if (!trPodeJogar(L)) return; trCompra(L); vibrar(8); trSegue(); },
   trPassar: () => { const L = E.tr; if (!trPodeJogar(L)) return; trPassa(L); trSegue(); },
   trVer: () => { E.trVisto = E.tr.vez; trAtualiza(); },
-  ldTemaV: ({ v }) => { salvarConfig({ LudoTema: v }, ''); ldTema(); ldEscolha(); },
   agVista: ({ v }) => { E.agVista = v; render(); }, agSemana: ({ n }) => { n = +n; if (!n) { E.diaAgenda = hojeIso(); E.mesPres = hojeIso().slice(0, 7); } else { E.diaAgenda = somaDias(diaSel(), n * 7); E.mesPres = E.diaAgenda.slice(0, 7); } render(); },
   jdClima: () => { if (cfg('ClimaReal', 'não') === 'sim') { salvarConfig({ ClimaReal: 'não' }, 'Clima de verdade desligado'); ls.set('mdd_clima', null); return render(); }
     if (!navigator.geolocation) return toast('Este aparelho não informa a localização', true);
@@ -18687,10 +18681,9 @@ function jogoLudo() { E.ldOn = null; const s = ls.get(LD_LS); if (s && !s.fim) {
 function ldEscolha() {
   const s = ls.get(LD_LS) || {}; E.ldEsc = E.ldEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4, cor: (s.js && s.js[0].c) || 'b' }; const o = E.ldEsc;
   const op = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
-  ldTema(); abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa">${ldSvg('ldk', true)}</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa">${ldSvg('ldk', true)}</div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o celular')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ldModo', 'on', o.modo === 'on', 'Online')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
-    <small>Visual</small><div class="xz-op">${op('ldTemaV', 'Clássico', cfg('LudoTema', 'Clássico') !== 'Terra', 'Clássico')}${op('ldTemaV', 'Terra', cfg('LudoTema', 'Clássico') === 'Terra', 'Terra')}</div>
     ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="--c:${LD_C[c].c};--e:${LD_C[c].e};--l:${LD_C[c].l}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
     <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button></div>`, 'medio jgx');
 }
@@ -18698,14 +18691,9 @@ function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls
   const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
   const js = cores.map((c, i) => ({ c, t: modo === 'cel' ? 'p' : i ? 'ia' : 'eu' })), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
   E.ld = { modo, js, ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
-const LD_ORIG = JSON.parse(JSON.stringify(LD_C)), LD_TERRA = { g: { n: 'Sálvia', c: '#6f9f84', e: '#3d6650', l: '#c4e0cf' }, y: { n: 'Mostarda', c: '#d4a23c', e: '#8a6418', l: '#f3dea3' }, r: { n: 'Terracota', c: '#c66a4e', e: '#7f3a26', l: '#efbfae' }, b: { n: 'Ardósia', c: '#5b7fa6', e: '#33506f', l: '#bcd0e6' } };
-function ldTema() { const t = cfg('LudoTema', 'Clássico') === 'Terra'; Object.keys(LD_C).forEach(k => Object.assign(LD_C[k], t ? LD_TERRA[k] : { n: LD_ORIG[k].n, c: LD_ORIG[k].c, e: LD_ORIG[k].e, l: LD_ORIG[k].l })); return t; }
-const LD_PAISAGEM = `<svg class="ld-pais" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ldCeu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9bcd3"/><stop offset="1" stop-color="#e9e4da"/></linearGradient></defs><rect width="400" height="140" fill="url(#ldCeu)"/>
-  <path d="M0 110 L50 70 L80 88 L130 40 L170 78 L210 52 L260 90 L300 58 L350 84 L400 62 L400 140 L0 140Z" fill="#cfd6df"/><path d="M118 52 L130 40 L142 54 L134 51 L128 56Z M200 62 L210 52 L222 64 L212 60Z M292 66 L300 58 L310 68Z" fill="#fff"/>
-  <path d="M0 122 L70 96 L120 112 L190 88 L250 110 L320 92 L400 112 L400 140 L0 140Z" fill="#b9c3cd"/><ellipse cx="80" cy="30" rx="26" ry="6" fill="#fff" opacity=".7"/><ellipse cx="300" cy="22" rx="32" ry="7" fill="#fff" opacity=".6"/></svg>`;
-function desenharLudo() { const L = E.ld, r = jgRec().ludo || {}; ldTema();
+function desenharLudo() { const L = E.ld, r = jgRec().ludo || {};
   E.ldVis = null; E.ldMostra = null; E.ldEspera = 0;
-  abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '')}<div class="ldx ${cfg('LudoTema', 'Clássico') === 'Terra' ? 'terra' : ''}">${cfg('LudoTema', 'Clássico') === 'Terra' ? LD_PAISAGEM : ''}
+  abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '')}<div class="ldx">
     <div class="ld-js" id="ldJs"></div>
     <div class="ld-tab"><div class="ld-in" id="ldTab">${ldSvg()}<div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="--c:${LD_C[j.c].c};--e:${LD_C[j.c].e};--l:${LD_C[j.c].l}" aria-label="Peão ${LD_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
     <div class="ld-bar"><p class="jg-msg" id="ldMsg"></p><button class="ld-dado" id="ldDado" data-a="ldRolar" aria-label="Jogar o dado">${ldCubo(L)}</button></div>
