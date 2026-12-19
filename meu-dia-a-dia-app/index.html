@@ -5633,6 +5633,101 @@
   .tr-capa svg { width: 170px; margin: 4px auto 0; display: block; } .tr-reg { text-align: left; margin: 6px auto 4px; padding-left: 18px; color: #cbd5e1; font-size: 13px; line-height: 1.6; }
   .jgc.jk-tr { background: linear-gradient(135deg, #0d3b38, #1d6b62 55%, #0d3b38); } .tr-arte { display: block; width: 92px; } .tr-arte svg { width: 92px !important; height: 70px !important; display: block; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
   .tr-m { display: block !important; } .tr-m svg { width: 54px !important; height: 50px !important; display: block; max-width: none !important; } .tr-monte svg { width: 26px !important; height: 23px !important; } .tr-capa svg { height: auto !important; }
+  /* Cartas coloridas: Última! e Rota das Cores */
+  .ct { --c: #334155; --e: #0f172a; --w: 58px; position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.48); border-radius: calc(var(--w) * .16); background: linear-gradient(155deg, var(--c), var(--e)); box-shadow: inset 0 0 0 calc(var(--w) * .055) #fffaf0, 0 6px 14px -6px rgba(0,0,0,.65); overflow: hidden; color: #fff; font-family: Urbanist, sans-serif; flex: none; }
+  .ct.esp { --c: #27272a; --e: #09090b; }
+  .ct-o { position: absolute; left: 13%; right: 13%; top: 17%; bottom: 17%; border-radius: 50%; background: #fffaf0; transform: rotate(-30deg); box-shadow: inset 0 -3px 0 rgba(0,0,0,.08); }
+  .ct.esp .ct-o { background: conic-gradient(#e5483c 0 25%, #f2b417 0 50%, #2fa35a 0 75%, #2f6fd8 0); }
+  .ct-v { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: calc(var(--w) * .5); line-height: 1; color: var(--c); letter-spacing: -1px; text-shadow: 1px 2px 0 rgba(0,0,0,.12); }
+  .ct.esp .ct-v { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); font-size: calc(var(--w) * .38); }
+  .ct-v svg { width: 48%; height: 48%; display: block; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.12)); }
+  .ct small { position: absolute; top: 6%; left: 10%; font-size: calc(var(--w) * .19); font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .ct small svg { width: calc(var(--w) * .2); height: calc(var(--w) * .2); display: block; } .ct small.z { top: auto; left: auto; bottom: 6%; right: 10%; transform: rotate(180deg); }
+  .ct.costas { background: radial-gradient(circle at 50% 50%, #1f2a44, #0b1120); }
+  .ct.costas::before { content: ''; position: absolute; inset: 9%; border-radius: calc(var(--w) * .1); background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 4px, transparent 4px 8px); }
+  .ct.costas i { position: absolute; left: 15%; right: 15%; top: 20%; bottom: 20%; border-radius: 50%; transform: rotate(-30deg); background: conic-gradient(#e5483c 0 25%, #f2b417 0 50%, #2fa35a 0 75%, #2f6fd8 0); box-shadow: 0 0 0 2px #fffaf0; }
+  .ct.costas b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 calc(var(--w) * .34) Fraunces, Georgia, serif; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); }
+  .ct-voa { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; transition: transform var(--ms, .43s) cubic-bezier(.3,.85,.3,1); will-change: transform; } .ct-voa .ct { --w: 60px; box-shadow: 0 18px 30px -10px rgba(0,0,0,.7), inset 0 0 0 3px #fffaf0; }
+  .ct-fx { position: fixed; z-index: 9999; transform: translate(-50%, -50%); pointer-events: none; font: 900 52px Urbanist, sans-serif; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.6); animation: ctFx .95s cubic-bezier(.2,1.4,.4,1) forwards; white-space: nowrap; }
+  .ct-fx svg { width: 70px; height: 70px; display: block; } .ct-fx.pula { color: #f87171; } .ct-fx.inv { color: #fde68a; } .ct-fx.mais { color: #fb923c; font-size: 64px; } .ct-fx.ult { color: #fde047; font-size: 40px; }
+  @keyframes ctFx { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-12deg); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(4deg); } 65% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -95%) scale(.9); } }
+  .ct-mao { display: flex; justify-content: safe center; align-items: flex-end; padding: 22px 10px 6px; min-width: 100%; }
+  .ct-b { display: block !important; border: 0; background: none; padding: 0; margin: 0 0 0 var(--sob, -6px); cursor: pointer; transform: translateY(calc(var(--y, 0) * 1px)) rotate(calc(var(--g, 0) * 1deg)); transition: transform .28s cubic-bezier(.2,1.4,.4,1), filter .25s; transform-origin: 50% 120%; flex: none; }
+  .ct-b:first-child { margin-left: 0; } .ct-b .ct { --w: 62px; }
+  .ct-b.ok { transform: translateY(calc(var(--y, 0) * 1px - 12px)) rotate(calc(var(--g, 0) * 1deg)); } .ct-b.ok .ct { box-shadow: inset 0 0 0 3.4px #fffaf0, 0 10px 18px -6px rgba(0,0,0,.7), 0 0 0 2px rgba(253,224,71,.0); }
+  .ct-b.sel { transform: translateY(calc(var(--y, 0) * 1px - 26px)) rotate(0deg) scale(1.06); z-index: 2; } .ct-b.sel .ct { box-shadow: inset 0 0 0 3.4px #fffaf0, 0 0 0 3px #fde047, 0 14px 24px -8px rgba(0,0,0,.8); }
+  .ct-b.nao { filter: brightness(.5) saturate(.55); } .ct-b:disabled { cursor: default; }
+  .ct-b.entra { animation: ctEntra .5s cubic-bezier(.2,1.2,.4,1) both; animation-delay: calc(var(--i) * 70ms); } @keyframes ctEntra { from { opacity: 0; transform: translateY(-300px) rotate(-50deg) scale(.5); } }
+  .ct-b.treme, .treme { animation: ctTreme .38s; } @keyframes ctTreme { 20% { translate: -6px 0; } 40% { translate: 6px 0; } 60% { translate: -4px 0; } 80% { translate: 3px 0; } }
+  .ct-cores { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(3,7,18,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border-radius: inherit; animation: trSobeF .3s ease both; }
+  .ct-cores > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ct-cores button { width: 78px; height: 62px; border: 0; border-radius: 18px; background: linear-gradient(160deg, var(--c), var(--e)); color: #fff; font: 800 12.5px Urbanist, sans-serif; box-shadow: inset 0 -5px 0 rgba(0,0,0,.2), 0 10px 20px -8px var(--c); cursor: pointer; animation: ctPop .4s cubic-bezier(.2,1.6,.4,1) both; }
+  .ct-cores button:nth-child(2) { animation-delay: .05s; } .ct-cores button:nth-child(3) { animation-delay: .1s; } .ct-cores button:nth-child(4) { animation-delay: .15s; } @keyframes ctPop { from { transform: scale(0) rotate(-20deg); } }
+  /* Última! */
+  .ulx, .rox { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; }
+  .ul-js { display: flex; gap: 6px; }
+  .ul-j { flex: 1 1 0; min-width: 0; position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 15px; background: rgba(255,255,255,.05); border: 1px solid rgba(148,163,184,.16); transition: transform .3s, background .3s, border-color .3s, box-shadow .3s; }
+  .ul-j > i:not(.ld-pp) { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; color: #fff; background: var(--c); flex: none; }
+  .ul-j > div { min-width: 0; flex: 1; display: grid; gap: 1px; } .ul-j b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f1f5f9; }
+  .ul-q { display: flex; align-items: center; gap: 6px; min-width: 0; } .ul-q small { font-size: 11px; color: #94a3b8; font-weight: 700; white-space: nowrap; }
+  .ul-leque { position: relative; height: 15px; width: 46px; flex: none; } .ul-leque em { position: absolute; left: calc(var(--k) * 5px); bottom: 0; width: 10px; height: 14px; border-radius: 2.5px; background: radial-gradient(#1f2a44, #0b1120); box-shadow: inset 0 0 0 1.2px #fffaf0; transform: rotate(calc((var(--k) - 3) * 7deg)); transform-origin: 50% 100%; }
+  .ul-j.vez { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); transform: translateY(-2px); box-shadow: 0 10px 22px -12px var(--c); } .ul-j.ven { border-color: #facc15; background: rgba(250,204,21,.14); }
+  .ul-pega { position: absolute; right: -4px; top: -12px; border: 0; border-radius: 999px; background: #f97316; color: #fff; font: 800 11px Urbanist, sans-serif; padding: 4px 9px; cursor: pointer; animation: ulPulsa .7s infinite; z-index: 2; }
+  .ul-balao { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); background: #fde047; color: #1c1917; font: 900 11px Urbanist, sans-serif; padding: 3px 9px; border-radius: 999px; animation: ctPop .4s cubic-bezier(.2,1.6,.4,1) both; white-space: nowrap; z-index: 2; box-shadow: 0 6px 14px -6px rgba(0,0,0,.6); }
+  @keyframes ulPulsa { 50% { transform: scale(1.12); box-shadow: 0 0 0 8px rgba(249,115,22,.18); } }
+  .ul-mesa { position: relative; flex: 1 1 auto; min-height: 200px; max-height: 410px; display: flex; align-items: center; justify-content: center; gap: 36px; border-radius: 30px; background: radial-gradient(75% 75% at 50% 45%, #166b3e, #0c3a22 70%, #082a18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 0 12px 40px rgba(0,0,0,.55); overflow: hidden; isolation: isolate; }
+  .ul-mesa::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.018) 0 2px, transparent 2px 5px); }
+  .ul-brilho { position: absolute; width: 230px; height: 230px; border-radius: 50%; filter: blur(55px); opacity: .5; z-index: -1; transition: background-color .7s; }
+  .ul-monte { position: relative; display: block !important; border: 0; background: none; padding: 0; cursor: pointer; width: 66px; height: 98px; } .ul-monte .ct { --w: 66px; }
+  .ul-monte em { position: absolute; right: -8px; bottom: -8px; min-width: 24px; height: 22px; border-radius: 11px; background: #f5edda; color: #3b2a1a; font: 800 11px/22px Urbanist, sans-serif; text-align: center; padding: 0 5px; font-style: normal; }
+  .ul-monte.chama { animation: ulChama 1.1s ease-in-out infinite; } .ul-monte.chama .ct:last-of-type { box-shadow: inset 0 0 0 3.6px #fffaf0, 0 0 0 3px #fde047, 0 0 24px rgba(253,224,71,.6); } @keyframes ulChama { 50% { transform: translateY(-6px) rotate(-3deg); } }
+  .ul-monte:disabled { cursor: default; }
+  .ul-pilha { position: relative; width: 78px; height: 116px; } .ul-pilha .ct { --w: 78px; position: absolute; left: 0; top: 0; transform: rotate(var(--r, 0deg)); }
+  .ul-pilha .ct.topo.novo { animation: ulCai .35s cubic-bezier(.2,1.5,.4,1); } @keyframes ulCai { from { transform: rotate(var(--r)) scale(1.25); filter: brightness(1.4); } }
+  .ul-anel { position: absolute; inset: -8px; border-radius: 18px; box-shadow: 0 0 0 3px var(--c), 0 0 22px var(--c); opacity: .9; animation: ulAnel 1.6s ease-in-out infinite; pointer-events: none; } @keyframes ulAnel { 50% { opacity: .35; } }
+  .ul-cor { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #fff; padding: 4px 10px 4px 22px; border-radius: 999px; background: rgba(0,0,0,.28); }
+  .ul-cor::before { content: ''; position: absolute; left: 8px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .ul-msg { min-height: 20px; font-size: 13.5px; }
+  .ul-mao { overflow-x: auto; scrollbar-width: none; min-height: 126px; display: flex; } .ul-mao::-webkit-scrollbar { display: none; } .ul-mao .tr-ver { align-self: center; }
+  .ul-op { align-items: center; flex-wrap: wrap; }
+  .ul-grita { border: 0; border-radius: 999px; padding: 11px 22px; font: 900 15px Urbanist, sans-serif; color: #fff; background: linear-gradient(180deg, #fb923c, #ea580c); box-shadow: 0 10px 22px -8px #ea580c; cursor: pointer; animation: ulPulsa .8s infinite; }
+  .ul-disse { font-size: 12.5px; font-weight: 800; color: #fde68a; }
+  .ul-capa { position: relative; height: 120px; display: flex; justify-content: center; align-items: center; margin: 4px 0 2px; } .ul-capa .ct { --w: 62px; margin: 0 -12px; transform: rotate(calc(var(--k) * 11deg)) translateY(calc(var(--k) * var(--k) * 3px)); animation: ctEntra .6s cubic-bezier(.2,1.2,.4,1) both; }
+  .ul-capa .ct:nth-child(2) { animation-delay: .06s; } .ul-capa .ct:nth-child(3) { animation-delay: .12s; } .ul-capa .ct:nth-child(4) { animation-delay: .18s; } .ul-capa .ct:nth-child(5) { animation-delay: .24s; }
+  .jgc.jk-ul { background: linear-gradient(135deg, #0c3a22, #166b3e 55%, #082a18); } .jgc.jk-ro { background: linear-gradient(135deg, #3b2a14, #7a4f28 55%, #2a1c0c); }
+  .ul-arte { display: flex; width: 110px; height: 96px; align-items: center; justify-content: center; } .ul-arte .ct { --w: 46px; margin: 0 -9px; transform: rotate(calc(var(--k) * 13deg)) translateY(calc(var(--k) * var(--k) * 3px)); box-shadow: inset 0 0 0 2.6px #fffaf0, 0 8px 16px -6px rgba(0,0,0,.6); }
+  .ro-arte { position: relative; display: block; width: 104px; height: 104px; } .ro-arte .ro-svg { width: 88px; height: 88px; display: block; border-radius: 12px; box-shadow: 0 0 0 4px #8a5a2e, 0 10px 20px rgba(0,0,0,.45); transform: rotate(-8deg); } .ro-arte .ct { --w: 38px; position: absolute; right: 0; bottom: 0; transform: rotate(12deg); box-shadow: inset 0 0 0 2.4px #fffaf0, 0 8px 14px -6px rgba(0,0,0,.6); }
+  /* Rota das Cores */
+  .ro-js { display: flex; gap: 5px; } .ro-j { padding: 6px 6px; gap: 5px; } .ro-j b { font-size: 11.5px; } .ro-j .ul-q { gap: 4px; } .ro-j .ul-q small { font-size: 10.5px; } .ro-nc { display: inline-flex; align-items: center; gap: 3px; } .ro-nc::before { content: ''; width: 7px; height: 10px; border-radius: 2px; background: conic-gradient(#e5483c 0 25%, #f2b417 0 50%, #2fa35a 0 75%, #2f6fd8 0); box-shadow: 0 0 0 1px #fffaf0; } .ro-j > .ld-pp { width: 16px; height: 21px; flex: none; }
+  .ro-st { display: flex; gap: 2px; } .ro-st em { width: 6px; height: 6px; border-radius: 50%; background: rgba(148,163,184,.3); } .ro-st em.on { background: var(--c); box-shadow: 0 0 6px var(--c); }
+  .ro-tab { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1; padding: 8px; border-radius: 22px; background: linear-gradient(145deg, #a8763f, #7a4f28 60%, #5e3b1c); box-shadow: 0 22px 40px -20px #000, inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.25); }
+  .ro-in { position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; }
+  .ro-svg { width: 100%; height: 100%; display: block; }
+  .ro-ps { position: absolute; inset: 0; pointer-events: none; }
+  .ro-p { position: absolute; width: 6.8%; height: 8.6%; transform: translate(-50%, -78%); border: 0; background: none; padding: 0; display: block !important; transition: left .17s ease-out, top .17s ease-out, transform .2s; pointer-events: auto; cursor: pointer; }
+  .ro-p.pula .ld-pp { animation: ldPula .18s ease-out; } .ro-p.fim { width: 6.2%; height: 7.8%; }
+  .ro-p.pode { z-index: 900 !important; } .ro-p.pode .ld-pp { animation: ldSobe .9s ease-in-out infinite; } .ro-p.pode::after { content: ''; position: absolute; left: 50%; bottom: -8%; width: 120%; height: 40%; transform: translateX(-50%); border-radius: 50%; border: 2px solid #fde047; animation: ldAnel 1s ease-in-out infinite; }
+  .ro-p.voa { transition: left .7s cubic-bezier(.45,0,.2,1), top .7s cubic-bezier(.45,0,.2,1); } .ro-p.voa .ld-pp { animation: roVoa .7s ease-in-out; } @keyframes roVoa { 50% { transform: translateY(-120%) scale(1.3); } }
+  .ro-p.volta { transition: left .6s cubic-bezier(.3,1.3,.5,1), top .6s cubic-bezier(.3,1.3,.5,1); } .ro-p.volta .ld-pp { animation: roVolta .6s ease-in-out; } @keyframes roVolta { 40% { transform: translateY(-80%) rotate(200deg); } }
+  .ro-alvos { position: absolute; inset: 0; pointer-events: none; } .ro-alvos i { position: absolute; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 26%; box-shadow: 0 0 0 2.5px #fde047, 0 0 16px rgba(253,224,71,.8); animation: ulAnel 1s ease-in-out infinite; }
+  .ro-bat { position: absolute; inset: 0; z-index: 950; display: grid; place-items: center; background: rgba(3,7,18,.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .ro-bat.on { opacity: 1; pointer-events: auto; }
+  .ro-bx { width: min(86%, 300px); background: #f8fafc; color: #1c1917; border-radius: 22px; padding: 14px 12px 12px; text-align: center; transform: scale(.7); transition: transform .4s cubic-bezier(.2,1.5,.4,1); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+  .ro-bat.on .ro-bx { transform: none; } .ro-bx > b { font: 600 22px Fraunces, Georgia, serif; display: block; } .ro-bx > small { font-size: 11.5px; font-weight: 700; color: #64748b; }
+  .ro-dl { display: flex; justify-content: center; gap: 8px; margin-top: 8px; } .ro-vs { font: 900 14px Urbanist, sans-serif; color: #94a3b8; margin-top: 4px; } .ro-bx p { margin: 8px 0 0; font-size: 13.5px; font-weight: 700; min-height: 36px; }
+  .ro-d { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c)); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 6px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.22), 0 6px 12px -6px rgba(0,0,0,.6); transition: opacity .3s, transform .3s; }
+  .ro-d i { width: 6.5px; height: 6.5px; border-radius: 50%; background: #fff; place-self: center; box-shadow: inset 0 1px 1px rgba(0,0,0,.25); }
+  .ro-d.gira { animation: roGira .17s linear infinite; } @keyframes roGira { 50% { transform: rotate(22deg) scale(.88) translateY(-4px); } }
+  .ro-d.top { transform: scale(1.18); box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(253,224,71,.8); } .ro-d.fraco { opacity: .38; }
+  .ro-bar { display: flex; align-items: center; gap: 12px; min-height: 76px; }
+  .ro-monte { width: 48px; height: 71px; } .ro-monte .ct { --w: 48px; } .ro-monte em { right: -7px; bottom: -6px; min-width: 20px; height: 18px; line-height: 18px; font-size: 10px; }
+  .ro-pilha { width: 52px; height: 77px; margin-left: 4px; } .ro-pilha .ct { --w: 52px; } .ro-pilha .ul-anel { inset: -5px; border-radius: 13px; }
+  .ro-pilha .ct-cores { position: fixed; inset: 0; z-index: 9000; border-radius: 0; }
+  .ro-msg { flex: 1; text-align: left; font-size: 13.5px; min-width: 0; }
+  .ro-capa { position: relative; width: 190px; margin: 6px auto 0; } .ro-capa .ro-svg { border-radius: 16px; box-shadow: 0 0 0 7px #8a5a2e, 0 18px 30px rgba(0,0,0,.45); } .ro-capa > span { position: absolute; right: -26px; bottom: -14px; display: flex; } .ro-capa > span .ct { --w: 46px; margin-left: -14px; transform: rotate(var(--r)); }
+  .ro-novo h3 { margin-top: 14px !important; } #roFimC { z-index: 1500; }
+  @media (max-width: 899px) { .painel.jgx:has(.rox), .painel.jgx:has(.ulx) { display: flex; flex-direction: column; } }
+  @media (min-width: 900px) { .painel.jgx .ro-tab { width: min(100%, calc(100vh - 360px)); } .painel.jgx:has(.rox), .painel.jgx:has(.ulx), .painel.jgx:has(.ul-novo), .painel.jgx:has(.ro-novo) { overflow-y: auto !important; } }
 
 </style>
 </head>
@@ -5977,7 +6072,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '224', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '225', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11926,6 +12021,33 @@ const ACOES = {
   trComprar: () => { const L = E.tr; if (!trPodeJogar(L)) return; trCompra(L); vibrar(8); trSegue(); },
   trPassar: () => { const L = E.tr; if (!trPodeJogar(L)) return; trPassa(L); trSegue(); },
   trVer: () => { E.trVisto = E.tr.vez; trAtualiza(); },
+  jogoUltima: () => jogoUltima(), ulModo: ({ v }) => { E.ulEsc.modo = v; ulEscolha(); }, ulN: ({ v }) => { E.ulEsc.n = +v; ulEscolha(); }, ulComecar: () => ulComecar(), ulNova: () => ulEscolha(),
+  ulNovaQ: () => { if (E.ul && !E.ul.fim && !confirm('Começar outra partida?')) return; ulEscolha(); },
+  ulVer: () => { E.ulVisto = E.ul.vez; ulAtualiza(); },
+  ulCarta: ({ i }) => { const L = E.ul; if (!ulPodeJ(L)) return; i = +i; const c = L.js[L.vez].mao[i], el = document.querySelector(`#ulMao [data-i="${i}"]`); if (!c) return;
+    if (!ulOk(L, c, i)) { ctTreme(el); return; } if (ctEsp(c)) { E.ulEscCor = i; vibrar(6); return ulAtualiza(); } ulJogar(i); },
+  ulCor: ({ v }) => { const i = E.ulEscCor; if (i == null || !ulPodeJ(E.ul)) return; ulJogar(i, v); },
+  ulComprar: async () => { const L = E.ul; if (!ulPodeJ(L) || L.comprou) return; E.ulOcup = 1; L.msg = ''; const [c] = await ulDa(L.vez, 1); E.ulOcup = 0; L.comprou = 1; vibrar(8);
+    if (!c || !ctPode(c, ulTopo(L), L.cor)) { ulAtualiza(); E.ulOcup = 1; await ctPausa(700); E.ulOcup = 0; L.msg = `${L.js[L.vez].n} comprou e passou`; L.vez = ulNx(L); return ulPassouVez(); } ulSalva(); ulAtualiza(); },
+  ulPassar: () => { const L = E.ul; if (!ulPodeJ(L) || !L.comprou) return; L.msg = `${L.js[L.vez].n} passou`; L.vez = ulNx(L); ulPassouVez(); },
+  ulGritar: () => { const L = E.ul; if (!L || L.fim) return; const ei = ulEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.ulPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('ulMao'), 'Última!', 'ult'); ulSalva(); ulAtualiza(); },
+  ulPegar: async ({ v }) => { const L = E.ul, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.ulPegaT); L.msg = `Pegou! ${L.js[k].n} compra 2`; ctSom('mais'); ctFx($('ulj' + k), '+2', 'mais'); ulAtualiza(); await ulDa(k, 2); ulSalva(); ulAtualiza(); },
+  jogoRota: () => jogoRota(), roModo: ({ v }) => { E.roEsc.modo = v; roEscolha(); }, roN: ({ v }) => { E.roEsc.n = +v; roEscolha(); }, roComecar: () => roComecar(), roNova: () => roEscolha(),
+  roNovaQ: () => { if (E.ro && !E.ro.fim && !confirm('Começar outra partida?')) return; roEscolha(); },
+  roVer: () => { E.roVisto = E.ro.vez; roAtualiza(); },
+  roCarta: ({ i }) => { const L = E.ro; if (!roPodeJ(L)) return; i = +i; const j = L.js[L.vez], c = j.mao[i], el = document.querySelector(`#roMao [data-i="${i}"]`); if (!c) return;
+    if (!roOk(L, c, i)) { ctTreme(el); if (c.v === 'ponte' && ctPode(c, roTopo(L), L.cor)) { L.msg = 'A ponte precisa de um peão na trilha'; roAtualiza(); } return; }
+    if (ctEsp(c)) { E.roEscCor = i; E.roSel = null; vibrar(6); return roAtualiza(); }
+    if (typeof c.v === 'number' || c.v === 'ponte') { const mv = roMovs(L, j, c); if (mv.length === 1 || (mv.length && mv.every(m => m.de === mv[0].de))) return roJogar(i, mv[0]); E.roSel = E.roSel === i ? null : i; vibrar(6); return roAtualiza(); }
+    roJogar(i); },
+  roPeao: ({ c, k }) => { const L = E.ro; if (!roPodeJ(L) || E.roSel == null) return; const j = L.js[L.vez]; if (j.c !== c) return; const m = roMovs(L, j, j.mao[E.roSel]).find(x => x.k === +k) || roMovs(L, j, j.mao[E.roSel]).find(x => x.de === j.ps[+k]); if (m) roJogar(E.roSel, Object.assign({}, m, j.ps[+k] === m.de ? { k: +k } : {})); },
+  roSolta: () => { E.roSel = null; roAtualiza(); },
+  roCor: ({ v }) => { const i = E.roEscCor; if (i == null || !roPodeJ(E.ro)) return; roJogar(i, null, v); },
+  roComprar: async () => { const L = E.ro; if (!roPodeJ(L) || L.comprou) return; E.roOcup = 1; L.msg = ''; E.roSel = null; const [c] = await roDa(L.vez, 1); E.roOcup = 0; L.comprou = 1; vibrar(8);
+    if (!c || !roServe(L, L.js[L.vez], c, L.js[L.vez].mao.length - 1)) { roAtualiza(); E.roOcup = 1; await ctPausa(700); E.roOcup = 0; L.msg = `${L.js[L.vez].n} comprou e passou`; L.vez = roNx(L); return roPassouVez(); } roSalva(); roAtualiza(); },
+  roPassar: () => { const L = E.ro; if (!roPodeJ(L) || !L.comprou) return; L.msg = `${L.js[L.vez].n} passou`; L.vez = roNx(L); roPassouVez(); },
+  roGritar: () => { const L = E.ro; if (!L || L.fim) return; const ei = roEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.roPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('roMao'), 'Última!', 'ult'); roSalva(); roAtualiza(); },
+  roPegar: ({ v }) => { const L = E.ro, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.roPegaT); L.js[k].perde = 1; L.msg = `Pegou! ${L.js[k].n} perde a próxima vez`; ctSom('mais'); ctFx($('roj' + k), CT_SVG.pula, 'pula'); roSalva(); roAtualiza(); },
   agVista: ({ v }) => { E.agVista = v; render(); }, agSemana: ({ n }) => { n = +n; if (!n) { E.diaAgenda = hojeIso(); E.mesPres = hojeIso().slice(0, 7); } else { E.diaAgenda = somaDias(diaSel(), n * 7); E.mesPres = E.diaAgenda.slice(0, 7); } render(); },
   jdClima: () => { if (cfg('ClimaReal', 'não') === 'sim') { salvarConfig({ ClimaReal: 'não' }, 'Clima de verdade desligado'); ls.set('mdd_clima', null); return render(); }
     if (!navigator.geolocation) return toast('Este aparelho não informa a localização', true);
@@ -17111,6 +17233,7 @@ function telaJogos() {
     ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o sistema, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
     ${card('jogoLudo', 'jk-ld', 'Ludo', 'TABULEIRO', ls.get(LD_LS) && !ls.get(LD_LS).fim ? 'Partida em andamento · continuar' : (jgRec().ludo || {}).v ? plural(jgRec().ludo.v, 'vitória', 'vitórias') : 'De 2 a 4 jogadores', `<i class="ld-arte">${ldSvg('ldc', true)}</i>`)}
     ${card('jogoTri', 'jk-tr', 'Dominó triangular', 'DOMINÓ', ls.get(TR_LS) && !ls.get(TR_LS).fim ? 'Partida em andamento · continuar' : (jgRec().tri || {}).v ? plural(jgRec().tri.v, 'vitória', 'vitórias') : 'Encaixe as pontas iguais', `<i class="tr-arte"><svg viewBox="0 0 120 92">${trPecaSvg([1, 3, 5], [[34, 6], [64, 58], [4, 58]])}${trPecaSvg([3, 5, 2], [[34, 6], [94, 6], [64, 58]], 'b')}${trPecaSvg([5, 0, 2], [[64, 58], [94, 6], [124, 58]])}</svg></i>`)}
+    ${card('jogoUltima', 'jk-ul', 'Última!', 'CARTAS', ls.get(UL_LS) && !ls.get(UL_LS).fim ? 'Partida em andamento · continuar' : (jgRec().ultima || {}).v ? plural(jgRec().ultima.v, 'vitória', 'vitórias') : 'Descarte as cartas primeiro', `<i class="ul-arte">${[{ c: 'r', v: 7 }, { c: '', v: '+4' }, { c: 'b', v: 'inv' }].map((c, k) => ctCarta(c, '', `--k:${k - 1}`)).join('')}</i>`)}
     ${card('jogoReinos', 'jk-rn', 'Reinos', 'ESTRATÉGIA', ls.get(RN_LS) && ls.get(RN_LS).dono && !ls.get(RN_LS).fim ? 'Partida em andamento · continuar' : (jgRec().reinos || {}).v ? plural(jgRec().reinos.v, 'vitória', 'vitórias') : 'Até 6 jogadores', `<i class="rn-arte">${rnMini()}</i>`)}
     ${IL_ON ? card('jogoIlhas', 'jk-il', 'Ilhas no céu', 'DO JARDIM', (jgRec().ilhas || {}).rec ? `Recorde: ${jgRec().ilhas.rec}` : 'Pule de ilha em ilha', `<i class="il-arte">${IL_ARTE}</i>`) : ''}
     ${card('jogoCobra', 'jk-cb', 'Cobrinha', 'ARCADE', r.cobra ? `Recorde: ${r.cobra} maçãs` : 'Arraste o dedo para guiar', `<i class="cb-arte"><b></b><b></b><b></b><b></b><s></s></i>`)}
@@ -18627,6 +18750,265 @@ function trComecar() { const { modo, n } = E.trEsc, m = trEmb(trPecas()), nomes 
 function desenharTri() { const L = E.tr; E.trSel = null; E.trPrev = null; if (L.modo === 'ia') E.trVisto = 0;
   abrirVeu(`${jgTopo('Dominó triangular', `<button class="jgx-b" data-a="trEscolhaN" aria-label="Nova partida">${ic('refresh')}</button>`)}<div class="trx"><div class="tr-js" id="trJs"></div><div class="tr-tab" id="trTab"></div><p class="jg-msg tr-msg" id="trMsg"></p><div class="tr-mao" id="trMao"></div><div class="tr-op" id="trOp"></div></div>`, 'medio jgx');
   trSegue(); }
+// ---------- Cartas coloridas: Última! (descarte) e Rota das Cores (corrida com cartas) ----------
+const CT_C = { r: { n: 'Vermelho', c: '#e5483c', e: '#9f2418', l: '#ff9a8c' }, y: { n: 'Amarelo', c: '#f2b417', e: '#a67604', l: '#ffe08a' }, g: { n: 'Verde', c: '#2fa35a', e: '#166236', l: '#8fe0ab' }, b: { n: 'Azul', c: '#2f6fd8', e: '#163f8c', l: '#9cc1f7' } };
+const CT_ORD = ['r', 'y', 'g', 'b'];
+const CT_SVG = {
+  pula: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M6.6 17.4 17.4 6.6" stroke="currentColor" stroke-width="3.2"/></svg>',
+  inv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>',
+  ponte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 15q10-12 20 0M7 10.5V18M17 10.5V18M2 18h20"/></svg>' };
+const ctEsp = c => c.v === 'cor' || c.v === '+4';
+const ctPausa = ms => new Promise(r => setTimeout(r, ms));
+function ctCarta(c, cls = '', sty = '', extra = '') { const k = CT_C[c.c], s = CT_SVG[c.v], t = c.v === 'cor' ? '' : esc(String(c.v));
+  return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'}">${s || t}</b><small>${s || t}</small><small class="z">${s || t}</small></span>`; }
+const ctCosta = (cls = '', sty = '') => `<span class="ct costas ${cls}" style="${sty}"><i></i><b>!</b></span>`;
+const ctPode = (c, topo, cor) => ctEsp(c) || c.c === cor || (!!topo && c.v === topo.v);
+function ctMonte(L) { if (!L.monte.length && L.pilha.length > 1) { const t = L.pilha.pop(); L.monte = trEmb(L.pilha.map(x => { delete x.r; return x; })); L.pilha = [t]; } }
+/** Carta voando de um elemento para outro (entre a mão, o monte, a pilha e as pessoas). */
+function ctVoa(de, para, html, o = {}) { if (!de || !para || !de.isConnected || !para.isConnected) return ctPausa(o.ms || 300);
+  const a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), d = document.createElement('div'), w = 60, h = 89, ms = o.ms || 430;
+  d.className = 'ct-voa'; d.innerHTML = html; d.style.setProperty('--ms', ms + 'ms');
+  d.style.transform = `translate(${a.left + a.width / 2 - w / 2}px,${a.top + a.height / 2 - h / 2}px) scale(${o.s0 || 1}) rotate(${o.r0 || 0}deg)`; document.body.appendChild(d); d.getBoundingClientRect();
+  d.style.transform = `translate(${b.left + b.width / 2 - w / 2}px,${b.top + b.height / 2 - h / 2}px) scale(${o.s1 || 1}) rotate(${o.rot || 0}deg)`;
+  return new Promise(ok => setTimeout(() => { d.remove(); ok(); }, ms + 20)); }
+/** Efeito grande por cima de alguém (perdeu a vez, +2, Última!). */
+function ctFx(el, html, cls = '') { if (!el || !el.isConnected) return ctPausa(500); const r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'ct-fx ' + cls; d.innerHTML = html;
+  d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(d); return new Promise(ok => setTimeout(() => { d.remove(); ok(); }, 950)); }
+function ctSom(t) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO, t0 = a.currentTime;
+  const ruido = (dur, f, vol) => { const b = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * dur)), a.sampleRate), dd = b.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dd.length, 2); const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); fl.type = 'bandpass'; fl.frequency.value = f; g.gain.value = vol; s.buffer = b; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t0); };
+  const nota = (f, ini, dur, vol = .08) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
+  ({ carta: () => ruido(.09, 2400, .6), compra: () => ruido(.12, 1300, .4), tic: () => ruido(.04, 3200, .5), passo: () => nota(640 + Math.random() * 90, 0, .07, .05),
+    pula: () => { nota(520, 0, .14); nota(360, .1, .22); }, mais: () => { nota(300, 0, .16, .1); nota(220, .12, .3, .1); }, ult: () => { nota(784, 0, .1); nota(1047, .09, .24); },
+    bate: () => { ruido(.2, 300, .9); nota(110, 0, .25, .14); }, vence: () => { [523, 659, 784].forEach((f, k) => nota(f, k * .08, .25)); } })[t](); } catch (e) {} }
+function ctMaoHtml(mao, ok, pref, sel, novo, pode) { const n = mao.length, sob = n > 5 ? -Math.min(44, Math.ceil((n * 62 - 330) / (n - 1))) : -6;
+  return `<div class="ct-mao" style="--sob:${sob}px">${mao.map((c, i) => { const a = i - (n - 1) / 2, k = ok(c, i);
+    return `<button class="ct-b ${k ? 'ok' : pode ? 'nao' : ''} ${sel === i ? 'sel' : ''} ${novo ? 'entra' : ''}" data-a="${pref}Carta" data-i="${i}" style="--i:${i};--g:${(a * Math.min(4, 26 / n)).toFixed(1)};--y:${(Math.abs(a) * Math.min(3, 18 / n)).toFixed(1)}" ${pode ? '' : 'disabled'} aria-label="Carta ${esc(String(c.v))} ${CT_C[c.c] ? CT_C[c.c].n : 'coringa'}">${ctCarta(c)}</button>`; }).join('')}</div>`; }
+const ctCoresHtml = pref => `<div class="ct-cores"><div>${CT_ORD.map(c => `<button data-a="${pref}Cor" data-v="${c}" style="--c:${CT_C[c].c};--e:${CT_C[c].e}">${CT_C[c].n}</button>`).join('')}</div></div>`;
+const ctTreme = el => { if (!el) return; el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); vibrar(15); };
+const UL_AV = ['#f97316', '#8b5cf6', '#06b6d4', '#ec4899'];
+
+// ========== Última! ==========
+const UL_LS = 'mdd_ultima';
+function ulBaralho() { const m = []; CT_ORD.forEach(c => { m.push({ c, v: 0 }); for (let n = 1; n <= 9; n++) m.push({ c, v: n }, { c, v: n }); ['pula', 'inv', '+2'].forEach(v => m.push({ c, v }, { c, v })); });
+  for (let i = 0; i < 4; i++) m.push({ c: '', v: 'cor' }, { c: '', v: '+4' }); return trEmb(m.map((x, i) => Object.assign(x, { id: i }))); }
+const ulTopo = L => L.pilha[L.pilha.length - 1];
+const ulEu = L => L.modo === 'ia' ? 0 : L.vez;
+const ulPodeJ = L => !!L && !L.fim && !E.ulOcup && L.js[L.vez].t !== 'ia' && (L.modo !== 'cel' || E.ulVisto === L.vez);
+const ulNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
+const ulOk = (L, c, i) => ulPodeJ(L) && ctPode(c, ulTopo(L), L.cor) && (!L.comprou || i === L.js[L.vez].mao.length - 1);
+function ulSalva() { ls.set(UL_LS, E.ul); }
+function jogoUltima() { const s = ls.get(UL_LS); if (s && !s.fim) { E.ul = s; return ulDesenhar(); } ulEscolha(); }
+function ulEscolha() { const s = ls.get(UL_LS) || {}; E.ulEsc = E.ulEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4 }; const o = E.ulEsc;
+  const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
+  abrirVeu(`${jgTopo('Última!')}<div class="xz-novo ul-novo"><div class="ul-capa">${[{ c: 'r', v: 7 }, { c: 'y', v: 'pula' }, { c: '', v: '+4' }, { c: 'g', v: 'inv' }, { c: 'b', v: 2 }].map((c, k) => ctCarta(c, '', `--k:${k - 2}`)).join('')}</div><h3>Nova partida</h3>
+    <small>Jogar</small><div class="xz-op">${op('ulModo', 'ia', o.modo === 'ia', 'Contra o celular')}${op('ulModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
+    <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ulN', n, o.n === n, n)).join('')}</div>
+    <ul class="tr-reg"><li>Jogue carta da mesma cor ou do mesmo número</li><li>Com 2 cartas, toque em Última! antes de jogar</li><li>Quem acabar as cartas primeiro vence</li></ul>
+    <button class="jg-nova xz-jogar" data-a="ulComecar">Começar partida</button></div>`, 'medio jgx');
+}
+function ulComecar() { const { modo, n } = E.ulEsc, m = ulBaralho(), nomes = modo === 'ia' ? ['Você', 'Bia', 'Leo', 'Nina'] : ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'];
+  const js = [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', mao: m.splice(0, 7) }));
+  const k = m.findIndex(c => typeof c.v === 'number'), t = m.splice(k, 1)[0]; t.r = -6;
+  E.ul = { modo, js, monte: m, pilha: [t], cor: t.c, dir: 1, vez: 0, comprou: 0, fim: 0, ven: -1, msg: '', disse: -1, grito: -1, pega: -1 };
+  E.ulVisto = modo === 'cel' ? -1 : 0; E.ulNovo = 1; ulSalva(); ulDesenhar(); }
+function ulDesenhar() { const L = E.ul; E.ulOcup = 0; E.ulEscCor = null; E.ulTopoId = null; if (L.modo === 'ia') E.ulVisto = 0;
+  abrirVeu(`${jgTopo('Última!', `<button class="jgx-b" data-a="ulNovaQ" aria-label="Nova partida">${ic('refresh')}</button>`)}<div class="ulx"><div class="ul-js" id="ulJs"></div><div class="ul-mesa" id="ulMesa"></div><p class="jg-msg ul-msg" id="ulMsg"></p><div class="ul-mao" id="ulMao"></div><div class="tr-op ul-op" id="ulOp"></div></div>`, 'medio jgx');
+  ulSegue(); setTimeout(() => { E.ulNovo = 0; }, 1200); }
+function ulAtualiza() { const L = E.ul; if (!L || !$('ulMesa')) return; const ei = ulEu(L), eu = L.js[ei], pode = ulPodeJ(L), topo = ulTopo(L), oculta = L.modo === 'cel' && E.ulVisto !== L.vez && !L.fim;
+  const outros = L.js.map((j, n) => [j, n]).filter(([, n]) => L.modo !== 'ia' || n !== 0);
+  $('ulJs').innerHTML = outros.map(([j, n]) => `<div class="ul-j ${n === L.vez && !L.fim ? 'vez' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" id="ulj${n}" style="--c:${UL_AV[n]}"><i>${esc(j.n[0])}</i><div><b>${esc(j.n)}</b><span class="ul-q"><span class="ul-leque">${[...Array(Math.min(j.mao.length, 7))].map((_, k) => `<em style="--k:${k}"></em>`).join('')}</span><small>${j.mao.length}</small></span></div>${L.pega === n && !(L.modo === 'ia' && n === 0) ? `<button class="ul-pega" data-a="ulPegar" data-v="${n}">Pegar!</button>` : ''}${L.grito === n ? '<span class="ul-balao">Última!</span>' : ''}</div>`).join('');
+  const pil = L.pilha.slice(-4), novo = topo && topo.id !== E.ulTopoId; E.ulTopoId = topo && topo.id;
+  $('ulMesa').innerHTML = `<i class="ul-brilho" style="background-color:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}"></i>    <button class="ul-monte ${pode && !L.comprou && !L.js[L.vez].mao.some((c, i) => ulOk(L, c, i)) ? 'chama' : ''}" id="ulMonte" data-a="ulComprar" ${pode && !L.comprou ? '' : 'disabled'} aria-label="Comprar carta">${ctCosta('', 'position:absolute;left:4px;top:-4px')}${ctCosta()}<em>${L.monte.length}</em></button>
+    <div class="ul-pilha" id="ulPilha">${pil.map((c, k) => ctCarta(c, k === pil.length - 1 ? 'topo' + (novo ? ' novo' : '') : '', `--r:${c.r || 0}deg`)).join('')}${ctEsp(topo) && CT_C[L.cor] ? `<i class="ul-anel" style="--c:${CT_C[L.cor].c}"></i>` : ''}</div>
+    <span class="ul-cor" style="--c:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}">${CT_C[L.cor] ? CT_C[L.cor].n : ''}</span>
+    ${E.ulEscCor != null ? ctCoresHtml('ul') : ''}`;
+  const temJ = pode && eu.mao.some((c, i) => ulOk(L, c, i)), vezN = L.js[L.vez].n;
+  $('ulMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${esc(vezN)} está jogando<i></i><i></i><i></i></span>` : E.ulEscCor != null ? 'Escolha a cor' : oculta ? (L.msg ? esc(L.msg) : '') : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue a carta nova ou passe' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
+  $('ulMao').innerHTML = oculta ? `<button class="tr-ver" data-a="ulVer">Vez de ${esc(vezN)} · mostrar cartas</button>` : ctMaoHtml(eu.mao, (c, i) => ulOk(L, c, i), 'ul', E.ulEscCor, E.ulNovo, pode);
+  let op = ''; if (L.fim) op = `<button class="jg-nova" data-a="ulNova">Nova partida</button>`;
+  else { if (pode && L.comprou) op += `<button class="tr-b" data-a="ulPassar">Passar a vez</button>`;
+    if ((pode && eu.mao.length === 2 && temJ && L.disse !== L.vez) || (L.pega === ei && !oculta)) op += `<button class="ul-grita" data-a="ulGritar">Última!</button>`;
+    if (L.disse === L.vez && pode) op += `<span class="ul-disse">Você disse Última!</span>`; }
+  $('ulOp').innerHTML = op; if (L.fim) ulPlacar(L); }
+function ulSegue() { clearTimeout(ulSegue.t); const L = E.ul; if (!L || !$('ulMesa')) return; ulSalva(); ulAtualiza(); if (L.fim) return;
+  if (L.js[L.vez].t === 'ia' && !E.ulOcup) ulSegue.t = setTimeout(() => { if (E.ul !== L || !$('ulMesa') || E.ulOcup) return; ulIA(L); }, 900 + Math.random() * 500); }
+function ulPassouVez() { const L = E.ul; L.comprou = 0; if (L.modo === 'cel') E.ulVisto = -1; ulSegue(); }
+async function ulDa(k, q) { const L = E.ul, got = []; for (let x = 0; x < q; x++) { ctMonte(L); const c = L.monte.pop(); if (!c) break; got.push(c);
+    const alvo = k === ulEu(L) && !(L.modo === 'cel' && E.ulVisto !== k) ? $('ulMao') : ($('ulj' + k) || $('ulMao')); ctSom('compra');
+    await ctVoa($('ulMonte'), alvo, ctCosta(), { ms: 320, s1: .8, rot: 8 }); L.js[k].mao.push(c); ulAtualiza(); } return got; }
+async function ulEfeito(fx) { const L = E.ul, alvo = k => (L.modo === 'ia' && k === 0) || (L.modo === 'cel' && k === L.vez) ? $('ulMao') : $('ulj' + k);
+  if (fx[0] === 'pula') { ctSom('pula'); vibrar(20); await ctFx(alvo(fx[1]), CT_SVG.pula, 'pula'); }
+  else if (fx[0] === 'inv') { ctSom('pula'); await ctFx($('ulMesa'), CT_SVG.inv, 'inv'); }
+  else if (fx[0] === 'mais') { ctSom('mais'); vibrar([20, 30, 20]); ctTreme($('ulMesa')); await ctFx($('ulMesa'), '+' + fx[2], 'mais'); } }
+function ulPegaTimer(L, k) { clearTimeout(E.ulPegaT); E.ulPegaT = setTimeout(async () => { if (E.ul !== L || L.pega !== k || L.fim) return; L.pega = -1;
+  if (L.modo === 'ia' && k === 0) { L.msg = `${L.js[1].n} pegou você! +2`; ctSom('mais'); ulAtualiza(); await ulDa(0, 2); } ulSalva(); ulAtualiza(); }, L.modo === 'ia' && k === 0 ? 1900 : 3400); }
+async function ulJogar(i, cor) { const L = E.ul, p = L.js[L.vez], c = p.mao[i]; if (!c || L.fim) return; E.ulOcup = 1; E.ulNovo = 0; E.ulEscCor = null;
+  const deIA = L.modo === 'ia' ? L.vez !== 0 : false, de = deIA ? $('ulj' + L.vez) : document.querySelector(`#ulMao [data-i="${i}"]`); c.r = Math.round(Math.random() * 28 - 14);
+  if (!deIA && de) de.style.visibility = 'hidden'; await ctVoa(de, $('ulPilha'), ctCarta(c), { ms: 440, s0: deIA ? .6 : 1, s1: 1.2, r0: deIA ? -30 : 0, rot: c.r });
+  p.mao.splice(i, 1); L.pilha.push(c); L.cor = ctEsp(c) ? (cor || 'r') : c.c; L.comprou = 0; ctSom('carta'); vibrar(8);
+  if (p.mao.length === 1) { if (L.disse === L.vez || (p.t === 'ia' && Math.random() < .85)) { L.grito = L.vez; ctSom('ult'); const g = L.vez; setTimeout(() => { if (L.grito === g) { L.grito = -1; ulAtualiza(); } }, 2600);
+      if (L.vez === ulEu(L) && L.modo === 'ia') ctFx($('ulMao'), 'Última!', 'ult'); } else { L.pega = L.vez; ulPegaTimer(L, L.vez); } }
+  L.disse = -1;
+  if (!p.mao.length) { ulFim(L, L.vez); E.ulOcup = 0; return ulSegue(); }
+  const n = L.js.length, nm = k => L.js[k].n; let fx = null;
+  if (c.v === 'pula') { const v = ulNx(L); L.msg = `${nm(v)} perdeu a vez`; fx = ['pula', v]; L.vez = ulNx(L, 2); }
+  else if (c.v === 'inv') { L.dir *= -1; L.msg = n === 2 ? `${nm(ulNx(L))} perdeu a vez` : 'A ordem inverteu'; fx = ['inv']; L.vez = n === 2 ? L.vez : ulNx(L); }
+  else if (c.v === '+2' || c.v === '+4') { const v = ulNx(L), q = c.v === '+2' ? 2 : 4; L.msg = `${nm(v)} compra ${q} e perde a vez`; ulAtualiza(); await ulEfeito(['mais', v, q]); await ulDa(v, q); L.vez = ulNx(L, 2); }
+  else { L.vez = ulNx(L); L.msg = ''; }
+  if (ctEsp(c)) L.msg = `Cor: ${CT_C[L.cor].n.toLowerCase()}` + (L.msg ? ' · ' + L.msg : '');
+  ulAtualiza(); if (fx) await ulEfeito(fx); E.ulOcup = 0; ulPassouVez(); }
+async function ulIA(L) { const p = L.js[L.vez], topo = ulTopo(L); let ops = p.mao.map((c, i) => [c, i]).filter(([c]) => ctPode(c, topo, L.cor));
+  if (!ops.length) { E.ulOcup = 1; const [c] = await ulDa(L.vez, 1); E.ulOcup = 0; if (!c || !ctPode(c, topo, L.cor)) { L.msg = `${p.n} comprou e passou`; L.vez = ulNx(L); return ulPassouVez(); } await ctPausa(450); ops = [[c, p.mao.length - 1]]; }
+  const prox = L.js[ulNx(L)].mao.length, conta = {}; p.mao.forEach(c => { if (c.c) conta[c.c] = (conta[c.c] || 0) + 1; });
+  ops.forEach(o => { const c = o[0]; o.s = (conta[c.c] || 0) + (typeof c.v === 'number' ? c.v / 10 : 0) + (ctEsp(c) ? (prox <= 2 ? 9 : -6) : 0) + (['+2', 'pula', 'inv'].includes(c.v) ? (prox <= 3 ? 7 : 1) : 0) + Math.random(); });
+  ops.sort((a, b) => b.s - a.s); const [c, i] = ops[0], cor = ctEsp(c) ? ((Object.entries(conta).sort((a, b) => b[1] - a[1])[0] || [])[0] || CT_ORD[Math.floor(Math.random() * 4)]) : null;
+  await ulJogar(i, cor); }
+function ulFim(L, k) { L.fim = 1; L.ven = k; E.ulEscCor = null; if (L.modo === 'ia') { const r = Object.assign({ v: 0, d: 0 }, jgRec().ultima); if (k === 0) r.v++; else r.d++; jgSalvar('ultima', r); } }
+function ulPlacar(L) { if ($('ulFimC')) return; const eu = L.modo === 'ia' && L.ven === 0, d = document.createElement('div'); d.id = 'ulFimC'; d.className = 'tr-fimc';
+  const o = L.js.map((j, n) => [j, n]).sort((a, b) => a[0].mao.length - b[0].mao.length);
+  d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>Acabou as cartas primeiro</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.mao.length} ${j.mao.length === 1 ? 'carta' : 'cartas'}</span></li>`).join('')}</ol>`;
+  $('ulMesa').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } else ctSom('mais'); }
+
+// ========== Rota das Cores ==========
+const RO_LS = 'mdd_rota', RO_LADO = ['y', 'r', 'g', 'b'], RO_M = 27; // peão entra no centro depois de três lados
+const RO_T = (() => { const t = []; for (let i = 0; i < 9; i++) t.push([i, 0]); for (let i = 0; i < 9; i++) t.push([9, i]); for (let i = 9; i > 0; i--) t.push([i, 9]); for (let i = 9; i > 0; i--) t.push([0, i]); return t; })();
+const roXYc = i => [4 + RO_T[i][0] * 9.2 + 4.6, 4 + RO_T[i][1] * 9.2 + 4.6];
+const roCorCasa = i => { const k = i % 9, s = Math.floor(i / 9); return k ? CT_ORD[(k + s * 2) % 4] : RO_LADO[s]; };
+const roDono = i => RO_LADO[Math.floor(i / 9)];
+const RO_BASE = { y: [24, 24], r: [76, 24], g: [76, 76], b: [24, 76] };
+const RO_OFF = [[-4.6, -4.6], [4.6, -4.6], [-4.6, 4.6], [4.6, 4.6]];
+const roEnt = c => RO_LADO.indexOf(c) * 9;
+const roAbs = (c, rel) => (roEnt(c) + rel) % 36;
+function roBaralho() { const m = []; CT_ORD.forEach(c => { for (let n = 1; n <= 9; n++) m.push({ c, v: n }, { c, v: n }); ['pula', 'inv', '+2', 'ponte'].forEach(v => m.push({ c, v }, { c, v })); });
+  for (let i = 0; i < 4; i++) m.push({ c: '', v: 'cor' }); return trEmb(m.map((x, i) => Object.assign(x, { id: i }))); }
+const roTopo = L => L.pilha[L.pilha.length - 1];
+const roEu = L => L.modo === 'ia' ? 0 : L.vez;
+const roPodeJ = L => !!L && !L.fim && !E.roOcup && L.js[L.vez].t !== 'ia' && (L.modo !== 'cel' || E.roVisto === L.vez);
+const roNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
+/** Para onde vai cada peão com essa carta: [{k, para}] (para = RO_M é o centro). */
+function roMovs(L, j, c) { const out = [], vistos = new Set(); j.ps.forEach((p, k) => { if (p >= RO_M) return; let para = null;
+    if (typeof c.v === 'number') para = p < 0 ? c.v - 1 : Math.min(RO_M, p + c.v);
+    else if (c.v === 'ponte') { if (p < 0) return; para = RO_M; for (let t = p + 1; t < RO_M; t++) if (roCorCasa(roAbs(j.c, t)) === c.c) { para = t; break; } }
+    if (para == null) return; const id = p + '>' + para; if (vistos.has(id)) return; vistos.add(id); out.push({ k, de: p, para }); }); return out; }
+const roServe = (L, j, c, i) => ctPode(c, roTopo(L), L.cor) && (!L.comprou || i === j.mao.length - 1) && (!(typeof c.v === 'number' || c.v === 'ponte') || roMovs(L, j, c).length > 0);
+const roOk = (L, c, i) => roPodeJ(L) && roServe(L, L.js[L.vez], c, i);
+function roSalva() { ls.set(RO_LS, E.ro); }
+function jogoRota() { const s = ls.get(RO_LS); if (s && !s.fim) { E.ro = s; return roDesenhar(); } roEscolha(); }
+function roEscolha() { const s = ls.get(RO_LS) || {}; E.roEsc = E.roEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4 }; const o = E.roEsc;
+  const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
+  abrirVeu(`${jgTopo('Rota das Cores')}<div class="xz-novo ro-novo"><div class="ro-capa">${roSvg(true)}<span>${ctCarta({ c: 'b', v: 5 }, '', '--r:-12deg')}${ctCarta({ c: 'r', v: 'ponte' }, '', '--r:10deg')}</span></div><h3>Nova partida</h3>
+    <small>Jogar</small><div class="xz-op">${op('roModo', 'ia', o.modo === 'ia', 'Contra o celular')}${op('roModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
+    <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('roN', n, o.n === n, n)).join('')}</div>
+    <ul class="tr-reg"><li>Jogue a mesma cor ou número: o peão anda o número</li><li>Caiu na casa de alguém? Batalha de dados</li><li>Leve os 4 peões ao centro para vencer</li></ul>
+    <button class="jg-nova xz-jogar" data-a="roComecar">Começar partida</button></div>`, 'medio jgx');
+}
+function roComecar() { const { modo, n } = E.roEsc, m = roBaralho(), cores = { 2: ['b', 'r'], 3: ['b', 'y', 'r'], 4: ['b', 'y', 'r', 'g'] }[n];
+  const js = cores.map((c, i) => ({ c, n: modo === 'ia' ? (i ? CT_C[c].n : 'Você') : CT_C[c].n, t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', mao: m.splice(0, 7), ps: [-1, -1, -1, -1], perde: 0 }));
+  const k = m.findIndex(c => typeof c.v === 'number'), t = m.splice(k, 1)[0]; t.r = -6;
+  E.ro = { modo, js, monte: m, pilha: [t], cor: t.c, dir: 1, vez: 0, comprou: 0, fim: 0, ven: -1, msg: '', disse: -1, grito: -1, pega: -1 };
+  E.roVisto = modo === 'cel' ? -1 : 0; E.roNovo = 1; roSalva(); roDesenhar(); }
+function roSvg(mini) { let s = `<svg class="ro-svg" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="roF${mini ? 'm' : ''}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fbf3e2"/><stop offset="1" stop-color="#ead8b5"/></radialGradient></defs><rect width="100" height="100" rx="5" fill="url(#roF${mini ? 'm' : ''})"/>`;
+  RO_LADO.forEach((c, s2) => { const a = RO_T[s2 * 9], b = RO_T[s2 * 9 + 8], x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(a[0] - b[0]) + 1, h = Math.abs(a[1] - b[1]) + 1;
+    s += `<rect x="${(4 + x * 9.2 - 1.2).toFixed(1)}" y="${(4 + y * 9.2 - 1.2).toFixed(1)}" width="${(w * 9.2 + 2.4).toFixed(1)}" height="${(h * 9.2 + 2.4).toFixed(1)}" rx="3.4" fill="${CT_C[c].c}" opacity=".2"/>`; });
+  Object.entries(RO_BASE).forEach(([c, [x, y]]) => { s += `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" rx="5" fill="${CT_C[c].c}" opacity=".16"/><rect x="${x - 11}" y="${y - 11}" width="22" height="22" rx="5" fill="none" stroke="${CT_C[c].c}" stroke-width=".7" stroke-dasharray="1.6 1.4" opacity=".8"/>` + RO_OFF.map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="2.6" fill="${CT_C[c].e}" opacity=".22"/>`).join(''); });
+  RO_T.forEach((_, i) => { const [x, y] = roXYc(i), c = CT_C[roCorCasa(i)], ent = i % 9 === 0;
+    s += `<g class="ro-c" id="roc${i}"><rect x="${(x - 4.1).toFixed(1)}" y="${(y - 3.6).toFixed(1)}" width="8.2" height="8.2" rx="2" fill="${c.e}" opacity=".5"/><rect x="${(x - 4.1).toFixed(1)}" y="${(y - 4.1).toFixed(1)}" width="8.2" height="8.2" rx="2" fill="${ent ? c.c : '#fffaf0'}" stroke="${c.c}" stroke-width="${ent ? 0 : 1.1}"/>`;
+    s += ent ? `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0-2.8L.8-.9 2.7-.8 1.2.4 1.7 2.3 0 1.2-1.7 2.3-1.2.4-2.7-.8-.8-.9Z" fill="#fff"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5" fill="${c.c}" opacity=".75"/>`; s += '</g>'; });
+  s += `<g transform="translate(50 50)"><rect x="-12" y="-12" width="24" height="24" rx="4" transform="rotate(45)" fill="#7a4f28" opacity=".25"/><polygon points="0,-15 15,0 0,0" fill="${CT_C.r.c}"/><polygon points="15,0 0,15 0,0" fill="${CT_C.g.c}"/><polygon points="0,15 -15,0 0,0" fill="${CT_C.b.c}"/><polygon points="-15,0 0,-15 0,0" fill="${CT_C.y.c}"/><circle r="4.2" fill="#fffaf0"/><path d="M0-2.4L.7-.8 2.3-.7 1-.3 1.5 2 0 1-1.5 2-1 .3-2.3-.7-.7-.8Z" fill="#d4a63c"/></g>`;
+  if (!mini) [[0, 'M-1.6-1.6 1.6 0-1.6 1.6'], [9, 'M-1.6-1.6 0 1.6 1.6-1.6'], [18, 'M1.6-1.6-1.6 0 1.6 1.6'], [27, 'M-1.6 1.6 0-1.6 1.6 1.6']].forEach(([i, d]) => { const [x, y] = roXYc(i), [dx, dy] = [[8.5, 0], [0, 8.5], [-8.5, 0], [0, -8.5]][i / 9]; s += `<path transform="translate(${(x + dx * .55).toFixed(1)} ${(y + dy * .55).toFixed(1)})" d="${d}" fill="none" stroke="#7a4f28" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`; });
+  return s + '</svg>'; }
+function roXY(j, k, p, ps) { if (p < 0) { const [x, y] = RO_BASE[j.c]; return [x + RO_OFF[k][0], y + RO_OFF[k][1]]; } if (p >= RO_M) return [50 + RO_OFF[k][0] * .8, 50 + RO_OFF[k][1] * .8]; return roXYc(roAbs(j.c, p)); }
+function roDesenhar() { const L = E.ro; E.roOcup = 0; E.roEscCor = null; E.roSel = null; E.roTopoId = null; if (L.modo === 'ia') E.roVisto = 0;
+  abrirVeu(`${jgTopo('Rota das Cores', `<button class="jgx-b" data-a="roNovaQ" aria-label="Nova partida">${ic('refresh')}</button>`)}<div class="rox"><div class="ro-js" id="roJs"></div>
+    <div class="ro-tab"><div class="ro-in" id="roTab">${roSvg()}<div class="ro-alvos" id="roAlvos"></div><div class="ro-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ro-p" data-a="roPeao" data-c="${j.c}" data-k="${k}" id="rop${j.c}${k}" style="--c:${CT_C[j.c].c};--e:${CT_C[j.c].e};--l:${CT_C[j.c].l}" aria-label="Peão ${CT_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div><div class="ro-bat" id="roBat"></div></div></div>
+    <div class="ro-bar"><button class="ul-monte ro-monte" id="roMonte" data-a="roComprar" aria-label="Comprar carta"></button><div class="ul-pilha ro-pilha" id="roPilha"></div><p class="jg-msg ro-msg" id="roMsg"></p></div>
+    <div class="ul-mao" id="roMao"></div><div class="tr-op ul-op" id="roOp"></div></div>`, 'medio jgx');
+  roPoePeoes(); roSegue(); setTimeout(() => { E.roNovo = 0; }, 1200); }
+function roPoePeoes() { const L = E.ro; if (!L) return; const cont = {}; L.js.forEach(j => j.ps.forEach((p, k) => { const el = $('rop' + j.c + k); if (!el) return; let [x, y] = roXY(j, k, p);
+  if (p >= 0 && p < RO_M) { const a = roAbs(j.c, p), n = cont[a] = (cont[a] || 0) + 1; if (n > 1) { x += (n % 2 ? -1 : 1) * 2.2 * Math.ceil((n - 1) / 2); y -= 1.2 * (n - 1); } }
+  el.style.left = x + '%'; el.style.top = y + '%'; el.style.zIndex = Math.round(y * 10); el.classList.toggle('fim', p >= RO_M); })); }
+function roAtualiza() { const L = E.ro; if (!L || !$('roTab')) return; const ei = roEu(L), eu = L.js[ei], pode = roPodeJ(L), oculta = L.modo === 'cel' && E.roVisto !== L.vez && !L.fim, topo = roTopo(L);
+  $('roJs').innerHTML = L.js.map((j, n) => `<div class="ul-j ro-j ${n === L.vez && !L.fim ? 'vez' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" id="roj${n}" style="--c:${CT_C[j.c].c};--e:${CT_C[j.c].e};--l:${CT_C[j.c].l}"><i class="ld-pp"><i></i><i></i></i><div><b>${esc(j.n)}</b><span class="ul-q"><small class="ro-nc">${j.mao.length}</small><span class="ro-st">${[0, 1, 2, 3].map(k => `<em class="${j.ps[k] >= RO_M ? 'on' : ''}"></em>`).join('')}</span></span></div>${L.pega === n && !(L.modo === 'ia' && n === 0) ? `<button class="ul-pega" data-a="roPegar" data-v="${n}">Pegar!</button>` : ''}${L.grito === n ? '<span class="ul-balao">Última!</span>' : ''}</div>`).join('');
+  const sel = E.roSel != null && pode ? eu.mao[E.roSel] : null, mv = sel ? roMovs(L, eu, sel) : [];
+  document.querySelectorAll('.ro-p').forEach(b => b.classList.remove('pode'));
+  mv.forEach(m => { const b = $('rop' + eu.c + m.k); if (b) b.classList.add('pode'); });
+  $('roAlvos').innerHTML = mv.map(m => { const [x, y] = m.para >= RO_M ? [50, 50] : roXYc(roAbs(eu.c, m.para)); return `<i style="left:${x}%;top:${y}%;--c:${CT_C[eu.c].c}"></i>`; }).join('');
+  const novo = topo && topo.id !== E.roTopoId; E.roTopoId = topo && topo.id; const pil = L.pilha.slice(-3);
+  const mon = $('roMonte'); mon.innerHTML = `${ctCosta('', 'position:absolute;left:3px;top:-3px')}${ctCosta()}<em>${L.monte.length}</em>`; mon.disabled = !(pode && !L.comprou); mon.classList.toggle('chama', pode && !L.comprou && !eu.mao.some((c, i) => roOk(L, c, i)));
+  $('roPilha').innerHTML = pil.map((c, k) => ctCarta(c, k === pil.length - 1 ? 'topo' + (novo ? ' novo' : '') : '', `--r:${c.r || 0}deg`)).join('') + (CT_C[L.cor] ? `<i class="ul-anel" style="--c:${CT_C[L.cor].c}"></i>` : '') + (E.roEscCor != null ? ctCoresHtml('ro') : '');
+  const temJ = pode && eu.mao.some((c, i) => roOk(L, c, i)), vezN = L.js[L.vez].n;
+  $('roMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${esc(vezN)} está jogando<i></i><i></i><i></i></span>` : E.roEscCor != null ? 'Escolha a cor' : sel ? (sel.v === 'ponte' ? 'Escolha o peão que atravessa a ponte' : `Escolha o peão que anda ${sel.v}`) : oculta ? esc(L.msg || '') : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue a carta nova ou passe' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez: escolha uma carta') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
+  $('roMao').innerHTML = oculta ? `<button class="tr-ver" data-a="roVer">Vez de ${esc(vezN)} · mostrar cartas</button>` : ctMaoHtml(eu.mao, (c, i) => roOk(L, c, i), 'ro', E.roSel, E.roNovo, pode);
+  let op = ''; if (L.fim) op = `<button class="jg-nova" data-a="roNova">Nova partida</button>`;
+  else { if (sel) op += `<button class="tr-b" data-a="roSolta">${ic('x')} Trocar carta</button>`; if (pode && L.comprou && !sel) op += `<button class="tr-b" data-a="roPassar">Passar a vez</button>`;
+    if ((pode && eu.mao.length === 2 && temJ && L.disse !== L.vez) || (L.pega === ei && !oculta)) op += `<button class="ul-grita" data-a="roGritar">Última!</button>`;
+    if (L.disse === L.vez && pode) op += `<span class="ul-disse">Você disse Última!</span>`; }
+  $('roOp').innerHTML = op; if (L.fim) roPlacar(L); }
+function roSegue() { clearTimeout(roSegue.t); const L = E.ro; if (!L || !$('roTab')) return; roSalva(); roAtualiza(); if (L.fim || E.roOcup) return;
+  const j = L.js[L.vez];
+  if (j.perde) { j.perde = 0; L.msg = `${j.n} esqueceu o Última! e perdeu a vez`; E.roOcup = 1; roSalva(); roAtualiza(); ctSom('pula'); ctFx($('roj' + L.vez), CT_SVG.pula, 'pula').then(() => { E.roOcup = 0; L.vez = roNx(L); roPassouVez(); }); return; }
+  if (!j.mao.length) { E.roOcup = 1; L.msg = `${j.n} ficou sem cartas: +5`; roAtualiza(); roDa(L.vez, 5).then(() => { E.roOcup = 0; roSegue(); }); return; }
+  if (j.t === 'ia') roSegue.t = setTimeout(() => { if (E.ro !== L || !$('roTab') || E.roOcup) return; roIA(L); }, 900 + Math.random() * 400); }
+function roPassouVez() { const L = E.ro; L.comprou = 0; E.roSel = null; if (L.modo === 'cel') E.roVisto = -1; roSegue(); }
+async function roDa(k, q) { const L = E.ro, got = []; for (let x = 0; x < q; x++) { ctMonte(L); const c = L.monte.pop(); if (!c) break; got.push(c);
+    const alvo = k === roEu(L) && !(L.modo === 'cel' && E.roVisto !== k) ? $('roMao') : $('roj' + k); ctSom('compra');
+    await ctVoa($('roMonte'), alvo, ctCosta(), { ms: 300, s0: .7, s1: .7, rot: 8 }); L.js[k].mao.push(c); roAtualiza(); } return got; }
+function roPegaTimer(L, k) { clearTimeout(E.roPegaT); E.roPegaT = setTimeout(() => { if (E.ro !== L || L.pega !== k || L.fim) return; L.pega = -1;
+  if (L.modo === 'ia' && k === 0) { L.js[0].perde = 1; L.msg = `${L.js[1].n} pegou você: perde a próxima vez`; ctSom('mais'); } roSalva(); roAtualiza(); }, L.modo === 'ia' && k === 0 ? 1900 : 3400); }
+async function roAnda(j, k, para) { const el = $('rop' + j.c + k); let p = j.ps[k]; if (!el) { j.ps[k] = para; return; } el.classList.add('anda');
+  if (p < 0) { p = 0; j.ps[k] = 0; roPoePeoes(); ctSom('passo'); await ctPausa(240); }
+  while (p < para) { p++; j.ps[k] = Math.min(p, RO_M); if (p >= RO_M) { roPoePeoes(); ctSom('vence'); await ctPausa(380); break; } roPoePeoes(); el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); ctSom('passo'); await ctPausa(185); }
+  el.classList.remove('anda', 'pula'); }
+async function roVoaPonte(j, k, para) { const el = $('rop' + j.c + k); j.ps[k] = para; if (el) { el.classList.add('voa'); roPoePeoes(); ctSom('ult'); await ctPausa(720); el.classList.remove('voa'); } else roPoePeoes(); }
+const roDadoHtml = (v, cor) => `<span class="ro-d" style="--c:${cor}">${(LD_PIPS[v] || []).map(i => `<i style="grid-area:${Math.ceil(i / 3)}/${(i - 1) % 3 + 1}"></i>`).join('')}</span>`;
+async function roBatalha(L, ja, ka, jd, kd) { const b = $('roBat'); if (!b) return Math.random() < .55; const A = CT_C[ja.c], D = CT_C[jd.c];
+  const va = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), vd = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), ganha = Math.max(...va) > Math.max(...vd);
+  b.innerHTML = `<div class="ro-bx"><b>Batalha!</b><small>${esc(ja.n)} ataca com 3 · ${esc(jd.n)} defende com 2</small><div class="ro-dl" id="roDA">${va.map(() => roDadoHtml(1, A.c)).join('')}</div><div class="ro-vs">×</div><div class="ro-dl" id="roDD">${vd.map(() => roDadoHtml(1, D.c)).join('')}</div><p id="roBR"></p></div>`;
+  b.classList.add('on'); ctSom('bate'); vibrar([20, 40, 20]); await ctPausa(450);
+  for (let t = 0; t < 9; t++) { $('roDA').innerHTML = va.map(() => roDadoHtml(1 + Math.floor(Math.random() * 6), A.c)).join(''); $('roDD').innerHTML = vd.map(() => roDadoHtml(1 + Math.floor(Math.random() * 6), D.c)).join(''); document.querySelectorAll('#roBat .ro-d').forEach(d => d.classList.add('gira')); ctSom('tic'); await ctPausa(85); }
+  const ma = Math.max(...va), md = Math.max(...vd);
+  $('roDA').innerHTML = va.map(v => roDadoHtml(v, A.c).replace('class="ro-d"', `class="ro-d ${v === ma ? (ganha ? 'top' : '') : 'fraco'}"`)).join('');
+  $('roDD').innerHTML = vd.map(v => roDadoHtml(v, D.c).replace('class="ro-d"', `class="ro-d ${v === md ? (ganha ? '' : 'top') : 'fraco'}"`)).join('');
+  await ctPausa(500); $('roBR').innerHTML = ganha ? `<b style="color:${A.c}">${esc(ja.n)} venceu!</b> ${esc(jd.n)} volta para a base` : `<b style="color:${D.c}">${esc(jd.n)} defendeu!</b> ${esc(ja.n)} volta 3 casas`; ctSom(ganha ? 'ult' : 'mais');
+  await ctPausa(1500); b.classList.remove('on'); await ctPausa(250); return ganha; }
+async function roMexe(L, j, c, m) { const n0 = L.vez; if (c.v === 'ponte') await roVoaPonte(j, m.k, m.para); else await roAnda(j, m.k, m.para);
+  if (m.para >= RO_M) { L.msg = `${j.n} chegou ao centro!`; try { confete($('roTab'), 30); } catch (e) {} if (j.ps.every(p => p >= RO_M)) { roFim(L, n0); return 'fim'; } return; }
+  const a = roAbs(j.c, m.para); let alvo = null; L.js.forEach(o => { if (o === j || alvo) return; o.ps.forEach((p, k) => { if (!alvo && p >= 0 && p < RO_M && roAbs(o.c, p) === a) alvo = [o, k]; }); });
+  if (alvo) { const ganhou = await roBatalha(L, j, m.k, alvo[0], alvo[1]); if (ganhou) { alvo[0].ps[alvo[1]] = -1; L.msg = `${j.n} mandou ${alvo[0].n} para a base`; } else { j.ps[m.k] = Math.max(0, m.para - 3); L.msg = `${alvo[0].n} defendeu: ${j.n} volta 3 casas`; } const el = $(ganhou ? 'rop' + alvo[0].c + alvo[1] : 'rop' + j.c + m.k); if (el) el.classList.add('volta'); roPoePeoes(); await ctPausa(650); if (el) el.classList.remove('volta'); if (!ganhou) return; }
+  if (c.v === 'ponte') return; const dono = roDono(a), cor = roCorCasa(a), [x, y] = roXYc(a), tab = $('roTab'), r = tab ? tab.getBoundingClientRect() : null;
+  const bonus = typeof c.v === 'number' && cor === c.c ? 'Casa ' + CT_C[cor].n.toLowerCase() + '! +1 carta' : dono !== j.c && L.js.some(o => o.c === dono) ? `Reino do ${CT_C[dono].n}! +1 carta` : '';
+  if (bonus) { if (r) { const d = document.createElement('div'); d.className = 'tr-pop'; d.style.color = CT_C[cor === c.c ? cor : dono].l; d.textContent = bonus; d.style.left = Math.max(r.left + 70, Math.min(r.right - 70, r.left + r.width * x / 100)) + 'px'; d.style.top = (r.top + r.height * y / 100) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400); }
+    await roDa(n0, 1); } }
+async function roJogar(i, m, cor) { const L = E.ro, j = L.js[L.vez], c = j.mao[i]; if (!c || L.fim) return; E.roOcup = 1; E.roNovo = 0; E.roEscCor = null; E.roSel = null; roAtualiza();
+  const deIA = L.modo === 'ia' && L.vez !== 0, de = deIA ? $('roj' + L.vez) : document.querySelector(`#roMao [data-i="${i}"]`); c.r = Math.round(Math.random() * 28 - 14);
+  if (!deIA && de) de.style.visibility = 'hidden'; await ctVoa(de, $('roPilha'), ctCarta(c), { ms: 420, s0: deIA ? .55 : 1, s1: .8, r0: deIA ? -30 : 0, rot: c.r });
+  j.mao.splice(i, 1); L.pilha.push(c); L.cor = ctEsp(c) ? (cor || 'r') : c.c; L.comprou = 0; ctSom('carta'); vibrar(8); L.msg = '';
+  if (j.mao.length === 1) { if (L.disse === L.vez || (j.t === 'ia' && Math.random() < .85)) { L.grito = L.vez; ctSom('ult'); const g = L.vez; setTimeout(() => { if (L.grito === g) { L.grito = -1; roAtualiza(); } }, 2600); } else { L.pega = L.vez; roPegaTimer(L, L.vez); } }
+  L.disse = -1; roAtualiza();
+  const n = L.js.length, nm = k => L.js[k].n;
+  if (typeof c.v === 'number' || c.v === 'ponte') { const r = await roMexe(L, j, c, m); if (r === 'fim') { E.roOcup = 0; return roSegue(); } L.vez = roNx(L); }
+  else if (c.v === 'pula') { const v = roNx(L); L.msg = `${nm(v)} perdeu a vez`; roAtualiza(); ctSom('pula'); await ctFx($('roj' + v), CT_SVG.pula, 'pula'); L.vez = roNx(L, 2); }
+  else if (c.v === 'inv') { L.dir *= -1; L.msg = n === 2 ? `${nm(roNx(L))} perdeu a vez` : 'A ordem inverteu'; roAtualiza(); ctSom('pula'); await ctFx($('roTab'), CT_SVG.inv, 'inv'); L.vez = n === 2 ? L.vez : roNx(L); }
+  else if (c.v === '+2') { const v = roNx(L); L.msg = `${nm(v)} compra 2 e perde a vez`; roAtualiza(); ctSom('mais'); ctTreme($('roTab')); await ctFx($('roj' + v), '+2', 'mais'); await roDa(v, 2); L.vez = roNx(L, 2); }
+  else { L.vez = roNx(L); }
+  if (ctEsp(c)) L.msg = `Cor: ${CT_C[L.cor].n.toLowerCase()}`;
+  E.roOcup = 0; roPassouVez(); }
+async function roIA(L) { const j = L.js[L.vez]; let ops = [];
+  const monta = () => { ops = []; j.mao.forEach((c, i) => { if (!roServe(L, j, c, i)) return; if (typeof c.v === 'number' || c.v === 'ponte') roMovs(L, j, c).forEach(m => ops.push({ i, c, m })); else ops.push({ i, c }); }); };
+  monta();
+  if (!ops.length) { E.roOcup = 1; const [c] = await roDa(L.vez, 1); E.roOcup = 0; L.comprou = 1; monta(); if (!c || !ops.length) { L.comprou = 0; L.msg = `${j.n} comprou e passou`; L.vez = roNx(L); return roPassouVez(); } await ctPausa(400); }
+  const prox = L.js[roNx(L)], perto = prox.ps.filter(p => p >= RO_M).length + prox.ps.filter(p => p > RO_M - 9).length * .5;
+  ops.forEach(o => { const c = o.c, m = o.m; let s = Math.random() * .6;
+    if (m) { const a = m.para < RO_M ? roAbs(j.c, m.para) : -1, inimigo = a >= 0 && L.js.some(x => x !== j && x.ps.some(p => p >= 0 && p < RO_M && roAbs(x.c, p) === a));
+      s += m.para >= RO_M ? 30 + m.de / 3 : (m.para - Math.max(0, m.de)) * .55 + (m.de < 0 ? 3 + j.ps.filter(p => p < 0).length : 0) + (inimigo ? 7 : 0) + (a >= 0 && typeof c.v === 'number' && roCorCasa(a) === c.c ? 2.5 : 0) + (a >= 0 && roDono(a) !== j.c ? 1 : 0) + (m.de > RO_M - 9 ? 1.5 : 0); }
+    else if (c.v === 'pula' || c.v === '+2') s += 2 + perto * 3; else if (c.v === 'inv') s += 1.2; else s -= 3; o.s = s; });
+  ops.sort((a, b) => b.s - a.s); const o = ops[0], conta = {}; j.mao.forEach(c => { if (c.c) conta[c.c] = (conta[c.c] || 0) + 1; });
+  await roJogar(o.i, o.m, ctEsp(o.c) ? ((Object.entries(conta).sort((a, b) => b[1] - a[1])[0] || [])[0] || 'b') : null); }
+function roFim(L, k) { L.fim = 1; L.ven = k; E.roSel = null; if (L.modo === 'ia') { const r = Object.assign({ v: 0, d: 0 }, jgRec().rota); if (k === 0) r.v++; else r.d++; jgSalvar('rota', r); } }
+function roPlacar(L) { if ($('roFimC')) return; const eu = L.modo === 'ia' && L.ven === 0, d = document.createElement('div'); d.id = 'roFimC'; d.className = 'tr-fimc';
+  const o = L.js.map((j, n) => [j, n, j.ps.reduce((a, p) => a + Math.max(0, Math.min(RO_M, p + 1)), 0)]).sort((a, b) => b[2] - a[2]);
+  d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>4 peões no centro</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.ps.filter(p => p >= RO_M).length} de 4</span></li>`).join('')}</ol>`;
+  $('roTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } }
 // ---------- Ludo: 2 a 4 jogadores, contra o celular ou todos no mesmo celular ----------
 const LD_LS = 'mdd_ludo', LD_ORD = ['g', 'y', 'r', 'b'];
 const LD_C = { g: { n: 'Verde', c: '#2f9e57', e: '#17633a', l: '#8be0a8', i: 0, br: 0, bc: 0, fx: 6.62, fy: 7.5 },
