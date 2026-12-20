@@ -6193,7 +6193,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '236', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '237', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6842,7 +6842,12 @@ function pedirFechar() {
   pn.insertAdjacentHTML('beforeend', `<div class="descarta"><div class="ds-c"><b>Descartar alterações?</b><small>O que você digitou não foi salvo.</small><div class="ds-b"><button class="btn" data-a="descartarNao">Continuar editando</button><button class="btn perigo" data-a="descartarSim">Descartar</button></div></div></div>`);
   vibrar(10);
 }
+/* Fechou o painel de um jogo (pelo X, pelo voltar do app ou do celular): para tudo que estava rodando escondido. */
+function jgParar() { if (typeof E === 'undefined') return; if (E.ul || E.ulDist) { E.ulSess = (E.ulSess || 0) + 1; try { clearTimeout(ulSegue.t); } catch (e) {} clearInterval(E.ulRelT); E.ulOcup = 0; E.ulDist = null; }
+  document.querySelectorAll('.ct-voa, .ct-splash').forEach(e => e.remove());
+  setTimeout(() => { const v = $('veu'); if (!v || v.classList.contains('aberto')) return; const pn = v.querySelector('.painel.jgx'); if (pn) pn.innerHTML = ''; }, 500); }
 function fecharVeu(trocandoTela) {
+  jgParar();
   if (E.temNova) setTimeout(tentarAtualizar, 600);
   if (E.chatAberto && E.chatParar) { E.chatParar(); E.chatParar = null; E.chatAberto = null; E.chatRolou = false; if (E.grav) pararAudio(false); if (audioChat) { audioChat.a.pause(); audioChat = null; } if (E.tela === 'conversas') setTimeout(render, 0); }
   if (E.corPrevia) { E.corPrevia = false; setTimeout(aplicarCor, 0); }
@@ -6867,7 +6872,7 @@ window.addEventListener('popstate', ev => {
   if (ignorarPop) { ignorarPop = false; if (E.pushDepois) { E.pushDepois = 0; if ($('veu').classList.contains('aberto')) history.pushState({ veu: 1, tela: E.tela }, ''); else veuNoHistorico = false; } return; }
   if (E.sujo && $('veu').classList.contains('aberto')) { history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; pedirFechar(); return; } // com algo digitado, o voltar não fecha
   if (E.nota) { gravarNota(true); E.nota = null; }
-  if (veuNoHistorico || $('veu').classList.contains('aberto')) { veuNoHistorico = false; $('veu').classList.remove('aberto'); document.body.classList.remove('modal'); E.form = null; E.diaAberto = null; return; }
+  if (veuNoHistorico || $('veu').classList.contains('aberto')) { veuNoHistorico = false; jgParar(); $('veu').classList.remove('aberto'); document.body.classList.remove('modal'); E.form = null; E.diaAberto = null; return; }
   const tela = ev.state && ev.state.tela;
   if (tela && TELAS[tela] && tela !== E.tela) { E.tela = tela; render(); window.scrollTo(0, 0); }
 });
@@ -18988,14 +18993,14 @@ const ctCosta = (cls = '', sty = '') => `<span class="ct costas ${cls}" style="$
 const ctPode = (c, topo, cor) => ctEsp(c) || !cor || c.c === cor || (!!topo && c.v === topo.v);
 function ctMonte(L) { if (!L.monte.length && L.pilha.length > 1) { const t = L.pilha.pop(); L.monte = trEmb(L.pilha.map(x => { delete x.r; delete x.w; return x; })); L.pilha = [t]; } }
 /** Carta voando de um elemento para outro (entre a mão, o monte, a pilha e as pessoas). */
-function ctVoa(de, para, html, o = {}) { if (!de || !para || !de.isConnected || !para.isConnected) return ctPausa(o.ms || 300);
+function ctVoa(de, para, html, o = {}) { if (!de || !para || !de.isConnected || !para.isConnected || !$('veu').classList.contains('aberto')) return ctPausa(o.ms || 300);
   const a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), d = document.createElement('div'), w = 60, h = 89, ms = o.ms || 430;
   d.className = 'ct-voa'; d.innerHTML = html; d.style.setProperty('--ms', ms + 'ms');
   d.style.transform = `translate(${a.left + a.width / 2 - w / 2}px,${a.top + a.height / 2 - h / 2}px) scale(${o.s0 || 1}) rotate(${o.r0 || 0}deg)`; document.body.appendChild(d); d.getBoundingClientRect();
   d.style.transform = `translate(${b.left + b.width / 2 - w / 2}px,${b.top + b.height / 2 - h / 2}px) scale(${o.s1 || 1}) rotate(${o.rot || 0}deg)`;
   return new Promise(ok => setTimeout(() => { d.remove(); ok(); }, ms + 20)); }
 /** A carta especial aparece grande no meio da mesa, com ondas e faíscas da cor dela. */
-function ctSplash(c, onde, cor) { if (!onde || !onde.isConnected) return; const r = onde.getBoundingClientRect(), k = CT_C[c.c] ? CT_C[c.c].c : CT_C[cor] ? CT_C[cor].c : '#f8fafc', grande = ulMais(c) >= 6 || c.v === '++4', d = document.createElement('div');
+function ctSplash(c, onde, cor) { if (!onde || !onde.isConnected || !$('veu').classList.contains('aberto')) return; const r = onde.getBoundingClientRect(), k = CT_C[c.c] ? CT_C[c.c].c : CT_C[cor] ? CT_C[cor].c : '#f8fafc', grande = ulMais(c) >= 6 || c.v === '++4', d = document.createElement('div');
   d.className = 'ct-splash' + (ctEsp(c) ? ' preta' : '') + (grande ? ' grande' : ''); d.style.setProperty('--k', k); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px';
   d.innerHTML = `<i class="ct-onda"></i><i class="ct-onda d2"></i>${grande ? '<i class="ct-onda d3"></i>' : ''}${ctCarta(c, '', '--w:104px')}${[...Array(grande ? 22 : 14)].map((_, i) => `<b style="--a:${(i * 360 / (grande ? 22 : 14) + Math.random() * 10).toFixed(0)}deg;--d:${(70 + Math.random() * 70).toFixed(0)}px;--q:${(Math.random() * .25).toFixed(2)}s${ctEsp(c) ? `;--k:${CT_C[CT_ORD[i % 4]].c}` : ''}"></b>`).join('')}`;
   document.body.appendChild(d); if (grande) { const p = onde.closest('.painel') || onde; p.classList.remove('ct-abalo'); void p.offsetWidth; p.classList.add('ct-abalo'); vibrar([30, 40, 30]); }
@@ -19039,7 +19044,7 @@ const ulPodeJ = L => !!L && !L.fim && !E.ulOcup && L.js[L.vez].t !== 'ia' && (L.
 const ulNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
 /** Pode jogar essa carta agora? (na Guerra, com + acumulado, só + igual ou maior; numa sequência, só cartas iguais) */
 const UL_TETO = 12; // na Guerra o acumulado para em 12
-const ulServe = (L, c) => L.combo ? (L.combo.v === 'seq' ? c.c === L.combo.cor : c.v === L.combo.v) : L.acum ? (c.v === 'inv' && c.c === L.cor) || c.v === 'escudo' || c.v === 'espelho' || (L.acum < UL_TETO && ulMais(c) >= (L.ultMais || 1)) : ctPode(c, ulTopo(L), L.cor);
+const ulServe = (L, c) => L.combo ? (L.combo.v === 'seq' ? c.c === L.combo.cor : c.v === L.combo.v) : L.acum ? (c.v === 'inv' && c.c === L.cor) || c.v === 'escudo' || c.v === 'espelho' || (L.acum < UL_TETO && ulMais(c) >= (L.ultMais || 1) && (ctEsp(c) || c.v === (ulTopo(L) || {}).v)) : ctPode(c, ulTopo(L), L.cor);
 const ulOk = (L, c) => ulPodeJ(L) && ulServe(L, c);
 const ulChave = L => JSON.stringify(Object.assign({}, L, { n: 0, grito: -1 }));
 const ulPartida = () => E.ulOn && (E.partidas || []).find(x => x.id === E.ulOn.pid);
@@ -19477,8 +19482,8 @@ const JG_MAN = {
     { t: 'Última!', l: ['Com 2 cartas na mão, toque em Última! antes de jogar a penúltima.', 'Se esquecer, você compra 2 cartas.'] },
     { t: 'Cartas especiais', c: [[MN_C('b', 'pula'), 'Pular', 'O próximo perde a vez.'], [MN_C('y', 'inv'), 'Inverter', 'A ordem da mesa muda de sentido. Com 2 pessoas, vale como Pular.'], [MN_C('r', '+2'), '+2', 'O próximo compra 2 e perde a vez.'], [MN_C('', 'cor'), 'Coringa', 'Deixa a cor livre: o próximo joga qualquer carta, e ela define a nova cor.'], [MN_C('', '+4'), '+4', 'Você escolhe a cor e o próximo compra 4 e perde a vez.']] },
     { t: 'Baralho', l: ['108 cartas: em cada cor um 0 e dois de cada número de 1 a 9.', 'Duas Pular, duas Inverter e dois +2 de cada cor.', 'Quatro Coringas e quatro +4.'] },
-    { t: 'Modo Guerra', l: ['Os + acumulam: por cima de um +, jogue outro + igual ou maior. Quem não puder responder compra tudo e perde a vez.', 'Inverter da mesma cor devolve o acumulado para quem mandou.', 'Dois Inverter juntos mantêm a ordem, três invertem.', 'O baralho ganha as cartas abaixo.'] },
-    { t: 'Cartas da Guerra', c: [[MN_C('g', '+1'), '+1', 'Uma de cada cor. O próximo compra 1.'], [MN_C('b', '+4'), '+4 colorido', 'Uma de cada cor. Vale pela cor ou em cima de outro +4.'], [MN_C('', '+2'), '+2 preto', 'Escolha a cor. O próximo compra 2.'], [MN_C('', '+6'), '+6', 'Escolha a cor. O próximo compra 6.'], [MN_C('', '+8'), '+8', 'Escolha a cor. O próximo compra 8.'], [MN_C('', '+10'), '+10', 'Escolha a cor. O próximo compra 10.'], [MN_C('', '+4T'), '+4T', 'Escolha a cor e quem vai comprar 4.'], [MN_C('', '++4'), '++4', 'Todo mundo, menos você, compra 4.'], [MN_C('y', 'seq'), 'Sequência', 'Duas de cada cor. Depois dela, jogue todas as cartas daquela cor que quiser, sem efeito, e toque em Pronto.'], [MN_C('', 'troca'), 'Troca', 'Duas pretas. Troque a sua mão inteira com quem você escolher. Deixa a cor livre.'], [MN_C('', 'escudo'), 'Escudo', 'Três pretas. Anula o acumulado que veio para você: ninguém compra. Deixa a cor livre.'], [MN_C('', 'espelho'), 'Espelho', 'Duas pretas. Devolve o acumulado para quem mandou, sem mudar a ordem. Deixa a cor livre.'], [MN_C('', 'roleta'), 'Roleta', 'Duas pretas. Escolha a cor: o próximo vira cartas do monte até sair essa cor (no máximo 10), fica com todas e perde a vez.'], [MN_C('', '÷2'), '÷2', 'Quatro pretas. Vale em qualquer cor e não muda a cor da mesa. Escolha metade da sua mão, arredondando para baixo, e mande para baixo do monte. Dois juntos: metade e depois metade do que sobrou, numa escolha só.']] },
+    { t: 'Modo Guerra', l: ['Os + acumulam: por cima de um +, jogue outro + igual ou maior. Os + coloridos só entram em cima do mesmo número. Quem não puder responder compra tudo e perde a vez.', 'Inverter da mesma cor devolve o acumulado para quem mandou.', 'Dois Inverter juntos mantêm a ordem, três invertem.', 'O baralho ganha as cartas abaixo.'] },
+    { t: 'Cartas da Guerra', c: [[MN_C('g', '+1'), '+1', 'Uma de cada cor. O próximo compra 1.'], [MN_C('b', '+4'), '+4 colorido', 'Uma de cada cor. Vale pela cor ou em cima de outro +4. Em cima de +2, só o +4 preto.'], [MN_C('', '+2'), '+2 preto', 'Escolha a cor. O próximo compra 2.'], [MN_C('', '+6'), '+6', 'Escolha a cor. O próximo compra 6.'], [MN_C('', '+8'), '+8', 'Escolha a cor. O próximo compra 8.'], [MN_C('', '+10'), '+10', 'Escolha a cor. O próximo compra 10.'], [MN_C('', '+4T'), '+4T', 'Escolha a cor e quem vai comprar 4.'], [MN_C('', '++4'), '++4', 'Todo mundo, menos você, compra 4.'], [MN_C('y', 'seq'), 'Sequência', 'Duas de cada cor. Depois dela, jogue todas as cartas daquela cor que quiser, sem efeito, e toque em Pronto.'], [MN_C('', 'troca'), 'Troca', 'Duas pretas. Troque a sua mão inteira com quem você escolher. Deixa a cor livre.'], [MN_C('', 'escudo'), 'Escudo', 'Três pretas. Anula o acumulado que veio para você: ninguém compra. Deixa a cor livre.'], [MN_C('', 'espelho'), 'Espelho', 'Duas pretas. Devolve o acumulado para quem mandou, sem mudar a ordem. Deixa a cor livre.'], [MN_C('', 'roleta'), 'Roleta', 'Duas pretas. Escolha a cor: o próximo vira cartas do monte até sair essa cor (no máximo 10), fica com todas e perde a vez.'], [MN_C('', '÷2'), '÷2', 'Quatro pretas. Vale em qualquer cor e não muda a cor da mesa. Escolha metade da sua mão, arredondando para baixo, e mande para baixo do monte. Dois juntos: metade e depois metade do que sobrou, numa escolha só.']] },
     { t: 'Dicas', l: ['Livre-se primeiro dos números altos.', 'Guarde os coringas para o fim.', 'Fique de olho em quem está com poucas cartas.'] }] },
   xz: { n: 'Xadrez', tag: 'Tabuleiro · 2 pessoas', obj: 'Dar xeque-mate: deixar o rei adversário atacado e sem saída.', a: 'jogoXadrez', s: [
     { t: 'Como cada peça anda', l: ['Peão: uma casa para a frente, duas na primeira vez. Captura na diagonal.', 'Torre: em linha reta, quantas casas quiser.', 'Bispo: na diagonal.', 'Cavalo: em L e pula as outras peças.', 'Dama: em qualquer direção.', 'Rei: uma casa em qualquer direção.'] },
