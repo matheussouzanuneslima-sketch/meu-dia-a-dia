@@ -3883,6 +3883,8 @@
   .lj-it b { font-size: 13px; line-height: 1.2; } .lj-it small { font-size: 12px; font-weight: 800; color: #a16207; } .lj-it.tem small { color: #16a34a; } .jd-troca { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 12px; font-weight: 800; font-size: 15px; } .jd-troca span { font-weight: 600; font-size: 13px; color: var(--sub, #888); margin-left: 6px; } .jd-sem .conf { box-shadow: inset 0 0 0 2px #eab308; } .lj-ok { width: 18px; height: 18px; display: block; margin: 0 auto; } .lj-it.falta { opacity: .55; } .lj-it.tem { box-shadow: inset 0 0 0 2px #16a34a; } .lj-it.conf { box-shadow: inset 0 0 0 2px #eab308; background: color-mix(in srgb, #facc15 14%, var(--card)); animation: ljPulse .9s ease-in-out infinite alternate; } .lj-it.conf small { color: #a16207; } @keyframes ljPulse { to { transform: scale(1.03); } }
   .lj-emo { font-style: normal; font-size: 30px; line-height: 1.2; } .lj-tp { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 62px; height: 44px; padding: 5px; border-radius: 11px; background: var(--d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); } .lj-tp u { border-radius: 5px; } .lj-tp u:nth-child(1) { grid-row: span 2; background: var(--a); } .lj-tp u:nth-child(2) { background: var(--b); } .lj-tp u:nth-child(3) { background: var(--c); } .lj-av { padding: 6px; } .lj-av .av3 { width: 44px; height: 44px; font-size: 18px; } .lj-tira { display: block; margin: 12px auto 0; }
   .pf-mold { margin: 4px 0 14px; } .card .pf-mold { margin: 10px 0 4px; } .pf-mt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .pf-mt b { font-size: 14px; }
+  .lj-mold { display: grid; place-items: center; height: 62px; font-style: normal; } .lj-mold .av3 { width: 50px; height: 50px; font-size: 19px; }
+  .pf-ml .pf-mloja { color: var(--tx2); align-content: center; } .pf-ml .pf-mloja svg { width: 22px; height: 22px; }
   .pf-ml { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; } .pf-ml::-webkit-scrollbar { display: none; }
   .pf-ml button { flex: 0 0 82px; display: grid; justify-items: center; gap: 3px; padding: 10px 4px 8px; border: 0; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--tx); font: inherit; cursor: pointer; }
   .pf-ml button.on { box-shadow: inset 0 0 0 2px var(--pri); } .pf-ml button.falta { opacity: .6; } .pf-ml .av3 { width: 44px; height: 44px; font-size: 17px; } .pf-ml small { font-size: 12px; font-weight: 800; } .pf-ml em { display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-size: 11px; font-weight: 800; color: var(--sub); } .pf-ml em .moeda { width: 12px; height: 12px; }
@@ -6293,7 +6295,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '249', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '250', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -10626,9 +10628,9 @@ const AVATARES = { 'Inicial do nome': '', 'Sol': ['sun', '#f59e0b', '#f97316'], 
 const emailConta = () => { try { const u = FB && FB.usuario(); return (u && u.email) || cfg('Email', '') || ''; } catch (e) { return cfg('Email', '') || ''; } };
 document.addEventListener('input', e => { if (e.target.id === 'f_Nome' && $('pfNome')) { const n = e.target.value.trim(); if (document.activeElement !== $('pfNome')) $('pfNome').textContent = n || 'Seu nome'; const i = document.querySelector('.pf-top .ini'); if (i) i.textContent = (n[0] || emailConta()[0] || 'V').toUpperCase(); } });
 /* Molduras da foto: ficam no perfil (compra com moedas, escolhe e já usa) */
-function moldurasHtml() { const atual = cfg('Moldura', ''), saldo = moedas();
-  return `<div class="pf-mold" id="pfMold"><div class="pf-mt"><b>Moldura</b>${chipMoedas()}</div><div class="pf-ml">${[['', '', 'Nenhuma', 0]].concat(LOJA.molduras).map(([id, , n, p]) => { const tem = !id || lojaTem('mold:' + id), on = id === atual, conf = E.ljConf === 'mold:' + id;
-    return `<button type="button" class="${on ? 'on' : ''} ${!tem && saldo < p ? 'falta' : ''}" data-a="perfilMold" data-v="${id}" data-p="${p}">${avatarChat(meuNome() || 'Eu', E.fotoMini || '', meuUid() || 'eu', 'mold-' + (id || 'nada'))}<small>${esc(n)}</small><em>${on ? 'Usando' : tem ? 'Usar' : conf ? 'Toque de novo' : MOEDA + ' ' + p}</em></button>`; }).join('')}</div></div>`; }
+function moldurasHtml() { const atual = cfg('Moldura', ''), meus = LOJA.molduras.filter(([id]) => lojaTem('mold:' + id) || id === atual);
+  return `<div class="pf-mold" id="pfMold"><div class="pf-mt"><b>Moldura</b></div><div class="pf-ml">${[['', '', 'Nenhuma', 0]].concat(meus).map(([id, , n]) => { const on = id === atual;
+    return `<button type="button" class="${on ? 'on' : ''}" data-a="perfilMold" data-v="${id}">${avatarChat(meuNome() || 'Eu', E.fotoMini || '', meuUid() || 'eu', 'mold-' + (id || 'nada'))}<small>${esc(n)}</small><em>${on ? 'Usando' : 'Usar'}</em></button>`; }).join('')}<button type="button" class="pf-mloja" data-a="lojaAba" data-v="molduras">${ic('plus')}<small>Loja</small></button></div></div>`; }
 function perfilModo(edita) {
   const pn = document.querySelector('#veu .painel'), nm = $('pfNome'), inp = $('f_Nome'); if (!pn || !nm || !inp) return;
   pn.classList.add('pf-painel'); pn.classList.toggle('pf-edita', edita); inp.closest('.campo').classList.add('pf-nc');
@@ -19014,7 +19016,7 @@ const ambNaEpoca = k => { const h = hojeIso(), md = h.slice(5); if (k === 'bruxa
 const ambMeta = a => { const g = moedasGanhas(), v = num(g[a.meta[0]]); return { v: Math.min(v, a.meta[1]), alvo: a.meta[1], ok: v >= a.meta[1] }; };
 const ambLivre = id => { if (E.dono) return true; const a = ambDe(id); return !a.meta || ambMeta(a).ok; }; // pode comprar
 const ambTem = id => E.dono || jdIlhas().some(x => jdBio(x) === (BIO_ALIAS[id] || id)); // tem uma ilha desse ambiente
-const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas']];
+const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas'], ['molduras', 'Molduras']];
 const IL_ON = true; // Ilhas no céu
 const MOEDA_REGRAS = [['Cada hábito marcado', 5], ['Cada planta que floresce', 30], ['Cada conquista desbloqueada', 50], ['Cada vitória nos jogos', '1 a 40']].concat(IL_ON ? [['Cada moeda nas Ilhas no céu', 1]] : []);
 const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch (e) { return { t: [], g: 0 }; } };
@@ -19082,6 +19084,7 @@ function telaLoja(aba) {
     .map(([gr, es]) => `<div class="lj-gt">${esc(gr)}</div><div class="lj-g">${es.map(e => item('sem:' + e, e, JARDIM_ESP[e].p, img3d('sem:' + e))).join('')}</div>`).join('');
   if (a === 'temas') corpo = nota('Temas que só existem na loja. Depois de comprar, ficam também em Ajustes, Aparência.') + `<div class="lj-g">${LOJA.temas.map(([n, p]) => { const t = TEMAS_PRONTOS[n];
     return item('tema:' + n, n, p, `<i class="tp-pv lj-tp" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>`); }).join('')}</div>`;
+  if (a === 'molduras') corpo = nota('Depois de comprar, aparecem no seu perfil, em Moldura.') + `<div class="lj-g">${LOJA.molduras.map(([id, , n, p]) => item('mold:' + id, n, p, `<i class="lj-mold">${avatarChat(meuNome() || 'Eu', E.fotoMini || '', meuUid() || 'eu', 'mold-' + id)}</i>`)).join('')}</div>`;
   abrirVeu(`<div class="lj-top"><h2>Loja</h2><span class="lj-saldo">${MOEDA} <b>${saldo.toLocaleString('pt-BR')}</b></span></div><p class="lj-sub">Troque suas moedas por coisas para o seu jardim e o seu app.</p>
     <details class="lj-como"><summary>Como ganhar moedas</summary>${MOEDA_REGRAS.map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}
       <small>Até agora: ${g.hab} hábitos · ${g.flores} flores · ${g.conq} conquistas · ${g.vit} vitórias · ${g.moeJ || 0} dos jogos = ${g.total.toLocaleString('pt-BR')} moedas</small></details>
@@ -19106,7 +19109,7 @@ function lojaItem(id, preco) {
 }
 Object.assign(ACOES, {
   perfilMold: ({ v, p }) => { v = v || ''; p = num(p); const k = 'mold:' + v, re = () => { const el = $('pfMold'); if (el) el.outerHTML = moldurasHtml(); };
-    if (v && !lojaTem(k)) { if (moedas() < p) return toast(`Faltam ${p - moedas()} moedas`, true); if (E.ljConf !== k) { E.ljConf = k; vibrar(8); return re(); } E.ljConf = ''; if (!lojaComprar(k, p)) return; }
+    if (v && !lojaTem(k)) return telaLoja('molduras');
     salvarConfig({ Moldura: v }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); re(); vibrar(8); toast(v ? 'Moldura trocada' : 'Sem moldura'); },
   loja: () => telaLoja(), lojaAba: ({ v }) => telaLoja(v), lojaItem: ({ v, p }) => lojaItem(v, num(p)),
   lojaTiraMold: () => { salvarConfig({ Moldura: '' }, ''); sincronizarPerfil.em = 0; setTimeout(sincronizarPerfil, 300); telaLoja(); },
