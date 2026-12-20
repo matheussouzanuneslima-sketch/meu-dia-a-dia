@@ -6146,7 +6146,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '231', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '232', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18907,7 +18907,7 @@ const ulPodeJ = L => !!L && !L.fim && !E.ulOcup && L.js[L.vez].t !== 'ia' && (L.
 const ulNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
 /** Pode jogar essa carta agora? (na Guerra, com + acumulado, só + igual ou maior; numa sequência, só cartas iguais) */
 const UL_TETO = 12; // na Guerra o acumulado para em 12
-const ulServe = (L, c) => L.combo ? (L.combo.v === 'seq' ? c.c === L.combo.cor : c.v === L.combo.v) : L.acum ? c.v === 'inv' || (L.acum < UL_TETO && ulMais(c) >= (L.ultMais || 1)) : ctPode(c, ulTopo(L), L.cor);
+const ulServe = (L, c) => L.combo ? (L.combo.v === 'seq' ? c.c === L.combo.cor : c.v === L.combo.v) : L.acum ? (c.v === 'inv' && c.c === L.cor) || (L.acum < UL_TETO && ulMais(c) >= (L.ultMais || 1)) : ctPode(c, ulTopo(L), L.cor);
 const ulOk = (L, c) => ulPodeJ(L) && ulServe(L, c);
 const ulChave = L => JSON.stringify(Object.assign({}, L, { n: 0, grito: -1 }));
 const ulPartida = () => E.ulOn && (E.partidas || []).find(x => x.id === E.ulOn.pid);
@@ -18967,7 +18967,7 @@ function ulAtualiza() { const L = E.ul; if (!L || !$('ulMesa')) return; const ei
     <div class="ul-pilha" id="ulPilha">${E.ulDist ? '' : pil.map((c, k) => ctCarta(c, k === pil.length - 1 ? 'topo' + (novo ? ' novo' : '') : '', `--r:${c.r || 0}deg`)).join('')}${ctEsp(topo) && CT_C[L.cor] ? `<i class="ul-anel" style="--c:${CT_C[L.cor].c}"></i>` : ''}${L.acum ? `<span class="ul-acum" id="ulAcum">+${L.acum}</span>` : ''}</div>
     <span class="ul-cor" style="--c:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}">${CT_C[L.cor] ? CT_C[L.cor].n : ''}</span>
     ${E.ulEscCor != null ? ctCoresHtml('ul') : ''}${alvos ? `<div class="ct-cores ul-alvos"><b>Quem compra?</b><div>${alvos.map(([j, n]) => `<button data-a="ulAlvo" data-v="${n}" style="--c:${UL_AV[n]};--e:color-mix(in srgb, ${UL_AV[n]} 60%, #000)">${esc(n === ei && L.modo !== 'cel' ? 'Você' : j.n)}<small>${j.mao.length} cartas</small></button>`).join('')}</div></div>` : ''}`;
-  const temJ = pode && eu.mao.some(c => ulOk(L, c)), vezN = L.js[L.vez].n, maisTxt = L.acum ? `Compre ${L.acum}, jogue +${L.ultMais} ou maior, ou devolva com um Inverter` : '';
+  const temJ = pode && eu.mao.some(c => ulOk(L, c)), vezN = L.js[L.vez].n, maisTxt = L.acum ? `Compre ${L.acum}, jogue +${L.ultMais} ou maior, ou devolva com um Inverter ${CT_C[L.cor] ? CT_C[L.cor].n.toLowerCase() : ''}` : '';
   $('ulMsg').innerHTML = L.fim ? '' : E.ulDist ? 'Distribuindo as cartas…' : D ? `Escolha ${D.k} ${D.k === 1 ? 'carta' : 'cartas'} para mandar ao monte (${D.sel.length}/${D.k})` : alvos ? 'Escolha quem compra' : L.js[L.vez].t === 'ia' || (L.modo === 'on' && L.vez !== ei) ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${L.modo === 'on' ? 'Esperando ' + esc(vezN) : esc(vezN) + ' está jogando'}<i></i><i></i><i></i></span>`
     : E.ulEscCor != null ? 'Escolha a cor' : oculta ? (L.msg ? esc(L.msg) : '') : L.combo && pode ? (L.combo.v === 'seq' ? `Jogue as cartas ${ctCorPl(L.combo.cor)} que quiser e toque em Pronto` : 'Jogue outra igual ou toque em Pronto') : L.acum && pode ? maisTxt
     : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue uma carta ou passe a vez' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
@@ -19323,7 +19323,7 @@ const JG_MAN = {
     { t: 'Última!', l: ['Com 2 cartas na mão, toque em Última! antes de jogar a penúltima.', 'Se esquecer, você compra 2 cartas.'] },
     { t: 'Cartas especiais', c: [[MN_C('b', 'pula'), 'Pular', 'O próximo perde a vez.'], [MN_C('y', 'inv'), 'Inverter', 'A ordem da mesa muda de sentido. Com 2 pessoas, vale como Pular.'], [MN_C('r', '+2'), '+2', 'O próximo compra 2 e perde a vez.'], [MN_C('', 'cor'), 'Coringa', 'Você escolhe a cor que passa a valer.'], [MN_C('', '+4'), '+4', 'Você escolhe a cor e o próximo compra 4 e perde a vez.']] },
     { t: 'Baralho', l: ['108 cartas: em cada cor um 0 e dois de cada número de 1 a 9.', 'Duas Pular, duas Inverter e dois +2 de cada cor.', 'Quatro Coringas e quatro +4.'] },
-    { t: 'Modo Guerra', l: ['Os + acumulam: por cima de um +, jogue outro + igual ou maior. Quem não puder responder compra tudo e perde a vez.', 'Inverter devolve o acumulado para quem mandou.', 'Dois Inverter juntos mantêm a ordem, três invertem.', 'O baralho ganha as cartas abaixo.'] },
+    { t: 'Modo Guerra', l: ['Os + acumulam: por cima de um +, jogue outro + igual ou maior. Quem não puder responder compra tudo e perde a vez.', 'Inverter da mesma cor devolve o acumulado para quem mandou.', 'Dois Inverter juntos mantêm a ordem, três invertem.', 'O baralho ganha as cartas abaixo.'] },
     { t: 'Cartas da Guerra', c: [[MN_C('g', '+1'), '+1', 'Uma de cada cor. O próximo compra 1.'], [MN_C('b', '+4'), '+4 colorido', 'Uma de cada cor. Vale pela cor ou em cima de outro +4.'], [MN_C('', '+2'), '+2 preto', 'Escolha a cor. O próximo compra 2.'], [MN_C('', '+6'), '+6', 'Escolha a cor. O próximo compra 6.'], [MN_C('', '+8'), '+8', 'Escolha a cor. O próximo compra 8.'], [MN_C('', '+10'), '+10', 'Escolha a cor. O próximo compra 10.'], [MN_C('', '+4T'), '+4T', 'Escolha a cor e quem vai comprar 4.'], [MN_C('', '++4'), '++4', 'Todo mundo, menos você, compra 4.'], [MN_C('y', 'seq'), 'Sequência', 'Duas de cada cor. Depois dela, jogue todas as cartas daquela cor que quiser, sem efeito, e toque em Pronto.'], [MN_C('r', '÷2'), '÷2', 'Uma de cada cor. Escolha metade da sua mão, arredondando para baixo, e mande para baixo do monte.']] },
     { t: 'Dicas', l: ['Livre-se primeiro dos números altos.', 'Guarde os coringas para o fim.', 'Fique de olho em quem está com poucas cartas.'] }] },
   xz: { n: 'Xadrez', tag: 'Tabuleiro · 2 pessoas', obj: 'Dar xeque-mate: deixar o rei adversário atacado e sem saída.', a: 'jogoXadrez', s: [
