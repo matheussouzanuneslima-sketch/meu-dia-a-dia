@@ -5777,6 +5777,46 @@
   .jg-moe .moeda { font-size: 26px; animation: jgMoeGira 1s .2s ease both; } .jg-moe b { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; } .jg-moe small { font-size: 13px; font-weight: 800; opacity: .75; }
   .jg-moe.sai { animation: jgMoeSai .5s ease both; } @keyframes jgMoe { from { transform: translateY(-30px) scale(.4); opacity: 0; } } @keyframes jgMoeSai { to { transform: translateY(-24px) scale(.8); opacity: 0; } } @keyframes jgMoeGira { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
   .tr-fimc.ja, .tr-fimc.ja * { animation: none !important; }
+  /* Baralho comum (21, Pife, Truco, Buraco) */
+  .bc { --w: 58px; position: relative; display: inline-block; width: var(--w); aspect-ratio: .7; border-radius: calc(var(--w) * .12); background: linear-gradient(160deg, #fff, #f1f5f9); color: #111827; box-shadow: 0 1px 0 rgba(0,0,0,.1), 0 6px 14px -6px rgba(0,0,0,.55), inset 0 0 0 1px rgba(15,23,42,.08); font-family: system-ui, sans-serif; overflow: hidden; flex: none; vertical-align: top; }
+  .bc.vm { color: #dc2626; } .bc b { position: absolute; left: 6%; top: 4%; display: grid; justify-items: center; font-size: calc(var(--w) * .26); font-weight: 800; line-height: .95; letter-spacing: -.5px; } .bc b small { font-size: .78em; font-weight: 700; }
+  .bc b.bx { left: auto; top: auto; right: 6%; bottom: 4%; transform: rotate(180deg); } .bc em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: calc(var(--w) * .5); line-height: 1; }
+  .bc em.fig { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: calc(var(--w) * .46); background: radial-gradient(circle at 50% 50%, color-mix(in srgb, currentColor 10%, transparent) 0 42%, transparent 43%); }
+  .bc.costas { background: repeating-linear-gradient(45deg, #1e3a8a 0 5px, #1d4ed8 5px 10px); box-shadow: inset 0 0 0 3px #fff, 0 6px 14px -6px rgba(0,0,0,.6); } .bc.costas i { position: absolute; inset: 22%; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); }
+  .bc.vazio { background: transparent; border: 2px dashed rgba(255,255,255,.25); box-shadow: none; } .bc.ven { box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(253,224,71,.7); }
+  .ct-voa .bc-voa .bc { --w: 60px; } .bc-voa { display: block; }
+  .bcx { display: grid; gap: 10px; } .bc-placar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(148,163,184,.16); color: #e2e8f0; } .bc-placar b { font-size: 15px; } .bc-placar small { color: #94a3b8; font-weight: 700; font-size: 12px; } .tc-valor { color: #fde047 !important; }
+  .bc-mesa { position: relative; border-radius: 22px; padding: 14px; background: radial-gradient(ellipse at 50% 40%, #1f8a4c, #0f5a30 70%, #0a4223); box-shadow: inset 0 0 0 2px rgba(255,255,255,.06), inset 0 10px 30px rgba(0,0,0,.35), 0 18px 40px -16px rgba(0,0,0,.7); min-height: 150px; }
+  .bc-lado { display: grid; justify-items: center; gap: 6px; } .bc-lado > small { color: rgba(255,255,255,.7); font-weight: 800; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; }
+  .bc-linha { display: flex; justify-content: center; min-height: 84px; } .bc-linha .bc { margin-left: -22px; animation: ctPop .3s cubic-bezier(.2,1.4,.4,1) both; } .bc-linha .bc:first-child { margin-left: 0; }
+  .bc-pts { min-height: 22px; padding: 2px 12px; border-radius: 99px; background: rgba(0,0,0,.35); color: #fff; font-weight: 900; font-size: 15px; } .bc-pts:empty { visibility: hidden; }
+  .bc-meio { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0; min-height: 40px; } .bc-res { margin: 0; font-weight: 900; color: #fff; font-size: 15px; } .bc-res .ok { color: #86efac; } .bc-res .no { color: #fca5a5; }
+  .bc-monte, .bc-lixo { position: relative; border: 0; background: none; padding: 0; cursor: pointer; } .bc-monte:disabled, .bc-lixo:disabled { cursor: default; } .bc-monte.chama, .bc-lixo.chama { animation: bcChama 1.4s ease-in-out infinite; } @keyframes bcChama { 50% { filter: drop-shadow(0 0 10px #fde047); } }
+  .bc-cos { position: relative; display: inline-block; width: 52px; height: 74px; } .bc-cos i { position: absolute; inset: 0; border-radius: 7px; background: repeating-linear-gradient(45deg, #1e3a8a 0 5px, #1d4ed8 5px 10px); box-shadow: inset 0 0 0 3px #fff, 0 3px 8px rgba(0,0,0,.4); transform: translate(calc(var(--k) * -1.5px), calc(var(--k) * -1.5px)); }
+  .bc-cos b { position: absolute; right: -6px; bottom: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 99px; background: #0f172a; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; z-index: 2; }
+  .bc-cos.mini { width: 26px; height: 36px; } .bc-cos.mini i { border-radius: 4px; box-shadow: inset 0 0 0 2px #fff; } .bc-cos.mini b { right: -10px; bottom: -4px; min-width: 18px; height: 18px; font-size: 10px; }
+  .bc-mao { display: flex; justify-content: center; padding: 14px 8px 4px; min-height: 104px; } .bc-mb { --w: 62px; border: 0; background: none; padding: 0; margin-left: calc(var(--w) * -.42); cursor: pointer; transform: rotate(calc(var(--k) * 3deg)) translateY(calc(var(--k) * var(--k) * 1.2px)); transition: transform .18s; } .bc-mb:first-child { margin-left: 0; }
+  .bc-mb .bc { --w: 62px; } .bc-mao.aperta .bc-mb { margin-left: calc((min(100vw - 48px, 500px) - var(--w)) / (var(--n) - 1) - var(--w)); transform: rotate(calc(var(--k) * 1deg)); } .bc-mao.aperta .bc-mb.sel { transform: translateY(-16px); } .bc-mao.aperta .bc-mb, .bc-mao.aperta .bc-mb .bc { --w: 54px; } .bc-mao.aperta .bc-mb:first-child { margin-left: 0; } .bc-mb.sel { transform: translateY(-16px) rotate(calc(var(--k) * 3deg)); } .bc-mb.sel .bc { box-shadow: 0 0 0 3px #fde047, 0 10px 20px -8px rgba(0,0,0,.6); } .bc-mb:disabled { cursor: default; }
+  @media (max-width: 400px) { .bc-mb, .bc-mb .bc { --w: 54px; } .bc-mao.aperta .bc-mb, .bc-mao.aperta .bc-mb .bc { --w: 48px; } }
+  .bc-js { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; } .bc-j { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(148,163,184,.16); transition: border-color .3s, box-shadow .3s; }
+  .bc-j > i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900; color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); } .bc-j.par > i { background: linear-gradient(135deg, #22c55e, #15803d); }
+  .bc-j > span { display: flex; align-items: center; gap: 8px; color: #e2e8f0; } .bc-j b { font-size: 13px; } .bc-j small { font-size: 10.5px; color: #94a3b8; font-weight: 700; } .bc-j.vez { border-color: #fde047; box-shadow: 0 0 18px -4px rgba(253,224,71,.6); }
+  .bc-novo .bc-capa { display: grid; place-items: center; height: 130px; } .bc-arte { position: relative; display: block; width: 120px; height: 100px; } .bc-arte .bc { --w: 54px; position: absolute; left: 50%; top: 50%; margin: -38px 0 0 -27px; transform: translateX(calc(var(--k) * 26px)) rotate(calc(var(--k) * 12deg)); transform-origin: 50% 120%; }
+  .bc-sub { margin: 0; color: #94a3b8; font-size: 13px; text-align: center; }
+  .pf-mesa { display: flex; justify-content: center; align-items: center; gap: 26px; min-height: 120px; } .pf-mesa .bc-lixo .bc { --w: 58px; }
+  .pf-bat { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 0; } .pf-bat span { display: flex; } .pf-bat .bc { --w: 46px; margin-left: -14px; animation: ctPop .4s cubic-bezier(.2,1.4,.4,1) both; } .pf-bat .bc:first-child { margin-left: 0; } .bc-bate { animation: bcChama 1s infinite; }
+  .tc-mesa { min-height: 210px; display: grid; place-items: center; } .tc-vira { position: absolute; left: 12px; top: 12px; display: grid; justify-items: center; gap: 4px; } .tc-vira .bc { --w: 42px; transform: rotate(-8deg); } .tc-vira small { color: rgba(255,255,255,.8); font-size: 10.5px; font-weight: 800; }
+  .tc-pano { position: relative; width: 190px; height: 170px; } .tc-jg { position: absolute; display: grid; justify-items: center; gap: 2px; } .tc-jg .bc { --w: 52px; animation: ctPop .3s cubic-bezier(.2,1.4,.4,1) both; } .tc-jg small { color: rgba(255,255,255,.75); font-size: 10px; font-weight: 800; }
+  .tc-jg.s0 { left: 50%; bottom: 0; translate: -50% 0; } .tc-jg.s2 { left: 50%; top: 0; translate: -50% 0; } .tc-jg.s1 { right: 0; top: 50%; translate: 0 -50%; } .tc-jg.s3 { left: 0; top: 50%; translate: 0 -50%; }
+  .tc-vz { position: absolute; right: 12px; top: 12px; display: flex; gap: 5px; } .tc-vz i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.18); } .tc-vz i.nos { background: #4ade80; } .tc-vz i.eles { background: #f87171; } .tc-vz i.emp { background: #fde047; }
+  .tc-sobe { background: linear-gradient(180deg, #f97316, #c2410c) !important; color: #fff !important; border-color: transparent !important; font-weight: 900; animation: bcChama 1.2s infinite; }
+  .bu-ia { display: flex; justify-content: center; } .bu-jogos { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; min-height: 64px; align-items: center; } .bu-jogos::-webkit-scrollbar { display: none; }
+  .bu-g { flex: none; display: flex; border: 0; background: rgba(255,255,255,.06); border-radius: 12px; padding: 6px 8px 6px 6px; position: relative; cursor: pointer; } .bu-g .bc { --w: 34px; margin-left: -16px; } .bu-g .bc:first-child { margin-left: 0; } .bu-g.limpa { box-shadow: 0 0 0 2px #fde047; } .bu-g.suja { box-shadow: 0 0 0 2px #94a3b8; }
+  .bu-g em { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; font-style: normal; font-size: 9.5px; font-weight: 900; padding: 1px 7px; border-radius: 99px; background: #fde047; color: #422006; } .bu-g.suja em { background: #cbd5e1; color: #0f172a; } .bu-jogos.ia .bu-g { cursor: default; } .bu-vz { color: #64748b; font-size: 12px; font-weight: 700; margin: auto; }
+  .bu-mesa { display: flex; justify-content: center; align-items: center; gap: 22px; min-height: 104px; padding: 10px; } .bu-lixo b { position: absolute; right: -8px; top: -8px; min-width: 22px; height: 22px; border-radius: 99px; background: #f97316; color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+  .bu-mortos { display: grid; justify-items: center; gap: 4px; } .bu-mortos i { width: 30px; height: 42px; border-radius: 5px; background: repeating-linear-gradient(45deg, #7f1d1d 0 4px, #b91c1c 4px 8px); box-shadow: inset 0 0 0 2px #fff; margin-top: -30px; } .bu-mortos i:first-child { margin-top: 0; } .bu-mortos small { color: rgba(255,255,255,.75); font-size: 10px; font-weight: 800; }
+  .jgc.jk-tc { background: linear-gradient(135deg, #3f1d0b, #b45309 55%, #3f1d0b); } .jgc.jk-bu { background: linear-gradient(135deg, #1e1b4b, #be123c 55%, #1e1b4b); } .jgc.jk-pf { background: linear-gradient(135deg, #082f49, #0369a1 55%, #082f49); } .jgc.jk-vu { background: linear-gradient(135deg, #052e16, #166534 55%, #022c22); }
+  .jgc-arte .bc-arte { width: 110px; height: 90px; }
   .ul-msgl { position: relative; display: flex; align-items: center; justify-content: center; min-height: 34px; } .ul-msgl .ul-msg { padding: 0 44px; }
   .ul-re-bt { position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(148,163,184,.25); background: rgba(255,255,255,.06); color: #e2e8f0; display: grid; place-items: center; cursor: pointer; } .ul-re-bt svg.i { width: 19px; height: 19px; }
   .ul-re-pk { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 4px; padding: 6px; border-radius: 99px; background: rgba(15,23,42,.92); border: 1px solid rgba(148,163,184,.25); box-shadow: 0 14px 30px -10px rgba(0,0,0,.7); animation: ctPop .3s cubic-bezier(.2,1.6,.4,1) both; transform-origin: right bottom; } .ul-re-pk[hidden] { display: none; }
@@ -6249,7 +6289,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '246', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '247', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17461,6 +17501,10 @@ function telaJogos() {
     ${card('jogoAd', 'jk-ad', 'Adedonha', 'COM ALGUÉM', tbInfo('ad', 'Sorteia a letra e cada um responde'), `<i class="ad-arte">M</i>`)}
     ${card('jogoForca', 'jk-fc', 'Forca', 'PALAVRAS', r.forca ? `${r.forca.v} acertos${r.forca.seq > 1 ? ` · 🔥 ${r.forca.seq} seguidos` : ''}` : 'Animais, frutas, países e mais', `<i class="fc-arte"><b>F</b><b></b><b>R</b><b></b></i>`)}
     ${card('jogoCaca', 'jk-cc', 'Caça-palavras', 'DO DIA', (ls.get(CC_LS) || {}).dia === hojeIso() ? `Hoje: ${((ls.get(CC_LS) || {}).achou || []).length} palavras achadas` : 'Um novo todo dia', `<i class="cc-arte">${'SOLXAMARLUAQ'.split('').map((l, i) => `<b class="${[0, 1, 2, 5, 6, 7].includes(i) ? 'on' : ''}">${l}</b>`).join('')}</i>`)}
+    ${card('jogoTruco', 'jk-tc', 'Truco', 'BARALHO', '', BC_ARTE([{ r: 4, s: 3 }, { r: 7, s: 1 }, { r: 1, s: 0 }]))}
+    ${card('jogoBuraco', 'jk-bu', 'Buraco', 'BARALHO', '', BC_ARTE([{ r: 2, s: 3 }, { r: 5, s: 1 }, { r: 6, s: 1 }]))}
+    ${card('jogoPife', 'jk-pf', 'Pife', 'BARALHO', '', BC_ARTE([{ r: 9, s: 2 }, { r: 9, s: 0 }, { r: 9, s: 3 }]))}
+    ${card('jogo21', 'jk-vu', '21', 'BARALHO', '', BC_ARTE([{ r: 1, s: 0 }, { r: 13, s: 1 }]))}
     ${card('jogoPaciencia', 'jk-pc', 'Paciência', 'CARTAS', ls.get(PC_LS) && !ls.get(PC_LS).fim ? 'Jogo em andamento · continuar' : r.paciencia ? plural(r.paciencia, 'vitória', 'vitórias') : 'O clássico de cartas', `<i class="pc-arte"><b style="--r:-20deg;--x:-22px">K<em>♠</em></b><b class="v" style="--r:0deg;--x:0px">Q<em>♥</em></b><b class="v" style="--r:20deg;--x:22px">A<em>♦</em></b></i>`)}
     ${card('jogoVelha', 'jk-jv', 'Jogo da velha', 'RÁPIDO', r.velha ? `${r.velha.v} vitórias · ${r.velha.e} empates · ${r.velha.d} derrotas` : 'Contra o sistema ou a dois', `<i class="jv-arte"><b>✕</b><b>◯</b><b>✕</b></i>`)}
     ${card('jogoMemoria', 'jk-mm', 'Memória', 'CARTAS', r.memoria ? `Recorde: ${r.memoria} jogadas` : 'Ache os 8 pares', `<i class="mm-arte"><b>🌙</b><b></b><b>🌙</b></i>`)}
@@ -18011,6 +18055,227 @@ function dsChuta() { const T0 = E.tb, s = T0.s, inp = $('dsIn'); if (!inp) retur
   jgSom('erro'); vibrar([30, 30, 30]); tbDesenhar(); const n = $('dsIn'); if (n) { n.classList.add('treme'); n.focus(); }
   const vs = document.querySelectorAll('#veu .ds-vaga i.v'); vs.forEach(el => { if (dsRevela(s.pal)[E.dsChutes.length - 1] === [...el.parentNode.children].indexOf(el)) { el.classList.add('nv'); jgFx.faisca(el, ['#facc15', '#fff'], 10, 140); } }); }
 function dsPronto() { const tr = (E.dsTr || []).filter(t => t.p.length); if (!tr.length) return toast('Desenhe alguma coisa antes', true); const p = E.dsPal.p; E.dsTr = []; E.dsPal = null; jgSom('pop'); tbJoga({ p, t: tr }); }
+
+// ========== Baralho comum: 21, Pife, Truco e Buraco (contra o sistema) ==========
+const BC_N = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], BC_S = ['♠', '♥', '♦', '♣'];
+const bcVerm = c => c.s === 1 || c.s === 2;
+function bcBaralho(q = 1, sem = []) { const m = []; for (let k = 0; k < q; k++) for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) if (!sem.includes(r)) m.push({ r, s }); return trEmb(m.map((c, i) => Object.assign(c, { id: i }))); }
+const bcCarta = (c, cls = '', at = '') => !c ? `<span class="bc costas ${cls}" ${at}><i></i></span>`
+  : `<span class="bc ${bcVerm(c) ? 'vm' : ''} ${cls}" ${at}><b>${BC_N[c.r]}<small>${BC_S[c.s]}</small></b><em class="${c.r > 10 ? 'fig' : ''}">${c.r > 10 ? BC_N[c.r] : BC_S[c.s]}</em><b class="bx">${BC_N[c.r]}<small>${BC_S[c.s]}</small></b></span>`;
+const bcMao = (cs, at, sel = [], pode = true) => `<div class="bc-mao ${cs.length > 9 ? 'aperta' : ''}" style="--n:${cs.length}">${cs.map((c, i) => `<button class="bc-mb ${sel.includes(i) ? 'sel' : ''}" data-a="${at}" data-i="${i}" ${pode ? '' : 'disabled'} style="--k:${i - (cs.length - 1) / 2}">${bcCarta(c)}</button>`).join('')}</div>`;
+const bcCostas = (n, cls = '') => `<span class="bc-cos ${cls}">${[...Array(Math.min(n, 6))].map((_, k) => `<i style="--k:${k}"></i>`).join('')}<b>${n}</b></span>`;
+async function bcVoa(de, para, c, o = {}) { if (!de || !para) return ctPausa(o.ms || 260); return ctVoa(de, para, `<span class="bc-voa">${bcCarta(c)}</span>`, Object.assign({ ms: 320, s0: .9, s1: 1, rot: Math.round(Math.random() * 16 - 8) }, o)); }
+const bcSom = t => { try { ctSom(t); } catch (e) {} };
+function bcMenu(id, titulo, arte, ops, comecar, man) {
+  abrirVeu(`${jgTopo(titulo)}<div class="xz-novo bc-novo"><div class="bc-capa ${capaAnim('bc' + id)}">${arte}</div><h3>Nova partida</h3>${ops}
+    <button class="jg-nova xz-jogar" data-a="${comecar}">Começar partida</button><button class="mn-link" data-a="jgManual" data-v="${man}">${ic('book')} Como jogar</button></div>`, 'medio jgx'); }
+const bcOp = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
+const BC_ARTE = (cs) => `<span class="bc-arte">${cs.map((c, k) => bcCarta(c, '', `style="--k:${k - (cs.length - 1) / 2}"`)).join('')}</span>`;
+
+// ---------- 21 (vinte-e-um): você contra a mesa, chegar mais perto de 21 sem passar ----------
+const vuPts = cs => { let t = 0, as = 0; cs.forEach(c => { if (c.r === 1) { as++; t += 11; } else t += Math.min(10, c.r); }); while (t > 21 && as) { t -= 10; as--; } return t; };
+function jogo21() { E.vu = { pl: [0, 0], meta: 5 }; vuRodada(); }
+async function vuRodada() { const V = E.vu; Object.assign(V, { monte: bcBaralho(1), eu: [], ms: [], fase: 'dist', msg: '', res: '' }); vuDesenhar(); const sess = E.vuSess = (E.vuSess || 0) + 1;
+  for (const k of [0, 1, 0, 1]) { await ctPausa(120); if (E.vuSess !== sess) return; const c = V.monte.pop(); (k ? V.ms : V.eu).push(c); await bcVoa($('vuMonte'), $(k ? 'vuMs' : 'vuEu'), k && V.ms.length === 2 ? null : c); bcSom('compra'); vuAtualiza(); }
+  V.fase = 'eu'; if (vuPts(V.eu) === 21) { V.msg = '21 de primeira!'; return vuMesa(); } vuAtualiza(); }
+function vuDesenhar() { abrirVeu(`${jgTopo('21', '', 'vuSair')}<div class="bcx vu"><div class="bc-placar" id="vuPl"></div>
+  <div class="bc-mesa"><div class="bc-lado"><small>Mesa</small><div class="bc-linha" id="vuMs"></div><span class="bc-pts" id="vuMsP"></span></div>
+    <div class="bc-meio"><span class="bc-monte" id="vuMonte">${bcCostas(52)}</span><p class="bc-res" id="vuRes"></p></div>
+    <div class="bc-lado"><small>Você</small><div class="bc-linha" id="vuEu"></div><span class="bc-pts" id="vuEuP"></span></div></div>
+  <p class="jg-msg" id="vuMsg"></p><div class="tr-op" id="vuOp"></div></div>`, 'medio jgx'); vuAtualiza(); }
+function vuAtualiza() { const V = E.vu; if (!V || !$('vuEu')) return; const oc = V.fase !== 'mesa' && V.fase !== 'fim';
+  $('vuPl').innerHTML = `<b>Você ${V.pl[0]}</b><small>até ${V.meta}</small><b>${V.pl[1]} Mesa</b>`;
+  $('vuEu').innerHTML = V.eu.map((c, k) => bcCarta(c, '', `style="--k:${k}"`)).join(''); $('vuMs').innerHTML = V.ms.map((c, k) => bcCarta(oc && k === 1 ? null : c, '', `style="--k:${k}"`)).join('');
+  $('vuEuP').textContent = V.eu.length ? vuPts(V.eu) : ''; $('vuMsP').textContent = V.ms.length ? (oc ? (V.ms[0] ? vuPts([V.ms[0]]) + ' + ?' : '') : vuPts(V.ms)) : '';
+  const m = $('vuMonte').querySelector('b'); if (m) m.textContent = V.monte.length; $('vuRes').innerHTML = V.res ? `<span class="${V.resC || ''}">${V.res}</span>` : '';
+  $('vuMsg').textContent = V.msg || (V.fase === 'eu' ? 'Pedir mais uma ou parar?' : V.fase === 'mesa' ? 'A mesa está jogando…' : '');
+  const fimJogo = V.pl.some(p => p >= V.meta);
+  $('vuOp').innerHTML = V.fase === 'eu' ? `<button class="tr-b" data-a="vuParar">Parar</button><button class="tr-b ok" data-a="vuPedir">Pedir carta</button>` : V.fase === 'fim' ? (fimJogo ? `<button class="tr-b ok" data-a="jogo21">Nova partida</button>` : `<button class="tr-b ok" data-a="vuProx">Próxima rodada</button>`) : ''; }
+async function vuPedir() { const V = E.vu; if (!V || V.fase !== 'eu') return; V.fase = 'anim'; const c = V.monte.pop(); V.eu.push(c); await bcVoa($('vuMonte'), $('vuEu'), c); bcSom('compra'); vibrar(6); V.fase = 'eu';
+  const p = vuPts(V.eu); if (p > 21) { V.msg = `Passou: ${p}`; return vuFim(1); } if (p === 21) return vuMesa(); vuAtualiza(); }
+async function vuMesa() { const V = E.vu, sess = E.vuSess; V.fase = 'mesa'; vuAtualiza(); bcSom('vira'); await ctPausa(700);
+  while (vuPts(V.ms) < 17 && vuPts(V.eu) <= 21) { if (E.vuSess !== sess || !$('vuMs')) return; const c = V.monte.pop(); V.ms.push(c); await bcVoa($('vuMonte'), $('vuMs'), c); bcSom('compra'); vuAtualiza(); await ctPausa(450); }
+  const a = vuPts(V.eu), b = vuPts(V.ms); V.msg = `Você ${a} × ${b} mesa`; vuFim(b > 21 || a > b ? 0 : a === b ? -1 : 1); }
+function vuFim(g) { const V = E.vu; V.fase = 'fim'; if (g >= 0) V.pl[g]++; V.res = g === 0 ? 'Você ganhou a rodada' : g === 1 ? 'A mesa ganhou' : 'Empate'; V.resC = g === 0 ? 'ok' : g === 1 ? 'no' : '';
+  if (g === 0) { jgSom('caixa'); try { jgFx.faisca($('vuEu'), ['#fde047', '#4ade80', '#fff'], 18, 200); } catch (e) {} } else if (g === 1) jgSom('erro');
+  if (V.pl[0] >= V.meta) { V.res = 'Você venceu a partida!'; jgVitoria(); jgGanha(8); const r = Object.assign({ v: 0, d: 0 }, jgRec().vu); r.v++; jgSalvar('vu', r); } else if (V.pl[1] >= V.meta) { V.res = 'A mesa venceu a partida'; jgDerrota(); const r = Object.assign({ v: 0, d: 0 }, jgRec().vu); r.d++; jgSalvar('vu', r); }
+  vuAtualiza(); }
+
+// ---------- Pife: 9 cartas, formar 3 jogos (trincas ou sequências do mesmo naipe) ----------
+const pfTrio = t => { const [a, b, c] = t; if (a.r === b.r && b.r === c.r) return new Set(t.map(x => x.s)).size === 3; if (a.s !== b.s || b.s !== c.s) return false;
+  for (const alto of [0, 1]) { const rs = t.map(x => x.r === 1 && alto ? 14 : x.r).sort((x, y) => x - y); if (rs[1] === rs[0] + 1 && rs[2] === rs[1] + 1) return true; } return false; };
+function pfJogos(cs) { if (!cs.length) return []; const [a, ...r] = cs; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const t = [a, r[i], r[j]]; if (!pfTrio(t)) continue; const resto = r.filter((_, k) => k !== i && k !== j), s = pfJogos(resto); if (s) return [t].concat(s); } return null; }
+const pfBate = mao10 => { for (let i = 0; i < mao10.length; i++) { const r = mao10.filter((_, k) => k !== i), j = pfJogos(r); if (j) return { i, j }; } return null; };
+function pfNota(cs) { let n = 0; for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = cs[i], b = cs[j]; if (a.r === b.r) n += 1; else if (a.s === b.s && (Math.abs(a.r - b.r) <= 2 || a.r + b.r === 15 || (a.r === 1 && b.r >= 12) || (b.r === 1 && a.r >= 12))) n += Math.abs(a.r - b.r) === 1 ? .9 : .5; }
+  for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) for (let k = j + 1; k < cs.length; k++) if (pfTrio([cs[i], cs[j], cs[k]])) n += 3; return n; }
+const pfMelhorDescarte = mao => { let mi = 0, mv = -1e9; mao.forEach((_, i) => { const v = pfNota(mao.filter((_, k) => k !== i)); if (v > mv) { mv = v; mi = i; } }); return [mi, mv]; };
+const pfOrdena = m => { const b = pfJogos(m); if (b) return b.flat(); return m.slice().sort((a, b) => a.s - b.s || a.r - b.r); };
+function jogoPife() { E.pfEsc = E.pfEsc || { n: 2 }; bcMenu('pf', 'Pife', BC_ARTE([{ r: 7, s: 1 }, { r: 8, s: 1 }, { r: 9, s: 1 }]), `<small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => bcOp('pfN', n, E.pfEsc.n === n, n)).join('')}</div>`, 'pfComecar', 'pf'); }
+async function pfComecar() { const n = E.pfEsc.n, nomes = ['Você', 'Bia', 'Leo', 'Nina'], m = bcBaralho(1);
+  E.pf = { js: nomes.slice(0, n).map((nm, i) => ({ n: nm, t: i ? 'ia' : 'eu', mao: [] })), monte: m, lixo: [], vez: 0, fase: 'dist', sel: -1, msg: '' }; pfDesenhar(); const P = E.pf, sess = E.pfSess = (E.pfSess || 0) + 1;
+  for (let r = 0; r < 9; r++) for (let k = 0; k < n; k++) { if (E.pfSess !== sess) return; const c = P.monte.pop(); P.js[k].mao.push(c); if (r < 3 || k === 0) { bcVoa($('pfMonte'), k ? $('pfj' + k) : $('pfMao'), k ? null : c, { ms: 260 }); await ctPausa(70); } }
+  P.lixo.push(P.monte.pop()); P.js[0].mao = pfOrdena(P.js[0].mao); P.fase = 'comprar'; bcSom('compra'); pfAtualiza(); }
+function pfDesenhar() { abrirVeu(`${jgTopo('Pife', '', 'pfSair')}<div class="bcx pf"><div class="bc-js" id="pfJs"></div>
+  <div class="bc-mesa pf-mesa"><button class="bc-monte" id="pfMonte" data-a="pfCompra" data-v="m"></button><button class="bc-lixo" id="pfLixo" data-a="pfCompra" data-v="l"></button></div>
+  <p class="jg-msg" id="pfMsg"></p><div id="pfMao"></div><div class="tr-op" id="pfOp"></div></div>`, 'medio jgx'); pfAtualiza(); }
+function pfAtualiza() { const P = E.pf; if (!P || !$('pfMao')) return; const eu = P.js[0], minha = P.vez === 0 && !P.fim;
+  $('pfJs').innerHTML = P.js.slice(1).map((j, k) => `<div class="bc-j ${P.vez === k + 1 && !P.fim ? 'vez' : ''}" id="pfj${k + 1}"><i>${j.n[0]}</i><span><b>${j.n}</b>${bcCostas(j.mao.length, 'mini')}</span></div>`).join('');
+  $('pfMonte').innerHTML = bcCostas(P.monte.length); $('pfMonte').disabled = !(minha && P.fase === 'comprar');
+  const t = P.lixo[P.lixo.length - 1]; $('pfLixo').innerHTML = t ? bcCarta(t) : '<span class="bc vazio"></span>'; $('pfLixo').disabled = !(minha && P.fase === 'comprar' && t);
+  $('pfLixo').classList.toggle('chama', minha && P.fase === 'comprar'); $('pfMonte').classList.toggle('chama', minha && P.fase === 'comprar');
+  $('pfMao').innerHTML = bcMao(eu.mao, 'pfCarta', P.sel >= 0 ? [P.sel] : [], minha && P.fase === 'descartar');
+  const bate = minha && P.fase === 'descartar' && pfBate(eu.mao);
+  $('pfMsg').innerHTML = P.fim ? P.msg : P.msg ? esc(P.msg) : minha ? (P.fase === 'comprar' ? 'Compre do monte ou pegue o descarte' : 'Escolha uma carta para descartar') : `<span class="tr-pensa">${P.js[P.vez].n} está jogando<i></i><i></i><i></i></span>`;
+  $('pfOp').innerHTML = P.fim ? `<button class="tr-b ok" data-a="pfComecar">Nova partida</button>` : minha && P.fase === 'descartar' ? `<button class="tr-b" data-a="pfOrg">Organizar</button>${bate ? '<button class="tr-b ok bc-bate" data-a="pfBater">Bater!</button>' : ''}<button class="tr-b ${bate ? '' : 'ok'}" data-a="pfDescartar" ${P.sel >= 0 ? '' : 'disabled'}>Descartar</button>` : ''; }
+async function pfCompra(v) { const P = E.pf; if (!P || P.vez !== 0 || P.fase !== 'comprar') return; await pfPega(0, v === 'l'); }
+async function pfPega(k, doLixo) { const P = E.pf, j = P.js[k]; if (!doLixo && !P.monte.length) { P.monte = trEmb(P.lixo.splice(0, P.lixo.length - 1)); bcSom('embaralha'); }
+  const c = doLixo ? P.lixo.pop() : P.monte.pop(); P.fase = 'anim'; await bcVoa(doLixo ? $('pfLixo') : $('pfMonte'), k ? $('pfj' + k) : $('pfMao'), k && !doLixo ? null : c); bcSom('compra'); j.mao.push(c); if (!k) { P.sel = j.mao.length - 1; P.msg = ''; } P.fase = 'descartar'; pfAtualiza(); return c; }
+async function pfDescarta(k, i) { const P = E.pf, j = P.js[k], c = j.mao.splice(i, 1)[0], el = k ? $('pfj' + k) : document.querySelectorAll('#pfMao .bc-mb')[i]; P.sel = -1; P.fase = 'anim';
+  if (!k && el) el.style.visibility = 'hidden'; await bcVoa(el, $('pfLixo'), c); P.lixo.push(c); bcSom('carta'); P.vez = (P.vez + 1) % P.js.length; P.fase = 'comprar'; pfAtualiza(); pfSegue(); }
+function pfFim(k, j) { const P = E.pf; P.fim = 1; P.vence = k; P.msg = k ? `<b>${P.js[k].n}</b> bateu!` : '<b>Você bateu!</b>'; P.jogos = j; pfAtualiza();
+  $('pfMao').innerHTML = `<div class="pf-bat">${j.map(t => `<span>${t.map(c => bcCarta(c)).join('')}</span>`).join('')}</div>`;
+  const r = Object.assign({ v: 0, d: 0 }, jgRec().pife); if (!k) { r.v++; jgVitoria(); jgGanha(10 + 3 * (P.js.length - 2)); } else { r.d++; jgDerrota(); } jgSalvar('pife', r); }
+function pfSegue() { const P = E.pf; if (!P || P.fim || P.vez === 0) return; const sess = E.pfSess; setTimeout(async () => { if (E.pfSess !== sess || !$('pfMao')) return; const k = P.vez, j = P.js[k], t = P.lixo[P.lixo.length - 1];
+    const com = t ? pfMelhorDescarte(j.mao.concat([t]))[1] : -1e9, sem = pfNota(j.mao); await pfPega(k, t && com > sem + .8);
+    const b = pfBate(j.mao); if (b) { const c = j.mao.splice(b.i, 1)[0]; P.lixo.push(c); return pfFim(k, b.j); }
+    await ctPausa(350); if (E.pfSess !== sess) return; pfDescarta(k, pfMelhorDescarte(j.mao)[0]); }, 700); }
+
+// ---------- Truco (paulista): 40 cartas, vira e manilhas, 3 vazas, até 12 pontos ----------
+const TC_ORD = [4, 5, 6, 7, 12, 11, 13, 1, 2, 3], TC_MAN = { 2: 0, 0: 1, 1: 2, 3: 3 }, TC_VAL = [1, 3, 6, 9, 12], TC_NOME = { 3: 'Truco!', 6: 'Seis!', 9: 'Nove!', 12: 'Doze!' };
+const tcForca = (T, c) => c.r === T.man ? 100 + TC_MAN[c.s] : TC_ORD.indexOf(c.r);
+const tcTime = (T, k) => T.n === 2 ? k : k % 2;
+function jogoTruco() { E.tcEsc = E.tcEsc || { n: 2 }; bcMenu('tc', 'Truco', BC_ARTE([{ r: 4, s: 3 }, { r: 7, s: 1 }, { r: 1, s: 0 }]), `<small>Mesa</small><div class="xz-op">${bcOp('tcN', 2, E.tcEsc.n === 2, '1 contra 1')}${bcOp('tcN', 4, E.tcEsc.n === 4, '2 contra 2', 'Você e um parceiro')}</div>`, 'tcComecar', 'tc'); }
+function tcComecar() { const n = E.tcEsc.n; E.tc = { n, js: (n === 2 ? ['Você', 'Leo'] : ['Você', 'Bia', 'Caio', 'Nina']).map((nm, i) => ({ n: nm, t: i ? 'ia' : 'eu', mao: [] })), pts: [0, 0], mao0: 0 }; tcDesenhar(); tcNovaMao(); }
+async function tcNovaMao() { const T = E.tc, sess = E.tcSess = (E.tcSess || 0) + 1, m = bcBaralho(1, [8, 9, 10]); T.js.forEach(j => { j.mao = []; });
+  Object.assign(T, { vira: m.pop(), mesa: [], vazas: [], valor: 1, pede: null, ult: -1, fase: 'dist', msg: '', fimMao: 0 }); T.man = TC_ORD[(TC_ORD.indexOf(T.vira.r) + 1) % 10]; T.vez = T.mao0; tcAtualiza();
+  for (let r = 0; r < 3; r++) for (let k = 0; k < T.n; k++) { if (E.tcSess !== sess) return; const c = m.pop(); T.js[k].mao.push(c); bcVoa($('tcVira'), k ? $('tcj' + k) : $('tcMao'), k ? null : c, { ms: 240 }); await ctPausa(90); }
+  T.fase = 'jogar'; bcSom('vira'); tcAtualiza(); tcSegue(); }
+function tcDesenhar() { abrirVeu(`${jgTopo('Truco', '', 'tcSair')}<div class="bcx tc"><div class="bc-placar" id="tcPl"></div><div class="bc-js" id="tcJs"></div>
+  <div class="bc-mesa tc-mesa"><div class="tc-vira" id="tcVira"></div><div class="tc-pano" id="tcPano"></div><div class="tc-vz" id="tcVz"></div></div>
+  <p class="jg-msg" id="tcMsg"></p><div id="tcMao"></div><div class="tr-op" id="tcOp"></div></div>`, 'medio jgx'); }
+function tcAtualiza() { const T = E.tc; if (!T || !$('tcMao')) return; const eu = T.js[0], minha = T.vez === 0 && T.fase === 'jogar' && !T.pede, nos = ['Nós', 'Eles'];
+  $('tcPl').innerHTML = `<b>${T.n === 2 ? 'Você' : 'Nós'} ${T.pts[0]}</b><small class="tc-valor">${T.valor > 1 ? `Vale ${T.valor}` : 'até 12'}</small><b>${T.pts[1]} ${T.n === 2 ? 'Leo' : 'Eles'}</b>`;
+  $('tcJs').innerHTML = T.js.slice(1).map((j, k) => `<div class="bc-j ${T.vez === k + 1 && T.fase === 'jogar' ? 'vez' : ''} ${tcTime(T, k + 1) === 0 ? 'par' : ''}" id="tcj${k + 1}"><i>${j.n[0]}</i><span><b>${j.n}</b><small>${tcTime(T, k + 1) === 0 ? 'parceiro' : 'adversário'}</small>${bcCostas(j.mao.length, 'mini')}</span></div>`).join('');
+  $('tcVira').innerHTML = `${bcCarta(T.vira)}<small>Vira · manilha ${BC_N[T.man]}</small>`;
+  $('tcPano').innerHTML = T.mesa.map(x => `<span class="tc-jg s${T.n === 2 ? (x.k ? 2 : 0) : x.k}">${bcCarta(x.c, x.ven ? 'ven' : '')}<small>${esc(T.js[x.k].n)}</small></span>`).join('');
+  $('tcVz').innerHTML = [0, 1, 2].map(i => `<i class="${T.vazas[i] === undefined ? '' : T.vazas[i] < 0 ? 'emp' : T.vazas[i] === 0 ? 'nos' : 'eles'}"></i>`).join('');
+  $('tcMao').innerHTML = bcMao(eu.mao, 'tcCarta', [], minha);
+  const pedeEu = T.pede && tcTime(T, T.pede.de) === 1;
+  $('tcMsg').innerHTML = T.msg ? T.msg : pedeEu ? `<b>${esc(T.js[T.pede.de].n)}: ${TC_NOME[T.pede.v]}</b>` : minha ? 'Sua vez' : T.fase === 'jogar' ? `<span class="tr-pensa">${T.js[T.vez].n} está jogando<i></i><i></i><i></i></span>` : '';
+  const podeTruco = minha && T.valor < 12 && T.ult !== 0, prox = TC_VAL[TC_VAL.indexOf(T.valor) + 1];
+  $('tcOp').innerHTML = T.fim ? `<button class="tr-b ok" data-a="tcComecar">Nova partida</button>` : pedeEu ? `<button class="tr-b" data-a="tcResp" data-v="corre">Correr</button><button class="tr-b ok" data-a="tcResp" data-v="aceita">Aceitar</button>${T.pede.v < 12 ? `<button class="tr-b tc-sobe" data-a="tcResp" data-v="sobe">${TC_NOME[TC_VAL[TC_VAL.indexOf(T.pede.v) + 1]]}</button>` : ''}`
+    : podeTruco ? `<button class="tr-b tc-sobe" data-a="tcTruco">${TC_NOME[prox]}</button>` : ''; }
+function tcForcaMao(T, k) { const f = T.js[k].mao.map(c => tcForca(T, c)).sort((a, b) => b - a); return (f[0] || 0) * .6 + (f[1] || 0) * .4 + T.vazas.filter(v => v === tcTime(T, k)).length * 25; }
+function tcGanhador(T) { const v = T.vazas, c = [0, 1].map(t => v.filter(x => x === t).length); if (c[0] >= 2) return 0; if (c[1] >= 2) return 1;
+  if (v.length >= 2) { if (v[0] === -1 && v[1] !== -1) return v[1]; if (v[0] !== -1 && v[1] === -1) return v[0]; }
+  if (v.length === 3) { if (v[2] === -1) return v[0] !== -1 ? v[0] : tcTime(T, T.mao0); if (v[0] === -1 && v[1] === -1) return v[2]; return v[2]; } return null; }
+async function tcJoga(k, i) { const T = E.tc; if (T.fase !== 'jogar' || T.vez !== k || T.pede) return; T.fase = 'anim'; const c = T.js[k].mao.splice(i, 1)[0], de = k ? $('tcj' + k) : document.querySelectorAll('#tcMao .bc-mb')[i];
+  if (!k && de) de.style.visibility = 'hidden'; await bcVoa(de, $('tcPano'), c, { s1: 1.05 }); bcSom('carta'); T.mesa.push({ k, c }); T.msg = ''; tcAtualiza();
+  if (T.mesa.length < T.n) { T.vez = (k + 1) % T.n; T.fase = 'jogar'; tcAtualiza(); return tcSegue(); }
+  await ctPausa(500); const mx = Math.max(...T.mesa.map(x => tcForca(T, x.c))), top = T.mesa.filter(x => tcForca(T, x.c) === mx), tms = new Set(top.map(x => tcTime(T, x.k)));
+  const vz = tms.size > 1 ? -1 : tcTime(T, top[0].k); T.vazas.push(vz); top.forEach(x => { x.ven = vz >= 0; }); tcAtualiza(); bcSom(vz < 0 ? 'pula' : 'ult'); if (vz >= 0) try { jgFx.faisca(document.querySelector('#tcPano .ven'), vz ? ['#f87171', '#fff'] : ['#4ade80', '#fde047', '#fff'], 16, 180); } catch (e) {}
+  await ctPausa(900); const g = tcGanhador(T); if (g != null) return tcFimMao(g);
+  T.vez = vz >= 0 ? top[0].k : T.mesa[0].k; T.mesa = []; T.fase = 'jogar'; tcAtualiza(); tcSegue(); }
+async function tcFimMao(g, corrida) { const T = E.tc, v = corrida ? corrida : T.valor; T.pts[g] += v; T.fase = 'fimMao'; T.msg = `<b>${g === 0 ? (T.n === 2 ? 'Você' : 'Nós') : (T.n === 2 ? 'Leo' : 'Eles')} +${v}</b>`; tcAtualiza();
+  if (g === 0) jgSom('caixa'); else jgSom('erro');
+  if (T.pts.some(p => p >= 12)) { T.fim = 1; const r = Object.assign({ v: 0, d: 0 }, jgRec().truco); if (T.pts[0] >= 12) { T.msg = '<b>Vocês venceram a partida!</b>'; r.v++; jgVitoria(); jgGanha(T.n === 4 ? 15 : 12); } else { T.msg = '<b>Eles venceram a partida</b>'; r.d++; jgDerrota(); } jgSalvar('truco', r); return tcAtualiza(); }
+  const sess = E.tcSess; await ctPausa(1600); if (E.tcSess !== sess || !$('tcMao')) return; T.mao0 = (T.mao0 + 1) % T.n; tcNovaMao(); }
+function tcPedir(k) { const T = E.tc, prox = TC_VAL[TC_VAL.indexOf(T.valor) + 1]; if (!prox) return; T.pede = { de: k, v: prox }; T.ult = tcTime(T, k); bcSom('ult'); vibrar([20, 30, 20]); T.msg = ''; tcAtualiza();
+  const alvo = tcTime(T, k) === 0 ? 1 : 0; if (alvo === 1) setTimeout(() => tcRespIA(), 1000); }
+function tcResponde(r, time) { const T = E.tc, P = T.pede; if (!P) return; if (r === 'corre') { T.pede = null; return tcFimMao(tcTime(T, P.de), T.valor); }
+  if (r === 'aceita') { T.valor = P.v; T.pede = null; T.msg = '<b>Aceito!</b>'; tcAtualiza(); setTimeout(() => { T.msg = ''; tcAtualiza(); tcSegue(); }, 700); return; }
+  const nv = TC_VAL[TC_VAL.indexOf(P.v) + 1]; T.valor = P.v; const k = time === 0 ? 0 : [1, 3].find(x => x < T.n && tcTime(T, x) === 1) || 1; T.pede = { de: k, v: nv }; T.ult = time; bcSom('ult'); T.msg = ''; tcAtualiza(); if (time === 0) setTimeout(() => tcRespIA(), 1000); }
+function tcRespIA() { const T = E.tc; if (!T || !T.pede) return; const ks = T.js.map((_, k) => k).filter(k => tcTime(T, k) === 1 && T.js[k].mao.length + 1), f = Math.max(...ks.map(k => tcForcaMao(T, k))), lim = 30 + T.pede.v * 3;
+  tcResponde(f > lim + 40 && T.pede.v < 12 && Math.random() < .5 ? 'sobe' : f > lim || Math.random() < .2 ? 'aceita' : 'corre', 1); }
+function tcSegue() { const T = E.tc; if (!T || T.fim || T.fase !== 'jogar' || T.pede || T.vez === 0) return; const sess = E.tcSess, k = T.vez;
+  setTimeout(() => { if (E.tcSess !== sess || T.vez !== k || T.fase !== 'jogar' || T.pede || !$('tcMao')) return; const j = T.js[k];
+    if (T.valor < 12 && T.ult !== tcTime(T, k) && tcForcaMao(T, k) > 70 + T.valor * 4 && Math.random() < .35) return tcPedir(k);
+    const f = c => tcForca(T, c), mx = T.mesa.length ? Math.max(...T.mesa.map(x => f(x.c))) : -1, nossa = T.mesa.length && T.mesa.some(x => f(x.c) === mx && tcTime(T, x.k) === tcTime(T, k));
+    const ord = j.mao.map((c, i) => [f(c), i]).sort((a, b) => a[0] - b[0]), ganha = ord.find(([v]) => v > mx);
+    const i = nossa || !ganha ? ord[0][1] : ganha[1]; tcJoga(k, i); }, 800 + Math.random() * 400); }
+
+// ---------- Buraco: 2 baralhos, o 2 é coringa, sequências do mesmo naipe, canastra com 7 ----------
+const BU_PT = c => c.r === 1 ? 15 : c.r === 2 ? 10 : c.r >= 8 ? 10 : 5;
+function buSeq(cs) { if (cs.length < 3) return null; const dois = cs.filter(c => c.r === 2);
+  for (const w of [null, ...dois]) { const nat = cs.filter(c => c !== w), s = nat[0] && nat[0].s; if (!nat.length || nat.some(c => c.s !== s)) continue;
+    for (const alto of [0, 1]) { const rs = nat.map(c => c.r === 1 && alto ? 14 : c.r).sort((a, b) => a - b); if (new Set(rs).size !== rs.length) continue;
+      const span = rs[rs.length - 1] - rs[0] + 1, gaps = span - rs.length; if (gaps > (w ? 1 : 0)) continue; if (w && !gaps && rs[0] <= 1 && rs[rs.length - 1] >= 14) continue;
+      const ord = nat.slice().sort((a, b) => (a.r === 1 && alto ? 14 : a.r) - (b.r === 1 && alto ? 14 : b.r)); if (w) { const gi = ord.findIndex((c, i) => i && (c.r === 1 && alto ? 14 : c.r) - (ord[i - 1].r === 1 && alto ? 14 : ord[i - 1].r) > 1); if (gi > 0) ord.splice(gi, 0, w); else if ((ord[ord.length - 1].r === 1 && alto ? 14 : ord[ord.length - 1].r) < 14) ord.push(w); else ord.unshift(w); }
+      return { ord, suja: !!w }; } } return null; }
+const buCan = j => j.length >= 7, buLimpa = j => buCan(j) && !(buSeq(j) || {}).suja;
+function jogoBuraco() { bcMenu('bu', 'Buraco', BC_ARTE([{ r: 2, s: 3 }, { r: 5, s: 1 }, { r: 6, s: 1 }, { r: 7, s: 1 }]), '<p class="bc-sub">Você contra o sistema · 2 baralhos · o 2 é coringa</p>', 'buComecar', 'bu'); }
+async function buComecar() { const m = bcBaralho(2); E.bu = { js: [{ n: 'Você', t: 'eu', mao: [], jogos: [], morto: 0 }, { n: 'Sistema', t: 'ia', mao: [], jogos: [], morto: 0 }], monte: m, lixo: [], mortos: [m.splice(0, 11), m.splice(0, 11)], vez: 0, fase: 'dist', sel: [], msg: '' };
+  buDesenhar(); const B = E.bu, sess = E.buSess = (E.buSess || 0) + 1; for (let r = 0; r < 11; r++) for (const k of [0, 1]) { if (E.buSess !== sess) return; const c = B.monte.pop(); B.js[k].mao.push(c); if (!k || r < 3) { bcVoa($('buMonte'), k ? $('buIA') : $('buMao'), k ? null : c, { ms: 240 }); await ctPausa(55); } }
+  B.lixo.push(B.monte.pop()); buOrg(B.js[0]); B.fase = 'comprar'; bcSom('compra'); buAtualiza(); }
+const buOrg = j => { j.mao.sort((a, b) => (a.r === 2) - (b.r === 2) || a.s - b.s || a.r - b.r); };
+function buDesenhar() { abrirVeu(`${jgTopo('Buraco', '', 'buSair')}<div class="bcx bu"><div class="bc-placar" id="buPl"></div>
+  <div class="bu-ia" id="buIA"></div><div class="bu-jogos ia" id="buJIA"></div>
+  <div class="bc-mesa bu-mesa"><button class="bc-monte" id="buMonte" data-a="buCompra" data-v="m"></button><span class="bu-mortos" id="buMortos"></span><button class="bc-lixo bu-lixo" id="buLixo" data-a="buCompra" data-v="l"></button></div>
+  <div class="bu-jogos eu" id="buJEu"></div><p class="jg-msg" id="buMsg"></p><div id="buMao"></div><div class="tr-op" id="buOp"></div></div>`, 'medio jgx'); buAtualiza(); }
+const buPontos = j => j.jogos.reduce((a, g) => a + g.reduce((s, c) => s + BU_PT(c), 0) + (buCan(g) ? (buLimpa(g) ? 200 : 100) : 0), 0);
+function buAtualiza() { const B = E.bu; if (!B || !$('buMao')) return; const eu = B.js[0], ia = B.js[1], minha = B.vez === 0 && !B.fim;
+  $('buPl').innerHTML = `<b>Você ${buPontos(eu)}</b><small>na mesa</small><b>${buPontos(ia)} Sistema</b>`;
+  $('buIA').innerHTML = `<div class="bc-j ${B.vez === 1 && !B.fim ? 'vez' : ''}"><i>S</i><span><b>Sistema</b>${bcCostas(ia.mao.length, 'mini')}</span></div>`;
+  const jg = (j, k) => j.jogos.map((g, gi) => `<button class="bu-g ${buCan(g) ? (buLimpa(g) ? 'limpa' : 'suja') : ''}" ${k ? '' : `data-a="buJogo" data-v="${gi}"`}>${g.map(c => bcCarta(c)).join('')}${buCan(g) ? `<em>${buLimpa(g) ? 'Limpa' : 'Suja'}</em>` : ''}</button>`).join('') || `<small class="bu-vz">${k ? 'Sem jogos na mesa' : 'Seus jogos aparecem aqui'}</small>`;
+  $('buJIA').innerHTML = jg(ia, 1); $('buJEu').innerHTML = jg(eu, 0);
+  $('buMonte').innerHTML = bcCostas(B.monte.length); $('buMonte').disabled = !(minha && B.fase === 'comprar'); $('buMonte').classList.toggle('chama', minha && B.fase === 'comprar');
+  $('buMortos').innerHTML = B.mortos.map(() => `<i></i>`).join('') + `<small>${B.mortos.length ? 'mortos' : ''}</small>`;
+  const t = B.lixo[B.lixo.length - 1]; $('buLixo').innerHTML = t ? `${bcCarta(t)}${B.lixo.length > 1 ? `<b>${B.lixo.length}</b>` : ''}` : '<span class="bc vazio"></span>'; $('buLixo').disabled = !(minha && B.fase === 'comprar' && t);
+  $('buMao').innerHTML = bcMao(eu.mao, 'buCarta', B.sel, minha && B.fase === 'jogar');
+  const sel = B.sel.map(i => eu.mao[i]), ok = sel.length >= 3 && buSeq(sel);
+  $('buMsg').innerHTML = B.fim ? B.msg : B.msg ? esc(B.msg) : minha ? (B.fase === 'comprar' ? 'Compre do monte ou pegue o lixo todo' : B.sel.length ? (ok ? 'Pode baixar esse jogo' : 'Toque num jogo seu para encaixar, ou descarte uma') : 'Baixe jogos ou descarte uma carta') : `<span class="tr-pensa">Sistema está jogando<i></i><i></i><i></i></span>`;
+  $('buOp').innerHTML = B.fim ? `<button class="tr-b ok" data-a="buComecar">Nova partida</button>` : minha && B.fase === 'jogar' ? `<button class="tr-b" data-a="buBaixar" ${ok ? '' : 'disabled'}>Baixar jogo</button><button class="tr-b ok" data-a="buDescartar" ${B.sel.length === 1 ? '' : 'disabled'}>Descartar</button>` : ''; }
+function buPodeEsvaziar(j, B) { return (!j.morto && B.mortos.length) || j.jogos.some(buCan); }
+function buEsvaziou(k, porDescarte) { const B = E.bu, j = B.js[k]; if (j.mao.length) return false;
+  if (!j.morto && B.mortos.length) { j.mao = B.mortos.shift(); j.morto = 1; if (!k) buOrg(j); B.msg = `${k ? 'Sistema pegou' : 'Você pegou'} o morto`; bcSom('embaralha'); return porDescarte ? false : 'morto'; }
+  buFim(k); return true; }
+function buFim(k) { const B = E.bu; B.fim = 1; const tot = B.js.map((j, i) => buPontos(j) - j.mao.reduce((a, c) => a + BU_PT(c), 0) + (i === k ? 100 : 0) - (!j.morto && B.mortos.length ? 100 : 0));
+  B.msg = `<b>${k == null ? 'Acabou o monte' : k ? 'O sistema bateu' : 'Você bateu!'}</b> · Você ${tot[0]} × ${tot[1]} Sistema`; buAtualiza();
+  const r = Object.assign({ v: 0, d: 0 }, jgRec().buraco); if (tot[0] > tot[1]) { r.v++; jgVitoria(); jgGanha(18); } else { r.d++; jgDerrota(); } jgSalvar('buraco', r); }
+async function buCompra(v) { const B = E.bu; if (!B || B.vez !== 0 || B.fase !== 'comprar') return; await buPega(0, v === 'l'); }
+async function buPega(k, lixo) { const B = E.bu, j = B.js[k]; if (!lixo && !B.monte.length) { if (B.mortos.length) B.monte = B.mortos.shift(); else return buFim(null); }
+  B.fase = 'anim'; if (lixo) { const cs = B.lixo.splice(0); await bcVoa($('buLixo'), k ? $('buIA') : $('buMao'), cs[cs.length - 1]); j.mao.push(...cs); B.msg = `${k ? 'Sistema pegou' : 'Você pegou'} o lixo (${cs.length})`; }
+  else { const c = B.monte.pop(); await bcVoa($('buMonte'), k ? $('buIA') : $('buMao'), k ? null : c); j.mao.push(c); B.msg = ''; }
+  bcSom('compra'); if (!k) buOrg(j); B.sel = []; B.fase = 'jogar'; buAtualiza(); }
+function buBaixa(k, idx, gi) { const B = E.bu, j = B.js[k], cs = idx.map(i => j.mao[i]), novo = gi == null ? cs : j.jogos[gi].concat(cs), s = buSeq(novo); if (!s) return false;
+  if (j.mao.length - idx.length < 2 && !buPodeEsvaziar(j, B) && !(s.ord.length >= 7)) return 'canastra'; // precisa sobrar carta para descartar sem ficar de mão vazia
+  j.mao = j.mao.filter((_, i) => !idx.includes(i)); if (gi == null) j.jogos.push(s.ord); else j.jogos[gi] = s.ord; bcSom('carta'); if (buCan(s.ord) && s.ord.length === 7) { jgSom('caixa'); B.msg = `Canastra ${buLimpa(s.ord) ? 'limpa' : 'suja'}!`; } return true; }
+async function buDescarta(k, i) { const B = E.bu, j = B.js[k]; if (j.mao.length === 1 && !buPodeEsvaziar(j, B)) { if (!k) toast('Para bater precisa ter uma canastra.', true); return false; }
+  const c = j.mao.splice(i, 1)[0], el = k ? $('buIA') : document.querySelectorAll('#buMao .bc-mb')[i]; B.sel = []; B.fase = 'anim'; if (!k && el) el.style.visibility = 'hidden'; await bcVoa(el, $('buLixo'), c); B.lixo.push(c); bcSom('carta');
+  if (buEsvaziou(k, true) === true) return true; B.vez = 1 - k; B.fase = 'comprar'; buAtualiza(); buSegue(); return true; }
+function buIAPlano(j) { const out = []; let mao = j.mao.slice();
+  for (let s = 0; s < 4; s++) { const nat = mao.filter(c => c.s === s && c.r !== 2).sort((a, b) => a.r - b.r); let run = [];
+    const fecha = () => { if (run.length >= 3) { out.push(run); mao = mao.filter(c => !run.includes(c)); } run = []; };
+    nat.forEach(c => { if (run.length && c.r === run[run.length - 1].r) return; if (run.length && c.r !== run[run.length - 1].r + 1) fecha(); run.push(c); }); fecha(); }
+  return out; }
+function buSegue() { const B = E.bu; if (!B || B.fim || B.vez !== 1) return; const sess = E.buSess; setTimeout(async () => { if (E.buSess !== sess || !$('buMao')) return; const j = B.js[1], t = B.lixo[B.lixo.length - 1];
+    const encaixa = t && (j.jogos.some(g => buSeq(g.concat([t]))) || j.mao.filter(c => c.s === t.s && Math.abs(c.r - t.r) <= 1 && c.r !== t.r).length >= 2);
+    await buPega(1, encaixa && B.lixo.length <= 8); if (B.fim) return; await ctPausa(400);
+    for (const g of buIAPlano(j)) { if (E.buSess !== sess) return; const idx = g.map(c => j.mao.indexOf(c)); if (buBaixa(1, idx) === true) { buAtualiza(); await ctPausa(420); if (buEsvaziou(1) === true) return; } }
+    let mexeu = true; while (mexeu) { mexeu = false; for (let i = 0; i < j.mao.length; i++) { const c = j.mao[i]; if (c.r === 2) continue; const gi = j.jogos.findIndex(g => buSeq(g.concat([c]))); if (gi >= 0 && buBaixa(1, [i], gi) === true) { mexeu = true; buAtualiza(); await ctPausa(300); if (buEsvaziou(1) === true) return; break; } } }
+    const w = j.mao.findIndex(c => c.r === 2); if (w >= 0 && j.mao.length > 2) { const gi = j.jogos.findIndex(g => g.length >= 5 && !buSeq(g).suja && buSeq(g.concat([j.mao[w]]))); if (gi >= 0 && buBaixa(1, [w], gi) === true) { buAtualiza(); await ctPausa(300); } }
+    if (!j.mao.length) { if (buEsvaziou(1) === true) return; }
+    const nota = c => (c.r === 2 ? 50 : 0) + j.mao.filter(d => d !== c && d.s === c.s && Math.abs(d.r - c.r) <= 2).length * 3 + (j.jogos.some(g => buSeq(g.concat([c]))) ? 20 : 0) - BU_PT(c) * .1;
+    const ord = j.mao.map((c, i) => [nota(c), i]).sort((a, b) => a[0] - b[0]); for (const [, i] of ord) { if (await buDescarta(1, i)) return; } buFim(null); }, 700); }
+
+Object.assign(ACOES, {
+  jogo21: () => jogo21(), vuPedir: () => vuPedir(), vuParar: () => { if (E.vu && E.vu.fase === 'eu') vuMesa(); }, vuProx: () => vuRodada(), vuSair: () => { E.vuSess = (E.vuSess || 0) + 1; E.vu = null; fecharVeu(); },
+  jogoPife: () => jogoPife(), pfN: ({ v }) => { E.pfEsc.n = +v; jogoPife(); }, pfComecar: () => pfComecar(), pfCompra: ({ v }) => pfCompra(v),
+  pfCarta: ({ i }) => { const P = E.pf; if (!P || P.vez !== 0 || P.fase !== 'descartar') return; P.sel = P.sel === +i ? -1 : +i; vibrar(5); pfAtualiza(); },
+  pfDescartar: () => { const P = E.pf; if (!P || P.sel < 0 || P.vez !== 0 || P.fase !== 'descartar') return; pfDescarta(0, P.sel); },
+  pfBater: () => { const P = E.pf, b = P && pfBate(P.js[0].mao); if (!b) return; P.lixo.push(P.js[0].mao.splice(b.i, 1)[0]); pfFim(0, b.j); },
+  pfOrg: () => { const P = E.pf; P.js[0].mao = pfOrdena(P.js[0].mao); P.sel = -1; pfAtualiza(); },
+  pfSair: () => { const P = E.pf; if (P && !P.fim && !confirm('Sair da partida? Ela será encerrada.')) return; E.pfSess = (E.pfSess || 0) + 1; E.pf = null; jogoPife(); },
+  jogoTruco: () => jogoTruco(), tcN: ({ v }) => { E.tcEsc.n = +v; jogoTruco(); }, tcComecar: () => tcComecar(),
+  tcCarta: ({ i }) => { const T = E.tc; if (T && T.vez === 0) tcJoga(0, +i); }, tcTruco: () => { const T = E.tc; if (T && T.vez === 0 && T.fase === 'jogar' && !T.pede) tcPedir(0); }, tcResp: ({ v }) => tcResponde(v, 0),
+  tcSair: () => { const T = E.tc; if (T && !T.fim && !confirm('Sair da partida? Ela será encerrada.')) return; E.tcSess = (E.tcSess || 0) + 1; E.tc = null; jogoTruco(); },
+  jogoBuraco: () => jogoBuraco(), buComecar: () => buComecar(), buCompra: ({ v }) => buCompra(v),
+  buCarta: ({ i }) => { const B = E.bu; if (!B || B.vez !== 0 || B.fase !== 'jogar') return; i = +i; B.sel = B.sel.includes(i) ? B.sel.filter(x => x !== i) : B.sel.concat(i); vibrar(5); buAtualiza(); },
+  buBaixar: () => { const B = E.bu; if (!B || B.fase !== 'jogar') return; const r = buBaixa(0, B.sel); if (r === 'canastra') return toast('Para bater precisa ter uma canastra.', true); if (!r) return toast('Isso não forma uma sequência.', true); B.sel = []; if (buEsvaziou(0) === true) return; buAtualiza(); },
+  buJogo: ({ v }) => { const B = E.bu; if (!B || B.vez !== 0 || B.fase !== 'jogar' || !B.sel.length) return; const r = buBaixa(0, B.sel, +v); if (r === 'canastra') return toast('Para bater precisa ter uma canastra.', true); if (!r) return toast('Essas cartas não encaixam nesse jogo.', true); B.sel = []; if (buEsvaziou(0) === true) return; buAtualiza(); },
+  buDescartar: () => { const B = E.bu; if (!B || B.sel.length !== 1 || B.fase !== 'jogar') return; buDescarta(0, B.sel[0]); },
+  buSair: () => { const B = E.bu; if (B && !B.fim && !confirm('Sair da partida? Ela será encerrada.')) return; E.buSess = (E.buSess || 0) + 1; E.bu = null; jogoBuraco(); },
+});
 
 // ---------- Forca ----------
 const FC_TEMAS = {
@@ -19677,6 +19942,20 @@ const JG_MAN = {
     { t: 'Como jogar', l: ['Escolha uma letra por vez.', 'Acertou, ela aparece na palavra.', 'Errou, uma parte do boneco é desenhada.'] }] },
   cc: { n: 'Caça-palavras', tag: 'Um novo por dia', obj: 'Achar todas as palavras escondidas.', a: 'jogoCaca', s: [
     { t: 'Como jogar', l: ['Arraste o dedo da primeira até a última letra da palavra.', 'As palavras podem estar na horizontal, vertical ou diagonal.'] }] },
+  tc: { n: 'Truco', tag: 'Baralho · 2 ou 4 pessoas', obj: 'Fazer 12 pontos primeiro.', a: 'jogoTruco', s: [
+    { t: 'Cartas', l: ['Baralho sem 8, 9 e 10. Da mais fraca para a mais forte: 4, 5, 6, 7, Q, J, K, A, 2, 3.', 'A carta virada é a vira; a seguinte na ordem vira manilha e ganha de todas. Entre manilhas: ouros, espadas, copas e paus (o zap).'] },
+    { t: 'Rodada', l: ['Cada um recebe 3 cartas. Quem ganhar 2 das 3 vazas leva a mão.', 'Empatou uma vaza (cangou)? Quem ganhar a próxima leva.'] },
+    { t: 'Truco!', l: ['Na sua vez peça Truco para a mão valer 3. O outro lado aceita, corre (você leva o que valia) ou pede Seis.', 'Depois vem Nove e Doze.'] }] },
+  bu: { n: 'Buraco', tag: 'Baralho · contra o sistema', obj: 'Fazer mais pontos baixando sequências e canastras.', a: 'jogoBuraco', s: [
+    { t: 'Na sua vez', l: ['Compre uma carta do monte ou pegue o lixo todo.', 'Baixe sequências do mesmo naipe (3 ou mais). O 2 é coringa: um por jogo.', 'Encaixe cartas nos seus jogos e termine descartando uma.'] },
+    { t: 'Canastra e morto', l: ['Jogo com 7 cartas é canastra: limpa (sem coringa) vale 200, suja vale 100.', 'Acabou a mão? Pegue o morto e continue. Para bater precisa ter uma canastra.'] },
+    { t: 'Pontos', l: ['Ás 15, de 8 ao K 10, de 3 ao 7 5, o 2 vale 10.', 'Cartas que sobram na mão descontam. Bater vale +100.'] }] },
+  pf: { n: 'Pife', tag: 'Baralho · 2 a 4 pessoas', obj: 'Ser o primeiro a formar 3 jogos com as 9 cartas.', a: 'jogoPife', s: [
+    { t: 'Jogos', l: ['Trinca: 3 cartas do mesmo número com naipes diferentes.', 'Sequência: 3 cartas seguidas do mesmo naipe (o Ás pode ser antes do 2 ou depois do K).'] },
+    { t: 'Na sua vez', l: ['Compre do monte ou pegue a carta de cima do descarte.', 'Descarte uma. Quando as 9 cartas formarem 3 jogos, toque em Bater!'] }] },
+  vu: { n: '21', tag: 'Baralho · contra a mesa', obj: 'Chegar mais perto de 21 que a mesa, sem passar.', a: 'jogo21', s: [
+    { t: 'Valores', l: ['Números valem o número. J, Q e K valem 10. O Ás vale 11 ou 1.'] },
+    { t: 'Rodada', l: ['Peça cartas ou pare. Passou de 21, perde.', 'A mesa compra até ter 17 ou mais. Vence quem ganhar 5 rodadas.'] }] },
   pc: { n: 'Paciência', tag: 'Cartas · sozinho', obj: 'Montar as quatro pilhas do Ás ao Rei, uma por naipe.', a: 'jogoPaciencia', s: [
     { t: 'Como jogar', l: ['Nas colunas, coloque cartas em ordem decrescente, alternando vermelho e preto.', 'Só o Rei vai para uma coluna vazia.', 'Travou? Vire cartas do monte.'] }] },
   jv: { n: 'Jogo da velha', tag: 'Rápido', obj: 'Fazer três em linha.', a: 'jogoVelha', s: [{ t: 'Opções', l: ['Opções: modo Sumindo (cada um só fica com 3 marcas; a quarta apaga a mais antiga, que fica apagadinha antes de sumir) e partida em melhor de 3 ou 5.'] }, 
