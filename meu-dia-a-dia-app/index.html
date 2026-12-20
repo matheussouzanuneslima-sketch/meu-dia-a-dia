@@ -5776,6 +5776,7 @@
   .jg-moe { position: fixed; left: 50%; top: 16%; z-index: 9500; display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 12px; border-radius: 99px; background: linear-gradient(135deg, #fff7d1, #fde68a); color: #713f12; box-shadow: 0 18px 40px -12px rgba(245,158,11,.75), inset 0 -3px 0 rgba(180,83,9,.18); translate: -50% 0; animation: jgMoe .6s cubic-bezier(.2,1.6,.4,1) both; pointer-events: none; }
   .jg-moe .moeda { font-size: 26px; animation: jgMoeGira 1s .2s ease both; } .jg-moe b { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; } .jg-moe small { font-size: 13px; font-weight: 800; opacity: .75; }
   .jg-moe.sai { animation: jgMoeSai .5s ease both; } @keyframes jgMoe { from { transform: translateY(-30px) scale(.4); opacity: 0; } } @keyframes jgMoeSai { to { transform: translateY(-24px) scale(.8); opacity: 0; } } @keyframes jgMoeGira { from { transform: rotateY(0); } to { transform: rotateY(720deg); } }
+  .tr-fimc.ja, .tr-fimc.ja * { animation: none !important; }
   .ul-msgl { position: relative; display: flex; align-items: center; justify-content: center; min-height: 34px; } .ul-msgl .ul-msg { padding: 0 44px; }
   .ul-re-bt { position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(148,163,184,.25); background: rgba(255,255,255,.06); color: #e2e8f0; display: grid; place-items: center; cursor: pointer; } .ul-re-bt svg.i { width: 19px; height: 19px; }
   .ul-re-pk { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; display: flex; gap: 4px; padding: 6px; border-radius: 99px; background: rgba(15,23,42,.92); border: 1px solid rgba(148,163,184,.25); box-shadow: 0 14px 30px -10px rgba(0,0,0,.7); animation: ctPop .3s cubic-bezier(.2,1.6,.4,1) both; transform-origin: right bottom; } .ul-re-pk[hidden] { display: none; }
@@ -6248,7 +6249,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '244', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '245', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -19380,10 +19381,10 @@ async function ulIA(L) { const p = L.js[L.vez], P = (ulPers(p) || {}).k || 'espe
     if (P === 'louca') o.s = Math.random() * 10; });
   ops.sort((a, b) => b.s - a.s); const [c, i] = ops[0]; await ulJogar(i, ctPedeCor(c) ? ulCorIA(p) : null); }
 function ulFim(L, k) { L.fim = L.modo === 'on' ? { g: k } : 1; L.ven = k; if (k >= 0 && k === ulEu(L) && L.modo !== 'cel' && L.js.length >= 8) jgMarca('ul8'); if (k >= 0 && k === ulEu(L) && L.modo !== 'cel') jgGanha((10 + 3 * (L.js.length - 1) + (L.guerra ? 5 : 0)) * (L.modo === 'on' ? 1.5 : 1), 1600); if (L.modo === 'ia' && k >= 0) { if (k === 0) { const b = ulBotQualquer(L, -1); if (b >= 0) ulReBot(b, 'palmas', .8, 1200); } else ulReBot(k, 'ri', .7, 900); } E.ulEscCor = null; if (L.modo === 'ia') { const r = Object.assign({ v: 0, d: 0 }, jgRec().ultima); if (k === 0) r.v++; else r.d++; jgSalvar('ultima', r); } }
-function ulPlacar(L) { if ($('ulFimC')) return; const eu = (L.modo === 'ia' || L.modo === 'on') && L.ven === ulEu(L), d = document.createElement('div'); d.id = 'ulFimC'; d.className = 'tr-fimc';
+function ulPlacar(L) { if ($('ulFimC')) return; const eu = (L.modo === 'ia' || L.modo === 'on') && L.ven === ulEu(L), d = document.createElement('div'), chave = ulAssin(L) + ':' + L.ven + ':' + L.pilha.length, ja = E.ulPlacarK === chave; E.ulPlacarK = chave; d.id = 'ulFimC'; d.className = 'tr-fimc' + (ja ? ' ja' : '');
   const o = L.js.map((j, n) => [j, n]).sort((a, b) => a[0].mao.length - b[0].mao.length);
   d.innerHTML = `<b>${L.ven < 0 ? 'Partida encerrada' : L.modo !== 'cel' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>${L.fim && L.fim.desistiu != null ? `${esc(L.js[L.fim.desistiu].n)} saiu da partida` : 'Acabou as cartas primeiro'}</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.mao.length} ${j.mao.length === 1 ? 'carta' : 'cartas'}</span></li>`).join('')}</ol>`;
-  $('ulMesa').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } else ctSom('mais'); }
+  $('ulMesa').appendChild(d); if (ja) return; if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } else ctSom('mais'); }
 
 // ========== Rota das Cores ==========
 const RO_LS = 'mdd_rota', RO_LADO = ['y', 'r', 'g', 'b'], RO_M = 27; // peão entra no centro depois de três lados
