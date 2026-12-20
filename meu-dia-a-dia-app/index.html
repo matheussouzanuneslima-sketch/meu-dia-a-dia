@@ -4061,6 +4061,11 @@
   .xz-pz { font-style: normal; line-height: 1; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', 'Apple Symbols', serif; font-size: min(9vw, 46px); position: relative; z-index: 1; transition: transform .15s; }
   .xz-pz.w { color: #fbf7ee; -webkit-text-stroke: 1.2px #3b2a1a; text-shadow: 0 3px 4px rgba(0,0,0,.35); } .xz-pz.b { color: #1c1917; -webkit-text-stroke: .6px #57534e; text-shadow: 0 3px 4px rgba(0,0,0,.35); }
   .xz-c.sel .xz-pz { transform: scale(1.08); }
+  .xz-tab.x3d { position: relative; aspect-ratio: 1 / 1.1; margin-left: -8px; margin-right: -8px; border-radius: 22px; overflow: hidden; background: linear-gradient(#9cc8ea, #f2dcc0); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); } .xz-tab.x3d > .xz-c { visibility: hidden; }
+  .x3d-cv { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; z-index: 1; } .xz-tab.x3d-carrega::after { content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; animation: girar .8s linear infinite; z-index: 2; }
+  .x3d-seta { position: absolute; top: 50%; translate: 0 -50%; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(15,23,42,.45); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; } .x3d-seta.e { left: 10px; } .x3d-seta.d { right: 10px; } .x3d-seta svg { width: 20px; height: 20px; }
+  .x3d-nome { display: grid; justify-items: center; gap: 2px; margin-top: 12px; } .x3d-nome b { font: 700 26px/1.1 Fraunces, Georgia, serif; color: #f8fafc; } .x3d-nome small { color: #94a3b8; font-weight: 800; }
+  .x3d-vit { position: relative; aspect-ratio: 4 / 5; margin: 6px -8px 0; border-radius: 22px; overflow: hidden; background: linear-gradient(#9cc8ea, #f2dcc0); }
   .xz-promo, .xz-fim { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(2,6,23,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 5; }
   .xz-promo > div { display: flex; gap: 6px; background: #0f172a; padding: 10px; border-radius: 16px; border: 1px solid rgba(212,175,55,.5); } .xz-promo button { width: 58px; height: 58px; border-radius: 12px; border: 0; background: #ecdcc0; }
   .xz-fim > div { display: grid; gap: 8px; justify-items: center; background: #0f172a; border: 1px solid rgba(212,175,55,.5); border-radius: 20px; padding: 20px 24px; text-align: center; max-width: 80%; } .xz-fim b { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 20px; } .xz-fim small { color: #94a3b8; }
@@ -6343,7 +6348,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '253', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '254', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12417,6 +12422,11 @@ const ACOES = {
   cbIniciar: () => E.cobra && E.cobra.comecar(), cbContinuar: () => E.cobra && E.cobra.pausar(),
   xzNivel: ({ v }) => { E.xzEsc.nivel = v; $('veu').querySelectorAll('[data-a="xzNivel"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
   xzDica: () => xzDicaLance(), xzRel: ({ v }) => { E.xzEsc.relM = +v; const s = ls.get(XZ_LS) || {}; $('veu').querySelectorAll('[data-a="xzRel"]').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); },
+  xzVis: ({ v }) => { E.xzEsc.v3d = v === '3d'; $('veu').querySelectorAll('[data-a="xzVis"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); const vp = $('veu').querySelector('.xz-verp'); if (vp) vp.hidden = v !== '3d'; if (v === '3d') carregarX3D().catch(() => {}); },
+  xzVitrine: () => { abrirVeu(`${jgTopo('Peças do Jardim', '', 'xzNovo')}<div class="x3d-vit" id="x3dVit"><button class="x3d-seta e" data-a="xzPassa" data-v="-1" aria-label="Anterior">${ic('chevl')}</button><button class="x3d-seta d" data-a="xzPassa" data-v="1" aria-label="Próxima">${ic('chev')}</button></div><div class="x3d-nome" id="x3dNome"></div>`, 'medio jgx');
+    const NOMES = { K: ['Rei', 'Carvalho coroado'], Q: ['Rainha', 'Rosa real'], B: ['Bispo', 'Tulipa'], N: ['Cavalo', 'Raposa', 'Lobo da noite'], R: ['Torre', 'Toco com porta'], P: ['Peão', 'Cogumelo'] };
+    carregarX3D().then(() => { const el = $('x3dVit'); if (el) Xadrez3D.vitrine(el, c => { const n = NOMES[c[1]], x = $('x3dNome'); if (x) x.innerHTML = `<b>${n[0]}</b><small>${c[1] === 'N' && c[0] === 'b' ? n[2] : n[1]} · ${c[0] === 'w' ? 'claras' : 'escuras'}</small>`; }); }).catch(() => toast('Não deu para abrir o 3D', true)); },
+  xzPassa: ({ v }) => { if (window.Xadrez3D) Xadrez3D.passa(+v); vibrar(5); },
   xzCor: ({ v }) => { E.xzEsc.eu = v; $('veu').querySelectorAll('[data-a="xzCor"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
   xzComecar: () => xzComecar(), xzCasa: ({ i }) => xzCasa(+i), xzNovo: () => novoXadrezEscolha(),
   xzPromo: ({ v }) => { const X = E.xz, m = X.promo && X.promo.find(p => p.promo === v); X.promo = null; if (!m) return desenharXadrez(); xzRegistrar(m); desenharXadrez(); if (!X.fim) setTimeout(xzVezIA, X.tAnim + 250); },
@@ -20460,18 +20470,19 @@ Object.assign(ACOES, {
 // ---------- Xadrez ----------
 function jogoXadrez() { E.capaVista = null; const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; if (s.rel) s.rel.t0 = Date.now(); return desenharXadrez(); } novoXadrezEscolha(); }
 function novoXadrezEscolha() {
-  const s = ls.get(XZ_LS) || {};
+  const s = ls.get(XZ_LS) || {}, v3d = E.xzEsc && E.xzEsc.v3d != null ? E.xzEsc.v3d : !!s.v3d;
   const md = (E.xzEsc || {}).modo || 'cel';
   abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo"><div class="xz-rei ${capaAnim('xz')}">♚</div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${[['cel', 'Contra o sistema'], ['2p', 'A dois'], ['on', 'Online']].map(([k, n]) => `<button class="${md === k ? 'on' : ''}" data-a="xzModo" data-v="${k}"><b>${n}</b></button>`).join('')}</div>
     <div class="xz-soia" ${md === 'cel' ? '' : 'hidden'}><small>Nível</small><div class="xz-op">${[['facil', 'Fácil', 'Para aprender'], ['medio', 'Médio', 'Desafio honesto'], ['dificil', 'Difícil', 'Pensa 3 lances']].map(([k, n, d]) => `<button class="${(s.nivel || 'medio') === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    <small>Visual</small><div class="xz-op">${[['2d', 'Clássico'], ['3d', 'Jardim 3D']].map(([k, n]) => `<button class="${(v3d ? '3d' : '2d') === k ? 'on' : ''}" data-a="xzVis" data-v="${k}"><b>${n}</b></button>`).join('')}</div><button class="mn-link xz-verp" data-a="xzVitrine" ${v3d ? '' : 'hidden'}>${ic('eye')} Ver as peças do Jardim</button>
     <small>Relógio</small><div class="xz-op">${[[0, 'Sem relógio'], [5, '5 min'], [10, '10 min']].map(([k, n]) => `<button class="${(s.relM || 0) === k ? 'on' : ''}" data-a="xzRel" data-v="${k}"><b>${n}</b></button>`).join('')}</div>
     <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O sistema começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
     </div><button class="xz-jogar" data-a="xzComecar">${md === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="xz">${ic('book')} Como jogar</button></div>`, 'medio jgx');
-  E.xzEsc = { nivel: s.nivel || 'medio', eu: s.eu || 'w', modo: md, relM: s.relM || 0 };
+  E.xzEsc = { nivel: s.nivel || 'medio', eu: s.eu || 'w', modo: md, relM: s.relM || 0, v3d };
 }
 function xzDicaLance() { const X = E.xz; if (!X || X.fim || X.st.vez !== X.eu || (X.dicas || 0) >= 3) return; const m = xMelhor(X.st, 'medio'); if (!m) return; X.dicas = (X.dicas || 0) + 1; X.dica = { de: m.de, para: m.para }; X.sel = -1; jgSom('caixa', .6); vibrar(8); salvarXz(); desenharXadrez(); }
-function xzComecar() { const { nivel, eu, modo, relM } = E.xzEsc; if (modo && modo !== 'cel') return tbAbrir('xz', modo); E.xz = { st: xNovo(), hist: [], lances: [], nivel, eu, sel: -1, ult: null, fim: '', caps: { w: [], b: [] }, relM: relM || 0, rel: relM ? { w: relM * 60e3, b: relM * 60e3, t0: Date.now() } : null, dicas: 0 }; salvarXz(); desenharXadrez(); if (eu === 'b') setTimeout(xzVezIA, 500); }
+function xzComecar() { const { nivel, eu, modo, relM, v3d } = E.xzEsc; if (modo && modo !== 'cel') return tbAbrir('xz', modo); E.xz = { st: xNovo(), hist: [], lances: [], nivel, eu, sel: -1, ult: null, fim: '', caps: { w: [], b: [] }, relM: relM || 0, rel: relM ? { w: relM * 60e3, b: relM * 60e3, t0: Date.now() } : null, dicas: 0, v3d: !!v3d }; if (v3d && window.Xadrez3D) Xadrez3D.limpa(); salvarXz(); desenharXadrez(); if (eu === 'b') setTimeout(xzVezIA, 500); }
 const salvarXz = () => ls.set(XZ_LS, E.xz);
 function desenharXadrez() {
   const X = E.xz, st = X.st, minhaVez = st.vez === X.eu && !X.fim, legais = minhaVez ? xLegais(st) : [], alvos = X.sel >= 0 ? legais.filter(m => m.de === X.sel) : [];
@@ -20492,9 +20503,19 @@ function desenharXadrez() {
     <div class="xz-acs"><button data-a="xzDica" ${minhaVez && (X.dicas || 0) < 3 ? '' : 'disabled'}>${ic('wand')} Dica${X.dicas ? ` ${3 - X.dicas}` : ''}</button><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
     ${X.lances.length ? `<ol class="xz-lances" id="xzLances">${lances}</ol>` : ''}</div>`, 'medio jgx');
   const l = $('xzLances'); if (l) l.scrollLeft = l.scrollWidth; xzRelogio();
+  if (X.v3d) { const A = X.anim; X.anim = null; xz3D(X, st, alvos, xeque, A); if (X.fim && (X.fim === 'brancas' || X.fim === 'pretas') && !X.porTempo) { const k = xReiEm(st.b, X.fim === 'brancas' ? 'b' : 'w'); setTimeout(() => { if (window.Xadrez3D && E.xz === X) { Xadrez3D.tomba(k); if (X.tombou !== X.lances.length) { X.tombou = X.lances.length; jgSom('captura'); vibrar([30, 50, 80]); } } }, (X.tAnim || 0) + 450); } return; }
   if (X.fim && (X.fim === 'brancas' || X.fim === 'pretas') && !X.porTempo) { const perdeu = X.fim === 'brancas' ? 'b' : 'w', k = xReiEm(st.b, perdeu), el = document.querySelector(`.xz-c[data-i="${k}"] .xz-pz`); if (el) setTimeout(() => { if (!el.isConnected) return; el.classList.add('tomba'); if (X.tombou !== X.lances.length) { X.tombou = X.lances.length; jgSom('captura'); vibrar([30, 50, 80]); } }, (X.tAnim || 0) + 450); }
   if (X.anim) { const A = X.anim; X.anim = null; X.tAnim = animarXadrez(A); X.ateAnim = Date.now() + X.tAnim; } else X.tAnim = 0;
 }
+/* Xadrez do Jardim em 3D: o tabuleiro de botões fica escondido e o 3D recebe os toques. */
+let _pX3 = null;
+function carregarX3D() { if (window.Xadrez3D) return Promise.resolve(); if (_pX3) return _pX3; const sc = src => new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+  _pX3 = (window.THREE ? Promise.resolve() : sc('three.min.js?v=160')).then(() => sc('xadrez3d.js?v=' + APP_VERSAO)).catch(e => { _pX3 = null; throw e; }); return _pX3; }
+function xz3D(X, st, alvos, xeque, A) { const tab = $('veu').querySelector('.xz-tab'); if (!tab) return; tab.classList.add('x3d');
+  const vai = () => { if (E.xz !== X || !tab.isConnected) return; try { Xadrez3D.monta(tab, X.eu, i => ACOES.xzCasa({ i }));
+      X.tAnim = Xadrez3D.atualiza({ b: st.b, sel: X.sel, alvos: alvos.map(m => [m.para, !!(st.b[m.para] || m.ep)]), ult: X.ult || [], xeque, dica: X.dica }, A); X.ateAnim = Date.now() + (X.tAnim || 0); }
+    catch (e) { X.v3d = false; salvarXz(); desenharXadrez(); } };
+  X.tAnim = A ? 700 : 0; X.ateAnim = Date.now() + X.tAnim; if (window.Xadrez3D) vai(); else { tab.classList.add('x3d-carrega'); carregarX3D().then(vai).catch(() => { X.v3d = false; desenharXadrez(); }); } }
 const xzFmt = ms => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 /* Relógio: só corre para quem está na vez; zerou, perde. */
 function xzRelogio() { clearInterval(xzRelogio.t); const X = E.xz; if (!X || !X.rel || X.fim) return;
