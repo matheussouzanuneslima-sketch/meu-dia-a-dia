@@ -3883,6 +3883,7 @@
   .lj-it b { font-size: 13px; line-height: 1.2; } .lj-it small { font-size: 12px; font-weight: 800; color: #a16207; } .lj-it.tem small { color: #16a34a; } .jd-troca { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 12px; font-weight: 800; font-size: 15px; } .jd-troca span { font-weight: 600; font-size: 13px; color: var(--sub, #888); margin-left: 6px; } .jd-sem .conf { box-shadow: inset 0 0 0 2px #eab308; } .lj-ok { width: 18px; height: 18px; display: block; margin: 0 auto; } .lj-it.falta { opacity: .55; } .lj-it.tem { box-shadow: inset 0 0 0 2px #16a34a; } .lj-it.conf { box-shadow: inset 0 0 0 2px #eab308; background: color-mix(in srgb, #facc15 14%, var(--card)); animation: ljPulse .9s ease-in-out infinite alternate; } .lj-it.conf small { color: #a16207; } @keyframes ljPulse { to { transform: scale(1.03); } }
   .lj-emo { font-style: normal; font-size: 30px; line-height: 1.2; } .lj-tp { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 62px; height: 44px; padding: 5px; border-radius: 11px; background: var(--d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); } .lj-tp u { border-radius: 5px; } .lj-tp u:nth-child(1) { grid-row: span 2; background: var(--a); } .lj-tp u:nth-child(2) { background: var(--b); } .lj-tp u:nth-child(3) { background: var(--c); } .lj-av { padding: 6px; } .lj-av .av3 { width: 44px; height: 44px; font-size: 18px; } .lj-tira { display: block; margin: 12px auto 0; }
   .pf-mold { margin: 4px 0 14px; } .card .pf-mold { margin: 10px 0 4px; } .pf-mt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; } .pf-mt b { font-size: 14px; }
+  .pf-painel:not(.pf-edita) .pf-mold { display: none; }
   .lj-mold { display: grid; place-items: center; height: 62px; font-style: normal; } .lj-mold .av3 { width: 50px; height: 50px; font-size: 19px; }
   .pf-ml .pf-mloja { color: var(--tx2); align-content: center; } .pf-ml .pf-mloja svg { width: 22px; height: 22px; }
   .pf-ml { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; } .pf-ml::-webkit-scrollbar { display: none; }
@@ -5820,6 +5821,13 @@
   .jgc.jk-tc { background: linear-gradient(135deg, #3f1d0b, #b45309 55%, #3f1d0b); } .jgc.jk-bu { background: linear-gradient(135deg, #1e1b4b, #be123c 55%, #1e1b4b); } .jgc.jk-pf { background: linear-gradient(135deg, #082f49, #0369a1 55%, #082f49); } .jgc.jk-ch { background: linear-gradient(135deg, #052e16, #166534 55%, #022c22); }
   .jgc-arte .bc-arte { width: 110px; height: 90px; }
   .bc.cg { box-shadow: inset 0 0 0 2px #f59e0b, 0 6px 14px -6px rgba(0,0,0,.55); } .bc.cg::after { content: '★'; position: absolute; right: 6%; top: 4%; font-size: calc(var(--w) * .2); color: #f59e0b; }
+  .pc-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 10px; margin-top: 6px; }
+  .pc-slot { --w: 40px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 74px; aspect-ratio: auto; padding: 8px 6px; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); transition: box-shadow .2s, background .2s; }
+  .pc-slot.vazio { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); background: none; outline: 1.5px dashed rgba(255,255,255,.18); outline-offset: -1.5px; } .pc-slot em { color: rgba(255,255,255,.35); } .pc-slot em svg { width: 18px; height: 18px; }
+  .pc-slot.ok { background: rgba(34,197,94,.14); box-shadow: inset 0 0 0 2px #22c55e; } .pc-ok { position: absolute; top: -7px; right: -5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #22c55e; color: #fff; } .pc-ok svg { width: 12px; height: 12px; }
+  .pc-slot.alvo, .pc-soltas.alvo { background: rgba(253,224,71,.12); box-shadow: inset 0 0 0 2px #fde047; } .pc-soltas { border-radius: 16px; transition: background .2s; }
+  .pc-slot .bc-mb, .pc-slot .bc-mb .bc { --w: 40px; } .pc-slot .bc-mb { transform: none; margin-left: calc(min(var(--w) * -.5, (100% - var(--w)) / max(var(--n) - 1, 1) - var(--w))); } .pc-slot .bc-mb:first-child { margin-left: 0; } .pc-slot .bc-mb.sel { transform: translateY(-8px); }
+  .pc-mao .bc-mb { touch-action: none; } .pc-mao .bc-mb.arrasta { position: relative; z-index: 9; }
   .bc-mb.arrasta { z-index: 5; transition: none; } .bc-mb.arrasta .bc { box-shadow: 0 18px 28px -8px rgba(0,0,0,.7); } .bc-mb.abre { margin-right: 26px; } .bc-mao, .bc-mb { touch-action: pan-y; }
   .bc-ord { font-size: 12.5px !important; padding: 8px 12px !important; } .bc-ord svg.i { width: 14px; height: 14px; }
   .ch-vira { position: absolute; left: 12px; top: 12px; display: grid; justify-items: center; gap: 4px; } .ch-vira .bc { --w: 40px; transform: rotate(-8deg); } .ch-vira small { color: #fde68a; font-size: 10.5px; font-weight: 800; }
@@ -6295,7 +6303,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '250', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '251', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18101,7 +18109,7 @@ function bcAbrirOnline(p, s) { const j = p.jogo; E.bcOn = { pid: p.id, eu: p.mem
 function bcRemoto(p) { if (!E.bcOn || p.id !== E.bcOn.pid) return; let n; try { n = JSON.parse(p.est); } catch (e) { return; } const j = E.bcOn.j, V = bcG(j); if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
   if (V.fase === 'anim') return setTimeout(() => bcRemoto(p), 400);
   n.js.forEach((x, i) => { const u = p.membros[i]; if (u) x.n = String((p.nomes || {})[u] || x.n).split(' ')[0]; }); const eu = bcEu();
-  if (n.js[eu] && V.js[eu]) { const ord = V.js[eu].mao.map(c => c.id + ':' + c.s + ':' + c.r); n.js[eu].mao.sort((a, b) => { const ia = ord.indexOf(a.id + ':' + a.s + ':' + a.r), ib = ord.indexOf(b.id + ':' + b.s + ':' + b.r); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); }); }
+  if (n.js[eu] && V.js[eu]) { const ord = V.js[eu].mao.map(c => c.id + ':' + c.s + ':' + c.r); const gk = {}; V.js[eu].mao.forEach(c => { if (c.g != null) gk[c.id + ':' + c.s + ':' + c.r] = c.g; }); n.js[eu].mao.forEach(c => { const g = gk[c.id + ':' + c.s + ':' + c.r]; if (g != null) c.g = g; else delete c.g; }); n.js[eu].mao.sort((a, b) => { const ia = ord.indexOf(a.id + ':' + a.s + ':' + a.r), ib = ord.indexOf(b.id + ':' + b.s + ':' + b.r); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); }); }
   ({ tc: () => { E.tc = n; }, bu: () => { E.bu = n; }, pf: () => { E.pf = n; }, ch: () => { E.ch = n; } })[j]();
   if (!V.fim && n.fim) { if (n.ganhou === eu || (j === 'tc' && n.ganhou != null && tcTime(n, n.ganhou) === tcTime(n, eu))) jgVitoria(); else jgDerrota(); }
   else if (n.vez === eu && V.vez !== eu) { vibrar([20, 30, 20]); som('gota'); } else bcSom('carta');
@@ -18164,14 +18172,40 @@ function pcAtualiza(t) { const C = pcCfg(t), P = C.G(); if (!P || !$(t + 'Mao'))
   const pM = $(t + 'Monte'), pL = $(t + 'Lixo'); pM.innerHTML = bcCostas(P.monte.length); const tp = P.lixo[P.lixo.length - 1]; pL.innerHTML = tp ? bcCarta(tp) : '<span class="bc vazio"></span>';
   const compra = minha && P.fase === 'comprar'; pM.disabled = !compra; pL.disabled = !(compra && tp); pM.classList.toggle('chama', compra); pL.classList.toggle('chama', compra);
   if (P.fim && P.jogos) $(t + 'Mao').innerHTML = `<div class="pf-bat">${P.jogos.map(g => `<span>${g.map(c => bcCarta(Object.assign({}, c, { cg: c.r === P.cg }))).join('')}</span>`).join('')}</div>`;
-  else $(t + 'Mao').innerHTML = bcMao(eu.mao, C.at, P.sel >= 0 && minha ? [P.sel] : [], minha && P.fase === 'descartar', P.cg ? c => c.r === P.cg : null);
+  else $(t + 'Mao').innerHTML = pcMao(t, P, ei, minha && P.fase === 'descartar');
   const bate = minha && P.fase === 'descartar' && bcBate(eu.mao, P.cg, C.max3);
   $(t + 'Msg').innerHTML = P.fim ? (P.ganhou === ei ? '<b>Você bateu!</b>' : `<b>${esc(P.js[P.ganhou].n)}</b> bateu`) : P.fase === 'dist' ? 'Distribuindo as cartas…' : P.msg ? esc(P.msg) : minha ? (P.fase === 'comprar' ? 'Compre do monte ou pegue o descarte' : 'Escolha uma carta para descartar') : `<span class="tr-pensa">${esc(bcNomeDe(P, P.vez))} está jogando<i></i><i></i><i></i></span>`;
   $(t + 'Op').innerHTML = P.fim ? `<button class="tr-b ok" data-a="pcNova" data-v="${t}">${bcOnline() ? 'Revanche' : 'Nova partida'}</button>` : `${bcBotOrdem(t)}${minha && P.fase === 'descartar' ? `${bate ? `<button class="tr-b ok bc-bate" data-a="pcBater" data-v="${t}">Bater!</button>` : ''}<button class="tr-b ${bate ? '' : 'ok'}" data-a="pcDescartar" data-v="${t}" ${P.sel >= 0 ? '' : 'disabled'}>Descartar</button>` : ''}`; }
 const pfAtualiza = () => pcAtualiza('pf'), chAtualiza = () => pcAtualiza('ch');
+/* Sua mão no Pife e na Cacheta: 3 espaços para você montar cada jogo e as cartas soltas embaixo. */
+const pcK = c => c ? c.id + ':' + c.s + ':' + c.r : '';
+const pcMinhaVez = P => P.vez === bcEu() && P.fase === 'descartar' && !P.fim;
+const pcSelK = P => pcMinhaVez(P) ? (P.sel >= 0 ? pcK(P.js[bcEu()].mao[P.sel]) : '') : E.pcMv || '';
+function pcMao(t, P, ei, pode) { const C = pcCfg(t), mao = P.js[ei].mao, sk = pcSelK(P), par = mao.map((c, i) => [c, i]);
+  const bt = (c, i, k) => `<button class="bc-mb ${sk && pcK(c) === sk ? 'sel' : ''}" data-a="${C.at}" data-i="${i}" ${pode ? '' : 'data-trava="1"'} style="--k:${k}">${bcCarta(P.cg ? Object.assign({}, c, { cg: c.r === P.cg }) : c)}</button>`;
+  const slots = [0, 1, 2].map(g => { const cs = par.filter(([c]) => c.g === g), ok = cs.length >= 3 && bcJogos(cs.map(x => x[0]), P.cg, C.max3);
+    return `<div class="pc-slot ${ok ? 'ok' : ''} ${cs.length ? '' : 'vazio'}" data-a="pcSlot" data-v="${t}:${g}" style="--n:${cs.length}">${cs.length ? cs.map(([c, i]) => bt(c, i, 0)).join('') : `<em>${ic('plus')}</em>`}${ok ? `<b class="pc-ok">${ic('check')}</b>` : ''}</div>`; }).join('');
+  const so = par.filter(([c]) => !(c.g >= 0 && c.g <= 2));
+  return `<div class="pc-mao" data-mao="${C.at}"><div class="pc-slots">${slots}</div><div class="bc-mao pc-soltas ${so.length > 9 ? 'aperta' : ''}" data-a="pcSlot" data-v="${t}:-1" style="--n:${Math.max(so.length, 2)}">${so.map(([c, i], k) => bt(c, i, k - (so.length - 1) / 2)).join('')}</div></div>`; }
+/* Move a carta i para o jogo g (null = soltas). x = onde soltou, para escolher a posição. */
+function pcMove(t, i, g, x, z) { const P = pcCfg(t).G(); if (!P) return; const mao = P.js[bcEu()].mao, c = mao[i]; if (!c) return; const sel = P.sel >= 0 ? mao[P.sel] : null;
+  let antes = null; if (x != null && z) for (const b of z.querySelectorAll('.bc-mb')) { const j = +b.dataset.i; if (j === i) continue; const r = b.getBoundingClientRect(); if (x < r.left + r.width / 2) { antes = mao[j]; break; } }
+  mao.splice(i, 1); if (g == null || g < 0) delete c.g; else c.g = g; let pos = antes ? mao.indexOf(antes) : -1;
+  if (pos < 0) { pos = mao.length; for (let k = mao.length - 1; k >= 0; k--) if ((mao[k].g >= 0 && mao[k].g <= 2 ? mao[k].g : -1) === (c.g >= 0 ? c.g : -1)) { pos = k + 1; break; } }
+  mao.splice(pos, 0, c); P.sel = sel ? mao.indexOf(sel) : -1; vibrar(8); bcSom('carta'); pcAtualiza(t); }
+function pcArrasto(e) { const b = e.target.closest('.pc-mao .bc-mb'); if (!b || e.button > 0) return; const raiz = b.closest('.pc-mao'), t = raiz.dataset.mao === 'pfCarta' ? 'pf' : 'ch', P = pcCfg(t).G(); if (!P) return;
+  const i0 = +b.dataset.i, x0 = e.clientX, y0 = e.clientY; let arr = false, alvo = null;
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!arr && Math.hypot(dx, dy) < 9) return; if (!arr) { arr = true; b.classList.add('arrasta'); raiz.classList.add('mexe'); }
+    b.style.translate = `${dx}px ${dy}px`; b.style.pointerEvents = 'none'; const el = document.elementFromPoint(ev.clientX, ev.clientY), z = el && el.closest('.pc-mao .pc-slot, .pc-mao .pc-soltas');
+    raiz.querySelectorAll('.pc-slot, .pc-soltas').forEach(q => q.classList.toggle('alvo', q === z)); alvo = z ? { g: z.classList.contains('pc-slot') ? +z.dataset.v.split(':')[1] : null, x: ev.clientX, z } : null; };
+  const fim = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancela); };
+  const cancela = () => { fim(); if (arr) pcAtualiza(t); };
+  const up = () => { fim(); if (!arr) return; E.bcArr = Date.now(); E.pcMv = ''; if (!alvo) return pcAtualiza(t); pcMove(t, i0, alvo.g, alvo.x, alvo.z); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', cancela); }
+document.addEventListener('pointerdown', pcArrasto, { passive: true });
 async function pcPega(t, k, doLixo) { const P = pcCfg(t).G(), j = P.js[k], ei = bcEu(); if (!doLixo && !P.monte.length) { P.monte = trEmb(P.lixo.splice(0, P.lixo.length - 1)); bcSom('embaralha'); }
-  const c = doLixo ? P.lixo.pop() : P.monte.pop(); P.fase = 'anim'; await bcVoa(doLixo ? $(t + 'Lixo') : $(t + 'Monte'), k !== ei ? $(t + 'j' + k) : $(t + 'Mao'), k !== ei && !doLixo ? null : c); bcSom('compra'); j.mao.push(c); if (k === ei) { P.sel = j.mao.length - 1; P.msg = ''; } P.fase = 'descartar'; pcAtualiza(t); bcSync(t); }
-async function pcDescarta(t, k, i) { const P = pcCfg(t).G(), j = P.js[k], ei = bcEu(), c = j.mao.splice(i, 1)[0], el = k !== ei ? $(t + 'j' + k) : document.querySelectorAll(`#${t}Mao .bc-mb`)[i]; P.sel = -1; P.fase = 'anim';
+  const c = doLixo ? P.lixo.pop() : P.monte.pop(); delete c.g; P.fase = 'anim'; await bcVoa(doLixo ? $(t + 'Lixo') : $(t + 'Monte'), k !== ei ? $(t + 'j' + k) : $(t + 'Mao'), k !== ei && !doLixo ? null : c); bcSom('compra'); j.mao.push(c); if (k === ei) { P.sel = j.mao.length - 1; P.msg = ''; } P.fase = 'descartar'; pcAtualiza(t); bcSync(t); }
+async function pcDescarta(t, k, i) { const P = pcCfg(t).G(), j = P.js[k], ei = bcEu(), c = j.mao.splice(i, 1)[0]; delete c.g; const el = k !== ei ? $(t + 'j' + k) : document.querySelectorAll(`#${t}Mao .bc-mb`)[i]; P.sel = -1; P.fase = 'anim';
   if (k === ei && el) el.style.visibility = 'hidden'; await bcVoa(el, $(t + 'Lixo'), c); P.lixo.push(c); bcSom('carta'); P.vez = (P.vez + 1) % P.js.length; P.fase = 'comprar'; pcAtualiza(t); bcSync(t); pcSegue(t); }
 function pcFim(t, k, jogos) { const C = pcCfg(t), P = C.G(), ei = bcEu(); P.fim = 1; P.ganhou = k; P.jogos = jogos; pcAtualiza(t); bcSync(t);
   const key = t === 'pf' ? 'pife' : 'cacheta', r = Object.assign({ v: 0, d: 0 }, jgRec()[key]); if (k === ei) { r.v++; jgVitoria(); jgGanha((t === 'pf' ? 10 : 14) + 3 * (P.js.length - 2)); } else { r.d++; jgDerrota(); } jgSalvar(key, r); }
@@ -18314,7 +18348,10 @@ Object.assign(ACOES, {
   bcOrdem: ({ v }) => { const [at, m] = v.split(':'), G = bcG(at); if (!G) return; bcOrdena(G.js[bcEu()].mao, m, at === 'bu' ? 2 : G.cg); if (G.sel != null) G.sel = Array.isArray(G.sel) ? [] : -1; bcSom('embaralha'); ({ pf: pfAtualiza, ch: chAtualiza, bu: buAtualiza, tc: tcAtualiza })[at](); },
   jogoPife: () => jogoPife(), jogoCacheta: () => jogoCacheta(),
   pfCarta: ({ i }) => ACOES.pcCarta({ t: 'pf', i }), chCarta: ({ i }) => ACOES.pcCarta({ t: 'ch', i }),
-  pcCarta: ({ t, i }) => { if (bcArrastou()) return; const P = pcCfg(t).G(); if (!P || P.vez !== bcEu() || P.fase !== 'descartar') return; P.sel = P.sel === +i ? -1 : +i; vibrar(5); pcAtualiza(t); },
+  pcCarta: ({ t, i }) => { if (bcArrastou()) return; const P = pcCfg(t).G(); if (!P || P.fim) return; const mao = P.js[bcEu()].mao, tc = mao[+i], sk = pcSelK(P), si = sk ? mao.findIndex(c => pcK(c) === sk) : -1;
+    if (si >= 0 && si !== +i && tc && tc.g >= 0 && tc.g <= 2 && mao[si].g !== tc.g) return ACOES.pcSlot({ v: t + ':' + tc.g }); if (!pcMinhaVez(P)) { const k = pcK(P.js[bcEu()].mao[+i]); E.pcMv = E.pcMv === k ? '' : k; vibrar(5); return pcAtualiza(t); } P.sel = P.sel === +i ? -1 : +i; vibrar(5); pcAtualiza(t); },
+  pcSlot: ({ v }) => { if (bcArrastou()) return; const [t, g] = v.split(':'), P = pcCfg(t).G(); if (!P || P.fim) return; const mao = P.js[bcEu()].mao, sk = pcSelK(P), i = sk ? mao.findIndex(c => pcK(c) === sk) : -1; if (i < 0) return;
+    const vez = pcMinhaVez(P); E.pcMv = ''; pcMove(t, i, +g < 0 ? null : +g); if (vez) { P.sel = -1; pcAtualiza(t); } },
   pcCompra: ({ v }) => { const [t, q] = v.split(':'), P = pcCfg(t).G(); if (!P || P.vez !== bcEu() || P.fase !== 'comprar') return; pcPega(t, bcEu(), q === 'l'); },
   pcDescartar: ({ v }) => { const P = pcCfg(v).G(); if (!P || P.sel < 0 || P.vez !== bcEu() || P.fase !== 'descartar') return; pcDescarta(v, bcEu(), P.sel); },
   pcBater: ({ v }) => { const C = pcCfg(v), P = C.G(), j = P && P.js[bcEu()], b = j && bcBate(j.mao, P.cg, C.max3); if (!b) return; P.lixo.push(j.mao.splice(b.i, 1)[0]); pcFim(v, bcEu(), b.j); },
