@@ -5665,7 +5665,7 @@
   .ct-cores button:nth-child(2) { animation-delay: .05s; } .ct-cores button:nth-child(3) { animation-delay: .1s; } .ct-cores button:nth-child(4) { animation-delay: .15s; } @keyframes ctPop { from { transform: scale(0) rotate(-20deg); } }
   /* Última! */
   .ulx, .rox { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1; }
-  .ul-js { display: flex; gap: 6px; }
+  .ul-js { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 16px 2px 2px; margin-top: -14px; } .ul-js::-webkit-scrollbar { display: none; } .ul-js:has(.ul-j:nth-child(4)) .ul-j { flex: 0 0 auto; min-width: 104px; } .ul-np { grid-template-columns: repeat(5, 1fr) !important; } .ul-np button { padding: 10px 4px !important; }
   .ul-j { flex: 1 1 0; min-width: 0; position: relative; display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 15px; background: rgba(255,255,255,.05); border: 1px solid rgba(148,163,184,.16); transition: transform .3s, background .3s, border-color .3s, box-shadow .3s; }
   .ul-j > i:not(.ld-pp) { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; color: #fff; background: var(--c); flex: none; }
   .ul-j > div { min-width: 0; flex: 1; display: grid; gap: 1px; } .ul-j b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f1f5f9; }
@@ -5710,6 +5710,25 @@
   .mn-s ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; } .mn-s li { font-size: 14px; line-height: 1.45; color: #cbd5e1; }
   .mn-cts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .mn-ct { display: flex; gap: 10px; align-items: center; } .mn-ct .ct { --w: 44px; } .mn-tx { display: grid; gap: 2px; min-width: 0; } .mn-tx b { font-size: 13.5px; color: #f8fafc; } .mn-tx small { font-size: 12px; line-height: 1.35; color: #94a3b8; }
+  .mn-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .mn-fig { margin: 0; padding: 10px; border-radius: 14px; background: rgba(0,0,0,.22); display: grid; gap: 8px; justify-items: center; align-content: start; }
+  .mn-fig figcaption { font-size: 12px; line-height: 1.35; color: #94a3b8; text-align: center; }
+  .mn-svg { width: 100%; max-width: 150px; height: auto; display: block; border-radius: 8px; }
+  .mn-fig:has(svg[viewBox^="0 0 160 20"]) .mn-svg { max-width: 220px; }
+  .mn-rn { width: 150px; } .mn-rn svg { width: 100%; height: auto; display: block; }
+  .mn-il { width: 110px; } .mn-il svg, .mn-il > * { max-width: 100%; }
+  .mn-dados { display: flex; align-items: center; gap: 8px; } .mn-dados > span { display: flex; gap: 4px; } .mn-dados .ro-d { width: 30px; height: 30px; padding: 5px; } .mn-dados .ro-d i { width: 5px; height: 5px; } .mn-dados em { font-style: normal; font-weight: 800; color: #94a3b8; }
+  .mn-cjs { display: flex; } .mn-cj { width: 38px; height: 54px; margin-left: -12px; border-radius: 7px; background: #f8fafc; box-shadow: 0 4px 10px rgba(0,0,0,.35); display: grid; place-items: center; font: 800 13px Urbanist, sans-serif; color: #111; transform: translateY(calc(var(--k, 0) * 6px)); }
+  .mn-cj:first-child { margin-left: 0; } .mn-cj:nth-child(2) { --k: 1; } .mn-cj:nth-child(3) { --k: 2; } .mn-cj:nth-child(4) { --k: 3; } .mn-cj.v { color: #dc2626; } .mn-cj b { line-height: 1; } .mn-cj i { font-style: normal; font-size: 16px; line-height: 1; }
+  .mn-tb { border-collapse: collapse; font-size: 12.5px; color: #e2e8f0; } .mn-tb th, .mn-tb td { padding: 3px 8px; text-align: left; } .mn-tb th { color: #d4af37; font-size: 11px; } .mn-tb td:last-child, .mn-tb th:last-child { text-align: right; color: #fde68a; font-weight: 800; } .mn-tb tr + tr td { border-top: 1px solid rgba(148,163,184,.15); }
+  /* Entrada das capas dos jogos */
+  .ld-capa.anim { animation: capaLd .9s cubic-bezier(.2,1.2,.35,1) both; } @keyframes capaLd { 0% { transform: perspective(420px) rotateX(70deg) rotate(-40deg) translateY(-60px) scale(.5); opacity: 0; } 60% { opacity: 1; } 100% { transform: perspective(420px) rotateX(28deg) rotate(-8deg); } }
+  .tr-capa.anim .tr-pc { animation: capaTr .55s cubic-bezier(.2,1.4,.4,1) both; transform-box: fill-box; transform-origin: center; } .tr-capa.anim .tr-pc:nth-of-type(2) { animation-delay: .15s; } .tr-capa.anim .tr-pc:nth-of-type(3) { animation-delay: .3s; }
+  @keyframes capaTr { from { transform: translateY(-40px) rotate(-120deg) scale(.3); opacity: 0; } }
+  .xz-rei.anim { animation: capaRei .9s cubic-bezier(.2,1.3,.35,1) both; } @keyframes capaRei { 0% { transform: translateY(-50px) rotateY(180deg) scale(.4); opacity: 0; } 55% { transform: translateY(6px) rotateY(0) scale(1.08); opacity: 1; } 100% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .ld-capa.anim, .tr-capa.anim .tr-pc, .xz-rei.anim, .ul-capa.anim .ct { animation: none !important; } }
+  .mn-ld { position: relative; width: 120px; aspect-ratio: 1; } .mn-ld .ld-svg { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 10px; }
+  .mn-rn svg { max-height: 170px; }
   .mn-ops { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .mn-link { margin: 4px auto 0; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #d4af37; font: 800 13.5px Urbanist, sans-serif; cursor: pointer; padding: 8px; } .mn-link svg { width: 16px; height: 16px; }
   /* Cartas minimalistas */
@@ -5742,9 +5761,10 @@
   .ul-sent { position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: rgba(255,255,255,.75); background: rgba(0,0,0,.25); padding: 4px 9px 4px 6px; border-radius: 999px; }
   .ul-sent svg { width: 15px; height: 15px; transition: transform .6s cubic-bezier(.3,1.4,.5,1); } .ul-sent.inv svg { transform: scaleX(-1); }
   .ul-j.prox { border-style: dashed; border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+  #ulFimC { z-index: 10; max-height: calc(100% - 32px); overflow-y: auto; }
   .ul-disse { font-size: 12.5px; font-weight: 800; color: #fde68a; }
-  .ul-capa { position: relative; height: 120px; display: flex; justify-content: center; align-items: center; margin: 4px 0 2px; } .ul-capa .ct { --w: 62px; margin: 0 -12px; transform: rotate(calc(var(--k) * 11deg)) translateY(calc(var(--k) * var(--k) * 3px)); animation: ctEntra .6s cubic-bezier(.2,1.2,.4,1) both; }
-  .ul-capa .ct:nth-child(2) { animation-delay: .06s; } .ul-capa .ct:nth-child(3) { animation-delay: .12s; } .ul-capa .ct:nth-child(4) { animation-delay: .18s; } .ul-capa .ct:nth-child(5) { animation-delay: .24s; }
+  .ul-capa { position: relative; height: 120px; display: flex; justify-content: center; align-items: center; margin: 4px 0 2px; } .ul-capa .ct { --w: 62px; margin: 0 -12px; transform: rotate(calc(var(--k) * 11deg)) translateY(calc(var(--k) * var(--k) * 3px)); } .ul-capa.anim .ct { animation: ctEntra .6s cubic-bezier(.2,1.2,.4,1) both; }
+  .ul-capa.anim .ct:nth-child(2) { animation-delay: .06s; } .ul-capa.anim .ct:nth-child(3) { animation-delay: .12s; } .ul-capa.anim .ct:nth-child(4) { animation-delay: .18s; } .ul-capa.anim .ct:nth-child(5) { animation-delay: .24s; }
   .jgc.jk-ul { background: linear-gradient(135deg, #0c3a22, #166b3e 55%, #082a18); } .jgc.jk-ro { background: linear-gradient(135deg, #3b2a14, #7a4f28 55%, #2a1c0c); }
   .ul-arte { display: flex; width: 110px; height: 96px; align-items: center; justify-content: center; } .ul-arte .ct { --w: 46px; margin: 0 -9px; transform: rotate(calc(var(--k) * 13deg)) translateY(calc(var(--k) * var(--k) * 3px)); box-shadow: inset 0 0 0 2.6px #fffaf0, 0 8px 16px -6px rgba(0,0,0,.6); }
   .ro-arte { position: relative; display: block; width: 104px; height: 104px; } .ro-arte .ro-svg { width: 88px; height: 88px; display: block; border-radius: 12px; box-shadow: 0 0 0 4px #8a5a2e, 0 10px 20px rgba(0,0,0,.45); transform: rotate(-8deg); } .ro-arte .ct { --w: 38px; position: absolute; right: 0; bottom: 0; transform: rotate(12deg); box-shadow: inset 0 0 0 2.4px #fffaf0, 0 8px 14px -6px rgba(0,0,0,.6); }
@@ -6123,7 +6143,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '228', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '229', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17488,10 +17508,10 @@ function tbAbrir(jogo, modo) {
 }
 function tbNova() { const T0 = E.tb; if (!T0) return; tbSelLimpa(); if (T0.modo === 'on') return tbRevanche();
   T0.s = TBJ[T0.jogo].ini(T0.modo === '2p' ? T0.np || 2 : 2); T0.contou = false; if (T0.modo === 'cel') T0.eu = 1 - T0.eu; ls.set(TB_LS + '_' + T0.jogo, { modo: T0.modo, nivel: T0.nivel, np: T0.np }); tbDesenhar(); tbCelTalvez(); }
-function tbPessoas(v) { const T0 = E.tb; if (!T0 || !TB_MULTI.includes(T0.jogo)) return; T0.np = Math.max(2, Math.min(4, +v || 2)); if (T0.modo === '2p') { T0.s = TBJ[T0.jogo].ini(T0.np); T0.contou = false; } ls.set(TB_LS + '_' + T0.jogo, { modo: T0.modo === 'on' ? 'cel' : T0.modo, nivel: T0.nivel, np: T0.np }); tbDesenhar(); }
+function tbPessoas(v) { const T0 = E.tb; if (!T0 || !TB_MULTI.includes(T0.jogo)) return; T0.np = Math.max(2, Math.min(T0.jogo === 'ul' ? 10 : 4, +v || 2)); if (T0.modo === '2p') { T0.s = TBJ[T0.jogo].ini(T0.np); T0.contou = false; } ls.set(TB_LS + '_' + T0.jogo, { modo: T0.modo === 'on' ? 'cel' : T0.modo, nivel: T0.nivel, np: T0.np }); tbDesenhar(); }
 function tbModo(m) { const T0 = E.tb; if (!T0) return; if (m === 'on' && !podeOnline('jogar online')) return; tbSelLimpa();
   if (m === 'cel' && TBJ[T0.jogo].semIA) return;
-  if (T0.jogo === 'ul' && m !== 'on') { E.ulEsc = Object.assign(E.ulEsc || { n: 2 }, { modo: m === '2p' ? 'cel' : 'ia' }); return ulEscolha(); }
+  if (T0.jogo === 'ul' && m !== 'on') { E.ulEsc = Object.assign(E.ulEsc || { n: 2 }, { modo: 'ia' }); return ulEscolha(); }
   if (T0.jogo === 'ld' && m !== 'on') { E.ldEsc = Object.assign(E.ldEsc || {}, { modo: m === '2p' ? 'cel' : 'ia' }); return ldEscolha(); }
   if (m === 'cel' && TBJ[T0.jogo].proprio) return tbProprio(T0.jogo);
   T0.modo = m; T0.pid = ''; T0.eu = 0; T0.s = TBJ[T0.jogo].ini(m === '2p' ? T0.np || 2 : 2); T0.contou = false; E.tbSelCv = []; ls.set(TB_LS + '_' + T0.jogo, { modo: m === 'on' ? 'cel' : m, nivel: T0.nivel, np: T0.np }); if (m === 'on') ligarPartidas(); tbDesenhar(); }
@@ -17519,7 +17539,7 @@ function tbPlacarLinha() { const T0 = E.tb; if (T0.modo !== 'on') return ''; con
 function tbDesenhar() {
   const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = J.cores ? J.cores(s) : TBC_COR[T0.jogo];
   const multi = TB_MULTI.includes(T0.jogo), np = tbNp(s);
-  const pessoas = multi && T0.modo !== 'cel' && !(T0.modo === 'on' && T0.pid) ? `<div class="tb-np"><span>${ic('users')}Jogadores</span>${[2, 3, 4].map(k => `<button class="${(T0.np || 2) === k ? 'on' : ''}" data-a="tbPessoas" data-v="${k}">${k}</button>`).join('')}</div>` : '';
+  const pessoas = multi && T0.modo !== 'cel' && !(T0.modo === 'on' && T0.pid) ? `<div class="tb-np"><span>${ic('users')}Jogadores</span>${(T0.jogo === 'ul' ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : [2, 3, 4]).map(k => `<button class="${(T0.np || 2) === k ? 'on' : ''}" data-a="tbPessoas" data-v="${k}">${k}</button>`).join('')}</div>` : '';
   const modos = `<div class="tb-modos">${[['cel', 'cpu', 'Sistema'], ['2p', 'users', multi ? 'Juntos' : 'A dois'], ['on', 'globe', 'Online']].filter(([k]) => !(J.semIA && k === 'cel')).map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}">${ic(e)}${n}</button>`).join('')}</div>`;
   if (T0.modo === 'on' && !T0.pid) return abrirVeu(`${jgTopo(J.nome)}<div class="tbx tb-${T0.jogo}">${modos}${pessoas}${tbLobby()}</div>`, 'medio jgx');
   const nomes = tbNomes(), pts = J.pts ? J.pts(s) : null, f = s.fim, minha = tbMinhaVez();
@@ -17640,9 +17660,9 @@ const sdOk = (g, i, n) => { const r = Math.floor(i / 9), c = i % 9, br = r - r %
 function sdGera() { const g = Array(81).fill(0);
   const enche = i => { if (i === 81) return true; for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - .5)) if (sdOk(g, i, n)) { g[i] = n; if (enche(i + 1)) return true; g[i] = 0; } return false; };
   enche(0); return g; }
-function jogoSudoku() { const s = ls.get(SD_LS); if (s && !s.fim) { E.sd = s; return desenharSudoku(); } sdEscolha(); }
+function jogoSudoku() { E.capaVista = null; const s = ls.get(SD_LS); if (s && !s.fim) { E.sd = s; return desenharSudoku(); } sdEscolha(); }
 function sdEscolha() {
-  abrirVeu(`${jgTopo('Sudoku')}<div class="xz-novo"><div class="xz-rei" style="font-family:inherit;font-weight:800">9</div><h3>Novo sudoku</h3>
+  abrirVeu(`${jgTopo('Sudoku')}<div class="xz-novo"><div class="xz-rei ${capaAnim('sd')}" style="font-family:inherit;font-weight:800">9</div><h3>Novo sudoku</h3>
     <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', '40 números prontos'], ['medio', 'Médio', '32 números prontos'], ['dificil', 'Difícil', '26 números prontos']].map(([k, n, d]) => `<button data-a="sdNovo" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`, 'medio jgx');
 }
 function sdNovo(nivel) { const sol = sdGera(), dados = { facil: 40, medio: 32, dificil: 26 }[nivel] || 32, ordem = [...Array(81).keys()].sort(() => Math.random() - .5).slice(0, dados);
@@ -18800,14 +18820,13 @@ function trPlacar(L) { const o = L.js.map((j, n) => [j, n]).sort((a, b) => b[0].
   if ($('trFimC')) return; const d = document.createElement('div'); d.id = 'trFimC'; d.className = 'tr-fimc';
   d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b>${L.bonus ? `<small>+${L.bonus} por acabar as peças</small>` : '<small>Ninguém tinha mais jogada</small>'}<ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.pts}</span></li>`).join('')}</ol>`;
   $('trTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 80); } catch (e) {} } }
-function jogoTri() { const s = ls.get(TR_LS); if (s && !s.fim) { E.tr = s; return desenharTri(); } trEscolha(); }
+function jogoTri() { E.capaVista = null; const s = ls.get(TR_LS); if (s && !s.fim) { E.tr = s; return desenharTri(); } trEscolha(); }
 function trEscolha() { const s = ls.get(TR_LS) || {}; E.trEsc = E.trEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 2 }; const o = E.trEsc;
   const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
-  abrirVeu(`${jgTopo('Dominó triangular')}<div class="xz-novo tr-novo"><div class="tr-capa"><svg viewBox="0 0 150 92">${trPecaSvg([1, 3, 5], [[40, 6], [72, 62], [8, 62]])}${trPecaSvg([3, 5, 2], [[40, 6], [104, 6], [72, 62]], 'b')}${trPecaSvg([5, 0, 2], [[72, 62], [104, 6], [136, 62]])}</svg></div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Dominó triangular')}<div class="xz-novo tr-novo"><div class="tr-capa ${capaAnim('tr')}"><svg viewBox="0 0 150 92">${trPecaSvg([1, 3, 5], [[40, 6], [72, 62], [8, 62]])}${trPecaSvg([3, 5, 2], [[40, 6], [104, 6], [72, 62]], 'b')}${trPecaSvg([5, 0, 2], [[72, 62], [104, 6], [136, 62]])}</svg></div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('trModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('trModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('trN', n, o.n === n, n)).join('')}</div>
-    <ul class="tr-reg"><li>Encaixe pontas com o mesmo número</li><li>Ganha a soma dos números da peça</li><li>Fechar um hexágono vale +50</li></ul>
-    <button class="jg-nova xz-jogar" data-a="trComecar">Começar partida</button></div>`, 'medio jgx');
+    <button class="jg-nova xz-jogar" data-a="trComecar">Começar partida</button><button class="mn-link" data-a="jgManual" data-v="tr">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
 function trComecar() { const { modo, n } = E.trEsc, m = trEmb(trPecas()), nomes = modo === 'ia' ? ['Você', 'Sistema', 'Sistema 2', 'Sistema 3'] : ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'], q = n === 2 ? 9 : 7;
   const js = [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', pts: 0, mao: m.splice(0, q) }));
@@ -18818,7 +18837,7 @@ function desenharTri() { const L = E.tr; E.trSel = null; E.trPrev = null; if (L.
 // ---------- Cartas coloridas: Última! (descarte) e Rota das Cores (corrida com cartas) ----------
 const CT_C = { r: { n: 'Vermelho', c: '#e5483c', e: '#9f2418', l: '#ff9a8c' }, y: { n: 'Amarelo', c: '#f2b417', e: '#a67604', l: '#ffe08a' }, g: { n: 'Verde', c: '#2fa35a', e: '#166236', l: '#8fe0ab' }, b: { n: 'Azul', c: '#2f6fd8', e: '#163f8c', l: '#9cc1f7' } };
 const CT_ORD = ['r', 'y', 'g', 'b'];
-try { if (ls.get('mdd_ct_vis') !== 'cla') document.documentElement.classList.add('ct-min'); } catch (e) {}
+document.documentElement.classList.add('ct-min');
 const CT_SVG = {
   pula: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M6.6 17.4 17.4 6.6" stroke="currentColor" stroke-width="3.2"/></svg>',
   inv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>',
@@ -18826,6 +18845,8 @@ const CT_SVG = {
   seq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="9" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".15"/><rect x="8" y="6" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".3"/><rect x="13.5" y="3" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".5"/></svg>',
   ponte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 15q10-12 20 0M7 10.5V18M17 10.5V18M2 18h20"/></svg>' };
 const ctEsp = c => !c.c;
+/** Animação da capa só na primeira vez que a tela aparece (ou quando muda o que ela mostra). */
+const capaAnim = k => { const a = E.capaVista !== k; E.capaVista = k; return a ? 'anim' : ''; };
 const ctPausa = ms => new Promise(r => setTimeout(r, ms));
 function ctCarta(c, cls = '', sty = '', extra = '') { const k = CT_C[c.c], s = CT_SVG[c.v], t = c.v === 'cor' ? '' : esc(String(c.v));
   return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'} ${String(c.v).length > 2 ? 'l3' : ''}">${s || t}</b><small>${s || t}</small><small class="z">${s || t}</small></span>`; }
@@ -18864,7 +18885,7 @@ function ctMaoHtml(mao, ok, pref, sel, novo, pode) { const n = mao.length, sob =
     return `<button class="ct-b ${k ? 'ok' : pode ? 'nao' : ''} ${(Array.isArray(sel) ? sel.includes(i) : sel === i) ? 'sel' : ''} ${novo ? 'entra' : ''}" data-a="${pref}Carta" data-i="${i}" style="--i:${i};--g:${(a * Math.min(4, 26 / n)).toFixed(1)};--y:${(Math.abs(a) * Math.min(3, 18 / n)).toFixed(1)}" ${pode ? '' : 'disabled'} aria-label="Carta ${esc(String(c.v))} ${CT_C[c.c] ? CT_C[c.c].n : 'coringa'}">${ctCarta(c)}</button>`; }).join('')}</div>`; }
 const ctCoresHtml = pref => `<div class="ct-cores"><div>${CT_ORD.map(c => `<button data-a="${pref}Cor" data-v="${c}" style="--c:${CT_C[c].c};--e:${CT_C[c].e}">${CT_C[c].n}</button>`).join('')}</div></div>`;
 const ctTreme = el => { if (!el) return; el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); vibrar(15); };
-const UL_AV = ['#f97316', '#8b5cf6', '#06b6d4', '#ec4899'];
+const UL_AV = ['#f97316', '#8b5cf6', '#06b6d4', '#ec4899', '#22c55e', '#eab308', '#ef4444', '#3b82f6', '#a855f7', '#14b8a6'];
 
 // ========== Última! ==========
 // Dois modos: Normal e Guerra. Na Guerra os + acumulam (igual ou maior por cima), dá para jogar várias cartas iguais de uma vez
@@ -18907,19 +18928,17 @@ async function ulRemoto(p) { const V = E.ul; let n; try { n = JSON.parse(p.est);
   if ((n.acum || 0) > (V.acum || 0) || (n.msg !== V.msg && /compra \d/.test(n.msg || ''))) { ctSom('mais'); ctTreme($('ulMesa')); }
   if (n.fim) { if (n.ven === ulEu(n)) { som('festa'); try { confete(null, 90); } catch (e) {} } return; }
   if (n.vez === ulEu(n) && V.vez !== n.vez) { vibrar([20, 30, 20]); som('gota'); } }
-function jogoUltima() { E.ulOn = null; const s = ls.get(UL_LS); if (s && !s.fim) { E.ul = s; return ulDesenhar(); } ulEscolha(); }
+function jogoUltima() { E.ulOn = null; E.capaVista = null; const s = ls.get(UL_LS); if (s && !s.fim) { E.ul = s; return ulDesenhar(); } ulEscolha(); }
 function ulEscolha() { const s = ls.get(UL_LS) || {}; E.ulEsc = E.ulEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4, g: s.guerra ? 1 : 0 }; const o = E.ulEsc;
   const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
-  abrirVeu(`${jgTopo('Última!')}<div class="xz-novo ul-novo"><div class="ul-capa">${(o.g ? [{ c: 'r', v: '+4' }, { c: '', v: '+6' }, { c: '', v: '+10' }, { c: '', v: '+4T' }, { c: 'b', v: '÷2' }] : [{ c: 'r', v: 7 }, { c: 'y', v: 'pula' }, { c: '', v: '+4' }, { c: 'g', v: 'inv' }, { c: 'b', v: 2 }]).map((c, k) => ctCarta(c, '', `--k:${k - 2}`)).join('')}</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Última!')}<div class="xz-novo ul-novo"><div class="ul-capa ${capaAnim('ul' + (o.g ? 1 : 0))}">${(o.g ? [{ c: 'r', v: '+4' }, { c: '', v: '+6' }, { c: '', v: '+10' }, { c: '', v: '+4T' }, { c: 'b', v: '÷2' }] : [{ c: 'r', v: 7 }, { c: 'y', v: 'pula' }, { c: '', v: '+4' }, { c: 'g', v: 'inv' }, { c: 'b', v: 2 }]).map((c, k) => ctCarta(c, '', `--k:${k - 2}`)).join('')}</div><h3>Nova partida</h3>
     <small>Modo</small><div class="xz-op">${op('ulTipo', 0, !o.g, 'Normal')}${op('ulTipo', 1, !!o.g, 'Guerra')}</div>
-    <small>Cartas</small><div class="xz-op">${op('ulVis', 'min', ls.get('mdd_ct_vis') !== 'cla', 'Minimalistas')}${op('ulVis', 'cla', ls.get('mdd_ct_vis') === 'cla', 'Clássicas')}</div>
-    <small>Jogar</small><div class="xz-op">${op('ulModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('ulModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ulModo', 'on', o.modo === 'on', 'Online')}</div>
-    <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ulN', n, o.n === n, n)).join('')}</div>
-    <ul class="tr-reg">${o.g ? '<li>Os + acumulam: jogue um + igual ou maior, devolva com Inverter ou compre tudo</li><li>Sequência: descarte todas as cartas de uma cor</li><li>+4T: você escolhe quem compra · ÷2: metade da mão vai para o monte</li>' : '<li>Jogue carta da mesma cor ou do mesmo número</li><li>Cartas iguais ou do mesmo número saem juntas</li><li>Com 2 cartas, toque em Última! antes de jogar</li>'}</ul>
-    <button class="jg-nova xz-jogar" data-a="ulComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ul">${ic('book')} Regras e cartas</button></div>`, 'medio jgx');
+    <small>Jogar</small><div class="xz-op">${op('ulModo', 'ia', o.modo !== 'on', 'Contra o sistema')}${op('ulModo', 'on', o.modo === 'on', 'Online')}</div>
+    <small>Jogadores</small><div class="xz-op ul-np">${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => op('ulN', n, o.n === n, n)).join('')}</div>
+    <button class="jg-nova xz-jogar" data-a="ulComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ul">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
-function ulComecar() { const { modo, n, g } = E.ulEsc; if (modo === 'on') { ls.set(TB_LS + '_ul', { modo: 'cel', np: n, g: g ? 1 : 0 }); return tbAbrir('ul', 'on'); } E.ulOn = null;
-  const nomes = modo === 'ia' ? ['Você', 'Bia', 'Leo', 'Nina'] : ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'];
+function ulComecar() { const { n, g } = E.ulEsc, modo = E.ulEsc.modo === 'on' ? 'on' : 'ia'; if (modo === 'on') { ls.set(TB_LS + '_ul', { modo: 'cel', np: n, g: g ? 1 : 0 }); return tbAbrir('ul', 'on'); } E.ulOn = null;
+  const nomes = modo === 'ia' ? ['Você', 'Bia', 'Leo', 'Nina', 'Caio', 'Duda', 'Rafa', 'Lia', 'Theo', 'Malu'] : [...Array(10)].map((_, i) => 'Jogador ' + (i + 1));
   E.ul = ulNovoEstado(modo, [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p' })), !!g);
   E.ulVisto = modo === 'cel' ? -1 : 0; E.ulNovo = 1; ulSalva(); ulDesenhar(); }
 function ulDesenhar() { const L = E.ul; E.ulOcup = 0; E.ulEscCor = null; E.ulTopoId = null; E.ulDiv = null; E.ulAlvoP = null; if (L.modo === 'ia') E.ulVisto = 0; if (L.modo === 'on') E.ulVisto = ulEu(L);
@@ -19050,7 +19069,6 @@ function roEscolha() { const s = ls.get(RO_LS) || {}; E.roEsc = E.roEsc || { mod
   abrirVeu(`${jgTopo('Rota das Cores')}<div class="xz-novo ro-novo"><div class="ro-capa">${roSvg(true)}<span>${ctCarta({ c: 'b', v: 5 }, '', '--r:-12deg')}${ctCarta({ c: 'r', v: 'ponte' }, '', '--r:10deg')}</span></div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('roModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('roModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('roN', n, o.n === n, n)).join('')}</div>
-    <ul class="tr-reg"><li>Jogue a mesma cor ou número: o peão anda o número</li><li>Caiu na casa de alguém? Batalha de dados</li><li>Leve os 4 peões ao centro para vencer</li></ul>
     <button class="jg-nova xz-jogar" data-a="roComecar">Começar partida</button></div>`, 'medio jgx');
 }
 function roComecar() { const { modo, n } = E.roEsc, m = roBaralho(), cores = { 2: ['b', 'r'], 3: ['b', 'y', 'r'], 4: ['b', 'y', 'r', 'g'] }[n];
@@ -19160,6 +19178,114 @@ function roPlacar(L) { if ($('roFimC')) return; const eu = L.modo === 'ia' && L.
   const o = L.js.map((j, n) => [j, n, j.ps.reduce((a, p) => a + Math.max(0, Math.min(RO_M, p + 1)), 0)]).sort((a, b) => b[2] - a[2]);
   d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>4 peões no centro</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.ps.filter(p => p >= RO_M).length} de 4</span></li>`).join('')}</ol>`;
   $('roTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } }
+// ---------- Desenhos do manual: tabuleirinhos, peças, setas e marcas ----------
+/** Tabuleiro n×m. o.pc: [[i, tipo, cor]] (tipo: texto/símbolo ou 'o' = disco), o.pt: casas com ponto, o.hl: casas destacadas, o.x: casas com x, o.set: [[de, para]] setas, o.xadrez: casas alternadas. */
+function mnTab(n, o = {}) { const m = o.m || n, s = 20, W = n * s, H = m * s, xy = i => [(i % n) * s + s / 2, Math.floor(i / n) * s + s / 2]; let g = '';
+  for (let i = 0; i < n * m; i++) { const [x, y] = xy(i), esc2 = o.xadrez ? ((i % n) + Math.floor(i / n)) % 2 : 0; g += `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="${(o.hl || []).includes(i) ? 'rgba(250,204,21,.45)' : o.xadrez ? (esc2 ? '#a06a3d' : '#ecd5ae') : o.fundo || '#1e293b'}" stroke="${o.xadrez ? 'none' : 'rgba(148,163,184,.25)'}" stroke-width=".6"/>`; }
+  (o.pt || []).forEach(i => { const [x, y] = xy(i); g += `<circle cx="${x}" cy="${y}" r="3" fill="#22c55e" opacity=".9"/>`; });
+  (o.x || []).forEach(i => { const [x, y] = xy(i); g += `<path d="M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>`; });
+  (o.set || []).forEach(([a, b]) => { const [x1, y1] = xy(a), [x2, y2] = xy(b), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, ex = x2 - ux * 6, ey = y2 - uy * 6;
+    g += `<path d="M${x1 + ux * 6} ${y1 + uy * 6}L${ex} ${ey}" stroke="#facc15" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M${ex + ux * 4} ${ey + uy * 4}L${ex - uy * 3.5} ${ey + ux * 3.5}L${ex + uy * 3.5} ${ey - ux * 3.5}Z" fill="#facc15"/>`; });
+  (o.pc || []).forEach(([i, t, c]) => { const [x, y] = xy(i); g += t === 'o' ? `<circle cx="${x}" cy="${y + 1}" r="7.2" fill="rgba(0,0,0,.35)"/><circle cx="${x}" cy="${y}" r="7.2" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>${o.dama && o.dama.includes(i) ? `<path d="M${x - 3.5} ${y + 1.5}l1-4 2.5 2.5 2.5-2.5 1 4z" fill="#facc15"/>` : ''}`
+    : `<text x="${x}" y="${y + 5.5}" text-anchor="middle" font-size="17" fill="${c || '#111'}" stroke="${c === '#fff' ? '#111' : '#fff'}" stroke-width=".9" paint-order="stroke" font-family="'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',serif">${t}</text>`; });
+  return `<svg class="mn-svg" viewBox="0 0 ${W} ${H}" style="aspect-ratio:${W}/${H}">${g}</svg>`; }
+const MN_DADO = v => `<span class="ro-d" style="--c:${v.c || '#e11d48'}">${(LD_PIPS[v.n] || []).map(i => `<i style="grid-area:${Math.ceil(i / 3)}/${(i - 1) % 3 + 1}"></i>`).join('')}</span>`;
+const mnDados = (a, b) => `<div class="mn-dados"><span>${a.map(n => MN_DADO({ n, c: '#e11d48' })).join('')}</span><em>×</em><span>${b.map(n => MN_DADO({ n, c: '#2563eb' })).join('')}</span></div>`;
+const mnCartaJ = (v, naipe) => `<span class="mn-cj ${'♥♦'.includes(naipe) ? 'v' : ''}"><b>${v}</b><i>${naipe}</i></span>`;
+function mnPontos(q, linhas, caixas) { const s = 22, W = q * s + 10; let g = ''; // linhas: [[i1, i2, cor]] em pontos; caixas: [[i, cor]]
+  caixas.forEach(([i, c]) => { const x = (i % (q - 1)) * s + 5, y = Math.floor(i / (q - 1)) * s + 5; g += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}" opacity=".45" rx="3"/>`; });
+  linhas.forEach(([a, b, c]) => { g += `<line x1="${(a % q) * s + 5}" y1="${Math.floor(a / q) * s + 5}" x2="${(b % q) * s + 5}" y2="${Math.floor(b / q) * s + 5}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`; });
+  for (let i = 0; i < q * q; i++) g += `<circle cx="${(i % q) * s + 5}" cy="${Math.floor(i / q) * s + 5}" r="2.4" fill="#e2e8f0"/>`;
+  return `<svg class="mn-svg" viewBox="0 0 ${W} ${W}">${g}</svg>`; }
+function mnLetras(n, txt, hl) { const s = 20; let g = ''; [...txt].forEach((ch, i) => { const x = (i % n) * s, y = Math.floor(i / n) * s, on = hl.includes(i);
+    g += `<rect x="${x + 1}" y="${y + 1}" width="${s - 2}" height="${s - 2}" rx="4" fill="${on ? '#fde68a' : '#1e293b'}"/><text x="${x + s / 2}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="800" fill="${on ? '#3b2a1a' : '#cbd5e1'}" font-family="Urbanist,sans-serif">${ch}</text>`; });
+  return `<svg class="mn-svg" viewBox="0 0 ${n * s} ${Math.ceil(txt.length / n) * s}">${g}</svg>`; }
+function mnSudoku(vals, hl) { const s = 22; let g = ''; vals.forEach((v, i) => { const x = (i % 3) * s, y = Math.floor(i / 3) * s; g += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${i === hl ? 'rgba(250,204,21,.4)' : '#f8fafc'}" stroke="#94a3b8" stroke-width=".8"/>${v ? `<text x="${x + 11}" y="${y + 16}" text-anchor="middle" font-size="13" font-weight="${i === hl ? 900 : 600}" fill="${i === hl ? '#b45309' : '#1e293b'}" font-family="Urbanist,sans-serif">${v}</text>` : ''}`; });
+  return `<svg class="mn-svg" viewBox="-1 -1 68 68"><g>${g}</g><rect x="0" y="0" width="66" height="66" fill="none" stroke="#1e293b" stroke-width="2"/></svg>`; }
+const MN_FORCA = `<svg class="mn-svg" viewBox="0 0 80 70"><path d="M8 66h40M18 66V6h30v8" stroke="#a16207" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="48" cy="20" r="6" stroke="#e2e8f0" stroke-width="2.5" fill="none"/><path d="M48 26v16M48 30l-8 7M48 30l8 7" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/><path d="M48 42l-7 10M48 42l7 10" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 3" opacity=".45"/></svg>`;
+const MN_COBRA = (() => { const n = 8, s = 12; let g = `<rect width="${n * s}" height="${n * s}" fill="#0f172a"/>`; [[1, 5], [2, 5], [3, 5], [3, 4], [3, 3], [4, 3]].forEach(([x, y], k, a) => { g += `<rect x="${x * s + 1}" y="${y * s + 1}" width="${s - 2}" height="${s - 2}" rx="3" fill="${k === a.length - 1 ? '#4ade80' : '#22c55e'}"/>`; });
+  g += `<circle cx="${6 * s + 6}" cy="${3 * s + 6}" r="4.5" fill="#ef4444"/><path d="M${4 * s + 14} ${3 * s + 6}h12" stroke="#facc15" stroke-width="1.6" stroke-dasharray="2 2"/>`; return `<svg class="mn-svg" viewBox="0 0 ${n * s} ${n * s}">${g}</svg>`; })();
+const mnFig = (svg, cap) => `<figure class="mn-fig">${svg}<figcaption>${cap}</figcaption></figure>`;
+const MN_PE = { p: '♟', t: '♜', b: '♝', c: '♞', d: '♛', r: '♚' };
+const mnLinha = (c, d, n) => { const r = []; for (let k = 1; k < n; k++) { const x = c % n + d[0] * k, y = Math.floor(c / n) + d[1] * k; if (x < 0 || y < 0 || x >= n || y >= n) break; r.push(y * n + x); } return r; };
+const mnRaios = (c, n, ds) => ds.flatMap(d => mnLinha(c, d, n));
+const MN_RETA = [[1, 0], [-1, 0], [0, 1], [0, -1]], MN_DIAG = [[1, 1], [-1, 1], [1, -1], [-1, -1]];
+function mnHex() { const cx = 60, cy = 52, R = 44, v = [...Array(6)].map((_, k) => [cx + R * Math.cos(Math.PI / 3 * k - Math.PI / 6 * 0), cy + R * Math.sin(Math.PI / 3 * k)]), n = [5, 1, 4, 2, 5, 0];
+  return `<svg class="mn-svg" viewBox="10 4 100 96">${v.map((p, k) => trPecaSvg([3, n[k], n[(k + 1) % 6]], [[cx, cy], p, v[(k + 1) % 6]])).join('')}<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#facc15" stroke-width="2"/></svg>`; }
+const MN_W = '#fff', MN_K = '#111';
+const mnMais = () => ({
+  xz: { n: 'Xadrez', tag: 'Tabuleiro · 2 pessoas', obj: 'Dar xeque-mate: deixar o rei adversário atacado e sem nenhuma saída.', a: 'jogoXadrez', s: [
+    { t: 'O tabuleiro', l: ['8 × 8 casas. Cada um começa com 16 peças: 8 peões, 2 torres, 2 cavalos, 2 bispos, a dama e o rei.', 'As brancas começam. Cada um move uma peça por vez.', 'Para capturar, a peça vai para a casa da peça adversária e a tira do jogo.'] },
+    { t: 'Como cada peça anda', l: ['Os pontos verdes mostram as casas possíveis.'], f: [
+      [mnTab(5, { xadrez: 1, pc: [[17, MN_PE.p, MN_W], [11, '♟', MN_K]], pt: [12, 7], hl: [11] }), 'Peão: anda 1 para a frente (2 na primeira vez) e captura na diagonal'],
+      [mnTab(5, { xadrez: 1, pc: [[12, MN_PE.t, MN_W]], pt: mnRaios(12, 5, MN_RETA) }), 'Torre: em linha reta, quantas casas quiser'],
+      [mnTab(5, { xadrez: 1, pc: [[12, MN_PE.b, MN_W]], pt: mnRaios(12, 5, MN_DIAG) }), 'Bispo: na diagonal'],
+      [mnTab(5, { xadrez: 1, pc: [[12, MN_PE.c, MN_W]], pt: [1, 3, 5, 9, 15, 19, 21, 23] }), 'Cavalo: em L, e pula as outras peças'],
+      [mnTab(5, { xadrez: 1, pc: [[12, MN_PE.d, MN_W]], pt: mnRaios(12, 5, MN_RETA.concat(MN_DIAG)) }), 'Dama: em qualquer direção'],
+      [mnTab(5, { xadrez: 1, pc: [[12, MN_PE.r, MN_W]], pt: [6, 7, 8, 11, 13, 16, 17, 18] }), 'Rei: uma casa em qualquer direção']] },
+    { t: 'Xeque e xeque-mate', l: ['Xeque: o rei está sendo atacado. Você precisa tirar o rei do ataque, bloquear ou capturar quem ataca.', 'Xeque-mate: não há como sair do xeque. Fim de jogo.', 'Nunca é permitido deixar o próprio rei em xeque.'], f: [
+      [mnTab(5, { xadrez: 1, pc: [[2, MN_PE.r, MN_K], [7, MN_PE.d, MN_W], [12, MN_PE.r, MN_W]], hl: [2], x: [1, 3, 6, 8] }), 'Mate: a dama ataca o rei e cobre as fugas; o rei branco protege a dama']] },
+    { t: 'Lances especiais', l: ['Roque: rei e torre trocam de lado, se nenhum dos dois se mexeu, o caminho está livre e o rei não passa por casa atacada.', 'En passant: o peão que anda 2 casas e para ao lado de um peão adversário pode ser capturado como se tivesse andado 1.', 'Promoção: o peão que chega à última fileira vira dama, torre, bispo ou cavalo.'], f: [
+      [mnTab(8, { m: 1, xadrez: 1, pc: [[6, MN_PE.r, MN_W], [5, MN_PE.t, MN_W]], set: [[4, 6], [7, 5]] }), 'Roque pequeno: o rei anda 2 e a torre pula para o outro lado'],
+      [mnTab(3, { xadrez: 1, pc: [[4, MN_PE.p, MN_W], [1, MN_PE.d, MN_W]], set: [[4, 1]] }), 'Promoção']] },
+    { t: 'Empate', l: ['Afogamento: quem joga não tem lance possível e não está em xeque.', 'A mesma posição três vezes, peças insuficientes para dar mate, ou 50 lances sem captura nem lance de peão.'] },
+    { t: 'Dicas', l: ['Controle o centro do tabuleiro.', 'Desenvolva cavalos e bispos cedo e faça o roque.', 'Antes de jogar, veja o que o adversário ameaça.'] }] },
+  dm: { n: 'Damas', tag: 'Tabuleiro · 2 pessoas', obj: 'Capturar todas as peças do adversário ou deixá-lo sem jogada.', a: 'jogoDamas', s: [
+    { t: 'O tabuleiro', l: ['8 × 8 casas, jogando só nas escuras. Cada um começa com 12 peças.', 'Cada um move uma peça por vez.'] },
+    { t: 'Andar', l: ['A peça anda uma casa na diagonal, sempre para a frente.'], f: [[mnTab(5, { xadrez: 1, pc: [[17, 'o', '#dc2626']], pt: [11, 13] }), 'Uma casa na diagonal, para a frente']] },
+    { t: 'Capturar', l: ['Pule a peça adversária que está ao lado, caindo na casa vazia logo atrás.', 'A peça comum captura para a frente e para trás.', 'Dá para emendar várias capturas seguidas no mesmo lance.', 'Capturar é obrigatório. Se houver mais de um caminho, vale o que captura mais peças.'], f: [
+      [mnTab(5, { xadrez: 1, pc: [[17, 'o', '#dc2626'], [11, 'o', '#292524']], x: [11], set: [[17, 5]] }), 'Captura: pula a peça e ela sai'],
+      [mnTab(5, { xadrez: 1, pc: [[21, 'o', '#dc2626'], [17, 'o', '#292524'], [7, 'o', '#292524']], x: [17, 7], set: [[21, 13], [13, 1]] }), 'Captura dupla no mesmo lance']] },
+    { t: 'Dama', l: ['A peça que chega à última fileira do outro lado vira dama.', 'A dama anda quantas casas quiser na diagonal, para a frente e para trás, e captura de longe.'], f: [[mnTab(5, { xadrez: 1, pc: [[21, 'o', '#dc2626']], dama: [21], pt: [17, 13, 9, 15] }), 'Dama: várias casas na diagonal']] },
+    { t: 'Dicas', l: ['Peças nas bordas são mais difíceis de capturar.', 'Cuidado: a captura obrigatória pode ser uma armadilha.', 'Manter a última fileira protegida atrasa as damas do adversário.'] }] },
+  ld: { n: 'Ludo', tag: 'Tabuleiro · 2 a 4 pessoas', obj: 'Levar os 4 peões da base até o centro antes dos outros.', a: 'jogoLudo', s: [
+    { t: 'O tabuleiro', l: ['Cada cor tem uma base no canto, uma casa de saída e uma reta colorida que leva ao centro.'], f: [[`<div class="mn-ld">${ldSvg('mnld', true)}</div>`, 'Bases nos cantos, retas coloridas até o centro']] },
+    { t: 'Na sua vez', l: ['Jogue o dado e ande com um peão o número que saiu.', 'Para tirar um peão da base, precisa sair 6.', 'Tirou 6, joga de novo. Três 6 seguidos: perde a vez.'], f: [[`<div class="mn-dados"><span>${MN_DADO({ n: 6, c: '#16a34a' })}</span></div>`, '6: sai da base e joga de novo']] },
+    { t: 'Capturar', l: ['Parou na casa de um peão adversário, ele volta para a base.', 'As casas com estrela são seguras: lá ninguém é capturado.'] },
+    { t: 'Chegada', l: ['Depois da volta, o peão entra na reta da sua cor.', 'Para chegar ao centro precisa do número exato.', 'Vence quem levar os 4 primeiro.'] }] },
+  tr: { n: 'Dominó triangular', tag: 'Dominó · 2 a 4 pessoas', obj: 'Fazer mais pontos encaixando peças de três pontas.', a: 'jogoTri', s: [
+    { t: 'As peças', l: ['Cada peça é um triângulo com um número de 0 a 5 em cada ponta.', 'Com 2 jogadores cada um recebe 9 peças; com mais, 7. O resto fica no monte.'] },
+    { t: 'Encaixar', l: ['Coloque a peça encostada em outra. As pontas que se tocam precisam ter o mesmo número.', 'Toque na peça, depois num espaço verde. Se der para girar, use Girar.', 'Você ganha a soma dos números da peça.'], f: [[`<svg class="mn-svg" viewBox="0 0 150 70">${trPecaSvg([1, 3, 5], [[40, 4], [72, 62], [8, 62]])}${trPecaSvg([3, 5, 2], [[40, 4], [104, 4], [72, 62]], 'b')}${trPecaSvg([5, 0, 2], [[72, 62], [104, 4], [136, 62]])}</svg>`, 'As pontas que se tocam têm o mesmo número']] },
+    { t: 'Hexágono', l: ['Fechou um hexágono de 6 peças em volta de um ponto? Ganha +50.'], f: [[mnHex(), 'Seis peças em volta do mesmo ponto: +50']] },
+    { t: 'Sem jogada', l: ['Compre uma peça (−5 pontos), até 3 vezes.', 'Se ainda não der, passe a vez (−10).'] },
+    { t: 'Fim', l: ['Quem acabar as peças ganha +25 e a soma das peças que sobraram com os outros.', 'Se ninguém conseguir jogar, a partida acaba.', 'Vence quem tiver mais pontos.'] }] },
+  rn: { n: 'Reinos', tag: 'Estratégia · 2 a 6 pessoas', obj: 'Cumprir seu objetivo secreto ou conquistar o mapa inteiro, conforme o modo.', a: 'jogoReinos', s: [
+    { t: 'O mapa', l: ['O mapa é dividido em territórios, agrupados em 6 reinos.', 'Quem tem um reino inteiro ganha tropas extras toda rodada.'], f: [[`<div class="mn-rn">${rnMini()}</div>`, 'Cada cor de fundo é um reino']] },
+    { t: 'Objetivos', l: ['Objetivo secreto: por exemplo, conquistar dois reinos, ou um certo número de territórios.', 'Mapa inteiro: vence quem dominar todos os territórios.'] },
+    { t: 'Sua vez', l: ['1. Reforço: receba tropas (metade dos seus territórios, no mínimo 3) e o bônus dos reinos completos, e coloque nos seus territórios.', '2. Ataque: de um território com 2 ou mais tropas, ataque um vizinho quantas vezes quiser.', '3. Mover: no fim, mova tropas entre seus territórios vizinhos.'] },
+    { t: 'Batalha', l: ['Quem ataca rola até 3 dados (uma tropa sempre fica para trás); quem defende rola até 3.', 'Os dados se comparam em pares, do maior para o menor. Cada par perdido tira uma tropa. Empate fica com a defesa.', 'Zerou o território? Ele é seu e você leva de 1 a 3 tropas para lá.'], f: [[mnDados([6, 4, 2], [5, 4]), '6 vence 5; 4 empata com 4 (defesa ganha): cada lado perde 1']] },
+    { t: 'Cartas', l: ['Conquistou pelo menos um território na vez, ganha uma carta.', 'Três cartas com o mesmo símbolo, ou três diferentes, viram tropas: 4, 6, 8, 10, 12, 15 e depois +5 a cada troca.', 'Com 5 cartas, a troca é obrigatória.'] }] },
+  il: { n: 'Ilhas no céu', tag: 'Do jardim', obj: 'Ir o mais longe possível pulando de ilha em ilha.', a: 'jogoIlhas', s: [
+    { t: 'Como jogar', l: ['Toque na esquerda ou na direita da tela para pular para aquele lado.', 'Pegue as moedas no caminho: elas vão para o seu jardim.', 'Caiu, a partida acaba. Tente bater o seu recorde.', 'Dá para trocar o personagem no botão do topo.'], f: [[`<div class="mn-il">${IL_ARTE}</div>`, 'Cada ilha é um degrau']] }] },
+  cb: { n: 'Cobrinha', tag: 'Arcade', obj: 'Crescer o máximo possível sem bater.', a: 'jogoCobra', s: [
+    { t: 'Como jogar', l: ['No celular, arraste o dedo para qualquer lado. No computador, use as setas ou W A S D.', 'Coma as frutas: a cobra cresce e fica mais rápida.', 'Bateu na parede ou no próprio corpo, acabou.', 'Toque na tela para pausar.'], f: [[MN_COBRA, 'Vá até a fruta sem bater em você mesma']] }] },
+  rv: { n: 'Reversi', tag: 'Tabuleiro · 2 pessoas', obj: 'Terminar com mais peças da sua cor no tabuleiro.', a: 'jogoRv', s: [
+    { t: 'Como jogar', l: ['Começa com 4 peças no meio, 2 de cada cor.', 'Coloque uma peça de forma que peças adversárias fiquem presas em linha entre ela e outra sua (reta ou diagonal).', 'As peças presas viram para a sua cor.', 'Só vale jogada que vire pelo menos uma peça. Sem jogada, a vez passa.'], f: [
+      [mnTab(5, { m: 1, pc: [[0, 'o', '#111'], [1, 'o', '#f8fafc'], [2, 'o', '#f8fafc'], [3, 'o', '#111']], hl: [3] }), 'A preta jogou na casa amarela...'],
+      [mnTab(5, { m: 1, pc: [[0, 'o', '#111'], [1, 'o', '#111'], [2, 'o', '#111'], [3, 'o', '#111']] }), '...e as brancas do meio viraram']] },
+    { t: 'Dicas', l: ['Os cantos nunca viram: são as melhores casas.', 'Evite as casas vizinhas dos cantos no começo.'] }] },
+  pt: { n: 'Pontinhos', tag: 'Papel e caneta · 2 a 4 pessoas', obj: 'Fechar mais quadradinhos que os outros.', a: 'jogoPt', s: [
+    { t: 'Como jogar', l: ['Na sua vez, ligue dois pontos vizinhos com uma linha.', 'Fechou o quarto lado de um quadradinho? Ele fica com a sua cor e você joga de novo.', 'Quando todos fecharem, vence quem tiver mais quadradinhos.'], f: [
+      [mnPontos(3, [[0, 1, '#60a5fa'], [0, 3, '#f472b6'], [1, 4, '#60a5fa'], [3, 4, '#facc15']], [[0, '#facc15']]), 'A última linha fechou o quadradinho'],
+      [mnPontos(3, [[1, 2, '#60a5fa'], [2, 5, '#f472b6'], [4, 5, '#60a5fa']], []), 'Cuidado com o terceiro lado: ele dá a caixa para o próximo']] }] },
+  ad: { n: 'Adedonha', tag: 'Com alguém', obj: 'Fazer mais pontos escrevendo palavras com a letra sorteada.', a: 'jogoAd', s: [
+    { t: 'Como jogar', l: ['Uma letra é sorteada.', 'Escreva uma palavra para cada tema: Nome, Cidade, Animal, Fruta e Objeto, todas começando com essa letra.', 'Quem terminar primeiro pode parar a rodada.'], f: [[`<table class="mn-tb"><tr><th>Letra M</th><th></th><th>Pontos</th></tr><tr><td>Nome</td><td>Maria</td><td>10</td></tr><tr><td>Cidade</td><td>Manaus</td><td>5</td></tr><tr><td>Animal</td><td>Macaco</td><td>10</td></tr><tr><td>Fruta</td><td>Manga</td><td>5</td></tr><tr><td>Objeto</td><td>Mesa</td><td>10</td></tr></table>`, 'Manaus e Manga também foram escritas por outra pessoa']] },
+    { t: 'Pontos', l: ['10 pontos para a resposta que só você escreveu.', '5 pontos se alguém escreveu a mesma.', 'Em branco ou com a letra errada não pontua.'] }] },
+  ds: { n: 'Desenha e adivinha', tag: 'Com alguém', obj: 'Adivinhar o que o outro está desenhando, e desenhar bem para ele acertar.', a: 'jogoDs', s: [
+    { t: 'Como jogar', l: ['Uma pessoa recebe uma palavra secreta e desenha na tela, sem escrever letras.', 'A outra tenta adivinhar a palavra.', 'Acertou, ganha ponto. Depois vocês trocam de lugar.'] }] },
+  fc: { n: 'Forca', tag: 'Palavras', obj: 'Descobrir a palavra secreta antes de o boneco ficar completo.', a: 'jogoForca', s: [
+    { t: 'Como jogar', l: ['Escolha um tema e toque numa letra por vez.', 'Se a letra existe, ela aparece em todos os lugares da palavra.', 'Se não existe, uma parte do boneco é desenhada. Com 6 erros, você perde.', 'Acentos não contam: o A vale para Á, Ã e Â.'], f: [[MN_FORCA, 'Faltam 2 erros para completar o boneco']] }] },
+  cc: { n: 'Caça-palavras', tag: 'Um novo por dia', obj: 'Achar todas as palavras escondidas na grade.', a: 'jogoCaca', s: [
+    { t: 'Como jogar', l: ['A grade tem 10 × 10 letras e as palavras de um tema.', 'Arraste o dedo da primeira até a última letra da palavra.', 'As palavras podem estar na horizontal, na vertical ou na diagonal.', 'Todo dia tem um novo, e dá para jogar extras.'], f: [[mnLetras(5, 'SOLXAMARLUAQRTEPNUVE', [0, 1, 2, 5, 6, 7]), 'SOL e MAR achados']] }] },
+  pc: { n: 'Paciência', tag: 'Cartas · sozinho', obj: 'Montar as quatro pilhas de cada naipe, do Ás ao Rei.', a: 'jogoPaciencia', s: [
+    { t: 'A mesa', l: ['Sete colunas com cartas viradas e a de cima aberta.', 'O monte para virar cartas quando travar.', 'Quatro espaços em cima, um para cada naipe.'] },
+    { t: 'Como jogar', l: ['Nas colunas, coloque uma carta sobre outra de valor uma acima e cor diferente: 6 vermelho sobre 7 preto.', 'Dá para mover um grupo inteiro de cartas em ordem.', 'Só o Rei vai para uma coluna vazia.', 'Nas pilhas de cima, siga o mesmo naipe: Ás, 2, 3... até o Rei.'], f: [[`<div class="mn-cjs">${mnCartaJ('8', '♠')}${mnCartaJ('7', '♥')}${mnCartaJ('6', '♣')}${mnCartaJ('5', '♦')}</div>`, 'Descendo e alternando as cores']] }] },
+  jv: { n: 'Jogo da velha', tag: 'Rápido · 2 a 4 pessoas', obj: 'Fazer uma linha com as suas marcas.', a: 'jogoVelha', s: [
+    { t: 'Como jogar', l: ['Com 2 pessoas: grade 3 × 3, vence quem fizer 3 em linha, coluna ou diagonal.', 'Com 3 ou 4 pessoas a grade cresce e precisa de 4 em linha.', 'Grade cheia sem linha: empate.'], f: [[mnTab(3, { pc: [[0, '✕', '#60a5fa'], [4, '✕', '#60a5fa'], [8, '✕', '#60a5fa'], [1, '◯', '#f472b6'], [2, '◯', '#f472b6']], hl: [0, 4, 8] }), 'Três em diagonal']] }] },
+  mm: { n: 'Memória', tag: 'Cartas · sozinho', obj: 'Achar os 8 pares com o menor número de jogadas.', a: 'jogoMemoria', s: [
+    { t: 'Como jogar', l: ['Vire duas cartas.', 'Se forem iguais, ficam abertas.', 'Se forem diferentes, viram de volta: tente lembrar onde estavam.'] }] },
+  sd: { n: 'Sudoku', tag: 'Raciocínio', obj: 'Completar a grade 9 × 9 com números de 1 a 9.', a: 'jogoSudoku', s: [
+    { t: 'Como jogar', l: ['Cada número aparece uma só vez em cada linha, em cada coluna e em cada quadrado 3 × 3.', 'Escolha o nível: Fácil (40 números prontos), Médio (32) ou Difícil (26).', 'Toque numa casa e depois no número.'], f: [[mnSudoku([5, 3, 4, 6, 7, 8, 1, 9, 2], 2), 'Um quadrado 3 × 3 completo: de 1 a 9, sem repetir']] }] } });
 // ---------- Como jogar: manual de cada jogo ----------
 const MN_C = (c, v) => ({ c, v });
 const JG_MAN = {
@@ -19215,10 +19341,11 @@ const JG_MAN = {
     { t: 'Como jogar', l: ['Vire duas cartas.', 'Iguais ficam abertas, diferentes voltam.'] }] },
   sd: { n: 'Sudoku', tag: 'Raciocínio', obj: 'Completar a grade com números de 1 a 9.', a: 'jogoSudoku', s: [
     { t: 'Como jogar', l: ['Cada número aparece uma vez só em cada linha, coluna e quadrado 3×3.'] }] } };
-function jgManuais() { abrirVeu(`${jgTopo('Como jogar')}<div class="mn-lista">${Object.entries(JG_MAN).map(([k, M]) => `<button class="mn-l" data-a="jgManual" data-v="${k}"><span><b>${esc(M.n)}</b><small>${esc(M.tag)}</small></span>${ic('chev')}</button>`).join('')}</div>`, 'medio jgx'); }
-function jgManual(k) { const M = JG_MAN[k]; if (!M) return; let n = 0;
+let mnPronto = 0; const mnGarante = () => { if (!mnPronto) { Object.assign(JG_MAN, mnMais()); mnPronto = 1; } };
+function jgManuais() { mnGarante(); abrirVeu(`${jgTopo('Como jogar')}<div class="mn-lista">${Object.entries(JG_MAN).map(([k, M]) => `<button class="mn-l" data-a="jgManual" data-v="${k}"><span><b>${esc(M.n)}</b><small>${esc(M.tag)}</small></span>${ic('chev')}</button>`).join('')}</div>`, 'medio jgx'); }
+function jgManual(k) { mnGarante(); const M = JG_MAN[k]; if (!M) return; let n = 0;
   abrirVeu(`${jgTopo('Como jogar')}<div class="mn"><div class="mn-hero"><small>${esc(M.tag)}</small><h2>${esc(M.n)}</h2><p>${esc(M.obj)}</p></div>
-    ${M.s.map(x => `<section class="mn-s"><h4><em>${++n}</em>${esc(x.t)}</h4>${x.c ? `<div class="mn-cts">${x.c.map(([c, t, d]) => `<div class="mn-ct">${ctCarta(c)}<div class="mn-tx"><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>` : `<ul>${x.l.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`}</section>`).join('')}
+    ${M.s.map(x => `<section class="mn-s"><h4><em>${++n}</em>${esc(x.t)}</h4>${x.l && x.c ? `<ul>${x.l.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${x.c ? `<div class="mn-cts">${x.c.map(([c, t, d]) => `<div class="mn-ct">${ctCarta(c)}<div class="mn-tx"><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>` : `<ul>${(x.l || []).map(l => `<li>${esc(l)}</li>`).join('')}</ul>`}${x.f ? `<div class="mn-figs">${x.f.map(([g, c]) => mnFig(g, c)).join('')}</div>` : ''}</section>`).join('')}
     <div class="mn-ops"><button class="tr-b" data-a="jgManuais">${ic('chevl')} Todos os jogos</button><button class="tr-b ok" data-a="${M.a}">Jogar</button></div></div>`, 'medio jgx'); }
 // ---------- Ludo: 2 a 4 jogadores, contra o celular ou todos no mesmo celular ----------
 const LD_LS = 'mdd_ludo', LD_ORD = ['g', 'y', 'r', 'b'];
@@ -19270,15 +19397,15 @@ function ldSalva() { const L = E.ld; if (!E.ldOn) return ls.set(LD_LS, L); const
 function ldEstadoOn(np) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
   return { modo: 'on', np, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
 function ldAbrirOnline(p, s) { E.ldOn = { pid: p.id, eu: p.membros.indexOf(meuUid()) }; E.ld = s; desenharLudo(); }
-function jogoLudo() { E.ldOn = null; const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
+function jogoLudo() { E.ldOn = null; E.capaVista = null; const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
 function ldEscolha() {
   const s = ls.get(LD_LS) || {}; E.ldEsc = E.ldEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4, cor: (s.js && s.js[0].c) || 'b' }; const o = E.ldEsc;
   const op = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
-  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa">${ldSvg('ldk', true)}</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa ${capaAnim('ld')}">${ldSvg('ldk', true)}</div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ldModo', 'on', o.modo === 'on', 'Online')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
     ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="--c:${LD_C[c].c};--e:${LD_C[c].e};--l:${LD_C[c].l}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
-    <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button></div>`, 'medio jgx');
+    <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ld">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
 function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls.set(TB_LS + '_ld', { modo: 'cel', np: n }); return tbAbrir('ld', 'on'); } E.ldOn = null; const i0 = LD_ORD.indexOf(cor);
   const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
@@ -19450,10 +19577,10 @@ Object.assign(ACOES, {
     const r = ilRec(); r.bicho = v; jgSalvar('ilhas', r); E.ilBicho = v; if (IL) IL.bicho(v); vibrar(6); som('ok'); ilFecharEsc(); ilTelaIni(); ilFotoTopo(); },
 });
 // ---------- Xadrez ----------
-function jogoXadrez() { const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
+function jogoXadrez() { E.capaVista = null; const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; return desenharXadrez(); } novoXadrezEscolha(); }
 function novoXadrezEscolha() {
   const s = ls.get(XZ_LS) || {};
-  abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo">${tbModosProprio('xz')}<div class="xz-rei">♚</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Xadrez')}<div class="xz-novo">${tbModosProprio('xz')}<div class="xz-rei ${capaAnim('xz')}">♚</div><h3>Nova partida</h3>
     <small>Nível</small><div class="xz-op">${[['facil', 'Fácil', 'Para aprender'], ['medio', 'Médio', 'Desafio honesto'], ['dificil', 'Difícil', 'Pensa 3 lances']].map(([k, n, d]) => `<button class="${(s.nivel || 'medio') === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
     <small>Suas peças</small><div class="xz-op">${[['w', 'Brancas', 'Você começa'], ['b', 'Pretas', 'O sistema começa']].map(([k, n, d]) => `<button class="${(s.eu || 'w') === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b><small>${d}</small></button>`).join('')}</div>
     <button class="xz-jogar" data-a="xzComecar">Começar partida</button></div>`, 'medio jgx');
