@@ -6193,7 +6193,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '235', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '236', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17383,7 +17383,6 @@ function telaJogos() {
     ${card('jogoRv', 'jk-rv', 'Reversi', 'TABULEIRO', tbInfo('rv', 'Cerque e vire as peças do outro'), `<i class="rv-arte"><b></b><b></b><b></b><b></b></i>`)}
     ${card('jogoPt', 'jk-pt', 'Pontinhos', 'PAPEL E CANETA', tbInfo('pt', 'Ligue os pontos e feche caixinhas'), `<i class="pt-arte"><svg viewBox="0 0 92 92"><g stroke-width="5" stroke-linecap="round"><path d="M14 14h32M14 14v32M46 14v32" stroke="#fb7185"/><path d="M14 46h32M46 46h32M78 46v32" stroke="#93c5fd"/></g><rect x="17" y="17" width="26" height="26" rx="4" fill="rgba(251,113,133,.35)"/>${[14, 46, 78].map(y => [14, 46, 78].map(x => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('')).join('')}</svg></i>`)}
     ${card('jogoAd', 'jk-ad', 'Adedonha', 'COM ALGUÉM', tbInfo('ad', 'Sorteia a letra e cada um responde'), `<i class="ad-arte">M</i>`)}
-    ${card('jogoDs', 'jk-ds', 'Desenha e adivinha', 'COM ALGUÉM', tbInfo('ds', 'Um desenha, o outro adivinha'), `<i class="ds-arte">🎨</i>`)}
     ${card('jogoForca', 'jk-fc', 'Forca', 'PALAVRAS', r.forca ? `${r.forca.v} acertos${r.forca.seq > 1 ? ` · 🔥 ${r.forca.seq} seguidos` : ''}` : 'Animais, frutas, países e mais', `<i class="fc-arte"><b>F</b><b></b><b>R</b><b></b></i>`)}
     ${card('jogoCaca', 'jk-cc', 'Caça-palavras', 'DO DIA', (ls.get(CC_LS) || {}).dia === hojeIso() ? `Hoje: ${((ls.get(CC_LS) || {}).achou || []).length} palavras achadas` : 'Um novo todo dia', `<i class="cc-arte">${'SOLXAMARLUAQ'.split('').map((l, i) => `<b class="${[0, 1, 2, 5, 6, 7].includes(i) ? 'on' : ''}">${l}</b>`).join('')}</i>`)}
     ${card('jogoPaciencia', 'jk-pc', 'Paciência', 'CARTAS', ls.get(PC_LS) && !ls.get(PC_LS).fim ? 'Jogo em andamento · continuar' : r.paciencia ? plural(r.paciencia, 'vitória', 'vitórias') : 'O clássico de cartas', `<i class="pc-arte"><b style="--r:-20deg;--x:-22px">K<em>♠</em></b><b class="v" style="--r:0deg;--x:0px">Q<em>♥</em></b><b class="v" style="--r:20deg;--x:22px">A<em>♦</em></b></i>`)}
@@ -19456,8 +19455,6 @@ const mnMais = () => ({
   ad: { n: 'Adedonha', tag: 'Com alguém', obj: 'Fazer mais pontos escrevendo palavras com a letra sorteada.', a: 'jogoAd', s: [
     { t: 'Como jogar', l: ['Uma letra é sorteada.', 'Escreva uma palavra para cada tema: Nome, Cidade, Animal, Fruta e Objeto, todas começando com essa letra.', 'Quem terminar primeiro pode parar a rodada.'], f: [[`<table class="mn-tb"><tr><th>Letra M</th><th></th><th>Pontos</th></tr><tr><td>Nome</td><td>Maria</td><td>10</td></tr><tr><td>Cidade</td><td>Manaus</td><td>5</td></tr><tr><td>Animal</td><td>Macaco</td><td>10</td></tr><tr><td>Fruta</td><td>Manga</td><td>5</td></tr><tr><td>Objeto</td><td>Mesa</td><td>10</td></tr></table>`, 'Manaus e Manga também foram escritas por outra pessoa']] },
     { t: 'Pontos', l: ['10 pontos para a resposta que só você escreveu.', '5 pontos se alguém escreveu a mesma.', 'Em branco ou com a letra errada não pontua.'] }] },
-  ds: { n: 'Desenha e adivinha', tag: 'Com alguém', obj: 'Adivinhar o que o outro está desenhando, e desenhar bem para ele acertar.', a: 'jogoDs', s: [
-    { t: 'Como jogar', l: ['Uma pessoa recebe uma palavra secreta e desenha na tela, sem escrever letras.', 'A outra tenta adivinhar a palavra.', 'Acertou, ganha ponto. Depois vocês trocam de lugar.'] }] },
   fc: { n: 'Forca', tag: 'Palavras', obj: 'Descobrir a palavra secreta antes de o boneco ficar completo.', a: 'jogoForca', s: [
     { t: 'Como jogar', l: ['Escolha um tema e toque numa letra por vez.', 'Se a letra existe, ela aparece em todos os lugares da palavra.', 'Se não existe, uma parte do boneco é desenhada. Com 6 erros, você perde.', 'Acentos não contam: o A vale para Á, Ã e Â.'], f: [[MN_FORCA, 'Faltam 2 erros para completar o boneco']] }] },
   cc: { n: 'Caça-palavras', tag: 'Um novo por dia', obj: 'Achar todas as palavras escondidas na grade.', a: 'jogoCaca', s: [
@@ -19512,8 +19509,6 @@ const JG_MAN = {
     { t: 'Como jogar', l: ['Na sua vez, ligue dois pontos vizinhos.', 'Fechou um quadradinho, ele é seu e você joga de novo.', 'Vence quem tiver mais quadradinhos no fim.'] }] },
   ad: { n: 'Adedonha', tag: 'Com alguém', obj: 'Fazer mais pontos com palavras da letra sorteada.', a: 'jogoAd', s: [
     { t: 'Como jogar', l: ['Uma letra é sorteada.', 'Escreva uma palavra para cada tema começando com essa letra.', 'Ganha ponto cada resposta certa.'] }] },
-  ds: { n: 'Desenha e adivinha', tag: 'Com alguém', obj: 'Adivinhar o que o outro está desenhando.', a: 'jogoDs', s: [
-    { t: 'Como jogar', l: ['Uma pessoa recebe uma palavra e desenha.', 'A outra tenta adivinhar.', 'Depois vocês trocam.'] }] },
   fc: { n: 'Forca', tag: 'Palavras', obj: 'Descobrir a palavra antes de completar o boneco.', a: 'jogoForca', s: [
     { t: 'Como jogar', l: ['Escolha uma letra por vez.', 'Acertou, ela aparece na palavra.', 'Errou, uma parte do boneco é desenhada.'] }] },
   cc: { n: 'Caça-palavras', tag: 'Um novo por dia', obj: 'Achar todas as palavras escondidas.', a: 'jogoCaca', s: [
