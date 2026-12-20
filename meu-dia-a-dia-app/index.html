@@ -6196,7 +6196,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '239', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '240', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -19150,7 +19150,7 @@ function ulPegaTimer(L, k) { clearTimeout(E.ulPegaT); E.ulPegaT = setTimeout(asy
 async function ulJogar(i, cor) { const L = E.ul, quem = L.vez, p = L.js[quem], c = p.mao[i]; if (!c || L.fim) return; E.ulOcup = 1; E.ulNovo = 0; E.ulEscCor = null;
   const deIA = L.modo === 'ia' ? L.vez !== 0 : false, de = deIA ? $('ulj' + L.vez) : document.querySelector(`#ulMao [data-i="${i}"]`); c.r = Math.round(Math.random() * 28 - 14);
   if (!deIA && de) de.style.visibility = 'hidden'; await ctVoa(de, $('ulPilha'), ctCarta(c), { ms: 440, s0: deIA ? .6 : 1, s1: 1.2, r0: deIA ? -30 : 0, rot: c.r });
-  p.mao.splice(i, 1); L.pilha.push(c); L.cor = !ctEsp(c) ? c.c : ctPedeCor(c) ? (cor || L.cor || 'r') : L.cor; // Escudo, Espelho, Troca e ÷2 mantêm a cor da partida if (ctEsp(c)) c.w = L.cor; L.comprou = 0; ctSom('carta'); vibrar(8);
+  p.mao.splice(i, 1); L.pilha.push(c); L.cor = !ctEsp(c) ? c.c : ctPedeCor(c) ? (cor || L.cor || 'r') : L.cor; /* Escudo, Espelho, Troca e ÷2 mantêm a cor da partida */ if (ctEsp(c)) c.w = L.cor; L.comprou = 0; ctSom('carta'); vibrar(8);
   const q = (L.combo ? L.combo.q : 0) + 1, seq = L.combo && L.combo.v === 'seq' ? L.combo : c.v === 'seq' && !L.combo ? { v: 'seq', cor: c.c, carta: c, q: 0 } : null;
   if (c.v === 'seq' && !L.combo) { ctSplash(c, $('ulMesa'), L.cor); await ctPausa(500); }
   if (seq) { if (p.mao.some(x => x.c === seq.cor)) { L.combo = Object.assign(seq, { q: seq.q + 1 }); L.msg = ''; E.ulOcup = 0; ulAtualiza();
