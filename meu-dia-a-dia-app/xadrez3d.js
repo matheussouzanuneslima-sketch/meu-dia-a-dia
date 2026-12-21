@@ -316,16 +316,17 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) pede
 const pede = () => { SUJO = true; if (!ATIVO && EL && EL.isConnected) { ATIVO = true; ULT = 0; RAF = requestAnimationFrame(quadro); } };
 /* Câmera: inclinada ou de cima; sempre enquadra o tabuleiro inteiro em qualquer tela. */
 const _v = () => new T.Vector3();
+let NEVOA_D = 16;
 function posCam() { const a = (EU === 'w' ? 0 : Math.PI) + AZ, el = ELEV, alvo = new T.Vector3(0, 0, 0), dir = new T.Vector3(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el));
   CAM.up.set(0, 1, 0); if (el > 1.45) CAM.up.set(-Math.sin(a), 0, -Math.cos(a)); let D = 14; const cantos = []; [-4.75, 4.75].forEach(x => [-4.75, 4.75].forEach(z => [0, el > 1.3 ? 0 : 1.2].forEach(y => cantos.push(new T.Vector3(x, y, z)))));
   for (let k = 0; k < 5; k++) { CAM.position.copy(alvo).addScaledVector(dir, D); CAM.lookAt(alvo); CAM.updateMatrixWorld(); let mx = 0; cantos.forEach(c => { const p = c.clone().project(CAM); mx = Math.max(mx, Math.abs(p.x), Math.abs(p.y)); }); D *= mx / .94; }
-  CAM.position.copy(alvo).addScaledVector(dir, D); CAM.lookAt(alvo); }
+  CAM.position.copy(alvo).addScaledVector(dir, D); CAM.lookAt(alvo); NEVOA_D = D; if (CENA && CENA.fog) { CENA.fog.near = D + 4; CENA.fog.far = D + 24; } /* névoa só bem atrás do tabuleiro, nunca em cima dele */ }
 function tam() { if (!EL || !R) return; const w = EL.clientWidth || 300, h = EL.clientHeight || 300; R.setSize(w, h, false); CAM.aspect = w / h; CAM.fov = 30; CAM.updateProjectionMatrix(); pede(); }
 
 function cria() { garanteT();
   R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(FRACO ? 1.25 : 1.75, devicePixelRatio || 1)); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .92;
   R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; R.shadowMap.type = T.PCFSoftShadowMap; R.domElement.className = 'x3d-cv';
-  CENA = new T.Scene(); CENA.background = ceu(); CENA.environment = ambiente(R); CENA.fog = new T.Fog(0xe9dcc8, 18, 34);
+  CENA = new T.Scene(); CENA.background = ceu(); CENA.environment = ambiente(R); CENA.fog = new T.Fog(0xe9dcc8, NEVOA_D + 4, NEVOA_D + 24);
   CAM = new T.PerspectiveCamera(31, 1, .1, 80);
   CENA.add(new T.HemisphereLight(0xdcecff, 0x4a3a2a, .42));
   LUZ = new T.DirectionalLight(0xffe8c8, 2.4); LUZ.position.set(-6, 9, 4.5); LUZ.castShadow = true; const sc = LUZ.shadow.camera; sc.left = -6.5; sc.right = 6.5; sc.top = 6.5; sc.bottom = -6.5; sc.near = 2; sc.far = 30; LUZ.shadow.mapSize.set(FRACO ? 1024 : 1536, FRACO ? 1024 : 1536); LUZ.shadow.bias = -.0009; LUZ.shadow.normalBias = .045; LUZ.shadow.radius = 4; CENA.add(LUZ);
@@ -343,7 +344,7 @@ function cria() { garanteT();
   cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', e => { id = null; });
   if (window.ResizeObserver) new ResizeObserver(() => tam()).observe(document.body);
 }
-function poeTab() { if (TAB) BOARD.remove(TAB); TAB = ESTILO === 'jardim' ? tabuleiro() : tabuleiroC(); BOARD.add(TAB); CENA.background = ESTILO === 'jardim' ? ceu() : fundoC(); CENA.fog = ESTILO === 'jardim' ? new T.Fog(0xe9dcc8, 18, 34) : null; ESC = ESTILO === 'jardim' ? 1.3 : 1; }
+function poeTab() { if (TAB) BOARD.remove(TAB); TAB = ESTILO === 'jardim' ? tabuleiro() : tabuleiroC(); BOARD.add(TAB); CENA.background = ESTILO === 'jardim' ? ceu() : fundoC(); CENA.fog = ESTILO === 'jardim' ? new T.Fog(0xe9dcc8, NEVOA_D + 4, NEVOA_D + 24) : null; ESC = ESTILO === 'jardim' ? 1.3 : 1; }
 function garanteT() { T = window.THREE; if (!T) throw new Error('sem three'); }
 /* Vitrine: as 6 peças de um lado girando devagar, bem de perto. */
 let VIT = null, VCAM = null, VLADO = 'w', VEL = null;
