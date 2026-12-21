@@ -6501,7 +6501,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '277', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '278', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18703,11 +18703,11 @@ const dcPode = (D, k) => D.js[k].mao.some(t => dcLados(D, t).length);
 /* Layout em cobrinha: cada braço anda na horizontal e dobra quando chega na beirada. */
 function dcLayout(D, W = 6) { const out = []; if (!D.centro) return { out, x0: 0, x1: 0, y0: 0, y1: 0 }; const c = D.centro, dup = c.a === c.b;
   out.push({ t: c, x: 0, y: 0, v: dup, inv: false });
-  [['dir', 1, 1], ['esq', -1, -1]].forEach(([k, dx0, dy]) => { let dx = dx0, x = dup ? .5 * dx : 1 * dx, y = 0;
+  [['dir', 1, 1], ['esq', -1, -1]].forEach(([k, dx0, dy]) => { let vira = false, dx = dx0, x = dup ? .5 * dx : 1 * dx, y = 0;
     D[k].forEach(p => { const d2 = p.a === p.b, len = d2 ? 1 : 2;
       /* curva: peça em pé encostada no fim da fila; a fila de volta começa do mesmo lado, uma linha abaixo, sem sobrepor */
-      if ((dx > 0 && x + 1 > W) || (dx < 0 && x - 1 < -W) || (!d2 && ((dx > 0 && x + 2 > W) || (dx < 0 && x - 2 < -W)))) { out.push({ t: p, x: x + dx * .5, y: y + dy, v: true, inv: dy < 0 }); dx = -dx; y = y + dy * 2; return; }
-      const cx = x + dx * len / 2; out.push({ t: p, x: cx, y, v: d2, inv: dx < 0 }); x += dx * len; }); });
+      if ((dx > 0 && x + 1 > W) || (dx < 0 && x - 1 < -W) || (!d2 && ((dx > 0 && x + 2 > W) || (dx < 0 && x - 2 < -W)))) { out.push({ t: p, x: x + dx * .5, y: y + dy * .5, v: true, inv: dy < 0 }); x = x + dx; dx = -dx; y = y + dy * 2; vira = true; return; } /* curva alinhada: metade da peça na fila, a outra metade encosta na fila de volta */
+      const deitada = d2 && !vira, l2 = deitada ? 1 : 2, cx = x + dx * l2 / 2; out.push({ t: p, x: cx, y, v: deitada, inv: dx < 0 }); x += dx * l2; vira = false; }); });
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; out.forEach(o => { const w = o.v ? .5 : 1, h = o.v ? 1 : .5; x0 = Math.min(x0, o.x - w); x1 = Math.max(x1, o.x + w); y0 = Math.min(y0, o.y - h); y1 = Math.max(y1, o.y + h); }); return { out, x0, x1, y0, y1 }; }
 function dcMesaHtml(D, alvos) { const el = $('dcMesa'); if (!el) return ''; const W = el.clientWidth || 340, H = el.clientHeight || 300, tam = Lx => Math.min(W / Math.max(6, Lx.x1 - Lx.x0 + 1), H / Math.max(4, Lx.y1 - Lx.y0 + 1.2), 46);
   /* fila reta enquanto der: só dobra quando as peças ficariam pequenas demais */
