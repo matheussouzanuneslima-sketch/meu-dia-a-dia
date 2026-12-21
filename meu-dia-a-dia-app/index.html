@@ -5956,7 +5956,7 @@
   .dc-p { position: relative; display: inline-flex; width: 64px; height: 32px; border-radius: 6px; background: linear-gradient(160deg, #fffdf6, #efe7d6); box-shadow: inset 0 0 0 1px rgba(60,40,20,.18), 0 3px 6px -2px rgba(0,0,0,.5); overflow: hidden; vertical-align: top; }
   .dc-p.v { flex-direction: column; width: 32px; height: 64px; } .dc-p > u { flex: none; width: 1.5px; margin: 12% 0; background: rgba(60,40,20,.35); } .dc-p.v > u { width: auto; height: 1.5px; margin: 0 14%; }
   .dc-m { flex: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 0; transform: scale(.78); } .dc-m b { display: grid; place-items: center; } .dc-m b.p::after { content: ''; width: 72%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a52, #111 70%); box-shadow: 0 .5px 0 rgba(255,255,255,.6); }
-  .dc-p.dup { background: linear-gradient(160deg, #fffaf0, #f3e6c8); } .dc-p.costas { background: var(--bx-verso, repeating-linear-gradient(45deg, #1e3a8a 0 5px, #1d4ed8 5px 10px)); box-shadow: inset 0 0 0 2px #fff; }
+  .dc-p.dup { background: linear-gradient(160deg, #fffaf0, #f3e6c8); } .dc-p.costas { position: relative; background: linear-gradient(160deg, #3a3f4c, #171a22) !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16), 0 4px 10px rgba(0,0,0,.35) !important; } .dc-p.costas::before { content: ''; position: absolute; left: 18%; right: 18%; top: 50%; height: 1.5px; background: rgba(255,255,255,.2); } .dc-p.costas > * { display: none; } /* verso de dominó, não de carta */
   .dc-mesa { height: 320px; padding: 0; overflow: hidden; } .dc-pos { position: absolute; transition: left .35s, top .35s, width .35s, height .35s; } .dc-pos .dc-p { width: 100%; height: 100%; border-radius: calc(var(--u) * .16); }
   .dc-fant { position: fixed; z-index: 9999; pointer-events: none; transition: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); } .dc-fant .dc-p { width: 100%; height: 100%; } .dc-alvo.perto { border-style: solid; background: rgba(253,224,71,.4); box-shadow: 0 0 22px rgba(253,224,71,.7); } .dc-mao .dc-mb { touch-action: none; }
   .dc-alvo { position: absolute; transition: transform .15s, background .15s; z-index: 4; border: 2px dashed rgba(253,224,71,.85); background: rgba(253,224,71,.12); cursor: pointer; animation: dcAlvo 1.4s ease-in-out infinite; } @keyframes dcAlvo { 50% { background: rgba(253,224,71,.26); } }
@@ -6480,7 +6480,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '271', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '272', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
