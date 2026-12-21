@@ -5684,7 +5684,7 @@
   .tr-monte { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 6px; color: #cbd5e1; font-weight: 800; font-size: 13px; } .tr-monte svg { width: 26px; height: 23px; }
   .tr-tab { position: relative; flex: 1; min-height: min(56vh, 470px); border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #2a1d14, #160f0a); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 20px 40px -20px rgba(0,0,0,.6); }
   .tr-tab::before { content: ''; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(95deg, transparent 0 18px, rgba(255,255,255,.025) 18px 19px); pointer-events: none; }
-  .tr-tab svg { position: relative; width: 100%; height: 100%; display: block; transition: all .4s; }
+  .tr-tab svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: all .4s; }
   .tr-cor { fill: #f5edda; stroke: #f5edda; stroke-width: 4; stroke-linejoin: round; }
   .tr-y { stroke: #c9b99a; stroke-width: 1; stroke-linecap: round; }
   .tr-pc { filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
@@ -5704,6 +5704,7 @@
   .tr-msg { min-height: 20px; font-size: 13.5px; }
   .tr-pensa i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin-left: 3px; animation: trPonto 1s infinite; } .tr-pensa i:nth-child(2) { animation-delay: .15s; } .tr-pensa i:nth-child(3) { animation-delay: .3s; }
   @keyframes trPonto { 50% { opacity: .2; transform: translateY(-3px); } }
+  .tr-mao .tr-m { display: block; padding: 0 !important; border-top: 0 !important; gap: 0; flex: 0 1 54px; min-width: 34px; height: auto; aspect-ratio: 54 / 50; } /* não herda o .tr-m de outra tela */
   .tr-mao { display: flex; gap: 4px; overflow-x: auto; padding: 8px 2px 4px; scrollbar-width: none; min-height: 66px; justify-content: safe center; }
   .tr-m { flex: none; width: 54px; height: 50px; border: 0; background: none; padding: 0; cursor: pointer; transition: transform .25s cubic-bezier(.2,1.4,.4,1), opacity .25s; }
   .tr-m svg { width: 100%; height: 100%; overflow: visible; } .tr-m.on { transform: translateY(-9px) scale(1.12); } .tr-m.on .tr-cor { stroke: #4ade80; stroke-width: 5; fill: #fffbeb; }
@@ -5882,8 +5883,8 @@
   .dc-mesa { height: 320px; padding: 0; overflow: hidden; } .dc-pos { position: absolute; transition: left .35s, top .35s, width .35s, height .35s; } .dc-pos .dc-p { width: 100%; height: 100%; border-radius: calc(var(--u) * .16); }
   .dc-fant { position: fixed; z-index: 9999; pointer-events: none; transition: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); } .dc-fant .dc-p { width: 100%; height: 100%; } .dc-alvo.perto { border-style: solid; background: rgba(253,224,71,.4); box-shadow: 0 0 22px rgba(253,224,71,.7); } .dc-mao .dc-mb { touch-action: none; }
   .dc-alvo { position: absolute; transition: transform .15s, background .15s; z-index: 4; border: 2px dashed rgba(253,224,71,.85); background: rgba(253,224,71,.12); cursor: pointer; animation: dcAlvo 1.4s ease-in-out infinite; } @keyframes dcAlvo { 50% { background: rgba(253,224,71,.26); } }
-  .dc-monte { position: absolute; left: 10px; bottom: 10px; width: 26px; height: 40px; border-radius: 5px; background: var(--bx-verso, repeating-linear-gradient(45deg, #1e3a8a 0 5px, #1d4ed8 5px 10px)); box-shadow: inset 0 0 0 2px #fff, 3px 3px 0 -1px #e5e7eb, 0 6px 12px rgba(0,0,0,.4); } .dc-monte b { position: absolute; right: -9px; bottom: -8px; min-width: 20px; height: 20px; border-radius: 99px; background: #0f172a; color: #fff; font-size: 10.5px; display: grid; place-items: center; }
-  .dc-mao { gap: 0; } .dc-mb { --w: 38px; width: 38px; margin-left: 2px !important; transform: translateY(calc(var(--k) * var(--k) * .6px)) rotate(calc(var(--k) * 1.5deg)); } .dc-mb:first-child { margin-left: 0 !important; } .dc-mb .dc-p { width: 34px; height: 68px; } .dc-mb.nao { opacity: .45; filter: saturate(.6); } .dc-mb.sel .dc-p { box-shadow: 0 0 0 3px #fde047, 0 10px 20px -8px rgba(0,0,0,.6); }
+  .dc-monte { position: absolute; left: 10px; bottom: 10px; width: 24px; height: 44px; border-radius: 6px; background: linear-gradient(160deg, #3a3f4c, #171a22); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 3px -3px 0 -1px #2a2e38, 6px -6px 0 -2px #20232b, 0 6px 12px rgba(0,0,0,.4); } .dc-monte::before { content: ''; position: absolute; left: 5px; right: 5px; top: 50%; height: 1.5px; background: rgba(255,255,255,.18); } .dc-monte b { position: absolute; right: -9px; bottom: -8px; min-width: 20px; height: 20px; border-radius: 99px; background: #0f172a; color: #fff; font-size: 10.5px; display: grid; place-items: center; }
+  .dc-mao { gap: 0; } .dc-mb { --w: 38px; width: 38px; margin-left: 2px !important; transform: translateY(calc(var(--k) * var(--k) * .6px)) rotate(calc(var(--k) * 1.5deg)); } .dc-mb:first-child { margin-left: 0 !important; } .dc-mb .dc-p { width: 34px; height: 68px; } .dc-mb.nao { opacity: .6; filter: saturate(.7); } .dc-mao.duas { flex-wrap: wrap; justify-content: center; row-gap: 10px; max-width: 336px; margin-inline: auto; } .dc-mao.duas .dc-mb { transform: none; margin: 0 1px !important; } .dc-mb.sel .dc-p { box-shadow: 0 0 0 3px #fde047, 0 10px 20px -8px rgba(0,0,0,.6); }
   .dc-costas { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #0f172a; color: #fff; font-size: 11px; font-weight: 900; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   .dc-voa .dc-p { width: 32px; height: 64px; } .dc-arte { display: flex; gap: 6px; transform: rotate(-12deg); } .dc-arte .dc-p { width: 40px; height: 80px; flex-direction: column; } .dc-arte .dc-p > u { width: auto; height: 1.5px; margin: 0 14%; } .jgc.jk-d5 { background: linear-gradient(135deg, #3b1d4a, #7c3aed 55%, #3b1d4a); } .tbm .tbm-capa { transform: scale(.82); transform-origin: 50% 0; margin-bottom: -24px; } .jgc.jk-dc { background: linear-gradient(135deg, #3a2a14, #8a5a24 55%, #3a2a14); }
   .abx { display: grid; gap: 10px; } .ab-hud { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-radius: 16px; background: rgba(255,255,255,.06); color: #f8fafc; font-weight: 900; } .ab-hud span:nth-child(2) { color: #94a3b8; font-size: 13px; }
@@ -6402,7 +6403,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '262', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '263', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18201,13 +18202,13 @@ const bcCarta = (c, cls = '', at = '') => !c ? `<span class="bc costas ${cls}" $
   : `<span class="bc ${bcVerm(c) ? 'vm' : ''} ${c.cg ? 'cg' : ''} ${cls}" ${at}><b>${BC_N[c.r]}<small>${BC_S[c.s]}</small></b><em class="${c.r > 10 ? 'fig' : ''}">${c.r > 10 ? BC_N[c.r] : BC_S[c.s]}</em><b class="bx">${BC_N[c.r]}<small>${BC_S[c.s]}</small></b></span>`;
 const bcMao = (cs, at, sel = [], pode = true, marca) => `<div class="bc-mao ${cs.length > 9 ? 'aperta' : ''}" data-mao="${at}" style="--n:${cs.length}">${cs.map((c, i) => `<button class="bc-mb ${sel.includes(i) ? 'sel' : ''}" data-a="${at}" data-i="${i}" data-k="${c.id}:${c.s}:${c.r}" ${pode ? '' : 'data-trava="1"'} style="--k:${i - (cs.length - 1) / 2}">${bcCarta(marca ? Object.assign({}, c, { cg: marca(c) }) : c)}</button>`).join('')}</div>`;
 /* Troca a mão animando: cada carta desliza de onde estava até o lugar novo; carta nova surge; jogo que fica certo brilha. */
-function bcPoe(el, html) { if (!el) return; const old = {}, okA = new Set([...el.querySelectorAll('.pc-slot.ok')].map(x => x.dataset.v)), tinha = !!el.querySelector('[data-k]');
+function bcPoe(el, html, calmo) { if (!el) return; const old = {}, okA = new Set([...el.querySelectorAll('.pc-slot.ok')].map(x => x.dataset.v)), tinha = !!el.querySelector('[data-k]');
   el.querySelectorAll('[data-k]').forEach(b => { if (b.style.visibility !== 'hidden') old[b.dataset.k] = (b.querySelector('.bc') || b).getBoundingClientRect(); });
   el.innerHTML = html; if (!tinha || matchMedia('(prefers-reduced-motion: reduce)').matches) return; let virou = false;
   el.querySelectorAll('[data-k]').forEach((b, n) => { const c = b.querySelector('.bc') || b, r0 = old[b.dataset.k];
     if (!r0) return c.animate([{ transform: 'translateY(-30px) scale(.55) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.45,.4,1)' });
     const r1 = c.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top, sc = r0.width / (r1.width || 1); if (Math.abs(dx) + Math.abs(dy) < 1.5 && Math.abs(sc - 1) < .02) return;
-    c.style.transformOrigin = '0 0'; c.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sc})` }, { transform: 'none' }], { duration: 460 + Math.min(n * 12, 120), easing: 'cubic-bezier(.22,1.2,.36,1)' }); });
+    c.style.transformOrigin = '0 0'; c.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sc})` }, { transform: 'none' }], calmo ? { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' } : { duration: 460 + Math.min(n * 12, 120), easing: 'cubic-bezier(.22,1.2,.36,1)' }); });
   el.querySelectorAll('.pc-slot.ok').forEach(x => { if (!okA.has(x.dataset.v)) { x.classList.add('virou'); virou = true; } }); if (virou) { vibrar([12, 40, 18]); bcSom('vira'); } }
 const bcCostas = (n, cls = '') => `<span class="bc-cos ${cls}">${[...Array(Math.min(n, 6))].map((_, k) => `<i style="--k:${k}"></i>`).join('')}<b>${n}</b></span>`;
 async function bcVoa(de, para, c, o = {}) { if (!de || !para) return ctPausa(o.ms || 260); return ctVoa(de, para, `<span class="bc-voa">${bcCarta(c)}</span>`, Object.assign({ ms: 320, s0: .9, s1: 1, rot: Math.round(Math.random() * 16 - 8) }, o)); }
@@ -18621,10 +18622,10 @@ function dcAtualiza() { const D = E.dc; if (!D || !$('dcMao')) return; const ei 
   const sel = D.sel >= 0 && minha ? eu.mao[D.sel] : null, alvos = sel ? dcLados(D, sel) : [];
   $('dcMesa').innerHTML = `${D.monte.length && D.js.length < 4 ? `<span class="dc-monte"><b>${D.monte.length}</b></span>` : ''}` + dcMesaHtml(D, alvos.length > 1 || E.dcArr ? alvos : []);
   const pode = minha ? eu.mao.map(t => dcLados(D, t).length > 0) : [];
-  bcPoe($('dcMao'), `<div class="bc-mao dc-mao" data-mao="dcMao">${eu.mao.map((t, i) => `<button class="bc-mb dc-mb ${D.sel === i && minha ? 'sel' : ''} ${minha && !pode[i] ? 'nao' : ''}" data-a="dcPeca" data-i="${i}" data-k="${t.id}" style="--k:${i - (eu.mao.length - 1) / 2}">${dcPeca(t, 'v')}</button>`).join('')}</div>`);
+  bcPoe($('dcMao'), `<div class="bc-mao dc-mao ${eu.mao.length > 8 ? 'duas' : ''}" data-mao="dcMao">${eu.mao.map((t, i) => `<button class="bc-mb dc-mb ${D.sel === i && minha ? 'sel' : ''} ${minha && !pode[i] ? 'nao' : ''}" data-a="dcPeca" data-i="${i}" data-k="${t.id}" style="--k:${i - (eu.mao.length - 1) / 2}">${dcPeca(t, 'v')}</button>`).join('')}</div>`, true);
   const travou = minha && !pode.some(Boolean);
-  $('dcMsg').innerHTML = D.fim ? D.msg : D.fase === 'dist' ? 'Distribuindo as peças…' : D.msg ? D.msg : minha ? (travou ? (D.monte.length && !quatro ? 'Nenhuma serve: compre do monte' : 'Nenhuma serve: passe a vez') : alvos.length > 1 ? 'Escolha a ponta' : 'Sua vez') : `<span class="tr-pensa">${esc(bcNomeDe(D, D.vez))} está jogando<i></i><i></i><i></i></span>`;
-  $('dcOp').innerHTML = D.fim ? `<button class="tr-b ok" data-a="dcNova">${!D.partida ? 'Próxima rodada' : bcOnline() ? 'Revanche' : 'Nova partida'}</button>` : travou ? (D.monte.length && !quatro ? `<button class="tr-b ok" data-a="dcCompra">Comprar</button>` : `<button class="tr-b ok" data-a="dcPassa">Passar</button>`) : '';
+  $('dcMsg').innerHTML = D.fim ? D.msg : D.fase === 'dist' ? 'Distribuindo as peças…' : D.msg ? D.msg : minha ? (travou ? (D.monte.length && !quatro && !D.comprou ? 'Nenhuma serve: compre do monte' : 'Nenhuma serve: passe a vez') : alvos.length > 1 ? 'Escolha a ponta' : 'Sua vez') : `<span class="tr-pensa">${esc(bcNomeDe(D, D.vez))} está jogando<i></i><i></i><i></i></span>`;
+  $('dcOp').innerHTML = D.fim ? `<button class="tr-b ok" data-a="dcNova">${!D.partida ? 'Próxima rodada' : bcOnline() ? 'Revanche' : 'Nova partida'}</button>` : travou ? (D.monte.length && !quatro && !D.comprou ? `<button class="tr-b ok" data-a="dcCompra">Comprar</button>` : `<button class="tr-b ok" data-a="dcPassa">Passar</button>`) : '';
   if (D.fim && E.bcCar !== 'dc' + D.rodada + ':' + (D.n || 0)) { E.bcCar = 'dc' + D.rodada + ':' + (D.n || 0); const g = D.ganhouT === meuT; setTimeout(() => bcCarimbo(D.partida ? (g ? 'Vitória!' : 'Derrota') : D.batido ? (D.ganhou === ei ? 'Bati!' : esc(D.js[D.ganhou].n) + ' bateu') : 'Fechou!', g ? 'ok' : D.partida ? 'no' : '', `+${D.ganhos} pontos`), 120); } }
 async function dcJoga(k, i, lado, deFora) { const D = E.dc; if (D.vez !== k || D.fase !== 'jogar') return; const j = D.js[k], t = j.mao[i], ls0 = dcLados(D, t); if (!ls0.length) return; lado = ls0.includes(lado) ? lado : ls0[0];
   const alvoEl = document.querySelector(`#dcMesa .dc-alvo[data-v="${lado}"]`), para = alvoEl || $('dcMesa'); D.fase = 'anim'; const ei = bcEu(), de = deFora || (k === ei ? document.querySelectorAll('#dcMao .bc-mb')[i] : $('dcj' + k)); j.mao.splice(i, 1); D.sel = -1; if (k === ei && de && !deFora) de.style.visibility = 'hidden';
@@ -18635,11 +18636,11 @@ async function dcJoga(k, i, lado, deFora) { const D = E.dc; if (D.vez !== k || D
     const soma = !D.dir.length && !D.esq.length ? c.a + c.b : (e != null ? e : (c.a === c.b ? c.a * 2 : c.a)) + (d != null ? d : (c.a === c.b ? c.b * 2 : c.b));
     if (soma > 0 && soma % 5 === 0) { D.pts[D.js.length === 4 ? dcTime(D, k) : k] += soma; setTimeout(() => bcCarimbo('+' + soma, dcTime(D, k) === dcTime(D, ei) ? 'ok' : '', k === ei ? 'Você marcou' : esc(D.js[k].n) + ' marcou'), 60); jgSom('caixa'); } }
   if (!j.mao.length) return dcFim(k, true);
-  D.vez = (k + 1) % D.js.length; D.fase = 'jogar'; dcAtualiza(); bcSync('dc'); dcSegue(); }
-async function dcCompra(k) { const D = E.dc; if (D.vez !== k || !D.monte.length || D.js.length === 4) return; D.fase = 'anim'; const t = D.monte.pop(), ei = bcEu(); await dcVoa($('dcMesa'), k === ei ? $('dcMao') : $('dcj' + k), null, { ms: 260 }); bcSom('dist');
+  D.vez = (k + 1) % D.js.length; D.comprou = false; D.fase = 'jogar'; dcAtualiza(); bcSync('dc'); dcSegue(); }
+async function dcCompra(k) { const D = E.dc; if (!D || D.vez !== k || D.fase !== 'jogar' || D.fim || D.comprou || !D.monte.length || D.js.length === 4) return; D.fase = 'anim'; D.comprou = true; /* uma peça por vez */ const t = D.monte.pop(), ei = bcEu(); await dcVoa($('dcMesa'), k === ei ? $('dcMao') : $('dcj' + k), null, { ms: 260 }); bcSom('dist');
   D.js[k].mao.push(t); if (k === ei) D.js[k].mao.sort((x, y) => x.a - y.a || x.b - y.b); D.fase = 'jogar'; dcAtualiza(); bcSync('dc'); }
 function dcPassa(k) { const D = E.dc; if (D.vez !== k) return; D.passes++; bcFala(k === bcEu() ? $('dcMao') : $('dcj' + k), 'Passo'); bcSom('pula');
-  if (D.passes >= D.js.length) return dcFim(null, false); D.vez = (k + 1) % D.js.length; dcAtualiza(); bcSync('dc'); dcSegue(); }
+  if (D.passes >= D.js.length && (!D.monte.length || D.js.length === 4)) return dcFim(null, false); D.vez = (k + 1) % D.js.length; D.comprou = false; dcAtualiza(); bcSync('dc'); dcSegue(); }
 function dcFim(k, batido) { const D = E.dc, ei = bcEu(), quatro = D.js.length === 4; D.fim = 1; D.fase = 'fim'; D.batido = batido;
   if (!batido) { let mn = 1e9; D.js.forEach((j, q) => { const s = quatro ? dcSoma(j.mao) + dcSoma(D.js[(q + 2) % 4].mao) : dcSoma(j.mao); if (s < mn) { mn = s; k = q; } }); }
   D.ganhou = k; D.ganhouT = dcTime(D, k); D.ganhos = D.js.reduce((s, j, q) => s + (dcTime(D, q) === D.ganhouT ? 0 : dcSoma(j.mao)), 0); D.pts[quatro ? D.ganhouT : k] += D.ganhos;
@@ -18648,7 +18649,7 @@ function dcFim(k, batido) { const D = E.dc, ei = bcEu(), quatro = D.js.length ==
   dcAtualiza(); bcSync('dc'); bcSom('mesa'); if (!D.partida) return; if (meu) { jgVitoria(); jgGanha(quatro ? 16 : 12 + 2 * (D.js.length - 2)); } else jgDerrota(); bcRec('domino', meu, { mel: D.pts[quatro ? dcTime(D, ei) : ei] }); }
 function dcSegue() { const D = E.dc; if (!D || D.fim || D.fase !== 'jogar' || D.js[D.vez].t !== 'ia') return; const sess = E.dcSess, k = D.vez, chave = [E.dcSess, k, D.dir.length + D.esq.length, D.monte.length, D.passes, D.js[k].mao.length].join(); if (E.dcPend === chave) return; E.dcPend = chave;
   setTimeout(async () => { E.dcPend = ''; if (E.dcSess !== sess || D.vez !== k || D.fim || D.fase !== 'jogar' || !$('dcMao') || E.dc !== D) return; const j = D.js[k];
-    while (!dcPode(D, k) && D.monte.length && D.js.length < 4) { await dcCompra(k); await ctPausa(200); if (E.dcSess !== sess) return; }
+    if (!dcPode(D, k) && D.monte.length && D.js.length < 4) { await dcCompra(k); await ctPausa(200); if (E.dcSess !== sess) return; }
     if (!dcPode(D, k)) return dcPassa(k);
     const cont = v => j.mao.filter(t => t.a === v || t.b === v).length; let mi = -1, mv = -1e9, ml = 'd';
     j.mao.forEach((t, i) => dcLados(D, t).forEach(l => { const resta = l === 'd' ? (t.a === D.pontas?.[1] ? t.b : t.a) : (t.a === D.pontas?.[0] ? t.b : t.a), v = (t.a + t.b) + (t.a === t.b ? 6 : 0) + cont(resta) * 2 + Math.random(); if (v > mv) { mv = v; mi = i; ml = l; } }));
@@ -19742,7 +19743,7 @@ function trIA(L) { const p = L.js[L.vez]; let mv = trJogadas(L, p.mao);
 function trSegue() { clearTimeout(trSegue.t); const L = E.tr; if (!L || !$('trTab')) return; trSalva(); trAtualiza();
   if (!L.fim && L.js[L.vez].t === 'ia') trSegue.t = setTimeout(() => { if (E.tr !== L || !$('trTab')) return; trIA(L); trSegue(); }, 950); }
 // ---------- desenho ----------
-function trPips(P, C, d, s2) { if (!d) return ''; const bx = P[0] + (C[0] - P[0]) * .44, by = P[1] + (C[1] - P[1]) * .44, g = s2 * .075, r = s2 * .042;
+function trPips(P, C, d, s2) { if (!d) return ''; const bx = P[0] + (C[0] - P[0]) * .5, by = P[1] + (C[1] - P[1]) * .5, g = s2 * .058, r = s2 * .036; /* pontos longe da borda: não se misturam com os da peça vizinha */
   const pos = { 1: [[0, 0]], 2: [[-1, 0], [1, 0]], 3: [[0, -.95], [-1, .6], [1, .6]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]] }[d];
   return pos.map(([a, b]) => `<circle cx="${(bx + a * g).toFixed(1)}" cy="${(by + b * g).toFixed(1)}" r="${r.toFixed(1)}" fill="${TR_COR[d]}"/>`).join(''); }
 function trPecaSvg(v, ps, cls = '', extra = '') { const C = [(ps[0][0] + ps[1][0] + ps[2][0]) / 3, (ps[0][1] + ps[1][1] + ps[2][1]) / 3], s2 = Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]);
