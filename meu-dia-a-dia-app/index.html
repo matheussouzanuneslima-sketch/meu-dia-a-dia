@@ -4261,6 +4261,12 @@
   .x3-pc { pointer-events: none; } .x3-pc text { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif; font-size: .18px; text-anchor: middle; dominant-baseline: central; stroke-width: .012px; paint-order: stroke; filter: drop-shadow(0 .01px .012px rgba(0,0,0,.5)); }
   .x3-capa { width: min(78%, 280px); margin: 4px auto 2px; aspect-ratio: 2.24 / 2.04; animation: x3Gira 18s linear infinite; } @keyframes x3Gira { to { transform: rotate(360deg); } }
   .ul-j.fora { opacity: .38; filter: grayscale(1); } .ul-j.fora b { text-decoration: line-through; } .ul-j.fora .ul-q small::after { content: ' · saiu'; }
+  .bcx.tr2 .tr-tab { flex: none; min-height: min(52vh, 430px); background: var(--bx-mesa, radial-gradient(ellipse at 50% 40%, #1f8a4c, #0f5a30 70%, #0a4223)) !important; padding: 0; }
+  .bcx.tr2 .tr-tab::before { display: none; } .tr-monte2 { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 4px; color: #fff; font-weight: 800; font-size: 12px; z-index: 2; pointer-events: none; } .tr-monte2 svg { width: 30px; height: 26px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+  .bcx.tr2 .tr-mao { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 2px 0; padding: 10px 4px 4px; max-width: 420px; margin: 0 auto; }
+  .bcx.tr2 .tr-mao .tr-m { flex: 0 0 auto; width: 62px; height: auto; aspect-ratio: 60 / 54; margin: 0 -3px; transform: translateY(calc(var(--k) * var(--k) * .7px)) rotate(calc(var(--k) * 2deg)); touch-action: none; } .bcx.tr2 .tr-mao .tr-m.m2 { width: 54px; transform: none; margin: 0 1px; }
+  .bcx.tr2 .tr-mao .tr-m.on { transform: translateY(-10px) scale(1.1); } .tr-vz.perto { fill: rgba(253,224,71,.55) !important; stroke: #fde047 !important; stroke-width: 2.5 !important; }
+  .tr-fant { position: fixed; z-index: 9999; pointer-events: none; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5)); } .tr-fant svg { width: 100%; height: 100%; overflow: visible; }
   .pcx { --pcw: calc((min(100vw - 32px, 520px) - 30px) / 7); }
   .pc-topo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .pc-slot { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: .7; display: block; }
   .pc-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: start; } .pc-col { position: relative; min-height: 90px; } .pc-col > .pc-vazio { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: .7; }
@@ -6474,7 +6480,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '270', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '271', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12421,10 +12427,10 @@ const ACOES = {
   jogoTri: () => jogoTri(), trEscolhaN: () => { if (E.tr && !E.tr.fim && !confirm('Começar outra partida?')) return; trEscolha(); }, trModo: ({ v }) => { E.trEsc.modo = v; trEscolha(); }, trN: ({ v }) => { E.trEsc.n = +v; trEscolha(); }, trComecar: () => trComecar(), trNova: () => trEscolha(),
   trDica: () => { const L = E.tr; if (!L || !trPodeJogar(L)) return; if ((L.dicas || 0) >= 3) return toast('Acabaram as 3 dicas desta partida.', true); const eu = trMinha(L), mv = trJogadas(L, eu.mao); if (!mv.length) return;
     mv.forEach(m => { m.s = trSoma(m.v) + trHex(L, m.i, m.j) * 50; }); mv.sort((a, b) => b.s - a.s); L.dicas = (L.dicas || 0) + 1; E.trDica = { pi: mv[0].pi, k: trK(mv[0].i, mv[0].j) }; jgSom('caixa', .6); vibrar(8); trAtualiza(); },
-  trPeca: ({ i }) => { const L = E.tr; if (!L || !trPodeJogar(L)) return; i = +i; E.trPrev = null; E.trSel = E.trSel === i ? null : i; vibrar(6); trAtualiza(); },
+  trPeca: ({ i }) => { const L = E.tr; if (!L || !trPodeJogar(L) || Date.now() - num(E.trArrT) < 400) return; i = +i; E.trPrev = null; E.trSel = E.trSel === i ? null : i; vibrar(6); trAtualiza(); },
   trCasa: ({ k }) => { const L = E.tr, eu = trMinha(L); if (!L || !trPodeJogar(L) || E.trSel == null) return; const p = eu.mao[E.trSel], [i, j] = trIJ(k), rs = [];
     for (let r = 0; r < 3; r++) if (trCabe(L, i, j, trRot(p, r)) && !rs.some(x => trRot(p, x).join() === trRot(p, r).join())) rs.push(r);
-    if (!rs.length) return; if (rs.length === 1) { trColoca(L, { pi: E.trSel, r: rs[0], i, j, v: trRot(p, rs[0]) }); return trSegue(); } E.trPrev = { k, rs, n: 0 }; vibrar(6); trAtualiza(); },
+    if (!rs.length) return; vibrar(10); trColoca(L, { pi: E.trSel, r: rs[0], i, j, v: trRot(p, rs[0]) }); return trSegue(); },
   trGirar: () => { const pv = E.trPrev; if (!pv) return; pv.n = (pv.n + 1) % pv.rs.length; vibrar(6); trAtualiza(); },
   trColocar: () => { const L = E.tr, pv = E.trPrev, eu = trMinha(L); if (!pv || E.trSel == null) return; const [i, j] = trIJ(pv.k), p = eu.mao[E.trSel]; trColoca(L, { pi: E.trSel, r: pv.rs[pv.n], i, j, v: trRot(p, pv.rs[pv.n]) }); trSegue(); },
   trCancelar: () => { E.trPrev = null; trAtualiza(); },
@@ -19850,28 +19856,38 @@ function trTabSvg(L) {
   const ks = Object.keys(L.tab), vz = trVazias(L), eu = trPodeJogar(L) ? trMinha(L) : null, sel = eu && E.trSel != null ? eu.mao[E.trSel] : null, cabe = new Set();
   if (sel) vz.forEach(k => { const [i, j] = trIJ(k); for (let r = 0; r < 3; r++) if (trCabe(L, i, j, trRot(sel, r))) { cabe.add(k); break; } });
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ks.concat([...vz]).forEach(k => { const [i, j] = trIJ(k); trVert(i, j).map(trXY).forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }); });
-  const mw = TR_S * 5, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.max(mw, x1 - x0 + TR_S), h = Math.max(mw * .8, y1 - y0 + TR_S);
+  const mw = TR_S * 3.6, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.max(mw, x1 - x0 + TR_S * .8), h = Math.max(mw * 1.2, y1 - y0 + TR_S * .8);
   const pts = k => { const [i, j] = trIJ(k); return trVert(i, j).map(trXY); }, pstr = ps => ps.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   const pv = E.trPrev, prev = pv && sel ? trPecaSvg(trRot(sel, pv.rs[pv.n]), pts(pv.k), 'prev') : '';
   return `<svg viewBox="${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet">
     ${[...vz].map(k => `<polygon class="tr-vz ${cabe.has(k) ? 'cabe' : ''} ${E.trDica && E.trDica.k === k ? 'dica' : ''}" points="${pstr(pts(k))}" ${cabe.has(k) ? `data-a="trCasa" data-k="${k}"` : ''}/>`).join('')}
     ${ks.map(k => trPecaSvg(L.tab[k].v, pts(k), `o${L.tab[k].o} ${L.ult === k ? 'novo' : ''}`, `data-k="${k}"`)).join('')}${prev}</svg>`;
 }
-function trAtualiza() { const L = E.tr; if (!L || !$('trTab')) return; const eu = trMinha(L), pode = trPodeJogar(L);
-  $('trJs').innerHTML = L.js.map((j, n) => `<div class="tr-j ${n === L.vez && !L.fim ? 'vez' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" style="--c:${['#ea580c', '#2563eb', '#16a34a', '#7c3aed'][n]}"><i>${esc(j.n[0])}<em>${j.mao.length}</em></i><div><b>${esc(j.n)}</b><small>${j.pts} pts</small></div></div>`).join('') + `<div class="tr-monte"><svg viewBox="0 0 30 26">${trPecaSvg([0, 0, 0], [[15, 1], [29, 25], [1, 25]], 'costas')}</svg><b>${L.monte.length}</b></div>`;
+function trAtualiza() { const L = E.tr; if (!L || !$('trTab')) return; const eu = trMinha(L), pode = trPodeJogar(L), ei = L.js.indexOf(eu), outs = L.js.map((_, k) => k).filter(k => k !== ei); bcRodaN('tr', outs.length);
+  $('trPl').innerHTML = `<b>${L.modo === 'ia' ? 'Você' : esc(eu.n)} ${eu.pts}</b><small>${L.monte.length} no monte</small><b>${outs.map(k => `${esc(L.js[k].n)} ${L.js[k].pts}`).join(' · ')}</b>`;
+  $('trJs').innerHTML = outs.map((k, oi) => { const j = L.js[k]; return `<div class="bc-j st-${bcAssento(oi, outs.length)} ${L.vez === k && !L.fim ? 'vez' : ''} ${L.fim && k === L.ven ? 'ven' : ''}" id="trj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b><span class="dc-costas">${j.mao.length}</span></span></div>`; }).join('');
   $('trTab').innerHTML = trTabSvg(L);
   const temJ = pode && trJogadas(L, eu.mao).length > 0;
-  $('trMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${esc(L.js[L.vez].n)} está pensando<i></i><i></i><i></i></span>` : E.trPrev ? 'Gire ou coloque a peça' : E.trSel != null ? 'Toque num espaço verde' : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + 'Sua vez: escolha uma peça' : pode ? 'Nenhuma peça encaixa: compre ou passe' : esc(L.msg || '');
+  $('trMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${esc(L.js[L.vez].n)} está pensando<i></i><i></i><i></i></span>` : E.trSel != null ? 'Solte num espaço verde' : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + 'Sua vez: arraste uma peça' : pode ? 'Nenhuma peça encaixa: compre ou passe' : esc(L.msg || '');
   const oculta = L.modo === 'cel' && E.trVisto !== L.vez && !L.fim;
   $('trMao').innerHTML = oculta ? `<button class="tr-ver" data-a="trVer">Vez de ${esc(L.js[L.vez].n)} · mostrar peças</button>` : eu.mao.map((p, n) => { const ok = pode && trJogadas(L, [p]).length > 0;
-    return `<button class="tr-m ${E.trSel === n ? 'on' : ''} ${pode && !ok ? 'nao' : ''} ${E.trDica && E.trDica.pi === n && E.trSel !== n ? 'dica' : ''}" data-a="trPeca" data-i="${n}" ${pode ? '' : 'disabled'} style="--i:${n}"><svg viewBox="0 0 60 54">${trPecaSvg(p, [[30, 2], [58, 51], [2, 51]])}</svg></button>`; }).join('');
+    return `<button class="tr-m ${eu.mao.length > 9 ? 'm2' : ''} ${E.trSel === n ? 'on' : ''} ${pode && !ok ? 'nao' : ''} ${E.trDica && E.trDica.pi === n && E.trSel !== n ? 'dica' : ''}" data-a="trPeca" data-i="${n}" ${pode ? '' : 'disabled'} style="--i:${n};--k:${n - (eu.mao.length - 1) / 2}"><svg viewBox="0 0 60 54">${trPecaSvg(p, [[30, 2], [58, 51], [2, 51]])}</svg></button>`; }).join('');
   $('trOp').innerHTML = L.fim ? `<button class="jg-nova" data-a="trNova">Nova partida</button>` : E.trPrev ? `${E.trPrev.rs.length > 1 ? `<button class="tr-b" data-a="trGirar">${ic('refresh')} Girar</button>` : ''}<button class="tr-b ok" data-a="trColocar">${ic('check')} Colocar</button><button class="tr-b" data-a="trCancelar">${ic('x')}</button>`
-    : pode && temJ && E.trSel == null ? `<button class="tr-b tr-dicab" data-a="trDica">${ic('wand')} Dica${L.dicas ? ` · ${3 - L.dicas}` : ''}</button>`
-    : pode && !temJ ? (L.compras < 3 && L.monte.length ? `<button class="tr-b ok" data-a="trComprar">Comprar peça · −5</button>` : `<button class="tr-b ok" data-a="trPassar">Passar a vez · −10</button>`) : '';
+    : pode ? `${temJ ? `<button class="tr-b tr-dicab" data-a="trDica">${ic('wand')} Dica${L.dicas ? ` · ${3 - L.dicas}` : ''}</button>` : ''}${L.compras < 3 && L.monte.length ? `<button class="tr-b ${temJ ? '' : 'ok'}" data-a="trComprar">Comprar · −5</button>` : ''}<button class="tr-b ${!temJ && !(L.compras < 3 && L.monte.length) ? 'ok' : ''}" data-a="trPassar">Passar · −10</button>` : '';
   if (L.fim) trPlacar(L);
   const g = L.ganho; if (g && !g.vis) { g.vis = 1; const el = document.querySelector(`#trTab [data-k="${g.k}"]`); if (el) { const r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'tr-pop' + (g.hex ? ' hex' : ''); d.textContent = '+' + g.n + (g.hex ? ' hexágono!' : ''); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400);
     if (g.hex) { som('festa'); vibrar([20, 40, 20]); try { confete(el, 40); } catch (e) {} trEstrelas(g); } else { som('ok'); vibrar(10); } } trSalva(); }
 }
+/* Arrastar a peça da mão até o tabuleiro: os espaços onde ela encaixa acendem e o mais perto fica marcado. */
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#trMao .tr-m'); if (!b || e.button > 0) return; const L = E.tr; if (!L || !trPodeJogar(L)) return;
+  const i = +b.dataset.i, x0 = e.clientX, y0 = e.clientY, r0 = b.getBoundingClientRect(); let fant = null, perto = null;
+  const casas = () => [...document.querySelectorAll('#trTab .tr-vz.cabe')].map(el => { const q = el.getBoundingClientRect(); return { el, x: q.left + q.width / 2, y: q.top + q.height * .55, k: el.dataset.k }; });
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!fant) { if (Math.hypot(dx, dy) < 10) return; fant = document.createElement('div'); fant.className = 'tr-fant'; fant.innerHTML = b.innerHTML; fant.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px`; document.body.append(fant); b.style.opacity = '.25'; E.trSel = i; $('trTab').innerHTML = trTabSvg(L); vibrar(6); }
+    fant.style.transform = `translate(${dx}px,${dy - 24}px) scale(1.35)`; let best = null, bd = 90; casas().forEach(c => { const d = Math.hypot(c.x - ev.clientX, c.y - ev.clientY + 24); if (d < bd) { bd = d; best = c; } });
+    document.querySelectorAll('#trTab .tr-vz.perto').forEach(x => x.classList.remove('perto')); perto = best; if (best) best.el.classList.add('perto'); };
+  const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); if (!fant) return; E.trArrT = Date.now(); fant.remove(); b.style.opacity = '';
+    if (perto) ACOES.trCasa({ k: perto.k }); else { E.trSel = null; trAtualiza(); } };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); });
 function trPlacar(L) { const o = L.js.map((j, n) => [j, n]).sort((a, b) => b[0].pts - a[0].pts), eu = L.modo === 'ia' && L.ven === 0;
   if ($('trFimC')) return; const d = document.createElement('div'); d.id = 'trFimC'; d.className = 'tr-fimc';
   d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b>${L.bonus ? `<small>+${L.bonus} por acabar as peças</small>` : '<small>Ninguém tinha mais jogada</small>'}<ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.pts}</span></li>`).join('')}</ol>`;
@@ -19885,10 +19901,10 @@ function trEscolha() { const s = ls.get(TR_LS) || {}; E.trEsc = E.trEsc || { mod
     <button class="jg-nova xz-jogar" data-a="trComecar">Começar partida</button><button class="mn-link" data-a="jgManual" data-v="tr">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
 function trComecar() { const { modo, n } = E.trEsc, m = trEmb(trPecas()), nomes = modo === 'ia' ? ['Você', 'Sistema', 'Sistema 2', 'Sistema 3'] : ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'], q = n === 2 ? 9 : 7;
-  const js = [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', pts: 0, mao: m.splice(0, q) }));
+  const js = [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', pts: 0, mao: m.splice(0, q + 3) }));
   E.tr = { modo, js, monte: m, tab: {}, pt: {}, vez: 0, compras: 0, pass: 0, fim: 0, msg: '', ult: null }; E.trSel = null; E.trPrev = null; E.trVisto = modo === 'cel' ? -1 : 0; trSalva(); desenharTri(); }
 function desenharTri() { const L = E.tr; E.trSel = null; E.trPrev = null; if (L.modo === 'ia') E.trVisto = 0;
-  abrirVeu(`${jgTopo('Dominó triangular', `<button class="jgx-b" data-a="trEscolhaN" aria-label="Nova partida">${ic('refresh')}</button>`, 'trSair')}<div class="trx"><div class="tr-js" id="trJs"></div><div class="tr-tab" id="trTab"></div><p class="jg-msg tr-msg" id="trMsg"></p><div class="tr-mao" id="trMao"></div><div class="tr-op" id="trOp"></div></div>`, 'medio jgx');
+  abrirVeu(`${jgTopo('Dominó triangular', `<button class="jgx-b" data-a="trEscolhaN" aria-label="Nova partida">${ic('refresh')}</button>`, 'trSair')}<div class="bcx trx tr2"><div class="bc-placar" id="trPl"></div><div class="bc-roda" id="trRoda"><div class="bc-js" id="trJs"></div><div class="bc-mesa tr-tab" id="trTab"></div></div><p class="jg-msg tr-msg" id="trMsg"></p><div class="tr-mao" id="trMao"></div><div class="tr-op" id="trOp"></div></div>`, 'medio jgx');
   trSegue(); }
 // ---------- Cartas coloridas: Última! (descarte) e Rota das Cores (corrida com cartas) ----------
 const CT_C = { r: { n: 'Vermelho', c: '#e5483c', e: '#9f2418', l: '#ff9a8c' }, y: { n: 'Amarelo', c: '#f2b417', e: '#a67604', l: '#ffe08a' }, g: { n: 'Verde', c: '#2fa35a', e: '#166236', l: '#8fe0ab' }, b: { n: 'Azul', c: '#2f6fd8', e: '#163f8c', l: '#9cc1f7' } };
@@ -20384,7 +20400,7 @@ const mnMais = () => ({
     { t: 'Na sua vez', l: ['Jogue o dado e ande com um peão o número que saiu.', 'Para tirar um peão da base, precisa sair 6.', 'Tirou 6, joga de novo. Três 6 seguidos: perde a vez.'], f: [[`<div class="mn-dados"><span>${MN_DADO({ n: 6, c: '#16a34a' })}</span></div>`, '6: sai da base e joga de novo']] },
     { t: 'Capturar', l: ['Parou na casa de um peão adversário, ele volta para a base.', 'As casas com estrela são seguras: lá ninguém é capturado.'] },
     { t: 'Chegada', l: ['Depois da volta, o peão entra na reta da sua cor.', 'Para chegar ao centro precisa do número exato.', 'Vence quem levar os 4 primeiro.'] }] },
-  tr: { n: 'Dominó triangular', tag: 'Dominó · 2 a 4 pessoas', obj: 'Fazer mais pontos encaixando peças de três pontas.', a: 'jogoTri', s: [
+  tr: { n: 'Dominó triangular', tag: 'Dominó · 2 a 4 pessoas', obj: 'Fazer mais pontos encaixando peças de três pontas.', a: 'jogoTri', s: [{ t: 'Jogando', l: ['Arraste a peça da mão e solte num espaço verde. Ela encaixa sozinha no giro certo.', 'Também dá para tocar na peça e depois no espaço.', 'Na sua vez dá para comprar (−5) ou passar (−10) a qualquer momento.'] }, 
     { t: 'As peças', l: ['Cada peça é um triângulo com um número de 0 a 5 em cada ponta.', 'Com 2 jogadores cada um recebe 9 peças; com mais, 7. O resto fica no monte.'] },
     { t: 'Encaixar', l: ['Coloque a peça encostada em outra. As pontas que se tocam precisam ter o mesmo número.', 'Toque na peça, depois num espaço verde. Se der para girar, use Girar.', 'Você ganha a soma dos números da peça.'], f: [[`<svg class="mn-svg" viewBox="0 0 150 70">${trPecaSvg([1, 3, 5], [[40, 4], [72, 62], [8, 62]])}${trPecaSvg([3, 5, 2], [[40, 4], [104, 4], [72, 62]], 'b')}${trPecaSvg([5, 0, 2], [[72, 62], [104, 4], [136, 62]])}</svg>`, 'As pontas que se tocam têm o mesmo número']] },
     { t: 'Hexágono', l: ['Fechou um hexágono de 6 peças em volta de um ponto? Ganha +50.'], f: [[mnHex(), 'Seis peças em volta do mesmo ponto: +50']] },
@@ -20450,7 +20466,7 @@ const JG_MAN = {
     { t: 'Capturar', l: ['Parou na casa de um peão adversário, ele volta para a base.', 'As casas com estrela são seguras.'] },
     { t: 'Chegada', l: ['Depois da volta, o peão entra na reta da sua cor até o centro.', 'Vence quem levar os 4 primeiro.'] },
     { t: 'Modo Noite estrelada', l: ['Noite estrelada: tabuleiro noturno em que cada cor começa com um peão na saída.', 'Parou na estrela, joga de novo. Parou num portal, o peão é teletransportado para o próximo portal (13 casas à frente).'] }] },
-  tr: { n: 'Dominó triangular', tag: 'Dominó · 2 a 4 pessoas', obj: 'Fazer mais pontos encaixando peças de três pontas.', a: 'jogoTri', s: [
+  tr: { n: 'Dominó triangular', tag: 'Dominó · 2 a 4 pessoas', obj: 'Fazer mais pontos encaixando peças de três pontas.', a: 'jogoTri', s: [{ t: 'Jogando', l: ['Arraste a peça da mão e solte num espaço verde. Ela encaixa sozinha no giro certo.', 'Também dá para tocar na peça e depois no espaço.', 'Na sua vez dá para comprar (−5) ou passar (−10) a qualquer momento.'] }, 
     { t: 'Como jogar', l: ['Encaixe a peça ao lado de outra, com as pontas que se tocam iguais.', 'Você ganha a soma dos números da peça.', 'Fechar um hexágono vale +50.', 'Toque em Dica para ver a melhor jogada (3 por partida).'] },
     { t: 'Sem jogada', l: ['Compre uma peça (−5), até 3 vezes.', 'Se ainda não der, passe a vez (−10).'] },
     { t: 'Fim', l: ['Quem acabar as peças ganha +25 e a soma das peças que sobraram com os outros.', 'Vence quem tiver mais pontos.'] }] },
