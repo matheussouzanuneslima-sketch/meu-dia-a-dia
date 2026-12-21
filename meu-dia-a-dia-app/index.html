@@ -6401,7 +6401,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '258', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '259', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18589,14 +18589,16 @@ function dcEstado(np, modo, prev = {}) { const m = []; let id = 0; for (let a = 
 function dcLados(D, t) { if (!D.pontas) return ['d']; const [e, d] = D.pontas, l = []; if (t.a === e || t.b === e) l.push('e'); if ((t.a === d || t.b === d) && !(e === d && l.length)) l.push('d'); return l; }
 const dcPode = (D, k) => D.js[k].mao.some(t => dcLados(D, t).length);
 /* Layout em cobrinha: cada braço anda na horizontal e dobra quando chega na beirada. */
-function dcLayout(D) { const out = []; if (!D.centro) return { out, x0: 0, x1: 0, y0: 0, y1: 0 }; const el = $('dcMesa'), W = Math.max(3.2, Math.min(6.2, ((el && el.clientWidth) || 300) / 58)), c = D.centro, dup = c.a === c.b;
+function dcLayout(D, W = 6) { const out = []; if (!D.centro) return { out, x0: 0, x1: 0, y0: 0, y1: 0 }; const c = D.centro, dup = c.a === c.b;
   out.push({ t: c, x: 0, y: 0, v: dup, inv: false });
-  [['dir', 1, 1], ['esq', -1, -1]].forEach(([k, dx0, dy]) => { let dx = dx0, x = dup ? .5 * dx : 1 * dx, y = 0;
+  [['dir', 1, 1], ['esq', -1, -1]].forEach(([k, dx0, dy]) => { let vira = false, dx = dx0, x = dup ? .5 * dx : 1 * dx, y = 0;
     D[k].forEach(p => { const d2 = p.a === p.b, len = d2 ? 1 : 2;
-      if ((dx > 0 && x + len > W) || (dx < 0 && x - len < -W)) { const cx = x + dx * .5; out.push({ t: p, x: cx, y: y + dy * .5, v: true, inv: dy < 0 }); x = x + dx; dx = -dx; y = y + dy * 2; return; }
-      const cx = x + dx * len / 2; out.push({ t: p, x: cx, y, v: d2, inv: dx < 0 }); x += dx * len; }); });
+      if ((dx > 0 && x + len > W) || (dx < 0 && x - len < -W)) { const cx = x + dx * .5; out.push({ t: p, x: cx, y: y + dy * .5, v: true, inv: dy < 0 }); x = x + dx; dx = -dx; y = y + dy * 2; vira = true; return; }
+      const cx = x + dx * len / 2; out.push({ t: p, x: cx, y: vira && d2 ? y + dy * .5 : y, v: d2, inv: dx < 0 }); vira = false; x += dx * len; }); });
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; out.forEach(o => { const w = o.v ? .5 : 1, h = o.v ? 1 : .5; x0 = Math.min(x0, o.x - w); x1 = Math.max(x1, o.x + w); y0 = Math.min(y0, o.y - h); y1 = Math.max(y1, o.y + h); }); return { out, x0, x1, y0, y1 }; }
-function dcMesaHtml(D, alvos) { const L = dcLayout(D), el = $('dcMesa'); if (!el) return ''; const W = el.clientWidth || 340, H = el.clientHeight || 300, bw = Math.max(6, L.x1 - L.x0 + 1), bh = Math.max(4, L.y1 - L.y0 + 1.2), u = Math.min(W / bw, H / bh, 46);
+function dcMesaHtml(D, alvos) { const el = $('dcMesa'); if (!el) return ''; const W = el.clientWidth || 340, H = el.clientHeight || 300, tam = Lx => Math.min(W / Math.max(6, Lx.x1 - Lx.x0 + 1), H / Math.max(4, Lx.y1 - Lx.y0 + 1.2), 46);
+  /* fila reta enquanto der: só dobra quando as peças ficariam pequenas demais */
+  let L = dcLayout(D, 99), u = tam(L); if (u < 26) for (const lim of [9, 8, 7, 6, 5, 4.2, 3.4]) { const L2 = dcLayout(D, lim), u2 = tam(L2); if (u2 > u) { L = L2; u = u2; } if (u >= 26) break; }
   const cx = W / 2 - (L.x0 + L.x1) / 2 * u, cy = H / 2 - (L.y0 + L.y1) / 2 * u;
   const pecas = L.out.map((o, i) => { const w = (o.v ? 1 : 2) * u, h = (o.v ? 2 : 1) * u, t = o.inv ? { a: o.t.b, b: o.t.a } : o.t; return `<span class="dc-pos ${o.v ? 'v' : 'h'} ${i === D.ultIdx ? 'nova' : ''}" data-k="m${o.t.id}" style="left:${cx + o.x * u - w / 2}px;top:${cy + o.y * u - h / 2}px;width:${w}px;height:${h}px;--u:${u}px">${dcPeca(t, o.v ? 'v' : '')}</span>`; }).join('');
   const ponta = lado => { const arm = D[lado === 'd' ? 'dir' : 'esq'], last = arm.length ? L.out.find(o => o.t === arm[arm.length - 1]) : L.out[0]; return last; };
