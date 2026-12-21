@@ -6499,7 +6499,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '274', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '275', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18524,7 +18524,7 @@ function tcDesenhar() { bxAplica(); abrirVeu(`${jgTopo('Truco', '', 'tcSair')}<d
 function tcAtualiza() { const T = E.tc; if (!T || !$('tcMao')) return; const ei = bcEu(), eu = T.js[ei], meuT = tcTime(T, ei), minha = T.vez === ei && T.fase === 'jogar' && !T.pede, dois = T.js.length === 2, outs = bcOutros(T); bcRodaN('tc', outs.length);
   const nos = dois ? 'Você' : 'Nós', eles = dois ? T.js[1 - ei].n : 'Eles';
   $('tcPl').innerHTML = `<b>${esc(nos)} ${T.pts[meuT]}</b><small class="tc-valor">${T.valor > 1 ? `Vale ${T.valor}` : 'até 12'}</small><b>${T.pts[1 - meuT]} ${esc(eles)}</b>`;
-  $('tcJs').innerHTML = outs.map((k, oi) => { const j = T.js[k], par = tcTime(T, k) === meuT; return `<div class="bc-j st-${bcAssento(oi, outs.length)} ${T.vez === k && T.fase === 'jogar' ? 'vez' : ''} ${par ? 'par' : ''}" id="tcj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b><small>${par ? 'parceiro' : j.t === 'ia' && UL_PERS_N[j.n] ? UL_PERS[UL_PERS_N[j.n]].n : 'adversário'}</small>${bcCostas(j.mao.length, 'mini')}</span></div>`; }).join('');
+  $('tcJs').innerHTML = outs.map((k, oi) => { const j = T.js[k], par = tcTime(T, k) === meuT; return `<div class="bc-j st-${bcAssento(oi, outs.length)} ${T.vez === k && T.fase === 'jogar' ? 'vez' : ''} ${par ? 'par' : ''}" id="tcj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b><small>${par ? 'parceiro' : 'adversário'}</small>${bcCostas(j.mao.length, 'mini')}</span></div>`; }).join('');
   $('tcVira').innerHTML = `${bcCarta(T.vira)}<small>Vira · manilha ${BC_N[T.man]}</small>`;
   const pos = k => { const d = (k - ei + T.js.length) % T.js.length; return dois ? (d ? 2 : 0) : d; };
   const meuOnze = T.fase === 'onze' && T.onze === meuT;
@@ -20187,7 +20187,7 @@ const ulCorIA = p => { const conta = {}; p.mao.forEach(c => { if (c.c) conta[c.c
 const UL_PERS = { ataque: { n: 'Atacante' }, guarda: { n: 'Guardião' }, calma: { n: 'Calma' }, esperto: { n: 'Esperto' }, louca: { n: 'Imprevisível' }, rapido: { n: 'Ligeiro' } };
 const UL_PERS_N = { Bia: 'ataque', Leo: 'guarda', Nina: 'calma', Caio: 'esperto', Duda: 'louca', Rafa: 'rapido', Lia: 'guarda', Theo: 'ataque', Malu: 'louca' };
 const jgRival = nivel => ({ facil: 'Nina', medio: 'Caio', dificil: 'Leo' })[nivel] || 'Bia';
-const jgPersTag = n => { const k = UL_PERS_N[n]; return k ? `<em class="jg-pers">${UL_PERS[k].n}</em>` : ''; };
+const jgPersTag = () => ''; // sem etiqueta de personalidade fora da Última!
 const ulPers = j => j && j.t === 'ia' ? UL_PERS[UL_PERS_N[j.n] || 'esperto'] && Object.assign({ k: UL_PERS_N[j.n] || 'esperto' }, UL_PERS[UL_PERS_N[j.n] || 'esperto']) : null;
 /* Reações: aparecem por cima do chip da pessoa. */
 const UL_RE = [['ri', '😂'], ['bravo', '😡'], ['susto', '😱'], ['palmas', '👏']];
