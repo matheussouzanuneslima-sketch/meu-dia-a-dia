@@ -4260,6 +4260,7 @@
   .x3-alvo { fill: rgba(30,41,59,.45); pointer-events: none; } .x3-alvo.come { fill: none; stroke: rgba(239,68,68,.85); stroke-width: .014; }
   .x3-pc { pointer-events: none; } .x3-pc text { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif; font-size: .18px; text-anchor: middle; dominant-baseline: central; stroke-width: .012px; paint-order: stroke; filter: drop-shadow(0 .01px .012px rgba(0,0,0,.5)); }
   .x3-capa { width: min(78%, 280px); margin: 4px auto 2px; aspect-ratio: 2.24 / 2.04; animation: x3Gira 18s linear infinite; } @keyframes x3Gira { to { transform: rotate(360deg); } }
+  .ul-j.fora { opacity: .38; filter: grayscale(1); } .ul-j.fora b { text-decoration: line-through; } .ul-j.fora .ul-q small::after { content: ' · saiu'; }
   .pcx { --pcw: calc((min(100vw - 32px, 520px) - 30px) / 7); }
   .pc-topo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .pc-slot { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: .7; display: block; }
   .pc-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: start; } .pc-col { position: relative; min-height: 90px; } .pc-col > .pc-vazio { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: .7; }
@@ -6473,7 +6474,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '269', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '270', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -19967,7 +19968,13 @@ function ulBaralho(guerra) { const m = []; CT_ORD.forEach(c => { m.push({ c, v: 
 const ulTopo = L => L.pilha[L.pilha.length - 1];
 const ulEu = L => L.modo === 'on' ? (E.ulOn ? E.ulOn.eu : 0) : L.modo === 'ia' ? 0 : L.vez;
 const ulPodeJ = L => !!L && !L.fim && !E.ulOcup && L.js[L.vez].t !== 'ia' && (L.modo !== 'cel' || E.ulVisto === L.vez) && (L.modo !== 'on' || (!!E.ulOn && L.vez === E.ulOn.eu));
-const ulNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
+const ulNx = (L, k = 1) => { const n = L.js.length; let v = L.vez, g = 0; while (k > 0 && g++ < 200) { v = ((v + L.dir) % n + n) % n; if (!L.js[v].fora) k--; } return v; };
+/* Limite de 25 cartas: quem chega lá sai da partida e as cartas voltam embaralhadas para o monte de compra. */
+const UL_LIM = 25;
+function ulLimite(L) { if (!L || L.fim) return; L.js.forEach((p, k) => { if (p.fora || p.mao.length < UL_LIM) return; p.fora = 1; const v = p.mao.splice(0); L.monte = trEmb(L.monte.concat(v)); L.msg = `${k === ulEu(L) && L.modo !== 'cel' ? 'Você chegou' : p.n + ' chegou'} a ${UL_LIM} cartas e saiu`;
+    try { ctSom('pula'); vibrar([30, 40, 30]); bcCarimbo(k === ulEu(L) && L.modo !== 'cel' ? 'Você saiu' : esc(p.n) + ' saiu', k === ulEu(L) ? 'no' : '', `${UL_LIM} cartas · voltaram ao monte`); } catch (e) {}
+    if (L.pega === k) L.pega = null; });
+  const vivos = L.js.map((p, k) => [p, k]).filter(([p]) => !p.fora); if (vivos.length === 1) { ulFim(L, vivos[0][1]); return; } if (L.js[L.vez] && L.js[L.vez].fora) { L.vez = ulNx(L); L.comprou = 0; } }
 /** Pode jogar essa carta agora? (na Guerra, com + acumulado, só + igual ou maior; numa sequência, só cartas iguais) */
 const UL_TETO = 12; // na Guerra o acumulado para em 12
 const ulServe = (L, c) => L.combo ? (L.combo.v === 'seq' ? c.c === L.combo.cor : c.v === L.combo.v) : L.acum ? (c.v === 'inv' && c.c === L.cor) || c.v === 'escudo' || c.v === 'espelho' || (L.acum < UL_TETO && ulMais(c) >= (L.ultMais || 1) && (ctEsp(c) || c.c === L.cor || c.v === (ulTopo(L) || {}).v)) : ctPode(c, ulTopo(L), L.cor);
@@ -20026,10 +20033,10 @@ function ulDesenhar() { const L = E.ul; E.ulSess = (E.ulSess || 0) + 1; E.ulDist
   E.ulNovo = 0; ulRelogio(); if (ulFresca(L)) { const sess = E.ulSess; ulDistribui().then(() => { if (E.ulSess === sess) ulSegue(); }); return; } ulSegue(); }
 function ulAtualiza() { const L = E.ul; if (!L || !$('ulMesa')) return; const ei = ulEu(L), eu = L.js[ei], pode = ulPodeJ(L), topo = ulTopo(L), oculta = L.modo === 'cel' && E.ulVisto !== L.vez && !L.fim, D = E.ulDiv;
   const outros = L.js.map((j, n) => [j, n]), fila = $('ulJs'), rolou = fila.scrollLeft;
-  fila.innerHTML = outros.map(([j, n]) => `<div class="ul-j ${n === L.vez && !L.fim ? 'vez' : ''} ${n === ulNx(L) && n !== L.vez && !L.fim ? 'prox' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" id="ulj${n}" style="--c:${UL_AV[n]}"><i>${esc(j.n[0])}</i>${ulReHtml(n)}<div><b>${esc(n === ei && L.modo !== 'cel' ? 'Você' : j.n)}</b>${L.modo === 'ia' && n !== ei && ulPers(j) ? `<em class="ul-pers">${ulPers(j).n}</em>` : ''}<span class="ul-q"><span class="ul-leque">${[...Array(Math.min(Array.isArray(E.ulDist) ? E.ulDist[n] : j.mao.length, 7))].map((_, k) => `<em style="--k:${k}"></em>`).join('')}</span><small>${Array.isArray(E.ulDist) ? E.ulDist[n] : j.mao.length}</small></span></div>${L.pega === n && !(L.modo === 'ia' && n === 0) ? `<button class="ul-pega" data-a="ulPegar" data-v="${n}">Pegar!</button>` : ''}${L.grito === n ? '<span class="ul-balao">Última!</span>' : ''}</div>`).join('');
+  fila.innerHTML = outros.map(([j, n]) => `<div class="ul-j ${j.fora ? 'fora' : ''} ${n === L.vez && !L.fim ? 'vez' : ''} ${n === ulNx(L) && n !== L.vez && !L.fim ? 'prox' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" id="ulj${n}" style="--c:${UL_AV[n]}"><i>${esc(j.n[0])}</i>${ulReHtml(n)}<div><b>${esc(n === ei && L.modo !== 'cel' ? 'Você' : j.n)}</b>${L.modo === 'ia' && n !== ei && ulPers(j) ? `<em class="ul-pers">${ulPers(j).n}</em>` : ''}<span class="ul-q"><span class="ul-leque">${[...Array(Math.min(Array.isArray(E.ulDist) ? E.ulDist[n] : j.mao.length, 7))].map((_, k) => `<em style="--k:${k}"></em>`).join('')}</span><small>${Array.isArray(E.ulDist) ? E.ulDist[n] : j.mao.length}</small></span></div>${L.pega === n && !(L.modo === 'ia' && n === 0) ? `<button class="ul-pega" data-a="ulPegar" data-v="${n}">Pegar!</button>` : ''}${L.grito === n ? '<span class="ul-balao">Última!</span>' : ''}</div>`).join('');
   fila.scrollLeft = rolou; if (E.ulVezVista !== L.vez + ':' + L.fim) { E.ulVezVista = L.vez + ':' + L.fim; const v = $('ulj' + L.vez); if (v && fila.scrollWidth > fila.clientWidth) fila.scrollLeft = Math.max(0, v.offsetLeft - (fila.clientWidth - v.offsetWidth) / 2); }
   const pil = L.pilha.slice(-4), novo = topo && topo.id !== E.ulTopoId; E.ulTopoId = topo && topo.id;
-  const alvos = E.ulAlvoP != null ? L.js.map((j, n) => [j, n]).filter(([, n]) => n !== E.ulAlvoP) : null;
+  const alvos = E.ulAlvoP != null ? L.js.map((j, n) => [j, n]).filter(([j, n]) => n !== E.ulAlvoP && !j.fora) : null;
   $('ulMesa').innerHTML = `${L.guerra ? '<span class="ul-modo">Guerra</span>' : ''}<span class="ul-sent ${L.dir < 0 ? 'inv' : ''}" title="Sentido da rodada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5v4h-4"/></svg>${L.dir < 0 ? 'Anti-horário' : 'Horário'}</span><i class="ul-brilho" style="background-color:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}"></i>    <button class="ul-monte ${pode && !L.comprou && !L.combo && !eu.mao.some(c => ulOk(L, c)) ? 'chama' : ''}" id="ulMonte" data-a="ulComprar" ${pode && !L.comprou && !L.combo ? '' : 'disabled'} aria-label="Comprar carta">${ctCosta('', 'position:absolute;left:4px;top:-4px')}${ctCosta()}<em>${L.monte.length}</em></button>
     <div class="ul-pilha" id="ulPilha">${E.ulDist ? '' : pil.map((c, k) => ctCarta(c, k === pil.length - 1 ? 'topo' + (novo ? ' novo' : '') : '', `--r:${c.r || 0}deg`)).join('')}${ctEsp(topo) && CT_C[L.cor] ? `<i class="ul-anel" style="--c:${CT_C[L.cor].c}"></i>` : ''}${L.acum ? `<span class="ul-acum" id="ulAcum">+${L.acum}</span>` : ''}</div>
     <span class="ul-cor ${CT_C[L.cor] ? '' : 'livre'}" style="--c:${CT_C[L.cor] ? CT_C[L.cor].c : '#fff'}">${CT_C[L.cor] ? CT_C[L.cor].n : 'Qualquer cor'}</span>
@@ -20048,7 +20055,7 @@ function ulAtualiza() { const L = E.ul; if (!L || !$('ulMesa')) return; const ei
     if ((pode && !L.combo && eu.mao.length === 2 && temJ && L.disse !== L.vez) || (L.pega === ei && !oculta)) op += `<button class="ul-grita" data-a="ulGritar">Última!</button>`;
     if (L.disse === L.vez && pode) op += `<span class="ul-disse">Você disse Última!</span>`; }
   $('ulOp').innerHTML = op; if (L.fim) ulPlacar(L); }
-function ulSegue() { clearTimeout(ulSegue.t); const L = E.ul; if (!L || !$('ulMesa')) return; ulSalva(); ulAtualiza(); if (L.fim) return;
+function ulSegue() { clearTimeout(ulSegue.t); const L = E.ul; if (!L || !$('ulMesa')) return; if (!L.fim && L.js.some(p => !p.fora && p.mao.length >= UL_LIM)) ulLimite(L); if (!L.fim && L.js[L.vez] && L.js[L.vez].fora) { L.vez = ulNx(L); L.comprou = 0; } ulSalva(); ulAtualiza(); if (L.fim) return;
   if (L.js[L.vez].t === 'ia' && !E.ulOcup) { const P = (ulPers(L.js[L.vez]) || {}).k; ulSegue.t = setTimeout(() => { if (E.ul !== L || !$('ulMesa') || E.ulOcup) return; ulIA(L); }, P === 'calma' ? 1700 + Math.random() * 900 : P === 'rapido' ? 450 + Math.random() * 250 : 900 + Math.random() * 500); } }
 function ulPassouVez() { const L = E.ul; L.comprou = 0; if (L.modo === 'cel') E.ulVisto = -1; if (L.modo === 'on') E.ulVisto = ulEu(L); ulSegue(); }
 /** O monte acabou: as cartas da pilha voltam voando para o monte e ele é embaralhado. */
@@ -20059,10 +20066,10 @@ async function ulEmbAnim(cartas) { const pl = $('ulPilha'), mo = $('ulMonte'); i
 async function ulDaTodos(ks, q) { const L = E.ul, ei = ulEu(L), alvo = k => k === ei ? $('ulMao') : ($('ulj' + k) || $('ulMao'));
   for (let x = 0; x < q; x++) { for (const k of ks) { if (!L.monte.length && L.pilha.length > 1) { await ulEmbAnim(L.pilha.slice(0, -1)); } ctMonte(L); const c = L.monte.pop(); if (!c) continue;
       ctVoa($('ulMonte'), alvo(k), ctCosta(), { ms: 260, s1: .7, rot: 10 }).then(() => { L.js[k].mao.push(c); if (L.js[k].t !== 'ia') ulOrdena(L.js[k].mao); ulAtualiza(); }); }
-    ctSom('compra'); await ctPausa(110); } await ctPausa(300); }
+    ctSom('compra'); await ctPausa(110); } await ctPausa(300); ulLimite(L); ulAtualiza(); }
 async function ulDa(k, q) { const L = E.ul, got = [], ms = q > 4 ? 150 : 320; for (let x = 0; x < q; x++) { if (!L.monte.length && L.pilha.length > 1) { await ulEmbAnim(L.pilha.slice(0, -1)); ulAtualiza(); } ctMonte(L); const c = L.monte.pop(); if (!c) break; got.push(c);
     const alvo = k === ulEu(L) && !(L.modo === 'cel' && E.ulVisto !== k) ? $('ulMao') : ($('ulj' + k) || $('ulMao')); ctSom('compra');
-    await ctVoa($('ulMonte'), alvo, ctCosta(), { ms, s1: .8, rot: 8 }); L.js[k].mao.push(c); if (L.js[k].t !== 'ia') ulOrdena(L.js[k].mao); ulAtualiza(); } return got; }
+    await ctVoa($('ulMonte'), alvo, ctCosta(), { ms, s1: .8, rot: 8 }); L.js[k].mao.push(c); if (L.js[k].t !== 'ia') ulOrdena(L.js[k].mao); ulAtualiza(); } ulLimite(L); ulAtualiza(); return got; }
 async function ulEfeito(fx) { const L = E.ul, alvo = k => (L.modo === 'ia' && k === 0) || (L.modo === 'on' && k === ulEu(L)) || (L.modo === 'cel' && k === L.vez) ? $('ulMao') : $('ulj' + k);
   if (fx[0] === 'pula') { vibrar(20); await ctFx(alvo(fx[1]), CT_SVG.pula, 'pula'); }
   else if (fx[0] === 'inv' || fx[0] === 'div') await ctPausa(200);
@@ -20083,7 +20090,7 @@ async function ulJogar(i, cor) { const L = E.ul, quem = L.vez, p = L.js[quem], c
     if (p.t === 'ia') { await ctPausa(450); const k = p.mao.findIndex(x => x.v === c.v); return ulJogar(k, L.cor); } return; }
   L.combo = null; await ulResolve(c, q, quem); }
 /** Efeito da jogada (q = quantas cartas iguais foram jogadas juntas). */
-async function ulResolve(c, q, quem, seq) { const L = E.ul, p = L.js[quem], n = L.js.length, nm = k => L.js[k].n; E.ulOcup = 1; let fx = null, pena = 0;
+async function ulResolve(c, q, quem, seq) { const L = E.ul, p = L.js[quem], n = L.js.filter(j => !j.fora).length, nm = k => L.js[k].n; E.ulOcup = 1; let fx = null, pena = 0;
   if (typeof c.v !== 'number' && !seq) { ctSplash(c, $('ulMesa'), L.cor); await ctPausa(650); }
   if (c.v === '÷2') { let resta = p.mao.length, k = 0; for (let t = 0; t < q; t++) { const m = Math.floor(resta / 2); k += m; resta -= m; } // vários ÷2 juntos: uma escolha só, somando as metades
     if (k) { const idx = p.t === 'ia' ? ulDivIA(p, k) : await ulEscolheDiv(k, q); await ulParaMonte(quem, idx); }
@@ -20104,7 +20111,7 @@ async function ulResolve(c, q, quem, seq) { const L = E.ul, p = L.js[quem], n = 
     L.msg = `${nm(v)} virou ${vir.length} ${vir.length === 1 ? 'carta' : 'cartas'} e perdeu a vez`; ctSom('mais'); L.vez = ulNx(L, 2); }
   else if (c.v === 'inv' && L.acum) { if (q % 2) L.dir *= -1; L.vez = ulNx(L); L.acumDe = quem; L.msg = `${nm(quem)} devolveu o +${L.acum} para ${nm(L.vez)}`; fx = ['inv']; }
   else if (c.v === 'inv') { if (q % 2) L.dir *= -1; L.msg = q % 2 ? (n === 2 ? `${nm(ulNx(L))} perdeu a vez` : q > 1 ? `${q} inverter: a ordem inverteu` : 'A ordem inverteu') : `${q} inverter: a ordem continua`; fx = ['inv']; L.vez = n === 2 && q % 2 ? L.vez : ulNx(L); }
-  else if (c.v === '++4') { const q2 = 4 * q; L.msg = `Todos os outros compram ${q2}`; ulAtualiza(); ulEfeito(['mais', -1, q2]); await ctPausa(350); await ulDaTodos(L.js.map((_, k) => k).filter(k => k !== quem), q2); L.vez = ulNx(L); }
+  else if (c.v === '++4') { const q2 = 4 * q; L.msg = `Todos os outros compram ${q2}`; ulAtualiza(); ulEfeito(['mais', -1, q2]); await ctPausa(350); await ulDaTodos(L.js.map((_, k) => k).filter(k => k !== quem && !L.js[k].fora), q2); L.vez = ulNx(L); }
   else if (mais && L.guerra) { L.acum = Math.min(UL_TETO, (L.acum || 0) + mais); L.ultMais = ulMais(c);
     L.acumDe = quem; let alvo = ulNx(L); if (c.v === '+4T' && n > 2) alvo = p.t === 'ia' ? ulAlvoIA(L, quem) : await ulEscolheAlvo(quem);
     L.vez = alvo; L.msg = `${nm(alvo)}: compra ${L.acum} ou joga +${L.ultMais} ou maior`; ulAtualiza(); await ulEfeito(['mais', alvo, L.acum, 1]); }
@@ -20135,9 +20142,9 @@ function ulEscolheAlvo(quem, tit, nao) { return new Promise(ok => { E.ulAlvoNao 
 const ulDivIA = (p, k) => p.mao.map((c, i) => [c, i]).sort((a, b) => (typeof a[0].v === 'number' ? 0 : ctEsp(a[0]) ? 3 : 1) - (typeof b[0].v === 'number' ? 0 : ctEsp(b[0]) ? 3 : 1)).slice(0, k).map(x => x[1]);
 async function ulTrocaMaos(a, b) { const L = E.ul, el = k => k === ulEu(L) ? $('ulMao') : $('ulj' + k); ctSom('inv');
   for (let i = 0; i < 4; i++) { ctVoa(el(a), el(b), ctCosta(), { ms: 420, s0: .8, s1: .6 }); ctVoa(el(b), el(a), ctCosta(), { ms: 420, s0: .6, s1: .8 }); await ctPausa(90); }
-  await ctPausa(380); const t = L.js[a].mao; L.js[a].mao = L.js[b].mao; L.js[b].mao = t; [a, b].forEach(k => { if (L.js[k].t !== 'ia') ulOrdena(L.js[k].mao); }); ulAtualiza(); }
-const ulTrocaIA = (L, quem) => { const m = L.js.map((j, n) => [j.mao.length, n]).filter(([, n]) => n !== quem).sort((x, y) => x[0] - y[0])[0]; return m[0] < L.js[quem].mao.length ? m[1] : -1; }; // só troca se ficar com menos cartas
-const ulAlvoIA = (L, quem) => L.js.map((j, n) => [j.mao.length, n]).filter(([, n]) => n !== quem).sort((a, b) => a[0] - b[0])[0][1];
+  await ctPausa(380); const t = L.js[a].mao; L.js[a].mao = L.js[b].mao; L.js[b].mao = t; [a, b].forEach(k => { if (L.js[k].t !== 'ia') ulOrdena(L.js[k].mao); }); ulLimite(L); ulAtualiza(); }
+const ulTrocaIA = (L, quem) => { const m = L.js.map((j, n) => [j.mao.length, n]).filter(([, n]) => n !== quem && !L.js[n].fora).sort((x, y) => x[0] - y[0])[0]; return m && m[0] < L.js[quem].mao.length ? m[1] : -1; }; // só troca se ficar com menos cartas
+const ulAlvoIA = (L, quem) => L.js.map((j, n) => [j.mao.length, n]).filter(([, n]) => n !== quem && !L.js[n].fora).sort((a, b) => a[0] - b[0])[0][1];
 async function ulParaMonte(k, idx) { const L = E.ul, p = L.js[k], de = k === ulEu(L) ? $('ulMao') : $('ulj' + k); idx = idx.slice().sort((a, b) => b - a);
   for (const i of idx) { const c = p.mao.splice(i, 1)[0]; if (!c) continue; delete c.r; L.monte.unshift(c); ctSom('compra'); await ctVoa(de, $('ulMonte'), ctCosta(), { ms: 220, s0: .8 }); ulAtualiza(); } }
 const ulCorIA = p => { const conta = {}; p.mao.forEach(c => { if (c.c) conta[c.c] = (conta[c.c] || 0) + 1; }); return (Object.entries(conta).sort((a, b) => b[1] - a[1])[0] || [])[0] || CT_ORD[Math.floor(Math.random() * 4)]; };
@@ -20421,7 +20428,7 @@ const mnMais = () => ({
 // ---------- Como jogar: manual de cada jogo ----------
 const MN_C = (c, v) => ({ c, v });
 const JG_MAN = {
-  ul: { n: 'Última!', tag: 'Cartas · 2 a 4 pessoas', obj: 'Seja o primeiro a acabar com as cartas da mão.', a: 'jogoUltima', s: [
+  ul: { n: 'Última!', tag: 'Cartas · 2 a 4 pessoas', obj: 'Seja o primeiro a acabar com as cartas da mão.', a: 'jogoUltima', s: [{ t: 'Limite de 25', l: ['Quem chegar a 25 cartas na mão sai da partida.', 'As cartas dessa pessoa voltam embaralhadas para o monte de compra.'] }, 
     { t: 'Começo', l: ['Cada pessoa recebe 7 cartas.', 'O resto vira o monte de compra.', 'Uma carta de número abre a mesa.'] },
     { t: 'Na sua vez', l: ['Jogue uma carta da mesma cor ou do mesmo número ou símbolo da mesa.', 'Coringas pretos valem a qualquer momento.', 'Tem duas ou mais cartas iguais ou do mesmo número? Jogue todas de uma vez e toque em Pronto.', 'Se não quiser ou não puder jogar, compre uma carta. Depois jogue qualquer carta que sirva ou passe a vez.'] },
     { t: 'Última!', l: ['Com 2 cartas na mão, toque em Última! antes de jogar a penúltima.', 'Se esquecer, você compra 2 cartas.'] },
