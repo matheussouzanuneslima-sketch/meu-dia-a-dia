@@ -4285,6 +4285,8 @@
   .tt-zoom { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; background: rgba(5,6,20,.82); backdrop-filter: blur(6px); animation: ttZ .3s ease-out; cursor: pointer; } .tt-zoom > div { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 20px; max-width: 320px; } .tt-zoom .tt-c { --w: min(230px, 62vw); margin-bottom: 8px; animation: ttZc .5s cubic-bezier(.3,1.3,.4,1); } .tt-zoom b { font-size: 20px; color: #fde68a; } .tt-zoom small { color: #c4b5fd; font-weight: 700; } .tt-zoom p { margin: 2px 0 0; color: #e2e8f0; font-size: 14.5px; } .tt-zoom.sai { animation: ttZ .26s reverse forwards; }
   @keyframes ttZ { from { opacity: 0; } } @keyframes ttZc { from { transform: scale(.6) rotate(-6deg); } }
   .jgc.jk-tt { background: linear-gradient(135deg, #1e1b4b, #4c1d95 60%, #1e1b4b); } .tt-arte .tt-c { --w: 66px; transform: rotate(8deg); }
+  .bc-j .tr-pts { display: block !important; text-decoration: none; font-size: 11.5px; font-weight: 800; color: #fde68a !important; line-height: 1.3; } .tr-eu { display: flex; justify-content: center; align-items: baseline; gap: 8px; font-size: 13px; color: #e2e8f0; } .tr-eu em { font-style: normal; font-weight: 800; color: #fde68a; } .tr-eu small { color: #94a3b8; }
+  .bcx { overflow-clip-margin: 16px; } /* o brilho de quem está na vez não é cortado na lateral */
   .jg-pers { display: inline-block !important; width: auto !important; vertical-align: middle; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; padding: 1px 6px; border-radius: 99px; background: rgba(167,139,250,.2); color: #c4b5fd; margin-left: 2px; }
   .pcx { --pcw: calc((min(100vw - 32px, 520px) - 30px) / 7); }
   .pc-topo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .pc-slot { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: .7; display: block; }
@@ -5940,12 +5942,12 @@
   @keyframes bxEntra { from { opacity: 0; transform: translateY(26px) scale(.96); } } .bx-lista .jgc .jgc-arte .bc { animation: bxLeque .7s cubic-bezier(.2,1.4,.4,1) both; animation-delay: .2s; } @keyframes bxLeque { from { transform: rotate(0) translate(0, 10px); opacity: .4; } }
   @media (prefers-reduced-motion: reduce) { .bx-lista .jgc, .bx-lista .jgc .bc, .pc-slot.virou, .pc-slot.virou .pc-ok { animation: none; } } .pc-mao .bc-mb.arrasta { position: relative; z-index: 9; }
   .bcx { position: relative; }
-  .bc-roda { position: relative; } .bc-roda.n1 { padding-top: 58px; } .bc-roda.n2 { padding: 0 62px; } .bc-roda.n3 { padding: 58px 62px 0; }
+  .bc-roda { position: relative; } .bc-roda.n1 { padding-top: 58px; } .bc-roda.n2 { padding: 0 76px; } .bc-roda.n3 { padding: 58px 76px 0; }
   .bc-roda > .bc-js { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 3; } .bc-roda .bc-j { position: absolute; pointer-events: auto; transition: border-color .3s, box-shadow .3s, transform .3s; }
   .bc-roda .bc-j.st-top { left: 50%; top: 2px; translate: -50% 0; } .bc-roda .bc-j.st-esq { left: 0; } .bc-roda .bc-j.st-dir { right: 0; }
   .bc-roda .bc-j.st-esq, .bc-roda .bc-j.st-dir { top: 50%; translate: 0 -50%; width: 56px; flex-direction: column; padding: 7px 3px 9px; gap: 4px; } .bc-roda.n3 .bc-j.st-esq, .bc-roda.n3 .bc-j.st-dir { top: calc(50% + 29px); }
   .bc-roda .bc-j.st-esq > span, .bc-roda .bc-j.st-dir > span { flex-direction: column; gap: 4px; } .bc-roda .bc-j.st-esq b, .bc-roda .bc-j.st-dir b { font-size: 11px; max-width: 50px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bc-roda .bc-j.st-esq small, .bc-roda .bc-j.st-dir small { display: none; }
-  .bc-roda .bc-j.vez { transform: scale(1.06); } .bc-roda .bc-mesa { border-radius: 40px; } .bc-roda.n2 .bc-mesa, .bc-roda.n3 .bc-mesa { border-radius: 46px; }
+  .bc-roda .bc-j.vez { transform: scale(1.06); } .bc-roda .bc-j.st-esq { left: 15px; transform-origin: left center; } .bc-roda .bc-j.st-dir { right: 15px; transform-origin: right center; } .bc-roda .bc-j.st-top { transform-origin: center top; } /* o brilho da vez não é cortado na borda */ .bc-roda .bc-mesa { border-radius: 40px; } .bc-roda.n2 .bc-mesa, .bc-roda.n3 .bc-mesa { border-radius: 46px; }
   .bc-roda.n3 .tc-pano, .bc-roda.n2 .tc-pano { width: 168px; } .bc-roda .ch-vira { left: 10px; top: 10px; } .bc-roda.n2 .ch-vira, .bc-roda.n3 .ch-vira { top: auto; bottom: 8px; left: 50%; translate: -50% 0; } .bc-roda.n2 .ch-vira .bc, .bc-roda.n3 .ch-vira .bc { --w: 30px; } .bc-roda.n2 .ch .pf-mesa, .bc-roda.n2 .pf-mesa, .bc-roda.n3 .pf-mesa { padding-bottom: 62px; }
   .bc-roda.n3 .tc-vira, .bc-roda.n2 .tc-vira { left: 50%; top: auto; bottom: 6px; translate: -50% 0; grid-auto-flow: column; align-items: center; } .bc-roda.n3 .tc-vira .bc { --w: 28px; } .bc-roda.n3 .tc-mesa { padding-bottom: 50px; }
   .bc-carimbo { position: absolute; left: 50%; top: 34%; z-index: 30; pointer-events: none; font: 900 48px/1 Fraunces, Georgia, serif; color: #fde047; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 3px 0 #92400e, 0 10px 30px rgba(0,0,0,.6); -webkit-text-stroke: 1px rgba(0,0,0,.25); transform: translate(-50%, -50%) rotate(-6deg); animation: bcCarimbo 1.7s cubic-bezier(.2,1.3,.4,1) both; }
@@ -6499,7 +6501,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '275', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '277', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -19883,8 +19885,8 @@ function trTabSvg(L) {
     ${ks.map(k => trPecaSvg(L.tab[k].v, pts(k), `o${L.tab[k].o} ${L.ult === k ? 'novo' : ''}`, `data-k="${k}"`)).join('')}${prev}</svg>`;
 }
 function trAtualiza() { const L = E.tr; if (!L || !$('trTab')) return; const eu = trMinha(L), pode = trPodeJogar(L), ei = L.js.indexOf(eu), outs = L.js.map((_, k) => k).filter(k => k !== ei); bcRodaN('tr', outs.length);
-  $('trPl').innerHTML = `<b>${L.modo === 'ia' ? 'Você' : esc(eu.n)} ${eu.pts}</b><small>${L.monte.length} no monte</small><b>${outs.map(k => `${esc(L.js[k].n)} ${L.js[k].pts}`).join(' · ')}</b>`;
-  $('trJs').innerHTML = outs.map((k, oi) => { const j = L.js[k]; return `<div class="bc-j st-${bcAssento(oi, outs.length)} ${L.vez === k && !L.fim ? 'vez' : ''} ${L.fim && k === L.ven ? 'ven' : ''}" id="trj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b>${L.modo === 'ia' && j.t === 'ia' ? jgPersTag(j.n) : ''}<span class="dc-costas">${j.mao.length}</span></span></div>`; }).join('');
+  const euEl = $('trEu'); if (euEl) euEl.innerHTML = `<b>${L.modo === 'ia' ? 'Você' : esc(eu.n)}</b><em>${eu.pts} pts</em><small>${L.monte.length} no monte</small>`;
+  $('trJs').innerHTML = outs.map((k, oi) => { const j = L.js[k]; return `<div class="bc-j st-${bcAssento(oi, outs.length)} ${L.vez === k && !L.fim ? 'vez' : ''} ${L.fim && k === L.ven ? 'ven' : ''}" id="trj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b><u class="tr-pts">${j.pts} pts</u><span class="dc-costas">${j.mao.length}</span></span></div>`; }).join('');
   $('trTab').innerHTML = trTabSvg(L);
   const temJ = pode && trJogadas(L, eu.mao).length > 0;
   $('trMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${esc(L.js[L.vez].n)} está pensando<i></i><i></i><i></i></span>` : E.trSel != null ? 'Solte num espaço verde' : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + 'Sua vez: arraste uma peça' : pode ? 'Nenhuma peça encaixa: compre ou passe' : esc(L.msg || '');
@@ -19911,7 +19913,7 @@ function trPlacar(L) { const o = L.js.map((j, n) => [j, n]).sort((a, b) => b[0].
   if ($('trFimC')) return; const d = document.createElement('div'); d.id = 'trFimC'; d.className = 'tr-fimc';
   d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b>${L.bonus ? `<small>+${L.bonus} por acabar as peças</small>` : '<small>Ninguém tinha mais jogada</small>'}<ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.pts}</span></li>`).join('')}</ol>`;
   $('trTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 80); } catch (e) {} } }
-function jogoTri() { E.capaVista = null; const s = ls.get(TR_LS); if (s && !s.fim) { E.tr = s; return desenharTri(); } trEscolha(); }
+function jogoTri() { E.capaVista = null; const s = ls.get(TR_LS); if (s && !s.fim) { if (s.modo === 'ia') s.js.forEach(j => { j.n = { 'Sistema': 'Bia', 'Sistema 2': 'Leo', 'Sistema 3': 'Nina' }[j.n] || j.n; }); E.tr = s; return desenharTri(); } trEscolha(); }
 function trEscolha() { const s = ls.get(TR_LS) || {}; E.trEsc = E.trEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 2 }; const o = E.trEsc;
   const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
   abrirVeu(`${jgTopo('Dominó triangular')}<div class="xz-novo tr-novo"><div class="tr-capa ${capaAnim('tr')}"><svg viewBox="0 0 150 92">${trPecaSvg([1, 3, 5], [[40, 6], [72, 62], [8, 62]])}${trPecaSvg([3, 5, 2], [[40, 6], [104, 6], [72, 62]], 'b')}${trPecaSvg([5, 0, 2], [[72, 62], [104, 6], [136, 62]])}</svg></div><h3>Nova partida</h3>
@@ -19923,7 +19925,7 @@ function trComecar() { const { modo, n } = E.trEsc, m = trEmb(trPecas()), nomes 
   const js = [...Array(n)].map((_, i) => ({ n: nomes[i], t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', pts: 0, mao: m.splice(0, q + 3) }));
   E.tr = { modo, js, monte: m, tab: {}, pt: {}, vez: 0, compras: 0, pass: 0, fim: 0, msg: '', ult: null }; E.trSel = null; E.trPrev = null; E.trVisto = modo === 'cel' ? -1 : 0; trSalva(); desenharTri(); }
 function desenharTri() { const L = E.tr; E.trSel = null; E.trPrev = null; if (L.modo === 'ia') E.trVisto = 0;
-  abrirVeu(`${jgTopo('Dominó triangular', `<button class="jgx-b" data-a="trEscolhaN" aria-label="Nova partida">${ic('refresh')}</button>`, 'trSair')}<div class="bcx trx tr2"><div class="bc-placar" id="trPl"></div><div class="bc-roda" id="trRoda"><div class="bc-js" id="trJs"></div><div class="bc-mesa tr-tab" id="trTab"></div></div><p class="jg-msg tr-msg" id="trMsg"></p><div class="tr-mao" id="trMao"></div><div class="tr-op" id="trOp"></div></div>`, 'medio jgx');
+  abrirVeu(`${jgTopo('Dominó triangular', `<button class="jgx-b" data-a="trEscolhaN" aria-label="Nova partida">${ic('refresh')}</button>`, 'trSair')}<div class="bcx trx tr2"><div id="trPl" hidden></div><div class="bc-roda" id="trRoda"><div class="bc-js" id="trJs"></div><div class="bc-mesa tr-tab" id="trTab"></div></div><p class="jg-msg tr-msg" id="trMsg"></p><div class="tr-eu" id="trEu"></div><div class="tr-mao" id="trMao"></div><div class="tr-op" id="trOp"></div></div>`, 'medio jgx');
   trSegue(); }
 // ---------- Cartas coloridas: Última! (descarte) e Rota das Cores (corrida com cartas) ----------
 const CT_C = { r: { n: 'Vermelho', c: '#e5483c', e: '#9f2418', l: '#ff9a8c' }, y: { n: 'Amarelo', c: '#f2b417', e: '#a67604', l: '#ffe08a' }, g: { n: 'Verde', c: '#2fa35a', e: '#166236', l: '#8fe0ab' }, b: { n: 'Azul', c: '#2f6fd8', e: '#163f8c', l: '#9cc1f7' } };
