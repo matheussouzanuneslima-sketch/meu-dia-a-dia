@@ -4253,6 +4253,13 @@
   .pcx.aq .pc-info, .pcx.aq .jg-msg { color: #e0f2fe; } .pc-modo.on { background: linear-gradient(135deg, #38bdf8, #0284c7) !important; color: #fff !important; box-shadow: 0 0 16px rgba(56,189,248,.6); }
   .pcx.aq .pc-c:not(.costas) { box-shadow: 0 6px 14px -6px rgba(3,36,59,.8), 0 0 0 1px rgba(186,230,253,.4); }
   .pc-bolha { position: fixed; z-index: 9999; border-radius: 50%; pointer-events: none; border: 1.5px solid rgba(224,242,254,.95); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(186,230,253,.15) 45%, transparent 70%); animation: pcBolha 1.6s ease-out forwards; } @keyframes pcBolha { 0% { transform: translateY(0) scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-140px) translateX(var(--x, 10px)) scale(1.15); opacity: 0; } }
+  .x3 { display: grid; gap: 10px; } .x3-js { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .x3-j { display: flex; align-items: center; gap: 6px; padding: 8px 9px; border-radius: 14px; background: rgba(255,255,255,.07); color: #f1f5f9; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); min-width: 0; transition: .25s; } .x3-j i { width: 14px; height: 14px; border-radius: 50%; flex: none; } .x3-j b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .x3-j small { margin-left: auto; font-size: 10.5px; color: #94a3b8; } .x3-j small.xq { color: #ef4444; font-weight: 800; } .x3-j.vez { box-shadow: inset 0 0 0 2px #fbbf24, 0 6px 18px -8px rgba(251,191,36,.6); transform: translateY(-2px); } .x3-j.fora { opacity: .4; } .x3-j.fora b { text-decoration: line-through; } .x3-j.ven { box-shadow: inset 0 0 0 2px #4ade80; }
+  .x3-tab { position: relative; width: min(100%, 520px); margin: 0 auto; aspect-ratio: 2.32 / 2.12; } .x3-tab svg, .x3-capa svg { width: 100%; height: 100%; display: block; overflow: visible; } .x3-gira { transition: transform .7s cubic-bezier(.4,1.2,.4,1); transform-origin: 0 0; } .x3-pc text { transition: transform .7s cubic-bezier(.4,1.2,.4,1); }
+  .x3-moldura { fill: #5b3a22; stroke: #3b2414; stroke-width: .02; filter: drop-shadow(0 .03px .05px rgba(0,0,0,.6)); } .x3-c { stroke: rgba(0,0,0,.25); stroke-width: .004; cursor: pointer; transition: fill .2s; } .x3-c.cl { fill: #f1e4c6; } .x3-c.e { fill: #2f6f5e; }
+  .x3-c.ult { fill: #f5d77a; } .x3-c.e.ult { fill: #c7a43f; } .x3-c.sel { fill: #fde047 !important; } .x3-c.xq { fill: #f87171 !important; } .x3-c.pode { filter: brightness(1.08); }
+  .x3-alvo { fill: rgba(30,41,59,.45); pointer-events: none; } .x3-alvo.come { fill: none; stroke: rgba(239,68,68,.85); stroke-width: .014; }
+  .x3-pc { pointer-events: none; } .x3-pc text { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', serif; font-size: .18px; text-anchor: middle; dominant-baseline: central; stroke-width: .012px; paint-order: stroke; filter: drop-shadow(0 .01px .012px rgba(0,0,0,.5)); }
+  .x3-capa { width: min(78%, 280px); margin: 4px auto 2px; aspect-ratio: 2.24 / 2.04; animation: x3Gira 18s linear infinite; } @keyframes x3Gira { to { transform: rotate(360deg); } }
   .pcx { --pcw: calc((min(100vw - 32px, 520px) - 30px) / 7); }
   .pc-topo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .pc-slot { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: .7; display: block; }
   .pc-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: start; } .pc-col { position: relative; min-height: 90px; } .pc-col > .pc-vazio { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: .7; }
@@ -6466,7 +6473,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '267', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '268', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12528,7 +12535,8 @@ const ACOES = {
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
   chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
   chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
-  jogoCobra: () => jogoCobra(), jogoTaro: () => jogoTaro(), taroTres: () => taroTres(),
+  jogoCobra: () => jogoCobra(), x3Casa: ({ i }) => x3Casa(i), x3Nova: () => x3Comecar(), x3Sair: () => { const S = E.x3; if (S && !S.fim && S.ult && !confirm('Sair da partida? Ela será encerrada.')) return; E.x3 = null; E.x3Sess = (E.x3Sess || 0) + 1; novoXadrezEscolha(); }, x3Comecar: () => x3Comecar(),
+  xzTres: ({ v }) => { E.xzEsc = Object.assign(E.xzEsc || {}, { tres: !!+v }); vibrar(6); novoXadrezEscolha(); }, xzX3m: ({ v }) => { E.xzEsc.x3m = v; $('veu').querySelectorAll('[data-a="xzX3m"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }, jogoTaro: () => jogoTaro(), taroTres: () => taroTres(),
   taroVira: () => { const s = taroDia(); if (s.v) return; if (taroVira(document.querySelector('.tt-dia'), () => { s.v = true; ls.set(TARO_LS, s); const t = document.querySelector('.tt-tx'); if (t) t.classList.add('on'); })) return; },
   taroVira3: ({ v }) => { const t = E.taro3; if (!t || t.v[+v]) return; const el = document.querySelectorAll('.tt-tres > button')[+v]; taroVira(el, () => { t.v[+v] = true; if (el && !el.querySelector('em')) el.insertAdjacentHTML('beforeend', `<em>${TARO[t.c[+v]][1]}</em>`); }); }, jogoDamas: () => tbMenu('dm'), dmNova: () => jogoDamas(), dmSair: () => { const D = E.damas; if (D && !D.fim && D.hist.length && !confirm('Sair da partida? Ela será encerrada.')) return; E.damas = null; tbMenu('dm'); }, tbSair: () => tbSair(), tbmComecar: () => tbmComecar(),
   tbmCat: ({ v }) => { const o = E.tbEsc.op, l = (o.cats || AD_CAT).slice(), i = l.indexOf(v); if (i >= 0) { if (l.length <= 3) return toast('Escolha pelo menos 3.', true); l.splice(i, 1); } else { if (l.length >= 8) return toast('No máximo 8.', true); l.push(v); } o.cats = AD_TODAS.filter(c => l.includes(c)); jgSom('pop', .4); tbMenu('ad'); },
@@ -17585,6 +17593,28 @@ const XPST = {
   R: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
   Q: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
   K: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20] };
+/* Peças desenhadas para as skins Divertida (brinquedos) e Fofa (pastel arredondada). Vira CSS na hora. */
+const XZ_ARTE = {
+  divertida: (t, c) => { const { m, s, o, a, e } = c, l = `stroke="${o}" stroke-width="2" stroke-linejoin="round"`, l2 = `stroke="${o}" stroke-width="1.5" stroke-linejoin="round"`; return {
+    P: `<ellipse cx="20" cy="29" rx="12" ry="7" fill="${m}" ${l}/><circle cx="17" cy="17" r="7" fill="${m}" ${l}/><path d="M23.5 17l6.5 1.6-6.5 2.2z" fill="#fb923c" ${l2}/><circle cx="18" cy="15.6" r="1.5" fill="${e}"/><path d="M12 28q4.5 3.4 9.5 0" stroke="${s}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+    R: `<rect x="9" y="22" width="22" height="12" rx="2.5" fill="${m}" ${l}/><rect x="11.5" y="12" width="17" height="11" rx="2" fill="${s}" ${l}/>${[12.5, 18, 23.5].map(x => `<rect x="${x}" y="7" width="4" height="5.5" rx="1.2" fill="${a}" ${l2}/>`).join('')}<rect x="17" y="26" width="6" height="8" rx="3" fill="${o}"/><circle cx="16" cy="17.5" r="1.3" fill="${e}"/><circle cx="24" cy="17.5" r="1.3" fill="${e}"/>`,
+    N: `<path d="M10 35v-12q0-13 12-14 9 0 10 6v4q-4 2-9 1v15z" fill="${m}" ${l}/>${[[13, 13], [16.5, 9.5], [21, 8]].map(([x, y]) => `<path d="M${x - 2.5} ${y + 2}l${2.5} -4.5 ${2.5} 4.5z" fill="${a}" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`).join('')}<circle cx="25" cy="14" r="1.6" fill="${e}"/><path d="M27 18.5h4" stroke="${o}" stroke-width="1.4" stroke-linecap="round"/><path d="M13 29q3-4 7-2" stroke="${s}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+    B: `<path d="M20 23v12" stroke="${o}" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="15" r="10" fill="${m}" ${l}/><path d="M20 15m-6.2 0a6.2 6.2 0 1 1 6.2 6.2 3.6 3.6 0 1 1 3.6-3.6 1.6 1.6 0 0 1-1.6 1.6" stroke="${a}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 9q2-2 4-2.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`,
+    Q: `<path d="M11 24h18l-3 11H14z" fill="${s}" ${l}/><path d="M15.5 25.5l.8 8M20 25.5v8M24.5 25.5l-.8 8" stroke="${o}" stroke-width="1.2" opacity=".45"/><path d="M8.5 24.5q0-7.5 7.5-7.5 1-5.5 4-5.5t4 5.5q7.5 0 7.5 7.5z" fill="${m}" ${l}/><path d="M14 10l2-5 4 3 4-3 2 5z" fill="#facc15" ${l2}/><circle cx="15.5" cy="20.5" r="1.3" fill="${a}"/><circle cx="24.5" cy="21" r="1.3" fill="${a}"/><circle cx="20" cy="19" r="1.3" fill="#38bdf8"/>`,
+    K: `<circle cx="11" cy="16" r="4.6" fill="${m}" ${l}/><circle cx="29" cy="16" r="4.6" fill="${m}" ${l}/><circle cx="20" cy="24" r="11" fill="${m}" ${l}/><ellipse cx="20" cy="28" rx="5.2" ry="3.8" fill="${s}"/><circle cx="15.6" cy="22" r="1.6" fill="${e}"/><circle cx="24.4" cy="22" r="1.6" fill="${e}"/><circle cx="20" cy="27" r="1.5" fill="${o}"/><circle cx="12.5" cy="26" r="1.8" fill="${a}" opacity=".7"/><circle cx="27.5" cy="26" r="1.8" fill="${a}" opacity=".7"/><path d="M13.5 12.5l1.5-7 3 3.4L20 4l2 4.9 3-3.4 1.5 7z" fill="#facc15" ${l2}/>` }[t]; },
+  fofa: (t, c) => { const { m, s, h, o } = c, g = `<defs><linearGradient id="g" x1="0" x2="1"><stop offset=".55" stop-color="${m}"/><stop offset=".56" stop-color="${s}"/></linearGradient></defs><ellipse cx="20" cy="35.5" rx="11" ry="2.4" fill="#000" opacity=".1"/>`, f = d => `<path d="${d}" fill="url(#g)" stroke="${o}" stroke-width="1.3" stroke-linejoin="round"/>`; return g + {
+    P: f('M12.5 35c0-6.5 3-9.5 5.6-10.6a6.4 6.4 0 1 1 3.8 0C24.5 25.5 27.5 28.5 27.5 35z') + `<circle cx="17.5" cy="16" r="1.8" fill="${h}" opacity=".8"/>`,
+    R: f('M11 35v-3.5l2.4-2.2V17.5L11 16V8.5h4.6v3.4h2.6V8.5h3.6v3.4h2.6V8.5H29V16l-2.4 1.5v11.8l2.4 2.2V35z') + `<rect x="15" y="18" width="3" height="9" rx="1.5" fill="${h}" opacity=".6"/>`,
+    B: f('M12.5 35c0-4.4 2.2-6.6 4.4-7.6C12.5 24 12.6 17.5 20 10.6 27.4 17.5 27.5 24 23.1 27.4c2.2 1 4.4 3.2 4.4 7.6z') + `<circle cx="20" cy="8.6" r="2.6" fill="${m}"/><path d="M23 15.5l-4 5" stroke="${s}" stroke-width="2.2" stroke-linecap="round" opacity=".9"/><circle cx="16.8" cy="19" r="1.6" fill="${h}" opacity=".8"/>`,
+    N: f('M12 35c0-6.5 3.2-9.6 6.4-12.4l-6.6-.6c-1.3-4.4 2-7.8 6.4-9.6l1.2-4.6 3.4 3.4C29.5 12.4 31 18.6 31 25c0 4-.8 7.2-1.8 10z') + `<circle cx="21" cy="16.5" r="1.6" fill="${s === '#7d2a4b' ? '#fff' : '#5c1d37'}"/><circle cx="16.5" cy="27" r="1.6" fill="${h}" opacity=".7"/>`,
+    Q: f('M11.5 35c0-4.4 2.2-6.6 4.4-7.6L11 13l6.4 6 2.6-9.6 2.6 9.6 6.4-6-4.9 14.4c2.2 1 4.4 3.2 4.4 7.6z') + [[11, 12], [20, 8.4], [29, 12]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${m}"/>`).join('') + `<circle cx="16.5" cy="24" r="1.6" fill="${h}" opacity=".8"/>`,
+    K: f('M12.5 35c0-4.4 2.2-6.6 4.4-7.6-3.3-2.2-5.5-5.4-5.5-8.6 0-4.4 4.2-6.8 8.6-6.8s8.6 2.4 8.6 6.8c0 3.2-2.2 6.4-5.5 8.6 2.2 1 4.4 3.2 4.4 7.6z') + `<rect x="18.6" y="3" width="2.8" height="10" rx="1.4" fill="${m}"/><rect x="15.6" y="6" width="8.8" height="2.8" rx="1.4" fill="${m}"/><circle cx="16.5" cy="18.5" r="1.6" fill="${h}" opacity=".8"/>` }[t]; } };
+const XZ_COR = { divertida: { w: { m: '#fff4d6', s: '#ffd36e', o: '#3b2f5c', a: '#ff7aa2', e: '#3b2f5c' }, b: { m: '#4b3c78', s: '#2f2552', o: '#1a1430', a: '#ff9ec0', e: '#fff' } }, fofa: { w: { m: '#fbf3fc', s: '#e2c4e6', h: '#fff', o: '#b48bbb' }, b: { m: '#b0436f', s: '#7d2a4b', h: '#f9c6d9', o: '#5c1d37' } } };
+const XZ_TAB = { divertida: ['#fff6e0', '#c9b8fb'], fofa: ['#ffffff', '#f5d9e6'] };
+(function xzSkinCss() { let css = ''; Object.keys(XZ_ARTE).forEach(k => { css += `html[data-skxz="${k}"] .xz-c.cl, .sk-pv[data-sk="${k}"] b.cl { background: ${XZ_TAB[k][0]} !important; } html[data-skxz="${k}"] .xz-c.e, .sk-pv[data-sk="${k}"] b.e { background: ${XZ_TAB[k][1]} !important; }
+  html[data-skxz="${k}"] .xz-pz[data-t], .sk-pv[data-sk="${k}"] em[data-t] { color: transparent !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; display: inline-block; width: 1.05em; height: 1.05em; background: center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)); }\n`;
+    ['w', 'b'].forEach(cor => 'KQRBNP'.split('').forEach(t => { const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">${XZ_ARTE[k](t, XZ_COR[k][cor])}</svg>`; css += `html[data-skxz="${k}"] .xz-pz.${cor}[data-t="${t}"], .sk-pv[data-sk="${k}"] em.${cor}[data-t="${t}"] { background-image: url("data:image/svg+xml,${encodeURIComponent(svg)}"); }\n`; })); });
+  const st = document.createElement('style'); st.id = 'xzSkins'; st.textContent = css; document.head.appendChild(st); })();
 const XGLIFO = { K: '♚\uFE0E', Q: '♛\uFE0E', R: '♜\uFE0E', B: '♝\uFE0E', N: '♞\uFE0E', P: '♟\uFE0E' }, XLETRA = { K: 'R', Q: 'D', R: 'T', B: 'B', N: 'C', P: '' };
 function xNovo() { const L = 'RNBQKBNR', b = Array(64).fill(null); for (let c = 0; c < 8; c++) { b[c] = 'b' + L[c]; b[8 + c] = 'bP'; b[48 + c] = 'wP'; b[56 + c] = 'w' + L[c]; } return { b, vez: 'w', roque: { wK: 1, wQ: 1, bK: 1, bQ: 1 }, ep: -1, meio: 0 }; }
 const xTipo = p => p && p[1], xOutra = c => c === 'w' ? 'b' : 'w';
@@ -17871,8 +17901,8 @@ Object.assign(TBJ, {
       const casas = vis.map(i => { const p = st.b[i], r = i >> 3, c = i & 7, alvo = alvos.find(m => m.para === i), pd = pode && sel < 0 && legais.some(m => m.de === i);
         const cls = ['xz-c', (r + c) % 2 ? 'e' : 'cl', sel === i ? 'sel' : '', s.ult && (s.ult[0] === i || s.ult[1] === i) ? 'ult' : '', i === xq ? 'xq' : '', alvo ? (p || alvo.ep ? 'come' : 'vai') : '', pd ? 'pode' : ''].filter(Boolean).join(' ');
         const cl = (minhaCor === 'w' ? c === 0 : c === 7) ? `<small class="xz-n">${8 - r}</small>` : '', cc = (minhaCor === 'w' ? r === 7 : r === 0) ? `<small class="xz-l">${'abcdefgh'[c]}</small>` : '';
-        return `<button class="${cls}" data-a="tbCasa" data-i="${i}">${cl}${cc}${p ? `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
-      const pr = E.tbPromo ? `<div class="xz-promo"><div>${E.tbPromo.map(([k, q]) => `<button data-a="tbPromo" data-k="${k}"><i class="xz-pz ${st.vez}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : '';
+        return `<button class="${cls}" data-a="tbCasa" data-i="${i}">${cl}${cc}${p ? `<i class="xz-pz ${p[0]}" data-t="${p[1]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
+      const pr = E.tbPromo ? `<div class="xz-promo"><div>${E.tbPromo.map(([k, q]) => `<button data-a="tbPromo" data-k="${k}"><i class="xz-pz ${st.vez}" data-t="${q}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : '';
       return `<div class="xz-tab">${casas}${pr}</div>`; },
     casa(s, i) { if (E.tbPromo) return; const legais = xLegais(s.st), sel = E.tbSel == null ? -1 : E.tbSel;
       if (sel >= 0) { const ks = legais.map((m, k) => [m, k]).filter(([m]) => m.de === sel && m.para === i);
@@ -18305,11 +18335,11 @@ function bcFala(el, txt) { if (!el) return; el.querySelectorAll(':scope > .bc-fa
 const bcAssento = (i, n) => (n === 1 ? ['top'] : n === 2 ? ['dir', 'esq'] : ['dir', 'top', 'esq'])[i] || 'top';
 const bcRodaN = (t, n) => { const r = $(t + 'Roda'); if (r) r.className = 'bc-roda n' + Math.min(3, n); };
 /* Peças personalizadas dos jogos: compradas na Loja, escolhidas no menu de cada jogo. */
-const SKINS = { xz: { n: 'Xadrez', cfg: 'SkXz', l: { cristal: ['Cristal', 160], neon: ['Neon', 200], ouro: ['Ouro e prata', 240], jardim: ['Jardim 3D', 300, 1] } }, dm: { n: 'Damas', cfg: 'SkDm', l: { doces: ['Doces', 140], jade: ['Jade', 180], neon: ['Neon', 200] } }, dc: { n: 'Dominó', cfg: 'SkDc', l: { madeira: ['Madeira', 140], jade: ['Jade', 180], neon: ['Neon', 200] } } };
+const SKINS = { xz: { n: 'Xadrez', cfg: 'SkXz', l: { cristal: ['Cristal', 160], neon: ['Neon', 200], ouro: ['Ouro e prata', 240], jardim: ['Jardim 3D', 300, 1], divertida: ['Divertida', 220], fofa: ['Fofa', 180] } }, dm: { n: 'Damas', cfg: 'SkDm', l: { doces: ['Doces', 140], jade: ['Jade', 180], neon: ['Neon', 200] } }, dc: { n: 'Dominó', cfg: 'SkDc', l: { madeira: ['Madeira', 140], jade: ['Jade', 180], neon: ['Neon', 200] } } };
 const skTem = (j, k) => !k || lojaTem('skin:' + j + ':' + k);
 const skCfg = j => j === 'dc' && E.dcCinco ? 'SkDc5' : SKINS[j].cfg;
 function skAplica() { const d = document.documentElement.dataset; Object.entries(SKINS).forEach(([j, S]) => { const v = cfg(skCfg(j), ''); if (v && skTem(j, v)) d['sk' + j] = v; else delete d['sk' + j]; }); }
-const skPrevia = (j, k) => j === 'xz' && SKINS.xz.l[k] && SKINS.xz.l[k][2] ? x3Img(k) : `<i class="sk-pv sk-${j}" data-sk="${k}">${j === 'xz' ? '<b class="cl"><em class="w">♞</em></b><b class="e"><em class="b">♛</em></b>' : j === 'dm' ? '<b class="cl"><em class="v"></em></b><b class="e"><em class="c"></em></b>' : dcPeca({ a: 5, b: 3 }, 'v')}</i>`;
+const skPrevia = (j, k) => j === 'xz' && SKINS.xz.l[k] && SKINS.xz.l[k][2] ? x3Img(k) : `<i class="sk-pv sk-${j}" data-sk="${k}">${j === 'xz' ? '<b class="cl"><em class="w" data-t="N">♞</em></b><b class="e"><em class="b" data-t="Q">♛</em></b>' : j === 'dm' ? '<b class="cl"><em class="v"></em></b><b class="e"><em class="c"></em></b>' : dcPeca({ a: 5, b: 3 }, 'v')}</i>`;
 /* Fotos dos estilos 3D (geradas uma vez e guardadas). */
 const X3FOTO = {}; function x3Fotos(raiz) { const els = [...(raiz || document).querySelectorAll('img[data-x3f]')]; if (!els.length) return; carregarX3D().then(() => { els.forEach(el => { const k = el.dataset.x3f; try { X3FOTO[k] = X3FOTO[k] || Xadrez3D.foto(k, 180, 132); el.src = X3FOTO[k]; el.classList.add('ok'); } catch (e) {} }); }).catch(() => {}); }
 const x3Img = k => `<img class="sk-3d ${X3FOTO[k] ? 'ok' : ''}" data-x3f="${k}" ${X3FOTO[k] ? `src="${X3FOTO[k]}"` : ''} alt="">`;
@@ -20355,6 +20385,7 @@ const mnMais = () => ({
       [mnTab(3, { xadrez: 1, pc: [[4, MN_PE.p, MN_W], [1, MN_PE.d, MN_W]], set: [[4, 1]] }), 'Promoção']] },
     { t: 'Empate', l: ['Afogamento: quem joga não tem lance possível e não está em xeque.', 'A mesma posição três vezes, peças insuficientes para dar mate, ou 50 lances sem captura nem lance de peão.'] },
     { t: 'Dicas', l: ['Controle o centro do tabuleiro.', 'Desenvolva cavalos e bispos cedo e faça o roque.', 'Antes de jogar, veja o que o adversário ameaça.'] }] },
+  x3: { n: 'Xadrez para 3', tag: 'Tabuleiro · 3 pessoas', obj: 'Ser o último rei de pé.', a: 'jogoXadrez', s: [{ t: 'Tabuleiro', l: ['Hexágono com 96 casas. Cada um começa num lado, com as peças de sempre.', 'As peças andam como no xadrez normal, seguindo as linhas do tabuleiro até o lado dos outros.', 'No centro, a diagonal atravessa para a casa oposta.'] }, { t: 'Vez e xeque', l: ['A vez passa de um em um: Branco, Preto e Vinho.', 'Não pode deixar o próprio rei em xeque de nenhum dos dois.', 'Quem fica sem lance sai, e as peças dele somem.', 'Se alguém deixar o rei exposto, o próximo pode capturar o rei e tirar esse jogador.'] }, { t: 'Peão', l: ['Anda para a frente seguindo a coluna, mesmo entrando no lado de outro jogador.', 'No primeiro lance pode andar 2 casas. Captura na diagonal da frente.', 'Chegou na borda do tabuleiro, vira dama.'] }, { t: 'Fim', l: ['Ganha o último que sobrar.', 'Depois de 150 lances sem captura, ganha quem tiver mais peças em valor.'] }] },
   dm: { n: 'Damas', tag: 'Tabuleiro · 2 pessoas', obj: 'Capturar todas as peças do adversário ou deixá-lo sem jogada.', a: 'jogoDamas', s: [{ t: 'Modo Lava', l: ['Contra o sistema, escolha Lava no menu.', 'As 4 casas do meio de cada borda lateral são lava.', 'A peça que ficar 3 vezes seguidas da sua vez na lava derrete.'] }, { t: 'Opções', l: ['3 dicas por partida: a peça e a casa sugeridas brilham em amarelo.'] }, 
     { t: 'O tabuleiro', l: ['8 × 8 casas, jogando só nas escuras. Cada um começa com 12 peças.', 'Cada um move uma peça por vez.'] },
     { t: 'Andar', l: ['A peça anda uma casa na diagonal, sempre para a frente.'], f: [[mnTab(5, { xadrez: 1, pc: [[17, 'o', '#dc2626']], pt: [11, 13] }), 'Uma casa na diagonal, para a frente']] },
@@ -20425,6 +20456,7 @@ const JG_MAN = {
     { t: 'Como cada peça anda', l: ['Peão: uma casa para a frente, duas na primeira vez. Captura na diagonal.', 'Torre: em linha reta, quantas casas quiser.', 'Bispo: na diagonal.', 'Cavalo: em L e pula as outras peças.', 'Dama: em qualquer direção.', 'Rei: uma casa em qualquer direção.'] },
     { t: 'Lances especiais', l: ['Roque: rei e torre trocam de lugar se nenhum dos dois se mexeu.', 'En passant: o peão captura o peão que andou duas casas ao lado dele.', 'Promoção: o peão que chega ao outro lado vira dama, torre, bispo ou cavalo.'] },
     { t: 'Empate', l: ['Afogamento: quem joga não tem lance e não está em xeque.', 'Repetição da mesma posição, peças insuficientes ou 50 lances sem captura.'] }] },
+  x3: { n: 'Xadrez para 3', tag: 'Tabuleiro · 3 pessoas', obj: 'Ser o último rei de pé.', a: 'jogoXadrez', s: [{ t: 'Tabuleiro', l: ['Hexágono com 96 casas. Cada um começa num lado, com as peças de sempre.', 'As peças andam como no xadrez normal, seguindo as linhas do tabuleiro até o lado dos outros.', 'No centro, a diagonal atravessa para a casa oposta.'] }, { t: 'Vez e xeque', l: ['A vez passa de um em um: Branco, Preto e Vinho.', 'Não pode deixar o próprio rei em xeque de nenhum dos dois.', 'Quem fica sem lance sai, e as peças dele somem.', 'Se alguém deixar o rei exposto, o próximo pode capturar o rei e tirar esse jogador.'] }, { t: 'Peão', l: ['Anda para a frente seguindo a coluna, mesmo entrando no lado de outro jogador.', 'No primeiro lance pode andar 2 casas. Captura na diagonal da frente.', 'Chegou na borda do tabuleiro, vira dama.'] }, { t: 'Fim', l: ['Ganha o último que sobrar.', 'Depois de 150 lances sem captura, ganha quem tiver mais peças em valor.'] }] },
   dm: { n: 'Damas', tag: 'Tabuleiro · 2 pessoas', obj: 'Capturar todas as peças do adversário ou deixá-lo sem jogada.', a: 'jogoDamas', s: [{ t: 'Modo Lava', l: ['Contra o sistema, escolha Lava no menu.', 'As 4 casas do meio de cada borda lateral são lava.', 'A peça que ficar 3 vezes seguidas da sua vez na lava derrete.'] }, { t: 'Opções', l: ['3 dicas por partida: a peça e a casa sugeridas brilham em amarelo.'] }, 
     { t: 'Como jogar', l: ['As peças andam uma casa na diagonal, para a frente.', 'Para capturar, pule a peça adversária para a casa vazia logo atrás.', 'Dá para capturar várias peças seguidas no mesmo lance.'] },
     { t: 'Dama', l: ['A peça que chega à última fileira vira dama.', 'A dama anda várias casas na diagonal, para a frente e para trás.'] }] },
@@ -20741,15 +20773,21 @@ Object.assign(ACOES, {
 // ---------- Xadrez ----------
 function jogoXadrez() { E.capaVista = null; const s = ls.get(XZ_LS); if (s && !s.fim) { E.xz = s; if (s.rel) s.rel.t0 = Date.now(); return desenharXadrez(); } novoXadrezEscolha(); }
 function novoXadrezEscolha() {
+  if (E.xzEsc && E.xzEsc.tres) { const m = E.xzEsc.x3m || 'ia'; return abrirVeu(`${jgTopo('Xadrez', mnIcones('xz', 'xz'))}<div class="xz-novo mn">
+    <div class="mn-l"><small>Jogadores</small><div class="xz-op"><button data-a="xzTres" data-v="0"><b>2</b></button><button class="on" data-a="xzTres" data-v="1"><b>3</b></button></div></div>
+    <div class="x3-capa">${x3Mini()}</div>
+    <div class="mn-l"><small>Jogar</small><div class="xz-op">${[['ia', 'Contra o sistema'], ['cel', 'No mesmo celular']].map(([k, n]) => `<button class="${m === k ? 'on' : ''}" data-a="xzX3m" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
+    <button class="xz-jogar" data-a="x3Comecar">Jogar</button><button class="mn-link" data-a="jgManual" data-v="x3">${ic('book')} Como jogar</button></div>`, 'medio jgx'); }
   const s = ls.get(XZ_LS) || {}, md = (E.xzEsc || {}).modo || 'cel', nv = (E.xzEsc || {}).nivel || s.nivel || 'medio', rel = (E.xzEsc || {}).relM != null ? E.xzEsc.relM : s.relM || 0, eu = (E.xzEsc || {}).eu || s.eu || 'w';
   abrirVeu(`${jgTopo('Xadrez', mnIcones('xz', 'xz'))}<div class="xz-novo mn">
+    <div class="mn-l"><small>Jogadores</small><div class="xz-op"><button class="on" data-a="xzTres" data-v="0"><b>2</b></button><button data-a="xzTres" data-v="1"><b>3</b></button></div></div>
     <div class="mn-l"><small>Jogar</small><div class="xz-op">${[['cel', 'Sistema'], ['2p', 'A dois'], ['on', 'Online']].map(([k, n]) => `<button class="${md === k ? 'on' : ''}" data-a="xzModo" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="xz-soia" ${md === 'cel' ? '' : 'hidden'}><div class="mn-l"><small>Nível</small><div class="xz-op">${[['facil', 'Fácil'], ['medio', 'Médio'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${nv === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="mn-l"><small>Peças</small><div class="xz-op">${[['w', 'Brancas'], ['b', 'Pretas']].map(([k, n]) => `<button class="${eu === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b></button>`).join('')}</div></div></div>
     <div class="mn-l xz-soia" ${md === 'cel' ? '' : 'hidden'}><small>Modo</small><div class="xz-op">${[[0, 'Clássico'], [1, 'Tempestade']].map(([k, n]) => `<button class="${!!(E.xzEsc || {}).temp === !!k ? 'on' : ''}" data-a="xzTemp" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="mn-l"><small>Relógio</small><div class="xz-op">${[[0, 'Sem'], [5, '5 min'], [10, '10 min']].map(([k, n]) => `<button class="${rel === k ? 'on' : ''}" data-a="xzRel" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <button class="xz-jogar" data-a="xzComecar">${md === 'on' ? 'Escolher quem joga' : 'Jogar'}</button></div>`, 'medio jgx');
-  E.xzEsc = { nivel: nv, eu, modo: md, relM: rel, temp: !!(E.xzEsc || {}).temp };
+  E.xzEsc = { nivel: nv, eu, modo: md, relM: rel, temp: !!(E.xzEsc || {}).temp, x3m: (E.xzEsc || {}).x3m };
 }
 function xzDicaLance() { const X = E.xz; if (!X || X.fim || X.st.vez !== X.eu || (X.dicas || 0) >= 3) return; const m = xMelhor(X.st, 'medio'); if (!m) return; X.dicas = (X.dicas || 0) + 1; X.dica = { de: m.de, para: m.para }; X.sel = -1; jgSom('caixa', .6); vibrar(8); salvarXz(); desenharXadrez(); }
 function xzComecar() { const { nivel, eu, modo, relM } = E.xzEsc; if (modo && modo !== 'cel') return tbAbrir('xz', modo); E.xz = { temp: !!E.xzEsc.temp, bur: [], st: xNovo(), hist: [], lances: [], nivel, eu, sel: -1, ult: null, fim: '', caps: { w: [], b: [] }, relM: relM || 0, rel: relM ? { w: relM * 60e3, b: relM * 60e3, t0: Date.now() } : null, dicas: 0 }; if (window.Xadrez3D) Xadrez3D.limpa(); salvarXz(); desenharXadrez(); if (eu === 'b') setTimeout(xzVezIA, 500); }
@@ -20758,18 +20796,18 @@ function desenharXadrez() { skAplica();
   const X = E.xz, st = X.st, minhaVez = st.vez === X.eu && !X.fim, legais = minhaVez ? xLegais(st) : [], alvos = X.sel >= 0 ? legais.filter(m => m.de === X.sel) : [];
   const xeque = xXeque(st, st.vez) ? xReiEm(st.b, st.vez) : -1, ordem = [...Array(64).keys()], vis = X.eu === 'w' ? ordem : ordem.reverse();
   const mat = c => X.caps[c].reduce((a, p) => a + XV[p[1]], 0), dif = mat('w') - mat('b');
-  const linhaCap = cor => `<div class="xz-cap">${X.caps[cor].slice().sort((a, b) => XV[b[1]] - XV[a[1]]).map(p => `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>`).join('')}${(cor === 'w' ? dif : -dif) > 0 ? `<em>+${Math.abs(dif) / 100 | 0}</em>` : ''}</div>`;
+  const linhaCap = cor => `<div class="xz-cap">${X.caps[cor].slice().sort((a, b) => XV[b[1]] - XV[a[1]]).map(p => `<i class="xz-pz ${p[0]}" data-t="${p[1]}">${XGLIFO[p[1]]}</i>`).join('')}${(cor === 'w' ? dif : -dif) > 0 ? `<em>+${Math.abs(dif) / 100 | 0}</em>` : ''}</div>`;
   const quemPensa = !X.fim && st.vez !== X.eu, nomeN = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' }[X.nivel];
   const casas = vis.map(i => { const p = st.b[i], r = i >> 3, c = i & 7, alvo = alvos.find(m => m.para === i), pode = minhaVez && X.sel < 0 && legais.some(m => m.de === i);
     const cls = ['xz-c', (r + c) % 2 ? 'e' : 'cl', X.dica && X.dica.de === i ? 'dica-de' : '', X.dica && X.dica.para === i ? 'dica-para' : '', X.sel === i ? 'sel' : '', X.ult && (X.ult[0] === i || X.ult[1] === i) ? 'ult' : '', i === xeque ? 'xq' : '', alvo ? (p || alvo.ep ? 'come' : 'vai') : '', pode ? 'pode' : ''].filter(Boolean).join(' ');
     const coordL = (X.eu === 'w' ? c === 0 : c === 7) ? `<small class="xz-n">${8 - r}</small>` : '', coordC = (X.eu === 'w' ? r === 7 : r === 0) ? `<small class="xz-l">${'abcdefgh'[c]}</small>` : '';
     if (p === 'xX') return `<button class="${cls} buraco ${X.raio === i ? 'raio' : ''}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}<i class="xz-bur"></i></button>`;
-    return `<button class="${cls}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}${p ? `<i class="xz-pz ${p[0]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
+    return `<button class="${cls}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}${p ? `<i class="xz-pz ${p[0]}" data-t="${p[1]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
   const lances = X.lances.reduce((a, s, k) => a + (k % 2 ? ` <span>${s}</span></li>` : `<li><em>${k / 2 + 1}.</em> <span>${s}</span>`), '') + (X.lances.length % 2 ? '</li>' : '');
   const fimTx = X.desistiu ? `Você desistiu. As ${X.fim === 'brancas' ? 'brancas' : 'pretas'} vencem.` : X.porTempo ? `Tempo esgotado! As ${X.fim === 'brancas' ? 'brancas' : 'pretas'} vencem.` : { brancas: 'Xeque-mate! As brancas vencem.', pretas: 'Xeque-mate! As pretas vencem.', afogado: 'Afogamento: empate.', material: 'Empate por falta de peças.', '50': 'Empate pela regra dos 50 lances.' }[X.fim] || '';
   abrirVeu(`${jgTopo('Xadrez', nomeN, 'xzSair')}<div class="xz">
     <div class="xz-jog topo"><span class="xz-av">${X.eu === 'w' ? '♚' : '♔'}</span><div><b>Sistema</b><small>${quemPensa ? '<span class="xz-pensa">pensando<i>.</i><i>.</i><i>.</i></span>' : nomeN}</small></div>${X.rel ? `<span class="xz-rel ${quemPensa ? 'on' : ''}" id="xzRelIA">${xzFmt(X.rel[xOutra(X.eu)])}</span>` : ''}${linhaCap(xOutra(X.eu))}</div>
-    <div class="xz-tab ${X.temp ? 'temp' : ''}">${casas}${X.temp ? `<i class="xz-flash" style="animation-delay:${jgFase(9000)}"></i>` : ''}${X.promo ? `<div class="xz-promo"><div>${['Q', 'R', 'B', 'N'].map(q => `<button data-a="xzPromo" data-v="${q}"><i class="xz-pz ${X.eu}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : ''}${X.fim ? `<div class="xz-fim"><div><b>${fimTx}</b><small>${X.lances.length} meios-lances</small><button data-a="xzNovo">Nova partida</button></div></div>` : ''}</div>
+    <div class="xz-tab ${X.temp ? 'temp' : ''}">${casas}${X.temp ? `<i class="xz-flash" style="animation-delay:${jgFase(9000)}"></i>` : ''}${X.promo ? `<div class="xz-promo"><div>${['Q', 'R', 'B', 'N'].map(q => `<button data-a="xzPromo" data-v="${q}"><i class="xz-pz ${X.eu}" data-t="${q}">${XGLIFO[q]}</i></button>`).join('')}</div></div>` : ''}${X.fim ? `<div class="xz-fim"><div><b>${fimTx}</b><small>${X.lances.length} meios-lances</small><button data-a="xzNovo">Nova partida</button></div></div>` : ''}</div>
     <div class="xz-jog"><span class="xz-av eu">${X.eu === 'w' ? '♔' : '♚'}</span><div><b>Você</b><small>${X.fim ? 'Fim de jogo' : minhaVez ? (xeque >= 0 ? 'Xeque! Proteja o rei' : 'Sua vez') : 'Aguarde'}</small></div>${X.rel ? `<span class="xz-rel ${minhaVez ? 'on' : ''}" id="xzRelEu">${xzFmt(X.rel[X.eu])}</span>` : ''}${linhaCap(X.eu)}</div>
     <div class="xz-acs"><button data-a="xzDica" ${minhaVez && (X.dicas || 0) < 3 ? '' : 'disabled'}>${ic('wand')} Dica${X.dicas ? ` ${3 - X.dicas}` : ''}</button><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
     ${X.lances.length ? `<ol class="xz-lances" id="xzLances">${lances}</ol>` : ''}</div>`, 'medio jgx');
@@ -20931,7 +20969,7 @@ function animarDamas(A) {
 }
 function animarXadrez(A) {
   const tab = $('veu').querySelector('.xz-tab'); if (!A || !tab) return 0; const cel = i => tab.querySelector(`[data-i="${i}"]`);
-  const fant = A.capEm >= 0 ? [{ cel: cel(A.capEm), html: `<i class="xz-pz ${A.capPc[0]}">${XGLIFO[A.capPc[1]]}</i>`, passo: 0 }] : [];
+  const fant = A.capEm >= 0 ? [{ cel: cel(A.capEm), html: `<i class="xz-pz ${A.capPc[0]}" data-t="${A.capPc[1]}">${XGLIFO[A.capPc[1]]}</i>`, passo: 0 }] : [];
   const d = animarPeca(tab, cel(A.de), [cel(A.para)], fant); if (A.torre) animarPeca(tab, cel(A.torre[0]), [cel(A.torre[1])], []); if (tab.querySelector('.xz-c.xq')) setTimeout(() => jgSom('xeque'), d + 60); return d;
 }
 // ---------- Damas (visual novo) ----------
@@ -21005,6 +21043,94 @@ function jogoTaro() { const s = taroDia(), t = E.taro3, c = TARO[s.c];
 function taroTres() { const b = [...Array(22).keys()]; for (let i = 21; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } E.taro3 = { c: b.slice(0, 3), v: [false, false, false] }; try { bcSom('embaralha'); } catch (e) {} vibrar(10); jogoTaro();
   document.querySelectorAll('.tt-tres > button').forEach((el, k) => el.animate([{ transform: 'translateY(-40px) rotate(-12deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: k * 120, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' })); }
 function taroVira(el, fim) { const c = el.querySelector('.tt-c'); if (!c || c.classList.contains('vira')) return false; c.classList.add('vira'); try { jgSom('caixa', .5); } catch (e) {} vibrar(12); setTimeout(fim, 560); return true; }
+// ---------- Xadrez para 3: tabuleiro hexagonal (6 quadrantes de 4×4) ----------
+const X3 = (() => { const C = [], E = [], cells = [], vtx = {}, edg = {}, key = (x, y) => x.toFixed(4) + ',' + y.toFixed(4);
+  for (let k = 0; k < 6; k++) { const a = (120 - 60 * k) * Math.PI / 180; C.push([Math.cos(a), Math.sin(a)]); }
+  for (let k = 0; k < 6; k++) E.push([(C[k][0] + C[(k + 1) % 6][0]) / 2, (C[k][1] + C[(k + 1) % 6][1]) / 2]);
+  const P = (q, s, t) => { const A = C[q], B = E[q], O = [0, 0], D = E[(q + 5) % 6]; return [0, 1].map(d => (1 - s) * (1 - t) * A[d] + s * (1 - t) * B[d] + s * t * O[d] + (1 - s) * t * D[d]); };
+  for (let q = 0; q < 6; q++) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const pts = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => P(q, a / 4, b / 4)), id = cells.length;
+    const ks = pts.map(p => key(p[0], p[1])); ks.forEach(k => (vtx[k] = vtx[k] || []).push(id)); for (let e = 0; e < 4; e++) { const ek = [ks[e], ks[(e + 1) % 4]].sort().join('|'); (edg[ek] = edg[ek] || []).push(id); }
+    const c = P(q, (i + .5) / 4, (j + .5) / 4); cells.push({ q, i, j, ks, pts, c }); }
+  const ekey = (id, e) => [cells[id].ks[e], cells[id].ks[(e + 1) % 4]].sort().join('|');
+  const atravessa = (id, e) => { const l = edg[ekey(id, e)]; return l.length > 1 ? l.find(x => x !== id) : -1; };
+  const borda = (de, para) => { for (let e = 0; e < 4; e++) if (atravessa(para, e) === de) return e; return -1; };
+  const segue = (de, para) => { const e = borda(de, para); return e < 0 ? -1 : atravessa(para, (e + 2) % 4); };
+  const diag = (id, k) => { const v = cells[id].ks[k], ao = vtx[v]; if (ao.length === 4) return ao.find(x => x !== id && !cells[id].ks.some((kk, e) => atravessa(id, e) === x)); if (ao.length === 6) { const o = ao.slice().sort((a, b) => Math.atan2(cells[a].c[1], cells[a].c[0]) - Math.atan2(cells[b].c[1], cells[b].c[0])); return o[(o.indexOf(id) + 3) % 6]; } return -1; };
+  const diagSegue = (id, v) => { const m = cells[id].ks.indexOf(v); return m < 0 ? -1 : diag(id, (m + 2) % 4); };
+  // cores do xadrez (2 cores por vizinhança)
+  const cor = Array(cells.length).fill(-1); cor[0] = 0; const fila = [0]; while (fila.length) { const a = fila.shift(); for (let e = 0; e < 4; e++) { const b = atravessa(a, e); if (b >= 0 && cor[b] < 0) { cor[b] = 1 - cor[a]; fila.push(b); } } }
+  const idx = (q, i, j) => q * 16 + i * 4 + j;
+  // fileiras de cada jogador: a..h do canto C[2p] ao C[2p+1]
+  const linha = (p, r) => { const q0 = 2 * p, q1 = 2 * p + 1; return [0, 1, 2, 3].map(i => idx(q0, i, r)).concat([3, 2, 1, 0].map(j => idx(q1, r, j))); };
+  return { C, E, cells, cor, atravessa, segue, diag, diagSegue, linha, vtx };
+})();
+const X3V = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };
+function x3Novo(nomes, tipos) { const b = Array(96).fill(null); let n = 0;
+  for (let p = 0; p < 3; p++) { const tras = X3.linha(p, 0), fr = X3.linha(p, 1); 'RNBQKBNR'.split('').forEach((t, f) => { b[tras[f]] = { p, t, id: n++ }; b[fr[f]] = { p, t: 'P', id: n++, pv: tras[f], m: 0 }; }); }
+  return { b, vez: 0, vivo: [1, 1, 1], n: nomes, ti: tipos, ult: null, lances: 0, fim: null, caps: [[], [], []] }; }
+/* Lances de uma peça (sem checar o próprio rei). */
+function x3Pseudo(S, de) { const pc = S.b[de]; if (!pc) return []; const ms = [], pode = (c) => c >= 0 && (!S.b[c] || S.b[c].p !== pc.p);
+  const desliza = (inic) => { inic.forEach(([a, nx]) => { let pv = de, c = a; while (c >= 0) { if (S.b[c]) { if (S.b[c].p !== pc.p) ms.push(c); break; } ms.push(c); const n2 = nx(pv, c); pv = c; c = n2; } }); };
+  const orto = () => [0, 1, 2, 3].map(e => [X3.atravessa(de, e), (p, c) => X3.segue(p, c)]);
+  const dia = () => [0, 1, 2, 3].map(k => { const v = X3.cells[de].ks[k]; const a = X3.diag(de, k); let vv = v; return [a, (p, c) => { const n2 = X3.diagSegue(c, vv); /* o próximo vértice é o oposto da casa atual */ vv = X3.cells[c].ks[(X3.cells[c].ks.indexOf(vv) + 2) % 4]; return n2; }]; });
+  if (pc.t === 'R' || pc.t === 'Q') desliza(orto()); if (pc.t === 'B' || pc.t === 'Q') desliza(dia());
+  if (pc.t === 'K') { const vz = new Set(); X3.cells[de].ks.forEach(v => X3.vtx[v].forEach(x => { if (x !== de) vz.add(x); })); vz.forEach(c => { if (pode(c)) ms.push(c); }); }
+  if (pc.t === 'N') { const al = new Set(); for (let e = 0; e < 4; e++) { const a = X3.atravessa(de, e); if (a < 0) continue; const b2 = X3.segue(de, a);
+      if (b2 >= 0) { const eb = [0, 1, 2, 3].find(x => X3.atravessa(b2, x) === a); [1, 3].forEach(d => { const c = X3.atravessa(b2, (eb + d) % 4); if (c >= 0) al.add(c); }); }
+      const ea = [0, 1, 2, 3].find(x => X3.atravessa(a, x) === de); [1, 3].forEach(d => { const x = X3.atravessa(a, (ea + d) % 4); if (x >= 0) { const y = X3.segue(a, x); if (y >= 0) al.add(y); } }); }
+    al.delete(de); al.forEach(c => { if (pode(c)) ms.push(c); }); }
+  if (pc.t === 'P') { const f = X3.segue(pc.pv, de); if (f >= 0 && !S.b[f]) { ms.push(f); if (!pc.m) { const f2 = X3.segue(de, f); if (f2 >= 0 && !S.b[f2]) ms.push(f2); } }
+    x3PeaoCaps(de, pc).forEach(c => { if (S.b[c] && S.b[c].p !== pc.p) ms.push(c); }); }
+  return ms; }
+function x3PeaoCaps(de, pc) { const f = X3.segue(pc.pv, de); if (f < 0) { /* sem frente: não captura */ return []; } const e = [0, 1, 2, 3].find(x => X3.atravessa(de, x) === f); return [e, (e + 1) % 4].map(k => X3.diag(de, k)).filter(c => c >= 0); }
+function x3Atacada(S, c, porP) { for (let i = 0; i < 96; i++) { const pc = S.b[i]; if (!pc || pc.p !== porP) continue; if (pc.t === 'P') { if (x3PeaoCaps(i, pc).includes(c)) return true; } else if (x3Pseudo(S, i).includes(c)) return true; } return false; }
+const x3Rei = (S, p) => S.b.findIndex(x => x && x.p === p && x.t === 'K');
+function x3EmXeque(S, p) { const k = x3Rei(S, p); return k >= 0 && [0, 1, 2].some(o => o !== p && S.vivo[o] && x3Atacada(S, k, o)); }
+function x3Aplica(S, de, para) { const b = S.b.slice(), pc = Object.assign({}, b[de]), cap = b[para]; b[de] = null;
+  if (pc.t === 'P') { const f = X3.segue(pc.pv, de); if (para === f) pc.pv = de; else if (f >= 0 && para === X3.segue(de, f)) pc.pv = f; else { /* captura: a casa de trás é a vizinha comum */ const viz = [0, 1, 2, 3].map(e => X3.atravessa(para, e)); pc.pv = viz.find(x => x >= 0 && [0, 1, 2, 3].some(e => X3.atravessa(de, e) === x)) ?? viz.filter(x => x >= 0).sort((a, b2) => Math.hypot(X3.cells[a].c[0] - X3.cells[de].c[0], X3.cells[a].c[1] - X3.cells[de].c[1]) - Math.hypot(X3.cells[b2].c[0] - X3.cells[de].c[0], X3.cells[b2].c[1] - X3.cells[de].c[1]))[0]; }
+    pc.m = 1; if (X3.segue(pc.pv, para) < 0) { pc.t = 'Q'; pc.promo = 1; } }
+  b[para] = pc; const vivo = S.vivo.slice(); if (cap && cap.t === 'K') { vivo[cap.p] = 0; for (let i = 0; i < 96; i++) if (b[i] && b[i].p === cap.p) b[i] = null; }
+  return Object.assign({}, S, { b, vivo }); }
+function x3Legais(S, p) { const out = []; for (let i = 0; i < 96; i++) { const pc = S.b[i]; if (!pc || pc.p !== p) continue; x3Pseudo(S, i).forEach(c => { const n = x3Aplica(S, i, c); if (!x3EmXeque(n, p)) out.push([i, c]); }); } return out; }
+function x3IA(S, p) { const ms = x3Legais(S, p); if (!ms.length) return null; let best = null, bs = -1e9;
+  ms.forEach(([de, para]) => { const pc = S.b[de], cap = S.b[para], n = x3Aplica(S, de, para); let sc = (cap ? (cap.t === 'K' ? 5000 : X3V[cap.t]) : 0) + (n.b[para].promo && !pc.promo ? 800 : 0);
+    if ([0, 1, 2].some(o => o !== p && n.vivo[o] && x3Atacada(n, para, o))) sc -= X3V[pc.t] * .9 + (pc.t === 'K' ? 3000 : 0);
+    const c = X3.cells[para].c; sc += (1 - Math.hypot(c[0], c[1])) * 18 + Math.random() * 12; if (pc.t === 'P') sc += 6;
+    [0, 1, 2].forEach(o => { if (o !== p && n.vivo[o] && x3EmXeque(n, o)) sc += 25; });
+    if (sc > bs) { bs = sc; best = [de, para]; } }); return best; }
+const X3COR = [['#fbf7ee', '#3b2a1a'], ['#1f2937', '#e5e7eb'], ['#9f1239', '#fde2e4']], X3NOME = ['Branco', 'Preto', 'Vinho'];
+function x3Mini() { const f = n => n.toFixed(3), S = x3Novo(['', '', ''], []); return `<svg viewBox="-1.12 -1.02 2.24 2.04"><polygon class="x3-moldura" points="${X3.C.map(p => f(p[0] * 1.075) + ',' + f(p[1] * 1.075)).join(' ')}"/>${X3.cells.map((c, i) => `<polygon class="x3-c ${X3.cor[i] ? 'e' : 'cl'}" points="${c.pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}"/>`).join('')}${S.b.map((pc, i) => pc ? `<circle cx="${f(X3.cells[i].c[0])}" cy="${f(X3.cells[i].c[1])}" r=".045" fill="${X3COR[pc.p][0]}" stroke="${X3COR[pc.p][1]}" stroke-width=".012"/>` : '').join('')}</svg>`; }
+function x3Comecar() { const ia = (E.xzEsc || {}).x3m !== 'cel', nomes = ia ? ['Você', 'Sistema 1', 'Sistema 2'] : X3NOME.slice(), tipos = ia ? ['eu', 'ia', 'ia'] : ['eu', 'eu', 'eu'];
+  E.x3 = Object.assign(x3Novo(nomes, tipos), { ia, sel: -1, semCap: 0, msg: '' }); E.x3Sess = (E.x3Sess || 0) + 1; jgSom('caixa', .5); x3Desenhar(); }
+const x3Rot = S => S.ia ? 0 : 120 * S.vez;
+const x3Minha = S => !S.fim && S.ti[S.vez] === 'eu' && S.vivo[S.vez];
+function x3Desenhar() { const S = E.x3; if (!S) return; const rot = x3Rot(S), minha = x3Minha(S), leg = minha && S.sel >= 0 ? x3Legais(S, S.vez).filter(m => m[0] === S.sel).map(m => m[1]) : [], podeSel = minha ? new Set(x3Legais(S, S.vez).map(m => m[0])) : new Set();
+  const xq = [0, 1, 2].filter(p => S.vivo[p] && x3EmXeque(S, p)).map(p => x3Rei(S, p)), f = n => n.toFixed(3);
+  const antes = {}; document.querySelectorAll('#x3Tab [data-pid]').forEach(g => { antes[g.dataset.pid] = [+g.dataset.x, +g.dataset.y]; });
+  const casas = X3.cells.map((c, i) => `<polygon class="x3-c ${X3.cor[i] ? 'e' : 'cl'} ${S.sel === i ? 'sel' : ''} ${S.ult && S.ult.includes(i) ? 'ult' : ''} ${xq.includes(i) ? 'xq' : ''} ${podeSel.has(i) && S.sel < 0 ? 'pode' : ''}" points="${c.pts.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}" data-a="x3Casa" data-i="${i}"/>`).join('');
+  const alvos = leg.map(i => { const c = X3.cells[i].c; return S.b[i] ? `<circle class="x3-alvo come" cx="${f(c[0])}" cy="${f(c[1])}" r=".062"/>` : `<circle class="x3-alvo" cx="${f(c[0])}" cy="${f(c[1])}" r=".026"/>`; }).join('');
+  const pecas = S.b.map((pc, i) => { if (!pc) return ''; const [x, y] = X3.cells[i].c; return `<g class="x3-pc" data-pid="${pc.id}" data-x="${x}" data-y="${y}" style="transform:translate(${f(x)}px,${f(y)}px)"><text style="transform:rotate(${-rot}deg)" fill="${X3COR[pc.p][0]}" stroke="${X3COR[pc.p][1]}">${XGLIFO[pc.t]}</text></g>`; }).join('');
+  const hx = X3.C.map(p => f(p[0] * 1.075) + ',' + f(p[1] * 1.075)).join(' ');
+  abrirVeu(`${jgTopo('Xadrez para 3', '', 'x3Sair')}<div class="x3">
+    <div class="x3-js">${[0, 1, 2].map(p => `<div class="x3-j ${S.vez === p && !S.fim ? 'vez' : ''} ${S.vivo[p] ? '' : 'fora'} ${S.fim === p + 1 ? 'ven' : ''}"><i style="background:${X3COR[p][0]};box-shadow:0 0 0 2px ${X3COR[p][1]} inset"></i><b>${esc(S.n[p])}</b>${!S.vivo[p] ? '<small>fora</small>' : xq.includes(x3Rei(S, p)) ? '<small class="xq">xeque</small>' : ''}</div>`).join('')}</div>
+    <div class="x3-tab" id="x3Tab"><svg viewBox="-1.16 -1.06 2.32 2.12"><g class="x3-gira" style="transform:rotate(${rot}deg)"><polygon class="x3-moldura" points="${hx}"/>${casas}${alvos}${pecas}</g></svg>${S.fim ? `<div class="xz-fim"><div><b>${S.fim > 0 ? (S.ia && S.fim === 1 ? 'Você venceu!' : esc(S.n[S.fim - 1]) + ' venceu!') : 'Empate'}</b><button data-a="x3Nova">Nova partida</button></div></div>` : ''}</div>
+    <p class="jg-msg">${S.fim ? '' : S.msg ? esc(S.msg) : minha ? (S.ia ? 'Sua vez' : `Vez do ${esc(S.n[S.vez])}`) : `<span class="xz-pensa">${esc(S.n[S.vez])} pensando<i>.</i><i>.</i><i>.</i></span>`}</p>
+    <div class="xz-acs"><button data-a="x3Nova">${ic('plus')} Nova</button><button data-a="jgManual" data-v="x3">${ic('book')} Como jogar</button></div></div>`, 'medio jgx');
+  document.querySelectorAll('#x3Tab [data-pid]').forEach(g => { const a = antes[g.dataset.pid]; if (!a) return; const x = +g.dataset.x, y = +g.dataset.y; if (Math.abs(a[0] - x) + Math.abs(a[1] - y) < .001) return; g.animate([{ transform: `translate(${a[0]}px,${a[1]}px)` }, { transform: `translate(${x}px,${y}px)` }], { duration: 300, easing: 'cubic-bezier(.3,1.2,.4,1)' }); }); }
+function x3Joga(de, para) { const S = E.x3, cap = S.b[para], quem = S.vez; let N = x3Aplica(S, de, para); N = Object.assign(N, { ult: [de, para], sel: -1, msg: '' }); N.semCap = cap ? 0 : (S.semCap || 0) + 1;
+  if (cap) { N.caps = S.caps.map(c => c.slice()); N.caps[quem].push(cap.t); jgSom('captura'); vibrar(14); if (cap.t === 'K') N.msg = `${S.n[quem]} capturou o rei do ${S.n[cap.p]}!`; } else vibrar(8);
+  E.x3 = N; x3Avanca(); }
+function x3Avanca() { const S = E.x3; for (let k = 0; k < 3; k++) { S.vez = (S.vez + 1) % 3; if (!S.vivo[S.vez]) continue;
+    if (!x3Legais(S, S.vez).length) { const mate = x3EmXeque(S, S.vez); S.msg = `${S.n[S.vez]} ${mate ? 'levou xeque-mate' : 'ficou sem lances'} e saiu`; S.vivo = S.vivo.slice(); S.vivo[S.vez] = 0; S.b = S.b.map(x => x && x.p === S.vez ? null : x); jgSom('xeque'); continue; } break; }
+  const vivos = [0, 1, 2].filter(p => S.vivo[p]);
+  if (vivos.length === 1) S.fim = vivos[0] + 1; else if (S.semCap >= 150) { const mat = p => S.b.reduce((a, x) => a + (x && x.p === p ? X3V[x.t] : 0), 0); const m = vivos.slice().sort((a, b) => mat(b) - mat(a)); S.fim = mat(m[0]) > mat(m[1]) ? m[0] + 1 : -1; }
+  if (S.fim) { if (S.ia) { if (S.fim === 1) { jgVitoria(); jgGanha(30); } else jgDerrota(); } else jgVitoria(); }
+  else if (vivos.length && x3EmXeque(S, S.vez)) setTimeout(() => jgSom('xeque'), 320);
+  x3Desenhar(); x3Segue(); }
+function x3Segue() { const S = E.x3, sess = E.x3Sess; if (!S || S.fim || S.ti[S.vez] !== 'ia') return; setTimeout(() => { if (E.x3 !== S || E.x3Sess !== sess || !$('x3Tab')) return; const m = x3IA(S, S.vez); if (!m) return x3Avanca(); x3Joga(m[0], m[1]); }, 650); }
+function x3Casa(i) { const S = E.x3; if (!S || !x3Minha(S)) return; i = +i;
+  if (S.sel >= 0) { const ok = x3Legais(S, S.vez).some(m => m[0] === S.sel && m[1] === i); if (ok) return x3Joga(S.sel, i); }
+  S.sel = S.b[i] && S.b[i].p === S.vez && S.sel !== i ? i : -1; x3Desenhar(); }
 // ---------- Cobrinha (arraste o dedo em qualquer lugar) ----------
 function jogoCobra() {
   abrirVeu(`${jgTopo('Cobrinha', '<span id="cbPts">0</span>')}<div class="cbx"><div class="cb-pl"><span>Recorde <b>${jgRec().cobra || 0}</b></span><span id="cbVel">Velocidade 1</span></div>
