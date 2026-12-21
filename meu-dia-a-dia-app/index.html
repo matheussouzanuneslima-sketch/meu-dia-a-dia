@@ -4289,6 +4289,10 @@
   .jgc.jk-tt { background: linear-gradient(135deg, #1e1b4b, #4c1d95 60%, #1e1b4b); } .tt-arte .tt-c { --w: 66px; transform: rotate(8deg); }
   .bc-j .tr-pts { display: block !important; text-decoration: none; font-size: 11.5px; font-weight: 800; color: #fde68a !important; line-height: 1.3; } .tr-eu { display: flex; justify-content: center; align-items: baseline; gap: 8px; font-size: 13px; color: #e2e8f0; } .tr-eu em { font-style: normal; font-weight: 800; color: #fde68a; } .tr-eu small { color: #94a3b8; }
   .bcx { overflow-clip-margin: 16px; } /* o brilho de quem está na vez não é cortado na lateral */
+  .carta-fant { position: fixed; z-index: 9999; pointer-events: none; filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); transition: none; } .carta-fant > * { width: 100%; height: 100%; }
+  .alvo-carta { outline: 2px dashed rgba(253,224,71,.8); outline-offset: 4px; border-radius: 14px; transition: outline-color .15s, box-shadow .15s; } .alvo-carta.perto { outline-style: solid; box-shadow: 0 0 26px rgba(253,224,71,.6); }
+  .rn-seta { position: fixed; left: 0; top: 0; z-index: 9990; pointer-events: none; overflow: visible; } .rn-seta path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 9 7; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); animation: rnSeta .5s linear infinite; } .rn-seta.arrasto path { stroke-width: 3.5; } @keyframes rnSeta { to { stroke-dashoffset: -16; } }
+  .rn-luz { pointer-events: none; } .rn-pl i { display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 900; color: #fff; } .rn-nm { display: block; text-decoration: none; font-size: 10px; font-weight: 800; opacity: .85; line-height: 1.1; max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .jg-pers { display: inline-block !important; width: auto !important; vertical-align: middle; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; padding: 1px 6px; border-radius: 99px; background: rgba(167,139,250,.2); color: #c4b5fd; margin-left: 2px; }
   .pcx { --pcw: calc((min(100vw - 32px, 520px) - 30px) / 7); }
   .pc-topo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .pc-slot { border: 0; padding: 0; background: none; cursor: pointer; aspect-ratio: .7; display: block; }
@@ -6503,7 +6507,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '280', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '281', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18390,10 +18394,24 @@ function bcRemoto(p) { if (!E.bcOn || p.id !== E.bcOn.pid) return; let n; try { 
 const bcRevanche = (j, mais) => { const G = bcG(j), p = (E.partidas || []).find(x => E.bcOn && x.id === E.bcOn.pid); if (!G || !p) return; const n = bcEstadoOn(j, p.membros.length); if (mais) Object.assign(n, mais); n.n = G.n || 0; n.vez = ((G.comeca || 0) + 1) % p.membros.length; n.comeca = n.vez;
   ({ dc: () => { E.dc = n; }, tc: () => { n.mao0 = n.vez; E.tc = n; }, bu: () => { E.bu = n; }, pf: () => { E.pf = n; }, ch: () => { E.ch = n; } })[j](); bcAbrirOnline(p, n); bcSync(j); };
 /* Arrastar as cartas da sua mão para organizar do seu jeito. */
+/* Arrastar a carta para cima até a mesa joga a carta (tocar continua funcionando). */
+function cartaLanca(b, e, alvo, faz) { if (!alvo) return; const r0 = b.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, f = document.createElement('div'); f.className = 'carta-fant'; f.innerHTML = b.innerHTML; f.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px`; document.body.appendChild(f); b.style.opacity = '.25'; alvo.classList.add('alvo-carta'); vibrar(6); let dentro = false;
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; f.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-14, Math.min(14, dx / 12))}deg) scale(1.08)`; const q = alvo.getBoundingClientRect(), m = 30; dentro = ev.clientX > q.left - m && ev.clientX < q.right + m && ev.clientY > q.top - m && ev.clientY < q.bottom + m; alvo.classList.toggle('perto', dentro); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); E.bcArr = Date.now(); alvo.classList.remove('alvo-carta', 'perto'); f.remove(); b.style.opacity = ''; if (dentro) faz(); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }
+function bcLancaCfg(at, i) { const ei = bcEu();
+  if (at === 'tcCarta') { const T = E.tc; return T && T.vez === ei && T.fase === 'jogar' && !T.pede ? [$('tcPano'), () => { const enc = E.tcEnc; E.tcEnc = false; tcJoga(ei, i, enc); }] : null; }
+  if (at === 'pfCarta' || at === 'chCarta') { const t = at.slice(0, 2), P = pcCfg(t).G(); return P && P.vez === ei && P.fase === 'descartar' && !P.fim ? [$(t + 'Lixo'), () => { P.sel = i; ACOES.pcDescartar({ v: t }); }] : null; }
+  if (at === 'buCarta') { const B = E.bu; return B && B.vez === ei && B.fase === 'jogar' ? [$('buLixo'), () => { B.sel = [i]; ACOES.buDescartar(); }] : null; }
+  return null; }
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#ulMao .ct-b'); if (!b || e.button > 0 || b.disabled) return; const L = E.ul; if (!L || L.fim || E.ulDiv) return; const i = +b.dataset.i, x0 = e.clientX, y0 = e.clientY;
+  const mv = ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 12) return; fim(); if (y0 - ev.clientY > Math.abs(ev.clientX - x0) * .6) cartaLanca(b, ev, $('ulPilha'), () => ACOES.ulCarta({ i })); };
+  const fim = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', fim); removeEventListener('pointercancel', fim); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', fim); addEventListener('pointercancel', fim); }, { passive: true });
 function bcArrasto(e) { const b = e.target.closest('.bc-mao .bc-mb'); if (!b || e.button > 0) return; const mao = b.parentNode, at = mao.dataset.mao, G = { pfCarta: E.pf, chCarta: E.ch, buCarta: E.bu, tcCarta: E.tc }[at]; if (!G) return;
   const lista = G.js[bcEu()].mao, i0 = +b.dataset.i, x0 = e.clientX, y0 = e.clientY; let arr = false, alvo = i0;
   const bts = [...mao.querySelectorAll('.bc-mb')], cs = bts.map(x => { const r = x.getBoundingClientRect(); return r.left + r.width / 2; });
-  const mv = ev => { const dx = ev.clientX - x0; if (!arr && Math.abs(dx) < 10) return; if (!arr && Math.abs(ev.clientY - y0) > Math.abs(dx)) return fim(); arr = true; b.classList.add('arrasta'); b.style.translate = dx + 'px -14px';
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!arr && Math.abs(dx) < 10 && Math.abs(dy) < 10) return; if (!arr && Math.abs(dy) > Math.abs(dx)) { fim(); const cf = dy < 0 && bcLancaCfg(at, i0); if (cf && cf[0]) cartaLanca(b, ev, cf[0], cf[1]); return; } if (!arr && Math.abs(dx) < 10) return; arr = true; b.classList.add('arrasta'); b.style.translate = dx + 'px -14px';
     alvo = cs.reduce((m, c, k) => Math.abs(c - ev.clientX) < Math.abs(cs[m] - ev.clientX) ? k : m, 0); bts.forEach((x, k) => x.classList.toggle('abre', k === alvo && k !== i0)); };
   const fim = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', fim); };
   const up = () => { fim(); if (!arr) return; E.bcArr = Date.now(); const c = lista.splice(i0, 1)[0]; lista.splice(alvo, 0, c); if (G.sel != null) G.sel = Array.isArray(G.sel) ? [] : -1; vibrar(8); bcSom('carta');
@@ -18892,7 +18910,7 @@ const RN_NOMES = ['Picos Brancos', 'Vale da Névoa', 'Fiorde Azul', 'Cume Gelado
   'Ilha Coral', 'Atol Azul', 'Ilha dos Ventos', 'Recife', 'Ilha Perdida'];
 const RN_N = RN_NOMES.length;
 const RN_ROTAS = ['ag', 'cn', 'iv', 'pu', 'sC', 'tG', 'wF', 'AF', 'FH'];
-const RN_COR = ['#2563eb', '#dc2626', '#eab308', '#9333ea', '#16a34a', '#3f3f46'], RN_JOG = ['Azul', 'Vermelho', 'Amarelo', 'Roxo', 'Verde', 'Preto'];
+const RN_COR = ['#2563eb', '#dc2626', '#eab308', '#9333ea', '#16a34a', '#3f3f46'], RN_JOG = ['Você', 'Bia', 'Leo', 'Nina', 'Caio', 'Duda'];
 const rnQuem = j => j === 0 ? 'Você' : RN_JOG[j];
 /* Objetivos secretos, como no War: conquistar reinos, um número de territórios ou destruir uma cor */
 const RN_OBJS = [{ t: 'c', c: [0, 3] }, { t: 'c', c: [2, 4] }, { t: 'c', c: [1, 2] }, { t: 'c', c: [3, 5] }, { t: 'c', c: [0, 4], x: 1 }, { t: 'c', c: [1, 5], x: 1 },
@@ -18976,11 +18994,11 @@ function rnSvg() { const S = E.rn, G = rnGeo(), sel = S.sel, alvos = new Set(rnA
     return `<g class="rn-rot ${d >= 0 ? 'dom' : ''}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" style="--c:${d >= 0 ? RN_COR[d] : RN_CONT[k][2]}"><rect x="${(-w / 2).toFixed(1)}" y="-6.5" width="${w.toFixed(1)}" height="13" rx="6.5"/><text x="${(-w / 2 + 7).toFixed(1)}" y="2.4">${nm}</text><text class="rn-rb" x="${(w / 2 - 6).toFixed(1)}" y="2.4">+${RN_CONT[k][1]}</text></g>`; }).join('');
   const dom = RN_CONT.map((c, k) => { const d = rnContDe(S, k); return d >= 0 ? `<path d="${G.costaC[k]}" class="rn-dom" style="--c:${RN_COR[d]}"/>` : ''; }).join('');
   const rotas = RN_ROTAS.map(([a, b]) => { const p = G.reg[RN_CH.indexOf(a)].ctr, q = G.reg[RN_CH.indexOf(b)].ctr, mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2 - 10; return `<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}" class="rn-rota"/>`; }).join('');
-  const regs = G.reg.map((g, k) => `<g class="rn-r ${k === sel ? 'sel' : ''} ${alvos.has(k) ? 'alvo' : ''} ${meu && rnPodeTocar(S, k) ? 'toca' : ''} ${ult.includes(k) ? 'ult' : ''}" data-a="rnToca" data-k="${k}" style="--c:${RN_COR[S.dono[k]]}">${g.hx.map(h => `<polygon points="${h.poly}" fill="${tinta(k)}" stroke="${tinta(k)}" stroke-width=".7"/>`).join('')}</g>`).join('');
+  const regs = G.reg.map((g, k) => `<g class="rn-r ${k === sel ? 'sel' : ''} ${alvos.has(k) ? 'alvo' : ''} ${meu && rnPodeTocar(S, k) ? 'toca' : ''} ${ult.includes(k) ? 'ult' : ''}" data-a="rnToca" data-k="${k}" style="--c:${RN_COR[S.dono[k]]}">${g.hx.map(h => `<polygon points="${h.poly}" fill="${tinta(k)}" stroke="${tinta(k)}" stroke-width=".7"/><polygon class="rn-luz" points="${h.poly}" fill="url(#rnLuz)"/>`).join('')}</g>`).join('');
   const fichas = G.reg.map((g, k) => { const x = g.ctr.x.toFixed(1), y = g.ctr.y.toFixed(1), t = S.tr[k], r = t > 99 ? 10.5 : t > 9 ? 9.4 : 8.2;
     return `<g class="rn-f ${k === sel ? 'sel' : ''}" data-f="${k}" transform="translate(${x} ${y})"><circle r="${r}" style="--c:${RN_COR[S.dono[k]]}"/><text y="3.4">${t}</text></g>`; }).join('');
   return `<svg class="rn-svg" id="rnMapa" viewBox="${rnVB(G)}"><defs><pattern id="rnOnda" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 6q4-4 8 0t8 0" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/></pattern>
-    <filter id="rnSom" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#020617" flood-opacity=".55"/></filter></defs>
+    <radialGradient id="rnLuz" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient><filter id="rnSom" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#020617" flood-opacity=".55"/></filter></defs>
     <rect width="100%" height="100%" fill="url(#rnOnda)"/>${rotas}<g filter="url(#rnSom)">${regs}</g>${dom}<path d="${G.borda}" class="rn-borda"/><path d="${G.costa}" class="rn-costa"/>${nomes}${fichas}</svg>`; }
 const rnAlvos = S => { if (S.fase !== 'atk' || S.sel < 0 || S.vez !== 0) return []; return rnGeo().viz[S.sel].filter(k => S.dono[k] !== 0); };
 const rnLivre = (S, k) => Math.max(0, Math.min(S.tr[k] - 1, S.tr[k] - (S.chegou ? S.chegou[k] : 0)));
@@ -18998,7 +19016,7 @@ function desenharReinos() { const S = E.rn, r = jgRec().reinos || {};
   if (S.fim) { const g = S.fim.g, txt = g === 0 ? (S.obj ? 'Objetivo cumprido!' : 'Você conquistou o mapa!') : S.fim.elim ? `${RN_JOG[g]} eliminou você` : `${RN_JOG[g]} venceu`;
     barra = `<div class="rn-fim ${g === 0 ? 'ganhou' : ''}"><b>${txt}</b>${S.obj ? `<span class="rn-fobj" style="--c:${RN_COR[g]}">${rnObjTxt(S.obj[g])}</span>${g !== 0 ? `<span class="rn-fobj eu" style="--c:${RN_COR[0]}">Seu: ${rnObjTxt(S.obj[0])}</span>` : ''}` : ''}<small>${plural(S.turno, 'rodada', 'rodadas')}</small><button class="rn-jogar" data-a="rnNovo">Jogar de novo</button></div>`; }
   else if (S.mover) { const M = S.mover; barra = `<div class="rn-mov"><span>Levar tropas para <b>${RN_NOMES[M.para]}</b></span><div><button data-a="rnMovN" data-v="-1" ${M.n <= M.min ? 'disabled' : ''}>−</button><b id="rnMovN">${M.n}</b><button data-a="rnMovN" data-v="1" ${M.n >= M.max ? 'disabled' : ''}>+</button><button class="rn-ok" data-a="rnMovOk">Mover</button>${M.conq ? '' : '<button data-a="rnMovX" aria-label="Cancelar">×</button>'}</div></div>`; }
-  else if (!meu) barra = `<div class="rn-ia"><i style="background:${RN_COR[S.vez]}"></i>Vez do ${RN_JOG[S.vez]}<span class="jv-pensa"><i>.</i><i>.</i><i>.</i></span></div>`;
+  else if (!meu) barra = `<div class="rn-ia"><i style="background:${RN_COR[S.vez]}"></i>Vez de ${RN_JOG[S.vez]}<span class="jv-pensa"><i>.</i><i>.</i><i>.</i></span></div>`;
   else if (S.fase === 'ref') { const set = rnSetTroca(S, 0), cs = S.cartas[0], tot = rnRefTot(S), rc = Object.keys(S.refC || {}).filter(c => S.refC[c] > 0);
     barra = `<div class="rn-acao"><span><b class="rn-num">${tot}</b> ${tot === 1 ? 'tropa' : 'tropas'}${rc.map(c => `<em class="rn-rc" style="--c:${RN_CONT[c][2]}">${S.refC[c]} só em ${RN_CONT[c][0]}</em>`).join('')}</span><button data-a="rnAuto">Distribuir</button></div>
 `; if (cs.length) barra = barra.replace('<button data-a="rnAuto">', `<button class="rn-cbt ${set && !S.trocou ? 'troca' : ''}" data-a="rnCartas">${set && !S.trocou ? `Trocar +${rnValTroca(S.trocas)}` : `Cartas ${cs.length}`}</button><button data-a="rnAuto">`); }
@@ -19026,10 +19044,12 @@ function rnFlutua(k, txt, cor) { const p = rnPt(k); if (!p) return; const e = do
 function rnPulsa(k) { const f = document.querySelector(`#rnMapa .rn-f[data-f="${k}"]`); if (f && !semMovimento()) f.animate([{ transform: f.getAttribute('transform') + ' scale(1)' }, { transform: f.getAttribute('transform') + ' scale(1.45)' }, { transform: f.getAttribute('transform') + ' scale(1)' }], { duration: 320 }); }
 const rnRola = n => Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 6)).sort((a, b) => b - a);
 /* Uma rodada de dados: ataque e defesa com até 3 dados cada; empate é da defesa */
+function rnSeta(de, para, cor, ms = 900) { const a = rnPt(de), b = rnPt(para); if (!a || !b || semMovimento()) return; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - Math.hypot(b[0] - a[0], b[1] - a[1]) * .35, sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'rn-seta'); sv.style.cssText = `width:${innerWidth}px;height:${innerHeight}px`;
+  sv.innerHTML = `<defs><marker id="rnPonta" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${cor}"/></marker></defs><path d="M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}" stroke="${cor}" marker-end="url(#rnPonta)"/>`; document.body.appendChild(sv); setTimeout(() => sv.remove(), ms); }
 function rnBatalha(de, para, rapido) { const S = E.rn, a = rnRola(Math.min(3, S.tr[de] - 1)), d = rnRola(Math.min(3, S.tr[para])); let pa = 0, pd = 0;
   for (let i = 0; i < Math.min(a.length, d.length); i++) { if (a[i] > d[i]) pd++; else pa++; }
   const atk = S.dono[de], def = S.dono[para], box = $('rnBat'), dur = semMovimento() ? 250 : E.rnRap && atk !== 0 ? 300 : rapido ? 650 : 1000;
-  S.ult = [de, para];
+  S.ult = [de, para]; rnSeta(de, para, RN_COR[atk], dur + 150);
   if (box) { const face = (v, c, perde) => `<i class="rn-dado ${perde ? 'perde' : ''}" style="--c:${c}">${'<b></b>'.repeat(v)}</i>`;
     box.innerHTML = `<div class="rn-bt"><div>${a.map((v, i) => face(v, RN_COR[atk], i < d.length && v <= d[i])).join('')}</div><em>×</em><div>${d.map((v, i) => face(v, RN_COR[def], i < a.length && a[i] > v)).join('')}</div></div>`; box.className = 'rn-bat on';
     box.querySelectorAll('.rn-dado').forEach((e, i) => { e.style.setProperty('--i', i); }); }
@@ -19054,7 +19074,15 @@ async function rnAtaca(de, para, blitz) { const S = E.rn; if (E.rnBusy) return; 
     if (r.conq) { E.rnAlvo = null; S.sel = -1; rnConquistou(de, para, r.n, false, r.def); if (!S.fim) { rnSalva(); desenharReinos(); rnPulsa(para); } }
     else if (S.tr[de] < 2) { S.sel = -1; E.rnAlvo = null; desenharReinos(); } } finally { E.rnBusy = false; } }
 function rnFimRef() { const S = E.rn; if (S.turno === 1) { rnSalva(); return rnProx(); } S.fase = 'atk'; S.log = ''; rnSalva(); desenharReinos(); }
-function rnToca(k) { const S = E.rn; if (!S || S.fim || S.vez !== 0 || E.rnBusy || S.mover) return; const G = rnGeo();
+document.addEventListener('pointerdown', e => { const g = e.target.closest && e.target.closest('#rnMapa .rn-r'); const S = E.rn; if (!g || e.button > 0 || !S || S.fim || S.vez !== 0 || E.rnBusy || S.mover || (S.fase !== 'atk' && S.fase !== 'mov')) return; const k0 = +g.dataset.k; if (S.dono[k0] !== 0) return;
+  const x0 = e.clientX, y0 = e.clientY; let sv = null, alvo = -1; const a = rnPt(k0);
+  const mv = ev => { if (!sv) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 14 || !a) return; sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'rn-seta arrasto'); sv.style.cssText = `width:${innerWidth}px;height:${innerHeight}px`; document.body.appendChild(sv); vibrar(6); }
+    const el = document.elementFromPoint(ev.clientX, ev.clientY), gg = el && el.closest && el.closest('#rnMapa .rn-r'); alvo = gg ? +gg.dataset.k : -1; const ok = alvo >= 0 && alvo !== k0 && rnGeo().viz[k0].includes(alvo) && (S.fase === 'atk' ? S.dono[alvo] !== 0 : S.dono[alvo] === 0);
+    sv.innerHTML = `<path d="M${a[0]} ${a[1]}L${ev.clientX} ${ev.clientY}" stroke="${ok ? (S.fase === 'atk' ? '#f87171' : '#60a5fa') : 'rgba(255,255,255,.55)'}"/><circle cx="${ev.clientX}" cy="${ev.clientY}" r="${ok ? 12 : 7}" fill="${ok ? (S.fase === 'atk' ? '#ef4444' : '#3b82f6') : 'rgba(255,255,255,.4)'}"/>`; };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!sv) return; sv.remove(); E.rnArr = Date.now(); if (alvo < 0 || alvo === k0) return;
+    if (S.fase === 'atk') { if (S.tr[k0] < 2) return jgSom('erro'); S.sel = k0; E.rnAlvo = null; E.rnArr = 0; rnToca(alvo); E.rnArr = Date.now(); } else { if (rnLivre(S, k0) < 1) return jgSom('erro'); S.sel = k0; E.rnArr = 0; rnToca(alvo); E.rnArr = Date.now(); } };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+function rnToca(k) { if (Date.now() - num(E.rnArr) < 300) return; const S = E.rn; if (!S || S.fim || S.vez !== 0 || E.rnBusy || S.mover) return; const G = rnGeo();
   if (S.fase === 'ref') { if (S.dono[k] !== 0) return jgSom('erro');
     if (!rnUsaRef(S, k)) { jgSom('erro'); const c = Object.keys(S.refC || {}).find(c => S.refC[c] > 0); if (c != null) { S.log = `Essas tropas ficam em ${RN_CONT[c][0]}`; desenharReinos(); } return; }
     S.tr[k]++; if (S.log && S.log.startsWith('Essas')) S.log = ''; jgSom('toc'); rnFlutua(k, '+1', '#bfdbfe'); if (rnChecaObj()) return; if (!rnRefTot(S)) return rnFimRef(); rnSalva(); desenharReinos(); rnPulsa(k); return; }
