@@ -5924,7 +5924,7 @@
   .sk-op button { flex: 0 0 88px; display: grid; justify-items: center; gap: 6px; padding: 8px 6px 7px; border: 0; border-radius: 16px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(148,163,184,.16); color: #e2e8f0; font: inherit; cursor: pointer; } .sk-op button.on { box-shadow: inset 0 0 0 2px #d4af37; background: rgba(212,175,55,.12); } .sk-op button b { font-size: 12px; }
   .sk-op .sk-pv.sk-xz b, .sk-op .sk-pv.sk-dm b { width: 32px; height: 32px; } .sk-op .sk-pv.sk-dc .dc-p { width: 24px; height: 48px; } .sk-op .sk-pv { height: 56px; align-items: center; }
   .sk-3d { width: 76px; height: 56px; border-radius: 10px; object-fit: cover; background: linear-gradient(135deg, #2a2420, #5a4636); opacity: 0; transition: opacity .3s; } .sk-3d.ok { opacity: 1; } .lj-bx .sk-3d { width: 92px; height: 66px; }
-  .x3d-vista { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 99px; background: rgba(15,23,42,.55); color: #fff; font: 800 12px Urbanist, sans-serif; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; } .x3d-vista svg { width: 16px; height: 16px; }
+  .x3d-vista { position: absolute; right: 10px; top: 10px; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; opacity: .75; background: rgba(15,23,42,.55); color: #fff; font: 800 12px Urbanist, sans-serif; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; } .x3d-vista svg { width: 16px; height: 16px; } .x3d-vista.gira svg { animation: girar .5s ease; }
   .tb-xz .tb-tab > .xz-tab.x3d { width: 100%; max-width: 470px; margin: 10px auto 6px; aspect-ratio: 1 / 1.1; } .tb-tab .xz-tab.x3d > .xz-c { visibility: hidden; }
   .bc-mb.arrasta { z-index: 5; transition: none; } .bc-mb.arrasta .bc { box-shadow: 0 18px 28px -8px rgba(0,0,0,.7); } .bc-mb.abre { margin-right: 26px; } .bc-mao, .bc-mb { touch-action: pan-y; }
   .bc-ord { font-size: 12.5px !important; padding: 8px 12px !important; } .bc-ord svg.i { width: 14px; height: 14px; }
@@ -6401,7 +6401,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '257', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '258', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -18547,7 +18547,7 @@ Object.assign(ACOES, {
   jogoPife: () => jogoPife(), jogoCacheta: () => jogoCacheta(), jogoBaralho: () => jogoBaralho(), bxVisual: () => bxVisual(),
   skUsa: ({ v }) => { const [j, k] = v.split(':'); salvarConfig({ [SKINS[j].cfg]: k }, ''); if (j === 'xz') ls.set('mdd_x3d', false); skAplica(); vibrar(6); $('veu').querySelectorAll('.sk-op button').forEach(b => b.classList.toggle('on', b.dataset.a === 'skUsa' && b.dataset.v === v)); const vp = $('veu').querySelector('.xz-verp'); if (vp && j === 'xz') vp.hidden = true; },
   xz3dUsa: ({ v }) => { ls.set('mdd_x3d', true); salvarConfig({ Xz3d: v }, ''); vibrar(6); $('veu').querySelectorAll('.sk-op button').forEach(b => b.classList.toggle('on', b.dataset.a === 'xz3dUsa' && b.dataset.v === v)); const vp = $('veu').querySelector('.xz-verp'); if (vp) vp.hidden = false; carregarX3D().catch(() => {}); },
-  xzVista: () => { if (!window.Xadrez3D) return; const v = Xadrez3D.vista(ls.get('mdd_x3d_vista') === 'cima' ? 'incl' : 'cima'); ls.set('mdd_x3d_vista', v); vibrar(6); document.querySelectorAll('.x3d-vista').forEach(b => { b.innerHTML = `${ic(v === 'cima' ? 'grid' : 'eye')}<span>${v === 'cima' ? 'De cima' : 'Inclinada'}</span>`; }); },
+  xzVista: () => { if (!window.Xadrez3D) return; const v = Xadrez3D.vista(ls.get('mdd_x3d_vista') === 'cima' ? 'incl' : 'cima'); ls.set('mdd_x3d_vista', v); vibrar(6); document.querySelectorAll('.x3d-vista').forEach(b => { b.classList.remove('gira'); void b.offsetWidth; b.classList.add('gira'); }); },
   bxUsa: ({ v }) => { const [tp, k] = v.split(':'); salvarConfig(tp === 'mesa' ? { BxMesa: k } : { BxVerso: k }, ''); vibrar(6); bcSom('carta'); bxVisual(); },
   pcMontar: ({ v }) => { const C = pcCfg(v), P = C.G(); if (!P || P.fim) return; const mao = P.js[bcEu()].mao, gs = pcSugere(mao, P.cg, C.max3); if (!gs.length) return toast('Ainda não tem jogo para montar'); mao.forEach(c => { delete c.g; }); gs.forEach((g, gi) => g.forEach(i => { mao[i].g = gi; })); P.sel = -1; E.pcMv = ''; bcSom('embaralha'); vibrar([8, 30, 8]); pcAtualiza(v); },
   tcEnc: () => { E.tcEnc = !E.tcEnc; vibrar(6); tcAtualiza(); }, tcOnze: ({ v }) => tcOnze(v),
@@ -20683,7 +20683,7 @@ const xz3dOn = () => ls.get('mdd_x3d') === true;
 const xz3dEstilo = () => { const k = cfg('Xz3d', 'classico'); return k === 'jardim' && !lojaTem('skin:xz:jardim') ? 'classico' : k; };
 /* Monta o 3D dentro do tabuleiro (partida local ou online); o botão do canto troca entre inclinado e de cima. */
 function xz3DMonta(tab, eu, onCasa, estado, A, falhou) { if (!tab) return 0; tab.classList.add('x3d');
-  if (!tab.querySelector('.x3d-vista')) tab.insertAdjacentHTML('beforeend', `<button class="x3d-vista" data-a="xzVista" aria-label="Mudar a vista">${ic(ls.get('mdd_x3d_vista') === 'cima' ? 'grid' : 'eye')}<span>${ls.get('mdd_x3d_vista') === 'cima' ? 'De cima' : 'Inclinada'}</span></button>`);
+  if (!tab.querySelector('.x3d-vista')) tab.insertAdjacentHTML('beforeend', `<button class="x3d-vista" data-a="xzVista" aria-label="Trocar a vista">${ic('refresh')}</button>`);
   const vai = () => { if (!tab.isConnected) return 0; try { tab.classList.remove('x3d-carrega'); Xadrez3D.estilo(xz3dEstilo()); if (!xz3DMonta.v) { xz3DMonta.v = 1; Xadrez3D.vista(ls.get('mdd_x3d_vista') || 'incl'); } Xadrez3D.monta(tab, eu, onCasa); return Xadrez3D.atualiza(estado, A); } catch (e) { ls.set('mdd_x3d', false); if (falhou) falhou(); return 0; } };
   if (window.Xadrez3D) return vai(); tab.classList.add('x3d-carrega'); carregarX3D().then(vai).catch(() => { ls.set('mdd_x3d', false); if (falhou) falhou(); }); return A ? 700 : 0; }
 function xz3D(X, st, alvos, xeque, A) { const tab = $('veu').querySelector('.xz-tab');

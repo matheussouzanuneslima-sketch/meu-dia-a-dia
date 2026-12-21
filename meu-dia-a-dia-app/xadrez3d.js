@@ -295,7 +295,7 @@ function quadro(t) { RAF = 0; if (!EL || !EL.isConnected) { ATIVO = false; retur
   if (document.hidden) { ATIVO = false; return; } RAF = requestAnimationFrame(quadro);
   const mexe = ANIMS.length || PETALAS.length || ESPERA || Math.abs(AZ - AZ_ALVO) > .002 || Math.abs(ELEV - ELEV_ALVO) > .002; if (!mexe && !SUJO && t - ULT < 40) return;
   R.shadowMap.needsUpdate = !!(mexe || SUJO); SUJO = false; const dt = Math.min(.05, (t - (ULT || t)) / 1000); ULT = t;
-  ANIMS = ANIMS.filter(a => { const u = (t - a.t0) / a.d; if (u < 0) return true; a.f(Math.min(1, u)); return u < 1; });
+  { const atual = ANIMS; ANIMS = []; const fica = atual.filter(a => { const u = (t - a.t0) / a.d; if (u < 0) return true; a.f(Math.min(1, u)); return u < 1; }); ANIMS = fica.concat(ANIMS); }
   if (ESPERA && t >= ATE) { const b = ESPERA; ESPERA = null; reconcilia(b, true); }
   PETALAS = PETALAS.filter(m => { const u = m.userData; u.vida -= dt; u.vy -= 7 * dt; m.position.x += u.vx * dt; m.position.y = Math.max(.02, m.position.y + u.vy * dt); m.position.z += u.vz * dt; if (m.position.y > .03) { m.rotation.x += u.rx * dt; m.rotation.z += u.rz * dt; } u.vx *= .96; u.vz *= .96; m.material.opacity = Math.min(1, u.vida * 2); if (u.vida <= 0) { BOARD.remove(m); return false; } return true; });
   vivas(t / 1000, dt); AZ += (AZ_ALVO - AZ) * .14; ELEV += (ELEV_ALVO - ELEV) * .14; posCam(); R.render(CENA, CAM); }
@@ -374,5 +374,6 @@ window.Xadrez3D = {
   tomba(i) { const o = PC[i]; if (!o || o.userData.tombou) return; o.userData.tombou = 1; pede(); const t0 = performance.now(); ANIMS.push({ o, t0, d: 900, f: t => { const e = 1 - Math.pow(1 - t, 3); o.rotation.z = e * 1.45 * (o.userData.code[0] === 'w' ? 1 : -1); o.position.y = Math.sin(e * Math.PI) * .12 + e * .05; if (t > .9 && !o.userData.pet) { o.userData.pet = 1; const [x, z] = pos(i); if (o.userData.estilo === 'jardim') petalas(x, z, [0xfde047, 0xffffff]); else cavacos(x, z, 0xd4a843); } } }); },
   ver(el, az) { ELEV = ELEV_ALVO = el; AZ = AZ_ALVO = az || 0; pede(); },
   limpa() { Object.values(PC).forEach(o => BOARD && BOARD.remove(o)); PC = {}; ESPERA = null; },
+  conta() { return BOARD ? BOARD.children.filter(o => o.userData && o.userData.code).length : 0; },
   pronto: true };
 })();
