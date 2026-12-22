@@ -6560,3 +6560,27 @@
   .fl-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; transition: opacity .25s; } .fl-bts.esc { opacity: 0; pointer-events: none; }
   .fl-fim { text-align: center; padding: 20px 0; } .fl-fim b { font-size: 24px; display: block; } .fl-fim .btn { margin-top: 10px; }
   .fl-top { padding-right: 44px; } .cit-card { margin-top: 14px !important; }
+  /* Férias: só o que importa agora */
+  #cal-ferias .fer-hero { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.25); margin-bottom: 10px; }
+  #cal-ferias .fer-hero small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; opacity: .85; }
+  #cal-ferias .fer-hero b { display: block; font-size: 22px; letter-spacing: -.3px; margin: 2px 0 6px; } #cal-ferias .fer-hero span { font-size: 13px; font-weight: 600; opacity: .9; }
+  #cal-ferias .fer-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.25); overflow: hidden; margin: 4px 0 8px; } #cal-ferias .fer-bar i { display: block; height: 100%; border-radius: 99px; background: #fff; }
+  #cal-ferias .fer-s { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin: 0 2px 12px; } #cal-ferias .fer-s svg { width: 16px; height: 16px; flex: none; } #cal-ferias .fer-s.r b { color: #fff; text-decoration: underline; }
+  #cal-ferias .chips.mini { background: rgba(255,255,255,.18) !important; margin-bottom: 6px; } #cal-ferias .chips.mini .chip { color: #fff !important; } #cal-ferias .chips.mini .chip.on { background: #fff !important; color: #c2410c !important; }
+  html[data-theme="dark"] #cal-ferias .chips.mini .chip.on { color: #1b1840 !important; }
+  #cal-ferias .row .ic { background: rgba(255,255,255,.2) !important; color: #fff !important; } #cal-ferias .row small { color: rgba(255,255,255,.8) !important; } #cal-ferias .row .pill { background: rgba(255,255,255,.9) !important; color: #c2410c !important; border: 0 !important; }
+  html[data-theme="dark"] #cal-ferias .fer-hero, html[data-theme="dark"] #cal-ferias .chips.mini { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.08); } html[data-theme="dark"] #cal-ferias .fer-bar i { background: linear-gradient(90deg, #8b6cff, #f0a6ff); } html[data-theme="dark"] #cal-ferias .row .pill { background: rgba(139,108,255,.22) !important; color: #d9ccff !important; }
+  /* Menu de lista no tema do app (substitui o do sistema) */
+  .sel-fundo { position: fixed; inset: 0; z-index: 10050; background: rgba(10,8,20,.42); display: flex; align-items: flex-end; justify-content: center; animation: selFade .18s ease both; }
+  .sel-folha { width: min(520px, 100%); max-height: 72vh; display: flex; flex-direction: column; background: var(--card, #fff); color: var(--tx, #1f1b18); border-radius: 26px 26px 0 0; padding: 10px 10px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 40px -20px rgba(0,0,0,.4); animation: selSobe .28s cubic-bezier(.2,.9,.3,1) both; }
+  .sel-folha::before { content: ''; width: 40px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--tx, #222) 18%, transparent); margin: 0 auto 8px; flex: none; }
+  .sel-folha h4 { margin: 0 10px 6px; font-size: 13px; font-weight: 800; opacity: .55; letter-spacing: .3px; }
+  .sel-lista { overflow-y: auto; overscroll-behavior: contain; } .sel-lista button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 14px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 600; border-radius: 14px; text-align: left; }
+  .sel-lista button:active { background: color-mix(in srgb, var(--tx, #222) 6%, transparent); } .sel-lista button.on { background: color-mix(in srgb, var(--acc, #e0703c) 12%, transparent); color: var(--acct, var(--acc)); }
+  .sel-lista button.on::after { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--acc, #e0703c); box-shadow: inset 0 0 0 4px var(--card, #fff); border: 2px solid var(--acc, #e0703c); flex: none; }
+  .sel-lista button:disabled { opacity: .35; }
+  html[data-theme="dark"] .sel-folha { background: #1c1a26; color: #f2f0f7; }
+  @keyframes selFade { from { opacity: 0; } } @keyframes selSobe { from { transform: translateY(100%); } }
+  body.t-presenca #cal-ferias::before, html[data-theme="dark"] body.t-presenca #cal-ferias::before { display: none !important; }
+  #cal-ferias .chips.mini .chip { font-weight: 800 !important; }
+  body.t-presenca #cal-ferias .sec .lk { background: rgba(255,255,255,.22) !important; color: #fff !important; }
