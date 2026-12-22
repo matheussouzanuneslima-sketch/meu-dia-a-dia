@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '326', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '327', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11622,7 +11622,7 @@ function xBusca(st, prof, a, b, q) {
   for (const m of xOrdenar(ms)) { const v = -xBusca(xAplicar(st, m), prof - 1, -b, -a, q); if (v >= b) return b; if (v > a) a = v; } return a;
 }
 function xMelhor(st, nivel) {
-  const ms = xOrdenar(xLegais(st)); if (!ms.length) return null; const [prof, q, ruido] = nivel === 'facil' ? [1, 2, 45] : nivel === 'medio' ? [2, 2, 25] : [3, 2, 4];
+  const ms = xOrdenar(xLegais(st)); if (!ms.length) return null; const [prof, q, ruido] = nivel === 'inic' ? [1, 1, 120] : nivel === 'facil' ? [1, 2, 45] : nivel === 'medio' ? [2, 2, 25] : nivel === 'mestre' ? [4, 2, 0] : [3, 2, 4];
   let melhor = ms[0], nota = -1e9; for (const m of ms) { const v = -xBusca(xAplicar(st, m), prof - 1, -1e9, 1e9, q) + Math.random() * ruido; if (v > nota) { nota = v; melhor = m; } } return melhor;
 }
 const xCasa = i => 'abcdefgh'[i & 7] + (8 - (i >> 3));
@@ -11653,6 +11653,7 @@ function telaJogos() {
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
   <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <button class="jg-man" data-a="jgManuais">${ic('book')}<b>Como jogar</b>${ic('chev')}</button>
+  ${jgDesafioCard()}<button class="jg-man" data-a="jgNumeros">${ic('target')}<b>Meus números</b>${ic('chev')}</button>
   <button class="jg-man" data-a="jgConquistas">${ic('trophy')}<b>Conquistas</b><em class="jg-cqn">${jgConqs().filter(c => c.ok).length}/${JG_CONQ.length}</em>${ic('chev')}</button>
   <div class="jg-lista">
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o sistema, a dois ou online', `<i>♞</i>`)}
@@ -11976,7 +11977,7 @@ function ligarPartidas() { if (!modoFirebase() || !FB || !FB.ouvirPartidas || co
     if (vistas) l.filter(p => p.vez === eu && num(p.em) > (vistas[p.id] || 0) && !(aberta && p.id === T0.pid) && !(ldAb && p.id === E.ldOn.pid) && !(ulAb && p.id === E.ulOn.pid)).slice(0, 1).forEach(p => {
       const o = tbOutros(p), nj = TBJ[p.jogo] ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo'; som('gota');
       toast(`Sua vez em ${nj} com ${o}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) }); avisoVez(p.id, nj, o); });
-    try { cutucadasRecebidas(l, eu); cutucarBotao(); } catch (e) {}
+    try { cutucadasRecebidas(l, eu); cutucarBotao(); emotesRecebidos(l, eu); } catch (e) {}
     if (E.tela === 'jogos' && !$('veu').classList.contains('aberto')) render();
   });
 }
@@ -11996,7 +11997,7 @@ function rankingJogos() { const eu = meuUid(), R = {}, ini = E.rkTodo ? 0 : para
 function rankingHtml() { const rs = rankingJogos(), per = `<div class="rk-tabs rk-per">${[['', 'Esta semana'], ['1', 'Sempre']].map(([v, l]) => `<button class="${(E.rkTodo ? '1' : '') === v ? 'on' : ''}" data-a="rkPer" data-v="${v}">${l}</button>`).join('')}</div>`; if (!rs.length) return E.rkTodo || !(E.partidas || []).some(p => p.placar) ? '' : `<div class="rk"><div class="sec">Ranking</div>${per}<p class="vazio">Ninguém venceu esta semana ainda.</p></div>`; const at = rs.find(x => x.jogo === E.rkJogo) || rs[0], eu = meuUid();
   return `<div class="rk"><div class="sec">Ranking por jogo</div>${per}<div class="rk-tabs">${rs.map(x => `<button class="${x === at ? 'on' : ''}" data-a="rkJogo" data-v="${esc(x.jogo)}">${esc(TBJ[x.jogo].nome)}</button>`).join('')}</div>
     <ol class="rk-l">${at.l.slice(0, 8).map((x, k) => `<li class="${x.u === eu ? 'eu' : ''}" style="--k:${k}"><em class="rk-m m${k}">${k + 1}</em>${avatarChat(x.nome, x.u === eu ? '' : (E.perfisChat[x.u] || {}).foto, x.u)}<b>${esc(x.nome)}</b><span>${plural(x.v, 'vitória', 'vitórias')}</span></li>`).join('')}</ol></div>`; }
-function verPlacar() { const c = cartaoPlacar(), rk = rankingHtml(); abrirVeu(`<h2>Placar com amigos</h2>${rk}${c ? c.replace('<div class="card pl-am"><div class="sec">Placar com amigos</div>', '<div class="pl-am pl-veu"><div class="sec">Frente a frente</div>') : rk ? '' : '<p class="vazio">Ainda sem partidas online terminadas. Toque em “Jogar com alguém” e desafie um amigo 🏆</p>'}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
+function verPlacar() { const c = cartaoPlacar(), rk = rankingHtml(); abrirVeu(`<h2>Placar com amigos</h2>${torneioHtml()}${rk}${c ? c.replace('<div class="card pl-am"><div class="sec">Placar com amigos</div>', '<div class="pl-am pl-veu"><div class="sec">Frente a frente</div>') : rk ? '' : '<p class="vazio">Ainda sem partidas online terminadas. Toque em “Jogar com alguém” e desafie um amigo 🏆</p>'}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
 function cartaoPlacar() { const l = placarAmigos(); if (!l.length) return ''; const eu = meuUid();
   return `<div class="card pl-am"><div class="sec">Placar com amigos</div>${l.slice(0, 6).map(x => { const lid = x.eu > x.ele ? 'eu' : x.ele > x.eu ? 'ele' : '';
     return `<button class="pl-l" data-a="tbPartida" data-id="${esc(x.ult.id)}" data-fecha="1">${avatarChat(x.nome, (E.perfisChat[x.o] || {}).foto, x.o)}<span class="t"><b>${esc(x.nome.split(' ')[0])}</b><small>${textoSeq(x.seq, eu, x.nome) || Object.entries(x.jogos).sort((a, b) => b[1] - a[1]).map(([j, n]) => `${TBJ[j].nome} ${n}`).join(' · ')}</small></span>
@@ -14748,7 +14749,7 @@ function novoXadrezEscolha() {
   abrirVeu(`${jgTopo('Xadrez', mnIcones('xz', 'xz'))}<div class="xz-novo mn">
     <div class="mn-l"><small>Jogadores</small><div class="xz-op"><button class="on" data-a="xzTres" data-v="0"><b>2</b></button><button data-a="xzTres" data-v="1"><b>3</b></button></div></div>
     <div class="mn-l"><small>Jogar</small><div class="xz-op">${[['cel', 'Sistema'], ['2p', 'A dois'], ['on', 'Online']].map(([k, n]) => `<button class="${md === k ? 'on' : ''}" data-a="xzModo" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
-    <div class="xz-soia" ${md === 'cel' ? '' : 'hidden'}><div class="mn-l"><small>Nível</small><div class="xz-op">${[['facil', 'Fácil'], ['medio', 'Médio'], ['dificil', 'Difícil']].map(([k, n]) => `<button class="${nv === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
+    <div class="xz-soia" ${md === 'cel' ? '' : 'hidden'}><div class="mn-l"><small>Nível</small><div class="xz-op">${[['inic', 'Iniciante'], ['facil', 'Fácil'], ['medio', 'Médio'], ['dificil', 'Difícil'], ['mestre', 'Mestre']].map(([k, n]) => `<button class="${nv === k ? 'on' : ''}" data-a="xzNivel" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="mn-l"><small>Peças</small><div class="xz-op">${[['w', 'Brancas'], ['b', 'Pretas']].map(([k, n]) => `<button class="${eu === k ? 'on' : ''}" data-a="xzCor" data-v="${k}"><b><i class="xz-pz ${k}">♚</i> ${n}</b></button>`).join('')}</div></div></div>
     <div class="mn-l xz-soia" ${md === 'cel' ? '' : 'hidden'}><small>Modo</small><div class="xz-op">${[[0, 'Clássico'], [1, 'Tempestade']].map(([k, n]) => `<button class="${!!(E.xzEsc || {}).temp === !!k ? 'on' : ''}" data-a="xzTemp" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="mn-l"><small>Relógio</small><div class="xz-op">${[[0, 'Sem'], [5, '5 min'], [10, '10 min']].map(([k, n]) => `<button class="${rel === k ? 'on' : ''}" data-a="xzRel" data-v="${k}"><b>${n}</b></button>`).join('')}</div></div>
@@ -14812,7 +14813,7 @@ function xzRegistrar(m) { const X = E.xz; if (!X) return; if (X.rel) { const v =
   X.anim = { de: m.de, para: m.para, capEm: m.cap ? (m.ep ? m.para + (X.st.vez === 'w' ? 8 : -8) : m.para) : -1, capPc: m.cap, torre: m.roque ? (m.roque === 'K' ? [lin + 7, lin + 5] : [lin, lin + 3]) : null }; X.st = xAplicar(X.st, m); X.ult = [m.de, m.para]; X.sel = -1; xzTempestade(X);
   X.fim = xFim(X.st); if (X.fim) xzTerminou(); salvarXz(); }
 function xzTerminou() { const X = E.xz; if (!X) return; const r = jgRec(), x = r.xadrez || {}; const ganhei = (X.fim === 'brancas' && X.eu === 'w') || (X.fim === 'pretas' && X.eu === 'b'), perdi = (X.fim === 'brancas' || X.fim === 'pretas') && !ganhei;
-  x[ganhei ? 'v' : perdi ? 'd' : 'e'] = (x[ganhei ? 'v' : perdi ? 'd' : 'e'] || 0) + 1; jgSalvar('xadrez', x); if (ganhei) { jgGanha({ facil: 10, medio: 20, dificil: 40 }[X.nivel] || 20, (X.tAnim || 0) + 1200); if (X.nivel === 'dificil') jgMarca('xzDif'); } setTimeout(() => { if (ganhei) jgVitoria(); else if (perdi) jgDerrota(); else jgSom('empate'); }, X.tAnim || 0); }
+  x[ganhei ? 'v' : perdi ? 'd' : 'e'] = (x[ganhei ? 'v' : perdi ? 'd' : 'e'] || 0) + 1; jgSalvar('xadrez', x); if (ganhei) { jgGanha({ inic: 5, facil: 10, medio: 20, dificil: 40, mestre: 70 }[X.nivel] || 20, (X.tAnim || 0) + 1200); if (X.nivel === 'dificil' || X.nivel === 'mestre') jgMarca('xzDif'); if (X.nivel === 'mestre') jgMarca('xzMestre'); } setTimeout(() => { if (ganhei) jgVitoria(); else if (perdi) jgDerrota(); else jgSom('empate'); }, X.tAnim || 0); }
 function xzCasa(i) {
   const X = E.xz; if (!X || X.fim || X.promo || X.st.vez !== X.eu || Date.now() < (X.ateAnim || 0)) return; const legais = xLegais(X.st);
   if (X.sel >= 0) { const ms = legais.filter(m => m.de === X.sel && m.para === i);
@@ -14890,8 +14891,21 @@ const JG_CONQ = [
   ['sdDif', 'Cabeça fria', 'Complete um Sudoku difícil', r => !!(r.cq || {}).sdDif, '#3b82f6'],
   ['pc', 'Paciente', 'Vença a Paciência', r => num(r.paciencia) >= 1, '#10b981'],
   ['cc7', 'Olho de águia', 'Complete 7 caça-palavras', r => num(r.caca) >= 7, '#84cc16'],
-  ['moe', 'Cofrinho', 'Ganhe 300 moedas nos jogos', r => num(r.moeJ) >= 300, '#f59e0b']
+  ['moe', 'Cofrinho', 'Ganhe 300 moedas nos jogos', r => num(r.moeJ) >= 300, '#f59e0b'],
+  ['xzMestre', 'Grande mestre', 'Vença o Xadrez no Mestre', r => !!(r.cq || {}).xzMestre, '#b45309'],
+  ['q45', 'Quatro seguidas', 'Vença 5 no Quatro em linha', r => jgN(r, 'Quatro em linha').v >= 5, '#f43f5e'],
+  ['rv5', 'Vira-vira', 'Vença 5 no Reversi', r => jgN(r, 'Reversi').v >= 5, '#14b8a6'],
+  ['tc5', 'Truqueiro', 'Vença 5 no Truco', r => jgN(r, 'Truco').v >= 5, '#dc2626'],
+  ['bu3', 'Canastra real', 'Vença 3 no Buraco', r => jgN(r, 'Buraco').v >= 3, '#7c3aed'],
+  ['pf3', 'Bate e ganha', 'Vença 3 no Pife', r => jgN(r, 'Pife').v >= 3, '#0891b2'],
+  ['mm12', 'Memória de elefante', 'Termine a Memória em até 12 jogadas', r => num(r.memoria) > 0 && num(r.memoria) <= 12, '#8b5cf6'],
+  ['cb30', 'Cobra comprida', 'Coma 30 maçãs na Cobrinha', r => num(r.cobra) >= 30, '#65a30d'],
+  ['sd10', 'Viciado em números', 'Complete 10 sudokus', r => num(r.sudoku) >= 10, '#2563eb'],
+  ['seq5', 'Embalado', 'Vença 5 partidas seguidas de um jogo', r => Object.values(r.num || {}).some(x => num(x.m) >= 5), '#ea580c'],
+  ['des7', 'Desafiante', 'Cumpra 7 desafios do dia', r => num(r.desN) >= 7, '#db2777'],
+  ['torneio', 'Campeão da semana', 'Termine o torneio da semana em 1º', r => !!(r.cq || {}).torneio, '#ca8a04']
 ];
+const jgN = (r, n) => Object.assign({ v: 0, e: 0, d: 0, s: 0, m: 0 }, (r.num || {})[n]);
 const jgConqs = () => { const r = jgRec(); return JG_CONQ.map(([id, n, d, t, c]) => { let ok = false; try { ok = !!t(r); } catch (e) {} return { id, n, d, ok, c }; }); };
 const jgMedalha = (c, ok) => `<svg viewBox="0 0 48 56" class="jg-med ${ok ? 'ok' : ''}"><path d="M14 2h8l4 14h-8zM34 2h-8l-4 14h8z" fill="${ok ? c : '#475569'}" opacity=".85"/><circle cx="24" cy="34" r="17" fill="${ok ? c : '#334155'}"/><circle cx="24" cy="34" r="12.5" fill="none" stroke="#fff" stroke-opacity="${ok ? .55 : .15}" stroke-width="1.6"/>${ok ? '<path d="M24 25.5 26.6 31l6 .6-4.5 4 1.3 5.9L24 38.5l-5.4 3 1.3-5.9-4.5-4 6-.6z" fill="#fff"/>' : '<path d="M19.5 33v-2.5a4.5 4.5 0 0 1 9 0V33M18 33h12v8H18z" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>'}</svg>`;
 function jgConqCheck() { const r = jgRec(), ok = jgConqs().filter(c => c.ok).map(c => c.id); if (!Array.isArray(r.cqVisto)) return jgSalvar('cqVisto', ok); const novos = ok.filter(id => !r.cqVisto.includes(id)); if (!novos.length) return;
@@ -15853,3 +15867,54 @@ async function conqImagem(id) { const c = (typeof conquistas === 'function' ? co
   if (navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq], title: c.nome }); } catch (e) {} return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'conquista.png'; a.click(); toast('Imagem salva ✓'); }
 Object.assign(ACOES, { conqImg: ({ id }) => conqImagem(id), rkPer: ({ v }) => { E.rkTodo = !!v; verPlacar(); } });
+
+/* ===== Jogos v327 ===== */
+/* 76 · números por jogo, gravados no fim de cada partida */
+const _jgResultado = jgResultado;
+jgResultado = function (tipo) { try { jgRegistra(tipo); } catch (e) {} return _jgResultado(tipo); };
+function jgRegistra(tipo) { const v = $('veu'), t = v && v.querySelector('.painel.jgx .jgx-h b'), n = t && t.textContent.trim(); if (!n || /^(Como jogar|Conquistas|Personalizar|Meus números)$/.test(n)) return;
+  const k = n + tipo; if (jgRegistra.u === k && Date.now() - jgRegistra.t < 4000) return; jgRegistra.u = k; jgRegistra.t = Date.now();
+  const r = jgRec(), num_ = Object.assign({}, r.num), x = jgN(r, n); x[tipo] = num(x[tipo]) + 1; x.s = tipo === 'v' ? num(x.s) + 1 : 0; x.m = Math.max(num(x.m), x.s); x.u = hojeIso(); num_[n] = x; jgSalvar('num', num_);
+  const ds = jgDesafio(); if (tipo === 'v' && n === ds.n && jgRec().des !== hojeIso()) { jgSalvar('des', hojeIso()); jgSalvar('desN', num(jgRec().desN) + 1); jgGanha(30, 1600); setTimeout(() => toast('Desafio do dia cumprido! +30 moedas'), 1800); }
+  try { torneioCheca(); jgConqCheck(); } catch (e) {} }
+function jgNumeros() { const r = jgRec(), l = Object.entries(r.num || {}).map(([n, x]) => [n, jgN(r, n)]).sort((a, b) => (b[1].v + b[1].e + b[1].d) - (a[1].v + a[1].e + a[1].d));
+  const tot = l.reduce((a, [, x]) => [a[0] + x.v, a[1] + x.v + x.e + x.d], [0, 0]);
+  abrirVeu(`${jgTopo('Meus números')}<div class="jn">
+    <div class="jn-res"><div><b>${tot[1]}</b><small>partidas</small></div><div><b>${tot[0]}</b><small>vitórias</small></div><div><b>${tot[1] ? Math.round(tot[0] / tot[1] * 100) : 0}%</b><small>aproveitamento</small></div></div>
+    ${l.length ? `<div class="jn-l">${l.map(([n, x]) => { const p = x.v + x.e + x.d, pc = p ? Math.round(x.v / p * 100) : 0; return `<div class="jn-it"><div class="jn-t"><b>${esc(n)}</b><em>${pc}%</em></div><div class="jn-bar"><i style="width:${p ? x.v / p * 100 : 0}%"></i><s style="width:${p ? x.e / p * 100 : 0}%"></s></div><small>${plural(x.v, 'vitória', 'vitórias')} · ${x.e} empates · ${plural(x.d, 'derrota', 'derrotas')}${x.m > 1 ? ` · melhor sequência ${x.m}` : ''}</small></div>`; }).join('')}</div>` : '<p class="vazio">Termine uma partida e os números aparecem aqui.</p>'}
+    <label class="jn-dica"><span>Dicas para iniciantes</span><input type="checkbox" class="sw" data-nativo ${ls.get('mdd_dicas_off') ? '' : 'checked'} onchange="ls.set('mdd_dicas_off', this.checked ? 0 : 1)"></label></div>`, 'medio jgx'); }
+/* 78 · desafio do dia */
+const JG_DES = [['Quatro em linha', 'jogoQ4'], ['Reversi', 'jogoRv'], ['Damas', 'jogoDamas'], ['Xadrez', 'jogoXadrez'], ['Jogo da velha', 'jogoVelha'], ['Ludo', 'jogoLudo'], ['Última!', 'jogoUltima'], ['Paciência', 'jogoPaciencia'], ['Truco', 'jogoTruco'], ['Pife', 'jogoPife'], ['Pontinhos', 'jogoPt']];
+function jgDesafio() { const d = Math.floor(paraDate(hojeIso()).getTime() / 864e5), [n, a] = JG_DES[(d * 7 + 3) % JG_DES.length]; return { n, a }; }
+function jgDesafioCard() { const d = jgDesafio(), ok = jgRec().des === hojeIso();
+  return `<button class="jg-des ${ok ? 'ok' : ''}" data-a="${ok ? 'jgNumeros' : d.a}"><span class="jg-des-i">${ic(ok ? 'check' : 'flag')}</span><span class="t"><small>Desafio do dia</small><b>${ok ? 'Cumprido! Volte amanhã' : 'Vença uma partida de ' + esc(d.n)}</b></span><em>${ok ? '✓' : '+30'}</em></button>`; }
+/* 77 · torneio da semana entre amigos */
+function semanaIni(off = 0) { const h = hojeIso(); return somaDias(h, -((paraDate(h).getDay() + 6) % 7) - off * 7); }
+function torneioDe(off = 0) { const ini = semanaIni(off), k = Math.floor(paraDate(ini).getTime() / (7 * 864e5)), js = ['xz', 'dm', 'q4', 'rv', 'velha', 'pt'].filter(j => typeof TBJ !== 'undefined' && TBJ[j]), jogo = js[((k % js.length) + js.length) % js.length];
+  const t0 = paraDate(ini).getTime(), t1 = t0 + 7 * 864e5, eu = meuUid(), R = {};
+  (E.partidas || []).filter(p => p.jogo === jogo && p.placar && num(p.em) >= t0 && num(p.em) < t1).forEach(p => p.membros.forEach(u => { const x = R[u] = R[u] || { u, nome: u === eu ? 'Você' : String((p.nomes || {})[u] || 'Alguém').split(' ')[0], v: 0 }; x.v += num(p.placar[u]); }));
+  return { jogo, nome: TBJ[jogo] ? TBJ[jogo].nome : jogo, l: Object.values(R).sort((a, b) => b.v - a.v), fim: somaDias(ini, 6) }; }
+function torneioHtml() { if (!modoFirebase() || convidado()) return ''; const t = torneioDe(), eu = meuUid(), falta = Math.round((paraDate(t.fim) - paraDate(hojeIso())) / 864e5);
+  return `<div class="tor"><div class="tor-h">${ic('trophy')}<div><small>Torneio da semana</small><b>${esc(t.nome)}</b></div><em>${falta ? `faltam ${plural(falta, 'dia', 'dias')}` : 'termina hoje'}</em></div>
+    ${t.l.some(x => x.v) ? `<ol class="rk-l">${t.l.slice(0, 5).map((x, k) => `<li class="${x.u === eu ? 'eu' : ''}"><em class="rk-m m${k}">${k + 1}</em>${avatarChat(x.nome, x.u === eu ? '' : (E.perfisChat[x.u] || {}).foto, x.u)}<b>${esc(x.nome)}</b><span>${plural(x.v, 'vitória', 'vitórias')}</span></li>`).join('')}</ol>` : `<p class="vazio">Jogue ${esc(t.nome)} online com amigos até domingo. Quem vencer mais leva o troféu.</p>`}</div>`; }
+function torneioCheca() { const t = torneioDe(1); if (t.l.length > 1 && t.l[0].u === meuUid() && t.l[0].v > (t.l[1] || {}).v) jgMarca('torneio'); }
+/* 80 · dicas para iniciantes (desligáveis) */
+const JG_DICAS = { Xadrez: ['Comece levando os cavalos e os bispos para o centro.', 'Faça o roque cedo para proteger o rei.', 'Antes de mexer, veja o que o outro está ameaçando.'], Damas: ['Peças na beirada são mais difíceis de capturar.', 'Capturar é obrigatório: use isso para armar trocas.'], 'Quatro em linha': ['A coluna do meio é a mais forte.', 'Bloqueie quando o outro tiver três em linha.'], Reversi: ['Os cantos nunca podem ser virados: guarde-os.', 'Evite as casas vizinhas dos cantos no começo.'], 'Jogo da velha': ['Começando, jogue no centro ou num canto.'], Ludo: ['Saia com mais de uma peça para ter opções.', 'Casas com estrela são seguras.'], 'Última!': ['Guarde as cartas especiais para o final.', 'Troque a cor quando o próximo tiver poucas cartas.'], Paciência: ['Libere primeiro as colunas com mais cartas viradas.', 'Ases vão direto para cima.'], Truco: ['Peça truco quando tiver uma manilha.', 'Às vezes vale blefar com a mão fraca.'], Buraco: ['Junte cartas do mesmo naipe para fazer canastra.', 'Cuidado ao descartar: o outro pode pegar o lixo.'], Pife: ['Guarde cartas que formam sequência ou trinca.'], Pontinhos: ['Não feche o terceiro lado de uma caixinha: o outro fecha o quarto.'], Sudoku: ['Comece pelas linhas com mais números.'], Memória: ['Vire primeiro cartas que você ainda não viu.'], Reinos: ['Defenda as fronteiras do seu reino antes de atacar.'], Cobrinha: ['Ande pelas bordas no começo para ter espaço.'] };
+const _abrirVeuJg = abrirVeu;
+abrirVeu = function (...a) { const r = _abrirVeuJg.apply(this, a); try { jgDica(); } catch (e) {} return r; };
+function jgDica() { if (ls.get('mdd_dicas_off')) return; const t = $('veu').querySelector('.painel.jgx .jgx-h b'), n = t && t.textContent.trim(), l = n && JG_DICAS[n]; if (!l || E.jgDicaUlt === n) { if (!n) E.jgDicaUlt = ''; return; } E.jgDicaUlt = n;
+  const m = ls.get('mdd_dica_dia') || {}; if (m[n] === hojeIso()) return; m[n] = hojeIso(); ls.set('mdd_dica_dia', m);
+  setTimeout(() => toast('Dica: ' + l[Math.floor(paraDate(hojeIso()).getTime() / 864e5) % l.length], false, { txt: 'Desligar', fn: () => { ls.set('mdd_dicas_off', 1); toast('Dicas desligadas. Dá para religar em Meus números.'); } }), 700); }
+/* 82 · emotes nas partidas online */
+const JG_EMO = ['👏', '😂', '😮', '😎', '🤝', '🔥'];
+function emoteBotao() { const p = partidaAberta(); let el = document.querySelector('.emo-bt'); if (!p || p.fim) { if (el) el.remove(); const f = document.querySelector('.emo-f'); if (f) f.remove(); return; }
+  if (!el) { el = document.createElement('button'); el.className = 'emo-bt'; el.setAttribute('aria-label', 'Emotes'); el.innerHTML = ic('smile'); el.addEventListener('click', e => { e.stopPropagation(); emoteFolha(); }); document.body.appendChild(el); } }
+function emoteFolha() { let f = document.querySelector('.emo-f'); if (f) return f.remove(); f = document.createElement('div'); f.className = 'emo-f'; f.innerHTML = JG_EMO.map(e => `<button>${e}</button>`).join('');
+  f.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); f.remove(); emoteManda(b.textContent); }); document.body.appendChild(f); }
+async function emoteManda(e) { const p = partidaAberta(); if (!p) return; if (Date.now() - num(emoteManda.t) < 2500) return; emoteManda.t = Date.now(); emoteMostra(e, 'Você'); vibrar(8);
+  try { await FB.mudarPartida(p.id, { emo: { de: meuUid(), t: Date.now(), e } }); } catch (x) { toast('Não deu para mandar agora.', true); } }
+function emoteMostra(e, quem) { const d = document.createElement('div'); d.className = 'emo-bolha'; d.innerHTML = `<b>${esc(e)}</b><small>${esc(quem)}</small>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function emotesRecebidos(l, eu) { const ab = partidaAberta(); l.forEach(p => { const m = p.emo; if (!m || m.de === eu || !JG_EMO.includes(m.e) || Date.now() - num(m.t) > 20000) return; const vis = emotesRecebidos.v = emotesRecebidos.v || {}; if (num(vis[p.id]) >= num(m.t)) return; vis[p.id] = num(m.t);
+  if (ab && ab.id === p.id) { emoteMostra(m.e, String((p.nomes || {})[m.de] || 'Amigo').split(' ')[0]); try { jgSom('toc'); } catch (x) {} } }); }
+setInterval(() => { try { emoteBotao(); } catch (e) {} }, 2000);
+Object.assign(ACOES, { jgNumeros: () => jgNumeros() });
