@@ -321,7 +321,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '289', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '290', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11868,6 +11868,7 @@ function ligarPartidas() { if (!modoFirebase() || !FB || !FB.ouvirPartidas || co
     if (vistas) l.filter(p => p.vez === eu && num(p.em) > (vistas[p.id] || 0) && !(aberta && p.id === T0.pid) && !(ldAb && p.id === E.ldOn.pid) && !(ulAb && p.id === E.ulOn.pid)).slice(0, 1).forEach(p => {
       const o = tbOutros(p), nj = TBJ[p.jogo] ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo'; som('gota');
       toast(`Sua vez em ${nj} com ${o}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) }); avisoVez(p.id, nj, o); });
+    try { cutucadasRecebidas(l, eu); cutucarBotao(); } catch (e) {}
     if (E.tela === 'jogos' && !$('veu').classList.contains('aberto')) render();
   });
 }
@@ -15511,3 +15512,21 @@ addEventListener('offline', redeAviso);
 addEventListener('online', () => { const tinha = !!document.querySelector('.rede-pill'); redeAviso(); if (!tinha) return; toast('Conexão de volta ✓');
   try { const T0 = E.tb; if (T0 && T0.modo === 'on' && T0.pid) { const p = (E.partidas || []).find(x => x.id === T0.pid); if (p) { const n = JSON.parse(p.est); if (n) { T0.s = n; tbDesenhar(); } } } } catch (e) {} });
 setInterval(() => { if (!navigator.onLine) redeAviso(); }, 4000);
+
+/* Cutucar: quando o amigo demora para jogar numa partida online, um toque manda um lembrete para ele (no máximo um a cada 10 minutos). */
+const CUT_ESPERA = 3 * 60e3, CUT_INTERVALO = 10 * 60e3;
+const partidaAberta = () => { const id = (E.tb && E.tb.modo === 'on' && E.tb.pid) || (E.ldOn && E.ldOn.pid) || (E.ulOn && E.ul && E.ul.modo === 'on' && E.ulOn.pid) || (E.bcOn && E.bcOn.pid); return id && jogoOnAberto() ? (E.partidas || []).find(p => p.id === id) || null : null; };
+function cutucarBotao() { const p = partidaAberta(), eu = meuUid(); let el = document.querySelector('.cut-bt');
+  const pode = p && !p.fim && p.vez && p.vez !== eu && Date.now() - num(p.em) > CUT_ESPERA && Date.now() - num((ls.get('mdd_cut') || {})[p.id]) > CUT_INTERVALO && navigator.onLine;
+  if (!pode) { if (el) el.remove(); return; } const nome = String((p.nomes || {})[p.vez] || 'seu amigo').split(' ')[0];
+  if (!el) { el = document.createElement('button'); el.className = 'cut-bt'; el.addEventListener('click', e => { e.stopPropagation(); cutucar(); }); document.body.appendChild(el); }
+  el.innerHTML = `${ic('bell')}<span>Cutucar ${esc(nome)}</span>`; }
+async function cutucar() { const p = partidaAberta(); if (!p) return; const m = ls.get('mdd_cut') || {}; m[p.id] = Date.now(); ls.set('mdd_cut', m); const el = document.querySelector('.cut-bt'); if (el) { el.classList.add('sai'); setTimeout(() => el.remove(), 300); } vibrar([10, 30, 10]); try { jgSom('toc'); } catch (e) {}
+  try { await FB.mudarPartida(p.id, { cut: { de: meuUid(), t: Date.now() } }); toast('Cutucada enviada'); } catch (e) { toast('Não deu para cutucar agora.', true); } }
+function cutucadasRecebidas(l, eu) { const vis = ls.get('mdd_cut_visto') || {}; let mudou = false;
+  l.forEach(p => { const c = p.cut; if (!c || c.de === eu || p.vez !== eu || p.fim || num(c.t) <= num(vis[p.id]) || Date.now() - num(c.t) > 30 * 60e3) return; vis[p.id] = num(c.t); mudou = true;
+    const nome = String((p.nomes || {})[c.de] || 'Seu amigo').split(' ')[0], nj = (typeof TBJ !== 'undefined' && TBJ[p.jogo]) ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo';
+    try { som('gota'); } catch (e) {} vibrar([30, 40, 30]); toast(`${nome} está esperando você em ${nj}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) });
+    (async () => { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch (e) {} })(); });
+  if (mudou) ls.set('mdd_cut_visto', vis); }
+setInterval(() => { try { cutucarBotao(); } catch (e) {} }, 15000);
