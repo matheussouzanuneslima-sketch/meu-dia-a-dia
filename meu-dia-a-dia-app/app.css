@@ -6214,3 +6214,60 @@
   :is(html[data-bxf="sol"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="sol"] .bc) { background: #fffaf3 !important; color: #8a3410 !important; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #fdba74, 0 6px 14px -6px rgba(0,0,0,.5) !important; } :is(html[data-bxf="sol"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="sol"] .bc).vm { color: #ea580c !important; }
   :is(html[data-bxf="sol"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="sol"] .bc) :is(b, em) { background-image: linear-gradient(170deg, #f59e0b, currentColor 60%, #9f1239) !important; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } :is(html[data-bxf="sol"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="sol"] .bc) em.fig { font-family: Fraunces, Georgia, serif !important; }
   .anosel.messel { font-size: inherit; font-weight: inherit; font-family: inherit; color: inherit; background: none; padding: 0 2px 0 0; margin-right: 8px; appearance: none; -webkit-appearance: none; cursor: pointer; text-decoration: underline dotted color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 6px; }
+  .atalhos-ini { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 2px 0; } .atalhos-ini button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line, rgba(127,127,127,.2)); background: color-mix(in srgb, var(--c) 10%, var(--card, transparent)); color: var(--c); display: grid; place-items: center; cursor: pointer; padding: 0; } .atalhos-ini svg { width: 16px; height: 16px; } .atalhos-ini button:active { transform: scale(.92); }
+  .pcard .pc-alca { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 4px; color: var(--t3, #999); cursor: grab; touch-action: none; } .pcard .pc-alca svg { width: 16px; height: 16px; } .pcard { transition: transform .18s ease; } .pcard.arrastando { transition: none; position: relative; z-index: 3; box-shadow: 0 12px 26px -10px rgba(0,0,0,.45); background: var(--card); }
+  /* 1 · Seu dia com cena ilustrada (muda com a hora e o tempo) */
+  .seudia.com-cena { position: relative; overflow: hidden; isolation: isolate; background: var(--sd-bg) !important; color: #fff !important; box-shadow: 0 16px 34px -18px var(--sd-sombra, rgba(0,0,0,.5)) !important;
+    --sd-bg: linear-gradient(120deg, #ef7a5f, #f5a25d 60%, #f7c15f); --sd-sol: #ffe48a; --sd-m1: rgba(255,255,255,.16); --sd-m2: rgba(255,255,255,.12); --sd-sombra: rgba(239,122,95,.6); }
+  .seudia.com-cena:has(.sd-cena.amanhecer) { --sd-bg: linear-gradient(120deg, #f78ca0, #f9a98b 55%, #fbc78d); --sd-sombra: rgba(247,140,160,.55); }
+  .seudia.com-cena:has(.sd-cena.manha) { --sd-bg: linear-gradient(120deg, #3f8ef0, #5aa9f5 55%, #7cc4ff); --sd-sol: #ffe27a; --sd-sombra: rgba(63,142,240,.55); }
+  .seudia.com-cena:has(.sd-cena.tarde) { --sd-bg: linear-gradient(120deg, #f2994a, #f5b04d 55%, #f2c94c); --sd-sombra: rgba(242,153,74,.6); }
+  .seudia.com-cena:has(.sd-cena.por) { --sd-bg: linear-gradient(120deg, #e8566b, #f07a5c 55%, #f6a35b); --sd-sol: #ffd27a; --sd-sombra: rgba(232,86,107,.55); }
+  .seudia.com-cena:has(.sd-cena.noite) { --sd-bg: linear-gradient(120deg, #1d2b64, #283c86 60%, #34478f); --sd-sol: #f6e7a6; --sd-m1: rgba(255,255,255,.08); --sd-m2: rgba(255,255,255,.06); --sd-sombra: rgba(29,43,100,.65); }
+  .seudia.com-cena:has(.sd-cena.madrugada) { --sd-bg: linear-gradient(120deg, #11183a, #1c2656 60%, #27326b); --sd-sol: #e9edff; --sd-m1: rgba(255,255,255,.06); --sd-m2: rgba(255,255,255,.05); --sd-sombra: rgba(17,24,58,.7); }
+  .seudia.com-cena:has(.sd-cena.chuva) { --sd-bg: linear-gradient(120deg, #2e3d6b, #3b4f85 60%, #4a5f96); --sd-sombra: rgba(46,61,107,.6); }
+  .seudia.com-cena:has(.sd-cena.nublado) { --sd-bg: linear-gradient(120deg, #6c7f99, #8396b0 60%, #9aabc2); --sd-sombra: rgba(108,127,153,.55); }
+  .seudia.com-cena:has(.sd-cena.neve) { --sd-bg: linear-gradient(120deg, #5c9be0, #86b8ec 60%, #b5d4f5); --sd-sombra: rgba(92,155,224,.55); }
+  .sd-cena { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .sd-astro { position: absolute; right: -46px; top: -62px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, var(--sd-sol) 0 24%, color-mix(in srgb, var(--sd-sol) 45%, transparent) 25% 40%, color-mix(in srgb, #fff 14%, transparent) 41% 58%, color-mix(in srgb, #fff 8%, transparent) 59% 76%, transparent 77%); animation: sdPulsa 6s ease-in-out infinite; }
+  .sd-cena.noite .sd-astro, .sd-cena.madrugada .sd-astro { right: 22px; top: 62px; width: 40px; height: 40px; background: radial-gradient(circle at 36% 34%, #fff, var(--sd-sol) 70%); box-shadow: 0 0 24px 6px rgba(246,231,166,.25); }
+  .sd-cena.por .sd-astro { top: auto; bottom: 8px; right: 14%; width: 110px; height: 110px; }
+  .sd-cena.chuva .sd-astro, .sd-cena.nublado .sd-astro { opacity: .35; }
+  @keyframes sdPulsa { 50% { transform: scale(1.05); } }
+  .sd-mor { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; } .sd-mor .m1 { fill: var(--sd-m1); } .sd-mor .m2 { fill: var(--sd-m2); }
+  .sd-est i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8; animation: sdPisca 3s var(--d) ease-in-out infinite; } @keyframes sdPisca { 50% { opacity: .2; } }
+  .sd-nuv b { position: absolute; top: 18px; right: 22%; width: 70px; height: 22px; border-radius: 22px; background: rgba(255,255,255,.55); animation: sdNuvem 18s ease-in-out infinite alternate; } .sd-nuv b::before { content: ''; position: absolute; left: 14px; top: -14px; width: 32px; height: 32px; border-radius: 50%; background: inherit; } .sd-nuv b + b { top: 46px; right: 52%; transform: scale(.7); opacity: .7; animation-duration: 24s; } @keyframes sdNuvem { to { translate: -26px 0; } }
+  .sd-chuva i { position: absolute; top: -20%; width: 1.5px; height: 18px; background: linear-gradient(transparent, rgba(255,255,255,.55)); transform: rotate(14deg); animation: sdCai var(--t) var(--d) linear infinite; } @keyframes sdCai { to { translate: -40px 240px; } }
+  .sd-neve i { position: absolute; top: -8px; width: var(--s); height: var(--s); border-radius: 50%; background: rgba(255,255,255,.9); animation: sdNeve var(--t) var(--d) linear infinite; } @keyframes sdNeve { to { translate: 20px 240px; } }
+  .sd-raio { position: absolute; inset: 0; background: rgba(255,255,255,.0); animation: sdRaio 7s infinite; } @keyframes sdRaio { 0%, 92%, 96%, 100% { background: rgba(255,255,255,0); } 93%, 95% { background: rgba(255,255,255,.35); } }
+  .seudia.com-cena .anel span { background: color-mix(in srgb, #000 22%, transparent) !important; color: #fff; } .seudia.com-cena .anel { background: conic-gradient(#fff 0 var(--p), rgba(255,255,255,.25) 0) !important; }
+  .seudia.com-cena .faces button { background: rgba(255,255,255,.2) !important; color: #fff !important; } .seudia.com-cena .faces button.on { background: #fff !important; color: #333 !important; }
+  .seudia.com-cena :is(.t, .res, .frase, .frase p, .frase small) { color: #fff !important; } .seudia.com-cena .frase { background: rgba(0,0,0,.12) !important; border-color: rgba(255,255,255,.18) !important; } .seudia.com-cena .t, .seudia.com-cena .frase p { text-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  @media (prefers-reduced-motion: reduce) { .sd-cena * { animation: none !important; } }
+  .suaagenda.com-cena { padding: 16px !important; border-radius: 24px !important; } .suaagenda.com-cena .sd-cena { bottom: auto; height: 150px; } .suaagenda.com-cena .sd-mor { height: 55%; }
+  .suaagenda.com-cena :is(.ag, .cl) { background: rgba(0,0,0,.16) !important; border-color: rgba(255,255,255,.14) !important; color: #fff !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } .suaagenda.com-cena :is(b, small, span, p) { color: inherit; }
+  html body #main .com-cena, html body #main .seudia.com-cena, html body #main .suaagenda.com-cena { background: var(--sd-bg) !important; }
+  .com-cena .sd-temp { position: relative; margin: -2px 0 10px 2px; z-index: 1; display: flex; align-items: baseline; gap: 6px; color: #fff; font-size: 12px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.2); pointer-events: none; } .com-cena .sd-temp b { font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+  .com-cena:has(.sd-temp) .sd-cena.noite .sd-astro, .com-cena:has(.sd-temp) .sd-cena.madrugada .sd-astro { top: 10px; }
+
+  /* Topo da Início no mesmo tom da cena do dia */
+  body.t-inicio[data-sd="manha"] { --sd-cor: #3f8ef0; --sd-gr: linear-gradient(135deg,#3f8ef0,#7cc4ff); }
+  body.t-inicio[data-sd="amanhecer"] { --sd-cor: #ec7f92; --sd-gr: linear-gradient(135deg,#f78ca0,#fbc78d); }
+  body.t-inicio[data-sd="tarde"] { --sd-cor: #ec8a3a; --sd-gr: linear-gradient(135deg,#f2994a,#f2c94c); }
+  body.t-inicio[data-sd="por"] { --sd-cor: #e45d6c; --sd-gr: linear-gradient(135deg,#e8566b,#f6a35b); }
+  body.t-inicio[data-sd="noite"] { --sd-cor: #33479a; --sd-gr: linear-gradient(135deg,#1d2b64,#34478f); }
+  body.t-inicio[data-sd="madrugada"] { --sd-cor: #2a3570; --sd-gr: linear-gradient(135deg,#11183a,#27326b); }
+  body.t-inicio[data-sd="chuva"] { --sd-cor: #3e5590; --sd-gr: linear-gradient(135deg,#2e3d6b,#4a5f96); }
+  body.t-inicio[data-sd="nublado"] { --sd-cor: #6f839e; --sd-gr: linear-gradient(135deg,#6c7f99,#9aabc2); }
+  body.t-inicio[data-sd="neve"] { --sd-cor: #4f8fd8; --sd-gr: linear-gradient(135deg,#5c9be0,#b5d4f5); }
+  body.t-inicio[data-sd] .semana button.hj span { background: var(--sd-gr) !important; color: #fff !important; box-shadow: 0 8px 18px -8px var(--sd-cor) !important; border-color: transparent !important; }
+  body.t-inicio[data-sd] .semana button span { border-radius: 18px; } body.t-inicio[data-sd] .semana button.hj { color: var(--sd-cor) !important; }
+  body.t-inicio[data-sd] .atalhos-ini button { --c: var(--sd-cor) !important; background: color-mix(in srgb, var(--sd-cor) 10%, var(--card, #fff)) !important; border-color: color-mix(in srgb, var(--sd-cor) 22%, transparent) !important; color: var(--sd-cor) !important; }
+  body.t-inicio[data-sd] .cabeca .avatar { background: var(--sd-gr) !important; color: #fff !important; }
+  body.t-inicio[data-sd] .fab { background: var(--sd-gr) !important; color: #fff !important; box-shadow: 0 12px 26px -10px var(--sd-cor) !important; }
+  body.t-inicio[data-sd] .bnav button.on { background: var(--sd-gr) !important; color: #fff !important; }
+  body.t-inicio[data-sd] #main .abas button.on { background: var(--sd-cor) !important; color: #fff !important; border-color: transparent !important; } body.t-inicio[data-sd] #main .abas button.on em { background: rgba(255,255,255,.25) !important; color: #fff !important; }
+  body.t-inicio[data-sd] .cabeca h1 b, body.t-inicio[data-sd] .cabeca h1 strong { color: inherit; }
+  .suaagenda.com-cena .sd-mor { opacity: .55; } .suaagenda.com-cena .sd-cena { height: 120px; } .sd-cena.chuva .sd-astro, .sd-cena.nublado .sd-astro, .sd-cena.neve .sd-astro { opacity: .18; }
+  .com-cena .ops-ag > button:not(.cl) { background: #fff !important; color: var(--sd-cor, #1f2937) !important; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35) !important; }
+  .sd-cena.noite .sd-astro, .sd-cena.madrugada .sd-astro { right: -4px !important; top: -10px !important; width: 52px !important; height: 52px !important; }

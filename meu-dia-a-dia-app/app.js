@@ -78,7 +78,8 @@ function fraseDoDia() {
   const todas = (E.frases || []).filter(f => !ocultas.includes(f)).concat(minhas).filter((f, i, a) => a.indexOf(f) === i);
   if (!todas.length) return 'Toque para escrever sua frase.';
   const h = hojeIso();
-  return todas[Math.floor(Date.UTC(+h.slice(0, 4), +h.slice(5, 7) - 1, +h.slice(8)) / 864e5) % todas.length];
+  let sem = 0; try { const id = (typeof meuUid === 'function' && meuUid()) || String(cfg('Nome', '')); for (const ch of String(id)) sem = (sem * 31 + ch.charCodeAt(0)) >>> 0; } catch (e) {}
+  return todas[(Math.floor(Date.UTC(+h.slice(0, 4), +h.slice(5, 7) - 1, +h.slice(8)) / 864e5) + sem) % todas.length];
 }
 const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
@@ -321,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '295', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '296', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2060,9 +2061,9 @@ function pedirLocalClima() { if (ls.get('mdd_clima_pediu') || !navigator.geoloca
 async function climaReal() {
   const c = ls.get('mdd_clima'); if (c && Date.now() - c.em < 30 * 60e3) return c.k;
   const lat = num(cfg('ClimaLat', '')), lon = num(cfg('ClimaLon', '')); if (!lat && !lon) { pedirLocalClima(); return ''; }
-  try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=weather_code`), w = num(((await r.json()).current || {}).weather_code);
+  try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=weather_code,temperature_2m`), cur = (await r.json()).current || {}, w = num(cur.weather_code), tp = cur.temperature_2m;
     const k = w >= 95 ? 'tempestade' : (w >= 71 && w <= 77) || w === 85 || w === 86 ? 'neve' : (w >= 51 && w <= 67) || (w >= 80 && w <= 82) ? 'chuva' : w === 45 || w === 48 ? 'neblina' : w >= 3 ? 'nublado' : 'limpo';
-    ls.set('mdd_clima', { k, em: Date.now() }); return k; } catch (e) { return c ? c.k : ''; } }
+    ls.set('mdd_clima', { k, em: Date.now(), tp: tp == null ? null : Math.round(tp) }); return k; } catch (e) { return c ? c.k : ''; } }
 const estacaoAgora = () => { const m = new Date().getMonth(), sul = num(cfg('ClimaLat', '-1')) <= 0, e = ['verao', 'verao', 'outono', 'outono', 'outono', 'inverno', 'inverno', 'inverno', 'primavera', 'primavera', 'primavera', 'verao'][m];
   return sul ? e : { verao: 'inverno', inverno: 'verao', outono: 'primavera', primavera: 'outono' }[e]; };
 async function aplicarClimaJd() { const w = $('jdPalcoW'), cam = w && w.querySelector('.jd-clima'); if (!cam) return; const k = await climaReal(), est = estacaoAgora();
@@ -4585,11 +4586,11 @@ function diaCompacto() {
     <button class="dc-frase" data-a="escreverDiario" data-d="${hoje}">“${esc(fraseDoDia())}”</button>`;
 }
 const CARTAO = {
-  semana: () => faixaSemana(hojeIso(), 'agendaDia'),
+  semana: () => faixaSemana(hojeIso(), 'agendaDia') + atalhosInicio(),
   dia() {
     if (juntarDiaAgenda()) return CARTAO.agenda(true);
     const hoje = hojeIso(), d = T('Diario').find(x => x.Data === hoje) || {}, h = num(d.Humor), pl = placarDoDia(), p = Math.round(pl.p * 100);
-    return `<div class="seudia"><div class="l1">
+    return `<div class="seudia ${liga('Ceu') ? 'com-cena' : ''}">${cenaDoDia()}<div class="l1">
       <button class="anel" style="--p:${p}%" data-a="ir" data-v="habitos" aria-label="${pl.ok} de ${pl.tot}: presença e hábitos de hoje"><span>${p}%<small>do dia</small></span></button>
       <div class="humd"><div class="t">Como está seu dia?</div>
         <div class="faces">${[1, 2, 3, 4, 5].map(n => `<button class="${h === n ? 'on' : ''}" data-a="humor" data-v="${n}" aria-label="${HUMOR[n].n}">${ic('f' + n)}</button>`).join('')}</div>
@@ -4601,7 +4602,7 @@ const CARTAO = {
     const hoje = hojeIso(), prox = proximosAgenda(21, 3);
     const tag = n => n === 0 ? ['Hoje', 'r'] : n === 1 ? ['Amanhã', 'o'] : ['em ' + n + ' dias', n <= 3 ? 'o' : 'g'];
     const cab = junto ? diaCompacto() : `<div class="l1"><div><b>Sua agenda</b><p>Próximos compromissos</p></div><button class="ilu" data-a="ir" data-v="presenca" aria-label="Abrir a agenda">${ic('calendar')}</button></div>`;
-    return `<div class="suaagenda ${junto ? 'junto' : ''}">${cab}
+    return `<div class="suaagenda ${junto ? 'junto' + (liga('Ceu') ? ' seudia com-cena' : '') : ''}">${junto ? cenaDoDia() : ''}${cab}
       ${prox.map(({ k, i }) => { const [tt, tc] = tag(difDias(hoje, k));
         return `<div class="ag" data-a="agendaDia" data-d="${k}"><div class="d">${+k.slice(8)}<small>${SEM3[paraDate(k).getDay()]}</small></div>${tile(i.ic, i.cor)}
         <div class="t"><span>${esc(i.t)}</span><small>${i.h ? ic('clock') + i.h + (i.s ? ' · ' : '') : ''}${esc(i.s || '')}</small></div><span class="tg ${tc}">${tt}</span></div>`; }).join('') ||
@@ -4610,7 +4611,7 @@ const CARTAO = {
   },
   resolver() {
     const aba = E.abaResolver || 'pend', hoje = hojeIso(), esc_ = escondidos();
-    const pend = alertas().filter(x => !esc_.includes(chaveAlerta(x))), dia = itensDoDia(hoje), feitos = feitosHoje();
+    const pend = alertas().filter(x => !esc_.includes(chaveAlerta(x))).map((x, i) => [x, i]).sort((a, b) => ((b[0].d === hoje || b[0].pt === 'Hoje') - (a[0].d === hoje || a[0].pt === 'Hoje')) || a[1] - b[1]).map(x => x[0]), dia = itensDoDia(hoje), feitos = feitosHoje();
     const abas = [['pend', 'Pendentes', pend.length], ['hoje', 'Hoje', dia.length], ['feitos', 'Feitos', feitos.length]];
     let corpo;
     if (aba === 'pend') corpo = pend.length ? pend.map(cartaoAlerta).join('') + '<p class="dica"></p>' : `<div class="vazio-ag">${ic('check')}<b>Tudo em dia por hoje</b></div>`;
@@ -4909,7 +4910,7 @@ function abrirRapidas() {
     datas: ['novaData'], metas: ['novaMetaGeral', 'irFin'] };
   const daTela = (DA_TELA[E.tela] || []).filter(a => a !== 'fotosViagem' || T('Lugares').length);
   const op = a => ops.find(o => o[3] === a) || (extra[a] ? extra[a].concat(a === 'novoDesejoF' ? 'novoDesejo' : a, '') : null);
-  const btnOp = ([i, c, n, a, x], dest) => `<button data-a="${a}" ${x} ${dest ? 'class="dest"' : ''}>${tile(i, c)}${n}</button>`;
+  const btnOp = ([i, c, n, a, x], dest) => `<button data-a="${a}" ${x} ${dest ? 'class="dest"' : ''} data-atalho="${esc(JSON.stringify([i, c, n, a, x]))}">${tile(i, c)}${n}</button>`;
   abrirVeu(`<h2>Adicionar</h2>
     <div class="rapido rap-tudo"><input id="rapidoTxt" placeholder="mercado 52 pix · dentista sexta 14h · comprar pão" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btnp" data-a="rapidoTudo">Salvar</button></div>
     <div class="rap-prev" id="rapidoPrev" hidden></div>
@@ -5518,7 +5519,7 @@ const TELAS_BUSCA = [['Início', 'inicio', 'home', 'hoje começo'], ['Jardim', '
   ['Estudos', 'estudos', 'cap', 'faculdade matéria prova nota semestre curso'], ['Leitura', 'leitura', 'book', 'livro'], ['Filmes e séries', 'filmes', 'film', 'filme série roleta'], ['Anotações', 'notas', 'note', 'nota lista'], ['Diário', 'diario', 'pen', 'humor'],
   ['Treinos', 'treinos', 'dumb', 'academia exercício'], ['Lugares', 'lugares', 'pin', 'viagem mapa'], ['Farmácia', 'farmacia', 'pill', 'remédio'], ['Datas', 'datas', 'gift', 'aniversário'], ['Metas', 'metas', 'target', 'objetivo'], ['Conquistas', 'conquistas', 'trophy', 'medalha'],
   ['Ajustes', 'ajustes', 'gear', 'configuração'], ['Aparência', '@aparencia', 'wand', 'tema cor fonte logo escuro claro vidro'], ['Perfil', '@perfil', 'user', 'nome foto avatar e-mail'], ['Manual', 'manual', 'book', 'manual ajuda'], ['Frase do dia', '@frase', 'quote', 'frase']];
-const JG_BUSCA = [['Xadrez', 'jogoXadrez', 'jogo tabuleiro rei 3d'], ['Damas', 'jogoDamas', 'jogo tabuleiro'], ['Ludo', 'jogoLudo', 'jogo dado tabuleiro'], ['Dominó', 'jogoDominos', 'jogo domino triangular pedras'], ['Última!', 'jogoUltima', 'jogo cartas ultima'], ['Reinos', 'jogoReinos', 'jogo territorios estrategia'], ['Ilhas no céu', 'jogoIlhas', 'jogo jardim pular'], ['Cobrinha', 'jogoCobra', 'jogo arcade cobra'], ['Quatro em linha', 'jogoQ4', 'jogo tabuleiro'], ['Reversi', 'jogoRv', 'jogo tabuleiro'], ['Pontinhos', 'jogoPt', 'jogo caixas papel'], ['Adedonha', 'jogoAd', 'jogo stop letras palavras'], ['Caça-palavras', 'jogoCaca', 'jogo palavras'], ['Tarô', 'jogoTaro', 'jogo carta do dia taro'], ['Baralho', 'jogoBaralho', 'jogo cartas'], ['Truco', 'jogoTruco', 'jogo cartas baralho'], ['Buraco', 'jogoBuraco', 'jogo cartas baralho'], ['Pife', 'jogoPife', 'jogo cartas baralho'], ['Cacheta', 'jogoCacheta', 'jogo cartas baralho'], ['Paciência', 'jogoPaciencia', 'jogo cartas sozinho'], ['Jogo da velha', 'jogoVelha', 'jogo velha'], ['Memória', 'jogoMemoria', 'jogo pares'], ['Sudoku', 'jogoSudoku', 'jogo numeros']];
+const JG_BUSCA = [['Xadrez', 'jogoXadrez', 'jogo tabuleiro rei 3d'], ['Damas', 'jogoDamas', 'jogo tabuleiro'], ['Ludo', 'jogoLudo', 'jogo dado tabuleiro'], ['Dominó', 'jogoDominos', 'jogo domino triangular pedras'], ['Última!', 'jogoUltima', 'jogo cartas ultima'], ['Reinos', 'jogoReinos', 'jogo territorios estrategia'], ['Ilhas no céu', 'jogoIlhas', 'jogo jardim pular'], ['Cobrinha', 'jogoCobra', 'jogo arcade cobra'], ['Quatro em linha', 'jogoQ4', 'jogo tabuleiro'], ['Reversi', 'jogoRv', 'jogo tabuleiro'], ['Pontinhos', 'jogoPt', 'jogo caixas papel'], ['Adedonha', 'jogoAd', 'jogo stop letras palavras'], ['Caça-palavras', 'jogoCaca', 'jogo palavras'], ['Baralho', 'jogoBaralho', 'jogo cartas'], ['Truco', 'jogoTruco', 'jogo cartas baralho'], ['Buraco', 'jogoBuraco', 'jogo cartas baralho'], ['Pife', 'jogoPife', 'jogo cartas baralho'], ['Cacheta', 'jogoCacheta', 'jogo cartas baralho'], ['Paciência', 'jogoPaciencia', 'jogo cartas sozinho'], ['Jogo da velha', 'jogoVelha', 'jogo velha'], ['Memória', 'jogoMemoria', 'jogo pares'], ['Sudoku', 'jogoSudoku', 'jogo numeros']];
 function buscar(q) {
   const t = semAcento(q).trim(); if (t.length < 2) return '';
   const ws = t.split(/\s+/).filter(w => w.length > 1), num0 = q.replace(/[^\d,.]/g, '');
@@ -5559,7 +5560,7 @@ function abrirPersonalizar() {
   const rolagem = $('veu').classList.contains('aberto') && $('veu').firstChild ? $('veu').firstChild.scrollTop : 0;
   const nome = k => (CARTOES_INICIO.find(c => c[0] === k) || [k, k])[1];
   abrirVeu(`<h2>Personalizar o Início</h2><div class="sub">Escolha o que aparece e a ordem dos cartões.</div>
-    ${E.pers.ordem.map((k, i) => `<div class="pcard"><label class="check" style="margin:0;flex:1"><input type="checkbox" data-a="persVer" data-k="${k}" ${E.pers.ocultos.includes(k) ? '' : 'checked'}> ${nome(k)}</label>
+    ${E.pers.ordem.map((k, i) => `<div class="pcard" data-i="${i}"><span class="pc-alca" aria-label="Arrastar para mudar a ordem">${ic('grid')}</span><label class="check" style="margin:0;flex:1"><input type="checkbox" data-a="persVer" data-k="${k}" ${E.pers.ocultos.includes(k) ? '' : 'checked'}> ${nome(k)}</label>
       <button data-a="persMover" data-i="${i}" data-n="-1" aria-label="Subir" ${i ? '' : 'disabled'}>↑</button><button data-a="persMover" data-i="${i}" data-n="1" aria-label="Descer" ${i < E.pers.ordem.length - 1 ? '' : 'disabled'}>↓</button></div>`).join('')}
     <div class="acoes"><button class="btn sec2" data-a="persPadrao">Voltar ao padrão</button><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="persSalvar">Salvar</button></div>`);
   $('veu').firstChild.scrollTop = rolagem;
@@ -5806,7 +5807,7 @@ const NATAL_CEU = (() => { let fl = ''; for (let i = 0; i < 34; i++) fl += `<i s
       <path d="M32 22 h44 q8 0 8 9 v4 h-48 q-6 0 -6 -6 z"/><circle cx="44" cy="15" r="8"/><circle cx="60" cy="14" r="6"/><path d="M56 10 l6 -9 l4 8 z"/><circle cx="62" cy="1.5" r="2"/>
       <path d="M84 27 C 110 24, 140 24, 168 26 M84 27 C 120 30, 175 30, 210 27" fill="none" stroke-width="1.2"/>${rena(170)}${rena(215)}</g><circle cx="240" cy="17" r="2.6" class="nc-nariz"/></svg></div></div>`; })();
 function aplicarCeu() {
-  const b = document.body, ligado = E.tela === 'inicio' && liga('Ceu');
+  const b = document.body, ligado = false; /* o tema Céu agora é o cartão Seu dia ilustrado + topo na cor da cena */
   b.classList.toggle('com-ceu', ligado);
   if (!ligado) { b.classList.remove('ceu-escuro', 'ceu-pais'); return; }
   const k = faseDoCeu(), f = FASES_CEU[k];
@@ -6061,7 +6062,7 @@ function abasDaBarra() { const todas = ABAS_BARRA(), ks = String(cfg('BarraAbas'
 const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 'respiraFab', 'brilhoBotao']);
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
-function render() {
+function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd;
   idxVer++;
   document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
   if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
@@ -11565,7 +11566,6 @@ function telaJogos() {
     ${card('jogoPt', 'jk-pt', 'Pontinhos', 'PAPEL E CANETA', tbInfo('pt', 'Ligue os pontos e feche caixinhas'), `<i class="pt-arte"><svg viewBox="0 0 92 92"><g stroke-width="5" stroke-linecap="round"><path d="M14 14h32M14 14v32M46 14v32" stroke="#fb7185"/><path d="M14 46h32M46 46h32M78 46v32" stroke="#93c5fd"/></g><rect x="17" y="17" width="26" height="26" rx="4" fill="rgba(251,113,133,.35)"/>${[14, 46, 78].map(y => [14, 46, 78].map(x => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('')).join('')}</svg></i>`)}
     ${card('jogoAd', 'jk-ad', 'Adedonha', 'COM ALGUÉM', tbInfo('ad', 'Sorteia a letra e cada um responde'), `<i class="ad-arte">M</i>`)}
     ${card('jogoCaca', 'jk-cc', 'Caça-palavras', 'DO DIA', (ls.get(CC_LS) || {}).dia === hojeIso() ? `Hoje: ${((ls.get(CC_LS) || {}).achou || []).length} palavras achadas` : 'Um novo todo dia', `<i class="cc-arte">${'SOLXAMARLUAQ'.split('').map((l, i) => `<b class="${[0, 1, 2, 5, 6, 7].includes(i) ? 'on' : ''}">${l}</b>`).join('')}</i>`)}
-    ${card('jogoTaro', 'jk-tt', 'Tarô', 'CARTA DO DIA', '', `<span class="tt-arte">${taroCarta(taroDia().c, taroDia().v ? 'vira' : '')}</span>`)}
     ${card('jogoBaralho', 'jk-bx', 'Baralho', '5 JOGOS', '', BC_ARTE([{ r: 1, s: 0 }, { r: 13, s: 1 }, { r: 12, s: 2 }]))}
     ${card('jogoVelha', 'jk-jv', 'Jogo da velha', 'RÁPIDO', r.velha ? `${r.velha.v} vitórias · ${r.velha.e} empates · ${r.velha.d} derrotas` : 'Contra o sistema ou a dois', `<i class="jv-arte"><b>✕</b><b>◯</b><b>✕</b></i>`)}
     ${card('jogoMemoria', 'jk-mm', 'Memória', 'CARTAS', r.memoria ? `Recorde: ${r.memoria} jogadas` : 'Ache os 8 pares', `<i class="mm-arte"><b>🌙</b><b></b><b>🌙</b></i>`)}
@@ -15541,3 +15541,29 @@ function cutucadasRecebidas(l, eu) { const vis = ls.get('mdd_cut_visto') || {}; 
     (async () => { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch (e) {} })(); });
   if (mudou) ls.set('mdd_cut_visto', vis); }
 setInterval(() => { try { cutucarBotao(); } catch (e) {} }, 15000);
+
+/* 1 · Cartão "Seu dia" com fundo ilustrado: muda com a hora (manhã, tarde, pôr do sol, noite) e com o tempo de verdade, se ligado no Jardim. */
+function cenaDoDia() { if (!liga('Ceu')) { try { delete document.body.dataset.sd; } catch (e) {} return ''; } const f = faseDoCeu(), cl = cfg('ClimaReal', 'não') === 'sim' ? ((ls.get('mdd_clima') || {}).k || '') : '', noite = f === 'noite' || f === 'madrugada';
+  const k = cl === 'chuva' || cl === 'tempestade' ? 'chuva' : cl === 'neve' ? 'neve' : cl === 'nublado' || cl === 'neblina' ? 'nublado' : f;
+  const gotas = k === 'chuva' ? [...Array(26)].map((_, i) => `<i style="left:${(i * 37) % 100}%;--d:-${(i * 0.13) % 1.1}s;--t:${0.7 + (i % 5) * 0.08}s"></i>`).join('') : '';
+  const flocos = k === 'neve' ? [...Array(22)].map((_, i) => `<i style="left:${(i * 41) % 100}%;--d:-${(i * 0.7) % 6}s;--t:${5 + (i % 4)}s;--s:${3 + i % 3}px"></i>`).join('') : '';
+  const estrelas = noite ? [...Array(14)].map((_, i) => `<i style="left:${(i * 47 + 9) % 100}%;top:${(i * 31 + 5) % 55}%;--d:-${i * .4}s"></i>`).join('') : '';
+  const cd = ls.get('mdd_clima') || {}, CL = { limpo: noite ? 'Céu limpo' : 'Ensolarado', nublado: 'Nublado', neblina: 'Neblina', chuva: 'Chuva', tempestade: 'Tempestade', neve: 'Neve' }, temp = cl && cd.tp != null ? `<span class="sd-temp"><b>${cd.tp}°</b>${CL[cl] || ''}</span>` : '';
+  try { document.body.dataset.sd = k; } catch (e) {}
+  return `${temp}<div class="sd-cena ${k} ${noite ? 'noite' : ''}" aria-hidden="true"><div class="sd-astro"></div>${estrelas ? `<div class="sd-est">${estrelas}</div>` : ''}${k === 'nublado' || k === 'chuva' ? '<div class="sd-nuv"><b></b><b></b></div>' : ''}${gotas ? `<div class="sd-chuva">${gotas}</div>` : ''}${flocos ? `<div class="sd-neve">${flocos}</div>` : ''}${cl === 'tempestade' ? '<div class="sd-raio"></div>' : ''}
+    <svg class="sd-mor" viewBox="0 0 400 120" preserveAspectRatio="none"><path class="m1" d="M0 70 C70 40 130 55 200 62 C270 69 330 38 400 50 V120 H0Z"/><path class="m2" d="M0 92 C90 72 160 86 240 88 C310 90 360 74 400 80 V120 H0Z"/></svg></div>`; }
+
+
+/* 8 · Atalhos discretos na Início: as 4 ações mais usadas no botão +, só ícones pequenos */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#veu [data-atalho]'); if (!b) return; try { const o = JSON.parse(b.dataset.atalho), m = ls.get('mdd_atalhos') || {}; const k = o[3] + (o[4] || ''); m[k] = { o, n: ((m[k] || {}).n || 0) + 1, t: Date.now() }; ls.set('mdd_atalhos', m); } catch (er) {} }, true);
+function atalhosInicio() { const m = ls.get('mdd_atalhos') || {}, l = Object.values(m).filter(x => x.n >= 2).sort((a, b) => b.n - a.n || b.t - a.t).slice(0, 4); if (!l.length) return '';
+  return `<div class="atalhos-ini">${l.map(({ o: [i, c, n, a, x] }) => `<button data-a="${a}" ${x} aria-label="${esc(n)}" title="${esc(n)}" style="--c:${c}">${ic(i)}</button>`).join('')}</div>`; }
+
+/* 4 · Personalizar o Início: arrastar o cartão pela alça para mudar a ordem */
+(function () { let A = null;
+  document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('#veu .pc-alca'); if (!h || !E.pers) return; const c = h.closest('.pcard'); A = { c, i: +c.dataset.i, y0: e.clientY, id: e.pointerId, cs: [...document.querySelectorAll('#veu .pcard')] }; c.classList.add('arrastando'); try { h.setPointerCapture(e.pointerId); } catch (er) {} e.preventDefault(); });
+  document.addEventListener('pointermove', e => { if (!A || e.pointerId !== A.id) return; const dy = e.clientY - A.y0; A.c.style.transform = `translateY(${dy}px)`; const meio = A.c.getBoundingClientRect(); let alvo = A.i;
+    A.cs.forEach((x, j) => { if (x === A.c) return; const r = x.getBoundingClientRect(), m = r.top + r.height / 2; if (j > A.i && meio.top + meio.height / 2 > m) alvo = Math.max(alvo, j); if (j < A.i && meio.top + meio.height / 2 < m) alvo = Math.min(alvo, j); });
+    A.alvo = alvo; A.cs.forEach((x, j) => { if (x === A.c) return; const h = A.c.offsetHeight + 8; x.style.transform = j > A.i && j <= alvo ? `translateY(${-h}px)` : j < A.i && j >= alvo ? `translateY(${h}px)` : ''; }); });
+  const fim = e => { if (!A || e.pointerId !== A.id) return; const a = A; A = null; const alvo = a.alvo ?? a.i; if (alvo !== a.i) { const o = E.pers.ordem, [k] = o.splice(a.i, 1); o.splice(alvo, 0, k); vibrar(8); } abrirPersonalizar(); };
+  document.addEventListener('pointerup', fim); document.addEventListener('pointercancel', fim); })();
