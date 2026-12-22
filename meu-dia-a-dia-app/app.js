@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '304', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '305', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3541,6 +3541,7 @@ function telaDisciplina(nome, s) {
     ${grupos.length ? `<div class="av2-cols">${grupos.map(([k, n, cor, xs]) => `<div class="av2-g ${k}"><div class="av2-h" style="--g:${cor}"><i></i>${n}<em>${xs.length}</em></div>${xs.map(linha).join('')}</div>`).join('')}</div>` : '<p class="nota">Nenhuma avaliação ainda. Toque em "+ adicionar".</p>'}
     <div class="rapido" style="margin:12px 0 0"><input id="estRapido" placeholder="Rápido: prova 26/11 peso 5" autocomplete="off" enterkeyhint="go"><button class="btns" data-a="estRapido" data-d="${esc(nome)}" data-s="${s}">Lançar</button></div></div>
   ${info.anot ? `<div class="card" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}"><div class="sec">Anotações rápidas <span class="lk">editar</span></div><p class="est-anot">${esc(info.anot).replace(/\n/g, '<br>')}</p></div>` : ''}
+  ${cartaoFlash(nome)}
   ${paginasDisc(nome)}
   <button class="est-fix" data-a="estFixar" data-d="${esc(nome)}">${info.fix ? '★ Fixada nos atalhos · tirar' : '☆ Fixar nos atalhos'}</button>`;
 }
@@ -3657,6 +3658,7 @@ function telaLeitura() {
   return `${cabeca('Leitura', '', `<button class="ibtn foco-mini" data-a="focoDe" data-d="Leitura" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button>`)}
   <div class="faixa"><div><b>${lidosAno}</b><small>Lidos em ${ano}</small></div><div><b>${lendo.length}</b><small>Lendo</small></div><div><b>${fila}</b><small>Na fila</small></div><div><b class="pos">${ls.filter(l => l.Status === 'Lido').length}</b><small>Lidos no total</small></div></div>
   ${lendo.length ? `<div class="tsec"><b>Lendo agora</b></div><div class="lendo-g lk-grade">${lendo.map(cardLendo).join('')}</div>` : ''}
+  ${cartaoCitacao()}
   <div class="tsec" style="margin-top:16px"><b>Estante</b></div>
   <div class="chips">${['Todos', 'Lendo', 'Quero ler', 'Lido'].map(s => `<button class="chip ${aba === s ? 'on' : ''}" data-a="abaLeitura" data-v="${s}">${s === 'Lido' ? 'Lidos' : s} ${s === 'Todos' ? ls.length : ls.filter(l => l.Status === s).length}</button>`).join('')}</div>
   ${estante.length ? `<div class="fm-grid lv-grid">${estante.map(l => `<div class="fm-it lv-it" data-a="verLivro" data-id="${esc(l.ID)}">${capa(l)}${num(l.Avaliacao) ? `<span class="nota-f">★ ${num(l.Avaliacao)}</span>` : ''}${l.Status === 'Lendo' ? '<span class="tag-f lv">lendo</span>' : ''}<b>${esc(l.Titulo)}</b></div>`).join('')}</div>` : '<div class="card vazio">Nenhum livro ainda.</div>'}`;
@@ -3696,7 +3698,7 @@ function abrirFilme(id, valoresTemp) {
     titulo: f ? 'Editar' : 'Novo filme ou série', largo: true,
     campos: [{ k: 'Titulo', l: 'Nome', obr: 1 }, { k: 'Tipo', l: 'É', t: 'sel', op: ['Filme', 'Série'] }, { k: 'Ano', l: 'Ano', t: 'num', meia: 1 }, { k: 'Diretor', l: 'Direção', meia: 1 },
       { k: 'Genero', l: 'Gênero', meia: 1 }, { k: 'Duracao', l: 'Duração', ph: 'Ex.: 2h10 ou 3 temporadas', meia: 1 },
-      { k: 'Status', l: 'Status', t: 'sel', op: ST_FILME }, { k: 'Onde', l: 'Onde assistir', t: 'sel', op: [''].concat(ONDE_FILME), menu: 1, meia: 1 }, { k: 'Data', l: 'Quando viu', t: 'date', meia: 1 },
+      { k: 'Status', l: 'Status', t: 'sel', op: ST_FILME }, { k: 'Estreia', l: 'Estreia (te aviso no dia)', t: 'date', meia: 1 }, { k: 'Onde', l: 'Onde assistir', t: 'sel', op: [''].concat(ONDE_FILME), menu: 1, meia: 1 }, { k: 'Data', l: 'Quando viu', t: 'date', meia: 1 },
       { k: 'Avaliacao', l: 'Sua nota', t: 'estrelas' },
       { k: 'Capa', l: 'Pôster', t: 'capa', busca: 'filme', ic: 'film', col: 2, ajuda: 'Procure na internet pelo nome, ou use uma foto ou link.' },
       { k: 'Sinopse', l: 'Sinopse', t: 'area', col: 2 }, { k: 'Resenha', l: 'Minha opinião', t: 'area', col: 2 }, { k: 'Favoritos', l: 'Cenas e frases favoritas', t: 'area', col: 2 }],
@@ -4422,6 +4424,7 @@ function salvarRemedio() {
 // =====================================================================
 function alertas() {
   const hoje = hojeIso(), ym = hoje.slice(0, 7), out = [];
+  T('Filmes').filter(f => f.Estreia && f.Status !== 'Assistido' && String(f.Estreia).slice(0, 10) >= hoje && difDias(hoje, String(f.Estreia).slice(0, 10)) <= 7).forEach(f => { const n = difDias(hoje, String(f.Estreia).slice(0, 10)); out.push({ ic: '🎬', bg: 'var(--b2)', t: 'Estreia: ' + f.Titulo, s: fmt(String(f.Estreia).slice(0, 10)) + (f.Onde ? ' · ' + f.Onde : ''), p: n ? 'pb' : 'po', pt: n ? emDias(n) : 'Hoje', a: 'editarFilme', id: f.ID, ord: 30 + n }); });
   if (!E.dias[hoje] && usaPresenca()) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
   E.folgas.forEach(f => {
     const s = statusFolga(f);
@@ -15478,6 +15481,8 @@ const AVISADOS = new Set();
 function agendarAvisos() {
   if (!liga('AvisosCel') || !('Notification' in window) || Notification.permission !== 'granted') return;
   const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+  /* 50 · estreia esperada: aviso no dia */
+  try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch (e) {}
   /* 20 · férias perto do prazo: aviso com 60, 30 e 7 dias (uma vez cada) */
   try { const fi = feriasInfo(), mem = ls.get('mdd_fer_av') || []; if (fi && agora.getHours() >= 9) fi.ps.filter(p => p.st === 'disponivel' && p.saldo > 0).forEach(p => { const n = difDias(hoje, p.limite), marco = [60, 30, 7].find(m => n <= m && n > (m === 60 ? 30 : m === 30 ? 7 : 0)), k = p.limite + ':' + marco;
     if (marco && !mem.includes(k)) { mem.push(k); ls.set('mdd_fer_av', mem.slice(-30)); avisar(`Férias: faltam ${n} dias para o prazo`, `${p.saldo} dias para tirar até ${fmt(p.limite)}`); } }); } catch (e) {}
@@ -15703,3 +15708,25 @@ async function relatorioImagem(ym) { const ls = lancMes(ym), ent = ls.filter(l =
     g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.roundRect(110, y + 20, W - 220, 16, 8); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(110, y + 20, (W - 220) * v / (cats[0][1] || 1), 16, 8); g.fill(); });
   g.font = F(30, 700); g.globalAlpha = .85; g.fillText('Meu Dia a Dia', 80, H - 70); g.globalAlpha = 1;
   return new Promise(res => c.toBlob(res, 'image/png')); }
+
+/* ===== Estudos e leitura v305 ===== */
+/* 47 · citações favoritas dos livros (do campo Favoritos) */
+function citacoes() { const out = []; T('Livros').forEach(l => String(l.Favoritos || '').split(/\n\s*\n|\n(?=["“'—-])/).map(x => x.trim().replace(/^[-—•]\s*/, '')).filter(x => x.length > 12).forEach(t => out.push({ t, l }))); return out; }
+function cartaoCitacao() { const cs = citacoes(); if (!cs.length) return ''; const i = (E.citI == null ? Math.floor(Date.now() / 864e5) : E.citI) % cs.length, c = cs[i];
+  return `<div class="card cit-card" data-a="citOutra"><span class="cit-q">“</span><p>${esc(c.t.replace(/^["“]|["”]$/g, ''))}</p><small>${esc(c.l.Titulo)}${c.l.Autor ? ' · ' + esc(c.l.Autor) : ''}</small>${cs.length > 1 ? `<em>${i + 1}/${cs.length} · toque para outra</em>` : ''}</div>`; }
+/* 45 · flashcards por matéria */
+const flashTodos = () => { try { return JSON.parse(cfg('Flash', '{}')) || {}; } catch (e) { return {}; } };
+const flashDe = d => flashTodos()[d] || [];
+function flashSalva(d, lista) { const t = flashTodos(); t[d] = lista; salvarConfig({ Flash: JSON.stringify(t) }, ''); }
+function cartaoFlash(nome) { const fs = flashDe(nome), sabe = fs.filter(f => f.ok >= 2).length;
+  return `<div class="card fl-card"><div class="sec">Flashcards <button class="lk" data-a="flashNovo" data-d="${esc(nome)}">+ cartão</button></div>${fs.length ? `<div class="fl-res"><div><b>${fs.length}</b><small>cartões</small></div><div><b>${sabe}</b><small>já sabe</small></div><button class="btn pri" data-a="flashEstudar" data-d="${esc(nome)}">Estudar</button></div>` : '<div class="vazio">Crie perguntas e respostas para revisar.</div>'}</div>`; }
+function flashMostra() { const F = E.flash; if (!F) return; const c = F.fila[F.i]; if (!c) { abrirVeu(`<div class="fl-fim"><b>Pronto!</b><p>Você revisou ${F.fila.length} ${F.fila.length > 1 ? 'cartões' : 'cartão'} · acertou ${F.ac}.</p><button class="btn pri" data-a="flashEstudar" data-d="${esc(F.d)}">De novo</button></div>`); if (F.ac === F.fila.length) brilhos(); return; }
+  abrirVeu(`<div class="fl-top"><b>${esc(F.d)}</b><span>${F.i + 1}/${F.fila.length}</span></div><div class="fl-carta ${F.vira ? 'vira' : ''}" data-a="flashVira"><div class="fl-f"><small>Pergunta</small><p>${esc(c.f)}</p><em>toque para ver a resposta</em></div><div class="fl-v"><small>Resposta</small><p>${esc(c.v)}</p></div></div>
+    <div class="fl-bts ${F.vira ? '' : 'esc'}"><button class="btn sec2" data-a="flashResp" data-v="0">Errei</button><button class="btn pri" data-a="flashResp" data-v="1">Acertei</button></div>`); }
+Object.assign(ACOES, {
+  citOutra: () => { const n = citacoes().length; E.citI = ((E.citI == null ? Math.floor(Date.now() / 864e5) : E.citI) + 1) % Math.max(1, n); render(); },
+  flashNovo: ({ d }) => abrirForm({ titulo: 'Novo flashcard', sub: esc(d), campos: [{ k: 'f', l: 'Pergunta', t: 'area', obr: 1 }, { k: 'v', l: 'Resposta', t: 'area', obr: 1 }], valores: {}, salvar: o => { flashSalva(d, flashDe(d).concat({ id: uid(), f: o.f, v: o.v, ok: 0 })); fecharVeu(); render(); toast('Cartão criado ✓'); } }),
+  flashEstudar: ({ d }) => { const fs = flashDe(d).slice().sort((a, b) => (a.ok || 0) - (b.ok || 0) || Math.random() - .5).slice(0, 20); if (!fs.length) return; E.flash = { d, fila: fs, i: 0, ac: 0, vira: false }; flashMostra(); },
+  flashVira: () => { if (!E.flash) return; E.flash.vira = !E.flash.vira; const c = document.querySelector('#veu .fl-carta'); if (c) c.classList.toggle('vira', E.flash.vira); const b = document.querySelector('#veu .fl-bts'); if (b) b.classList.toggle('esc', !E.flash.vira); },
+  flashResp: ({ v }) => { const F = E.flash; if (!F) return; const c = F.fila[F.i], lst = flashDe(F.d), x = lst.find(y => y.id === c.id); if (x) { x.ok = +v ? (x.ok || 0) + 1 : 0; flashSalva(F.d, lst); } if (+v) { F.ac++; vibrar(8); } F.i++; F.vira = false; flashMostra(); },
+});

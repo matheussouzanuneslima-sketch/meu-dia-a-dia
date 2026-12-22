@@ -6545,3 +6545,18 @@
   :is(html[data-bxf="faixa"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="faixa"] .bc).fg em.fig { font-size: 0 !important; background: none !important; } :is(html[data-bxf="faixa"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="faixa"] .bc).fg em.fig::before { content: attr(data-n); font-family: inherit; font-weight: 400; font-size: calc(var(--w) * .5); line-height: 1; }
   html[data-bxv="faixa"] .bc.costas { box-shadow: 0 6px 14px -6px rgba(0,0,0,.6) !important; } html[data-bxv="faixa"] .bc.costas i { display: none; }
   .bx-gk button { min-width: 0; } .bx-par { display: flex; gap: 4px; justify-content: center; margin-bottom: 4px; } .bx-par > * { flex: none; }
+
+  /* Estudos e leitura v305 */
+  .cit-card { position: relative; cursor: pointer; padding: 22px 20px 16px !important; background: linear-gradient(160deg, color-mix(in srgb, var(--acc, #e0703c) 9%, var(--card, #fff)), var(--card, #fff)) !important; }
+  .cit-q { position: absolute; left: 14px; top: -6px; font-family: Fraunces, Georgia, serif; font-size: 72px; line-height: 1; color: var(--acc, #e0703c); opacity: .25; }
+  .cit-card p { font-family: Fraunces, Georgia, serif; font-size: 17px; line-height: 1.45; margin: 0 0 10px; position: relative; } .cit-card small { font-weight: 700; opacity: .7; } .cit-card em { display: block; font-style: normal; font-size: 11px; opacity: .45; margin-top: 6px; }
+  .fl-res { display: flex; align-items: center; gap: 18px; } .fl-res div b { display: block; font-size: 22px; } .fl-res div small { opacity: .6; font-weight: 600; } .fl-res .btn { margin-left: auto; }
+  .fl-top { display: flex; justify-content: space-between; margin-bottom: 14px; } .fl-top span { opacity: .6; font-weight: 700; }
+  .fl-carta { position: relative; height: 300px; perspective: 1000px; cursor: pointer; }
+  .fl-carta > div { position: absolute; inset: 0; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; justify-content: center; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .5s cubic-bezier(.3,1.3,.5,1); box-shadow: 0 14px 30px -18px rgba(0,0,0,.4); }
+  .fl-f { background: var(--card, #fff); border: 1px solid color-mix(in srgb, var(--tx, #222) 8%, transparent); } .fl-v { background: linear-gradient(160deg, var(--acc, #e0703c), color-mix(in srgb, var(--acc, #e0703c) 60%, #f6c26b)); color: #fff; transform: rotateY(180deg); }
+  .fl-carta.vira .fl-f { transform: rotateY(-180deg); } .fl-carta.vira .fl-v { transform: rotateY(0); }
+  .fl-carta small { font-weight: 800; letter-spacing: .8px; text-transform: uppercase; font-size: 11px; opacity: .6; } .fl-carta p { font-size: 19px; font-weight: 700; margin: 10px 0; white-space: pre-wrap; } .fl-carta em { font-style: normal; font-size: 12px; opacity: .45; }
+  .fl-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; transition: opacity .25s; } .fl-bts.esc { opacity: 0; pointer-events: none; }
+  .fl-fim { text-align: center; padding: 20px 0; } .fl-fim b { font-size: 24px; display: block; } .fl-fim .btn { margin-top: 10px; }
+  .fl-top { padding-right: 44px; } .cit-card { margin-top: 14px !important; }
