@@ -6602,3 +6602,6 @@
   input, textarea, select, [contenteditable], [contenteditable] *, .nt-ed, .nt-ed *, .ch-txt, .msg-t, .bn-txt { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
   .fg-l { align-items: center; } .fg-l .t { min-width: 0; flex: 1; } .fg-l .t b, .fg-l .t small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fg-l .t small { display: flex; align-items: center; gap: 6px; } .fg-l .t small .pill { padding: 1px 6px !important; font-size: 10px !important; flex: none; } .fg-l > .pill { flex: none; white-space: nowrap; font-size: 11px !important; padding: 4px 9px !important; }
+  .fg-ok { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #16a34a; margin: 4px 2px 6px; } .fg-ok svg { width: 16px; height: 16px; } html[data-theme="dark"] .fg-ok { color: #4ade80; }
+  html[data-theme="dark"] .fg-l .fg-d { background: color-mix(in srgb, var(--acc, #e0703c) 22%, transparent) !important; color: color-mix(in srgb, var(--acc, #e0703c) 45%, #fff) !important; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .fg-l .fg-d { background: color-mix(in srgb, var(--acc, #e0703c) 22%, transparent) !important; color: color-mix(in srgb, var(--acc, #e0703c) 45%, #fff) !important; } }

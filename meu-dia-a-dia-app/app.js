@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '316', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '317', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1340,15 +1340,15 @@ function cardFolgas(ano) {
   const todasF = E.folgas.map(f => ({ f, s: statusFolga(f) })).sort((x, y) => String(dataDe(y.f)).localeCompare(String(dataDe(x.f))));
   const linha = ({ f, s }) => { const [b, t] = corCodigo(tipoCurto(f.tipo)), d = dataDe(f);
     return `<div class="row fg-l" data-a="editarFolga" data-id="${esc(f.id)}"><div class="fg-d">${d ? `<b>${+d.slice(8)}</b><small>${MESES[+d.slice(5, 7) - 1].slice(0, 3)}</small>` : '<b>—</b>'}</div>
-      <div class="t"><b>${esc(fgTexto(f.anotacoes || f.tipo))}</b><small><span class="pill" style="background:${b};color:${t}">${tipoCurto(f.tipo)}</span>${f.folga ? 'folga ' + fmtCurto(f.folga) : 'sem folga'}${f.trabalhada ? ' · trab. ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
+      <div class="t"><b>${esc(fgTexto(f.anotacoes || f.tipo))}</b><small><span class="pill" style="background:${b};color:${t}">${tipoCurto(f.tipo)}</span>${f.folga ? 'folga ' + (String(f.folga).slice(0, 4) !== hoje.slice(0, 4) ? fmt(f.folga) : fmtCurto(f.folga)) : 'sem folga'}${f.trabalhada ? ' · trab. ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
   const pend = todasF.filter(x => !x.f.folga), porAno = {};
   pend.forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (porAno[y] = porAno[y] || []).push(x); });
-  const doAno = todasF.filter(x => x.f.folga && x.f.folga > hoje);
+  const doAno = todasF.filter(x => x.f.folga && String(x.f.folga).startsWith(A));
   let corpo;
-  if (hist) { const g = {}; todasF.filter(x => !(x.f.folga && x.f.folga > hoje)).forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
+  if (hist) { const g = {}; todasF.forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
     corpo = Object.keys(g).sort().reverse().map(y => { const ab = (E.fgAb || {})[y]; return `<button class="sub-sec fg-ano ${ab ? 'ab' : ''}" data-a="fgAnoTog" data-v="${y}">${y}<span>${plural(g[y].length, 'folga', 'folgas')}${ic('chev')}</span></button>${ab ? g[y].map(linha).join('') : ''}`; }).join('') || '<div class="vazio">Nenhuma folga ainda.</div>'; }
-  else corpo = `${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
-    ${doAno.map(linha).join('') || (pend.length ? '' : '<div class="vazio">Nenhuma folga pendente.</div>')}`;
+  else corpo = `${pend.length ? '' : `<div class="fg-ok">${ic('check')}<span>Nenhuma folga pendente</span></div>`}${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
+    ${doAno.length ? `<div class="fg-pa">${A}</div>${doAno.map(linha).join('')}` : `<div class="vazio">Nenhuma folga em ${A}.</div>`}`;
   return `<div class="card" id="cal-folgas"><div class="sec">Folgas</div>
     <div class="chips mini"><button class="chip ${hist ? '' : 'on'}" data-a="folgasAno" data-v="ano">${A}</button><button class="chip ${hist ? 'on' : ''}" data-a="folgasAno" data-v="todas">Histórico</button></div>
     ${corpo}</div>`;
