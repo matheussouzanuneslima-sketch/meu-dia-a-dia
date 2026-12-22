@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '312', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '313', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1221,9 +1221,10 @@ function alertaFolga(f, s) {
 
 // Férias pela CLT: cada 12 meses trabalhados (período aquisitivo) dão os dias de férias, que precisam ser tirados nos 12 meses seguintes
 function somaAnos(k, n) { const [a, m, d] = k.split('-').map(Number), y = a + n; return iso(y, m, m === 2 && d === 29 && diasNoMes(y, 2) < 29 ? 28 : d); }
+const tipoFerias = () => cfg('TipoFerias', '') || (cfg('Admissao', '') ? 'Trabalho' : 'Livre');
 function feriasInfo() {
   const adm = String(cfg('Admissao', '')).slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(adm)) return null;
+  if (tipoFerias() !== 'Trabalho' || !/^\d{4}-\d{2}-\d{2}$/.test(adm)) return null;
   const hoje = hojeIso(), direito = num(cfg('DiasFerias', 30)) || 30, ps = [];
   for (let k = 0; somaAnos(adm, k) <= hoje && k < 60; k++) {
     const fimAq = somaDias(somaAnos(adm, k + 1), -1);
@@ -1600,8 +1601,8 @@ function cardFerias() {
     const [pt, pc] = p.st === 'aquisicao' ? ['Ainda ganhando', 'pn'] : p.st === 'tiradas' ? ['Em dia ✓', 'pg'] : p.st === 'vencidas' ? ['Atrasada', 'pr'] : n <= 90 ? ['Perto do prazo', 'po'] : ['Para tirar', 'pb'];
     const linha2 = p.st === 'aquisicao' ? `Ganha em ${d(ganhou)}${p.usados ? ` · ${p.usados} adiantados` : ''}` : p.st === 'tiradas' ? `Tirou ${p.usados} de ${p.direito}`
       : p.st === 'vencidas' ? `Prazo era ${d(p.limite)} · tirou ${p.usados} de ${p.direito}` : `Tirar até ${d(p.limite)} · tirou ${p.usados} de ${p.direito}`;
-    return `<div class="ferias-p"><div class="lin"><span><b>${i + 1}<span class="ord">º</span> período</b> <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)}</small></span><span class="pill ${pc}">${pt}</span></div>
-      <small class="nota">${linha2}</small>
+    return `<div class="ferias-p"><div class="lin"><b>${i + 1}<span class="ord">º</span> período</b><span class="pill ${pc}">${pt}</span></div>
+      <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)} · ${linha2}</small>
       ${bar(p.usados / p.direito * 100, p.st === 'vencidas' ? '#dc2626' : p.st === 'aquisicao' ? '#f59e0b' : '#0d9488')}</div>`;
   };
   const disp = fi ? fi.ps.filter(p => p.st === 'disponivel') : [], prox = disp[0], ganhando = fi && fi.ps.find(p => p.st === 'aquisicao');
@@ -1613,14 +1614,14 @@ function cardFerias() {
   const volta = f => { let v = somaDias(fimDe(f), 1); while (!diaUtilFerias(v)) v = somaDias(v, 1); return v; };
   let hero = '';
   if (agora) { const tot = num(agora.Dias) || difDias(String(agora.Inicio).slice(0, 10), fimDe(agora)) + 1, dia = difDias(String(agora.Inicio).slice(0, 10), hoje) + 1, v = volta(agora);
-    hero = `<div class="fer-hero on"><small>Em férias agora</small><b>Dia ${dia} de ${tot}</b><div class="fer-bar"><i style="width:${Math.min(100, dia / tot * 100)}%"></i></div><span>Volta ${semCurta(v).toLowerCase()}, ${fmtCurto(v)} · faltam ${plural(Math.max(0, difDias(hoje, fimDe(agora))), 'dia', 'dias')}</span></div>`; }
-  else if (proxF) { const n = difDias(hoje, String(proxF.Inicio).slice(0, 10)); hero = `<div class="fer-hero"><small>Próximas férias</small><b>${fmtCurto(proxF.Inicio)} a ${fmtCurto(fimDe(proxF))}</b><span>${n === 1 ? 'amanhã' : 'em ' + plural(n, 'dia', 'dias')} · ${plural(num(proxF.Dias), 'dia', 'dias')}</span></div>`; }
+    hero = `<div class="fer-hero on"><small>${agora.Nome ? esc(agora.Nome) : 'Em férias agora'}</small><b>Dia ${dia} de ${tot}</b><div class="fer-bar"><i style="width:${Math.min(100, dia / tot * 100)}%"></i></div><span>Volta ${semCurta(v).toLowerCase()}, ${fmtCurto(v)} · faltam ${plural(Math.max(0, difDias(hoje, fimDe(agora))), 'dia', 'dias')}</span></div>`; }
+  else if (proxF) { const n = difDias(hoje, String(proxF.Inicio).slice(0, 10)); hero = `<div class="fer-hero"><small>${proxF.Nome ? esc(proxF.Nome) : 'Próximas férias'}</small><b>${fmtCurto(proxF.Inicio)} a ${fmtCurto(fimDe(proxF))}</b><span>${n === 1 ? 'amanhã' : 'em ' + plural(n, 'dia', 'dias')} · ${plural(num(proxF.Dias), 'dia', 'dias')}</span></div>`; }
   const saldo = !fi ? ''
     : venc.length ? `<div class="fer-s r">${ic('bell')}<span><b>${plural(venc.reduce((a, p) => a + p.saldo, 0), 'dia atrasado', 'dias atrasados')}</b> · prazo era ${fmt(venc[0].limite)}</span></div>`
     : disp.length ? `<div class="fer-s ${difDias(hoje, disp[0].limite) <= 90 ? 'o' : ''}">${ic('sun')}<span><b>${plural(disp.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')}</b> para tirar até ${fmt(disp[0].limite)}</span></div>`
     : `<div class="fer-s g">${ic('check')}<span>Em dia${ganhando ? ` · novas férias em ${fmt(somaDias(ganhando.fimAq, 1))}` : ''}</span></div>`;
   const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && !(!agora && f === proxF) && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
-  const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}</b><small>${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
+  const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${f.Nome ? esc(f.Nome) : `${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}`}</b><small>${f.Nome ? `${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))} · ` : ''}${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
   const anosImp = fi ? fi.ps.map((p, i) => [p, i]).filter(([p]) => p.st === 'vencidas' || (p.st === 'aquisicao' && p.usados) || (p.st === 'disponivel' && p.saldo > 0)) : [];
   const hist = E.ferAba === 'hist', passadas = todas.filter(f => fimDe(f) < hoje).reverse();
   return `<div class="card" id="cal-ferias"><div class="sec">Férias</div>
@@ -1645,6 +1646,7 @@ function abrirFerias(id, pre) {
     <div class="fer-calc" id="ferCalc"></div>
     <label class="cp-l">Status</label><div class="cp-ops" id="ferSt"></div>
     <p class="dica-t nota" style="margin-top:6px">“Agendada” marca os dias como ${esc(codigoFerias())} no calendário sozinho. Pretensão e pendente aparecem tracejadas.</p>
+    <label class="cp-l" for="ferNome">Nome</label><input class="cp-in" id="ferNome" value="${esc(E.fer.Nome || '')}" placeholder="Opcional · ex.: Recesso de julho" maxlength="40" autocomplete="off">
     <label class="cp-l" for="ferObs">Observação</label><textarea class="cp-in" id="ferObs" placeholder="Opcional">${esc(E.fer.Obs || '')}</textarea>
     <button class="cp-salvar" data-a="ferSalvar">Salvar férias</button>
     ${f ? '<button class="cp-excluir" data-a="ferExcluir">Excluir</button>' : ''}</div></div>`, 'ag-larga');
@@ -1682,7 +1684,7 @@ function pintarFerias() {
   if (!diaUtilFerias(ini)) avisos.push('O primeiro dia cai em fim de semana ou feriado.');
   else if (!diaUtilFerias(somaDias(ini, 1)) || !diaUtilFerias(somaDias(ini, 2))) avisos.push('Pela CLT, as férias não podem começar nos 2 dias antes de feriado ou do descanso semanal.');
   if (antecipada(E.fer)) avisos.push('Antecipadas: você ainda não adquiriu todos esses dias.');
-  $('ferCalc').innerHTML = `<div class="fc-l"><span>Volta ao trabalho</span><b>${semCurta(v)}, ${fmt(v)}</b></div>
+  $('ferCalc').innerHTML = `<div class="fc-l"><span>${tipoFerias() === 'Escola' ? 'Volta às aulas' : tipoFerias() === 'Trabalho' ? 'Volta ao trabalho' : 'Volta'}</span><b>${semCurta(v)}, ${fmt(v)}</b></div>
     <div class="fc-l"><span>Dias no calendário</span><b>${difDias(ini, fim) + 1} (de ${fmtCurto(ini)} a ${fmtCurto(fim)})</b></div>
     ${avisos.map(a => `<p class="fc-a">${ic('bell')}${a}</p>`).join('')}`;
 }
@@ -1695,7 +1697,7 @@ async function marcarFerias(f, marcar) {
   await marcarDiasLocal(mud);
 }
 async function salvarFerias() {
-  const o = Object.assign({}, E.fer, { Inicio: $('ferIni').value, Dias: Math.round(num($('ferDias').value)), Obs: $('ferObs').value.trim() });
+  const o = Object.assign({}, E.fer, { Inicio: $('ferIni').value, Dias: Math.round(num($('ferDias').value)), Obs: $('ferObs').value.trim(), Nome: (($('ferNome') || {}).value || '').trim() });
   if (!o.Inicio) { toast('Escolha o primeiro dia.', true); return $('ferIni').focus(); }
   if (!o.Dias || o.Dias > 60) { toast('Quantos dias? (1 a 60)', true); return $('ferDias').focus(); }
   o.Volta = voltaDe(o.Inicio, o.Dias);
@@ -4900,12 +4902,13 @@ function abrirConfig(grupo) {
     sub: '<b>Preparar os meses sozinho:</b> ao abrir o app, o mês atual e o próximo são preenchidos uma vez, só nos dias vazios. O que você já lançou nunca é alterado.',
     campos: [{ k: 'PrepararAuto', l: 'Preparar os meses automaticamente', t: 'bool' },
       { k: 'PrepararDom', l: 'Domingos como DOM', t: 'bool' }, { k: 'PrepararSab', l: 'Sábados como SÁB', t: 'bool' }, { k: 'PrepararFer', l: 'Feriados como FERI (com o nome na observação)', t: 'bool' },
-      { k: 'Admissao', l: 'Início no trabalho (opcional · conta os períodos de férias)', t: 'date' }, { k: 'DiasFerias', l: 'Dias de férias por período', t: 'num', ph: '30' },
+      { k: 'TipoFerias', l: 'Tipo de férias', t: 'sel', op: ['Trabalho', 'Escola', 'Livre'], ajuda: 'Trabalho conta os períodos, o saldo e o prazo. Escola e Livre só guardam as datas.' },
+      { k: 'Admissao', l: 'Início no trabalho (só no tipo Trabalho)', t: 'date' }, { k: 'DiasFerias', l: 'Dias de férias por período', t: 'num', ph: '30' },
       { k: 'FeriasCorridas', l: 'Nas férias, fim de semana e feriado também contam (dias corridos)', t: 'bool', ajuda: 'Desligado: as férias contam só dias úteis, e sábado, domingo e feriado (inclusive os FERI da agenda) ficam de fora.' },
       { k: 'PrazoFolga', l: 'Prazo da folga compensatória (dias)', t: 'num' },
       { k: 'FeriadosExtras', l: 'Feriados locais (um por linha: dd/mm Nome)', t: 'area', ph: '22/05 Santa Rita', ajuda: 'Os nacionais já estão incluídos (Páscoa e Corpus Christi calculados).' },
       { k: 'ModeloEmailFolga', l: 'Modelo do e-mail de folga compensatória', t: 'area', ajuda: 'Use {folga}, {trabalhada} e {tipoDia} (domingo/feriado/sábado).' }],
-    valores: Object.assign({ FeriasCorridas: feriasCorridas(), PrepararAuto: liga('PrepararAuto'), PrazoFolga: E.prazoFolga, Admissao: cfg('Admissao', ''), DiasFerias: cfg('DiasFerias', 30), FeriadosExtras: cfg('FeriadosExtras', ''), ModeloEmailFolga: cfg('ModeloEmailFolga', MODELO_EMAIL) },
+    valores: Object.assign({ FeriasCorridas: feriasCorridas(), PrepararAuto: liga('PrepararAuto'), PrazoFolga: E.prazoFolga, TipoFerias: tipoFerias(), Admissao: cfg('Admissao', ''), DiasFerias: cfg('DiasFerias', 30), FeriadosExtras: cfg('FeriadosExtras', ''), ModeloEmailFolga: cfg('ModeloEmailFolga', MODELO_EMAIL) },
       (o => ({ PrepararDom: o.dom, PrepararSab: o.sab, PrepararFer: o.fer }))(opcoesPreparar())),
     extras: [{ txt: 'Status de presença (' + E.codigos.length + ')', fn: abrirCodigos }, { txt: 'Preencher ' + nomeMes(E.mesPres || hojeIso().slice(0, 7)) + ' agora', fn: abrirPrepararMes }],
     salvar: o => {
