@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '330', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '331', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11418,21 +11418,46 @@ async function abrirPainelDono() {
   const telas = {}; us.forEach(u => Object.entries(u.telas || {}).forEach(([k, v]) => { const n = NOMES_TELA[k] || k; telas[n] = (telas[n] || 0) + num(v); }));
   const totTelas = Math.max(...Object.values(telas), 1), erros = us.flatMap(u => (u.erros || []).map(e => Object.assign({ quem: u.nome }, e))).sort((a, b) => b.em - a.em).slice(0, 12);
   const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
-  const inst = us.filter(u => u.instalado).length;
-  abrirVeu(`<h2>Painel do dono</h2><p class="nota">Só números de uso. Nenhum conteúdo das pessoas aparece aqui.</p>
-    <div class="dn-k"><div><b>${us.length}</b><small>pessoas</small></div><div><b>${ativos(1)}</b><small>hoje</small></div><div><b>${ativos(7)}</b><small>7 dias</small></div><div><b>${ativos(30)}</b><small>30 dias</small></div></div>
-    <div class="dn-g"><div class="card"><div class="sec">Telas mais abertas</div>${barrasDono(telas, totTelas)}</div>
-      <div class="card"><div class="sec">Aparelhos</div>${barrasDono(soma('so'), us.length)}<div class="sec" style="margin-top:12px">Navegador</div>${barrasDono(soma('nav'), us.length)}
-        <p class="nota" style="margin-top:8px">${inst} de ${us.length} usam o app instalado na tela de início.</p></div>
-      <div class="card dn-exc"><div class="sec">Contas excluídas</div><div class="dn-exc-n"><b>${excl.length}</b><span>${excl.length === 1 ? 'conta excluída' : 'contas excluídas'}</span></div>
-        <p class="nota">${excl.length ? `${excl.filter(u => agora - num(u.excluida) < 30 * dia).length} nos últimos 30 dias · a última ${quando(excl[0].excluida)}` : 'Ninguém excluiu a conta até agora 🎉'}</p></div>
-      <div class="card"><div class="sec">Versão do app</div>${barrasDono(Object.fromEntries(Object.entries(soma('versao')).map(([k, v]) => ['v' + k + (k === APP_VERSAO ? ' (atual)' : ''), v])), us.length)}</div>
-      <div class="card"><div class="sec">Erros recentes</div>${erros.length ? erros.map(e => `<div class="dn-err"><b>${esc(e.m)}</b><small>${esc(e.quem || '')} · ${quando(e.em)}${e.t ? ' · tela ' + esc(e.t) : ''}${e.a ? ' · ' + esc(e.a) : ''} · v${esc(e.v)}${e.l ? ' · linha ' + e.l : ''}${e.f ? ' · ' + esc(e.f) : ''}</small></div>`).join('') : '<p class="nota">Nenhum erro registrado 🎉</p>'}</div></div>
-    <div class="card"><div class="sec">Pessoas</div><div class="dn-tab"><div class="h"><span>Nome</span><span>Aparelho</span><span>Versão</span><span>Itens</span><span>Último uso</span></div>
-      ${us.sort((a, b) => num(b.ultimo) - num(a.ultimo)).map(u => `<div><span>${esc(u.nome || '—')}</span><span>${esc(u.so || '')}${u.instalado ? ' 📲' : ''}</span><span>v${esc(u.versao || '?')}</span><span>${num(u.itens)}</span><span>${quando(u.ultimo)}</span></div>`).join('')}</div>
-      <p class="nota" style="margin-top:8px">“Itens” é só a quantidade de coisas salvas, para ter noção de uso e espaço.</p></div>
-    <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button><button class="btn pri" data-a="painelDono">${ic('refresh')} Atualizar</button></div>`, 'largo dn-painel');
+  E.dnUs = us; E.dnExcl = excl; E.dnAba = E.dnAba || 'geral'; pintarPainelDono();
 }
+function pintarPainelDono() { const us = E.dnUs || [], excl = E.dnExcl || [], agora = Date.now(), dia = 864e5, hoje = hojeIso(), a = E.dnAba || 'geral';
+  const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
+  const diasDe = u => Object.keys(u.dias || {}).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort(), ini = u => diasDe(u)[0] || String(u.dia || '').slice(0, 10) || hoje;
+  const ativosEm = d => us.filter(u => (u.dias || {})[d] || (d === hoje && agora - num(u.ultimo) < dia)).length, ativos = n => us.filter(u => agora - num(u.ultimo) < n * dia).length;
+  const serie = [...Array(30)].map((_, k) => { const d = somaDias(hoje, k - 29); return [d, ativosEm(d)]; }), mx = Math.max(1, ...serie.map(x => x[1]));
+  const W = 300, H = 92, px = k => (k / 29) * W, py = v => H - 6 - (v / mx) * (H - 16), linha = serie.map(([, v], k) => `${k ? 'L' : 'M'}${px(k).toFixed(1)} ${py(v).toFixed(1)}`).join(' ');
+  const graf = `<div class="dn-ch"><div class="dn-chl" id="dnTip"><b>${serie[29][1]}</b> hoje</div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="dnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+    ${[.25, .5, .75].map(f => `<line x1="0" x2="${W}" y1="${(H - 6 - f * (H - 16)).toFixed(1)}" y2="${(H - 6 - f * (H - 16)).toFixed(1)}" class="dn-gl"/>`).join('')}<path d="${linha} L${W} ${H} L0 ${H}Z" fill="url(#dnG)"/><path d="${linha}" class="dn-ln"/>
+    <circle cx="${px(29)}" cy="${py(serie[29][1])}" r="3.5" class="dn-pt"/>${serie.map(([d, v], k) => `<rect x="${(px(k) - 5).toFixed(1)}" y="0" width="10" height="${H}" class="dn-hit" data-a="dnTip" data-v="${fmtCurto(d)} · ${plural(v, 'pessoa', 'pessoas')}"/>`).join('')}</svg><div class="dn-eixo"><span>${fmtCurto(serie[0][0])}</span><span>${fmtCurto(serie[15][0])}</span><span>hoje</span></div></div>`;
+  const sem = [...Array(8)].map((_, k) => { const f = somaDias(hoje, -7 * (7 - k)), t = somaDias(f, 6); return [f, us.filter(u => ini(u) >= f && ini(u) <= t).length]; }), smx = Math.max(1, ...sem.map(x => x[1]));
+  const novos = `<div class="dn-bars">${sem.map(([f, v], k) => `<div data-a="dnTip2" data-v="Semana de ${fmtCurto(f)} · ${plural(v, 'nova', 'novas')}"><i style="height:${Math.max(3, v / smx * 100)}%" class="${k === 7 ? 'at' : ''}"></i><small>${v || ''}</small></div>`).join('')}</div>`;
+  const velhos = us.filter(u => ini(u) <= somaDias(hoje, -8)), volt = velhos.filter(u => agora - num(u.ultimo) < 7 * dia).length, ret = velhos.length ? Math.round(volt / velhos.length * 100) : 0;
+  const conta = k => { const o = {}; us.forEach(u => { const v = u[k] || 'Outro'; o[v] = (o[v] || 0) + 1; }); return Object.entries(o).sort((x, y) => y[1] - x[1]); };
+  const CORES = ['#2563eb', '#f59e0b', '#10b981', '#e11d48', '#8b5cf6', '#64748b'], rosca = (l, tit) => { const tot = l.reduce((s, x) => s + x[1], 0) || 1; let ac = 0;
+    return `<div class="dn-ro"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" class="dn-ro0"/>${l.slice(0, 6).map(([, v], k) => { const pc = v / tot * 100, c = `<circle cx="21" cy="21" r="15.9" stroke="${CORES[k]}" stroke-dasharray="${Math.max(0, pc - 1.2).toFixed(2)} ${(100 - pc + 1.2).toFixed(2)}" stroke-dashoffset="${(25 - ac).toFixed(2)}"/>`; ac += pc; return c; }).join('')}<text x="21" y="23.5">${tot}</text></svg>
+      <div><b>${tit}</b>${l.slice(0, 6).map(([n, v], k) => `<span><i style="background:${CORES[k]}"></i>${esc(n)}<em>${Math.round(v / tot * 100)}%</em></span>`).join('')}</div></div>`; };
+  const telas = {}; us.forEach(u => Object.entries(u.telas || {}).forEach(([k, v]) => { const n = NOMES_TELA[k] || k; telas[n] = (telas[n] || 0) + num(v); })); const tl = Object.entries(telas).sort((x, y) => y[1] - x[1]), ttot = tl.reduce((s, x) => s + x[1], 0) || 1;
+  const quem = {}; us.forEach(u => Object.keys(u.telas || {}).forEach(k => { const n = NOMES_TELA[k] || k; quem[n] = (quem[n] || 0) + 1; }));
+  const errG = {}; us.forEach(u => (u.erros || []).forEach(e => { const g = errG[e.m] = errG[e.m] || { m: e.m, n: 0, quem: new Set(), em: 0, v: new Set(), t: new Set(), f: e.f, l: e.l }; g.n++; g.quem.add(u.nome); g.em = Math.max(g.em, num(e.em)); g.v.add(e.v); if (e.t) g.t.add(e.t); }));
+  const errs = Object.values(errG).sort((x, y) => y.em - x.em), vAt = us.filter(u => String(u.versao) === APP_VERSAO).length;
+  const kpi = (v, n, sub) => `<div><b>${v}</b><small>${n}</small>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  let corpo = '';
+  if (a === 'geral') corpo = `<div class="dn-kp">${kpi(us.length, 'pessoas', `+${sem[7][1]} na semana`)}${kpi(ativos(1), 'hoje', us.length ? Math.round(ativos(1) / us.length * 100) + '%' : '')}${kpi(ativos(7), '7 dias')}${kpi(ret + '%', 'voltaram', `${volt} de ${velhos.length}`)}</div>
+    <div class="dn-cd"><div class="dn-t">Pessoas usando por dia</div>${graf}</div>
+    <div class="dn-cd"><div class="dn-t">Novas por semana <small id="dnTip2">últimas 8 semanas</small></div>${novos}</div>
+    <div class="dn-cd dn-2">${rosca(conta('so'), 'Aparelho')}${rosca(conta('tema'), 'Tema')}</div>
+    <div class="dn-cd"><div class="dn-t">Versão <small>${vAt} de ${us.length} na atual (v${APP_VERSAO})</small></div><div class="dn-prog"><i style="width:${us.length ? vAt / us.length * 100 : 0}%"></i></div>
+      <div class="dn-mini">${kpi(us.filter(u => u.instalado).length, 'instalaram')}${kpi(excl.length, 'excluíram a conta')}${kpi(errs.length, 'erros diferentes')}</div></div>`;
+  if (a === 'telas') corpo = `<div class="dn-cd"><div class="dn-t">Telas mais abertas <small>${ttot.toLocaleString('pt-BR')} aberturas</small></div>${tl.map(([n, v], k) => `<div class="dn-tl"><span>${esc(n)}</span><div><i style="width:${v / tl[0][1] * 100}%" class="${k < 3 ? 'top' : ''}"></i></div><em>${Math.round(v / ttot * 100)}%</em><small>${plural(quem[n] || 0, 'pessoa', 'pessoas')}</small></div>`).join('') || '<p class="vazio">Sem dados ainda.</p>'}</div>`;
+  if (a === 'pessoas') { const q = String(E.dnQ || '').toLowerCase(), l = us.filter(u => !q || String(u.nome).toLowerCase().includes(q)).sort((x, y) => num(y.ultimo) - num(x.ultimo));
+    corpo = `<div class="dn-busca">${ic('search')}<input id="dnQ" placeholder="Buscar pessoa" value="${esc(E.dnQ || '')}" autocomplete="off"></div><div class="dn-pl">${l.map(u => { const d30 = diasDe(u).filter(d => d >= somaDias(hoje, -29)).length, on = agora - num(u.ultimo) < 15 * 60e3, hj = agora - num(u.ultimo) < dia;
+      return `<div class="dn-p"><span class="dn-av" style="--h:${[...String(u.uid)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 3600, 7) % 360}">${esc(String(u.nome || '?').trim().charAt(0).toUpperCase())}<i class="${on ? 'on' : hj ? 'hj' : ''}"></i></span><div class="dn-pi"><b>${esc(u.nome || '—')}</b><small>${esc(u.so || '')}${u.instalado ? ' · instalado' : ''} · v${esc(u.versao || '?')} · ${num(u.itens)} itens</small><div class="dn-dots">${[...Array(14)].map((_, k) => `<i class="${(u.dias || {})[somaDias(hoje, k - 13)] ? 'on' : ''}"></i>`).join('')}</div></div><div class="dn-pr"><b>${quando(u.ultimo)}</b><small>${d30} dias/30</small></div></div>`; }).join('') || '<p class="vazio">Ninguém com esse nome.</p>'}</div>`; }
+  if (a === 'erros') corpo = errs.length ? `<div class="dn-el">${errs.map(e => `<details class="dn-e"><summary><span class="dn-en">${e.n}</span><b>${esc(e.m)}</b><small>${quando(e.em)}</small></summary><div class="dn-ed"><span>Pessoas: ${esc([...e.quem].join(', '))}</span><span>Versões: ${[...e.v].map(v => 'v' + esc(v)).join(', ')}</span>${e.t.size ? `<span>Telas: ${esc([...e.t].join(', '))}</span>` : ''}${e.l || e.f ? `<span>Onde: ${e.l ? 'linha ' + e.l : ''}${e.f ? ' · ' + esc(e.f) : ''}</span>` : ''}</div></details>`).join('')}</div>` : `<div class="dn-ok">${ic('check')}<b>Nenhum erro</b></div>`;
+  abrirVeu(`<h2>Painel</h2>
+    <div class="dn-abas">${[['geral', 'Visão geral'], ['telas', 'Telas'], ['pessoas', 'Pessoas'], ['erros', 'Erros' + (errs.length ? ` <em>${errs.length}</em>` : '')]].map(([k, t]) => `<button class="${a === k ? 'on' : ''}" data-a="dnAba" data-v="${k}">${t}</button>`).join('')}<button class="dn-at" data-a="painelDono" aria-label="Atualizar">${ic('refresh')}</button></div>${corpo}`, 'largo dn-painel dn2');
+}
+Object.assign(ACOES, { dnAba: ({ v }) => { E.dnAba = v; pintarPainelDono(); }, dnTip: ({ v }) => { const t = $('dnTip'); if (t) t.textContent = v; vibrar(4); }, dnTip2: ({ v }) => { const t = $('dnTip2'); if (t) t.textContent = v; vibrar(4); } });
+document.addEventListener('input', e => { if (e.target.id !== 'dnQ') return; E.dnQ = e.target.value; const pos = e.target.selectionStart; pintarPainelDono(); const n = $('dnQ'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 
 // ---------- Excluir a conta (exigência da Play Store: dentro do app e por uma página na internet) ----------
 function abrirExcluirConta() {
