@@ -6591,3 +6591,5 @@
   .fg-pt { display: flex; align-items: center; gap: 8px; color: #b45309; font-size: 14px; margin-bottom: 4px; } .fg-pt svg { width: 16px; height: 16px; } html[data-theme="dark"] .fg-pt { color: #fbbf24; }
   .fg-pa { font-size: 11px; font-weight: 800; letter-spacing: .6px; opacity: .6; margin: 8px 0 2px; }
   .fg-ano { display: flex; justify-content: space-between; align-items: baseline; } .fg-ano span { font-size: 11px; opacity: .55; font-weight: 700; }
+  .fg-pend { background: none !important; border: 0 !important; padding: 0 !important; margin: 4px 0 6px !important; } .fg-pt { font-size: 13px; margin: 4px 2px 2px; } .fg-pa { margin: 6px 2px 0; }
+  .ord { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: .85em; margin-left: 1px; }

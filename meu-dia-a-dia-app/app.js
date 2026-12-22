@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '310', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '311', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1600,7 +1600,7 @@ function cardFerias() {
     const [pt, pc] = p.st === 'aquisicao' ? ['Ainda ganhando', 'pn'] : p.st === 'tiradas' ? ['Em dia ✓', 'pg'] : p.st === 'vencidas' ? ['Atrasada', 'pr'] : n <= 90 ? ['Perto do prazo', 'po'] : ['Para tirar', 'pb'];
     const linha2 = p.st === 'aquisicao' ? `Ganha em ${d(ganhou)}${p.usados ? ` · ${p.usados} adiantados` : ''}` : p.st === 'tiradas' ? `Tirou ${p.usados} de ${p.direito}`
       : p.st === 'vencidas' ? `Prazo era ${d(p.limite)} · tirou ${p.usados} de ${p.direito}` : `Tirar até ${d(p.limite)} · tirou ${p.usados} de ${p.direito}`;
-    return `<div class="ferias-p"><div class="lin"><span><b>${i + 1}º ano</b> <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)}</small></span><span class="pill ${pc}">${pt}</span></div>
+    return `<div class="ferias-p"><div class="lin"><span><b>${i + 1}<span class="ord">º</span> ano</b> <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)}</small></span><span class="pill ${pc}">${pt}</span></div>
       <small class="nota">${linha2}</small>
       ${bar(p.usados / p.direito * 100, p.st === 'vencidas' ? '#dc2626' : p.st === 'aquisicao' ? '#f59e0b' : '#0d9488')}</div>`;
   };
