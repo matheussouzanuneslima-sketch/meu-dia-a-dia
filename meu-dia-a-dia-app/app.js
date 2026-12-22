@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '314', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '315', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1342,12 +1342,12 @@ function cardFolgas(ano) {
       <div class="t"><b><span class="pill" style="background:${b};color:${t};padding:1px 7px;margin-right:6px">${tipoCurto(f.tipo)}</span>${esc(f.anotacoes || maiuscula(f.tipo.toLowerCase()))}</b><small>${f.folga ? 'folga ' + fmt(f.folga) : 'sem data de folga'}${f.trabalhada ? ' · trabalhado ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
   const pend = todasF.filter(x => !x.f.folga), porAno = {};
   pend.forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (porAno[y] = porAno[y] || []).push(x); });
-  const doAno = todasF.filter(x => x.f.folga && String(x.f.folga).startsWith(A));
+  const doAno = todasF.filter(x => x.f.folga && x.f.folga > hoje);
   let corpo;
   if (hist) { const g = {}; todasF.filter(x => !(x.f.folga && x.f.folga > hoje)).forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
     corpo = Object.keys(g).sort().reverse().map(y => { const ab = (E.fgAb || {})[y]; return `<button class="sub-sec fg-ano ${ab ? 'ab' : ''}" data-a="fgAnoTog" data-v="${y}">${y}<span>${plural(g[y].length, 'folga', 'folgas')}${ic('chev')}</span></button>${ab ? g[y].map(linha).join('') : ''}`; }).join('') || '<div class="vazio">Nenhuma folga ainda.</div>'; }
   else corpo = `${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
-    ${doAno.map(linha).join('') || (pend.length ? '' : `<div class="vazio">Nenhuma folga em ${A}.</div>`)}`;
+    ${doAno.map(linha).join('') || (pend.length ? '' : '<div class="vazio">Nenhuma folga pendente.</div>')}`;
   return `<div class="card" id="cal-folgas"><div class="sec">Folgas</div>
     <div class="chips mini"><button class="chip ${hist ? '' : 'on'}" data-a="folgasAno" data-v="ano">${A}</button><button class="chip ${hist ? 'on' : ''}" data-a="folgasAno" data-v="todas">Histórico</button></div>
     ${corpo}</div>`;
@@ -1620,7 +1620,7 @@ function cardFerias() {
     : venc.length ? `<div class="fer-s r">${ic('bell')}<span><b>${plural(venc.reduce((a, p) => a + p.saldo, 0), 'dia atrasado', 'dias atrasados')}</b> · prazo era ${fmt(venc[0].limite)}</span></div>`
     : disp.length ? `<div class="fer-s ${difDias(hoje, disp[0].limite) <= 90 ? 'o' : ''}">${ic('sun')}<span><b>${plural(disp.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')}</b> para tirar até ${fmt(disp[0].limite)}</span></div>`
     : `<div class="fer-s g">${ic('check')}<span>Em dia${ganhando ? ` · novas férias em ${fmt(somaDias(ganhando.fimAq, 1))}` : ''}</span></div>`;
-  const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && !(!agora && f === proxF) && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
+  const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && !(!agora && f === proxF) && fimDe(f) >= hoje && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
   const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${f.Nome ? esc(f.Nome) : `${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}`}</b><small>${f.Nome ? `${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))} · ` : ''}${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
   const anosImp = fi ? fi.ps.map((p, i) => [p, i]).filter(([p]) => p.st === 'vencidas' || (p.st === 'aquisicao' && p.usados) || (p.st === 'disponivel' && p.saldo > 0)) : [];
   const hist = E.ferAba === 'hist', passadas = todas.filter(f => fimDe(f) < hoje).reverse();
