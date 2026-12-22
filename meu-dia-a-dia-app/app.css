@@ -6584,3 +6584,10 @@
   body.t-presenca #cal-ferias::before, html[data-theme="dark"] body.t-presenca #cal-ferias::before { display: none !important; }
   #cal-ferias .chips.mini .chip { font-weight: 800 !important; }
   body.t-presenca #cal-ferias .sec .lk { background: rgba(255,255,255,.22) !important; color: #fff !important; }
+  /* Folgas organizadas */
+  .fg-l .fg-d { width: 44px; height: 48px; flex: none; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: color-mix(in srgb, var(--acc, #e0703c) 10%, transparent); color: var(--acct, var(--acc)); margin-right: 10px; }
+  .fg-l .fg-d b { font-size: 17px; line-height: 1; } .fg-l .fg-d small { font-size: 10px; font-weight: 800; text-transform: uppercase; opacity: .8; }
+  .fg-pend { border-radius: 18px; padding: 10px 12px 4px; margin: 2px 0 10px; background: color-mix(in srgb, #f59e0b 12%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 30%, transparent); }
+  .fg-pt { display: flex; align-items: center; gap: 8px; color: #b45309; font-size: 14px; margin-bottom: 4px; } .fg-pt svg { width: 16px; height: 16px; } html[data-theme="dark"] .fg-pt { color: #fbbf24; }
+  .fg-pa { font-size: 11px; font-weight: 800; letter-spacing: .6px; opacity: .6; margin: 8px 0 2px; }
+  .fg-ano { display: flex; justify-content: space-between; align-items: baseline; } .fg-ano span { font-size: 11px; opacity: .55; font-weight: 700; }

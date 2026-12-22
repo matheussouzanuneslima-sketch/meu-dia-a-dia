@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '309', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '310', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1332,27 +1332,24 @@ function detalheDia(k) {
 
 /** Folgas do ano da agenda (e as pendentes que passaram para ele); o botão mostra todas. */
 function cardFolgas(ano) {
-  const todas = E.verTodasFolgas === 'todas', A = String(ano);
-  const doAno = f => {
-    if (f.folga) return f.folga.startsWith(A);
-    const s = statusFolga(f), fim = s.prazo || '';
-    return (f.trabalhada || '').startsWith(A) || (!!f.trabalhada && f.trabalhada.slice(0, 4) < A && fim.slice(0, 4) >= A); // pendente que vence no ano seguinte
-  };
-  const folgas = E.folgas.filter(f => todas || doAno(f)).map(f => ({ f, s: statusFolga(f) }))
-    .sort((x, y) => x.s.ord - y.s.ord || (x.s.n ?? 0) - (y.s.n ?? 0) || (y.f.folga || '').localeCompare(x.f.folga || ''));
-  const alertasF = folgas.filter(x => x.s.alerta), lista = folgas.filter(x => !x.s.alerta);
+  const A = String(ano), hist = E.verTodasFolgas === 'todas', hoje = hojeIso();
   const tipoCurto = t => /BANCO/i.test(t) ? 'FBH' : /DAY/i.test(t) ? 'DAYOFF' : 'FC';
-  const cont = {};
-  Object.keys(E.dias).filter(k => k.startsWith(A + '-') && (E.porCodigo[E.dias[k].codigo] || {}).categoria === 'Folga').forEach(k => cont[E.dias[k].codigo] = (cont[E.dias[k].codigo] || 0) + 1);
-  const ks = Object.keys(cont).sort((a, b) => cont[b] - cont[a]);
-  return `<div class="card" id="cal-folgas"><div class="sec">Folgas ${todas ? '· todos os anos' : A} <button class="lk" data-a="novaFolga">+ Nova</button></div>
-    <div class="chips mini"><button class="chip ${todas ? '' : 'on'}" data-a="folgasAno" data-v="ano">${A}</button><button class="chip ${todas ? 'on' : ''}" data-a="folgasAno" data-v="todas">Todos os anos</button></div>
-    ${ks.length ? `<div class="nota" style="margin:2px 0 8px;font-weight:600">Em ${A}: ${ks.map(c => `<b>${cont[c]}</b> ${esc(c)}`).join(' · ')}</div>` : ''}
-    ${alertasF.map(x => alertaFolga(x.f, x.s)).join('')}
-    ${lista.slice(0, E.folgasMais ? 999 : 5).map(({ f, s }) => { const [b, t] = corCodigo(tipoCurto(f.tipo));
-      return `<div class="row" data-a="editarFolga" data-id="${esc(f.id)}"><span class="pill" style="background:${b};color:${t}">${tipoCurto(f.tipo)}</span>
-      <div class="t"><b>${esc(maiuscula(f.tipo.toLowerCase()))}</b><small>${f.folga ? fmt(f.folga) : 'sem data'}${f.trabalhada ? ' · trabalhado ' + fmtCurto(f.trabalhada) : ''}${f.anotacoes ? ' · ' + esc(f.anotacoes) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; }).join('') || (alertasF.length ? '' : `<div class="vazio">Nenhuma folga ${todas ? 'cadastrada' : 'em ' + A}.</div>`)}
-    ${lista.length > 5 ? `<button class="add" data-a="todasFolgas">${E.folgasMais ? 'Mostrar menos' : `Ver mais (${lista.length})`}</button>` : ''}</div>`;
+  const dataDe = f => f.folga || f.trabalhada || '';
+  const todasF = E.folgas.map(f => ({ f, s: statusFolga(f) })).sort((x, y) => String(dataDe(y.f)).localeCompare(String(dataDe(x.f))));
+  const linha = ({ f, s }) => { const [b, t] = corCodigo(tipoCurto(f.tipo)), d = dataDe(f);
+    return `<div class="row fg-l" data-a="editarFolga" data-id="${esc(f.id)}"><div class="fg-d">${d ? `<b>${+d.slice(8)}</b><small>${MESES[+d.slice(5, 7) - 1].slice(0, 3)}</small>` : '<b>—</b>'}</div>
+      <div class="t"><b><span class="pill" style="background:${b};color:${t};padding:1px 7px;margin-right:6px">${tipoCurto(f.tipo)}</span>${esc(f.anotacoes || maiuscula(f.tipo.toLowerCase()))}</b><small>${f.folga ? 'folga ' + fmt(f.folga) : 'sem data de folga'}${f.trabalhada ? ' · trabalhado ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
+  const pend = todasF.filter(x => !x.f.folga), porAno = {};
+  pend.forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (porAno[y] = porAno[y] || []).push(x); });
+  const doAno = todasF.filter(x => x.f.folga && String(x.f.folga).startsWith(A));
+  let corpo;
+  if (hist) { const g = {}; todasF.filter(x => !(x.f.folga && x.f.folga > hoje)).forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
+    corpo = Object.keys(g).sort().reverse().map(y => `<div class="sub-sec fg-ano">${y}<span>${plural(g[y].length, 'folga', 'folgas')}</span></div>${g[y].map(linha).join('')}`).join('') || '<div class="vazio">Nenhuma folga ainda.</div>'; }
+  else corpo = `${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
+    ${doAno.map(linha).join('') || (pend.length ? '' : `<div class="vazio">Nenhuma folga em ${A}.</div>`)}`;
+  return `<div class="card" id="cal-folgas"><div class="sec">Folgas</div>
+    <div class="chips mini"><button class="chip ${hist ? '' : 'on'}" data-a="folgasAno" data-v="ano">${A}</button><button class="chip ${hist ? 'on' : ''}" data-a="folgasAno" data-v="todas">Histórico</button></div>
+    ${corpo}</div>`;
 }
 
 // ---------- Calendário ----------
