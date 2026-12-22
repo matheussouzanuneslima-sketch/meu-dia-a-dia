@@ -6595,3 +6595,5 @@
   .ord { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: .85em; margin-left: 1px; }
   .ferias-p .lin { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ferias-p .lin .pill { white-space: nowrap; flex: none; align-self: center; }
   .ord { font-size: .8em; vertical-align: .25em; margin-left: 0; }
+  button.fg-ano { width: 100%; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); padding: 12px 2px !important; margin: 0 !important; font: inherit; color: inherit; cursor: pointer; text-align: left; font-weight: 800; }
+  button.fg-ano span { display: inline-flex; align-items: center; gap: 6px; } button.fg-ano svg { width: 14px; height: 14px; transition: transform .2s; } button.fg-ano.ab svg { transform: rotate(90deg); }

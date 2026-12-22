@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '313', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '314', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1345,7 +1345,7 @@ function cardFolgas(ano) {
   const doAno = todasF.filter(x => x.f.folga && String(x.f.folga).startsWith(A));
   let corpo;
   if (hist) { const g = {}; todasF.filter(x => !(x.f.folga && x.f.folga > hoje)).forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
-    corpo = Object.keys(g).sort().reverse().map(y => `<div class="sub-sec fg-ano">${y}<span>${plural(g[y].length, 'folga', 'folgas')}</span></div>${g[y].map(linha).join('')}`).join('') || '<div class="vazio">Nenhuma folga ainda.</div>'; }
+    corpo = Object.keys(g).sort().reverse().map(y => { const ab = (E.fgAb || {})[y]; return `<button class="sub-sec fg-ano ${ab ? 'ab' : ''}" data-a="fgAnoTog" data-v="${y}">${y}<span>${plural(g[y].length, 'folga', 'folgas')}${ic('chev')}</span></button>${ab ? g[y].map(linha).join('') : ''}`; }).join('') || '<div class="vazio">Nenhuma folga ainda.</div>'; }
   else corpo = `${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
     ${doAno.map(linha).join('') || (pend.length ? '' : `<div class="vazio">Nenhuma folga em ${A}.</div>`)}`;
   return `<div class="card" id="cal-folgas"><div class="sec">Folgas</div>
@@ -6272,6 +6272,7 @@ const ACOES = {
   fgExcluir: () => { const c = confFolga(E.fgId); if (c.excluir) c.excluir(); },
   fgEmailRH: () => { const o = Object.assign({}, lerFolgaTela()), id = E.fgId; abrirEmailFolga(o, () => abrirFolga(id, o)); },
   feriasDoCal: ({ d, n }) => abrirFerias(null, { Inicio: d, Dias: +n, Status: 'Agendada' }),
+  fgAnoTog: ({ v }) => { E.fgAb = Object.assign({}, E.fgAb); E.fgAb[v] = !E.fgAb[v]; render(); },
   ferAba: ({ v }) => { E.ferAba = v; render(); },
   feriasMais: () => { E.feriasMais = !E.feriasMais; render(); },
   ferExcluir: async () => { const f = E.ferAntes; fecharVeu(); if (f.Status === 'Agendada') await marcarFerias(f, false); excluirItem('Ferias', f.ID, 'Férias excluídas'); },
