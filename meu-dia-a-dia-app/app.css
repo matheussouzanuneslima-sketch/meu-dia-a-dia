@@ -6610,3 +6610,13 @@
   .fer-per-l { margin: -2px 6px 10px; padding-left: 10px; border-left: 2px solid rgba(255,255,255,.25); }
   .hist-busca { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 11px 14px 11px 38px; border-radius: 14px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); background: color-mix(in srgb, currentColor 6%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 12px 50%/17px no-repeat; color: inherit; font: inherit; font-size: 14px; }
   .hist-busca::placeholder { color: inherit; opacity: .5; }
+
+  /* Saúde v322 */
+  .sono-top, .med-top { display: flex; gap: 22px; margin-bottom: 10px; } .sono-top b, .med-top b { display: block; font-size: 22px; letter-spacing: -.3px; } .med-top b i { font-style: normal; font-size: 13px; opacity: .6; } .sono-top small, .med-top small { font-size: 12px; opacity: .65; font-weight: 600; }
+  .sono-g { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; height: 90px; align-items: end; } .sono-g > div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; cursor: pointer; }
+  .sono-g i { width: 100%; max-width: 14px; border-radius: 5px 5px 3px 3px; background: color-mix(in srgb, currentColor 10%, transparent); } .sono-g small { font-size: 9px; opacity: .5; font-weight: 700; }
+  .sono-g i.ok, .sono-l i.ok { background: #6366f1; } .sono-g i.meio, .sono-l i.meio { background: #a5b4fc; } .sono-g i.pouco, .sono-l i.pouco { background: #f472b6; }
+  .sono-l { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; font-weight: 600; opacity: .75; flex-wrap: wrap; } .sono-l i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .pad-l { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; } .pad-l svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--acct, var(--acc)); } .pad-l p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .rm-est { font-weight: 700; color: #16a34a; } .rm-est.pouco { color: #dc2626; }
+  .med-card { cursor: pointer; } .med-g { width: 100%; height: 70px; color: var(--acc, #e0703c); margin: 4px 0 6px; display: block; }

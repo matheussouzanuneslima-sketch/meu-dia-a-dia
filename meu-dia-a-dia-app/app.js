@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '321', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '322', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1074,7 +1074,7 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     if (c.t === 'sel') { const op = c.op.includes(v) || v === '' ? c.op : c.op.concat(v);
       return `<label class="campo">${c.l}<select id="${id}">${op.map(o => `<option value="${esc(o)}" ${String(o) === String(v) ? 'selected' : ''}>${esc(c.nomes && c.nomes[o] != null ? c.nomes[o] : o)}</option>`).join('')}</select>${ajuda}</label>`; }
     if (c.t === 'area') return `<label class="campo">${c.l}<textarea id="${id}" placeholder="${esc(c.ph || '')}">${esc(v)}</textarea>${ajuda}</label>`;
-    const tipo = { date: 'date', month: 'month' }[c.t] || 'text';
+    const tipo = { date: 'date', month: 'month', hora: 'time' }[c.t] || 'text';
     const valor = c.t === 'month' ? String(v).slice(0, 7) : c.t === 'num' && v !== '' ? String(v).replace('.', ',') : v;
     const lista = c.sug ? `list="dl_${c.k}"` : '';
     return `<label class="campo">${c.l}<input type="${tipo}" id="${id}" value="${esc(valor)}" ${c.t === 'num' ? 'inputmode="decimal"' : ''} ${lista} placeholder="${esc(c.ph || '')}">${ajuda}</label>` +
@@ -4404,7 +4404,7 @@ function telaFarmacia() {
   const emUso = T('Remedios').filter(r => r.EmUso === true || r.EmUso === 'true');
   return `${cabeca('Farmácia', '', ``)}
   <div class="faixa"><div><b style="color:#fca5a5">${venc}</b><small>Vencidos</small></div><div><b style="color:#fcd34d">${breve}</b><small>Vencem em breve</small></div><div><b class="pos">${ok}</b><small>Em dia</small></div><div><b>${emUso.length}</b><small>Em uso</small></div></div>
-  ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
+  ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${(e => e ? `<b class="rm-est ${e.dias <= 5 ? 'pouco' : ''}">${e.dias <= 0 ? 'Acabou · compre mais' : e.dias <= 5 ? `Acaba em ${plural(e.dias, 'dia', 'dias')} · compre mais` : `Dá para ${plural(e.dias, 'dia', 'dias')}`}</b> · ` : '')(estoqueRem(r))}${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
     <p class="dica-t nota" style="margin-top:6px">Com as automações ligadas, chega um e-mail na hora de cada dose.</p></div>` : ''}
   <div class="chips">${[['Todos', rs.length], ['Atenção', venc + breve]].map(([s, n]) => `<button class="chip ${E.fFarm === s ? 'on' : ''}" data-a="fFarm" data-v="${s}">${s} ${n}</button>`).join('')}</div>
   ${lista.length ? `<div class="grid g2"><div class="card">${lista.slice(0, meio).map(item).join('')}</div>${lista.length > 1 ? `<div class="card">${lista.slice(meio).map(item).join('')}</div>` : ''}</div>` : '<div class="card vazio">Nada por aqui.</div>'}
@@ -4433,7 +4433,7 @@ function abrirRemedio(id) {
 }
 function salvarRemedio() {
   const v = id => $(id).value.trim();
-  const o = Object.assign({}, E.rm, { Nome: v('rmNome'), Indicacao: v('rmInd'), Quantidade: v('rmQtd'), Validade: v('rmVal'), Obs: v('rmObs'), Dose: v('rmDose'), Horarios: v('rmHor') });
+  const o = Object.assign({}, E.rm, { QtdData: v('rmQtd') !== String(E.rm.Quantidade || '') ? hojeIso() : (E.rm.QtdData || hojeIso()), Nome: v('rmNome'), Indicacao: v('rmInd'), Quantidade: v('rmQtd'), Validade: v('rmVal'), Obs: v('rmObs'), Dose: v('rmDose'), Horarios: v('rmHor') });
   if (!o.Nome) { toast('Escreva o nome do remédio.', true); return $('rmNome').focus(); }
   if (o.EmUso && !o.Horarios) { toast('Escolha os horários (ou desligue “Estou tomando agora”).', true); return $('rmHor').focus(); }
   fecharVeu(); salvarItem('Remedios', o, 'Remédio salvo ✓');
@@ -4444,6 +4444,7 @@ function salvarRemedio() {
 // =====================================================================
 function alertas() {
   const hoje = hojeIso(), ym = hoje.slice(0, 7), out = [];
+  remediosEmUso().forEach(r => { const e = estoqueRem(r); if (e && e.dias <= 5) out.push({ ic: '💊', bg: 'var(--r2)', t: 'Comprar ' + r.Nome, s: e.dias <= 0 ? 'O estoque acabou' : `Acaba em ${plural(e.dias, 'dia', 'dias')}`, p: e.dias <= 2 ? 'pr' : 'po', pt: e.dias <= 0 ? 'Acabou' : emDias(e.dias), a: 'editarRemedio', id: r.ID, ord: 5 + e.dias }); });
   T('Filmes').filter(f => f.Estreia && f.Status !== 'Assistido' && String(f.Estreia).slice(0, 10) >= hoje && difDias(hoje, String(f.Estreia).slice(0, 10)) <= 7).forEach(f => { const n = difDias(hoje, String(f.Estreia).slice(0, 10)); out.push({ ic: '🎬', bg: 'var(--b2)', t: 'Estreia: ' + f.Titulo, s: fmt(String(f.Estreia).slice(0, 10)) + (f.Onde ? ' · ' + f.Onde : ''), p: n ? 'pb' : 'po', pt: n ? emDias(n) : 'Hoje', a: 'editarFilme', id: f.ID, ord: 30 + n }); });
   if (!E.dias[hoje] && usaPresenca()) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
   E.folgas.forEach(f => {
@@ -5212,6 +5213,7 @@ function telaDiario() {
       ${comHumor.length >= 2 ? (() => { const pts = comHumor.slice().reverse(), W = 300, H = 80, x = d => (+String(d.Data).slice(8) - 1) / (diasNoMes(a, m) - 1 || 1) * W, y = d => H - 6 - (num(d.Humor) - 1) / 4 * (H - 12);
         return `<div class="card"><div class="sec">Humor de ${MESES[m - 1]} <span>média ${media.toFixed(1).replace('.', ',')}</span></div><svg class="hum-graf" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${[1, 3, 5].map(n => `<line x1="0" x2="${W}" y1="${H - 6 - (n - 1) / 4 * (H - 12)}" y2="${H - 6 - (n - 1) / 4 * (H - 12)}"/>`).join('')}<polyline pathLength="1" points="${pts.map(d => x(d).toFixed(1) + ',' + y(d).toFixed(1)).join(' ')}"/>${pts.map(d => `<circle cx="${x(d).toFixed(1)}" cy="${y(d).toFixed(1)}" r="3.5" fill="${HUMOR[num(d.Humor)].c}"/>`).join('')}</svg>
         <div class="hum-x"><span>1</span><span>${Math.round(diasNoMes(a, m) / 2)}</span><span>${diasNoMes(a, m)}</span></div></div>`; })() : ''}
+      ${cartaoSono()}${cartaoPadroes()}
       ${lembra.length ? `<div class="card lembr"><div class="sec">Lembranças</div>${lembra.map(({ l, d }) => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${l} · ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}</div>`).join('')}</div>` : ''}
       <div class="card"><div class="sec">Anotações de ${MESES[m - 1]}</div>
       ${doMes.map(d => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${maiuscula(SEMANA[paraDate(d.Data).getDay()])}, ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}</div>`).join('') || '<div class="vazio">Nada escrito neste mês ainda.</div>'}</div>
@@ -5224,9 +5226,9 @@ function abrirDiario(k, humor) {
   abrirForm({
     titulo: k === hojeIso() ? 'Como foi seu dia?' : maiuscula(SEMANA[paraDate(k).getDay()]) + ', ' + fmt(k),
     sub: `<div class="humores" id="humSel">${[1, 2, 3, 4, 5].map(n => `<button class="${E.humorSel === n ? 'sel' : ''}" data-a="humorForm" data-v="${n}" aria-label="${HUMOR[n].n}">${ic('f' + n)}</button>`).join('')}</div>`,
-    campos: [{ k: 'Texto', l: 'Sobre o dia', t: 'area', ph: 'O que aconteceu, como você se sentiu, algo para lembrar…' }],
+    campos: [{ k: 'Dormiu', l: 'Dormiu às', t: 'hora', meia: 1 }, { k: 'Acordou', l: 'Acordou às', t: 'hora', meia: 1 }, { k: 'Texto', l: 'Sobre o dia', t: 'area', ph: 'O que aconteceu, como você se sentiu, algo para lembrar…' }],
     valores: d || { Data: k, Texto: '' },
-    salvar: o => { o.Humor = E.humorSel || ''; fecharVeu(); if (!o.Humor && !o.Texto) return d ? excluirItem('Diario', k, 'Dia apagado do diário') : null; salvarItem('Diario', o, 'Diário salvo ✓'); },
+    salvar: o => { o.Humor = E.humorSel || ''; o.Sono = horasSono(o.Dormiu, o.Acordou) || o.Sono || ''; fecharVeu(); if (!o.Humor && !o.Texto) return d ? excluirItem('Diario', k, 'Dia apagado do diário') : null; salvarItem('Diario', o, 'Diário salvo ✓'); },
     excluir: d && (() => { fecharVeu(); excluirItem('Diario', k, 'Dia apagado do diário'); }),
   });
 }
@@ -5289,6 +5291,7 @@ function telaTreinos() {
         <div class="tr-freq"><div class="tr-dias">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(x => `<small>${x}</small>`).join('')}</div><div class="tr-grade">${freq}</div></div></div>
     </div>
     <div class="grid">
+      ${cartaoMedidas()}
       <div class="card tr-lista"><div class="sec">Evolução por exercício <span class="nota" style="text-transform:none;letter-spacing:0">${plural(exs.length, 'exercício', 'exercícios')}</span></div>
         ${porEx.map(x => `<div class="tr-ex2" data-a="novoTreino" data-ex="${esc(x.e)}"><div class="t"><b>${esc(x.e)}</b><small>Último ${serie(x.ultimo[x.ultimo.length - 1])} · ${fmtCurto(x.ult)}</small>
           <div class="tr-tags"><span>${ic('trophy')} ${x.recorde} reps</span>${x.ev != null ? `<span class="${x.ev >= 0 ? 'up' : 'down'}">${ic(x.ev >= 0 ? 'up' : 'down')} ${x.ev >= 0 ? '+' : ''}${x.ev}%</span>` : ''}<span>${plural(x.vezes, 'treino', 'treinos')}</span></div></div>
@@ -15778,3 +15781,35 @@ Object.assign(ACOES, {
 /* busca nos históricos de folgas e férias sem perder o foco */
 document.addEventListener('input', e => { const id = e.target && e.target.id; if (id !== 'fgBusca' && id !== 'ferBusca') return; const v = e.target.value, pos = e.target.selectionStart;
   if (id === 'fgBusca') E.fgQ = v; else E.ferQ = v; clearTimeout(window._hbT); window._hbT = setTimeout(() => { const y = scrollY; render(); scrollTo(0, y); const el = $(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) {} } }, 180); });
+
+/* ===== Saúde v322 ===== */
+/* 54 · sono */
+function horasSono(a, b) { const m = x => { const t = String(x || '').match(/^(\d{1,2}):(\d{2})/); return t ? +t[1] * 60 + +t[2] : null; }; const x = m(a), y = m(b); if (x == null || y == null) return 0; let d = y - x; if (d <= 0) d += 1440; return Math.round(d / 6) / 10; }
+function cartaoSono() { const hj = hojeIso(), dias = [...Array(14)].map((_, i) => somaDias(hj, i - 13)), ds = dias.map(k => { const d = T('Diario').find(x => x.Data === k); return [k, d ? num(d.Sono) : 0, d]; });
+  const com = ds.filter(x => x[1]); if (!com.length) return `<div class="card sono-card" data-a="escreverDiario" data-d="${hj}"><div class="sec">Sono</div><p class="nota">Anote quando dormiu e acordou no diário de hoje.</p></div>`;
+  const med = com.reduce((a, x) => a + x[1], 0) / com.length, dorm = com.map(x => x[2].Dormiu).filter(Boolean), mx = 10;
+  return `<div class="card sono-card"><div class="sec">Sono</div><div class="sono-top"><div><b>${String(med.toFixed(1)).replace('.', ',')}h</b><small>média em 14 dias</small></div>${dorm.length ? `<div><b>${dorm[dorm.length - 1]}</b><small>dormiu ontem</small></div>` : ''}</div>
+    <div class="sono-g">${ds.map(([k, h]) => `<div data-a="escreverDiario" data-d="${k}" title="${fmtCurto(k)}: ${h ? String(h).replace('.', ',') + 'h' : 'sem registro'}"><i class="${h >= 7 ? 'ok' : h >= 6 ? 'meio' : h ? 'pouco' : ''}" style="height:${h ? Math.min(100, h / mx * 100) : 6}%"></i><small>${+k.slice(8)}</small></div>`).join('')}</div><div class="sono-l"><span><i class="ok"></i>7h ou mais</span><span><i class="meio"></i>6 a 7h</span><span><i class="pouco"></i>menos de 6h</span></div></div>`; }
+/* 59 · humor ligado ao sono e aos hábitos */
+function cartaoPadroes() { const ds = T('Diario').filter(d => num(d.Humor)), out = [], med = l => l.reduce((a, d) => a + num(d.Humor), 0) / l.length;
+  const s7 = ds.filter(d => num(d.Sono) >= 7), s6 = ds.filter(d => num(d.Sono) && num(d.Sono) < 7);
+  if (s7.length >= 3 && s6.length >= 3) out.push(['moon', `Dormindo 7h ou mais, seu humor fica em <b>${med(s7).toFixed(1).replace('.', ',')}</b>; com menos, em <b>${med(s6).toFixed(1).replace('.', ',')}</b>.`]);
+  const hs = habitosAtivos(); if (hs.length) { const cheio = ds.filter(d => hs.every(h => feito(d.Data, h.ID))), resto = ds.filter(d => !hs.every(h => feito(d.Data, h.ID)));
+    if (cheio.length >= 3 && resto.length >= 3) out.push(['habits', `Nos dias com todos os hábitos feitos, seu humor fica em <b>${med(cheio).toFixed(1).replace('.', ',')}</b>; nos outros, em <b>${med(resto).toFixed(1).replace('.', ',')}</b>.`]); }
+  return out.length ? `<div class="card"><div class="sec">Padrões</div>${out.map(([i, t]) => `<div class="pad-l">${ic(i)}<p>${t}</p></div>`).join('')}</div>` : ''; }
+/* 55 · estoque de remédios */
+function estoqueRem(r) { const q = num(String(r.Quantidade || '').replace(',', '.').match(/\d+([.,]\d+)?/) ? String(r.Quantidade).replace(',', '.').match(/\d+(\.\d+)?/)[0] : 0), n = horasDe(r.Horarios).length;
+  if (!q || !n || !(r.EmUso === true || r.EmUso === 'true')) return null; const usado = Math.max(0, difDias(String(r.QtdData || hojeIso()).slice(0, 10), hojeIso())) * n; return { resta: q - usado, dias: Math.floor((q - usado) / n) }; }
+/* 57 · peso e medidas */
+const medidas = () => { try { return (JSON.parse(cfg('Medidas', '[]')) || []).sort((a, b) => String(a.d).localeCompare(b.d)); } catch (e) { return []; } };
+function cartaoMedidas() { const ms = medidas(), ps = ms.filter(m => num(m.peso));
+  if (!ms.length) return `<div class="card med-card" data-a="novaMedida"><div class="sec">Peso e medidas</div><p class="nota">Toque para registrar seu peso e medidas.</p></div>`;
+  const ult = ms[ms.length - 1], pri = ps[0], u = ps[ps.length - 1], dif = pri && u ? num(u.peso) - num(pri.peso) : 0, W = 300, H = 70;
+  let path = ''; if (ps.length > 1) { const lo = Math.min(...ps.map(m => num(m.peso))), hi = Math.max(...ps.map(m => num(m.peso))), rg = hi - lo || 1; path = ps.map((m, i) => `${i ? 'L' : 'M'}${(i / (ps.length - 1) * W).toFixed(1)} ${(H - 6 - (num(m.peso) - lo) / rg * (H - 12)).toFixed(1)}`).join(' '); }
+  const f = v => String(v).replace('.', ',');
+  return `<div class="card med-card" data-a="novaMedida"><div class="sec">Peso e medidas</div><div class="med-top">${u ? `<div><b>${f(num(u.peso))}<i> kg</i></b><small>${ps.length > 1 ? `${dif > 0 ? '+' : ''}${f(Math.round(dif * 10) / 10)} kg desde ${fmtCurto(pri.d)}` : 'primeiro registro'}</small></div>` : ''}${num(ult.cintura) ? `<div><b>${f(num(ult.cintura))}<i> cm</i></b><small>cintura</small></div>` : ''}${num(ult.quadril) ? `<div><b>${f(num(ult.quadril))}<i> cm</i></b><small>quadril</small></div>` : ''}</div>
+    ${path ? `<svg class="med-g" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>` : ''}<small class="nota">Toque para registrar · último em ${fmtCurto(ult.d)}</small></div>`; }
+Object.assign(ACOES, {
+  novaMedida: () => { const ms = medidas(), u = ms[ms.length - 1] || {}; abrirForm({ titulo: 'Peso e medidas', campos: [{ k: 'peso', l: 'Peso (kg)', t: 'num', meia: 1 }, { k: 'cintura', l: 'Cintura (cm)', t: 'num', meia: 1 }, { k: 'quadril', l: 'Quadril (cm)', t: 'num', meia: 1 }, { k: 'd', l: 'Data', t: 'date', meia: 1 }],
+    valores: { d: hojeIso(), peso: u.peso || '', cintura: u.cintura || '', quadril: u.quadril || '' }, salvar: o => { const l = medidas().filter(m => m.d !== o.d); l.push({ d: o.d || hojeIso(), peso: num(o.peso) || '', cintura: num(o.cintura) || '', quadril: num(o.quadril) || '' }); fecharVeu(); salvarConfig({ Medidas: JSON.stringify(l.slice(-200)) }, 'Registrado ✓'); } }); },
+});
