@@ -320,10 +320,14 @@ function anima(A, b) { const o = PC[A.de]; if (!o) { reconcilia(b, true); return
 
 /* ---------- Laço de desenho ---------- */
 let LUZ = null, ULT = 0;
+/* Modo leve automático: se o celular não der conta (menos de ~28 quadros por segundo nas animações), baixa a resolução e a sombra; fica lembrado. */
+let FPS_N = 0, FPS_S = 0, LEVE = (() => { try { return +localStorage.getItem('mdd_3d_leve') || 0; } catch (e) { return 0; } })();
+function aplicaLeve() { if (!R) return; const base = Math.min(FRACO ? 1.25 : 1.75, devicePixelRatio || 1); R.setPixelRatio(Math.max(1, base * (LEVE > 1 ? .62 : LEVE ? .8 : 1))); if (LEVE > 1 && LUZ && LUZ.shadow.mapSize.x > 768) { LUZ.shadow.mapSize.set(768, 768); if (LUZ.shadow.map) { LUZ.shadow.map.dispose(); LUZ.shadow.map = null; } } tam(); }
+function mede(ms) { if (!(ms > 0) || ms > 250) return; FPS_N++; FPS_S += ms; if (FPS_N < 90) return; const m = FPS_S / FPS_N; FPS_N = FPS_S = 0; if (m > 36 && LEVE < 2) { LEVE++; try { localStorage.setItem('mdd_3d_leve', LEVE); } catch (e) {} aplicaLeve(); } }
 function quadro(t) { RAF = 0; if (!EL || !EL.isConnected) { ATIVO = false; return; }
   if (document.hidden) { ATIVO = false; return; } RAF = requestAnimationFrame(quadro);
   const mexe = ANIMS.length || PETALAS.length || ESPERA || Math.abs(AZ - AZ_ALVO) > .002 || Math.abs(ELEV - ELEV_ALVO) > .002; if (!mexe && !SUJO && t - ULT < 40) return;
-  R.shadowMap.needsUpdate = !!(mexe || SUJO); SUJO = false; const dt = Math.min(.05, (t - (ULT || t)) / 1000); ULT = t;
+  R.shadowMap.needsUpdate = !!(mexe || SUJO); SUJO = false; if (mexe && ULT) mede(t - ULT); const dt = Math.min(.05, (t - (ULT || t)) / 1000); ULT = t;
   { const atual = ANIMS; ANIMS = []; const fica = atual.filter(a => { const u = (t - a.t0) / a.d; if (u < 0) return true; a.f(Math.min(1, u)); return u < 1; }); ANIMS = fica.concat(ANIMS); }
   if (ESPERA && t >= ATE) { const b = ESPERA; ESPERA = null; reconcilia(b, true); }
   PETALAS = PETALAS.filter(m => { const u = m.userData; u.vida -= dt; u.vy -= 7 * dt; m.position.x += u.vx * dt; m.position.y = Math.max(.02, m.position.y + u.vy * dt); m.position.z += u.vz * dt; if (m.position.y > .03) { m.rotation.x += u.rx * dt; m.rotation.z += u.rz * dt; } u.vx *= .96; u.vz *= .96; m.material.opacity = Math.min(1, u.vida * 2); if (u.vida <= 0) { BOARD.remove(m); return false; } return true; });
@@ -361,7 +365,7 @@ function cria() { garanteT();
   CENA.add(new T.HemisphereLight(0xdcecff, 0x4a3a2a, .42));
   LUZ = new T.DirectionalLight(0xffe8c8, 2.4); LUZ.position.set(-6, 9, 4.5); LUZ.castShadow = true; const sc = LUZ.shadow.camera; sc.left = -6.5; sc.right = 6.5; sc.top = 6.5; sc.bottom = -6.5; sc.near = 2; sc.far = 30; LUZ.shadow.mapSize.set(FRACO ? 1024 : 1536, FRACO ? 1024 : 1536); LUZ.shadow.bias = -.0009; LUZ.shadow.normalBias = .045; LUZ.shadow.radius = 4; CENA.add(LUZ);
   const fill = new T.DirectionalLight(0xc8d8ff, .55); fill.position.set(-6, 5, -4); CENA.add(fill);
-  BOARD = G(); CENA.add(BOARD); BOARD.add(destaques()); poeTab();
+  BOARD = G(); CENA.add(BOARD); BOARD.add(destaques()); poeTab(); if (LEVE) aplicaLeve();
   const ray = new T.Raycaster(), v = new T.Vector2(), plano = new T.Plane(new T.Vector3(0, 1, 0), 0), ponto = new T.Vector3(); let x0 = 0, y0 = 0, a0 = 0, arr = false, id = null;
   const cv = R.domElement; cv.style.touchAction = 'none';
   cv.addEventListener('pointerdown', e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; a0 = AZ_ALVO; arr = false; try { cv.setPointerCapture(id); } catch (er) {} });

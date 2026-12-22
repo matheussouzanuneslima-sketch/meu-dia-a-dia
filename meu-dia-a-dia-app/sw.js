@@ -1,11 +1,11 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v283';
+const VERSAO = 'mdd-v284';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
-const APP = '288'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
+const APP = '289'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
 const LIBS = 'mdd-libs'; // fontes, Firebase e o motor 3D: não mudam a cada versão, então ficam guardados entre versões
 const EXTRAS = ['jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
-const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
+const ARQUIVOS = ['./', 'index.html', 'app.js?v=' + APP, 'app.css?v=' + APP, 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS).then(() => Promise.all(EXTRAS.map(u => c.add(u).catch(() => {})))))
@@ -60,9 +60,9 @@ self.addEventListener('fetch', e => {
 
 // Toque no aviso de mensagem: abre o app (ou traz para a frente) direto na conversa
 self.addEventListener('notificationclick', e => {
-  e.notification.close(); const chat = (e.notification.data || {}).chat;
+  e.notification.close(); const chat = (e.notification.data || {}).chat, partida = (e.notification.data || {}).partida;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-    const c = cs[0]; if (c) { if (chat) c.postMessage({ tipo: 'abrir-chat', id: chat }); return c.focus(); }
-    return self.clients.openWindow('./' + (chat ? '?chat=' + encodeURIComponent(chat) : ''));
+    const c = cs[0]; if (c) { if (chat) c.postMessage({ tipo: 'abrir-chat', id: chat }); if (partida) c.postMessage({ tipo: 'abrir-partida', id: partida }); return c.focus(); }
+    return self.clients.openWindow('./' + (chat ? '?chat=' + encodeURIComponent(chat) : partida ? '?partida=' + encodeURIComponent(partida) : ''));
   }));
 });

@@ -1058,7 +1058,9 @@ function realismo(raiz) { const feitos = new Map(), h = {}, ajusta = c => { c.ge
     o.material = ms.map(m => { if (feitos.has(m)) return feitos.get(m); const n = m.clone(); if (n.color) { if (n.map) n.color.multiply(new THREE.Color(0xbfc9a6)); else ajusta(n.color); } if ('roughness' in n) n.roughness = Math.max(n.roughness, .88); if (n.emissive && n.emissiveIntensity) n.emissiveIntensity *= .8; feitos.set(m, n); return n; });
     if (!Array.isArray(ms) || ms.length === 1) o.material = o.material[0];
     const ca = o.geometry && o.geometry.attributes.color; if (ca && !o.geometry.userData.real) { o.geometry = o.geometry.clone(); o.geometry.userData.real = 1; const a = o.geometry.attributes.color, c = new THREE.Color(); for (let i = 0; i < a.count; i++) { c.setRGB(a.getX(i), a.getY(i), a.getZ(i)); ajusta(c); a.setXYZ(i, c.r, c.g, c.b); } } }); }
-function prepara(r, w, h) { r.setPixelRatio(r.__px || Math.min(devicePixelRatio || 1, FRACO ? 1.25 : 2)); r.setSize(w, h, false); r.shadowMap.enabled = true; r.shadowMap.type = FRACO ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.outputColorSpace = THREE.SRGBColorSpace; }
+/* Modo leve automático do jardim: se a ilha girar devagar no aparelho, baixa a resolução (fica lembrado). */
+let JD_LEVE = (() => { try { return +localStorage.getItem('mdd_jd_leve') || 0; } catch (e) { return 0; } })();
+function prepara(r, w, h) { r.setPixelRatio(r.__px || Math.max(1, Math.min(devicePixelRatio || 1, FRACO ? 1.25 : 2) * (JD_LEVE > 1 ? .62 : JD_LEVE ? .8 : 1))); r.setSize(w, h, false); r.shadowMap.enabled = true; r.shadowMap.type = FRACO ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.outputColorSpace = THREE.SRGBColorSpace; }
 function envInt(cena, k) { cena.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = k; }); }); }
 // v207 · pele natural: granulado fino, manchas grandes de cor, topo que pega sol mais claro e quente, partes de baixo mais escuras e frias
 const PELE_GLSL = `
@@ -1757,11 +1759,12 @@ function criarMundo(canvas, op = {}) {
   function brilhos(p, n = 18) { for (let i = 0; i < n; i++) { const c = esfera(.035, new THREE.MeshBasicMaterial({ color: [0xfde68a, 0xffffff, 0xf9a8d4, 0xa7f3d0][i % 4], transparent: true }), 1, 1, 1, 8); c.position.copy(p); cena.add(c); const a = i / n * 6.28; efeitos.push({ o: c, t: 0, v: new THREE.Vector3(Math.cos(a) * 1.6, 1.5 + Math.random() * 1.5, Math.sin(a) * 1.6), g: 1 }); } }
   if (op.cresceu) { const ia = ilhas.findIndex(il => il.mapa.some(e => e.k === 'atual')); if (ia >= 0) { constroi(ia); const pv = I[ia].M.plv; if (pv) { const s0 = pv.scale.x; pv.scale.multiplyScalar(.01); I[ia].M.toques.push({ t: 0, alvo: pv, tipo: 'cresce', s0 }); if (ia === cur) setTimeout(() => brilhos(pv.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .5, 0)), 26), 350); } } }
   let raf = 0, vivo = true, fora = 0; const t0 = performance.now(); let tAnt = t0;
-  let nq = 0, visto = true;
+  let nq = 0, visto = true, fpsN = 0, fpsS = 0;
   const naoVisto = false;
   function quadro(t) { if (!vivo) return; raf = requestAnimationFrame(quadro); if (!canvas.isConnected) { if (!fora) fora = t; if (t - fora > 15000) api.parar(); return; } fora = 0; if (document.hidden || naoVisto) return;
     if (++nq % 15 === 1) { const rc = canvas.getBoundingClientRect(); visto = rc.bottom > 0 && rc.top < innerHeight; } if (!visto) { tAnt = t; return; } if (FRACO && nq % 2 && !arr) return; // fora da tela não desenha; em celular simples, 30 quadros por segundo
-    const s = (t - t0) / 1000, dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
+    const msQ = t - tAnt, s = (t - t0) / 1000, dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
+    if (msQ > 0 && msQ < 250 && !FRACO) { fpsN++; fpsS += msQ; if (fpsN >= 120) { const m = fpsS / fpsN; fpsN = fpsS = 0; if (m > 38 && JD_LEVE < 2 && !r.__px) { JD_LEVE++; try { localStorage.setItem('mdd_jd_leve', JD_LEVE); } catch (e) {} prepara(r, W(), H()); enquadra(); } } }
     if (!arr && !editando && t - ultimo > 2500) alvo += (bAng + Math.sin(s * .25) * .12 - alvo) * dt * .3;
     ang += (alvo - ang) * .12; if (I[cur]) I[cur].M.mundo.rotation.y = ang - ANG0; // gira só a ilha da frente
     if (pal) { const gx = Math.round(ang / 6.283 * (pal.clientWidth || 360)); if (gx !== gx0) { gx0 = gx; pal.style.setProperty('--gx', gx + 'px'); } } // o céu do fundo gira junto
