@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '300', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '301', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2568,9 +2568,23 @@ function sequencia(h) {
   const datas = new Set(T('HabitosLog').filter(l => l.HabitoID === h.ID && feitoLog(l)).map(l => l.Data));
   let d = hojeIso(), n = 0;
   if (!datas.has(d)) d = somaDias(d, -1);
-  while (datas.has(d)) { n++; d = somaDias(d, -1); }
+  for (let g = 0; g < 4000; g++) { if (datas.has(d)) n++; else if (!pausadoEm(h, d)) break; d = somaDias(d, -1); }
   return String(n);
 }
+/* 36 · dias de pausa (férias, doença) não quebram a sequência */
+const pausadoEm = (h, d) => (h.PausaIni && d >= h.PausaIni) || String(h.Pausas || '').split(',').some(x => { const [a, b] = x.split(':'); return a && d >= a && d <= b; });
+/* 41 · medalhas por sequência */
+const MEDALHAS = [[7, 'Bronze', '#c2783c'], [30, 'Prata', '#94a3b8'], [100, 'Ouro', '#eab308']];
+function melhorSeq(h) { const ds = [...new Set(T('HabitosLog').filter(l => l.HabitoID === h.ID && feitoLog(l)).map(l => l.Data))].sort(); let best = 0, cur = 0, prev = '';
+  ds.forEach(d => { let p = prev ? somaDias(prev, 1) : ''; while (p && p < d && pausadoEm(h, p)) p = somaDias(p, 1); cur = prev && p === d ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }); return best; }
+function medalhasHab(h) { if (metaSemana(h)) return ''; const b = Math.max(melhorSeq(h), num(sequencia(h)));
+  return `<div class="med-l">${MEDALHAS.map(([n, nome, cor]) => `<span class="med ${b >= n ? 'ok' : ''}" style="--m:${cor}"><i>${n}</i><small>${b >= n ? nome : `faltam ${n - b}`}</small></span>`).join('')}</div>`; }
+/* 37 · mapa de calor do ano por hábito */
+function mapaHab(h) { const hj = hojeIso(), fim = hj, ini = somaDias(inicioSemana(somaDias(hj, -364)), 0), sem = []; let d = ini;
+  while (d <= fim) { const c = []; for (let i = 0; i < 7; i++) { const k = somaDias(d, i); c.push(k > fim ? '<i class="fora"></i>' : `<i class="${feito(k, h.ID) ? 'on' : pausadoEm(h, k) ? 'pa' : ''}" title="${fmt(k)}"></i>`); } sem.push(`<div>${c.join('')}</div>`); d = somaDias(d, 7); }
+  const tot = T('HabitosLog').filter(l => l.HabitoID === h.ID && feitoLog(l) && l.Data >= ini).length;
+  setTimeout(() => { const m = document.querySelector('#veu .mapa-hab .mh-g'); if (m) m.scrollLeft = m.scrollWidth; }, 40);
+  return `<div class="mapa-hab" style="--c:${iconeHab(h, 0)[1]}"><div class="mh-t"><b>${tot} dias no último ano</b><span>Melhor sequência: ${melhorSeq(h)}</span></div><div class="mh-g">${sem.join('')}</div>${medalhasHab(h)}</div>`; }
 // hábito só conta a partir do dia em que foi criado
 const inicioHab = h => h && h.Inicio ? String(h.Inicio).slice(0, 10) : '';
 function pctSemana(ini) {
@@ -2640,13 +2654,13 @@ function abrirHabito(id) {
   const h = T('Habitos').find(x => x.ID === id), icAtual = h ? iconeHab(h, 0)[0] : 'check', cor = h ? iconeHab(h, 0)[1] : 'var(--pri)';
   const freq = Object.keys(FREQ_HAB).find(k => String(FREQ_HAB[k]) === String(h && num(h.MetaSemana) ? num(h.MetaSemana) : '')) || (h && num(h.MetaSemana) ? num(h.MetaSemana) + 'x na semana' : 'Todo dia');
   abrirForm({
-    titulo: h ? 'Editar hábito' : 'Novo hábito',
+    titulo: h ? 'Editar hábito' : 'Novo hábito', sub: h ? mapaHab(h) : '',
     campos: [{ k: 'Nome', l: 'Nome', obr: 1, ph: 'Ex.: Ler, Academia, Beber água' },
       { k: 'Icone', l: 'Símbolo', t: 'visual', op: ICONES_HAB.includes(icAtual) ? ICONES_HAB : [icAtual].concat(ICONES_HAB), prev: i => `<span class="hic" style="--c:${cor}">${ic(i)}</span>`, cls: 'ic-pick' },
       { k: 'Freq', l: 'Quantas vezes', t: 'visual', op: Object.keys(FREQ_HAB).includes(freq) ? Object.keys(FREQ_HAB) : Object.keys(FREQ_HAB).concat(freq), prev: () => '', cls: 'freq-pick', recolhe: 0 },
       { k: 'MetaDia', l: 'Quantidade por dia (opcional)', t: 'num', ph: 'Ex.: 2 (copos, páginas…)' }],
     valores: Object.assign({}, h || {}, { Icone: icAtual, Freq: freq }),
-    extras: h ? [{ txt: h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE' ? 'Retomar hábito' : 'Pausar hábito', fn: () => { fecharVeu(); const pausado = h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE'; salvarItem('Habitos', Object.assign({}, h, { Ativo: pausado }), pausado ? 'Hábito retomado ✓' : 'Hábito pausado (ele some da rotina até você retomar)'); } }] : [],
+    extras: h ? [{ txt: h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE' ? 'Retomar hábito' : 'Pausar hábito', fn: () => { fecharVeu(); const pausado = h.Ativo === false || h.Ativo === 'não' || h.Ativo === 'FALSE', hj = hojeIso(), ext = pausado ? { PausaIni: '', Pausas: [h.Pausas, (h.PausaIni || hj) + ':' + somaDias(hj, -1)].filter(Boolean).join(',') } : { PausaIni: hj }; salvarItem('Habitos', Object.assign({}, h, { Ativo: pausado }, ext), pausado ? 'Hábito retomado ✓' : 'Hábito pausado (ele some da rotina até você retomar)'); } }] : [],
     salvar: o => { const f = o.Freq; delete o.Freq; o.MetaSemana = f in FREQ_HAB ? FREQ_HAB[f] : num(f) || '';
       fecharVeu(); salvarItem('Habitos', Object.assign({ Ativo: true, Ordem: T('Habitos').length + 1 }, h ? {} : { Inicio: hojeIso() }, h || {}, o)); },
     excluir: h && (() => { fecharVeu(); excluirItem('Habitos', h.ID, 'Hábito excluído'); }),
@@ -13181,10 +13195,14 @@ function pjAgenda(c) {
 const pjFez = (o, u, d) => !!(((o.f || {})[u] || {})[d]);
 function pjSeq(o, u) { let n = 0; const d = new Date(hojeIso() + 'T12:00'); if (!pjFez(o, u, hojeIso())) d.setDate(d.getDate() - 1);
   while (pjFez(o, u, d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); } return n; }
+const pjD30Dia = o => Math.min(30, difDias(o.d30, hojeIso()) + 1);
+const pjD30Pts = (c, o) => (c.membros || []).map(u => [u, [...Array(pjD30Dia(o))].filter((_, i) => pjFez(o, u, somaDias(o.d30, i))).length]).sort((a, b) => b[1] - a[1]);
+function pjD30Txt(c, o) { const d = pjD30Dia(o), p = pjD30Pts(c, o), eu = meuUid(), lider = p[0]; return difDias(o.d30, hojeIso()) >= 30 ? `Fim! ${lider[0] === eu ? 'Você venceu' : esc(pnNome(c, lider[0])) + ' venceu'} com ${lider[1]} dias` : `Dia ${d} de 30 · ${lider[1] ? (lider[0] === eu ? 'você lidera' : esc(pnNome(c, lider[0])) + ' lidera') : 'ninguém marcou ainda'}`; }
+function pjD30Barra(c, o) { return `<span class="d30">${pjD30Pts(c, o).map(([u, n]) => `<em style="--c:${pnCor(c, u)};--w:${n / 30 * 100}%" title="${esc(pnNome(c, u))}: ${n}"><i></i><b>${esc(pnNome(c, u).slice(0, 1))} ${n}</b></em>`).join('')}</span>`; }
 function pjHabLinha(c, o, chat) {
   const h = hojeIso(), eu = meuUid(), fiz = pjFez(o, eu, h), outros = (c.membros || []).filter(u => u !== eu);
   return `<div class="pj-hb"><button class="pj-ck ${fiz ? 'ok' : ''}" data-a="pjHab" data-c="${esc(c.id)}" data-id="${esc(o.k)}" aria-label="${fiz ? 'Desmarcar' : 'Marcar'} hoje">${fiz ? ic('check') : ''}</button>
-    <span><b>${esc(o.nome)}</b><small>${chat ? '' : esc(infoChat(c).nome) + ' · '}${(n => n > 1 ? n + ' dias seguidos' : n ? '1 dia' : 'Comece hoje')(pjSeq(o, eu))}</small></span>
+    <span><b>${o.d30 ? '🏁 ' : ''}${esc(o.nome)}</b><small>${chat ? '' : esc(infoChat(c).nome) + ' · '}${o.d30 ? pjD30Txt(c, o) : (n => n > 1 ? n + ' dias seguidos' : n ? '1 dia' : 'Comece hoje')(pjSeq(o, eu))}</small>${o.d30 ? pjD30Barra(c, o) : ''}</span>
     <span class="pj-ou">${outros.map(u => `<i class="${pjFez(o, u, h) ? 'ok' : ''}" title="${esc(pnNome(c, u))}" style="--c:${pnCor(c, u)}">${esc(pnNome(c, u).slice(0, 1))}</i>`).join('')}</span>
     ${chat ? `<button class="ibtn pj-x" data-a="pjHabTira" data-id="${esc(o.k)}" aria-label="Apagar hábito">${ic('trash')}</button>` : ''}</div>`;
 }
@@ -13192,7 +13210,8 @@ function pjHabs(c) {
   const hs = pjVivos(c, 'habs').sort((a, b) => num(a.em) - num(b.em));
   return `<div class="ch-fds-h"><b>${PJ_TIT.habs}</b><button class="ibtn" data-a="pjAbre" data-q="habs" aria-label="Fechar">${ic('x')}</button></div>
     <div class="pn-ls">${hs.map(o => pjHabLinha(c, o, true)).join('')}</div>
-    <form class="pn-add" data-f="pjHb"><input id="pjHbN" placeholder="Ex.: Beber 2 L de água" maxlength="40" autocomplete="off"><button class="btn pri" type="submit">Criar</button></form>`;
+    <form class="pn-add" data-f="pjHb"><input id="pjHbN" placeholder="Ex.: Beber 2 L de água" maxlength="40" autocomplete="off"><button class="btn pri" type="submit">Criar</button></form>
+    <label class="check pj-d30"><input type="checkbox" id="pjHbD30"> Desafio de 30 dias</label>`;
 }
 function pjSaldos(c) {
   const ms = c.membros || [], s = Object.fromEntries(ms.map(u => [u, 0])), gs = pjVivos(c, 'casa');
@@ -13243,7 +13262,7 @@ document.addEventListener('submit', e => {
     E.pjEd = null; pjGravar(c, { agenda: { [k]: o } }).then(pjSyncAgenda); som('gota'); toast(novo ? 'Está na agenda de vocês ✓' : 'Mudou para todos ✓');
     enviarMsg({ tipo: 'txt', x: `📅 ${novo ? 'Marquei' : 'Mudei'}: ${o.t} · ${pjDataTxt(d)}${o.h ? ' às ' + o.h : ''}${o.l ? ' · ' + o.l : ''}` }); }
   if (q === 'pjHb') { const n = $('pjHbN').value.trim(); if (!n) return $('pjHbN').focus(); $('pjHbN').value = '';
-    pjGravar(c, { habs: { [pnId()]: { nome: n.slice(0, 40), por: eu, em: Date.now() } } }); enviarMsg({ tipo: 'txt', x: `🔁 Bora fazer juntos: ${n.slice(0, 40)}` }); }
+    const d30 = $('pjHbD30') && $('pjHbD30').checked; pjGravar(c, { habs: { [pnId()]: Object.assign({ nome: n.slice(0, 40), por: eu, em: Date.now() }, d30 ? { d30: hojeIso() } : {}) } }); enviarMsg({ tipo: 'txt', x: d30 ? `🏁 Desafio de 30 dias: ${n.slice(0, 40)}. Quem faz mais dias?` : `🔁 Bora fazer juntos: ${n.slice(0, 40)}` }); }
   if (q === 'pjCs') { const t = $('pjCsT').value.trim(), v = pnValor($('pjCsV').value); if (!t) return $('pjCsT').focus(); if (!(v > 0)) return $('pjCsV').focus();
     $('pjCsT').value = ''; $('pjCsV').value = ''; pjGravar(c, { casa: { [pnId()]: { t: t.slice(0, 40), v, de: eu, em: Date.now() } } }); som('gota'); }
   if (q === 'pjVs') { const t = $('pjVsT').value.trim(); if (!t) return $('pjVsT').focus(); $('pjVsT').value = '';
