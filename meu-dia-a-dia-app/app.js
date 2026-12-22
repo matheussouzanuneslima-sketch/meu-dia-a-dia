@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '315', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '316', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1332,6 +1332,7 @@ function detalheDia(k) {
 }
 
 /** Folgas do ano da agenda (e as pendentes que passaram para ele); o botão mostra todas. */
+const fgTexto = t => { t = String(t || '').trim(); return t && t === t.toUpperCase() ? maiuscula(t.toLowerCase()) : t; };
 function cardFolgas(ano) {
   const A = String(ano), hist = E.verTodasFolgas === 'todas', hoje = hojeIso();
   const tipoCurto = t => /BANCO/i.test(t) ? 'FBH' : /DAY/i.test(t) ? 'DAYOFF' : 'FC';
@@ -1339,7 +1340,7 @@ function cardFolgas(ano) {
   const todasF = E.folgas.map(f => ({ f, s: statusFolga(f) })).sort((x, y) => String(dataDe(y.f)).localeCompare(String(dataDe(x.f))));
   const linha = ({ f, s }) => { const [b, t] = corCodigo(tipoCurto(f.tipo)), d = dataDe(f);
     return `<div class="row fg-l" data-a="editarFolga" data-id="${esc(f.id)}"><div class="fg-d">${d ? `<b>${+d.slice(8)}</b><small>${MESES[+d.slice(5, 7) - 1].slice(0, 3)}</small>` : '<b>—</b>'}</div>
-      <div class="t"><b><span class="pill" style="background:${b};color:${t};padding:1px 7px;margin-right:6px">${tipoCurto(f.tipo)}</span>${esc(f.anotacoes || maiuscula(f.tipo.toLowerCase()))}</b><small>${f.folga ? 'folga ' + fmt(f.folga) : 'sem data de folga'}${f.trabalhada ? ' · trabalhado ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
+      <div class="t"><b>${esc(fgTexto(f.anotacoes || f.tipo))}</b><small><span class="pill" style="background:${b};color:${t}">${tipoCurto(f.tipo)}</span>${f.folga ? 'folga ' + fmtCurto(f.folga) : 'sem folga'}${f.trabalhada ? ' · trab. ' + fmtCurto(f.trabalhada) : ''}</small></div><span class="pill ${s.cls}">${s.txt}</span></div>`; };
   const pend = todasF.filter(x => !x.f.folga), porAno = {};
   pend.forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (porAno[y] = porAno[y] || []).push(x); });
   const doAno = todasF.filter(x => x.f.folga && x.f.folga > hoje);

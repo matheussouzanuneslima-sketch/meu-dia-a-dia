@@ -6597,3 +6597,8 @@
   .ord { font-size: .8em; vertical-align: .25em; margin-left: 0; }
   button.fg-ano { width: 100%; background: none; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); padding: 12px 2px !important; margin: 0 !important; font: inherit; color: inherit; cursor: pointer; text-align: left; font-weight: 800; }
   button.fg-ano span { display: inline-flex; align-items: center; gap: 6px; } button.fg-ano svg { width: 14px; height: 14px; transition: transform .2s; } button.fg-ano.ab svg { transform: rotate(90deg); }
+  /* evita a "pesquisa por toque" do Google ao tocar em textos do app */
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, select, [contenteditable], [contenteditable] *, .nt-ed, .nt-ed *, .ch-txt, .msg-t, .bn-txt { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  .fg-l { align-items: center; } .fg-l .t { min-width: 0; flex: 1; } .fg-l .t b, .fg-l .t small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-l .t small { display: flex; align-items: center; gap: 6px; } .fg-l .t small .pill { padding: 1px 6px !important; font-size: 10px !important; flex: none; } .fg-l > .pill { flex: none; white-space: nowrap; font-size: 11px !important; padding: 4px 9px !important; }
