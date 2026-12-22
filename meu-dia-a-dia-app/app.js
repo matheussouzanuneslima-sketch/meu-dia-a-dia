@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '328', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '329', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13500,7 +13500,7 @@ function telaLoja(aba) {
     corpo = nota('Cada compra vira uma ilha nova no seu jardim. Dá para ter mais de uma do mesmo ambiente.') + `<div class="lj-g lj-g2">${AMBIENTES.map(x => { const livre = ambLivre(x.id), m = x.meta ? ambMeta(x) : null, n = il.filter(k => jdBio(k) === x.id).length, conf = E.ljConf === 'amb:' + x.id, preco = E.dono ? 0 : x.p;
       return `<button class="lj-it ${conf ? 'conf' : ''} ${!livre || moedas() < preco ? 'falta' : ''}" data-a="lojaItem" data-v="amb:${x.id}" data-p="${preco}">${img3d('amb:' + x.id)}<b>${esc(x.n)}</b>${n ? `<i class="lj-n">${n}</i>` : ''}
         <small>${!livre ? `${ic('lock')} ${Math.min(m.v, m.alvo)}/${m.alvo}` : conf ? 'Toque de novo para comprar' : preco ? `${MOEDA} ${preco}` : 'Grátis'}</small></button>`; }).join('')}</div>`; }
-  if (a === 'animais') corpo = nota('Eles andam, pulam e voam pela ilha. Toque neles lá dentro.') + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id))).join('')}</div>`;
+  if (a === 'animais') corpo = ovoHtml() + `<div class="lj-g">${LOJA.animais.map(([id, , n, p]) => item('ani:' + id, n, p, img3d('ani:' + id) + `<i class="lj-rar ${rarDe(p)[1]}">${rarDe(p)[0]}</i>`)).join('')}</div>`;
   if (a === 'jardim') corpo = nota('Depois de comprar, você escolhe o lugar e gira do jeito que quiser.') + `<div class="lj-g">${LOJA.jardim.map(([id, , n, p]) => { const ep = EPOCA_ENF[id], fora = ep && !E.dono && !ambNaEpoca(ep); return item('jd:' + id, n, p, img3d('jd:' + id), fora ? `${ic('lock')} ${esc(EPOCA_QUANDO[ep].replace(/^de /, '').replace('nas semanas da Páscoa', 'Na Páscoa'))}` : '', fora); }).join('')}</div>`;
   if (a === 'sementes') corpo = nota('Sementes raras para plantar. Depois de comprar, aparecem na hora de escolher a semente.') + Object.entries(Object.keys(JARDIM_ESP).filter(e => JARDIM_ESP[e].p).reduce((m, e) => ((m[JARDIM_ESP[e].g] = m[JARDIM_ESP[e].g] || []).push(e), m), {}))
     .map(([gr, es]) => `<div class="lj-gt">${esc(gr)}</div><div class="lj-g">${es.map(e => item('sem:' + e, e, JARDIM_ESP[e].p, img3d('sem:' + e))).join('')}</div>`).join('');
@@ -13515,7 +13515,7 @@ function telaLoja(aba) {
     <details class="lj-como"><summary>Como ganhar moedas</summary>${MOEDA_REGRAS.map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}
       <small>Até agora: ${g.hab} hábitos · ${g.flores} flores · ${g.conq} conquistas · ${g.vit} vitórias · ${g.moeJ || 0} dos jogos = ${g.total.toLocaleString('pt-BR')} moedas</small></details>
     <div class="lj-abas">${LOJA_ABAS.map(([k, t]) => `<button class="${a === k ? 'on' : ''}" data-a="lojaAba" data-v="${k}">${t}</button>`).join('')}</div>
-    ${corpo}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'largo');
+    ${a === 'animais' || a === 'jardim' ? ofertasLoja(item) : ''}${corpo}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'largo');
   pintar3D($('veu')); x3Fotos($('veu')); const on = $('veu').querySelector('.lj-abas .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 function lojaItem(id, preco) {
@@ -13698,7 +13698,7 @@ function telaJardim() {
     <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(jdIlhaNome(ambId))}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
     <div class="jd-edbar"><span id="jdEdDica">Toque em algo para escolher</span><div><span class="jd-zm"><button class="zm" data-a="jdZoom" data-v="-1" aria-label="Afastar">${ic('minus')}</button><button class="zm" data-a="jdZoom" data-v="1" aria-label="Aproximar">${ic('plus')}</button></span><button data-a="jdGirar">${ic('refresh')}<small>Girar</small></button><button data-a="jdGuardar">${ic('box')}<small>Guardar</small></button><button data-a="jdEditar" class="pr">${ic('check')}<small>Pronto</small></button></div></div>
     </div>
-  ${guardados}</div>${ed ? '' : info}
+  ${guardados}</div>${ed ? '' : info + jdMissoesCard()}
   ${ed || !IL_ON ? '' : `<button class="jd-il" data-a="jogoIlhas"><i class="il-arte">${IL_ARTE}</i><span><b>Ilhas no céu</b><small>${(jgRec().ilhas || {}).rec ? `Recorde ${jgRec().ilhas.rec}` : 'Ganhe moedas pulando'}</small></span><em>Jogar</em></button>`}
   <div class="tsec"><b>Ambientes</b></div>
   <div class="jd-ambs">${ambs}</div>
@@ -15872,7 +15872,7 @@ const _jgResultado = jgResultado;
 jgResultado = function (tipo) { try { jgRegistra(tipo); } catch (e) {} return _jgResultado(tipo); };
 function jgRegistra(tipo) { const v = $('veu'), t = v && v.querySelector('.painel.jgx .jgx-h b'), n = t && t.textContent.trim(); if (!n || /^(Como jogar|Conquistas|Personalizar|Meus números)$/.test(n)) return;
   const k = n + tipo; if (jgRegistra.u === k && Date.now() - jgRegistra.t < 4000) return; jgRegistra.u = k; jgRegistra.t = Date.now();
-  const r = jgRec(), num_ = Object.assign({}, r.num), x = jgN(r, n); x[tipo] = num(x[tipo]) + 1; x.s = tipo === 'v' ? num(x.s) + 1 : 0; x.m = Math.max(num(x.m), x.s); x.u = hojeIso(); num_[n] = x; jgSalvar('num', num_);
+  const r = jgRec(), num_ = Object.assign({}, r.num), x = jgN(r, n); x[tipo] = num(x[tipo]) + 1; x.s = tipo === 'v' ? num(x.s) + 1 : 0; x.m = Math.max(num(x.m), x.s); x.u = hojeIso(); num_[n] = x; jgSalvar('num', num_); if (tipo === 'v') { const sv = jgRec().semV || {}; jgSalvar('semV', { i: semanaIni(), n: (sv.i === semanaIni() ? num(sv.n) : 0) + 1 }); }
   const ds = jgDesafio(); if (tipo === 'v' && n === ds.n && jgRec().des !== hojeIso()) { jgSalvar('des', hojeIso()); jgSalvar('desN', num(jgRec().desN) + 1); jgGanha(30, 1600); setTimeout(() => toast('Desafio do dia cumprido! +30 moedas'), 1800); }
   try { torneioCheca(); jgConqCheck(); } catch (e) {} }
 function jgNumeros() { const r = jgRec(), l = Object.entries(r.num || {}).map(([n, x]) => [n, jgN(r, n)]).sort((a, b) => (b[1].v + b[1].e + b[1].d) - (a[1].v + a[1].e + a[1].d));
@@ -15916,3 +15916,36 @@ function emotesRecebidos(l, eu) { const ab = partidaAberta(); l.forEach(p => { c
   if (ab && ab.id === p.id) { emoteMostra(m.e, String((p.nomes || {})[m.de] || 'Amigo').split(' ')[0]); try { jgSom('toc'); } catch (x) {} } }); }
 setInterval(() => { try { emoteBotao(); } catch (e) {} }, 2000);
 Object.assign(ACOES, { jgNumeros: () => jgNumeros() });
+
+/* ===== Jardim v329 ===== */
+/* 88 · missões semanais */
+const JD_MIS = [
+  ['hab', 'Marque hábitos em 5 dias', 5, () => { const ini = semanaIni(), hs = habitosAtivos(); let n = 0; for (let d = ini; d <= hojeIso(); d = somaDias(d, 1)) if (hs.some(h => feito(d, h.ID))) n++; return n; }],
+  ['dia', 'Escreva no diário 3 dias', 3, () => T('Diario').filter(d => String(d.Data).slice(0, 10) >= semanaIni() && (d.Texto || d.Humor)).length],
+  ['fin', 'Anote 5 gastos', 5, () => T('Lancamentos').filter(l => String(l.Data).slice(0, 10) >= semanaIni() && String(l.Data).slice(0, 10) <= hojeIso()).length],
+  ['jog', 'Vença 3 partidas nos jogos', 3, () => { const sv = jgRec().semV || {}; return sv.i === semanaIni() ? num(sv.n) : 0; }],
+  ['nota', 'Crie 2 anotações', 2, () => T('Notas').filter(n => String(n.Data).slice(0, 10) >= semanaIni()).length]
+];
+function jdMissoes() { const k = Math.floor(paraDate(semanaIni()).getTime() / (7 * 864e5)), l = JD_MIS.slice(); for (let i = 0; i < 2; i++) l.splice((k + i * 3) % l.length, 1);
+  const pegas = (lojaDados().r || []); return l.map(([id, t, alvo, f]) => { let v = 0; try { v = f(); } catch (e) {} return { id, t, alvo, v: Math.min(v, alvo), ok: v >= alvo, pegou: pegas.includes('mis:' + semanaIni() + ':' + id) }; }); }
+function jdMissoesCard() { if (!jardimEstado()) return ''; const ms = jdMissoes(), falta = 6 - ((paraDate(hojeIso()).getDay() + 6) % 7);
+  return `<div class="card jd-mis"><div class="tsec"><b>Missões da semana</b><small>${falta ? `faltam ${plural(falta + 1, 'dia', 'dias')}` : 'último dia'}</small></div>${ms.map(m => `<div class="jm ${m.pegou ? 'pegou' : m.ok ? 'ok' : ''}"><div class="jm-t"><b>${esc(m.t)}</b><div class="jm-bar"><i style="width:${m.v / m.alvo * 100}%"></i></div></div>${m.pegou ? `<em>${ic('check')}</em>` : m.ok ? `<button class="jm-pega" data-a="jdMissao" data-v="${m.id}">+40</button>` : `<small>${m.v}/${m.alvo}</small>`}</div>`).join('')}</div>`; }
+/* 89 · raridade dos bichos e ovo surpresa */
+const rarDe = p => p >= 220 ? ['Lendário', 'r3'] : p >= 150 ? ['Raro', 'r2'] : ['Comum', 'r1'];
+const OVO_PRECO = 150;
+function ovoHtml() { const falta = LOJA.animais.filter(x => !lojaTem('ani:' + x[0])).length, conf = E.ljConf === 'ovo';
+  return `<button class="lj-ovo ${conf ? 'conf' : ''}" data-a="lojaOvo" ${falta ? '' : 'disabled'}><svg viewBox="0 0 40 48" class="ovo-i"><path d="M20 2C10 2 3 18 3 30a17 17 0 0034 0C37 18 30 2 20 2z" fill="#fde7c7" stroke="#d9a35b" stroke-width="2"/><path d="M6 26l6-4 5 5 6-5 5 5 6-4" fill="none" stroke="#e07a5f" stroke-width="2.4" stroke-linejoin="round"/><circle cx="14" cy="36" r="2.5" fill="#81b29a"/><circle cx="26" cy="38" r="2" fill="#f2cc8f"/></svg>
+    <span><b>Ovo surpresa</b><small>${!falta ? 'Você já tem todos os bichos' : conf ? 'Toque de novo para abrir' : 'Comum, raro ou lendário'}</small></span><em>${MOEDA} ${OVO_PRECO}</em></button>`; }
+function lojaOvo() { const l = LOJA.animais.filter(x => !lojaTem('ani:' + x[0])); if (!l.length) return; if (moedas() < OVO_PRECO) return toast(`Faltam ${OVO_PRECO - moedas()} moedas`, true);
+  if (E.ljConf !== 'ovo') { E.ljConf = 'ovo'; vibrar(8); return telaLoja(); } E.ljConf = '';
+  const pesos = l.map(x => ({ r1: 6, r2: 3, r3: 1 })[rarDe(x[3])[1]]), tot = pesos.reduce((a, b) => a + b, 0); let s = Math.random() * tot, k = 0; while (s > pesos[k]) { s -= pesos[k]; k++; }
+  const x = l[Math.min(k, l.length - 1)]; if (!lojaComprar('ani:' + x[0], OVO_PRECO)) return; telaLoja(); setTimeout(() => toast(`Saiu: ${x[2]} · ${rarDe(x[3])[0]}!`), 200); try { jgFx.confete(); } catch (e) {} }
+/* 90 · ofertas da semana (30% off) */
+function ofertasLoja(item) { const k = Math.floor(paraDate(semanaIni()).getTime() / (7 * 864e5)), l = [].concat(LOJA.animais.map(x => ['ani:' + x[0], x[2], x[3]]), LOJA.jardim.filter(x => !EPOCA_ENF[x[0]]).map(x => ['jd:' + x[0], x[2], x[3]]));
+  const of = []; for (let i = 0; of.length < 3 && i < 40; i++) { const x = l[(k * 13 + i * 17) % l.length]; if (!of.includes(x)) of.push(x); }
+  const vis = of.filter(x => !lojaTem(x[0])); if (!vis.length) return '';
+  return `<div class="lj-of"><div class="lj-gt">Ofertas da semana <small>30% off até domingo</small></div><div class="lj-g">${vis.map(([id, n, p]) => { const pd = Math.round(p * .7 / 5) * 5; return item(id, n, pd, img3d(id) + '<i class="lj-desc">-30%</i>', `<s>${p}</s> ${MOEDA} ${pd}`); }).join('')}</div></div>`; }
+Object.assign(ACOES, {
+  jdMissao: ({ v }) => { const m = jdMissoes().find(x => x.id === v); if (!m || !m.ok) return; if (lojaReceber(40, 'mis:' + semanaIni() + ':' + v) !== false) { som('festa'); vibrar([20, 30, 20]); toast('+40 moedas'); } render(); },
+  lojaOvo: () => lojaOvo(),
+});
