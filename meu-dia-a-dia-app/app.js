@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '318', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '319', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6150,7 +6150,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   $('main').innerHTML = TELAS[E.tela](); colherMais();
   if (E.tela === 'jogos') requestAnimationFrame(() => jgArtes($('main')));
   if (E.tela === 'inicio') setTimeout(() => enfeitarFesta(), 700);
-  if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); }
+  if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); } else { const mm = $('main'); semReprise(mm, true); requestAnimationFrame(() => semReprise(mm, true)); }
   const sideTopo = $('side').scrollTop; // o menu não volta para o topo a cada troca de tela
   $('side').innerHTML = menuLateral();
   $('side').scrollTop = sideTopo; requestAnimationFrame(ajustarSide);
