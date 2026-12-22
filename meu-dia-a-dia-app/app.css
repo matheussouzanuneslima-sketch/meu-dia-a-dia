@@ -6626,3 +6626,5 @@
   html[data-theme="dark"] body { --acct: color-mix(in srgb, var(--acc, #3b82f6) 48%, #fff) !important; }
   html[data-theme="dark"] :is(.cpq-at, .cpq-slots, .cp-ops, .chips, .nt-vis) button.on, html[data-theme="dark"] .fc-g button.sel { color: color-mix(in srgb, var(--acc, #3b82f6) 35%, #fff) !important; }
   @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) body { --acct: color-mix(in srgb, var(--acc, #3b82f6) 48%, #fff) !important; } }
+  .nb-ck.sub { margin-left: 28px; } .nb-ck.sub .nb-cb { width: 16px; height: 16px; }
+  .entrada .dia-foto { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 14px; margin-top: 8px; }

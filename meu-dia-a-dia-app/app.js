@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '324', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '325', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4444,6 +4444,7 @@ function salvarRemedio() {
 // =====================================================================
 function alertas() {
   const hoje = hojeIso(), ym = hoje.slice(0, 7), out = [];
+  T('Notas').filter(n => n.Lembrete && String(n.Lembrete).slice(0, 10) <= hoje && String(n.Lembrete).slice(0, 10) >= somaDias(hoje, -3)).forEach(n => out.push({ ic: '📝', bg: 'var(--o2)', t: tituloNota(n), s: 'Lembrete ' + (String(n.Lembrete).slice(0, 10) === hoje ? 'às ' + String(n.Lembrete).slice(11, 16) : fmtCurto(String(n.Lembrete).slice(0, 10))), p: 'po', pt: 'Nota', a: 'verNota', id: n.ID, ord: 8 }));
   remediosEmUso().forEach(r => { const e = estoqueRem(r); if (e && e.dias <= 5) out.push({ ic: '💊', bg: 'var(--r2)', t: 'Comprar ' + r.Nome, s: e.dias <= 0 ? 'O estoque acabou' : `Acaba em ${plural(e.dias, 'dia', 'dias')}`, p: e.dias <= 2 ? 'pr' : 'po', pt: e.dias <= 0 ? 'Acabou' : emDias(e.dias), a: 'editarRemedio', id: r.ID, ord: 5 + e.dias }); });
   T('Filmes').filter(f => f.Estreia && f.Status !== 'Assistido' && String(f.Estreia).slice(0, 10) >= hoje && difDias(hoje, String(f.Estreia).slice(0, 10)) <= 7).forEach(f => { const n = difDias(hoje, String(f.Estreia).slice(0, 10)); out.push({ ic: '🎬', bg: 'var(--b2)', t: 'Estreia: ' + f.Titulo, s: fmt(String(f.Estreia).slice(0, 10)) + (f.Onde ? ' · ' + f.Onde : ''), p: n ? 'pb' : 'po', pt: n ? emDias(n) : 'Hoje', a: 'editarFilme', id: f.ID, ord: 30 + n }); });
   if (!E.dias[hoje] && usaPresenca()) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
@@ -5216,7 +5217,7 @@ function telaDiario() {
       ${cartaoSono()}${cartaoPadroes()}
       ${lembra.length ? `<div class="card lembr"><div class="sec">Lembranças</div>${lembra.map(({ l, d }) => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${l} · ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}</div>`).join('')}</div>` : ''}
       <div class="card"><div class="sec">Anotações de ${MESES[m - 1]}</div>
-      ${doMes.map(d => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${maiuscula(SEMANA[paraDate(d.Data).getDay()])}, ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}</div>`).join('') || '<div class="vazio">Nada escrito neste mês ainda.</div>'}</div>
+      ${doMes.map(d => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${maiuscula(SEMANA[paraDate(d.Data).getDay()])}, ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}${d.Foto ? `<img class="dia-foto" src="${esc(d.Foto)}" alt="" loading="lazy">` : ''}</div>`).join('') || '<div class="vazio">Nada escrito neste mês ainda.</div>'}</div>
     </div>
   </div>`;
 }
@@ -5226,9 +5227,9 @@ function abrirDiario(k, humor) {
   abrirForm({
     titulo: k === hojeIso() ? 'Como foi seu dia?' : maiuscula(SEMANA[paraDate(k).getDay()]) + ', ' + fmt(k),
     sub: `<div class="humores" id="humSel">${[1, 2, 3, 4, 5].map(n => `<button class="${E.humorSel === n ? 'sel' : ''}" data-a="humorForm" data-v="${n}" aria-label="${HUMOR[n].n}">${ic('f' + n)}</button>`).join('')}</div>`,
-    campos: [{ k: 'Dormiu', l: 'Dormiu às', t: 'hora', meia: 1 }, { k: 'Acordou', l: 'Acordou às', t: 'hora', meia: 1 }, { k: 'Texto', l: 'Sobre o dia', t: 'area', ph: 'O que aconteceu, como você se sentiu, algo para lembrar…' }],
+    campos: [{ k: 'Dormiu', l: 'Dormiu às', t: 'hora', meia: 1 }, { k: 'Acordou', l: 'Acordou às', t: 'hora', meia: 1 }, { k: 'Texto', l: 'Sobre o dia', t: 'area', ph: 'O que aconteceu, como você se sentiu, algo para lembrar…' }, { k: 'Foto', l: 'Foto do dia', t: 'capa', busca: 'lugar', ic: 'camera', col: 2 }],
     valores: d || { Data: k, Texto: '' },
-    salvar: o => { o.Humor = E.humorSel || ''; o.Sono = horasSono(o.Dormiu, o.Acordou) || o.Sono || ''; fecharVeu(); if (!o.Humor && !o.Texto) return d ? excluirItem('Diario', k, 'Dia apagado do diário') : null; salvarItem('Diario', o, 'Diário salvo ✓'); },
+    salvar: o => { o.Humor = E.humorSel || ''; o.Sono = horasSono(o.Dormiu, o.Acordou) || o.Sono || ''; fecharVeu(); if (!o.Humor && !o.Texto && !o.Foto) return d ? excluirItem('Diario', k, 'Dia apagado do diário') : null; salvarItem('Diario', o, 'Diário salvo ✓'); },
     excluir: d && (() => { fecharVeu(); excluirItem('Diario', k, 'Dia apagado do diário'); }),
   });
 }
@@ -9826,7 +9827,7 @@ const MODELOS_NOTA = {
   Projeto: ['🚀', 'Noite', `<div class="nb-call"><span class="nb-ce" contenteditable="false">🎯</span><div class="nb-cc">Objetivo:</div></div><h3>Tarefas</h3>${ck()}${ck()}${ck()}<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt">Ideias</div></div><div class="nb-tgc"><p><br></p></div></div>`],
 };
 const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Título', 'Título grande', 'H1'], ['h2', 'Subtítulo', 'Título menor', 'H2'], ['check', 'Checklist', 'Lista de tarefas', 'i:habits'], ['lista', 'Lista', 'Com marcadores', '•'],
-  ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', 'i:flag'], ['cit', 'Citação', 'Trecho em destaque', '“'], ['tab', 'Tabela', 'Com fórmulas, como planilha', 'i:tbl'],
+  ['sub', 'Subtarefa', 'Item recuado dentro de outro', '↳'], ['num', 'Lista numerada', '1, 2, 3…', '1.'], ['tg', 'Alternância', 'Abre e fecha o conteúdo', '▸'], ['call', 'Destaque', 'Caixa colorida com ícone', 'i:flag'], ['cit', 'Citação', 'Trecho em destaque', '“'], ['tab', 'Tabela', 'Com fórmulas, como planilha', 'i:tbl'],
   ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', 'i:camera'], ['arq', 'Arquivo', 'PDF, documento, planilha…', 'i:clip'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', 'i:page'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'],
   ['cols', 'Duas colunas', 'Texto lado a lado', 'i:cols'], ['toc', 'Sumário', 'Lista dos títulos da página', 'i:toc'], ['data', 'Data de hoje', 'Escreve a data', 'i:calendar'], ['hora', 'Hora agora', 'Escreve a hora', 'i:clock'], ['dh', 'Data e hora', 'Escreve as duas', 'i:clock2']];
 /** Só deixa o que o editor sabe mostrar (nada de scripts). */
@@ -9922,7 +9923,7 @@ function inserirBloco(tipo) {
   const d = $('ntDoc'); if (!d) return; d.focus(); { const s = getSelection(); if (E.nbUlt && (!s.rangeCount || !d.contains(s.anchorNode))) { s.removeAllRanges(); s.addRange(E.nbUlt); } } let b = blocoAtual();
   if (b && /^\/\S*$/.test(b.textContent.trim())) { b.innerHTML = '<br>'; }
   const vazio = b && !b.textContent.trim() && !b.querySelector('img,table,hr');
-  const h = { texto: '<p><br></p>', h1: '<h2><br></h2>', h2: '<h3><br></h3>', check: ck(), lista: '<ul><li><br></li></ul>', num: '<ol><li><br></li></ol>', cit: '<blockquote><br></blockquote>', cod: '<pre class="nb-code"><br></pre>',
+  const h = { texto: '<p><br></p>', h1: '<h2><br></h2>', h2: '<h3><br></h3>', check: ck(), sub: ck().replace('nb-ck', 'nb-ck sub'), lista: '<ul><li><br></li></ul>', num: '<ol><li><br></li></ol>', cit: '<blockquote><br></blockquote>', cod: '<pre class="nb-code"><br></pre>',
     tg: '<div class="nb-tg aberto"><div class="nb-tgh"><span class="nb-tga" contenteditable="false"></span><div class="nb-tgt"><br></div></div><div class="nb-tgc"><p><br></p></div></div>',
     call: '<div class="nb-call"><span class="nb-ce" contenteditable="false">💡</span><div class="nb-cc"><br></div></div>', hr: '<hr><p><br></p>',
     tab: `<table class="nb-tb"><tbody><tr><td><b>Item</b></td><td><b>Valor</b></td><td><b>Obs.</b></td></tr>${'<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(3)}</tbody></table><p><br></p>`,
@@ -10564,6 +10565,9 @@ function notaMaisOpcoes() {
       <button data-a="notaFixar">${ic('pinf')} ${n.Fixa ? 'Desafixar do mural' : 'Fixar no mural'}</button>
       <button data-a="notaInicio">${ic('home')} ${n.Inicio ? 'Tirar da tela inicial' : 'Fixar na tela inicial'}</button>
       <button data-a="notaLista">${ic('list')} ${itensNota(n).length ? 'Tirar a lista simples' : 'Lista simples no topo'}</button>
+      <button data-a="notaLembrete">${ic('bell')} ${n.Lembrete ? 'Lembrete: ' + fmtCurto(String(n.Lembrete).slice(0, 10)) + ' ' + String(n.Lembrete).slice(11, 16) : 'Me lembrar desta nota'}</button>
+      <button data-a="notaDitar">${ic('mic')} Ditar por voz</button>
+      <button data-a="notaPdf">${ic('save')} Baixar em PDF</button>
       <button data-a="notaMover">${ic('folder')} Mover para dentro de outra página</button>
       <button data-a="notaDuplicar">${ic('repeat')} Duplicar</button>
       ${T('Notas').some(x => x.ID === n.ID) ? `<button class="perigo" data-a="notaApagar">${ic('trash')} Apagar página</button>` : ''}</div></div>
@@ -15515,6 +15519,8 @@ const AVISADOS = new Set();
 function agendarAvisos() {
   if (!liga('AvisosCel') || !('Notification' in window) || Notification.permission !== 'granted') return;
   const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+  /* 63 · lembrete das notas */
+  try { const agoraIso = hoje + 'T' + pad(agora.getHours()) + ':' + pad(agora.getMinutes()), mem = ls.get('mdd_notalem') || []; T('Notas').filter(n => n.Lembrete && String(n.Lembrete) <= agoraIso && String(n.Lembrete) >= somaDias(hoje, -1) && !mem.includes(n.ID + n.Lembrete)).forEach(n => { mem.push(n.ID + n.Lembrete); ls.set('mdd_notalem', mem.slice(-60)); avisar('Lembrete: ' + tituloNota(n), String(n.Texto || '').slice(0, 80)); }); } catch (e) {}
   /* 50 · estreia esperada: aviso no dia */
   try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch (e) {}
   /* 20 · férias perto do prazo: aviso com 60, 30 e 7 dias (uma vez cada) */
@@ -15812,4 +15818,16 @@ function cartaoMedidas() { const ms = medidas(), ps = ms.filter(m => num(m.peso)
 Object.assign(ACOES, {
   novaMedida: () => { const ms = medidas(), u = ms[ms.length - 1] || {}; abrirForm({ titulo: 'Peso e medidas', campos: [{ k: 'peso', l: 'Peso (kg)', t: 'num', meia: 1 }, { k: 'cintura', l: 'Cintura (cm)', t: 'num', meia: 1 }, { k: 'quadril', l: 'Quadril (cm)', t: 'num', meia: 1 }, { k: 'd', l: 'Data', t: 'date', meia: 1 }],
     valores: { d: hojeIso(), peso: u.peso || '', cintura: u.cintura || '', quadril: u.quadril || '' }, salvar: o => { const l = medidas().filter(m => m.d !== o.d); l.push({ d: o.d || hojeIso(), peso: num(o.peso) || '', cintura: num(o.cintura) || '', quadril: num(o.quadril) || '' }); fecharVeu(); salvarConfig({ Medidas: JSON.stringify(l.slice(-200)) }, 'Registrado ✓'); } }); },
+});
+
+/* ===== Notas v325 ===== */
+Object.assign(ACOES, {
+  notaLembrete: () => { const n = E.nota; abrirForm({ titulo: 'Lembrete da nota', sub: esc(tituloNota(n)), campos: [{ k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Hora', t: 'hora', meia: 1 }], valores: { d: n.Lembrete ? String(n.Lembrete).slice(0, 10) : somaDias(hojeIso(), 1), h: n.Lembrete ? String(n.Lembrete).slice(11, 16) : '09:00' },
+    salvar: o => { E.nota.Lembrete = o.d ? `${o.d}T${o.h || '09:00'}` : ''; gravarNota(true); toast(E.nota.Lembrete ? 'Vou te lembrar ✓' : 'Lembrete tirado'); desenharNota(); }, excluir: n.Lembrete && (() => { E.nota.Lembrete = ''; gravarNota(true); desenharNota(); }) }); },
+  notaDitar: () => { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return toast('Este celular não deixa ditar aqui.', true); desenharNota(); const rec = new R(); rec.lang = 'pt-BR'; rec.interimResults = false; rec.continuous = false;
+    toast('Pode falar…'); rec.onresult = ev => { const t = [...ev.results].map(x => x[0].transcript).join(' ').trim(); if (!t) return; const ed = document.querySelector('#veu .nb-body, #veu [contenteditable="true"]'); if (ed) { ed.insertAdjacentHTML('beforeend', `<p>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</p>`); ed.dispatchEvent(new Event('input', { bubbles: true })); } toast('Texto colocado na nota ✓'); };
+    rec.onerror = () => toast('Não deu para ouvir. Tente de novo.', true); try { rec.start(); } catch (e) {} },
+  notaPdf: () => { gravarNota(true); const n = E.nota, corpo = n.Html || esc(n.Texto || '').replace(/\n/g, '<br>');
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(tituloNota(n))}</title><style>body{font:15px/1.6 system-ui,sans-serif;color:#222;margin:32px;max-width:720px}h1{font-size:26px;margin:0 0 4px}small{color:#888}.nb-ck{display:flex;gap:8px}.nb-ck.sub{margin-left:26px}.nb-cb{width:14px;height:14px;border:1.5px solid #888;border-radius:4px;flex:none;margin-top:5px}.nb-ck.ok .nb-ct{text-decoration:line-through;color:#888}table{border-collapse:collapse}td{border:1px solid #ddd;padding:4px 8px}img{max-width:100%}.nb-call{background:#f4f1ea;border-radius:10px;padding:8px 12px;display:flex;gap:8px}</style></head><body><h1>${n.Icone ? n.Icone + ' ' : ''}${esc(tituloNota(n))}</h1><small>${fmt(n.Data || hojeIso())}</small><div>${corpo}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
+    const w = window.open('', '_blank'); if (!w) return toast('Libere as janelas para baixar o PDF.', true); w.document.open(); w.document.write(html); w.document.close(); },
 });
