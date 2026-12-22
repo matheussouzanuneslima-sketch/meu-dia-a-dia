@@ -181,26 +181,44 @@ const PECAS = {
 const MC_ = { w: { mad: 0xe9cf9f, veio: 0xb88a52 }, b: { mad: 0x3a2418, veio: 0x140a05 } };
 const matC = lado => mt('clas' + lado, () => { const c = MC_[lado], t = tex('clas' + lado, 512, T_MADEIRA(c.mad, c.veio), [1, 2]); return fis({ map: t, bumpMap: t, bumpScale: .5, roughness: .38, clearcoat: .9, clearcoatRoughness: .18 }); });
 const feltroC = () => mt('feltroC', () => std({ color: 0x1f5a34, roughness: 1 }));
-function baseC(lado, corpo) { const g = G(), m = matC(lado), BASE = [[0, 0], [.37, 0], [.38, .02], [.38, .07], [.35, .09], [.365, .11], [.335, .14], [.27, .17], [.22, .2]];
-  g.add(msh(lathe('c' + corpo.k, BASE.concat(corpo.p), 64), m)); const f = msh(GC.feltroC || (GC.feltroC = new T.CircleGeometry(.37, 40)), feltroC(), 0, .002, 0); f.rotation.x = Math.PI / 2; g.add(f); return g; }
+/* Peças clássicas torneadas: perfis suavizados (curva passando pelos pontos), 96 gomos, coroas e cruz com bordas arredondadas. */
+const liso = (pts, n = 7) => { const c = new T.CatmullRomCurve3(pts.map(([r, y]) => new T.Vector3(r, y, 0)), false, 'centripetal', .5); return c.getPoints(Math.max(24, pts.length * n)).map(v => [Math.max(0, v.x), v.y]); };
+const torno = (k, pts) => GC[k] || (GC[k] = (() => { const g = new T.LatheGeometry(liso(pts).map(([r, y]) => new T.Vector2(r, y)), 96); g.computeVertexNormals(); return g; })());
+const BASE2 = [[0, 0], [.36, 0], [.384, .01], [.392, .035], [.388, .065], [.37, .082], [.358, .092], [.364, .106], [.368, .118], [.352, .134], [.31, .152], [.27, .166], [.24, .184], [.225, .205]];
+function baseC(lado, corpo) { const g = G(), m = matC(lado);
+  g.add(msh(torno('c2' + corpo.k, BASE2.concat(corpo.p)), m)); const f = msh(GC.feltroC || (GC.feltroC = new T.CircleGeometry(.37, 48)), feltroC(), 0, .002, 0); f.rotation.x = Math.PI / 2; g.add(f); return g; }
+const anelC = (k, r, y, esp, m) => { const a = msh(GC['anel' + k] || (GC['anel' + k] = new T.TorusGeometry(r, esp, 16, 96)), m, 0, y, 0); a.rotation.x = Math.PI / 2; return a; };
+function setor(r0, r1, a0, a1, alt) { const sh = new T.Shape(); sh.absarc(0, 0, r1, a0, a1, false); sh.absarc(0, 0, r0, a1, a0, true); sh.closePath();
+  const g = new T.ExtrudeGeometry(sh, { depth: alt, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 4, curveSegments: 16 }); g.rotateX(-Math.PI / 2); g.computeVertexNormals(); return g; }
+function cruzGeo() { const sh = new T.Shape(), a = .034, b = .1, h = .13; sh.moveTo(-a, -h); sh.lineTo(a, -h); sh.lineTo(a, .02); sh.lineTo(b, .02); sh.lineTo(b, .085); sh.lineTo(a, .085); sh.lineTo(a, h); sh.lineTo(-a, h); sh.lineTo(-a, .085); sh.lineTo(-b, .085); sh.lineTo(-b, .02); sh.lineTo(-a, .02); sh.closePath();
+  const g = new T.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: true, bevelThickness: .016, bevelSize: .014, bevelSegments: 5, curveSegments: 8 }); g.translate(0, 0, -.025); g.computeVertexNormals(); return g; }
 const CLASSICO = {
-  P(l) { const g = baseC(l, { k: 'P', p: [[.17, .26], [.13, .38], [.11, .47], [.165, .5], [.165, .535], [.09, .56], [0, .57]] }); g.add(msh(esf('cabP', .145, 40, 28), matC(l), 0, .67, 0)); return g; },
-  R(l) { const g = baseC(l, { k: 'R', p: [[.2, .28], [.17, .58], [.215, .64], [.25, .67], [.25, .9], [0, .9]] }), m = matC(l);
-    const mer = GC.merC || (GC.merC = new T.BoxGeometry(.1, .1, .09)); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, b = msh(mer, m, Math.cos(a) * .2, .95, Math.sin(a) * .2); b.rotation.y = -a; g.add(b); }
-    const d = msh(GC.dentroC || (GC.dentroC = new T.CircleGeometry(.17, 32)), mt('dentroC', () => std({ color: 0x120a06, roughness: 1 })), 0, .905, 0); d.rotation.x = -Math.PI / 2; g.add(d); return g; },
-  N(l) { const g = baseC(l, { k: 'N', p: [[.24, .24], [.21, .3], [0, .31]] }), m = matC(l);
-    if (!GC.cavC) { const sh = new T.Shape(), P = [[-.2, 0], [.2, 0], [.19, .17], [.27, .3], [.39, .42], [.42, .5], [.34, .58], [.2, .6], [.15, .72], [.1, .79], [.05, .7], [-.07, .66], [-.17, .52], [-.21, .32], [-.23, .12]]; sh.moveTo(P[0][0], P[0][1]); P.slice(1).forEach(q => sh.lineTo(q[0], q[1])); sh.closePath();
-      const geo = new T.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: true, bevelThickness: .05, bevelSize: .045, bevelSegments: 6, curveSegments: 12 }); geo.translate(0, 0, -.08); GC.cavC = geo; }
-    const cab = G(msh(GC.cavC, m)); for (let i = 0; i < 7; i++) { const b = msh(GC.crina || (GC.crina = new T.BoxGeometry(.05, .07, .14)), m, -.17 + i * .03, .3 + i * .055, 0); b.rotation.z = .5; cab.add(b); }
-    [-1, 1].forEach(sd => { cab.add(msh(esf('olhoC', .025, 14, 10), mt('olhoC', () => fis({ color: 0x0a0604, roughness: .1, clearcoat: 1 })), .2, .55, sd * .13)); cab.add(msh(esf('nariz' + sd, .018, 10, 8), mt('olhoC', () => fis({ color: 0x0a0604 })), .4, .47, sd * .06)); });
+  P(l) { const m = matC(l), g = baseC(l, { k: 'P', p: [[.215, .225], [.2, .25], [.17, .3], [.14, .36], [.122, .42], [.115, .462], [.15, .478], [.178, .494], [.18, .512], [.165, .528], [.12, .545], [.085, .56], [.07, .575]] });
+    g.add(msh(esf('cabP2', .148, 48, 32), m, 0, .695, 0)); g.add(anelC('P', .118, .468, .012, m)); return g; },
+  R(l) { const m = matC(l), g = baseC(l, { k: 'R', p: [[.245, .225], [.255, .24], [.24, .262], [.212, .31], [.196, .4], [.19, .52], [.194, .58], [.21, .61], [.236, .636], [.262, .656], [.266, .676], [.255, .69], [.25, .705], [.25, .86], [.236, .875], [.17, .875], [.16, .86], [0, .86]] });
+    const ger = GC.merC2 || (GC.merC2 = setor(.162, .243, -.33, .33, .1)); for (let i = 0; i < 6; i++) { const b = msh(ger, m, 0, .87, 0); b.rotation.y = i / 6 * Math.PI * 2; g.add(b); }
+    g.add(anelC('R1', .2, .6, .012, m)); g.add(anelC('R2', .252, .7, .01, m));
+    const d = msh(GC.dentroC2 || (GC.dentroC2 = new T.CircleGeometry(.16, 48)), mt('dentroC', () => std({ color: 0x120a06, roughness: 1 })), 0, .866, 0); d.rotation.x = -Math.PI / 2; g.add(d); return g; },
+  N(l) { const g = baseC(l, { k: 'N', p: [[.245, .225], [.235, .25], [.215, .28], [.17, .3], [0, .305]] }), m = matC(l);
+    /* cavalo esculpido com formas arredondadas: peito, pescoço curvo, cabeça, focinho, orelhas e crina */
+    const el = (k, r, sx, sy, sz, x, y, z, rz) => { const o = msh(esf(k, r, 40, 28), m, x, y, z); o.scale.set(sx, sy, sz); o.rotation.z = rz || 0; return o; };
+    const cab = G(), pesc = msh(GC.pescN || (GC.pescN = new T.CapsuleGeometry(.135, .3, 12, 32)), m, -.03, .27, 0); pesc.rotation.z = .38; pesc.scale.set(1, 1, .82); cab.add(pesc);
+    cab.add(el('peitoN2', .2, 1.05, .85, .9, 0, .08, 0)); cab.add(el('cabN', .15, 1.3, 1, .8, .1, .5, 0, -.55)); cab.add(el('focN', .1, 1.35, .95, .78, .27, .38, 0, -.75));
+    cab.add(el('bochN', .11, 1, 1, .9, .03, .47, 0));
+    const ol = mt('olhoC', () => fis({ color: 0x0a0604, roughness: .1, clearcoat: 1 }));
+    [-1, 1].forEach(sd => { cab.add(msh(esf('olhoC3', .024, 18, 12), ol, .12, .55, sd * .105)); cab.add(msh(esf('nariz3', .017, 12, 8), ol, .36, .33, sd * .045));
+      const or = msh(GC.orelha2 || (GC.orelha2 = new T.ConeGeometry(.04, .12, 20)), m, -.01, .7, sd * .055); or.rotation.z = .25; or.rotation.x = sd * -.2; cab.add(or); });
+    const crina = GC.crina3 || (GC.crina3 = new T.SphereGeometry(.05, 20, 14)); for (let i = 0; i < 9; i++) { const t = i / 8, b = msh(crina, m, -.19 + t * .13 - Math.sin(t * Math.PI) * .03, .1 + t * .54, 0); b.scale.set(.8, 1.2, .62); b.rotation.z = .4; cab.add(b); }
     cab.position.y = .3; cab.rotation.y = Math.PI; g.add(cab); g.userData.cabeca = cab; return g; },
-  B(l) { const g = baseC(l, { k: 'B', p: [[.19, .26], [.14, .4], [.11, .6], [.175, .64], [.175, .675], [.1, .7], [0, .7]] }), m = matC(l);
-    g.add(msh(lathe('mitra', [[0, .68], [.12, .72], [.165, .82], [.15, .93], [.09, 1.01], [.03, 1.05], [0, 1.06]], 48), m));
-    const f = msh(GC.fenda || (GC.fenda = new T.BoxGeometry(.03, .14, .34)), mt('dentroC', () => std({ color: 0x120a06, roughness: 1 })), .04, .92, 0); f.rotation.z = -.6; g.add(f); g.add(msh(esf('bolaB', .045, 20, 14), m, 0, 1.1, 0)); return g; },
-  Q(l) { const g = baseC(l, { k: 'Q', p: [[.215, .26], [.155, .45], [.12, .76], [.195, .8], [.195, .84], [.14, .86], [.17, .98], [.225, 1.08], [.18, 1.09], [0, 1.06]] }), m = matC(l);
-    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.add(msh(esf('pontaQ', .036, 14, 10), m, Math.cos(a) * .2, 1.1, Math.sin(a) * .2)); } g.add(msh(esf('bolaQ', .07, 24, 16), m, 0, 1.15, 0)); return g; },
-  K(l) { const g = baseC(l, { k: 'K', p: [[.225, .26], [.165, .45], [.13, .86], [.205, .9], [.205, .94], [.15, .96], [.18, 1.1], [.205, 1.18], [.1, 1.2], [0, 1.2]] }), m = matC(l);
-    g.add(msh(GC.cruzV || (GC.cruzV = new T.BoxGeometry(.065, .24, .065)), m, 0, 1.33, 0)); g.add(msh(GC.cruzH || (GC.cruzH = new T.BoxGeometry(.18, .065, .065)), m, 0, 1.37, 0)); return g; },
+  B(l) { const m = matC(l), g = baseC(l, { k: 'B', p: [[.22, .225], [.205, .25], [.17, .3], [.14, .4], [.118, .52], [.112, .6], [.15, .618], [.18, .634], [.182, .656], [.16, .672], [.11, .69], [.08, .7]] });
+    g.add(msh(torno('mitra2', [[0, .66], [.07, .68], [.125, .72], [.162, .79], [.168, .86], [.15, .93], [.112, .99], [.06, 1.04], [.025, 1.065], [0, 1.07]]), m));
+    g.add(anelC('B2', .158, .8, .009, m));
+    g.add(anelC('B', .112, .61, .012, m)); g.add(msh(esf('pescB', .03, 16, 12), m, 0, 1.08, 0)); g.add(msh(esf('bolaB2', .05, 28, 20), m, 0, 1.125, 0)); return g; },
+  Q(l) { const m = matC(l), g = baseC(l, { k: 'Q', p: [[.23, .225], [.215, .25], [.18, .31], [.15, .42], [.128, .58], [.12, .74], [.16, .762], [.198, .782], [.2, .806], [.17, .826], [.135, .842], [.15, .9], [.18, .96], [.215, 1.02], [.235, 1.06], [.226, 1.075], [.19, 1.065], [.12, 1.06], [0, 1.06]] });
+    const ponta = GC.pontaQ2 || (GC.pontaQ2 = new T.SphereGeometry(.034, 20, 14)); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; g.add(msh(ponta, m, Math.cos(a) * .212, 1.09, Math.sin(a) * .212)); }
+    g.add(anelC('Q', .122, .76, .012, m)); g.add(msh(torno('topoQ', [[0, 1.05], [.08, 1.06], [.1, 1.09], [.07, 1.12], [.035, 1.135], [0, 1.14]]), m)); g.add(msh(esf('bolaQ2', .055, 28, 20), m, 0, 1.185, 0)); return g; },
+  K(l) { const m = matC(l), g = baseC(l, { k: 'K', p: [[.24, .225], [.225, .25], [.19, .31], [.158, .44], [.135, .62], [.128, .84], [.17, .862], [.208, .884], [.21, .91], [.178, .93], [.145, .945], [.16, 1.0], [.19, 1.07], [.21, 1.13], [.214, 1.16], [.19, 1.175], [.12, 1.19], [.06, 1.205], [0, 1.21]] });
+    g.add(anelC('K', .13, .862, .012, m)); g.add(msh(torno('topoK', [[0, 1.2], [.05, 1.205], [.06, 1.225], [.04, 1.24], [0, 1.245]]), m)); g.add(msh(GC.cruz2 || (GC.cruz2 = cruzGeo()), m, 0, 1.36, 0)); return g; },
 };
 const PROTO = {};
 function peca(code) { const k = ESTILO + code; if (!PROTO[k]) { const pz = ESTILO === 'jardim' ? PECAS[code[1]](PAL(code[0])) : CLASSICO[code[1]](code[0]); somb(pz); const u = pz.userData; pz.userData = { bi: (u.balanca || []).map(o => pz.children.indexOf(o)), ci: u.cabeca ? pz.children.indexOf(u.cabeca) : -1 }; PROTO[k] = pz; }
@@ -368,9 +386,9 @@ function vitrineCena() { VIT = new T.Scene(); VIT.background = ceu(); VIT.enviro
   VIT.userData.pz = G(); VIT.add(VIT.userData.pz); const ped = msh(lathe('pedestal', [[0, 0], [.95, 0], [1, .04], [1, .12], [.94, .16], [0, .16]], 64), MAT.madeira(PAL('w')), 0, 0, 0); VIT.add(ped); VIT.userData.pz.position.y = .16;
   VCAM = new T.PerspectiveCamera(30, 1, .1, 60); }
 const VORD = ['wK', 'wQ', 'wB', 'wN', 'wR', 'wP', 'bK', 'bQ', 'bB', 'bN', 'bR', 'bP']; let VI = 0, VNOME = null, VT0 = 0;
-function vitrineLado(i) { VI = (i + VORD.length) % VORD.length; const g = VIT.userData.pz; while (g.children.length) g.remove(g.children[0]); const o = peca(VORD[VI]); o.scale.setScalar(2.3 * ESC / 1.3 * (ESTILO === 'jardim' ? 1 : 1.35)); o.rotation.y = 0; g.add(o); VT0 = performance.now(); if (VNOME) VNOME(VORD[VI]); }
-function vquadro(t) { if (!VEL || !VEL.isConnected) { VEL = null; return; } requestAnimationFrame(vquadro); const s = t / 1000, u = Math.min(1, (t - VT0) / 450); VIT.userData.pz.children.forEach((o, i) => { o.rotation.y = s * .5; o.scale.setScalar(2.3 * (ESTILO === 'jardim' ? 1 : 1.35) * (.6 + .4 * (1 - Math.pow(1 - u, 3)))); o.userData.bal.forEach(b => { b.rotation.z = Math.sin(s * 1.3 + i) * .05; }); if (o.userData.cab) o.userData.cab.rotation.y = Math.sin(s * .8 + i) * .3; });
-  const w = VEL.clientWidth, h = VEL.clientHeight; if (R.domElement.width !== Math.round(w * R.getPixelRatio())) { R.setSize(w, h, false); } VCAM.aspect = w / h; const fit = Math.max(1, .8 / (w / h)); VCAM.position.set(0, 2.2, 7.4 * fit); VCAM.lookAt(0, 1.25, 0); VCAM.updateProjectionMatrix(); R.shadowMap.needsUpdate = true; R.render(VIT, VCAM); }
+function vitrineLado(i) { VI = (i + VORD.length) % VORD.length; const g = VIT.userData.pz; while (g.children.length) g.remove(g.children[0]); const o = peca(VORD[VI]); o.scale.setScalar(2.3 * ESC / 1.3 * (ESTILO === 'jardim' ? 1 : 1.05)); o.rotation.y = 0; g.add(o); VT0 = performance.now(); if (VNOME) VNOME(VORD[VI]); }
+function vquadro(t) { if (!VEL || !VEL.isConnected) { VEL = null; return; } requestAnimationFrame(vquadro); const s = t / 1000, u = Math.min(1, (t - VT0) / 450); VIT.userData.pz.children.forEach((o, i) => { o.rotation.y = s * .5; o.scale.setScalar(2.3 * (ESTILO === 'jardim' ? 1 : 1.05) * (.6 + .4 * (1 - Math.pow(1 - u, 3)))); o.userData.bal.forEach(b => { b.rotation.z = Math.sin(s * 1.3 + i) * .05; }); if (o.userData.cab) o.userData.cab.rotation.y = Math.sin(s * .8 + i) * .3; });
+  const w = VEL.clientWidth, h = VEL.clientHeight; if (R.domElement.width !== Math.round(w * R.getPixelRatio())) { R.setSize(w, h, false); } VCAM.aspect = w / h; const fit = Math.max(1, .8 / (w / h)); VCAM.position.set(0, 2.5, 8.6 * fit); VCAM.lookAt(0, 1.55, 0); VCAM.updateProjectionMatrix(); R.shadowMap.needsUpdate = true; R.render(VIT, VCAM); }
 window.Xadrez3D = {
   vitrine(el, onNome) { if (!R) cria(); if (!VIT) vitrineCena(); VNOME = onNome; vitrineLado(VI); EL = null; ON_CASA = null; VEL = el; el.appendChild(R.domElement); R.domElement.onclick = e => { const r = el.getBoundingClientRect(); vitrineLado(VI + (e.clientX - r.left < r.width * .35 ? -1 : 1)); }; requestAnimationFrame(vquadro); },
   passa(d) { if (VIT) vitrineLado(VI + d); },
