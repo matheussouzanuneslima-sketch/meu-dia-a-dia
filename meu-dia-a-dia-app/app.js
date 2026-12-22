@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '296', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '297', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1371,7 +1371,7 @@ function calendarioMes(ym, sel = '') {
     if (k === sel) cls.push('sel');
     if (k === E.pulsar) cls.push('pulse');
     const cor = corDoDia(k, true), its = itensDoDia(k).filter(i => i.t);
-    const ev = its.length ? `<span class="evs">${its.slice(0, 4).map(i => `<i style="background:${i.cor || '#c2410c'}"></i>`).join('')}</span><span class="ev1" style="--cor:${its[0].cor || '#c2410c'}">${its[0].h ? its[0].h + ' ' : ''}${esc(its[0].t)}</span>` : '';
+    const ev = its.length ? `<span class="evs">${its.slice(0, 3).map(i => `<i style="background:${i.cor || '#c2410c'}"></i>`).join('')}${its.length > 3 ? `<b class="evn">+${its.length - 3}</b>` : ''}</span><span class="ev1" style="--cor:${its[0].cor || '#c2410c'}">${its[0].h ? its[0].h + ' ' : ''}${esc(its[0].t)}</span>` : '';
     h += `<div class="${cls.join(' ')}" style="${st}" data-a="tocarDia" data-d="${k}"${g && g.titulo ? ` title="${esc(g.titulo)}"` : ''}><span class="n">${+k.slice(8)}</span><span class="c">${g ? esc(g.codigo) : ''}</span>${cor ? `<em class="cdot" style="background:${cor}"></em>` : ''}${ev}</div>`;
   });
   return h + '</div>';
@@ -1718,16 +1718,26 @@ function baixarAgendaIcs() {
   a.download = 'meus-compromissos.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast(`${plural(cs.length, 'compromisso', 'compromissos')} no arquivo ✓`);
 }
-const OPS_COMP = { Lembrar: ['Na hora', '1 h antes', '1 dia antes'], Repetir: ['Não', 'Semanal', 'Mensal', 'Anual'] };
+const OPS_COMP = { Lembrar: ['Na hora', '1 h antes', '1 dia antes'], Repetir: ['Não', 'Semanal', 'Mensal', 'Anual'], Ida: ['Sem', '15 min', '30 min', '45 min', '1 h'] };
+const idaMin = c => ({ '15 min': 15, '30 min': 30, '45 min': 45, '1 h': 60 })[(c && c.Ida) || ''] || 0;
+/* 15 · tempo até o local (só aparece com local) e rota; 11 · pular feriados (só aparece quando repete) */
+/* 16 · compromisso junto: quem vai */
+function cpVaiHtml(o) { const c = (E.chats || []).find(x => x.id === o.Junto), a = c && (c.agenda || {})[o.JuntoK]; if (!c || !a) return ''; const vai = a.vai || {}, eu = meuUid();
+  return `<div class="cp-vai" id="cpVai"><label class="cp-l">Quem vai</label><div class="cp-vai-l">${(c.membros || []).map(u => `<span class="${vai[u] === 1 ? 'sim' : vai[u] === 0 ? 'nao' : ''}"><i style="background:${pnCor(c, u)}"></i>${esc(pnNome(c, u))}<b>${vai[u] === 1 ? '✓' : vai[u] === 0 ? '✕' : '?'}</b></span>`).join('')}</div>
+    <div class="cp-ops"><button class="${vai[eu] === 1 ? 'on' : ''}" data-a="cpVou" data-v="1">Vou</button><button class="${vai[eu] === 0 ? 'on' : ''}" data-a="cpVou" data-v="0">Não vou</button></div></div>`; }
+function compExtras() { const o = E.comp, loc = (($('cpLocal') || {}).value || o.Local || '').trim();
+  const a = $('cpIdaBox'); if (a) a.innerHTML = loc ? `<div class="cp-linhas"><label class="cp-linha"><span>${ic('clock')}Tempo até lá</span>${opsCompHtml('Ida')}</label></div><a class="cp-rota" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc)}" target="_blank" rel="noopener">${ic('pin')} Ver rota</a>` : '';
+  const f = $('cpFerBox'); if (f) f.innerHTML = o.Repetir && o.Repetir !== 'Não' ? `<button class="cp-linha cp-fer" type="button" data-a="cpFer"><span>${ic('flag')}Pular feriados</span><span class="tgl ${o.SemFeriado ? 'on' : ''}"></span></button>` : ''; }
+document.addEventListener('change', e => { const k = e.target && e.target.dataset && e.target.dataset.cpk; if (!k || !E.comp) return; E.sujo = true; E.comp[k] = e.target.value; compExtras(); });
 const tiposCompHtml = () => Object.keys(TIPOS_COMP).map(t => `<button class="${E.comp.Tipo === t ? 'on' : ''}" data-a="cpTipo" data-v="${t}">${ic(TIPOS_COMP[t].ic)}${t}</button>`).join('');
-const opsCompHtml = k => OPS_COMP[k].map(v => `<button class="${E.comp[k] === v ? 'on' : ''}" data-a="cpOp" data-k="${k}" data-v="${v}">${v}</button>`).join('');
+const opsCompHtml = k => ['Lembrar', 'Repetir', 'Ida'].includes(k) ? `<select class="cp-sel" data-cpk="${k}">${OPS_COMP[k].map(v => `<option ${E.comp[k] === v ? 'selected' : ''}>${v}</option>`).join('')}</select>` : OPS_COMP[k].map(v => `<button class="${E.comp[k] === v ? 'on' : ''}" data-a="cpOp" data-k="${k}" data-v="${v}">${v}</button>`).join('');
 function abrirComp(id, pre) {
   const c = T('Compromissos').find(x => x.ID === id);
   E.comp = Object.assign({ Tipo: 'Pessoal', Data: hojeIso(), Hora: '', Local: '', Titulo: '', Lembrar: '1 h antes', Repetir: 'Não', NaAgenda: ls.get('mdd_naagenda') !== false, Obs: '' }, c || {}, pre || {});
   E.cpHoraBase = E.comp.Hora || ''; E.cpPer = null; // a hora escolhida antes (ou tocada na semana) não some ao digitar um texto sem hora
   const o = E.comp;
   if (!OPS_COMP.Lembrar.includes(o.Lembrar)) o.Lembrar = '1 h antes';
-  if (!OPS_COMP.Repetir.includes(o.Repetir)) o.Repetir = 'Não';
+  if (!OPS_COMP.Repetir.includes(o.Repetir)) o.Repetir = 'Não'; if (!OPS_COMP.Ida.includes(o.Ida)) o.Ida = 'Sem';
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${c ? 'Editar compromisso' : 'Novo compromisso'}</b><button class="ibtn escuro" data-a="cpSalvar" aria-label="Salvar">${ic('check')}</button></div>
     <div class="ag-gr"><div class="ag-f1">${c ? '' : `<label class="cp-l" for="cpTxt">Escreva do seu jeito</label><input class="cp-in rapido-cp" id="cpTxt" placeholder="Ex.: dentista sexta 14h" autocomplete="off" enterkeyhint="done">`}
     <label class="cp-l" for="cpTit">O que é</label><input class="cp-in big" id="cpTit" value="${esc(o.Titulo)}" placeholder="Dentista, reunião, aula…" autocomplete="off">
@@ -1737,12 +1747,14 @@ function abrirComp(id, pre) {
     <label class="cp-l">Horário</label><div id="cpHorario"></div>
     <div class="cp-res" id="cpRes"></div></div><div class="ag-f">
     <label class="cp-l" for="cpLocal">Local</label><input class="cp-in" id="cpLocal" value="${esc(o.Local || '')}" placeholder="Opcional">
-    <label class="cp-l">Lembrar</label><div class="cp-ops" id="cpLembrar">${opsCompHtml('Lembrar')}</div>
-    <label class="cp-l">Repetir</label><div class="cp-ops" id="cpRepetir">${opsCompHtml('Repetir')}</div>
+    ${c && c.Junto ? cpVaiHtml(c) : ''}<div id="cpIdaBox"></div>
+    <div class="cp-linhas"><label class="cp-linha"><span>${ic('bell')}Lembrar</span><span id="cpLembrar">${opsCompHtml('Lembrar')}</span></label>
+    <label class="cp-linha"><span>${ic('repeat')}Repetir</span><span id="cpRepetir">${opsCompHtml('Repetir')}</span></label><div id="cpFerBox"></div></div>
     <button class="cp-sw" data-a="cpAgenda"><div>Colocar no Google Agenda<small>${modoFirebase() ? 'Ao salvar, abre o Google Agenda já preenchido: é só confirmar lá' : 'Aparece também no calendário do celular'}</small></div><span class="tgl ${o.NaAgenda !== false ? 'on' : ''}" id="cpTgl"></span></button>
     <label class="cp-l" for="cpObs">Observação</label><textarea class="cp-in" id="cpObs" placeholder="Opcional">${esc(o.Obs || '')}</textarea>
     <button class="cp-salvar" data-a="cpSalvar">Salvar compromisso</button>
-    ${c ? '<button class="cp-excluir" data-a="cpExcluir">Excluir compromisso</button>' : ''}</div></div>`, 'ag-larga');
+    ${c && c.Repetir && c.Repetir !== 'Não' && E.compDia && E.compDia !== String(c.Data).slice(0, 10) ? `<button class="cp-excluir" data-a="cpTirarDia">Tirar só do dia ${fmtCurto(E.compDia)}</button>` : ''}
+    ${c ? '<button class="cp-excluir" data-a="cpExcluir">Excluir compromisso</button>' : ''}</div></div>`, 'ag-larga'); compExtras(); const lc = $('cpLocal'); if (lc) lc.addEventListener('input', () => { E.comp.Local = lc.value; compExtras(); });
   E.cpMes = String(o.Data || hojeIso()).slice(0, 7); E.cpPer = null;
   pintarQuando();
   setTimeout(() => { const el = $('cpTxt') || $('cpTit'); if (el && matchMedia('(min-width: 900px)').matches) el.focus(); }, 50);
@@ -1776,7 +1788,7 @@ function pintarComp() {
   pintarQuando();
   $('cpTipos').innerHTML = tiposCompHtml();
   $('cpLembrar').innerHTML = opsCompHtml('Lembrar');
-  $('cpRepetir').innerHTML = opsCompHtml('Repetir');
+  $('cpRepetir').innerHTML = opsCompHtml('Repetir'); compExtras();
 }
 function lerComp() {
   return Object.assign({}, E.comp, { Titulo: $('cpTit').value.trim(), Data: $('cpData').value, Hora: $('cpHora').value, Local: $('cpLocal').value.trim(), Obs: $('cpObs').value.trim() });
@@ -4435,6 +4447,7 @@ const semCurta = k => maiuscula(SEMANA[paraDate(k).getDay()].slice(0, 3));
 function compromissoEm(c, k) {
   const base = String(c.Data || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(base) || k < base) return false;
+  if (c.Exc && String(c.Exc).split(',').includes(k)) return false; if (c.SemFeriado && k !== base && ehFeriado(k)) return false;
   if (c.Repetir === 'Semanal') return paraDate(k).getDay() === paraDate(base).getDay();
   if (c.Repetir === 'Mensal') return +k.slice(8) === Math.min(+base.slice(8), diasNoMes(+k.slice(0, 4), +k.slice(5, 7)));
   if (c.Repetir === 'Anual') return k.slice(5) === base.slice(5);
@@ -4450,7 +4463,7 @@ function itensDoDia(k) {
   T('Compromissos').forEach(c => {
     if (!compromissoEm(c, k)) return;
     const tp = tipoComp(c.Tipo), rep = c.Repetir && c.Repetir !== 'Não' ? 'repete ' + c.Repetir.toLowerCase() : '';
-    out.push({ h: horaComp(c), t: c.Titulo || 'Compromisso', s: [c.Local, rep].filter(Boolean).join(' · '), k: c.Tipo || 'Pessoal', ic: tp.ic, cor: tp.cor, f: ('comp ' + tp.f).trim(), a: 'editarComp', id: c.ID, lembrar: c.Lembrar });
+    out.push({ h: horaComp(c), t: c.Titulo || 'Compromisso', s: [c.Local, rep].filter(Boolean).join(' · '), k: c.Tipo || 'Pessoal', ic: tp.ic, cor: tp.cor, f: ('comp ' + tp.f).trim(), a: 'editarComp', id: c.ID, lembrar: c.Lembrar, ida: idaMin(c) });
   });
   if (k >= hoje) remediosEmUso().forEach(r => horasDe(r.Horarios).forEach(h => out.push({ h: pad(h) + ':00', t: r.Nome, s: r.Dose || 'Remédio em uso', k: 'Remédio', ic: 'pill', cor: '#16a34a', f: 'saude', a: 'editarRemedio', id: r.ID, rem: 1 })));
   T('Atividades').forEach(a => { if (a.Data === k) out.push({ t: a.Titulo, s: [a.Disciplina, a.Status === 'Entregue' ? 'entregue' : 'entrega'].filter(Boolean).join(' · '), k: 'Entrega', ic: 'cap', cor: '#0284c7', f: 'estudos', a: 'editarAtividade', id: a.ID }); });
@@ -4780,6 +4793,7 @@ function telaAjustesBase() {
       ${modoFirebase() ? cardContaFb() : ''}
       ${modoFirebase() ? `<div class="card"><div class="sec">Google Agenda</div><p class="nota mb">Cada compromisso novo abre no Google Agenda já preenchido, é só confirmar. Para levar todos de uma vez, baixe o arquivo e no Google Agenda (no computador) vá em <b>Configurações → Importar</b>.</p>
         <div class="botoes" style="margin-top:0"><button class="btns" data-a="baixarIcs">${ic('calendar')} Baixar compromissos (.ics)</button></div></div>` : ''}
+      ${usaPresenca() ? `<div class="card"><div class="sec">Mês em PDF</div><div class="botoes" style="margin-top:0"><select class="anosel" id="pdfMes">${[...Array(12)].map((_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.toISOString().slice(0, 7); return `<option value="${k}">${maiuscula(MESES[d.getMonth()])} ${d.getFullYear()}</option>`; }).join('')}</select><button class="btns" data-a="pdfMes">${ic('save')} Gerar PDF</button></div></div>` : ''}
       ${modoFirebase() ? '' : `<div class="card"><div class="sec">E-mails automáticos ${est}</div>
         <p class="nota mb">O app manda e-mails sozinho para <b>${esc(cfg('Email', '') || (a && a.email) || 'a sua conta Google')}</b>. Toque para ligar ou desligar cada um.</p>
         ${a && a.erro ? `<p class="nota mb">Para usar, rode a função <b>autorizar</b> uma vez no editor do Apps Script (veja o LEIAME). Detalhe: ${esc(a.erro)}</p>` : ''}
@@ -6692,7 +6706,10 @@ const ACOES = {
   agendaDia: ({ d }) => { E.diaAgenda = d; E.mesPres = d.slice(0, 7); ACOES.ir({ v: 'presenca' }); requestAnimationFrame(() => { const el = $('diaSel'); if (el) el.scrollIntoView({ block: 'start' }); }); },
   filtroAg: ({ v }) => { E.filtroAg = v; render(); },
   novoComp: ({ d }) => abrirComp(null, d ? { Data: d } : null),
-  editarComp: ({ id }) => abrirComp(id),
+  editarComp: ({ id, d }) => { E.compDia = d || ''; abrirComp(id); },
+  cpVou: ({ v }) => { const o = E.comp, c = o && (E.chats || []).find(x => x.id === o.Junto); if (!c || !o.JuntoK) return; pjGravar(c, { agenda: { [o.JuntoK]: { vai: { [meuUid()]: +v } } } }); const b = $('cpVai'); if (b) b.outerHTML = cpVaiHtml(o); toast(+v ? 'Confirmado ✓' : 'Avisado que não vai'); },
+  cpFer: () => { E.sujo = true; E.comp.SemFeriado = !E.comp.SemFeriado; compExtras(); },
+  cpTirarDia: () => { const o = E.comp, d = E.compDia; if (!o || !d) return; const exc = String(o.Exc || '').split(',').filter(Boolean); if (!exc.includes(d)) exc.push(d); fecharVeu(); salvarItem('Compromissos', Object.assign({}, T('Compromissos').find(c => c.ID === o.ID) || o, { Exc: exc.join(',') }), 'Tirado só deste dia ✓'); },
   cpDia: ({ d }) => { E.sujo = true; vibrar(8); $('cpData').value = d; E.cpMes = d.slice(0, 7); pintarQuando(); },
   cpMes: ({ n }) => { E.cpMes = somaMes(E.cpMes, +n); pintarQuando(); },
   cpPer: ({ v }) => { E.cpPer = v; pintarQuando(); },
@@ -6712,6 +6729,7 @@ const ACOES = {
     salvarItem('Compromissos', o, 'Compromisso salvo ✓'); if (o.Junto && mudou) pjCompMudou(o);
   },
   baixarIcs: () => baixarAgendaIcs(),
+  pdfMes: () => pdfDoMes((($('pdfMes') || {}).value) || hojeIso().slice(0, 7)),
   cpExcluir: () => { const id = E.comp.ID; if (E.comp.Junto && !confirm('Apagar da agenda de todos?')) return; pjCompMudou(E.comp, true); fecharVeu(); excluirItem('Compromissos', id, 'Compromisso excluído'); },
   tamanho: ({ v }) => { ls.set('mdd_tamanho', v); aplicarTamanho(); abrirTamanho(); },
   texto: () => abrirTamanho(),
@@ -13126,7 +13144,7 @@ const pjDataTxt = d => { if (!d) return ''; const [a, m, dd] = d.split('-'); con
 function pjAgenda(c) {
   const hoje = hojeIso(), its = pjVivos(c, 'agenda').filter(o => o.d >= hoje).sort((a, b) => (a.d + (a.h || '')).localeCompare(b.d + (b.h || ''))), ed = E.pjEd && c.agenda && c.agenda[E.pjEd];
   return `<div class="ch-fds-h"><b>${PJ_TIT.agenda}</b><button class="ibtn" data-a="pjAbre" data-q="agenda" aria-label="Fechar">${ic('x')}</button></div>
-    <div class="pn-ls">${its.map(o => `<button class="pn-it pj-ag ${E.pjEd === o.k ? 'on' : ''}" data-a="pjEdita" data-id="${esc(o.k)}"><i class="pj-dt"><b>${esc(pjDataTxt(o.d))}</b>${o.h ? `<small>${esc(o.h)}</small>` : ''}</i><span><b>${esc(o.t)}</b><small><em style="background:${pnCor(c, o.por)}"></em>${o.l ? esc(o.l) : (o.por === meuUid() ? 'Você marcou' : esc(pnNome(c, o.por)) + ' marcou')}</small></span></button>`).join('')}</div>
+    <div class="pn-ls">${its.map(o => `<button class="pn-it pj-ag ${E.pjEd === o.k ? 'on' : ''}" data-a="pjEdita" data-id="${esc(o.k)}"><i class="pj-dt"><b>${esc(pjDataTxt(o.d))}</b>${o.h ? `<small>${esc(o.h)}</small>` : ''}</i><span><b>${esc(o.t)}</b><small><em style="background:${pnCor(c, o.por)}"></em>${o.l ? esc(o.l) : (o.por === meuUid() ? 'Você marcou' : esc(pnNome(c, o.por)) + ' marcou')}${Object.values(o.vai || {}).filter(x => x === 1).length ? ` · ${Object.values(o.vai).filter(x => x === 1).length} vão` : ''}</small></span></button>`).join('')}</div>
     <form class="pn-nova" data-f="pjAg"><b>${ed ? 'Mudar compromisso' : 'Novo compromisso'}</b><input id="pjAgT" placeholder="Ex.: Jantar com a família" maxlength="60" autocomplete="off" value="${ed ? esc(ed.t) : ''}">
       <div class="pj-2"><input id="pjAgD" type="date" value="${esc(ed ? ed.d : hoje)}"><input id="pjAgH" type="time" value="${esc(ed ? ed.h || '' : '')}"></div>
       <input id="pjAgL" placeholder="Onde (opcional)" maxlength="60" autocomplete="off" value="${ed ? esc(ed.l || '') : ''}">
@@ -15409,8 +15427,11 @@ const AVISADOS = new Set();
 function agendarAvisos() {
   if (!liga('AvisosCel') || !('Notification' in window) || Notification.permission !== 'granted') return;
   const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
-  itensDoDia(hoje).forEach(i => { if (!i.h) return; const [h, m] = i.h.split(':').map(Number), t = h * 60 + m, antes = i.rem ? 0 : 30, chave = hoje + i.t + i.h;
-    if (t - antes <= min && t >= min && !AVISADOS.has(chave)) { AVISADOS.add(chave); avisar(i.rem ? 'Hora do remédio' : `${i.t} ${t - min <= 1 ? 'agora' : 'em ' + (t - min) + ' min'}`, i.rem ? `${i.t} · ${i.s || ''}` : [i.h, i.s].filter(Boolean).join(' · ')); } });
+  /* 20 · férias perto do prazo: aviso com 60, 30 e 7 dias (uma vez cada) */
+  try { const fi = feriasInfo(), mem = ls.get('mdd_fer_av') || []; if (fi && agora.getHours() >= 9) fi.ps.filter(p => p.st === 'disponivel' && p.saldo > 0).forEach(p => { const n = difDias(hoje, p.limite), marco = [60, 30, 7].find(m => n <= m && n > (m === 60 ? 30 : m === 30 ? 7 : 0)), k = p.limite + ':' + marco;
+    if (marco && !mem.includes(k)) { mem.push(k); ls.set('mdd_fer_av', mem.slice(-30)); avisar(`Férias: faltam ${n} dias para o prazo`, `${p.saldo} dias para tirar até ${fmt(p.limite)}`); } }); } catch (e) {}
+  itensDoDia(hoje).forEach(i => { if (!i.h) return; const [h, m] = i.h.split(':').map(Number), t = h * 60 + m, antes = i.rem ? 0 : 30 + (i.ida || 0), chave = hoje + i.t + i.h;
+    if (t - antes <= min && t >= min && !AVISADOS.has(chave)) { AVISADOS.add(chave); avisar(i.rem ? 'Hora do remédio' : i.ida && t - min > 2 ? `Hora de sair para ${i.t}` : `${i.t} ${t - min <= 1 ? 'agora' : 'em ' + (t - min) + ' min'}`, i.rem ? `${i.t} · ${i.s || ''}` : [i.h, i.s].filter(Boolean).join(' · ')); } });
   T('Cartoes').filter(temCredito).forEach(c => { const s = situacaoCartao(c), chave = 'fat' + c.ID + s.vence; if (s.vence && difDias(hoje, s.vence) === 1 && agora.getHours() >= 9 && !AVISADOS.has(chave) && s.fatura > 0) { AVISADOS.add(chave); avisar(`Fatura do ${c.Nome} vence amanhã`, brl(s.fatura)); } });
 }
 setInterval(agendarAvisos, 60000);
@@ -15567,3 +15588,25 @@ function atalhosInicio() { const m = ls.get('mdd_atalhos') || {}, l = Object.val
     A.alvo = alvo; A.cs.forEach((x, j) => { if (x === A.c) return; const h = A.c.offsetHeight + 8; x.style.transform = j > A.i && j <= alvo ? `translateY(${-h}px)` : j < A.i && j >= alvo ? `translateY(${h}px)` : ''; }); });
   const fim = e => { if (!A || e.pointerId !== A.id) return; const a = A; A = null; const alvo = a.alvo ?? a.i; if (alvo !== a.i) { const o = E.pers.ordem, [k] = o.splice(a.i, 1); o.splice(alvo, 0, k); vibrar(8); } abrirPersonalizar(); };
   document.addEventListener('pointerup', fim); document.addEventListener('pointercancel', fim); })();
+/* 12 · Agenda (semana): segure um compromisso e arraste para outro dia ou horário */
+(function () { let A = null, timer = 0, bloq = 0; const PX = 52;
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#agSemG .sg-b[data-a="editarComp"]'); if (b) e.preventDefault(); if (!b || e.button > 0) return; const c = T('Compromissos').find(x => x.ID === b.dataset.id); if (!c || (c.Repetir && c.Repetir !== 'Não')) return;
+    const st = { b, c, x: e.clientX, y: e.clientY, id: e.pointerId }; clearTimeout(timer); timer = setTimeout(() => { st.t0 = b.getBoundingClientRect().top; A = st; b.classList.add('arrastando'); vibrar(12); try { b.setPointerCapture(e.pointerId); } catch (er) {} }, 320); A = null; st.pend = true; document.addEventListener('pointerup', () => clearTimeout(timer), { once: true }); }, true);
+  document.addEventListener('pointermove', e => { if (!A) { if (timer && Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) > 6) clearTimeout(timer); return; } if (e.pointerId !== A.id) return; e.preventDefault(); A.b.style.translate = `${e.clientX - A.x}px ${e.clientY - A.y}px`; A.b.style.zIndex = 9;
+    document.querySelectorAll('#agSemG .sg-corpo.alvo').forEach(x => x.classList.remove('alvo')); const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('sg-corpo')); if (el) el.classList.add('alvo'); }, { passive: false });
+  const fim = e => { clearTimeout(timer); if (!A || e.pointerId !== A.id) return; const a = A; A = null; bloq = Date.now(); a.b.classList.remove('arrastando');
+    const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('sg-corpo')); document.querySelectorAll('#agSemG .sg-corpo.alvo').forEach(x => x.classList.remove('alvo'));
+    if (!el) { a.b.style.translate = ''; return; } const r = el.getBoundingClientRect(), topo = a.t0 + (e.clientY - a.y) - r.top, h0 = +el.dataset.h0, m = Math.max(0, Math.round(((topo / PX) + h0) * 4) * 15), hora = pad(Math.min(23, Math.floor(m / 60))) + ':' + pad(m % 60);
+    const novo = Object.assign({}, a.c, { Data: el.dataset.d, Hora: hora }); E.diaAgenda = el.dataset.d; salvarItem('Compromissos', novo, `${a.c.Titulo || 'Compromisso'} → ${fmtCurto(el.dataset.d)} às ${hora}`); };
+  document.addEventListener('pointerup', fim); document.addEventListener('pointercancel', e => { clearTimeout(timer); if (A) { A.b.style.translate = ''; A.b.classList.remove('arrastando'); A = null; } });
+  document.addEventListener('click', e => { if (Date.now() - bloq < 400 && e.target.closest && e.target.closest('#agSemG')) { e.stopPropagation(); e.preventDefault(); } }, true); })();
+
+/* 19 · presença do mês em PDF (usa a impressão do celular: "Salvar como PDF") */
+function pdfDoMes(ym) { const [a, m] = ym.split('-').map(Number), n = diasNoMes(a, m), nome = cfg('Nome', '') || '';
+  const linhas = [...Array(n)].map((_, i) => { const k = iso(a, m, i + 1), g = E.dias[k] || {}, f = feriadoDe(k), its = itensDoDia(k).filter(x => x.t && x.a === 'editarComp').map(x => (x.h ? x.h + ' ' : '') + x.t).join(', ');
+    return `<tr class="${[0, 6].includes(paraDate(k).getDay()) ? 'fs' : ''}"><td>${pad(i + 1)}</td><td>${SEMANA[paraDate(k).getDay()].slice(0, 3)}</td><td><b>${esc(g.codigo || '')}</b></td><td>${esc([f, g.titulo, g.obs].filter(Boolean).join(' · '))}</td><td>${esc(its)}</td></tr>`; }).join('');
+  const cont = {}; Object.keys(E.dias).filter(k => k.startsWith(ym)).forEach(k => { const c = (E.dias[k] || {}).codigo; if (c) cont[c] = (cont[c] || 0) + 1; });
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Presença ${pad(m)}-${a}</title><style>body{font:12px/1.4 system-ui,sans-serif;color:#222;margin:24px}h1{font-size:18px;margin:0}p{margin:2px 0 14px;color:#666}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left;vertical-align:top}th{font-size:10px;text-transform:uppercase;color:#888}tr.fs td{background:#f6f6f6}.res{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.res span{border:1px solid #ddd;border-radius:6px;padding:3px 8px}@page{margin:14mm}</style></head><body>
+    <h1>${maiuscula(MESES[m - 1])} de ${a}</h1><p>${esc(nome)}</p><table><thead><tr><th>Dia</th><th></th><th>Código</th><th>Observação</th><th>Compromissos</th></tr></thead><tbody>${linhas}</tbody></table>
+    <div class="res">${Object.entries(cont).map(([c, q]) => `<span><b>${esc(c)}</b> ${q}</span>`).join('')}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
+  const w = window.open('', '_blank'); if (!w) { const u = URL.createObjectURL(new Blob([html], { type: 'text/html' })); location.href = u; return; } w.document.open(); w.document.write(html); w.document.close(); }
