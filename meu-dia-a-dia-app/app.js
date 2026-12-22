@@ -81,7 +81,8 @@ function fraseDoDia() {
   let sem = 0; try { const id = (typeof meuUid === 'function' && meuUid()) || String(cfg('Nome', '')); for (const ch of String(id)) sem = (sem * 31 + ch.charCodeAt(0)) >>> 0; } catch (e) {}
   return todas[(Math.floor(Date.UTC(+h.slice(0, 4), +h.slice(5, 7) - 1, +h.slice(8)) / 864e5) + sem) % todas.length];
 }
-const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
+const noiteHor = () => { const [a, b] = String(cfg('EscuroHoras', '19h às 6h')).match(/\d+/g).map(Number), h = new Date().getHours(); return a > b ? (h >= a || h < b) : (h >= a && h < b); };
+const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t === 'Pelo horário' ? noiteHor() : t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
 const CORES_APP = {
   'Sem paleta': { acc: '#262626', accE: '#d4d4d4', g1: '#171717', g2: '#525252', tint: '#ececec', txt: '#262626', tintE: 'rgba(255,255,255,.10)', txtE: '#e5e5e5' },
@@ -322,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '329', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '330', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -360,7 +361,7 @@ function cardContaFb() {
     <div class="botoes"><button class="btns" data-a="sincronizarAgora">${ic('refresh')} Sincronizar agora</button><button class="btns" data-a="baixarCopia">${ic('save')} Baixar cópia</button><button class="btns" data-a="restaurarCopia">${ic('up')} Restaurar cópia</button>
       ${velha ? `<button class="btns" data-a="importarPlanilha">${ic('down')} Trazer da planilha</button>` : ''}<button class="btns" data-a="sairConta">Sair</button></div>
     <div class="aj-lins"><button class="aj-lin " data-a="suporte"><i class="cfg-ic" style="--c:#0284c7">${ic('mail')}</i><span class="t"><b>Falar com o Adm</b><small>Dúvida, problema ou ideia? Mande uma mensagem</small></span>${ic('chev')}</button><button class="aj-lin exc-lin" data-a="abrirExcluir"><i class="cfg-ic" style="--c:#dc2626">${ic('trash')}</i><span class="t"><b>Excluir minha conta</b><small>Apaga seus dados e o login para sempre</small></span>${ic('chev')}</button></div>
-    ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>` : ''}</div>`;
+    ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Toque para trocar</small></div><span class="pill pg">${TRAVA_OP[travaOnde()][0]}</span></div>` : ''}` : ''}</div>`;
 }
 // =====================================================================
 // Firebase: banco de dados grátis, com login Google. Cada conta só vê os próprios dados (users/<uid>/...).
@@ -765,7 +766,7 @@ function toast(msg, erro, acao) {
     t.appendChild(b);
   }
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => t.className = 'toast', acao ? 6000 : erro ? 5000 : 1800);
+  toast.t = setTimeout(() => t.className = 'toast', acao ? 5000 : erro ? 5000 : 1800);
 }
 const vibrar = (ms = 12) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
 
@@ -863,7 +864,8 @@ async function salvarLista(tab, objs, msg = 'Salvo ✓') {
   render();
   try {
     const r = await gravar('salvarVarios', tab, objs);
-    toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : msg);
+    const pode = msg && tab !== 'Config' && !/^Sem internet/.test(msg) && !avisoOffline(r);
+    toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : msg, false, pode ? { txt: 'Desfazer', fn: async () => { const velhos = antes.filter(Boolean), novos = objs.filter((o, n) => !antes[n]).map(o => o[k]); if (novos.length) await excluirLista(tab, novos, ''); if (velhos.length) await salvarLista(tab, velhos, ''); toast('Desfeito'); } } : null);
     salvarCache();
     verificarConquistas();
   } catch (e) {
@@ -4857,7 +4859,7 @@ function telaAjustesBase() {
       ${NO_GOOGLE || modoFirebase() ? '' : `<div class="card"><div class="sec">Este aparelho</div>
         <p class="nota mb">Conectado à planilha${ultimaSync ? ' · sincronizado ' + new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''}. O app abre mesmo sem internet e envia o que você salvar quando a conexão voltar.</p>
         <div class="botoes" style="margin-top:0"><button class="btns" data-a="sincronizarAgora">${ic('refresh')} Sincronizar agora</button><button class="btns" data-a="desconectar">Desconectar</button></div>
-        ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>` : ''}</div>`}
+        ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Toque para trocar</small></div><span class="pill pg">${TRAVA_OP[travaOnde()][0]}</span></div>` : ''}` : ''}</div>`}
       ${modoFirebase() ? '' : `<div class="card"><div class="sec">Dados</div>
         <p class="nota mb">Tudo fica na sua planilha do Google. Use quando quiser forçar agora:</p>
         <div class="botoes" style="margin-top:0"><button class="btns" data-a="auto" data-v="agenda">${ic('calendar')} Atualizar a agenda</button>
@@ -4888,13 +4890,14 @@ function abrirConfig(grupo) {
       { k: 'CeuTema', l: 'Céu do Início (o topo muda de cor com a hora)', t: 'visual', cls: 'ceu-op', op: ['Desligado', 'Minimalista', 'Com sol e lua', 'Paisagem'], prev: o => `<i class="ceu-pv ${o === 'Desligado' ? 'off' : o === 'Com sol e lua' ? 'sol' : o === 'Paisagem' ? 'sol pais' : ''}"><u></u></i>` },
       { k: 'Fundo', l: 'Efeito de fundo', t: 'visual', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
       { k: 'Estilo', l: 'Visual dos cartões', t: 'visual', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
-      { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+      { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+      { k: 'EscuroHoras', l: 'Escuro pelo horário: quando', t: 'sel', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
       { k: 'EscuroProfundo', l: 'Escuro com profundidade (camadas e brilho nas bordas)', t: 'bool' },
       { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
       { k: 'Festas', l: 'Enfeitar o app em datas especiais (Carnaval, Páscoa, São João, Ano Novo e seu aniversário marcado em Datas)', t: 'bool' },
       { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
-    valores: { Estilo: cfg('Estilo', 'Fosco'), CeuTema: !liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
+    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), CeuTema: !liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
     salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho; o.Ceu = o.CeuTema === 'Desligado' ? 'não' : 'sim'; if (o.CeuTema !== 'Desligado') o.CeuEstilo = o.CeuTema; delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
@@ -4931,7 +4934,7 @@ function abrirConfig(grupo) {
 }
 function aplicarTema(t) {
   const r = document.documentElement;
-  if (t === 'Escuro') r.dataset.theme = 'dark'; else if (t === 'Claro') r.dataset.theme = 'light'; else delete r.dataset.theme;
+  if (t === 'Pelo horário') r.dataset.theme = noiteHor() ? 'dark' : 'light'; else if (t === 'Escuro') r.dataset.theme = 'dark'; else if (t === 'Claro') r.dataset.theme = 'light'; else delete r.dataset.theme;
   aplicarCor();
   const m = $('corTema');
   if (m) m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#f4f6fb';
@@ -5091,12 +5094,14 @@ function falarLanc() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return toast('Este navegador não entende fala. Use o microfone do teclado no campo “Lançar rápido”.', true);
   const r = new SR(); r.lang = 'pt-BR'; r.interimResults = true; r.maxAlternatives = 1; let final = '', fim = false;
-  abrirVeu(`<div class="voz"><button class="voz-mic ouvindo" data-a="vozParar" aria-label="Parar">${ic('mic')}</button><h2>Fale o gasto</h2><p id="vozTx" class="voz-tx">Ex.: “gastei 32 reais no mercado no pix”</p>
-    <p class="nota">Dá para dizer a forma de pagamento, “ontem”, “em 3 vezes” ou “recebi” para entrada.</p><button class="lk" data-a="fechar">Cancelar</button></div>`, 'medio');
+  abrirVeu(`<div class="voz"><button class="voz-mic ouvindo" data-a="vozParar" aria-label="Parar">${ic('mic')}</button><h2>Pode falar</h2><p id="vozTx" class="voz-tx">“gasto de 20 no mercado”<br>“lembrar dentista sexta 14h”<br>“anotar comprar pão”</p><button class="lk" data-a="fechar">Cancelar</button></div>`, 'medio');
   E.voz = r; vibrar(10);
   r.onresult = e => { let tx = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript; else tx += e.results[i][0].transcript; } const el = $('vozTx'); if (el) el.textContent = '“' + (final + tx).trim() + '”'; };
   r.onerror = e => { fim = true; E.voz = null; if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { fecharVeu(); toast('Libere o microfone para o app nas permissões do navegador.', true); } else if (e.error === 'no-speech') { const el = $('vozTx'); if (el) el.textContent = 'Não ouvi nada. Toque no microfone e tente de novo.'; document.querySelector('.voz-mic') && document.querySelector('.voz-mic').classList.remove('ouvindo'); } };
   r.onend = () => { E.voz = null; const m = document.querySelector('.voz-mic'); if (m) m.classList.remove('ouvindo'); if (fim && !final) return; if (!final.trim()) { const el = $('vozTx'); if (el && !/Não ouvi/.test(el.textContent)) el.textContent = 'Não ouvi nada. Toque no microfone e tente de novo.'; return; }
+    const fl = final.trim(), mc = fl.match(/^(?:me )?(?:lembr\w*|lembrete|compromisso|marcar|marca|agendar|agenda)\s+(?:de\s+|do\s+|da\s+)?(.+)/i), mn = fl.match(/^(?:anotar|anota|nota|escrever|escreve)\s+(?:que\s+)?(.+)/i);
+    if (mc) { fecharVeu(); abrirComp(null); setTimeout(() => { const el = $('cpTit'); if (el) { el.value = mc[1]; el.dispatchEvent(new Event('input', { bubbles: true })); } }, 80); return; }
+    if (mn) { fecharVeu(); abrirNota(null); E.nota.Html = `<p>${esc(mn[1].charAt(0).toUpperCase() + mn[1].slice(1))}</p>`; gravarNota(true); desenharNota(); toast('Nota criada ✓'); return; }
     const o = falaParaLanc(final); if (!o.Valor) { const el = $('vozTx'); if (el) el.innerHTML = `“${esc(final.trim())}”<br><small>Não achei o valor. Tente de novo dizendo quanto foi.</small>`; return; }
     vibrar(12); abrirLanc(null, o); };
   try { r.start(); } catch (e) { toast('Não deu para ligar o microfone agora.', true); }
@@ -6152,7 +6157,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
   document.body.className = document.body.className.replace(/\bt-\S+/g, '').trim(); document.body.classList.add('t-' + E.tela);
   if (!TELAS[E.tela]) E.tela = 'inicio';
-  $('main').innerHTML = TELAS[E.tela](); colherMais();
+  $('main').innerHTML = telaTravada(E.tela) ? travaTelaHtml() : TELAS[E.tela](); colherMais(); try { tutTela(); } catch (e) {}
   if (E.tela === 'jogos') requestAnimationFrame(() => jgArtes($('main')));
   if (E.tela === 'inicio') setTimeout(() => enfeitarFesta(), 700);
   if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); } else { const mm = $('main'); semReprise(mm, true); requestAnimationFrame(() => semReprise(mm, true)); }
@@ -7077,7 +7082,7 @@ async function alternarTrava() {
   } catch (e) { toast('Não deu para ligar: ' + (e.name === 'NotAllowedError' ? 'cancelado' : e.message), true); }
 }
 let travadoDesde = 0;
-function travar() { if (ls.get(TRAVA)) { document.body.classList.add('travado'); $('travaMsg').textContent = ''; } }
+function travar() { E.destr = {}; if (ls.get(TRAVA) && travaOnde() === 'app') { document.body.classList.add('travado'); $('travaMsg').textContent = ''; } }
 async function destravar() {
   const t = ls.get(TRAVA);
   if (!t) return document.body.classList.remove('travado');
@@ -15948,4 +15953,26 @@ function ofertasLoja(item) { const k = Math.floor(paraDate(semanaIni()).getTime(
 Object.assign(ACOES, {
   jdMissao: ({ v }) => { const m = jdMissoes().find(x => x.id === v); if (!m || !m.ok) return; if (lojaReceber(40, 'mis:' + semanaIni() + ':' + v) !== false) { som('festa'); vibrar([20, 30, 20]); toast('+40 moedas'); } render(); },
   lojaOvo: () => lojaOvo(),
+});
+
+/* ===== Geral v330 ===== */
+/* 93 · digital só nas telas sensíveis */
+const TRAVA_OP = { app: ['App inteiro', []], fin: ['Finanças e Diário', ['financeiro', 'diario']], mais: ['Finanças, Diário e Farmácia', ['financeiro', 'diario', 'farmacia']] };
+const travaOnde = () => TRAVA_OP[ls.get('mdd_trava_onde')] ? ls.get('mdd_trava_onde') : 'app';
+const telaTravada = t => !!ls.get(TRAVA) && travaOnde() !== 'app' && TRAVA_OP[travaOnde()][1].includes(t) && !(E.destr || {})[t];
+function travaTelaHtml() { const n = { financeiro: 'Finanças', diario: 'Diário', farmacia: 'Farmácia' }[E.tela] || 'Esta tela';
+  return `<div class="trv"><div class="trv-i">${ic('lock')}</div><h2>${n} protegida</h2><p>Use a digital ou o rosto para abrir.</p><button class="btnp" data-a="travaTela">Desbloquear</button></div>`; }
+async function travaTela() { const t = ls.get(TRAVA); if (!t) return render();
+  try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: deB64(t.id) }], userVerification: 'required', timeout: 60000 } });
+    E.destr = Object.assign({}, E.destr, { [E.tela]: 1 }); vibrar(); render(); } catch (e) { toast('Não reconheceu. Tente de novo.', true); } }
+/* 96 · tutorial curto na primeira vez de cada tela */
+const TUT = { presenca: 'Toque num dia para ver e marcar compromissos. O + cria um novo.', financeiro: 'Toque no + para lançar um gasto. Dá até para falar.', habitos: 'Toque no círculo para marcar o hábito de hoje.', estudos: 'Cada matéria guarda notas, provas e trabalhos.', leitura: 'Adicione um livro e atualize a página onde parou.', filmes: 'Marque o que quer ver e dê nota no que já viu.', diario: 'Escolha como foi o dia e escreva o que quiser.', treinos: 'Faça check-in e acompanhe o peso e as cargas.', notas: 'Digite / dentro de uma nota para ver os blocos.', conversas: 'Converse com amigos e mande itens do app.', jogos: 'O desafio do dia vale moedas extras.', farmacia: 'Cadastre os remédios para receber os lembretes.', datas: 'Aniversários e datas especiais avisam antes.', lugares: 'Guarde lugares que quer conhecer ou já foi.', metas: 'Divida a meta em passos e marque o progresso.', jardim: 'Os hábitos fazem a planta crescer. A loja usa as moedas.', foco: 'Escolha o tempo e foque sem distração.' };
+function tutTela() { const t = E.tela, tx = TUT[t]; if (!tx || cfg('Tutorial', 'sim') === 'não' || telaTravada(t)) return; const v = ls.get('mdd_tut') || []; if (v.includes(t)) return;
+  const m = $('main'), h = m && m.querySelector('.cabeca'); if (!h || m.querySelector('.tut')) return;
+  h.insertAdjacentHTML('afterend', `<div class="tut">${ic('info')}<p>${tx}</p><button data-a="tutOk" data-v="${t}">Entendi</button></div>`); }
+setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch (e) {} }, 60000);
+Object.assign(ACOES, {
+  travaTela: () => travaTela(),
+  travaOnde: () => { const ks = Object.keys(TRAVA_OP), n = ks[(ks.indexOf(travaOnde()) + 1) % ks.length]; ls.set('mdd_trava_onde', n); E.destr = {}; document.body.classList.remove('travado'); toast('Digital: ' + TRAVA_OP[n][0]); render(); },
+  tutOk: ({ v }) => { const l = ls.get('mdd_tut') || []; if (!l.includes(v)) l.push(v); ls.set('mdd_tut', l); const e = document.querySelector('.tut'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } },
 });
