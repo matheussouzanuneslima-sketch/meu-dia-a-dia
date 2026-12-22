@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '325', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '326', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5558,7 +5558,7 @@ function telaConquistas() {
   const cs = conquistas(), feitas = cs.filter(c => c.atual >= c.alvo);
   const ord = cs.slice().sort((a, b) => (b.atual >= b.alvo) - (a.atual >= a.alvo) || b.atual / b.alvo - a.atual / a.alvo);
   const badge = c => { const ok = c.atual >= c.alvo, p = Math.min(1, c.atual / c.alvo);
-    return `<div class="conq ${ok ? 'ok' : ''}"><div class="cq-ic" style="--p:${Math.round(p * 100)}%">${ic(ICONE_CONQ[c.id] || 'trophy')}</div><b>${esc(c.nome)}</b><small>${esc(c.desc)}</small>
+    return `<div class="conq ${ok ? 'ok' : ''}" ${ok ? `data-a="conqImg" data-id="${esc(c.id)}"` : ''}><div class="cq-ic" style="--p:${Math.round(p * 100)}%">${ic(ICONE_CONQ[c.id] || 'trophy')}</div><b>${esc(c.nome)}</b><small>${esc(c.desc)}</small>
       <span class="cq-st">${ok ? 'Desbloqueada' : `${Math.min(c.atual, c.alvo).toLocaleString('pt-BR')} / ${c.alvo.toLocaleString('pt-BR')}`}</span></div>`; };
   const anoR = new Date().getMonth() < 1 ? String(new Date().getFullYear() - 1) : hojeIso().slice(0, 4);
   return `${cabeca('Conquistas', '', '')}
@@ -11133,7 +11133,7 @@ async function criarGrupo() {
 }
 // ---------- Dentro da conversa ----------
 IC.fixa = '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>';
-const previaMsg = m => !m ? '' : m.apagada ? '🚫 Mensagem apagada' : m.tipo === 'foto' ? '📷 Foto' : m.tipo === 'audio' ? `🎤 Áudio · ${fmtDur(m.dur)}` : m.tipo === 'jogo' ? `🎲 Convite: ${(TBJ[m.jogo] || {}).nome || 'jogo'}` : m.tipo === 'conta' ? `🧾 ${esc(m.x || 'Conta dividida')}` : m.tipo === 'contaPaga' ? `✅ ${esc(m.x || 'Pagou')}` : m.tipo === 'jd' ? (m.jd === 'doa' ? '🪙 Doou moedas' : '💧 Regou o jardim') : m.tipo === 'item' ? `${({ livro: '📚', filme: '🎬', lugar: '📍', nota: '📝' })[m.env && m.env.tipo] || '📎'} ${esc(((m.env || {}).item || {}).Titulo || ((m.env || {}).item || {}).Nome || 'Item')}` : esc(m.x || '');
+const previaMsg = m => !m ? '' : m.apagada ? '🚫 Mensagem apagada' : m.tipo === 'enq' ? '📊 ' + (m.x || 'Enquete') : m.tipo === 'foto' ? '📷 Foto' : m.tipo === 'audio' ? `🎤 Áudio · ${fmtDur(m.dur)}` : m.tipo === 'jogo' ? `🎲 Convite: ${(TBJ[m.jogo] || {}).nome || 'jogo'}` : m.tipo === 'conta' ? `🧾 ${esc(m.x || 'Conta dividida')}` : m.tipo === 'contaPaga' ? `✅ ${esc(m.x || 'Pagou')}` : m.tipo === 'jd' ? (m.jd === 'doa' ? '🪙 Doou moedas' : '💧 Regou o jardim') : m.tipo === 'item' ? `${({ livro: '📚', filme: '🎬', lugar: '📍', nota: '📝' })[m.env && m.env.tipo] || '📎'} ${esc(((m.env || {}).item || {}).Titulo || ((m.env || {}).item || {}).Nome || 'Item')}` : esc(m.x || '');
 const CH_FIX = 'mdd_chfix', chFixas = () => ls.get(CH_FIX) || [];
 const digitandoEm = c => { const eu = meuUid(), d = (c && c.dig) || {}; return Object.keys(d).filter(u => u !== eu && Date.now() - num(d[u]) < 7000); };
 const onlineUid = u => { const v = num((E.perfisChat[u] || {}).visto); return v && Date.now() - v < 4 * 60e3; };
@@ -11207,7 +11207,7 @@ function abrirChat(id) {
     <div class="ch-bq" id="chBq" hidden>${ic('search')}<input id="chBqIn" type="search" placeholder="Procurar nesta conversa" autocomplete="off"><small id="chBqN"></small><button class="ibtn" data-a="chBuscar" aria-label="Fechar busca">${ic('x')}</button></div>
     <div class="so-offline ch-off">${ic('wifi')} Sem internet: o que você mandar sai quando a conexão voltar.</div>
     <div class="ch-msgs" id="chMsgs"><div class="ch-car"><i></i><i></i><i></i></div></div>
-    <div class="ch-anx" id="chAnx" hidden>${[['foto', '🖼️', 'Foto', '#7c3aed'], ['livro', '📚', 'Livro', '#ea580c'], ['filme', '🎬', 'Filme', '#0891b2'], ['lugar', '📍', 'Lugar', '#16a34a'], ['nota', '📝', 'Nota', '#ca8a04']].map(([v, e, n, cc]) => `<button data-a="chAnexo" data-v="${v}"><span style="background:${cc}">${e}</span>${n}</button>`).join('')}</div>
+    <div class="ch-anx" id="chAnx" hidden>${[['foto', '🖼️', 'Foto', '#7c3aed'], ['livro', '📚', 'Livro', '#ea580c'], ['filme', '🎬', 'Filme', '#0891b2'], ['lugar', '📍', 'Lugar', '#16a34a'], ['nota', '📝', 'Nota', '#ca8a04'], ['enq', '📊', 'Enquete', '#db2777']].map(([v, e, n, cc]) => `<button data-a="chAnexo" data-v="${v}"><span style="background:${cc}">${e}</span>${n}</button>`).join('')}</div>
     <div class="ch-resp" id="chResp" hidden></div>
     <div class="ch-bar" id="chBar"><button class="ibtn" data-a="chMais" aria-label="Anexar">${ic('plus')}</button><textarea id="chTxt" rows="1" placeholder="Mensagem" autocomplete="off"></textarea><button class="ch-env" id="chEnv" data-a="chEnviar" aria-label="Gravar áudio">${ic('mic')}</button></div>
     <div class="ch-acao" id="chAcao" hidden></div></div>`, 'medio ch-painel');
@@ -11238,8 +11238,8 @@ function desenharMsgs(busca) {
     const corpo = m.apagada ? `<p class="ch-apg">🚫 ${meu ? 'Você apagou esta mensagem' : 'Mensagem apagada'}</p>`
       : m.tipo === 'foto' ? `<img class="ch-foto" src="${esc(m.d)}" alt="Foto" data-a="chVerFoto" data-id="${esc(m.id)}">${m.x ? `<p>${marca(m.x)}</p>` : ''}`
       : m.tipo === 'audio' ? `<div class="ch-aud" data-id="${esc(m.id)}"><button data-a="chTocar" data-id="${esc(m.id)}" aria-label="Tocar">${ic('play')}</button><div class="ch-wv">${[...Array(26)].map((_, i) => `<i style="height:${25 + Math.abs(Math.sin(i * 1.7 + num(m.em) % 7)) * 75}%"></i>`).join('')}</div><small>${fmtDur(m.dur)}</small></div>`
-      : m.tipo === 'jogo' ? cartaoJogoChat(m) : m.tipo === 'conta' || m.tipo === 'contaPaga' ? cartaoContaChat(m) : m.tipo === 'item' ? itemChat(m) : m.tipo === 'jd' ? cartaoJdChat(m, meu) : `<p>${marca(m.x)}</p>`;
-    const rs = Object.entries(m.reac || {}).filter(([, v]) => v), cont = {}; rs.forEach(([, v]) => { cont[v] = (cont[v] || 0) + 1; });
+      : m.tipo === 'jogo' ? cartaoJogoChat(m) : m.tipo === 'conta' || m.tipo === 'contaPaga' ? cartaoContaChat(m) : m.tipo === 'item' ? itemChat(m) : m.tipo === 'jd' ? cartaoJdChat(m, meu) : m.tipo === 'enq' ? cartaoEnq(m) : `<p>${marca(m.x)}</p>`;
+    const rs = Object.entries(m.reac || {}).filter(([, v]) => v && !/^o\d$/.test(v)), cont = {}; rs.forEach(([, v]) => { cont[v] = (cont[v] || 0) + 1; });
     const reac = rs.length ? `<div class="ch-rc" data-a="chMsgAcao" data-id="${esc(m.id)}">${Object.entries(cont).map(([e, n]) => `<span class="${(m.reac || {})[eu] === e ? 'meu' : ''}">${e}${n > 1 ? `<small>${n}</small>` : ''}</span>`).join('')}</div>` : '';
     const ck = meu && !m.apagada ? ` <b class="ck ${chLidoPorTodos(c, m.em) ? 'lido' : ''}">✓✓</b>` : '';
     return `${sep}<div class="ch-m ${meu ? 'eu' : ''} ch-${m.apagada ? 'apagada' : m.tipo || 'txt'} ${junto ? 'junto' : ''} ${fimGrupo ? 'cauda' : ''} ${rs.length ? 'tem-rc' : ''}" data-id="${esc(m.id)}">${quem}${r}${corpo}<small class="ch-hr">${m.editada && !m.apagada ? 'editada · ' : ''}${pad2(d.getHours())}:${pad2(d.getMinutes())}${ck}</small>${reac}</div>`; }).join('')
@@ -11251,7 +11251,7 @@ function desenharMsgs(busca) {
 async function enviarMsg(m, para) {
   const id = para || E.chatAberto; if (!id) return; m = Object.assign({ de: meuUid(), em: Date.now() }, m);
   if (!para && E.chResp) { m.resp = E.chResp; chResponder(null); }
-  try { await FB.enviarMsg(id, m, { tipo: m.tipo, x: m.tipo === 'txt' || /^conta/.test(m.tipo) ? String(m.x).slice(0, 80) : '', did: m.did || '', dur: m.dur || '', jogo: m.jogo || '', env: m.tipo === 'item' ? { tipo: m.env.tipo, item: { Titulo: m.env.item.Titulo || '', Nome: m.env.item.Nome || '' } } : null, de: m.de, em: m.em }); vibrar(8);
+  try { await FB.enviarMsg(id, m, { tipo: m.tipo, x: m.tipo === 'txt' || m.tipo === 'enq' || /^conta/.test(m.tipo) ? String(m.x).slice(0, 80) : '', did: m.did || '', dur: m.dur || '', jogo: m.jogo || '', env: m.tipo === 'item' ? { tipo: m.env.tipo, item: { Titulo: m.env.item.Titulo || '', Nome: m.env.item.Nome || '' } } : null, de: m.de, em: m.em }); vibrar(8);
     if (FB.digitando) FB.digitando(id, meuUid(), 0).catch(() => {}); abrirChat.dig = 0; }
   catch (e) { toast('Não foi: ' + (/permission/i.test(String(e.code || e.message)) ? 'falta liberar as Conversas no Firebase' : (e.message || e)), true); }
 }
@@ -11315,6 +11315,7 @@ function itemChat(m) {
 }
 async function anexoChat(v) {
   $('chAnx').hidden = true;
+  if (v === 'enq') return novaEnquete();
   if (v === 'foto') { const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); } return enviarMsg({ tipo: 'foto', d }); }
   const tab = { livro: 'Livros', filme: 'Filmes', lugar: 'Lugares', nota: 'Notas' }[v], its = T(tab).slice().sort((a, b) => String(a.Titulo || a.Nome).localeCompare(String(b.Titulo || b.Nome)));
   if (!its.length) return toast('Nada salvo aí ainda.', true);
@@ -11990,10 +11991,10 @@ function placarAmigos() { const eu = meuUid(), por = {};
   return Object.values(por).filter(x => x.eu + x.ele + x.emp).sort((a, b) => num(b.ult.em) - num(a.ult.em)); }
 function textoSeq(seq, eu, nome) { if (!seq || !seq.u || seq.n < 2) return ''; return seq.u === eu ? `🔥 Você venceu as últimas ${seq.n}` : `${esc(nome.split(' ')[0])} venceu as últimas ${seq.n}`; }
 /* Ranking por jogo: vitórias online de cada pessoa (você e seus amigos). */
-function rankingJogos() { const eu = meuUid(), R = {}; (E.partidas || []).filter(p => TBJ[p.jogo] && p.placar).forEach(p => { const j = R[p.jogo] = R[p.jogo] || {}; p.membros.forEach(u => { const x = j[u] = j[u] || { u, nome: u === eu ? 'Você' : String((p.nomes || {})[u] || 'Alguém').split(' ')[0], v: 0, jg: 0 }; x.v += num(p.placar[u]); x.jg += 1; }); });
+function rankingJogos() { const eu = meuUid(), R = {}, ini = E.rkTodo ? 0 : paraDate(somaDias(hojeIso(), -((new Date().getDay() + 6) % 7))).getTime(); (E.partidas || []).filter(p => TBJ[p.jogo] && p.placar && (!ini || num(p.em) >= ini)).forEach(p => { const j = R[p.jogo] = R[p.jogo] || {}; p.membros.forEach(u => { const x = j[u] = j[u] || { u, nome: u === eu ? 'Você' : String((p.nomes || {})[u] || 'Alguém').split(' ')[0], v: 0, jg: 0 }; x.v += num(p.placar[u]); x.jg += 1; }); });
   return Object.entries(R).map(([jogo, m]) => ({ jogo, l: Object.values(m).sort((a, b) => b.v - a.v || a.jg - b.jg) })).filter(x => x.l.some(y => y.v)).sort((a, b) => b.l.length - a.l.length); }
-function rankingHtml() { const rs = rankingJogos(); if (!rs.length) return ''; const at = rs.find(x => x.jogo === E.rkJogo) || rs[0], eu = meuUid();
-  return `<div class="rk"><div class="sec">Ranking por jogo</div><div class="rk-tabs">${rs.map(x => `<button class="${x === at ? 'on' : ''}" data-a="rkJogo" data-v="${esc(x.jogo)}">${esc(TBJ[x.jogo].nome)}</button>`).join('')}</div>
+function rankingHtml() { const rs = rankingJogos(), per = `<div class="rk-tabs rk-per">${[['', 'Esta semana'], ['1', 'Sempre']].map(([v, l]) => `<button class="${(E.rkTodo ? '1' : '') === v ? 'on' : ''}" data-a="rkPer" data-v="${v}">${l}</button>`).join('')}</div>`; if (!rs.length) return E.rkTodo || !(E.partidas || []).some(p => p.placar) ? '' : `<div class="rk"><div class="sec">Ranking</div>${per}<p class="vazio">Ninguém venceu esta semana ainda.</p></div>`; const at = rs.find(x => x.jogo === E.rkJogo) || rs[0], eu = meuUid();
+  return `<div class="rk"><div class="sec">Ranking por jogo</div>${per}<div class="rk-tabs">${rs.map(x => `<button class="${x === at ? 'on' : ''}" data-a="rkJogo" data-v="${esc(x.jogo)}">${esc(TBJ[x.jogo].nome)}</button>`).join('')}</div>
     <ol class="rk-l">${at.l.slice(0, 8).map((x, k) => `<li class="${x.u === eu ? 'eu' : ''}" style="--k:${k}"><em class="rk-m m${k}">${k + 1}</em>${avatarChat(x.nome, x.u === eu ? '' : (E.perfisChat[x.u] || {}).foto, x.u)}<b>${esc(x.nome)}</b><span>${plural(x.v, 'vitória', 'vitórias')}</span></li>`).join('')}</ol></div>`; }
 function verPlacar() { const c = cartaoPlacar(), rk = rankingHtml(); abrirVeu(`<h2>Placar com amigos</h2>${rk}${c ? c.replace('<div class="card pl-am"><div class="sec">Placar com amigos</div>', '<div class="pl-am pl-veu"><div class="sec">Frente a frente</div>') : rk ? '' : '<p class="vazio">Ainda sem partidas online terminadas. Toque em “Jogar com alguém” e desafie um amigo 🏆</p>'}<div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
 function cartaoPlacar() { const l = placarAmigos(); if (!l.length) return ''; const eu = meuUid();
@@ -15831,3 +15832,24 @@ Object.assign(ACOES, {
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(tituloNota(n))}</title><style>body{font:15px/1.6 system-ui,sans-serif;color:#222;margin:32px;max-width:720px}h1{font-size:26px;margin:0 0 4px}small{color:#888}.nb-ck{display:flex;gap:8px}.nb-ck.sub{margin-left:26px}.nb-cb{width:14px;height:14px;border:1.5px solid #888;border-radius:4px;flex:none;margin-top:5px}.nb-ck.ok .nb-ct{text-decoration:line-through;color:#888}table{border-collapse:collapse}td{border:1px solid #ddd;padding:4px 8px}img{max-width:100%}.nb-call{background:#f4f1ea;border-radius:10px;padding:8px 12px;display:flex;gap:8px}</style></head><body><h1>${n.Icone ? n.Icone + ' ' : ''}${esc(tituloNota(n))}</h1><small>${fmt(n.Data || hojeIso())}</small><div>${corpo}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
     const w = window.open('', '_blank'); if (!w) return toast('Libere as janelas para baixar o PDF.', true); w.document.open(); w.document.write(html); w.document.close(); },
 });
+
+/* ===== Conversas v326 ===== */
+function novaEnquete() { abrirForm({ titulo: 'Enquete', campos: [{ k: 'q', l: 'Pergunta', ph: 'Ex.: Pizza ou hambúrguer?' }, { k: 'a', l: 'Opção 1' }, { k: 'b', l: 'Opção 2' }, { k: 'c', l: 'Opção 3', ph: 'Opcional' }, { k: 'd', l: 'Opção 4', ph: 'Opcional' }], valores: {},
+  salvar: o => { const ops = [o.a, o.b, o.c, o.d].map(x => String(x || '').trim()).filter(Boolean); if (!String(o.q || '').trim() || ops.length < 2) return toast('Escreva a pergunta e duas opções.', true); fecharVeu(); enviarMsg({ tipo: 'enq', x: String(o.q).trim().slice(0, 140), ops: ops.map(x => x.slice(0, 60)) }); } }); }
+function cartaoEnq(m) { const vs = Object.values(m.reac || {}).filter(v => /^o\d$/.test(v)), eu = (m.reac || {})[meuUid()], tot = vs.length;
+  return `<div class="enq"><b>📊 ${esc(m.x || '')}</b>${(m.ops || []).map((o, i) => { const n = vs.filter(v => v === 'o' + i).length, pc = tot ? Math.round(n / tot * 100) : 0;
+    return `<button class="enq-op ${eu === 'o' + i ? 'meu' : ''}" data-a="chReage" data-id="${esc(m.id)}" data-v="o${i}" style="--pc:${pc}%"><span>${esc(o)}</span><em>${tot ? pc + '%' : ''}</em></button>`; }).join('')}<small>${plural(tot, 'voto', 'votos')}</small></div>`; }
+async function conqImagem(id) { const c = (typeof conquistas === 'function' ? conquistas() : []).find(x => x.id === id); if (!c) return;
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), cor = getComputedStyle(document.body).getPropertyValue('--acc').trim() || '#c2410c';
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#1e1b2e'); gr.addColorStop(1, '#0f172a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .5})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, Math.random() * 3 + 1, 0, 7); g.fill(); }
+  const rg = g.createRadialGradient(W / 2, 520, 20, W / 2, 520, 300); rg.addColorStop(0, cor); rg.addColorStop(1, 'transparent'); g.fillStyle = rg; g.fillRect(0, 200, W, 640);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(W / 2, 520, 170, 0, 7); g.fill(); g.fillStyle = cor; g.font = '900 170px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏆', W / 2, 530);
+  g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '600 40px system-ui'; g.fillText('CONQUISTA DESBLOQUEADA', W / 2, 820);
+  g.fillStyle = '#fff'; g.font = '800 78px system-ui'; g.fillText(c.nome, W / 2, 920); g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '500 42px system-ui';
+  const pal = String(c.desc).split(' '); let ln = '', y = 1000; pal.forEach(w => { if (g.measureText(ln + w).width > 880) { g.fillText(ln, W / 2, y); ln = ''; y += 56; } ln += w + ' '; }); g.fillText(ln, W / 2, y);
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.font = '600 34px system-ui'; g.fillText('Meu dia a dia', W / 2, H - 70);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')), arq = new File([blob], 'conquista.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq], title: c.nome }); } catch (e) {} return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'conquista.png'; a.click(); toast('Imagem salva ✓'); }
+Object.assign(ACOES, { conqImg: ({ id }) => conqImagem(id), rkPer: ({ v }) => { E.rkTodo = !!v; verPlacar(); } });
