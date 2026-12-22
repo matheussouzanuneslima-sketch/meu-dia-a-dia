@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '327', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '328', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11652,9 +11652,7 @@ function telaJogos() {
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
   <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
-  <button class="jg-man" data-a="jgManuais">${ic('book')}<b>Como jogar</b>${ic('chev')}</button>
-  ${jgDesafioCard()}<button class="jg-man" data-a="jgNumeros">${ic('target')}<b>Meus números</b>${ic('chev')}</button>
-  <button class="jg-man" data-a="jgConquistas">${ic('trophy')}<b>Conquistas</b><em class="jg-cqn">${jgConqs().filter(c => c.ok).length}/${JG_CONQ.length}</em>${ic('chev')}</button>
+  <div class="jg-at">${jgDesafioCard()}<button data-a="jgNumeros">${ic('target')}<b>Números</b></button><button data-a="jgConquistas">${ic('trophy')}<b>Conquistas</b><em>${jgConqs().filter(c => c.ok).length}/${JG_CONQ.length}</em></button><button data-a="jgManuais">${ic('book')}<b>Como jogar</b></button></div>
   <div class="jg-lista">
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o sistema, a dois ou online', `<i>♞</i>`)}
     ${card('jogoDamas', 'jk-dm', 'Damas', 'TRADICIONAL', r.damasV ? `${r.damasV} vitórias` : 'Contra o sistema, a dois ou online', `<i class="dm-arte"><b></b><b></b><b></b></i>`)}
@@ -15887,7 +15885,7 @@ function jgNumeros() { const r = jgRec(), l = Object.entries(r.num || {}).map(([
 const JG_DES = [['Quatro em linha', 'jogoQ4'], ['Reversi', 'jogoRv'], ['Damas', 'jogoDamas'], ['Xadrez', 'jogoXadrez'], ['Jogo da velha', 'jogoVelha'], ['Ludo', 'jogoLudo'], ['Última!', 'jogoUltima'], ['Paciência', 'jogoPaciencia'], ['Truco', 'jogoTruco'], ['Pife', 'jogoPife'], ['Pontinhos', 'jogoPt']];
 function jgDesafio() { const d = Math.floor(paraDate(hojeIso()).getTime() / 864e5), [n, a] = JG_DES[(d * 7 + 3) % JG_DES.length]; return { n, a }; }
 function jgDesafioCard() { const d = jgDesafio(), ok = jgRec().des === hojeIso();
-  return `<button class="jg-des ${ok ? 'ok' : ''}" data-a="${ok ? 'jgNumeros' : d.a}"><span class="jg-des-i">${ic(ok ? 'check' : 'flag')}</span><span class="t"><small>Desafio do dia</small><b>${ok ? 'Cumprido! Volte amanhã' : 'Vença uma partida de ' + esc(d.n)}</b></span><em>${ok ? '✓' : '+30'}</em></button>`; }
+  return `<button class="jg-at-des ${ok ? 'ok' : ''}" data-a="${ok ? 'jgNumeros' : d.a}" aria-label="Desafio do dia: ${ok ? 'cumprido' : 'vença uma partida de ' + esc(d.n)}">${ic(ok ? 'check' : 'flag')}<b>${ok ? 'Feito!' : esc(d.n)}</b><em>${ok ? '✓' : '+30'}</em></button>`; }
 /* 77 · torneio da semana entre amigos */
 function semanaIni(off = 0) { const h = hojeIso(); return somaDias(h, -((paraDate(h).getDay() + 6) % 7) - off * 7); }
 function torneioDe(off = 0) { const ini = semanaIni(off), k = Math.floor(paraDate(ini).getTime() / (7 * 864e5)), js = ['xz', 'dm', 'q4', 'rv', 'velha', 'pt'].filter(j => typeof TBJ !== 'undefined' && TBJ[j]), jogo = js[((k % js.length) + js.length) % js.length];
