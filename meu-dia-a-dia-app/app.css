@@ -6226,3 +6226,19 @@
   body.ceu-imersivo .semana button { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.35); } body.ceu-imersivo .semana button span, body.ceu-imersivo .semana button b { text-shadow: none; }
   body.ceu-imersivo .cabeca .ibtn { background: rgba(255,255,255,.62) !important; border-color: rgba(255,255,255,.5) !important; color: #1f1a17 !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   body.ceu-imersivo.ceu-escuro .cabeca .ibtn { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.26) !important; color: #fff !important; } body.ceu-imersivo .cabeca .ibtn svg { stroke: currentColor; }
+
+  /* Paisagem no céu imersivo: montanhas e pinheiros na parte de baixo da cena */
+  body.ceu-imersivo > .ceu .ceu-cena .pais { position: absolute; left: 0; right: 0; top: auto; bottom: 0; height: 58%; z-index: 1; }
+  body.ceu-imersivo > .ceu.paisagem .ceu-cena .cena-astro { top: calc(24% + var(--rol, 0) * 40px); }
+  body.ceu-imersivo > .ceu.paisagem .ceu-cena .pais .aves { stroke: color-mix(in srgb, var(--ceuk1) 70%, #000); }
+
+  /* Cartões do Início no céu imersivo: vidro na cor do céu, texto claro (como num app de clima) */
+  body.ceu-imersivo { --vidro: color-mix(in srgb, var(--ceuk1) 52%, transparent); --vidro2: color-mix(in srgb, var(--ceuk2) 30%, rgba(255,255,255,.08)); --vborda: rgba(255,255,255,.16); }
+  body.ceu-imersivo #main :is(.suaagenda, .tk, .dsc3-c, .card, .it, .ci > .card, .seudia) { background: var(--vidro) !important; background-image: none !important; border: 1px solid var(--vborda) !important; -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 14px 34px -22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1) !important; color: #fff !important; border-radius: 22px !important; }
+  body.ceu-imersivo #main :is(.suaagenda, .tk, .dsc3-c, .card, .it, .seudia) :is(b, strong, h3, h4, p, .t, .tit) { color: #fff !important; }
+  body.ceu-imersivo #main :is(.suaagenda, .tk, .dsc3-c, .card, .it, .seudia) small { color: rgba(255,255,255,.72) !important; }
+  body.ceu-imersivo #main :is(.suaagenda, .seudia) :is(.ag, .cl) { background: var(--vidro2) !important; border: 1px solid rgba(255,255,255,.1) !important; color: #fff !important; }
+  body.ceu-imersivo #main .it { border-radius: 18px !important; }
+  body.ceu-imersivo #main .inicio .tsec, body.ceu-imersivo #main .ini-desc .tsec, body.ceu-imersivo #main .inicio .sec { color: #fff !important; text-shadow: 0 1px 10px rgba(0,0,0,.25); }
+  body.ceu-imersivo #main .inicio .tsec *, body.ceu-imersivo #main .ini-desc .tsec * { color: rgba(255,255,255,.85) !important; }
+  body.ceu-imersivo #main .card .btn, body.ceu-imersivo #main .card button.btn { background: rgba(255,255,255,.92) !important; color: color-mix(in srgb, var(--ceuk1) 85%, #000) !important; }

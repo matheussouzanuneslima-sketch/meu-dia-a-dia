@@ -321,7 +321,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '291', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '292', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5809,7 +5809,7 @@ const CENA_CEU = (() => { const cena = b => `<svg viewBox="0 0 400 300" preserve
     <g class="casa"><path class="cz4" d="M78 246 v-16 l13 -10 l13 10 v16z"/><rect class="jan" x="86" y="232" width="6" height="6" rx="1"/><path class="cz4" d="M96 225 v-7 h4 v10z"/></g>
     <g class="arv"><path class="cz4" d="M340 240 c-1 -8 -1 -16 0 -22 h3 c1 6 1 14 0 22z"/><circle class="cz4" cx="341" cy="210" r="13"/><circle class="cz4" cx="331" cy="216" r="9"/><circle class="cz4" cx="352" cy="217" r="9"/></g>
     <path class="cz4" d="M0 262 C70 250 130 256 200 262 C270 268 330 252 400 256 V300 H0Z"/></svg>`;
-  return `<div class="ceu-cena"><div class="cena-astro"></div><div class="cena-svg">${cena('a')}</div></div><div class="ceu-cena desf" aria-hidden="true"><div class="cena-astro"></div><div class="cena-svg">${cena('b')}</div></div><div class="ceu-escurece"></div>`; })();
+  return pais => `<div class="ceu-cena"><div class="cena-astro"></div><div class="cena-svg">${pais ? PAISAGEM : cena('a')}</div></div><div class="ceu-cena desf" aria-hidden="true"><div class="cena-astro"></div><div class="cena-svg">${pais ? PAISAGEM : cena('b')}</div></div><div class="ceu-escurece"></div>`; })();
 function ceuRolar() { if (!document.body.classList.contains('ceu-imersivo')) return; const y = Math.max(0, scrollY || document.documentElement.scrollTop || 0); document.body.style.setProperty('--rol', Math.min(1, y / 340).toFixed(3)); }
 addEventListener('scroll', () => { if (ceuRolar.q) return; ceuRolar.q = requestAnimationFrame(() => { ceuRolar.q = 0; ceuRolar(); }); }, { passive: true });
 function aplicarCeu() {
@@ -5819,14 +5819,14 @@ function aplicarCeu() {
   const k = faseDoCeu(), f = FASES_CEU[k];
   [['--ceu1', f.c[0]], ['--ceu2', f.c[1]], ['--ceu3', f.c[2]], ['--ceufa', f.fa], ['--ceuk1', f.k[0]], ['--ceuk2', f.k[1]]].forEach(([v, c]) => b.style.setProperty(v, c));
   b.classList.toggle('ceu-escuro', !!f.escuro); b.classList.toggle('ceu-pais', cfg('CeuEstilo', 'Minimalista') === 'Paisagem');
-  const m = $('main'), pais = cfg('CeuEstilo', 'Minimalista') === 'Paisagem', ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' || pais, imers = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua';
+  const m = $('main'), pais = cfg('CeuEstilo', 'Minimalista') === 'Paisagem', ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' || pais, imers = ilu;
   b.classList.toggle('ceu-imersivo', imers); const host = imers ? b : m; (imers ? m : b).querySelectorAll(':scope > .ceu').forEach(x => x.remove()); let c = host.querySelector(':scope > .ceu');
   if (!c) { c = document.createElement('div'); c.innerHTML = `<div class="luz"></div><div class="raio"></div>${ESTRELAS}<div class="nuvem n1"></div><div class="nuvem n2"></div><div class="nuvem n3"></div><div class="astro"></div>`; host.prepend(c); }
-  if (imers && !c.querySelector('.ceu-cena')) c.insertAdjacentHTML('beforeend', CENA_CEU); if (imers) ceuRolar();
+  if (imers && c.dataset.cena !== (pais ? 'p' : 'l')) { c.querySelectorAll('.ceu-cena, .ceu-escurece').forEach(x => x.remove()); c.insertAdjacentHTML('beforeend', CENA_CEU(pais)); c.dataset.cena = pais ? 'p' : 'l'; } if (imers) ceuRolar();
   // Natal: à noite o céu fica azul de inverno, neva dentro dele e de vez em quando o trenó passa na frente da lua
   const natal = cfg('TemaPronto', 'Nenhum') === 'Natal' && !!f.escuro;
   if (natal && !c.querySelector('.natal-ceu')) c.insertAdjacentHTML('beforeend', NATAL_CEU);
-  if (pais && !c.querySelector('.pais')) c.insertAdjacentHTML('beforeend', PAISAGEM); else if (!pais) c.querySelectorAll('.pais').forEach(x => x.remove());
+  if (pais && !imers && !c.querySelector(':scope > .pais')) c.insertAdjacentHTML('beforeend', PAISAGEM); else if (!pais || imers) c.querySelectorAll(':scope > .pais').forEach(x => x.remove());
   if (natal) [['--ceu1', '#06102b'], ['--ceu2', '#0f2a5c'], ['--ceu3', '#24508f']].forEach(([v, cor]) => b.style.setProperty(v, cor));
   c.className = 'ceu ' + k + (f.escuro ? ' noturno' : ' diurno') + (f.quente ? ' quente' : '') + (ilu || natal ? ' ilustrado' : '') + (natal ? ' natal' : '') + (pais ? ' paisagem' : '');
   E.faseCeu = k;
