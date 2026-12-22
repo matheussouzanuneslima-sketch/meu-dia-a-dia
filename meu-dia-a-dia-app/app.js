@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '331', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '332', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12514,8 +12514,9 @@ function tcDistribui(T) { const m = bcBaralho(1, [8, 9, 10]); T.js.forEach(j => 
   for (let r = 0; r < 3; r++) T.js.forEach(j => j.mao.push(m.pop()));
   const o = T.pts.map(x => x === 11); T.onze = o[0] !== o[1] ? (o[0] ? 0 : 1) : null; T.ferro = o[0] && o[1]; }
 async function tcComecar(n) { E.tc = tcEstado(n, 'ia'); E.tc.mao0 = E.tc.vez = Math.floor(Math.random() * n); E.tc.cassino = !!(E.bcEsc && E.bcEsc.j === 'tc' && E.bcEsc.modo !== 'on' && E.bcEsc.esp); E.tc.fase = 'dist'; tcDesenhar(); const T = E.tc, sess = E.tcSess = (E.tcSess || 0) + 1; bcSom('embaralha'); await ctPausa(700);
-  for (let r = 0; r < 3; r++) for (let k = 0; k < T.js.length; k++) { if (E.tcSess !== sess) return; bcSom('dist'); bcVoa($('tcVira'), k ? $('tcj' + k) : $('tcMao'), k ? null : T.js[0].mao[r], { ms: 240 }); await ctPausa(90); }
-  T.fase = 'jogar'; bcSom('vira'); tcAtualiza(); tcSegue(); }
+  T.distN = 0; tcAtualiza();
+  for (let r = 0; r < 3; r++) for (let k = 0; k < T.js.length; k++) { if (E.tcSess !== sess) return; bcSom('dist'); const v = bcVoa($('tcVira'), k ? $('tcj' + k) : $('tcMao'), k ? null : T.js[0].mao[r], { ms: 240 }); if (!k) v.then(() => { if (E.tcSess === sess && T.distN != null) { T.distN++; tcAtualiza(); } }); await ctPausa(90); }
+  await ctPausa(260); delete T.distN; T.fase = 'jogar'; bcSom('vira'); tcAtualiza(); tcSegue(); }
 function tcDesenhar() { bxAplica(); abrirVeu(`${jgTopo('Truco', '', 'tcSair')}<div class="bcx tc ${E.tc && E.tc.cassino ? 'cassino' : ''}"><div class="bc-placar" id="tcPl"></div><div class="bc-roda" id="tcRoda"><div class="bc-js" id="tcJs"></div>
   <div class="bc-mesa tc-mesa"><div class="tc-vira" id="tcVira"></div><div class="tc-pano" id="tcPano"></div><div class="tc-vz" id="tcVz"></div></div></div>
   <p class="jg-msg" id="tcMsg"></p><div id="tcMao"></div><div class="tr-op" id="tcOp"></div></div>`, 'medio jgx'); }
@@ -12528,7 +12529,7 @@ function tcAtualiza() { const T = E.tc; if (!T || !$('tcMao')) return; const ei 
   const meuOnze = T.fase === 'onze' && T.onze === meuT;
   $('tcPano').innerHTML = meuOnze && !dois ? (() => { const pk = T.js.findIndex((_, k) => k !== ei && tcTime(T, k) === meuT); return `<div class="tc-onze"><small style="color:#fde68a;font-weight:800">Cartas de ${esc(T.js[pk].n)}</small><span>${T.js[pk].mao.map(c => bcCarta(c)).join('')}</span></div>`; })() : T.mesa.map(x => `<span class="tc-jg s${pos(x.k)}">${bcCarta(x.enc ? null : x.c, x.ven ? 'ven' : '')}<small>${esc(bcNomeDe(T, x.k))}</small></span>`).join('');
   $('tcVz').innerHTML = [0, 1, 2].map(i => `<i class="${T.vazas[i] === undefined ? '' : T.vazas[i] < 0 ? 'emp' : T.vazas[i] === meuT ? 'nos' : 'eles'}"></i>`).join('');
-  bcPoe($('tcMao'), bcMao(eu.mao, 'tcCarta', [], minha));
+  bcPoe($('tcMao'), bcMao(T.fase === 'dist' && T.distN != null ? eu.mao.slice(0, T.distN) : eu.mao, 'tcCarta', [], minha));
   if (T.grito && T.grito.n !== E.tcGr) { E.tcGr = T.grito.n; const g = T.grito; if (g.g) { bcCarimbo(esc(g.txt), '', T.js[g.k] ? esc(bcNomeDe(T, g.k)) : ''); bcSom('ult'); vibrar([20, 30, 20]); } else bcFala(g.k === ei ? $('tcMao') : $('tcj' + g.k), g.txt); }
   const pedeEu = T.pede && tcTime(T, T.pede.de) !== meuT;
   $('tcMsg').innerHTML = T.fim ? T.msg : T.msg ? T.msg : T.fase === 'onze' ? (meuOnze ? '<b>Mão de onze</b> · jogar vale 3' : '<span class="tr-pensa">Mão de onze: eles decidem<i></i><i></i><i></i></span>') : pedeEu ? `<b>${esc(bcNomeDe(T, T.pede.de))}: ${TC_NOME[T.pede.v]}</b>` : T.pede ? `<span class="tr-pensa">Esperando a resposta<i></i><i></i><i></i></span>` : minha ? 'Sua vez' : T.fase === 'jogar' ? `<span class="tr-pensa">${esc(bcNomeDe(T, T.vez))} está jogando<i></i><i></i><i></i></span>` : '';
@@ -12591,9 +12592,10 @@ function jogoBuraco() { bcMenu('bu', BC_ARTE([{ r: 2, s: 3 }, { r: 5, s: 1 }, { 
 const BU_META = 3000;
 function buEstado(modo, prev = {}) { const m = bcBaralho(2), B = { acum: prev.acum || [0, 0], rodada: prev.rodada || 1, js: [{ n: modo === 'on' ? 'Jogador 1' : 'Você', t: modo === 'on' ? 'on' : 'eu', mao: [], jogos: [], morto: 0 }, { n: modo === 'on' ? 'Jogador 2' : 'Sistema', t: modo === 'on' ? 'on' : 'ia', mao: [], jogos: [], morto: 0 }], monte: m, lixo: [], mortos: [m.splice(0, 11), m.splice(0, 11)], vez: 0, comeca: 0, fase: 'comprar', sel: [], msg: '', n: 0 };
   for (let r = 0; r < 11; r++) B.js.forEach(j => j.mao.push(B.monte.pop())); B.lixo.push(B.monte.pop()); B.js.forEach(buOrg); return B; }
-async function buComecar(prev) { E.bu = buEstado('ia', prev); const B = E.bu; if (prev && prev.vez != null) { B.vez = B.comeca = prev.vez; } else B.vez = B.comeca = Math.random() < .5 ? 0 : 1; B.fase = 'dist'; buDesenhar(); const sess = E.buSess = (E.buSess || 0) + 1; bcSom('embaralha'); await ctPausa(700);
-  for (let r = 0; r < 4; r++) for (const k of [0, 1]) { if (E.buSess !== sess) return; bcSom('dist'); bcVoa($('buMonte'), k ? $('buIA') : $('buMao'), k ? null : B.js[0].mao[r], { ms: 240 }); await ctPausa(60); }
-  await ctPausa(250); B.fase = 'comprar'; bcSom('compra'); buAtualiza(); buSegue(); }
+async function buComecar(prev) { E.bu = buEstado('ia', prev); const B = E.bu; if (prev && prev.vez != null) { B.vez = B.comeca = prev.vez; } else B.vez = B.comeca = Math.random() < .5 ? 0 : 1; B.fase = 'dist'; B.distN = 0; buDesenhar(); const sess = E.buSess = (E.buSess || 0) + 1; bcSom('embaralha'); await ctPausa(700);
+  B.distN = 0; buAtualiza();
+  for (let r = 0; r < 11; r++) for (const k of [0, 1]) { if (E.buSess !== sess) return; bcSom('dist'); const v = bcVoa($('buMonte'), k ? $('buIA') : $('buMao'), k ? null : B.js[0].mao[r], { ms: 220 }); if (!k) v.then(() => { if (E.buSess === sess && B.distN != null) { B.distN++; buAtualiza(); } }); await ctPausa(55); }
+  await ctPausa(300); delete B.distN; B.fase = 'comprar'; bcSom('compra'); buAtualiza(); buSegue(); }
 const buOrg = j => { bcOrdena(j.mao, 's', 2); };
 function buDesenhar() { bxAplica(); abrirVeu(`${jgTopo('Buraco', '', 'buSair')}<div class="bcx bu"><div class="bc-placar" id="buPl"></div>
   <div class="bu-ia" id="buIA"></div><div class="bu-jogos ia" id="buJIA"></div>
@@ -12610,7 +12612,7 @@ function buAtualiza() { const B = E.bu; if (!B || !$('buMao')) return; const ei 
   const compra = minha && B.fase === 'comprar'; $('buMonte').innerHTML = bcCostas(B.monte.length); $('buMonte').disabled = !compra; $('buMonte').classList.toggle('chama', compra);
   $('buMortos').innerHTML = B.mortos.map(() => `<span class="bu-mt"><i></i><i></i><i></i><small>Morto</small></span>`).join('') + B.js.map((j, k) => j.morto ? `<span class="bu-mt foi"><small>${k === ei ? 'Você pegou' : esc(j.n) + ' pegou'}</small></span>` : '').join('');
   const t = B.lixo[B.lixo.length - 1]; $('buLixo').innerHTML = t ? `${bcCarta(t)}${B.lixo.length > 1 ? `<b>${B.lixo.length}</b>` : ''}` : '<span class="bc vazio"></span>'; $('buLixo').disabled = !(compra && t);
-  bcPoe($('buMao'), bcMao(eu.mao, 'buCarta', minha ? B.sel : [], minha && B.fase === 'jogar', c => c.r === 2));
+  bcPoe($('buMao'), bcMao(B.fase === 'dist' && B.distN != null ? eu.mao.slice(0, B.distN) : eu.mao, 'buCarta', minha ? B.sel : [], minha && B.fase === 'jogar', c => c.r === 2));
   const sel = B.sel.map(i => eu.mao[i]), ok = minha && sel.length >= 3 && buSeq(sel);
   $('buMsg').innerHTML = B.fim ? B.msg : B.msg ? esc(B.msg) : minha ? (B.fase === 'comprar' ? 'Compre do monte ou pegue o lixo todo' : B.sel.length ? (ok ? 'Pode baixar esse jogo' : 'Toque num jogo seu para encaixar, ou descarte uma') : 'Baixe jogos ou descarte uma carta') : `<span class="tr-pensa">${esc(ot.n)} está jogando<i></i><i></i><i></i></span>`;
   $('buOp').innerHTML = B.fim ? `<button class="tr-b ok" data-a="buNova">${!B.partida ? 'Próxima rodada' : bcOnline() ? 'Revanche' : 'Nova partida'}</button>` : `${bcBotOrdem('bu')}${minha && B.fase === 'jogar' ? `<button class="tr-b" data-a="buBaixar" ${ok ? '' : 'disabled'}>Baixar</button><button class="tr-b ok" data-a="buDescartar" ${B.sel.length === 1 ? '' : 'disabled'}>Descartar</button>` : ''}`; }
