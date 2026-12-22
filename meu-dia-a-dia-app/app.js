@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '320', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '321', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1352,7 +1352,7 @@ function cardFolgas(ano) {
     todasF.filter(x => x.f.folga && +String(x.f.folga).slice(0, 4) < atual && bate(x)).forEach(x => { const y = String(dataDe(x.f)).slice(0, 4) || 'Sem data'; (g[y] = g[y] || []).push(x); });
     corpo = `<input class="hist-busca" id="fgBusca" placeholder="Procurar: tipo, descrição, data, status" value="${esc(E.fgQ || '')}" autocomplete="off">` + (Object.keys(g).sort().reverse().map(y => { const ab = q || (E.fgAb || {})[y]; return `<button class="sub-sec fg-ano ${ab ? 'ab' : ''}" data-a="fgAnoTog" data-v="${y}">${y}<span>${plural(g[y].length, 'folga', 'folgas')}${ic('chev')}</span></button>${ab ? g[y].map(linha).join('') : ''}`; }).join('') || `<div class="vazio">${q ? 'Nada encontrado.' : 'Nenhuma folga de anos anteriores.'}</div>`); }
   else corpo = A !== String(atual) ? (doAno.map(linha).join('') + blocoFeitas(feitasA, 'Concluídas', 'c' + A) || `<div class="vazio">Nenhuma folga em ${A}.</div>`) : `${pend.length ? '' : `<div class="fg-ok">${ic('check')}<span>Nenhuma folga pendente</span></div>`}${pend.length ? `<div class="fg-pend"><div class="fg-pt">${ic('bell')}<b>${plural(pend.length, 'folga pendente', 'folgas pendentes')}</b></div>${Object.keys(porAno).sort().map(y => `<div class="fg-pa">${y}</div>${porAno[y].map(linha).join('')}`).join('')}</div>` : ''}
-    ${doAno.length ? `<div class="fg-pa">Agendadas</div>${doAno.map(linha).join('')}` : ''}${blocoFeitas(feitasA, 'Concluídas em ' + A, 'c' + A)}${doAno0.length ? '' : `<div class="vazio">Nenhuma folga em ${A}.</div>`}`;
+    ${doAno.length ? `<div class="fg-pa">Agendadas</div>${doAno.map(linha).join('')}` : ''}${blocoFeitas(feitasA, 'Concluídas', 'c' + A)}${doAno0.length ? '' : `<div class="vazio">Nenhuma folga em ${A}.</div>`}`;
   return `<div class="card" id="cal-folgas"><div class="sec">Folgas</div>
     <div class="chips mini">${anos.map(y => `<button class="chip ${!hist && A === y ? 'on' : ''}" data-a="folgasAnoV" data-v="${y}">${y}</button>`).join('')}<button class="chip ${hist ? 'on' : ''}" data-a="folgasAno" data-v="todas">Histórico</button></div>
     ${corpo}</div>`;
@@ -1636,7 +1636,7 @@ function cardFerias() {
         return `<div class="fer-per ${ab ? 'ab' : ''}" data-a="ferPerTog" data-v="${i}">${per(p, i)}</div>${ab ? `<div class="fer-per-l">${fs.map(linhaC).join('') || '<div class="vazio">Nenhuma férias tirada neste período.</div>'}</div>` : ''}`; }).join('')
         : passadas.filter(ferBate).map(linhaC).join('') || `<div class="vazio">${E.ferQ ? 'Nada encontrado.' : 'Nenhuma férias anterior.'}</div>`)
       : `${hero}${saldo}
-    ${doAnoF.map(linhaC).join('')}${doAnoF.length || hero ? '' : `<div class="vazio">Nenhuma férias marcada.</div>`}${(tiradasA => tiradasA.length ? `<button class="sub-sec fg-ano ${E.ferTiradas ? 'ab' : ''}" data-a="ferTirTog">Tiradas em ${anoA}<span>${tiradasA.length}${ic('chev')}</span></button>${E.ferTiradas ? tiradasA.map(linhaC).join('') : ''}` : '')(todas.filter(f => f !== agora && fimDe(f) < hoje && String(f.Inicio).slice(0, 4) === anoA).reverse())}
+    ${doAnoF.map(linhaC).join('')}${doAnoF.length || hero ? '' : `<div class="vazio">Nenhuma férias marcada.</div>`}${(tiradasA => tiradasA.length ? `<button class="sub-sec fg-ano ${E.ferTiradas !== false ? 'ab' : ''}" data-a="ferTirTog">Tiradas<span>${tiradasA.length}${ic('chev')}</span></button>${E.ferTiradas !== false ? tiradasA.map(linhaC).join('') : ''}` : '')(todas.filter(f => f !== agora && fimDe(f) < hoje && String(f.Inicio).slice(0, 4) === anoA).reverse())}
     ${anosImp.length ? `<div class="sub-sec">Para acompanhar</div>${anosImp.map(([p, i]) => per(p, i)).join('')}` : ''}`}</div>`;
 }
 function abrirFerias(id, pre) {
@@ -6282,7 +6282,7 @@ const ACOES = {
   feriasDoCal: ({ d, n }) => abrirFerias(null, { Inicio: d, Dias: +n, Status: 'Agendada' }),
   fgAnoTog: ({ v }) => { E.fgAb = Object.assign({}, E.fgAb); E.fgAb[v] = !E.fgAb[v]; render(); },
   ferPerTog: ({ v }) => { E.ferPer = Object.assign({}, E.ferPer); E.ferPer[v] = !E.ferPer[v]; render(); },
-  ferTirTog: () => { E.ferTiradas = !E.ferTiradas; render(); },
+  ferTirTog: () => { E.ferTiradas = E.ferTiradas === false; render(); },
   ferAba: ({ v }) => { E.ferAba = v; render(); },
   feriasMais: () => { E.feriasMais = !E.feriasMais; render(); },
   ferExcluir: async () => { const f = E.ferAntes; fecharVeu(); if (f.Status === 'Agendada') await marcarFerias(f, false); excluirItem('Ferias', f.ID, 'Férias excluídas'); },
