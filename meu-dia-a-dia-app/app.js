@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '297', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '298', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1391,7 +1391,8 @@ function daquiAPouco() {
   const quando = new Date(paraDate(x.k).getTime()); const [hh, mm] = x.i.h.split(':').map(Number); quando.setHours(hh, mm || 0, 0, 0);
   const min = Math.max(0, Math.round((quando - new Date()) / 60000)), H = Math.floor(min / 60), M = min % 60;
   const dia = x.k === hojeIso() ? 'hoje' : x.k === somaDias(hojeIso(), 1) ? 'amanhã' : fmtCurto(x.k);
-  return `<div class="ag-hero" ${attrsItem(x.i, x.k)}><small>DAQUI A POUCO</small><b>${esc(x.i.t)}</b><span>${x.i.h} · ${dia}${x.i.s ? ' · ' + esc(x.i.s) : ''}</span>
+  let f = 'tarde'; try { f = faseDoCeu(); } catch (e) {}
+  return `<div class="ag-hero ceu-${f}" ${attrsItem(x.i, x.k)}><i class="agh-astro"></i><svg class="agh-mor" viewBox="0 0 400 120" preserveAspectRatio="none"><path class="m1" d="M0 70 C70 40 130 55 200 62 C270 69 330 38 400 50 V120 H0Z"/><path class="m2" d="M0 92 C90 72 160 86 240 88 C310 90 360 74 400 80 V120 H0Z"/></svg><small>DAQUI A POUCO</small><b>${esc(x.i.t)}</b><span>${x.i.h} · ${dia}${x.i.s ? ' · ' + esc(x.i.s) : ''}</span>
     <div class="cd">${H >= 24 ? `<div><b>${Math.floor(H / 24)}</b><em>DIA${H >= 48 ? 'S' : ''}</em></div>` : ''}<div><b>${H % 24}</b><em>HORAS</em></div><div><b>${M}</b><em>MIN</em></div><span class="go">Ver</span></div></div>`;
 }
 /** Próximos compromissos, em cartões com borda colorida. */

@@ -6284,3 +6284,113 @@
   .cp-sel { appearance: none; -webkit-appearance: none; border: 0; background: var(--b2, rgba(0,0,0,.05)); border-radius: 10px; padding: 7px 26px 7px 12px; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--acct, var(--acc)); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 13px) 52%, calc(100% - 9px) 52%; background-size: 4px 4px; background-repeat: no-repeat; }
   #cpFerBox:empty { display: none; } #cpFerBox .cp-linha { border-top: 1px solid var(--line, rgba(0,0,0,.07)); }
   #cpIdaBox .cp-rota { margin: 6px 2px 0; }
+
+  /* Agenda com tempero: céu no Daqui a pouco + calendário moderno */
+  .ag-hero.ceu-manha { --h1: #3f8ef0; --h2: #7cc4ff; --hs: #ffe08a; }
+  .ag-hero.ceu-amanhecer { --h1: #f78ca0; --h2: #fbc78d; --hs: #fff1c1; }
+  .ag-hero.ceu-tarde { --h1: #f2994a; --h2: #f2c94c; --hs: #fff4c7; }
+  .ag-hero.ceu-por { --h1: #e8566b; --h2: #f6a35b; --hs: #ffd3a1; }
+  .ag-hero.ceu-noite { --h1: #1d2b64; --h2: #34478f; --hs: #f3f0d8; }
+  .ag-hero.ceu-madrugada { --h1: #11183a; --h2: #27326b; --hs: #e8e6ff; }
+  body .ag-hero[class*="ceu-"] { background: linear-gradient(160deg, var(--h1), var(--h2)) !important; border-radius: 26px; padding: 18px 18px 16px; box-shadow: 0 18px 40px -22px var(--h1); isolation: isolate; }
+  .ag-hero[class*="ceu-"]::after { display: none; }
+  .ag-hero .agh-astro { position: absolute; right: 22px; top: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--hs); box-shadow: 0 0 0 12px color-mix(in srgb, var(--hs) 22%, transparent), 0 0 0 26px color-mix(in srgb, var(--hs) 10%, transparent), 0 0 50px var(--hs); z-index: -1; }
+  .ag-hero.ceu-noite .agh-astro, .ag-hero.ceu-madrugada .agh-astro { width: 34px; height: 34px; box-shadow: 0 0 30px color-mix(in srgb, var(--hs) 60%, transparent); }
+  .ag-hero .agh-mor { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 70px; z-index: -1; opacity: .45; } .ag-hero .agh-mor .m1 { fill: rgba(255,255,255,.22); } .ag-hero .agh-mor .m2 { fill: rgba(0,0,0,.12); }
+  .ag-hero[class*="ceu-"] > small { color: rgba(255,255,255,.82); } .ag-hero[class*="ceu-"] > b { font-size: 24px; letter-spacing: -.3px; } .ag-hero[class*="ceu-"] > span { color: rgba(255,255,255,.88); }
+  .ag-hero[class*="ceu-"] .cd div { background: rgba(255,255,255,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; min-width: 54px; }
+  .ag-hero[class*="ceu-"] .cd em { color: rgba(255,255,255,.78); } .ag-hero[class*="ceu-"] .cd .go { background: #fff; color: var(--h1); border-radius: 14px; box-shadow: 0 8px 18px -10px rgba(0,0,0,.4); }
+  body.t-presenca #cardCal { border-radius: 26px; padding-bottom: 10px; }
+  body.t-presenca #cardCal .mhead .messel { font-size: 22px; font-weight: 800; letter-spacing: -.4px; background: none !important; padding-left: 0; border-bottom: 0 !important; text-decoration: none; }
+  body.t-presenca #cardCal .wk .h { font-size: 10.5px; font-weight: 800; letter-spacing: .8px; opacity: .45; }
+  body.t-presenca #cardCal .day .n { width: 38px; height: 38px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; transition: background .2s, transform .2s; }
+  body.t-presenca #cardCal .day.today .n { background: linear-gradient(135deg, var(--acc, #e0703c), color-mix(in srgb, var(--acc, #e0703c) 70%, #f59e5b)) !important; color: #fff !important; box-shadow: 0 10px 20px -10px var(--acc, #e0703c); }
+  body.t-presenca #cardCal .day.sel:not(.today) .n { background: color-mix(in srgb, var(--acc, #e0703c) 14%, transparent) !important; color: var(--acct, var(--acc)) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc, #e0703c) 45%, transparent); }
+  body.t-presenca #cardCal .day.sel, body.t-presenca #cardCal .day.today { background: none !important; outline: none !important; animation: none !important; }
+  body.t-presenca #cardCal .day.sel .ev1, body.t-presenca #cardCal .day.today .ev1 { color: inherit; }
+  body.t-presenca .ag-uni .ag-vis { background: var(--b2, rgba(0,0,0,.05)); border-radius: 99px; padding: 4px; display: inline-flex; }
+  body.t-presenca .ag-uni .ag-vis button { border-radius: 99px; padding: 7px 18px; font-weight: 700; border: 0; background: none; }
+  body.t-presenca .ag-uni .ag-vis button.on { background: var(--card, #fff); color: var(--tx, inherit); box-shadow: 0 4px 12px -6px rgba(0,0,0,.35); }
+  body.t-presenca .ag-uni { border-radius: 26px; }
+  body .ag-hero[class*="ceu-"] .cd .go { background: #fff !important; color: var(--h1) !important; }
+  body.t-presenca .ag-uni .ag-vis { background: color-mix(in srgb, currentColor 7%, transparent) !important; border: 0 !important; }
+  body.t-presenca .ag-uni .ag-vis button.on { background: var(--tx, #1f1b18) !important; color: var(--card, #fff) !important; }
+
+  /* ===== Agenda repaginada (v298) ===== */
+  body.t-presenca .calwrap > .card, body.t-presenca #cal-ano > .card { border-radius: 26px !important; border: 1px solid color-mix(in srgb, var(--tx, #222) 7%, transparent) !important; box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 14px 34px -26px rgba(0,0,0,.35) !important; padding: 18px !important; }
+  body.t-presenca #main .sec { display: flex; align-items: center; gap: 9px; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: -.2px !important; text-transform: none !important; color: var(--tx, inherit) !important; opacity: 1 !important; margin: 2px 0 12px !important; }
+  body.t-presenca #main .sec::before { content: ''; width: 5px; height: 18px; border-radius: 3px; background: linear-gradient(var(--acc, #e0703c), color-mix(in srgb, var(--acc, #e0703c) 55%, #f6c26b)); flex: none; }
+  body.t-presenca #main .sec .lk { margin-left: auto; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: color-mix(in srgb, var(--acc, #e0703c) 12%, transparent); color: var(--acct, var(--acc)); text-decoration: none; }
+  body.t-presenca #main .sub-sec { font-size: 13px !important; font-weight: 800 !important; letter-spacing: 0 !important; text-transform: none !important; opacity: .75; margin: 16px 0 8px !important; }
+  /* compromissos do dia */
+  body.t-presenca .dia-tit { display: flex; align-items: center; justify-content: space-between; margin: -4px 0 10px !important; }
+  body.t-presenca .dia-tit b { font-size: 14px !important; font-weight: 600 !important; opacity: .65; }
+  body.t-presenca .dia-tit .codp { min-width: 30px; height: 26px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  body.t-presenca .per { display: inline-flex !important; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--tx, #222) 6%, transparent); font-size: 12px !important; font-weight: 700; margin-bottom: 10px; }
+  body.t-presenca .evg .c { border-radius: 18px !important; border: 0 !important; box-shadow: 0 10px 22px -18px rgba(0,0,0,.45); }
+  /* próximos eventos */
+  body.t-presenca .ag-evr { border-radius: 18px; padding: 10px !important; margin: 0 -6px 4px; border: 0 !important; transition: background .2s; }
+  body.t-presenca .ag-evr:active { background: color-mix(in srgb, var(--tx, #222) 5%, transparent); }
+  body.t-presenca .ag-evr + .ag-evr { border-top: 0 !important; }
+  body.t-presenca .ag-dt { width: 48px !important; height: 52px !important; border-radius: 15px !important; background: color-mix(in srgb, var(--acc, #e0703c) 11%, var(--card, #fff)) !important; color: var(--acct, var(--acc)) !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+  body.t-presenca .ag-dt b { font-size: 19px !important; line-height: 1; } body.t-presenca .ag-dt small { font-size: 9.5px !important; font-weight: 800; letter-spacing: .6px; opacity: .8; }
+  body.t-presenca .ag-evr .t b { font-size: 15px; }
+  body.t-presenca .ag-evr .pill { border-radius: 99px !important; font-size: 11.5px !important; font-weight: 800 !important; padding: 5px 11px !important; border: 0 !important; }
+  body.t-presenca .ag-evr .pill.pp { background: linear-gradient(135deg, var(--acc, #e0703c), color-mix(in srgb, var(--acc, #e0703c) 60%, #f6a35b)) !important; color: #fff !important; box-shadow: 0 6px 14px -8px var(--acc, #e0703c); }
+  body.t-presenca .ag-sep { height: 1px; margin: 16px 0 !important; background: color-mix(in srgb, var(--tx, #222) 8%, transparent) !important; }
+  /* férias: céu de fim de tarde */
+  body.t-presenca #cal-ferias { background: linear-gradient(160deg, #f78ca0 0%, #f6a35b 55%, #f9c96b 100%) !important; color: #fff !important; border: 0 !important; position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 20px 44px -26px #e8566b !important; }
+  body.t-presenca #cal-ferias::before { content: ''; position: absolute; right: -28px; top: -34px; width: 130px; height: 130px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 0 18px rgba(255,243,196,.22), 0 0 0 38px rgba(255,243,196,.1); z-index: -1; opacity: .9; }
+  body.t-presenca #cal-ferias .sec { color: #fff !important; } body.t-presenca #cal-ferias .sec::before { background: #fff; }
+  body.t-presenca #cal-ferias .nums > div, body.t-presenca #cal-ferias .dest-vidro { background: rgba(255,255,255,.2) !important; border: 1px solid rgba(255,255,255,.28) !important; border-radius: 16px !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff !important; }
+  body.t-presenca #cal-ferias .nums b { font-size: 22px !important; color: #fff !important; } body.t-presenca #cal-ferias .nums small, body.t-presenca #cal-ferias .nota, body.t-presenca #cal-ferias .vazio { color: rgba(255,255,255,.85) !important; }
+  body.t-presenca #cal-ferias .aviso { color: #fff !important; } body.t-presenca #cal-ferias .aviso b { color: #fff !important; }
+  body.t-presenca #cal-ferias .ferias-p { background: rgba(255,255,255,.16); border-radius: 16px; padding: 12px 14px !important; margin-bottom: 8px; border: 0 !important; }
+  body.t-presenca #cal-ferias .ferias-p .pill { background: rgba(255,255,255,.92) !important; color: #c2410c !important; border: 0 !important; font-weight: 800; }
+  body.t-presenca #cal-ferias .bar { background: rgba(255,255,255,.28) !important; border-radius: 99px; height: 6px !important; } body.t-presenca #cal-ferias .bar i { background: #fff !important; border-radius: 99px; }
+  body.t-presenca #cal-ferias .sub-sec { color: #fff !important; opacity: .9; } body.t-presenca #cal-ferias .add, body.t-presenca #cal-ferias .lk { color: #fff !important; }
+  /* folgas e ano: chips em pílula */
+  body.t-presenca #main .chips.mini { background: color-mix(in srgb, var(--tx, #222) 6%, transparent); border-radius: 99px; padding: 4px; display: inline-flex; gap: 2px; }
+  body.t-presenca #main .chips.mini .chip { border: 0 !important; background: none !important; border-radius: 99px !important; font-weight: 700; padding: 7px 16px !important; color: inherit !important; box-shadow: none !important; }
+  body.t-presenca #main .chips.mini .chip.on { background: var(--tx, #1f1b18) !important; color: var(--card, #fff) !important; }
+  body.t-presenca #main .vazio { padding: 18px 0 8px !important; opacity: .55; font-size: 13.5px; }
+  body.t-presenca .anoGrid { gap: 10px !important; }
+  body.t-presenca .anoGrid .mmes { border-radius: 18px !important; border: 0 !important; background: color-mix(in srgb, var(--tx, #222) 4%, transparent) !important; padding: 10px !important; transition: transform .2s; }
+  body.t-presenca .anoGrid .mmes:active { transform: scale(.96); }
+  body.t-presenca .anoGrid .mmes.on { background: color-mix(in srgb, var(--acc, #e0703c) 12%, var(--card, #fff)) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc, #e0703c) 55%, transparent) !important; }
+  body.t-presenca .anoGrid .mt { font-weight: 800 !important; }
+  body.t-presenca .anots-in .anot-tog { font-size: 13px !important; font-weight: 800 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  body.t-presenca #main .sec { justify-content: flex-start !important; text-align: left !important; }
+  body.t-presenca #main .sec > :not(.lk) { margin-left: 0 !important; }
+  body.t-presenca #cal-ferias::before { right: -48px; top: -58px; width: 120px; height: 120px; opacity: .75; }
+  body.t-presenca #cal-ferias .nums { position: relative; z-index: 1; }
+
+  /* Agenda no escuro: noturno profundo */
+  html[data-theme="dark"] body.t-presenca { --bg: #0c0b12; --card: #17161f; --soft: #22212d; background: radial-gradient(120% 60% at 15% -10%, #2a2350 0%, transparent 55%), radial-gradient(90% 50% at 110% 20%, #3a1d3a 0%, transparent 50%), #0c0b12 !important; background-attachment: fixed !important; }
+  html[data-theme="dark"] body.t-presenca .calwrap > .card, html[data-theme="dark"] body.t-presenca #cal-ano > .card { background: linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02) 60%), #15141d !important; border: 1px solid rgba(255,255,255,.06) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 18px 34px -22px #000 !important; }
+  html[data-theme="dark"] body.t-presenca .ag-hero[class*="ceu-"] { --h1: #1d2b64; --h2: #3b2a6b; --hs: #f3f0d8; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -22px #2a2350 !important; }
+  html[data-theme="dark"] body.t-presenca .ag-hero .agh-astro { width: 34px; height: 34px; box-shadow: 0 0 30px rgba(243,240,216,.55); }
+  html[data-theme="dark"] body.t-presenca .ag-hero[class*="ceu-"] .cd .go { color: #1d2b64 !important; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias { background: radial-gradient(90% 70% at 100% 0%, rgba(139,108,255,.35), transparent 60%), linear-gradient(165deg, #1b1840, #241a3d 60%, #2c1a36) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 20px 44px -26px #000 !important; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias::before { width: 26px; height: 26px; right: 20px; top: 18px; background: #f3f0d8; box-shadow: 0 0 40px rgba(243,240,216,.45); opacity: .9; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias .nums > div, html[data-theme="dark"] body.t-presenca #cal-ferias .dest-vidro, html[data-theme="dark"] body.t-presenca #cal-ferias .ferias-p { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.08) !important; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias .ferias-p .pill { background: rgba(139,108,255,.22) !important; color: #d9ccff !important; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias .bar i { background: linear-gradient(90deg, #8b6cff, #f0a6ff) !important; } html[data-theme="dark"] body.t-presenca #cal-ferias .bar { background: rgba(255,255,255,.08) !important; }
+  html[data-theme="dark"] body.t-presenca #cal-ferias .sec::before { background: linear-gradient(#8b6cff, #f0a6ff); }
+  html[data-theme="dark"] body.t-presenca #cardCal .day.today .n { box-shadow: 0 0 22px -4px var(--acc, #e0703c) !important; }
+  html[data-theme="dark"] body.t-presenca #main .chips.mini .chip.on, html[data-theme="dark"] body.t-presenca .ag-uni .ag-vis button.on { background: rgba(255,255,255,.92) !important; color: #15141d !important; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) body.t-presenca {
+  html:not([data-theme="light"]) body.t-presenca { --bg: #0c0b12; --card: #17161f; --soft: #22212d; background: radial-gradient(120% 60% at 15% -10%, #2a2350 0%, transparent 55%), radial-gradient(90% 50% at 110% 20%, #3a1d3a 0%, transparent 50%), #0c0b12 !important; background-attachment: fixed !important; }
+  html:not([data-theme="light"]) body.t-presenca .calwrap > .card, html:not([data-theme="light"]) body.t-presenca #cal-ano > .card { background: linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02) 60%), #15141d !important; border: 1px solid rgba(255,255,255,.06) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 18px 34px -22px #000 !important; }
+  html:not([data-theme="light"]) body.t-presenca .ag-hero[class*="ceu-"] { --h1: #1d2b64; --h2: #3b2a6b; --hs: #f3f0d8; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -22px #2a2350 !important; }
+  html:not([data-theme="light"]) body.t-presenca .ag-hero .agh-astro { width: 34px; height: 34px; box-shadow: 0 0 30px rgba(243,240,216,.55); }
+  html:not([data-theme="light"]) body.t-presenca .ag-hero[class*="ceu-"] .cd .go { color: #1d2b64 !important; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias { background: radial-gradient(90% 70% at 100% 0%, rgba(139,108,255,.35), transparent 60%), linear-gradient(165deg, #1b1840, #241a3d 60%, #2c1a36) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 20px 44px -26px #000 !important; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias::before { width: 26px; height: 26px; right: 20px; top: 18px; background: #f3f0d8; box-shadow: 0 0 40px rgba(243,240,216,.45); opacity: .9; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias .nums > div, html:not([data-theme="light"]) body.t-presenca #cal-ferias .dest-vidro, html:not([data-theme="light"]) body.t-presenca #cal-ferias .ferias-p { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.08) !important; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias .ferias-p .pill { background: rgba(139,108,255,.22) !important; color: #d9ccff !important; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias .bar i { background: linear-gradient(90deg, #8b6cff, #f0a6ff) !important; } html:not([data-theme="light"]) body.t-presenca #cal-ferias .bar { background: rgba(255,255,255,.08) !important; }
+  html:not([data-theme="light"]) body.t-presenca #cal-ferias .sec::before { background: linear-gradient(#8b6cff, #f0a6ff); }
+  html:not([data-theme="light"]) body.t-presenca #cardCal .day.today .n { box-shadow: 0 0 22px -4px var(--acc, #e0703c) !important; }
+  html:not([data-theme="light"]) body.t-presenca #main .chips.mini .chip.on, html:not([data-theme="light"]) body.t-presenca .ag-uni .ag-vis button.on { background: rgba(255,255,255,.92) !important; color: #15141d !important; }
+  }
