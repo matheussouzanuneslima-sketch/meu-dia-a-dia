@@ -6605,3 +6605,8 @@
   .fg-ok { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #16a34a; margin: 4px 2px 6px; } .fg-ok svg { width: 16px; height: 16px; } html[data-theme="dark"] .fg-ok { color: #4ade80; }
   html[data-theme="dark"] .fg-l .fg-d { background: color-mix(in srgb, var(--acc, #e0703c) 22%, transparent) !important; color: color-mix(in srgb, var(--acc, #e0703c) 45%, #fff) !important; }
   @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .fg-l .fg-d { background: color-mix(in srgb, var(--acc, #e0703c) 22%, transparent) !important; color: color-mix(in srgb, var(--acc, #e0703c) 45%, #fff) !important; } }
+  .fer-per { cursor: pointer; } .fer-per .ferias-p { margin-bottom: 8px; } .fer-per.ab .ferias-p { border-color: rgba(255,255,255,.35) !important; }
+  .fer-per .ferias-p .lin b::after { content: '›'; margin-left: 8px; opacity: .6; display: inline-block; transition: transform .2s; } .fer-per.ab .ferias-p .lin b::after { transform: rotate(90deg); }
+  .fer-per-l { margin: -2px 6px 10px; padding-left: 10px; border-left: 2px solid rgba(255,255,255,.25); }
+  .hist-busca { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 11px 14px 11px 38px; border-radius: 14px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); background: color-mix(in srgb, currentColor 6%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 12px 50%/17px no-repeat; color: inherit; font: inherit; font-size: 14px; }
+  .hist-busca::placeholder { color: inherit; opacity: .5; }
