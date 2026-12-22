@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '308', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '309', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1625,10 +1625,13 @@ function cardFerias() {
   const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
   const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}</b><small>${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
   const anosImp = fi ? fi.ps.map((p, i) => [p, i]).filter(([p]) => p.st === 'vencidas' || (p.st === 'aquisicao' && p.usados) || (p.st === 'disponivel' && p.saldo > 0)) : [];
-  return `<div class="card" id="cal-ferias"><div class="sec">Férias ${anoA}</div>
-    ${hero}${saldo}
+  const hist = E.ferAba === 'hist', passadas = todas.filter(f => fimDe(f) < hoje).reverse();
+  return `<div class="card" id="cal-ferias"><div class="sec">Férias</div>
+    <div class="chips mini"><button class="chip ${hist ? '' : 'on'}" data-a="ferAba" data-v="ano">${anoA}</button><button class="chip ${hist ? 'on' : ''}" data-a="ferAba" data-v="hist">Histórico</button></div>
+    ${hist ? `${passadas.map(linhaC).join('') || '<div class="vazio">Nenhuma férias anterior.</div>'}${fi ? `<div class="sub-sec">Anos de trabalho</div>${fi.ps.map((p, i) => [p, i]).reverse().map(([p, i]) => per(p, i)).join('')}` : ''}`
+      : `${hero}${saldo}
     ${doAnoF.map(linhaC).join('') || (hero ? '' : `<div class="vazio">Nenhuma férias em ${anoA}.</div>`)}
-    ${anosImp.length ? `<div class="sub-sec">Para acompanhar</div>${anosImp.map(([p, i]) => per(p, i)).join('')}` : ''}</div>`;
+    ${anosImp.length ? `<div class="sub-sec">Para acompanhar</div>${anosImp.map(([p, i]) => per(p, i)).join('')}` : ''}`}</div>`;
 }
 function abrirFerias(id, pre) {
   const f = T('Ferias').find(x => x.ID === id);
