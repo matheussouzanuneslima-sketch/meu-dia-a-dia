@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '299', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '300', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2666,6 +2666,7 @@ function abrirTarefa(id, escopo) {
 // =====================================================================
 // Financeiro
 // =====================================================================
+const SUBCATS = { 'Alimentação': ['Mercado', 'Restaurante', 'Delivery', 'Padaria', 'Lanche'], 'Moradia': ['Aluguel', 'Condomínio', 'Luz', 'Água', 'Internet', 'Gás'], 'Transporte': ['Combustível', 'Aplicativo', 'Ônibus', 'Estacionamento', 'Manutenção'], 'Pessoal': ['Roupas', 'Beleza', 'Academia', 'Celular'], 'Estudos': ['Mensalidade', 'Livros', 'Cursos', 'Material'], 'Saúde': ['Farmácia', 'Consulta', 'Exames', 'Plano'], 'Lazer': ['Cinema', 'Bar', 'Passeio', 'Jogos', 'Shows'], 'Assinaturas': ['Streaming', 'Música', 'Apps', 'Nuvem'], 'Presentes': ['Aniversário', 'Natal', 'Casamento'], 'Viagens': ['Passagem', 'Hospedagem', 'Passeios', 'Comida'], 'Outros': [] };
 const CATEGORIAS = ['Alimentação', 'Moradia', 'Transporte', 'Pessoal', 'Estudos', 'Saúde', 'Lazer', 'Assinaturas', 'Presentes', 'Viagens', 'Salário', 'Outros'];
 const CORES_CAT = { 'Alimentação': '#f97316', 'Moradia': '#2563eb', 'Transporte': '#0891b2', 'Pessoal': '#a855f7', 'Estudos': '#0d9488', 'Saúde': '#ef4444', 'Lazer': '#84cc16', 'Assinaturas': '#6366f1', 'Presentes': '#ec4899', 'Viagens': '#eab308', 'Salário': '#16a34a', 'Outros': '#94a3b8' };
 const ICONE_CAT = { 'Alimentação': ic('cart'), 'Moradia': ic('home'), 'Transporte': ic('bus'), 'Pessoal': ic('user'), 'Estudos': ic('cap'), 'Saúde': ic('steth'), 'Lazer': ic('film'), 'Assinaturas': ic('tv'), 'Presentes': ic('gift'), 'Viagens': ic('plane'), 'Salário': ic('brief'), 'Outros': ic('box') };
@@ -2761,6 +2762,7 @@ function telaFinanceiro() {
       <div class="acoes-fin">
         <button data-a="novaSaida" class="prin"><span>${ic('up')}</span>Saída</button><button data-a="novaEntrada"><span>${ic('down')}</span>Entrada</button>
         <button data-a="irFin" data-v="metas"><span>${ic('piggy')}</span>Guardar</button><button data-a="maisFin"><span>${ic('grid')}</span>Mais</button></div></div>
+      <div class="fin-atal"><button data-a="relatorioMes">${ic('list')}<span>Relatório do mês</span></button><button data-a="simulador">${ic('piggy')}<span>Simular</span></button></div>
       ${termometroMes(ym)}
       ${secDivisoes()}
       ${secLancamentos(ls)}
@@ -2771,7 +2773,10 @@ function telaFinanceiro() {
     <div class="grid">
       ${secOrcamento(ym)}
       ${secCategorias(sai, totSai)}
+      ${secReserva()}
       ${secGuardado()}
+      ${secAnoVsAno()}
+      ${secCasaFin()}
       ${secCartoes()}
     </div>
   </div>`;
@@ -2863,7 +2868,7 @@ function secMetas() {
     ${pend.length ? `<div class="metas-topo"><small>Guardado em metas</small><div class="v">${brl(guard)}</div><span class="pl">${plural(pend.length, 'meta', 'metas')} · ${total ? Math.round(guard / total * 100) : 0}% de ${brlCurto(total)}</span></div>` : ''}
     <div class="chips" style="margin:12px 0 4px">${['Todos', 'Necessidade', 'Desejo', 'Comprados'].map(x => `<button class="chip ${f === x ? 'on' : ''}" data-a="fDesejos" data-v="${x}">${x}</button>`).join('')}</div>
     ${lista.map((d, i) => { const g = guardadoDesejo(d), p = num(d.Preco) ? Math.min(100, Math.round(g / num(d.Preco) * 100)) : 0, cor = corMeta(i), ok = d.Status === 'Comprado';
-      return `<div class="mfin" data-a="verDesejo" data-id="${esc(d.ID)}" style="--mc:${cor}"><div class="h"><span class="mi">${ic(iconeMeta(d))}</span><b>${esc(d.Nome)}</b><span class="vai">${ic('chev')}</span></div>
+      return `<div class="mfin" data-a="verDesejo" data-id="${esc(d.ID)}" style="--mc:${cor}"><div class="h">${cofrinho(ok ? 100 : p, cor)}<b>${esc(d.Nome)}</b><span class="vai">${ic('chev')}</span></div>
         <div class="l2"><b>${brl(g)}</b><span>${brl(d.Preco)}</span></div>${bar(ok ? 100 : p, cor)}
         <div class="l3"><span>${ok ? 'Comprado' : p >= 100 ? 'Já dá para comprar' : previsaoMeta(d) || 'falta ' + brlCurto(num(d.Preco) - g)}</span><span>${ok ? '100%' : p + '%'}</span></div></div>`; }).join('') || '<div class="vazio">Nenhuma meta aqui.</div>'}
     <p class="dica-t nota" style="margin-top:6px"></p></div>`;
@@ -2871,9 +2876,12 @@ function secMetas() {
 
 /** Extrato: entradas e saídas agrupadas por dia, com o saldo de cada dia. */
 function secLancamentos(ls) {
-  const f = E.fLanc || {}, t = semAcento(f.q || '').trim(), filtrando = t || f.cat || f.pag || f.cartao;
+  const f = E.fLanc || {}, t = semAcento(f.q || '').trim(), filtrando = t || f.cat || f.pag || f.cartao || f.per;
   let base = filtrando && f.todos ? T('Lancamentos') : ls;
-  if (t) base = base.filter(l => semAcento(l.Descricao + ' ' + l.Categoria).includes(t));
+  if (f.per) { const h = hojeIso(), ini = f.per === '3m' ? somaMes(h.slice(0, 7), -2) + '-01' : f.per === 'ano' ? h.slice(0, 4) + '-01-01' : '0000'; base = T('Lancamentos').filter(l => String(l.Data) >= ini); }
+  const vq = t.replace(/\s/g, '').match(/^(<|>|<=|>=)?(\d+(?:[.,]\d+)?)(?:-(\d+(?:[.,]\d+)?))?$/);
+  if (vq) { const a = num(vq[2].replace(',', '.')), b = vq[3] ? num(vq[3].replace(',', '.')) : null, v = l => num(l.Valor); base = base.filter(l => b != null ? v(l) >= a && v(l) <= b : vq[1] === '>' || vq[1] === '>=' ? v(l) >= a : vq[1] === '<' || vq[1] === '<=' ? v(l) <= a : Math.abs(v(l) - a) < 1 || Math.floor(v(l)) === Math.floor(a)); }
+  else if (t) base = base.filter(l => semAcento(l.Descricao + ' ' + l.Categoria + ' ' + (l.Sub || '')).includes(t));
   if (f.cat) base = base.filter(l => (f.cat === 'Entradas' ? l.Tipo === 'Entrada' : l.Categoria === f.cat && l.Tipo !== 'Entrada'));
   if (f.pag) base = base.filter(l => l.Pagamento === f.pag);
   if (f.cartao) base = base.filter(l => l.Cartao === f.cartao);
@@ -2890,7 +2898,8 @@ function secLancamentos(ls) {
   return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span><button class="lk" data-a="importar">Importar</button> · <button class="lk" data-a="todosLanc">${E.verTodosLanc ? 'ver menos' : 'ver tudo'}</button></span></div>
     <div class="chips mini">${[['', 'Tudo'], ['ent', 'Entradas'], ['sai', 'Saídas']].map(([v, l]) => `<button class="chip ${(E.tipoExt || '') === v ? 'on' : ''}" data-a="tipoExt" data-v="${v}">${l}</button>`).join('')}<button class="chip ${E.filtrosExt || filtrando ? 'on' : ''}" data-a="filtrosExt">${ic('search')} Filtrar</button></div>
     <div class="rapido" style="margin:0 0 10px"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div>
-    ${E.filtrosExt || filtrando ? `<div class="filtros"><input id="fLancQ" class="todo" placeholder="Procurar (ex.: mercado, uber)" value="${esc(f.q || '')}" autocomplete="off">
+    ${E.filtrosExt || filtrando ? `<div class="filtros"><input id="fLancQ" class="todo" placeholder="Procurar: mercado, 50, >100, 20-80" value="${esc(f.q || '')}" autocomplete="off">
+      <div class="chips mini todo fper">${[['', 'Este mês'], ['3m', '3 meses'], ['ano', 'Este ano'], ['tudo', 'Tudo']].map(([v, n]) => `<button class="chip ${(f.per || '') === v ? 'on' : ''}" data-a="fPer" data-v="${v}">${n}</button>`).join('')}</div>
       <select id="fLancCat" aria-label="Categoria"><option value="">Categorias</option>${cats.map(c => `<option ${f.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
       <select id="fLancPag" aria-label="Pagamento"><option value="">Pagamentos</option>${PAGAMENTOS.map(p => `<option ${f.pag === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
       ${T('Cartoes').length ? `<select id="fLancCartao" class="todo" aria-label="Cartão"><option value="">Todos os cartões</option>${T('Cartoes').map(c => `<option ${f.cartao === c.Nome ? 'selected' : ''}>${esc(c.Nome)}</option>`).join('')}</select>` : ''}
@@ -3075,7 +3084,9 @@ function secCategorias(sai, totSai) {
   const maxPag = porPag.length ? porPag[0][1] : 1;
   return `<div class="card" id="fin-cat"><div class="sec">Gastos por categoria</div>
     ${cats.length ? `<div class="donut"><div class="d" style="background:conic-gradient(${conic})"><span><div>${brlCurto(totSai)}<small>no mês</small></div></span></div>
-    <div class="lg">${cats.map(([c, v]) => `<div><i style="background:${CORES_CAT[c] || '#94a3b8'}"></i>${esc(c)}<b>${Math.round(v / totSai * 100)}%</b></div>`).join('')}</div></div>
+    <div class="lg">${cats.map(([c, v]) => `<div class="${E.catSub === c ? 'on' : ''}" data-a="catSub" data-v="${esc(c)}"><i style="background:${CORES_CAT[c] || '#94a3b8'}"></i>${esc(c)}<b>${Math.round(v / totSai * 100)}%</b></div>`).join('')}</div></div>
+    ${E.catSub && porCat[E.catSub] ? (() => { const sb = {}; sai.filter(l => (l.Categoria || 'Outros') === E.catSub).forEach(l => { const k = l.Sub || 'Sem detalhe'; sb[k] = (sb[k] || 0) + num(l.Valor); }); const it = Object.entries(sb).sort((a, b) => b[1] - a[1]), mx = it[0][1];
+      return `<div class="subcat"><b>${esc(E.catSub)}</b>${it.map(([k, v]) => `<div class="sc-l"><span>${esc(k)}</span><div class="sc-b"><i style="width:${v / mx * 100}%;background:${CORES_CAT[E.catSub] || '#94a3b8'}"></i></div><em>${brlCurto(v)}</em></div>`).join('')}</div>`; })() : ''}
     <div class="sec" style="margin-top:16px">Comparado a ${MESES[+ymAnt.slice(5) - 1]}</div>
     ${cats.map(([c, v]) => { const serie = [...Array(6)].map((_, i) => gastoCategoria(somaMes(E.mesFin, i - 5), c)), sobe = antes[c] && v > antes[c];
       return `<div class="cat-r"><span class="av" style="--cc:${CORES_CAT[c] || '#94a3b8'}">${ICONE_CAT[c] || ic('box')}</span><div class="t"><b>${esc(c)}</b><small>${plural(sai.filter(l => (l.Categoria || 'Outros') === c).length, 'lançamento', 'lançamentos')}</small></div>
@@ -3158,10 +3169,13 @@ function abrirLanc(id, pre, aviso = '') {
     { k: 'Valor', l: l ? 'Valor (R$)' : 'Valor total (R$)', t: 'num', obr: 1, meia: 1 },
     { k: 'Data', l: 'Data', t: 'date', obr: 1, meia: 1 },
     { k: 'Categoria', l: 'Categoria', t: 'sel', op: CATEGORIAS, meia: 1 },
+    { k: 'Sub', l: 'Detalhe', ph: 'Opcional', sug: [], meia: 1 },
     { k: 'Pagamento', l: 'Pagamento', t: 'sel', op: PAGAMENTOS, meia: 1, menu: 1 },
     { k: 'Cartao', l: 'Cartão', t: 'sel', op: [''].concat(T('Cartoes').map(c => c.Nome)) },
   ];
   if (!l) campos.push({ k: 'Parcelas', l: 'Parcelas', t: 'num', ph: '1', ajuda: 'Compra parcelada? Ex.: 6 → lança uma parcela por mês.' });
+  setTimeout(() => { const c = $('f_Categoria'), d = $('dl_Sub'); if (!c || !d) return; const pinta = () => { d.innerHTML = (SUBCATS[c.value] || []).map(x => `<option value="${esc(x)}">`).join(''); }; pinta(); c.addEventListener('change', pinta);
+    if (!l) { const f = document.querySelector('#veu .campo'); if (f && !$('lcFoto')) f.insertAdjacentHTML('beforebegin', `<button type="button" class="lc-foto" id="lcFoto" data-a="escanearNota">${ic('camera')}<span>Lançar pela foto do comprovante</span></button>`); } }, 30);
   abrirForm({
     titulo: l ? 'Editar lançamento' : 'Novo lançamento',
     sub: parcela ? 'Esta é uma parcela. Mudanças valem só para ela.' : aviso,
@@ -6020,7 +6034,7 @@ function equilibrarColunas() {
 }
 let _resizeT, _largura = innerWidth; addEventListener('resize', () => { clearTimeout(_resizeT); _resizeT = setTimeout(() => { if (innerWidth === _largura) return; _largura = innerWidth; if (!document.body.classList.contains('modal')) render(); }, 250); }); // só a largura: o teclado muda a altura e não pode redesenhar a tela
 
-const DESTAQUE = { inicio: '.ci-agenda .suaagenda, .ci-dia .suaagenda.junto', financeiro: '#fin-guardado', habitos: '.faixa', presenca: '#cal-ferias', treinos: '.tr-hoje' };
+const DESTAQUE = { inicio: '.ci-agenda .suaagenda, .ci-dia .suaagenda.junto', habitos: '.faixa', presenca: '#cal-ferias', treinos: '.tr-hoje' };
 /** Um cartão escuro por tela (mesmo estilo do saldo de Finanças). */
 function cartaoDestaque() {
   const e = DESTAQUE[E.tela] && document.querySelector('#main ' + DESTAQUE[E.tela]); if (!e) return;
@@ -6131,6 +6145,19 @@ const ACOES = {
   todosLanc: () => { E.verTodosLanc = !E.verTodosLanc; render(); },
   limparFiltro: () => { E.fLanc = {}; E.filtrosExt = false; render(); },
   tipoExt: ({ v }) => { E.tipoExt = v; render(); },
+  ajReserva: () => abrirForm({ titulo: 'Reserva de emergência', campos: [{ k: 'ReservaMeses', l: 'Quantos meses de gastos', t: 'num', meia: 1 }, { k: 'ReservaMeta', l: 'Ou um valor fixo (R$)', t: 'num', ph: 'Automático', meia: 1 }, { k: 'ReservaID', l: 'Onde ela está guardada', t: 'sel', op: [''].concat(T('Reservas').map(r => r.ID)), nomes: Object.assign({ '': 'Tudo que está guardado' }, Object.fromEntries(T('Reservas').map(r => [r.ID, r.Nome]))) }],
+    valores: { ReservaMeses: cfg('ReservaMeses', 6), ReservaMeta: cfg('ReservaMeta', ''), ReservaID: cfg('ReservaID', '') }, salvar: o => { fecharVeu(); salvarConfig(o, 'Reserva ajustada ✓'); } }),
+  abrirCasa: ({ id }) => { E.tela = 'conversas'; render(); setTimeout(() => { try { abrirChat(id); setTimeout(() => ACOES.pjAbre({ q: 'casa' }), 400); } catch (e) {} }, 60); },
+  simulador: () => { abrirVeu(`<h2>Se eu guardar…</h2><div class="sim"><label class="campo">Por mês (R$)<input id="simV" inputmode="decimal" placeholder="Ex.: 200" autocomplete="off"></label><label class="campo">Rende ao mês (%)<input id="simJ" inputmode="decimal" value="0,8" autocomplete="off"></label></div><div id="simRes"></div>`); setTimeout(() => { ['simV', 'simJ'].forEach(i => $(i) && $(i).addEventListener('input', pintarSim)); pintarSim(); $('simV') && $('simV').focus(); }, 50); },
+  relatorioMes: () => { const ym = E.mesFin, ls = lancMes(ym), ent = ls.filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0), sai = ls.filter(l => l.Tipo !== 'Entrada'), ts = sai.reduce((a, l) => a + num(l.Valor), 0);
+    const pc = {}; sai.forEach(l => pc[l.Categoria || 'Outros'] = (pc[l.Categoria || 'Outros'] || 0) + num(l.Valor)); const cats = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 5), maior = sai.slice().sort((a, b) => num(b.Valor) - num(a.Valor))[0], ant = saidasMes(somaMes(ym, -1)).reduce((a, l) => a + num(l.Valor), 0);
+    abrirVeu(`<div class="rel"><div class="rel-top"><small>Meu mês</small><b>${maiuscula(MESES[+ym.slice(5) - 1])} ${ym.slice(0, 4)}</b><div class="rel-v">${brl(ent - ts)}</div><span>Entrou ${brlCurto(ent)} · Saiu ${brlCurto(ts)}</span></div>
+      <div class="sec">Para onde foi</div>${cats.map(([k, v]) => `<div class="sim-l"><span>${esc(k)}</span><div class="sim-b"><i style="width:${v / (cats[0][1] || 1) * 100}%;background:${CORES_CAT[k] || '#94a3b8'}"></i></div><b>${brlCurto(v)}</b></div>`).join('') || '<p class="nota">Nenhum gasto.</p>'}
+      ${maior ? `<p class="rel-p">Maior gasto: <b>${esc(maior.Descricao || maior.Categoria)}</b> · ${brl(maior.Valor)}</p>` : ''}${ant ? `<p class="rel-p">${ts > ant ? '↑' : '↓'} ${Math.abs(Math.round((ts - ant) / ant * 100))}% em relação a ${MESES[+somaMes(ym, -1).slice(5) - 1]}</p>` : ''}
+      <button class="btn pri" style="width:100%;margin-top:14px" data-a="relCompartilhar">${ic('up')} Compartilhar imagem</button></div>`); },
+  relCompartilhar: async () => { const b = await relatorioImagem(E.mesFin); if (!b) return; const f = new File([b], 'meu-mes.png', { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'meu-mes.png'; a.click(); },
+  catSub: ({ v }) => { E.catSub = E.catSub === v ? '' : v; render(); },
+  fPer: ({ v }) => { E.fLanc = Object.assign({}, E.fLanc || {}, { per: v }); render(); },
   filtrosExt: () => { E.filtrosExt = !E.filtrosExt; if (!E.filtrosExt) E.fLanc = {}; render(); if (E.filtrosExt) setTimeout(() => { const el = $('fLancQ'); if (el) el.focus(); }, 30); },
   novaSaida: () => abrirLanc(null, { Tipo: 'Saída' }),
   fotosViagem: () => {
@@ -15611,3 +15638,45 @@ function pdfDoMes(ym) { const [a, m] = ym.split('-').map(Number), n = diasNoMes(
     <h1>${maiuscula(MESES[m - 1])} de ${a}</h1><p>${esc(nome)}</p><table><thead><tr><th>Dia</th><th></th><th>Código</th><th>Observação</th><th>Compromissos</th></tr></thead><tbody>${linhas}</tbody></table>
     <div class="res">${Object.entries(cont).map(([c, q]) => `<span><b>${esc(c)}</b> ${q}</span>`).join('')}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
   const w = window.open('', '_blank'); if (!w) { const u = URL.createObjectURL(new Blob([html], { type: 'text/html' })); location.href = u; return; } w.document.open(); w.document.write(html); w.document.close(); }
+
+/* ===== Finanças v300 ===== */
+/* 22 · cofrinho que enche */
+function cofrinho(p, cor) { const h = Math.max(0, Math.min(100, p)), id = 'cf' + Math.random().toString(36).slice(2, 7);
+  return `<span class="cofre" style="--c:${cor}"><svg viewBox="0 0 40 32"><defs><clipPath id="${id}"><path d="M8 10c2-4 8-6 14-6 7 0 12 3 13 8l3 1v6l-3 1c-1 3-3 5-6 6v4h-5v-3h-8v3h-5v-5c-3-2-5-5-5-8l-3-1 1-4 4 0z"/></clipPath></defs>
+    <path d="M8 10c2-4 8-6 14-6 7 0 12 3 13 8l3 1v6l-3 1c-1 3-3 5-6 6v4h-5v-3h-8v3h-5v-5c-3-2-5-5-5-8l-3-1 1-4 4 0z" fill="color-mix(in srgb, ${cor} 16%, transparent)"/>
+    <g clip-path="url(#${id})"><rect class="cf-agua" x="0" y="${32 - h * .32}" width="40" height="32" fill="${cor}"/></g>
+    <path d="M8 10c2-4 8-6 14-6 7 0 12 3 13 8l3 1v6l-3 1c-1 3-3 5-6 6v4h-5v-3h-8v3h-5v-5c-3-2-5-5-5-8l-3-1 1-4 4 0z" fill="none" stroke="${cor}" stroke-width="1.6"/><circle cx="29" cy="13" r="1.3" fill="${cor}"/><rect x="17" y="6" width="7" height="1.8" rx=".9" fill="${cor}"/></svg><i class="cf-moeda"></i></span>`; }
+/* 31 · reserva de emergência */
+function secReserva() { const gast = [1, 2, 3].map(i => saidasMes(somaMes(hojeIso().slice(0, 7), -i)).reduce((a, l) => a + num(l.Valor), 0)).filter(x => x > 0);
+  const media = gast.length ? gast.reduce((a, b) => a + b, 0) / gast.length : 0, meses = num(cfg('ReservaMeses', 6)) || 6, meta = num(cfg('ReservaMeta', 0)) || Math.round(media * meses);
+  const rs = T('Reservas'), alvo = rs.find(x => x.ID === cfg('ReservaID', '')) || rs.find(x => /emerg/i.test(x.Nome || '')), tem = alvo ? (locaisGuardado().find(l => l.r && l.r.ID === alvo.ID) || {}).valor || 0 : totalGuardado();
+  if (!meta) return ''; const p = Math.min(100, Math.round(tem / meta * 100)), cobre = media ? tem / media : 0;
+  return `<div class="card fin-res" data-a="ajReserva"><div class="sec">Reserva de emergência</div><div class="fr-l"><b>${brl(tem)}</b><span>de ${brl(meta)}</span></div>
+    <div class="fr-bar"><i style="width:${p}%"></i></div><div class="fr-l2"><span>${cobre >= 1 ? `Cobre ${cobre.toFixed(1).replace('.', ',')} ${cobre >= 2 ? 'meses' : 'mês'} de gastos` : 'Ainda não cobre um mês'}</span><b>${p}%</b></div></div>`; }
+/* 24 · este ano × ano passado */
+function secAnoVsAno() { const a = +hojeIso().slice(0, 4), tot = (y, m) => saidasMes(`${y}-${pad(m)}`).reduce((s, l) => s + num(l.Valor), 0);
+  const d = [...Array(12)].map((_, i) => [tot(a, i + 1), tot(a - 1, i + 1)]); if (!d.some(x => x[1])) return ''; const mx = Math.max(...d.flat(), 1), sA = d.reduce((s, x) => s + x[0], 0), sB = d.slice(0, +hojeIso().slice(5, 7)).reduce((s, x) => s + x[1], 0);
+  const dif = sB ? Math.round((sA - sB) / sB * 100) : 0;
+  return `<div class="card fin-ano"><div class="sec">${a} × ${a - 1}</div><p class="fa-res">${dif === 0 ? 'Gastando igual ao ano passado' : `${dif > 0 ? '↑' : '↓'} ${Math.abs(dif)}% ${dif > 0 ? 'a mais' : 'a menos'} que no mesmo período de ${a - 1}`}</p>
+    <div class="fa-g">${d.map(([x, y], i) => `<div class="fa-m" title="${MESES[i]}: ${brl(x)} × ${brl(y)}"><div class="fa-bs"><i class="b" style="height:${y / mx * 100}%"></i><i class="a" style="height:${x / mx * 100}%"></i></div><small>${MESES[i][0].toUpperCase()}</small></div>`).join('')}</div>
+    <div class="fa-lg"><span><i class="a"></i>${a}</span><span><i class="b"></i>${a - 1}</span></div></div>`; }
+/* 27 · gastos da casa (das Conversas) também aqui */
+function secCasaFin() { const cs = (E.chats || []).filter(c => pjVivos(c, 'casa').length); if (!cs.length) return ''; const mes = hojeIso().slice(0, 7);
+  return `<div class="card"><div class="sec">Gastos da casa</div>${cs.map(c => { const gs = pjVivos(c, 'casa').filter(o => !o.ac && new Date(num(o.em)).toISOString().slice(0, 7) === mes), t = gs.reduce((a, o) => a + num(o.v), 0), dv = pjSaldos(c), eu = meuUid(), meu = dv.filter(x => x.de === eu).reduce((a, x) => a + x.v, 0) - dv.filter(x => x.para === eu).reduce((a, x) => a + x.v, 0);
+    return `<div class="row" data-a="abrirCasa" data-id="${esc(c.id)}"><div class="ic" style="background:#fef3c7;color:#b45309">${ic('home')}</div><div class="t"><b>${esc(c.nome || (c.membros || []).filter(u => u !== eu).map(u => pnNome(c, u)).join(', '))}</b><small>${meu > 0 ? 'Você deve ' + brl(meu) : meu < 0 ? 'Devem a você ' + brl(-meu) : 'Tudo certo'}</small></div><span class="val">${brl(t)}</span></div>`; }).join('')}</div>`; }
+/* 30 · simulador */
+function pintarSim() { const v = dvNum(($('simV') || {}).value), j = (dvNum(($('simJ') || {}).value) || 0) / 100, o = $('simRes'); if (!o) return;
+  const fim = n => { let t = 0; for (let i = 0; i < n; i++) t = (t + v) * (1 + j); return t; }, ps = [[6, '6 meses'], [12, '1 ano'], [24, '2 anos'], [60, '5 anos']], mx = fim(60) || 1;
+  o.innerHTML = v ? ps.map(([n, l]) => { const t = fim(n); return `<div class="sim-l"><span>${l}</span><div class="sim-b"><i style="width:${t / mx * 100}%"></i></div><b>${brl(t)}</b></div><small class="sim-j">${j ? `rendeu ${brl(t - v * n)}` : ''}</small>`; }).join('') : '<p class="nota">Digite quanto quer guardar por mês.</p>'; }
+/* 28 · relatório do mês (imagem para compartilhar) */
+async function relatorioImagem(ym) { const ls = lancMes(ym), ent = ls.filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0), sai = ls.filter(l => l.Tipo !== 'Entrada'), ts = sai.reduce((a, l) => a + num(l.Valor), 0);
+  const pc = {}; sai.forEach(l => pc[l.Categoria || 'Outros'] = (pc[l.Categoria || 'Outros'] || 0) + num(l.Valor)); const cats = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#f78ca0'); gr.addColorStop(.55, '#f6a35b'); gr.addColorStop(1, '#f9c96b');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,243,196,.9)'; g.beginPath(); g.arc(W - 150, 170, 80, 0, 7); g.fill(); g.fillStyle = '#fff'; const F = (s, w = 700) => `${w} ${s}px Urbanist, system-ui, sans-serif`;
+  g.font = F(40, 800); g.fillText('MEU MÊS', 80, 130); g.font = F(84, 800); g.fillText(maiuscula(MESES[+ym.slice(5) - 1]) + ' ' + ym.slice(0, 4), 80, 230);
+  const card = (y, h) => { g.fillStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.roundRect(60, y, W - 120, h, 40); g.fill(); g.fillStyle = '#fff'; };
+  card(300, 260); g.font = F(36, 700); g.fillText('Saldo', 110, 370); g.font = F(96, 800); g.fillText(brl(ent - ts), 110, 470); g.font = F(34, 600); g.fillText(`Entrou ${brl(ent)}   ·   Saiu ${brl(ts)}`, 110, 530);
+  card(600, 110 + cats.length * 100); g.font = F(36, 800); g.fillText('Para onde foi', 110, 670); cats.forEach(([k, v], i) => { const y = 740 + i * 100; g.font = F(36, 700); g.fillText(k, 110, y); g.textAlign = 'right'; g.fillText(brl(v), W - 110, y); g.textAlign = 'left';
+    g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.roundRect(110, y + 20, W - 220, 16, 8); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(110, y + 20, (W - 220) * v / (cats[0][1] || 1), 16, 8); g.fill(); });
+  g.font = F(30, 700); g.globalAlpha = .85; g.fillText('Meu Dia a Dia', 80, H - 70); g.globalAlpha = 1;
+  return new Promise(res => c.toBlob(res, 'image/png')); }
