@@ -6620,3 +6620,4 @@
   .pad-l { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; } .pad-l svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--acct, var(--acc)); } .pad-l p { margin: 0; font-size: 14px; line-height: 1.4; }
   .rm-est { font-weight: 700; color: #16a34a; } .rm-est.pouco { color: #dc2626; }
   .med-card { cursor: pointer; } .med-g { width: 100%; height: 70px; color: var(--acc, #e0703c); margin: 4px 0 6px; display: block; }
+  #main .fm-filtros { margin-bottom: 14px !important; } #main .fm-filtros + .fm-grid { margin-top: 4px; }
