@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '311', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '312', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1600,7 +1600,7 @@ function cardFerias() {
     const [pt, pc] = p.st === 'aquisicao' ? ['Ainda ganhando', 'pn'] : p.st === 'tiradas' ? ['Em dia ✓', 'pg'] : p.st === 'vencidas' ? ['Atrasada', 'pr'] : n <= 90 ? ['Perto do prazo', 'po'] : ['Para tirar', 'pb'];
     const linha2 = p.st === 'aquisicao' ? `Ganha em ${d(ganhou)}${p.usados ? ` · ${p.usados} adiantados` : ''}` : p.st === 'tiradas' ? `Tirou ${p.usados} de ${p.direito}`
       : p.st === 'vencidas' ? `Prazo era ${d(p.limite)} · tirou ${p.usados} de ${p.direito}` : `Tirar até ${d(p.limite)} · tirou ${p.usados} de ${p.direito}`;
-    return `<div class="ferias-p"><div class="lin"><span><b>${i + 1}<span class="ord">º</span> ano</b> <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)}</small></span><span class="pill ${pc}">${pt}</span></div>
+    return `<div class="ferias-p"><div class="lin"><span><b>${i + 1}<span class="ord">º</span> período</b> <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)}</small></span><span class="pill ${pc}">${pt}</span></div>
       <small class="nota">${linha2}</small>
       ${bar(p.usados / p.direito * 100, p.st === 'vencidas' ? '#dc2626' : p.st === 'aquisicao' ? '#f59e0b' : '#0d9488')}</div>`;
   };
@@ -1615,17 +1615,17 @@ function cardFerias() {
   if (agora) { const tot = num(agora.Dias) || difDias(String(agora.Inicio).slice(0, 10), fimDe(agora)) + 1, dia = difDias(String(agora.Inicio).slice(0, 10), hoje) + 1, v = volta(agora);
     hero = `<div class="fer-hero on"><small>Em férias agora</small><b>Dia ${dia} de ${tot}</b><div class="fer-bar"><i style="width:${Math.min(100, dia / tot * 100)}%"></i></div><span>Volta ${semCurta(v).toLowerCase()}, ${fmtCurto(v)} · faltam ${plural(Math.max(0, difDias(hoje, fimDe(agora))), 'dia', 'dias')}</span></div>`; }
   else if (proxF) { const n = difDias(hoje, String(proxF.Inicio).slice(0, 10)); hero = `<div class="fer-hero"><small>Próximas férias</small><b>${fmtCurto(proxF.Inicio)} a ${fmtCurto(fimDe(proxF))}</b><span>${n === 1 ? 'amanhã' : 'em ' + plural(n, 'dia', 'dias')} · ${plural(num(proxF.Dias), 'dia', 'dias')}</span></div>`; }
-  const saldo = !fi ? '<p class="nota">Informe a data de admissão na engrenagem da Agenda.</p>'
+  const saldo = !fi ? ''
     : venc.length ? `<div class="fer-s r">${ic('bell')}<span><b>${plural(venc.reduce((a, p) => a + p.saldo, 0), 'dia atrasado', 'dias atrasados')}</b> · prazo era ${fmt(venc[0].limite)}</span></div>`
     : disp.length ? `<div class="fer-s ${difDias(hoje, disp[0].limite) <= 90 ? 'o' : ''}">${ic('sun')}<span><b>${plural(disp.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')}</b> para tirar até ${fmt(disp[0].limite)}</span></div>`
     : `<div class="fer-s g">${ic('check')}<span>Em dia${ganhando ? ` · novas férias em ${fmt(somaDias(ganhando.fimAq, 1))}` : ''}</span></div>`;
-  const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
+  const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && !(!agora && f === proxF) && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
   const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}</b><small>${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
   const anosImp = fi ? fi.ps.map((p, i) => [p, i]).filter(([p]) => p.st === 'vencidas' || (p.st === 'aquisicao' && p.usados) || (p.st === 'disponivel' && p.saldo > 0)) : [];
   const hist = E.ferAba === 'hist', passadas = todas.filter(f => fimDe(f) < hoje).reverse();
   return `<div class="card" id="cal-ferias"><div class="sec">Férias</div>
     <div class="chips mini"><button class="chip ${hist ? '' : 'on'}" data-a="ferAba" data-v="ano">${anoA}</button><button class="chip ${hist ? 'on' : ''}" data-a="ferAba" data-v="hist">Histórico</button></div>
-    ${hist ? `${passadas.map(linhaC).join('') || '<div class="vazio">Nenhuma férias anterior.</div>'}${fi ? `<div class="sub-sec">Anos de trabalho</div>${fi.ps.map((p, i) => [p, i]).reverse().map(([p, i]) => per(p, i)).join('')}` : ''}`
+    ${hist ? `${passadas.map(linhaC).join('') || '<div class="vazio">Nenhuma férias anterior.</div>'}${fi ? `<div class="sub-sec">Períodos</div>${fi.ps.map((p, i) => [p, i]).reverse().map(([p, i]) => per(p, i)).join('')}` : ''}`
       : `${hero}${saldo}
     ${doAnoF.map(linhaC).join('') || (hero ? '' : `<div class="vazio">Nenhuma férias em ${anoA}.</div>`)}
     ${anosImp.length ? `<div class="sub-sec">Para acompanhar</div>${anosImp.map(([p, i]) => per(p, i)).join('')}` : ''}`}</div>`;
@@ -4900,7 +4900,7 @@ function abrirConfig(grupo) {
     sub: '<b>Preparar os meses sozinho:</b> ao abrir o app, o mês atual e o próximo são preenchidos uma vez, só nos dias vazios. O que você já lançou nunca é alterado.',
     campos: [{ k: 'PrepararAuto', l: 'Preparar os meses automaticamente', t: 'bool' },
       { k: 'PrepararDom', l: 'Domingos como DOM', t: 'bool' }, { k: 'PrepararSab', l: 'Sábados como SÁB', t: 'bool' }, { k: 'PrepararFer', l: 'Feriados como FERI (com o nome na observação)', t: 'bool' },
-      { k: 'Admissao', l: 'Data de admissão (para as férias)', t: 'date' }, { k: 'DiasFerias', l: 'Dias de férias por período', t: 'num', ph: '30' },
+      { k: 'Admissao', l: 'Início no trabalho (opcional · conta os períodos de férias)', t: 'date' }, { k: 'DiasFerias', l: 'Dias de férias por período', t: 'num', ph: '30' },
       { k: 'FeriasCorridas', l: 'Nas férias, fim de semana e feriado também contam (dias corridos)', t: 'bool', ajuda: 'Desligado: as férias contam só dias úteis, e sábado, domingo e feriado (inclusive os FERI da agenda) ficam de fora.' },
       { k: 'PrazoFolga', l: 'Prazo da folga compensatória (dias)', t: 'num' },
       { k: 'FeriadosExtras', l: 'Feriados locais (um por linha: dd/mm Nome)', t: 'area', ph: '22/05 Santa Rita', ajuda: 'Os nacionais já estão incluídos (Páscoa e Corpus Christi calculados).' },
