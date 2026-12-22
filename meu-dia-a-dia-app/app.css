@@ -6195,3 +6195,34 @@
   .cp-rest { display: grid; justify-items: center; gap: 4px; padding: 18px 0 8px; } .cp-rest i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; background: var(--acc2, rgba(0,0,0,.06)); color: var(--acc); font-style: normal; } .cp-rest i svg { width: 26px; height: 26px; } .cp-rest b { font-size: 17px; } .cp-rest small { color: var(--t3, #888); }
   .cut-bt { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); translate: -50% 0; z-index: 85; display: flex; align-items: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 99px; background: linear-gradient(135deg, #f4d77a, #c99a2a); color: #1c1407; font: 800 14px Urbanist, sans-serif; box-shadow: 0 12px 28px -10px rgba(0,0,0,.7); cursor: pointer; animation: cutEntra .45s cubic-bezier(.2,1.5,.4,1) both, cutBalanca 2.6s 1s ease-in-out infinite; } .cut-bt svg { width: 18px; height: 18px; } .cut-bt.sai { animation: jgResIn .3s ease reverse forwards; }
   @keyframes cutEntra { from { transform: translateY(30px) scale(.8); opacity: 0; } } @keyframes cutBalanca { 0%, 86%, 100% { rotate: 0deg; } 90% { rotate: -6deg; } 94% { rotate: 6deg; } }
+
+  /* Céu imersivo (modo com sol e lua): cenário fixo na tela inteira, cartões passam por cima */
+  body.ceu-imersivo > .ceu { position: fixed !important; inset: 0 !important; height: 100lvh !important; z-index: -1; border-image: none !important;
+    background: linear-gradient(180deg, var(--ceu1) 0%, var(--ceu2) 32%, var(--ceu3) 58%, color-mix(in srgb, var(--ceuk1) 55%, var(--ceu3)) 100%) !important;
+    --cz1: color-mix(in srgb, var(--ceuk2) 40%, var(--ceu3)); --cz2: color-mix(in srgb, var(--ceuk1) 55%, var(--ceu3)); --cz3: color-mix(in srgb, var(--ceuk1) 80%, #0b1020); --cz4: color-mix(in srgb, var(--ceuk1) 70%, #05070f); }
+  body.ceu-imersivo > .ceu::after, body.ceu-imersivo > .ceu > .astro, body.ceu-imersivo > .ceu > .luz, body.ceu-imersivo > .ceu > .raio { display: none !important; }
+  body.ceu-imersivo > .ceu.noturno { --cz1: color-mix(in srgb, var(--ceuk2) 55%, #10183a); --cz2: color-mix(in srgb, var(--ceuk1) 60%, #0d1430); --cz3: #0a0f24; --cz4: #05081a; --astro: #e6e9ff; }
+  body.ceu-imersivo > .ceu.quente { --astro: #ffd2a8; }
+  .ceu-cena { position: absolute; left: 0; right: 0; top: 0; height: max(48lvh, 400px); transform: translateY(calc(var(--rol, 0) * -70px)); will-change: transform; }
+  .ceu-cena .cena-svg { position: absolute; inset: 0; } .ceu-cena svg { width: 100%; height: 100%; display: block; }
+  .ceu-cena .cz1 { fill: var(--cz1); } .ceu-cena .cz2 { fill: var(--cz2); } .ceu-cena .cz3 { fill: var(--cz3); } .ceu-cena .cz4 { fill: var(--cz4); } .ceu-cena .lago { opacity: .85; }
+  .ceu-cena .refl { animation: refl 3.6s ease-in-out infinite; } .ceu-cena .refl + .refl { animation-delay: -1.2s; } .ceu-cena .refl + .refl + .refl { animation-delay: -2.4s; } @keyframes refl { 50% { transform: scaleX(1.25); opacity: .6; } } .ceu-cena .refl { transform-box: fill-box; transform-origin: center; }
+  .ceu-cena .jan { fill: #ffd27a; opacity: 0; transition: opacity 2s; } .ceu.noturno .ceu-cena .jan, .ceu.por .ceu-cena .jan { opacity: 1; filter: drop-shadow(0 0 3px #ffbf47); animation: janela 6s ease-in-out infinite; } @keyframes janela { 50% { opacity: .75; } }
+  .ceu-cena .cena-astro { position: absolute; right: 18%; top: calc(30% + var(--rol, 0) * 40px); width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffdf2, #ffe27a 55%, #ffc23d); box-shadow: 0 0 60px 26px rgba(255,214,110,.45), 0 0 140px 60px rgba(255,214,110,.22); animation: astroVive 6s ease-in-out infinite; }
+  .ceu.quente .ceu-cena .cena-astro { top: 50%; background: radial-gradient(circle at 40% 38%, #fff1d6, #ff9a5a 55%, #ff5e62); box-shadow: 0 0 70px 30px rgba(255,120,90,.45); }
+  .ceu.noturno .ceu-cena .cena-astro { width: 58px; height: 58px; background: radial-gradient(circle at 35% 35%, #fff, #e6e9ff 60%, #c7ccf5); box-shadow: 0 0 50px 14px rgba(199,204,245,.32), 0 0 120px 50px rgba(160,170,240,.15); }
+  .ceu.noturno .ceu-cena .cena-astro::before { content: ''; position: absolute; width: 11px; height: 11px; border-radius: 50%; left: 14px; top: 16px; background: rgba(160,168,220,.45); box-shadow: 18px 12px 0 -3px rgba(160,168,220,.4), 6px 24px 0 -4px rgba(160,168,220,.4); }
+  @keyframes astroVive { 50% { transform: scale(1.04); filter: brightness(1.06); } }
+  .ceu-cena.desf { filter: blur(9px); opacity: var(--rol, 0); } .ceu-cena.desf .cena-astro { animation: none; }
+  .ceu-escurece { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ceuk1) 70%, #000) 0%, color-mix(in srgb, var(--ceuk1) 50%, #000) 100%); opacity: calc(var(--rol, 0) * .42); pointer-events: none; }
+  body.ceu-imersivo > .ceu .est { top: auto; } body.ceu-imersivo > .ceu .nuvem { transform: translateY(calc(var(--rol, 0) * -50px)); }
+  body.ceu-imersivo #main > .cabeca { min-height: max(calc(48lvh - 96px), 300px); align-items: flex-start; padding-top: max(4lvh, 22px); opacity: calc(1 - var(--rol, 0) * 1.5); transform: translateY(calc(var(--rol, 0) * 40px)); }
+  body.ceu-imersivo #main > .cabeca h1 { font-size: 34px; line-height: 1.05; text-shadow: 0 2px 18px rgba(0,0,0,.18); }
+  body.ceu-imersivo, body.ceu-imersivo .app, body.ceu-imersivo #main { background: transparent !important; }
+  html:has(body.ceu-imersivo) { background: var(--ceu3); }
+  body.ceu-imersivo #main .card:not(.seudia) { background: color-mix(in srgb, var(--card, #fff) 86%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+  @media (prefers-reduced-motion: reduce) { .ceu-cena, body.ceu-imersivo #main > .cabeca { transform: none !important; } .ceu-cena .refl, .ceu-cena .cena-astro { animation: none; } }
+  .ceu-cena .brilho-lago { stroke: rgba(255,255,255,.35); stroke-width: 1.2; stroke-linecap: round; animation: lagoBrilha 4s ease-in-out infinite; } @keyframes lagoBrilha { 50% { opacity: .35; transform: translateX(6px); } }
+  body.ceu-imersivo .semana button { color: rgba(255,255,255,.92) !important; text-shadow: 0 1px 6px rgba(0,0,0,.35); } body.ceu-imersivo .semana button span, body.ceu-imersivo .semana button b { text-shadow: none; }
+  body.ceu-imersivo .cabeca .ibtn { background: rgba(255,255,255,.62) !important; border-color: rgba(255,255,255,.5) !important; color: #1f1a17 !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  body.ceu-imersivo.ceu-escuro .cabeca .ibtn { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.26) !important; color: #fff !important; } body.ceu-imersivo .cabeca .ibtn svg { stroke: currentColor; }

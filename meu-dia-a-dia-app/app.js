@@ -321,7 +321,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '290', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '291', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5801,16 +5801,28 @@ const NATAL_CEU = (() => { let fl = ''; for (let i = 0; i < 34; i++) fl += `<i s
       <path d="M30 40 h52 q10 0 12 -8" fill="none" stroke-width="2.6"/><path d="M40 40 v-5 M70 40 v-5" />
       <path d="M32 22 h44 q8 0 8 9 v4 h-48 q-6 0 -6 -6 z"/><circle cx="44" cy="15" r="8"/><circle cx="60" cy="14" r="6"/><path d="M56 10 l6 -9 l4 8 z"/><circle cx="62" cy="1.5" r="2"/>
       <path d="M84 27 C 110 24, 140 24, 168 26 M84 27 C 120 30, 175 30, 210 27" fill="none" stroke-width="1.2"/>${rena(170)}${rena(215)}</g><circle cx="240" cy="17" r="2.6" class="nc-nariz"/></svg></div></div>`; })();
+/* Céu imersivo (modos com sol e lua e paisagem): cenário fixo na tela toda, como num app de clima. Ao rolar, os cartões passam por cima e o cenário sobe devagar, desfoca e escurece. */
+const CENA_CEU = (() => { const cena = b => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="lago${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ceu2)"/><stop offset="1" stop-color="var(--cz3)"/></linearGradient><radialGradient id="refl${b}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--astro, #fff7d6)" stop-opacity=".9"/><stop offset="1" stop-color="var(--astro, #fff7d6)" stop-opacity="0"/></radialGradient></defs>
+    <path class="cz1" d="M0 196 C40 178 80 170 120 182 C160 194 190 168 236 166 C282 164 320 186 400 174 V230 H0Z"/>
+    <rect class="lago" x="0" y="196" width="400" height="44" fill="url(#lago${b})"/><path class="brilho-lago" d="M20 206h60M140 214h40M230 204h30M60 224h50M330 230h40"/><ellipse class="refl" cx="292" cy="204" rx="34" ry="4" fill="url(#refl${b})"/><ellipse class="refl" cx="292" cy="214" rx="24" ry="3" fill="url(#refl${b})"/><ellipse class="refl" cx="292" cy="224" rx="14" ry="2" fill="url(#refl${b})"/>
+    <path class="cz3" d="M0 244 C50 234 92 232 130 238 C170 244 210 238 250 234 C300 228 350 232 400 238 V300 H0Z"/>
+    <g class="casa"><path class="cz4" d="M78 246 v-16 l13 -10 l13 10 v16z"/><rect class="jan" x="86" y="232" width="6" height="6" rx="1"/><path class="cz4" d="M96 225 v-7 h4 v10z"/></g>
+    <g class="arv"><path class="cz4" d="M340 240 c-1 -8 -1 -16 0 -22 h3 c1 6 1 14 0 22z"/><circle class="cz4" cx="341" cy="210" r="13"/><circle class="cz4" cx="331" cy="216" r="9"/><circle class="cz4" cx="352" cy="217" r="9"/></g>
+    <path class="cz4" d="M0 262 C70 250 130 256 200 262 C270 268 330 252 400 256 V300 H0Z"/></svg>`;
+  return `<div class="ceu-cena"><div class="cena-astro"></div><div class="cena-svg">${cena('a')}</div></div><div class="ceu-cena desf" aria-hidden="true"><div class="cena-astro"></div><div class="cena-svg">${cena('b')}</div></div><div class="ceu-escurece"></div>`; })();
+function ceuRolar() { if (!document.body.classList.contains('ceu-imersivo')) return; const y = Math.max(0, scrollY || document.documentElement.scrollTop || 0); document.body.style.setProperty('--rol', Math.min(1, y / 340).toFixed(3)); }
+addEventListener('scroll', () => { if (ceuRolar.q) return; ceuRolar.q = requestAnimationFrame(() => { ceuRolar.q = 0; ceuRolar(); }); }, { passive: true });
 function aplicarCeu() {
   const b = document.body, ligado = E.tela === 'inicio' && liga('Ceu');
   b.classList.toggle('com-ceu', ligado);
-  if (!ligado) { b.classList.remove('ceu-escuro', 'ceu-pais'); return; }
+  if (!ligado) { b.classList.remove('ceu-escuro', 'ceu-pais', 'ceu-imersivo'); document.querySelectorAll('body > .ceu').forEach(x => x.remove()); return; }
   const k = faseDoCeu(), f = FASES_CEU[k];
   [['--ceu1', f.c[0]], ['--ceu2', f.c[1]], ['--ceu3', f.c[2]], ['--ceufa', f.fa], ['--ceuk1', f.k[0]], ['--ceuk2', f.k[1]]].forEach(([v, c]) => b.style.setProperty(v, c));
   b.classList.toggle('ceu-escuro', !!f.escuro); b.classList.toggle('ceu-pais', cfg('CeuEstilo', 'Minimalista') === 'Paisagem');
-  const m = $('main'); let c = m.querySelector(':scope > .ceu');
-  const pais = cfg('CeuEstilo', 'Minimalista') === 'Paisagem', ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' || pais;
-  if (!c) { c = document.createElement('div'); c.innerHTML = `<div class="luz"></div><div class="raio"></div>${ESTRELAS}<div class="nuvem n1"></div><div class="nuvem n2"></div><div class="nuvem n3"></div><div class="astro"></div>`; m.prepend(c); }
+  const m = $('main'), pais = cfg('CeuEstilo', 'Minimalista') === 'Paisagem', ilu = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua' || pais, imers = cfg('CeuEstilo', 'Minimalista') === 'Com sol e lua';
+  b.classList.toggle('ceu-imersivo', imers); const host = imers ? b : m; (imers ? m : b).querySelectorAll(':scope > .ceu').forEach(x => x.remove()); let c = host.querySelector(':scope > .ceu');
+  if (!c) { c = document.createElement('div'); c.innerHTML = `<div class="luz"></div><div class="raio"></div>${ESTRELAS}<div class="nuvem n1"></div><div class="nuvem n2"></div><div class="nuvem n3"></div><div class="astro"></div>`; host.prepend(c); }
+  if (imers && !c.querySelector('.ceu-cena')) c.insertAdjacentHTML('beforeend', CENA_CEU); if (imers) ceuRolar();
   // Natal: à noite o céu fica azul de inverno, neva dentro dele e de vez em quando o trenó passa na frente da lua
   const natal = cfg('TemaPronto', 'Nenhum') === 'Natal' && !!f.escuro;
   if (natal && !c.querySelector('.natal-ceu')) c.insertAdjacentHTML('beforeend', NATAL_CEU);
@@ -5819,7 +5831,7 @@ function aplicarCeu() {
   c.className = 'ceu ' + k + (f.escuro ? ' noturno' : ' diurno') + (f.quente ? ' quente' : '') + (ilu || natal ? ' ilustrado' : '') + (natal ? ' natal' : '') + (pais ? ' paisagem' : '');
   E.faseCeu = k;
   // títulos que caem em cima de um céu escuro ficam claros
-  requestAnimationFrame(() => { const fim = c.getBoundingClientRect().bottom - 90; m.querySelectorAll('.tsec, .sec').forEach(t => t.classList.toggle('no-ceu', !!f.escuro && !t.closest('.card, .suaagenda, .ci-dia, [class*="card"]') && t.getBoundingClientRect().top < fim)); });
+  requestAnimationFrame(() => { const fim = imers ? 1e9 : c.getBoundingClientRect().bottom - 90; m.querySelectorAll('.tsec, .sec').forEach(t => t.classList.toggle('no-ceu', !!f.escuro && !t.closest('.card, .suaagenda, .ci-dia, [class*="card"]') && t.getBoundingClientRect().top < fim)); });
 }
 // troca de fase com o app aberto (confere a cada minuto)
 setInterval(() => { if (E.tela === 'inicio' && E.faseCeu && E.faseCeu !== faseDoCeu() && !document.hidden) { const h = document.querySelector('.cabeca h1'); aplicarCeu(); if (h) h.textContent = h.textContent.replace(/^(Bom dia|Boa tarde|Boa noite|Boa madrugada)/, FASES_CEU[E.faseCeu].ola); } }, 60000);
