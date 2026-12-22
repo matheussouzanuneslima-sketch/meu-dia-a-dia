@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '298', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '299', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6077,7 +6077,7 @@ function abasDaBarra() { const todas = ABAS_BARRA(), ks = String(cfg('BarraAbas'
 const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 'respiraFab', 'brilhoBotao']);
 function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
-function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd;
+function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; try { document.body.dataset.fase = faseDoCeu(); } catch (e) {}
   idxVer++;
   document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
   if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
