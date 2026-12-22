@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '307', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '308', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1622,14 +1622,13 @@ function cardFerias() {
     : venc.length ? `<div class="fer-s r">${ic('bell')}<span><b>${plural(venc.reduce((a, p) => a + p.saldo, 0), 'dia atrasado', 'dias atrasados')}</b> · prazo era ${fmt(venc[0].limite)}</span></div>`
     : disp.length ? `<div class="fer-s ${difDias(hoje, disp[0].limite) <= 90 ? 'o' : ''}">${ic('sun')}<span><b>${plural(disp.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')}</b> para tirar até ${fmt(disp[0].limite)}</span></div>`
     : `<div class="fer-s g">${ic('check')}<span>Em dia${ganhando ? ` · novas férias em ${fmt(somaDias(ganhando.fimAq, 1))}` : ''}</span></div>`;
-  const aba = E.ferAba || 'prox', proximas = vindo.filter(f => f !== agora);
-  const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}</b><small>${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ''}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
-  return `<div class="card" id="cal-ferias"><div class="sec">Férias <button class="lk" data-a="novaFerias">+ Programar</button></div>
+  const anoA = hoje.slice(0, 4), doAnoF = todas.filter(f => f !== agora && (String(f.Inicio).slice(0, 4) === anoA || fimDe(f).slice(0, 4) === anoA || antecipada(f) || (fimDe(f) >= hoje)));
+  const linhaC = f => `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fimDe(f))}</b><small>${plural(num(f.Dias), 'dia', 'dias')}${fimDe(f) >= hoje ? ' · volta ' + fmtCurto(volta(f)) : ' · tiradas'}${antecipada(f) ? ' · adiantada' : ''}</small></div>${fimDe(f) >= hoje ? `<span class="pill ${quandoFerias(f)[1]}">${quandoFerias(f)[0]}</span>` : ''}</div>`;
+  const anosImp = fi ? fi.ps.map((p, i) => [p, i]).filter(([p]) => p.st === 'vencidas' || (p.st === 'aquisicao' && p.usados) || (p.st === 'disponivel' && p.saldo > 0)) : [];
+  return `<div class="card" id="cal-ferias"><div class="sec">Férias ${anoA}</div>
     ${hero}${saldo}
-    <div class="chips mini"><button class="chip ${aba === 'prox' ? 'on' : ''}" data-a="ferAba" data-v="prox">Próximas</button><button class="chip ${aba === 'hist' ? 'on' : ''}" data-a="ferAba" data-v="hist">Histórico</button></div>
-    ${aba === 'prox' ? (proximas.map(linhaC).join('') || '<div class="vazio">Nenhuma férias marcada.</div>')
-      : `${foram.map(linhaC).join('') || '<div class="vazio">Nenhuma férias anterior.</div>'}${todas.filter(f => fimDe(f) < hoje).length > 3 ? `<button class="add" data-a="feriasMais">${E.feriasMais ? 'Mostrar menos' : 'Ver todas'}</button>` : ''}
-        ${fi ? `<div class="sub-sec">Anos de trabalho</div>${fi.ps.map((p, i) => [p, i]).slice(-4).map(([p, i]) => per(p, i)).join('')}` : ''}`}</div>`;
+    ${doAnoF.map(linhaC).join('') || (hero ? '' : `<div class="vazio">Nenhuma férias em ${anoA}.</div>`)}
+    ${anosImp.length ? `<div class="sub-sec">Para acompanhar</div>${anosImp.map(([p, i]) => per(p, i)).join('')}` : ''}</div>`;
 }
 function abrirFerias(id, pre) {
   const f = T('Ferias').find(x => x.ID === id);
@@ -4951,10 +4950,15 @@ function salvarRapido(r) { fecharVeu(); vibrar(10);
   if (r.tipo === 'gasto' || r.tipo === 'entrada') { if (r.o.Parcelas > 1) return abrirLanc(null, r.o); salvarItem('Lancamentos', Object.assign({ ID: uid() }, r.o), (r.tipo === 'gasto' ? 'Gasto lançado ✓' : 'Entrada lançada ✓')); return; }
   if (r.tipo === 'comp') { salvarItem('Compromissos', Object.assign({ ID: uid() }, r.o), 'Compromisso salvo ✓'); return; }
   salvarItem('Tarefas', { ID: uid(), Titulo: r.o.Titulo, Escopo: 'semana', Periodo: periodo('semana'), Feito: false }, 'Tarefa anotada ✓'); }
+/* Botões "+ algo" saem dos cartões e vão para o + principal ("Nesta tela") */
+function colherMais() { const vis = new Set(); E.maisCards = []; document.querySelectorAll('#main :is(.sec, .tsec, .mhead) > :is(.lk, button), #main :is(.sec, .tsec) .lk').forEach(b => { const t = (b.textContent || '').trim(); if (!/^\+\s*\S/.test(t) || !b.dataset.a) return;
+  const cab = b.closest('.sec, .tsec, .mhead'), tit = cab ? [...cab.childNodes].filter(n => n.nodeType === 3 || (n.tagName === 'B' && !n.closest('button'))).map(n => n.textContent).join(' ').trim() : '', nome = t.replace(/^\+\s*/, ''), gen = /^(nov[ao]|adicionar|programar)$/i.test(nome);
+  const n = maiuscula(gen && tit ? tit.replace(/\s*(de|do)?\s*\d{4}.*$/, '').replace(/ões$/, 'ão').replace(/s$/, '') : nome), k = b.dataset.a + JSON.stringify(b.dataset); b.remove(); if (vis.has(k)) return; vis.add(k); E.maisCards.push({ t: E.tela, n, d: Object.assign({}, b.dataset) }); }); }
 function abrirRapidas() {
-  if (E.tela === 'estudos') return menuEstudos();
-  if (E.tela === 'filmes') return abrirFilme(null);
-  if (E.tela === 'notas') return abrirNota(null);
+  const mc = (E.maisCards || []).filter(m => m.t === E.tela);
+  if (!mc.length && E.tela === 'estudos') return menuEstudos();
+  if (!mc.length && E.tela === 'filmes') return abrirFilme(null);
+  if (!mc.length && E.tela === 'notas') return abrirNota(null);
   const ops = [['clock', '#c2410c', 'Compromisso', 'novoComp', ''], ['calendar', '#16a34a', 'Presença de hoje', 'abrirDia', `data-d="${hojeIso()}"`],
     ['money', '#0284c7', 'Gasto / entrada', 'novoLanc', ''], ['piggy', '#7c3aed', 'Guardar numa meta', 'irFin', 'data-v="metas"'],
     ['sun', '#ea580c', 'Folga', 'novaFolga', ''], ['cap', '#0d9488', 'Entrega / atividade', 'novaAtividade', ''], ['list', '#64748b', 'Tarefa da semana', 'novaTarefa', 'data-escopo="semana"'],
@@ -4971,8 +4975,8 @@ function abrirRapidas() {
   abrirVeu(`<h2>Adicionar</h2>
     <div class="rapido rap-tudo"><input id="rapidoTxt" placeholder="mercado 52 pix · dentista sexta 14h · comprar pão" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btnp" data-a="rapidoTudo">Salvar</button></div>
     <div class="rap-prev" id="rapidoPrev" hidden></div>
-    ${daTela.length ? `<div class="sec" style="margin-top:12px">Nesta tela</div><div class="rapidas" style="margin-top:6px">${daTela.map(a => btnOp(op(a), true)).join('')}</div><div class="sec" style="margin-top:14px">Outros</div>` : ''}
-    <div class="rapidas" ${daTela.length ? 'style="margin-top:6px"' : ''}>${ops.filter(o => !daTela.includes(o[3])).map(o => btnOp(o)).join('')}</div>
+    ${daTela.length || mc.length ? `<div class="sec" style="margin-top:12px">Nesta tela</div><div class="rapidas" style="margin-top:6px">${daTela.map(a => btnOp(op(a), true)).join('')}${mc.filter(m => !daTela.map(a => (op(a) || [])[3]).includes(m.d.a)).map(m => `<button class="dest" ${Object.entries(m.d).map(([k, v]) => `data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${esc(v)}"`).join(' ')}>${tile('plus', 'var(--acc, #c2410c)')}${esc(m.n)}</button>`).join('')}</div><div class="sec" style="margin-top:14px">Outros</div>` : ''}
+    <div class="rapidas" ${daTela.length || mc.length ? 'style="margin-top:6px"' : ''}>${ops.filter(o => !daTela.includes(o[3])).map(o => btnOp(o)).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`);
   setTimeout(() => { const el = $('rapidoTxt'); if (el && matchMedia('(min-width: 900px)').matches) el.focus(); }, 50);
 }
@@ -6133,7 +6137,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
   document.body.className = document.body.className.replace(/\bt-\S+/g, '').trim(); document.body.classList.add('t-' + E.tela);
   if (!TELAS[E.tela]) E.tela = 'inicio';
-  $('main').innerHTML = TELAS[E.tela]();
+  $('main').innerHTML = TELAS[E.tela](); colherMais();
   if (E.tela === 'jogos') requestAnimationFrame(() => jgArtes($('main')));
   if (E.tela === 'inicio') setTimeout(() => enfeitarFesta(), 700);
   if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); }
