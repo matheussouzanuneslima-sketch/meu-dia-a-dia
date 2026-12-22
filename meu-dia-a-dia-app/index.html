@@ -4306,6 +4306,7 @@
   .bcx.tr2 .bc-roda .bc-j { position: static !important; translate: none !important; transform: none; width: auto !important; flex-direction: row !important; padding: 5px 10px 5px 5px !important; gap: 6px !important; }
   .bcx.tr2 .bc-roda .bc-j > span { flex-direction: row !important; align-items: center; gap: 6px !important; } .bcx.tr2 .bc-roda .bc-j b { max-width: none !important; font-size: 12.5px !important; } .bcx.tr2 .bc-roda .bc-j.vez { transform: scale(1.04); box-shadow: 0 0 0 2px #fde047, 0 0 14px rgba(253,224,71,.45); }
   .bcx.tr2 .bc-j .tr-pts { display: inline !important; } .bcx.tr2 .bc-roda .bc-j i { width: 24px !important; height: 24px !important; font-size: 11px !important; } .bcx.tr2 .bc-roda .bc-j { padding: 4px 6px 4px 4px !important; gap: 4px !important; min-width: 0 !important; flex: 0 1 auto; white-space: nowrap; } .bcx.tr2 .bc-roda .bc-j b { overflow: hidden; text-overflow: ellipsis; min-width: 0; } .bcx.tr2 .bc-roda .bc-j > span { min-width: 0; } .bcx.tr2 .bc-roda .bc-j > span { gap: 5px !important; } .bcx.tr2 .bc-roda .bc-j b { font-size: 11.5px !important; } .bcx.tr2 .bc-j .tr-pts { font-size: 10.5px; } .bcx.tr2 .bc-roda .bc-j .dc-costas { min-width: 18px; height: 18px; font-size: 10px; padding: 0 5px; }
+  .mn-sobre { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; background: rgba(2,6,23,.55); backdrop-filter: blur(4px); animation: mnSobe .28s ease-out; } .mn-sobre > .painel { position: relative; width: 100%; max-width: 560px; height: 100%; overflow: auto; margin: 0; border-radius: 0; background: var(--bg, #0b1020); padding: 16px 16px 30px; box-sizing: border-box; } .mn-sobre.sai { animation: mnSobe .22s ease-in reverse forwards; } @keyframes mnSobe { from { opacity: 0; transform: translateY(24px); } }
   .rn-onda { position: fixed; z-index: 9989; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid var(--c); box-shadow: 0 0 16px var(--c); pointer-events: none; animation: rnOnda .85s ease-out forwards; } @keyframes rnOnda { to { transform: scale(7); opacity: 0; border-width: 1px; } }
   .rn-r.conq { animation: rnConq .9s ease-out; } @keyframes rnConq { 0% { filter: brightness(2.2) saturate(.4); } 100% { filter: none; } }
   .rn-aviso { position: absolute; left: 50%; top: 40%; z-index: 8; translate: -50% -50%; display: grid; justify-items: center; gap: 2px; padding: 12px 20px; border-radius: 18px; background: rgba(2,6,23,.82); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 2px var(--c), 0 0 34px color-mix(in srgb, var(--c) 55%, transparent); color: #fff; text-align: center; pointer-events: none; animation: rnAviso 2s cubic-bezier(.3,1.3,.4,1) forwards; } .rn-aviso b { font-size: 17px; } .rn-aviso small { font-size: 12px; color: #fde68a; font-weight: 700; } @keyframes rnAviso { 0% { opacity: 0; transform: scale(.6); } 12% { opacity: 1; transform: scale(1.06); } 20% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
@@ -6524,7 +6525,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '284', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '285', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7200,6 +7201,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target &&
 document.addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA' && t.closest('#veu') && !CSS.supports('field-sizing', 'content')) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }, true);
 document.addEventListener('change', marcaSujo, true);
 window.addEventListener('popstate', ev => {
+  if (!ignorarPop && document.querySelector('.mn-sobre')) { mnSobreX(true); return; }
   if (ignorarPop) { ignorarPop = false; if (E.pushDepois) { E.pushDepois = 0; if ($('veu').classList.contains('aberto')) history.pushState({ veu: 1, tela: E.tela }, ''); else veuNoHistorico = false; } return; }
   if (E.sujo && $('veu').classList.contains('aberto')) { history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; pedirFechar(); return; } // com algo digitado, o voltar não fecha
   /* voltar do celular volta só uma tela: usa a seta de voltar do topo do painel, se ela levar para outra tela */
@@ -12501,7 +12503,7 @@ const ACOES = {
   ulSair: () => { const L = E.ul; if (L && L.modo !== 'on' && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; clearTimeout(ulSegue.t); clearInterval(E.ulRelT); E.ulSess = (E.ulSess || 0) + 1; if (!L || L.modo !== 'on') ls.set(UL_LS, null); E.ul = null; E.ulOn = null; E.ulOcup = 0; E.ulDist = null; E.capaVista = null; ulEscolha(); },
   trSair: () => { const L = E.tr; if (L && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; clearTimeout(trSegue.t); ls.set(TR_LS, null); E.tr = null; E.capaVista = null; trEscolha(); },
   ldSair: () => { const L = E.ld; if (E.ldOn) { E.ldOn = null; E.capaVista = null; return ldEscolha(); } if (L && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; ls.set(LD_LS, null); E.ld = null; E.capaVista = null; ldEscolha(); },
-  jgManual: ({ v }) => jgManual(v), jgManuais: () => jgManuais(),
+  jgManual: ({ v }) => jgManual(v), mnSobreX: () => mnSobreX(), jgManuais: () => jgManuais(),
   ulPronto: () => { const L = E.ul; if (!ulPodeJ(L) || !L.combo) return; const k = L.combo, q = k.q; L.combo = null; if (k.v === 'seq') return ulResolve(k.carta, q, L.vez, 1); ulResolve(ulTopo(L), q, L.vez); },
   ulDivOk: () => { const D = E.ulDiv; if (!D || D.sel.length !== D.k) return; E.ulDiv = null; E.ulOcup = 1; D.ok(D.sel); },
   ulAlvo: ({ v }) => { if (E.ulAlvoP == null) return; E.ulAlvoP = null; E.ulOcup = 1; const ok = E.ulAlvoOk; E.ulAlvoOk = null; if (ok) ok(+v); },
@@ -20601,9 +20603,14 @@ const JG_MAN = {
 let mnPronto = 0; const mnGarante = () => { if (!mnPronto) { Object.assign(JG_MAN, mnMais()); mnPronto = 1; } };
 function jgManuais() { mnGarante(); abrirVeu(`${jgTopo('Como jogar')}<div class="mn-lista">${Object.entries(JG_MAN).map(([k, M]) => `<button class="mn-l" data-a="jgManual" data-v="${k}"><span><b>${esc(M.n)}</b><small>${esc(M.tag)}</small></span>${ic('chev')}</button>`).join('')}</div>`, 'medio jgx'); }
 function jgManual(k) { mnGarante(); const M = JG_MAN[k]; if (!M) return; let n = 0;
-  abrirVeu(`${jgTopo('Como jogar')}<div class="mn"><div class="mn-hero"><small>${esc(M.tag)}</small><h2>${esc(M.n)}</h2><p>${esc(M.obj)}</p></div>
+  /* aberto de dentro de um jogo ou menu: o manual fica por cima e, ao fechar, você volta para onde estava */
+  const sobre = $('veu').classList.contains('aberto');
+  const html = `${sobre ? `<div class="jgx-h"><button class="jgx-b" data-a="mnSobreX" aria-label="Voltar">${ic('chevl')}</button><b>Como jogar</b><span class="jgx-d"></span></div>` : jgTopo('Como jogar')}<div class="mn"><div class="mn-hero"><small>${esc(M.tag)}</small><h2>${esc(M.n)}</h2><p>${esc(M.obj)}</p></div>
     ${M.s.map(x => `<section class="mn-s"><h4><em>${++n}</em>${esc(x.t)}</h4>${x.l && x.c ? `<ul>${x.l.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${x.c ? `<div class="mn-cts">${x.c.map(([c, t, d]) => `<div class="mn-ct">${ctCarta(c)}<div class="mn-tx"><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}</div>` : `<ul>${(x.l || []).map(l => `<li>${esc(l)}</li>`).join('')}</ul>`}${x.f ? `<div class="mn-figs">${x.f.map(([g, c]) => mnFig(g, c)).join('')}</div>` : ''}</section>`).join('')}
-    <div class="mn-ops"><button class="tr-b" data-a="jgManuais">${ic('chevl')} Todos os jogos</button><button class="tr-b ok" data-a="${M.a}">Jogar</button></div></div>`, 'medio jgx'); }
+    ${sobre ? `<div class="mn-ops"><button class="tr-b ok" data-a="mnSobreX">${ic('chevl')} Voltar</button></div>` : `<div class="mn-ops"><button class="tr-b" data-a="jgManuais">${ic('chevl')} Todos os jogos</button><button class="tr-b ok" data-a="${M.a}">Jogar</button></div>`}</div>`;
+  if (!sobre) return abrirVeu(html, 'medio jgx');
+  mnSobreX(); const d = document.createElement('div'); d.className = 'mn-sobre'; d.innerHTML = `<div class="painel medio jgx">${html}</div>`; document.body.appendChild(d); history.pushState({ veu: 1, tela: E.tela, mn: 1 }, ''); vibrar(6); }
+function mnSobreX(deHist) { const d = document.querySelector('.mn-sobre'); if (!d) return false; d.classList.add('sai'); setTimeout(() => d.remove(), 220); if (!deHist && history.state && history.state.mn) { ignorarPop = true; history.back(); } return true; }
 // ---------- Ludo: 2 a 4 jogadores, contra o celular ou todos no mesmo celular ----------
 const LD_LS = 'mdd_ludo', LD_ORD = ['g', 'y', 'r', 'b'];
 const LD_C = { g: { n: 'Verde', c: '#2f9e57', e: '#17633a', l: '#8be0a8', i: 0, br: 0, bc: 0, fx: 6.62, fy: 7.5 },
