@@ -6621,3 +6621,8 @@
   .rm-est { font-weight: 700; color: #16a34a; } .rm-est.pouco { color: #dc2626; }
   .med-card { cursor: pointer; } .med-g { width: 100%; height: 70px; color: var(--acc, #e0703c); margin: 4px 0 6px; display: block; }
   #main .fm-filtros { margin-bottom: 14px !important; } #main .fm-filtros + .fm-grid { margin-top: 4px; }
+  .cpq-cal.esc { display: none; } .cpq-at { flex-wrap: wrap; }
+  /* no escuro, textos na cor do tema mais claros */
+  html[data-theme="dark"] body { --acct: color-mix(in srgb, var(--acc, #3b82f6) 48%, #fff) !important; }
+  html[data-theme="dark"] :is(.cpq-at, .cpq-slots, .cp-ops, .chips, .nt-vis) button.on, html[data-theme="dark"] .fc-g button.sel { color: color-mix(in srgb, var(--acc, #3b82f6) 35%, #fff) !important; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) body { --acct: color-mix(in srgb, var(--acc, #3b82f6) 48%, #fff) !important; } }

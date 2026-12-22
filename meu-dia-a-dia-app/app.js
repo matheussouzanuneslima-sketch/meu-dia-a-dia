@@ -322,7 +322,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '323', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '324', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1749,10 +1749,10 @@ function cpVaiHtml(o) { const c = (E.chats || []).find(x => x.id === o.Junto), a
 function compExtras() { const o = E.comp, loc = (($('cpLocal') || {}).value || o.Local || '').trim();
   const a = $('cpIdaBox'); if (a) a.innerHTML = loc ? `<div class="cp-linhas"><label class="cp-linha"><span>${ic('clock')}Tempo até lá</span>${opsCompHtml('Ida')}</label></div><a class="cp-rota" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(loc)}" target="_blank" rel="noopener">${ic('pin')} Ver rota</a>` : '';
   const f = $('cpFerBox'); if (f) f.innerHTML = o.Repetir && o.Repetir !== 'Não' ? `<button class="cp-linha cp-fer" type="button" data-a="cpFer"><span>${ic('flag')}Pular feriados</span><span class="tgl ${o.SemFeriado ? 'on' : ''}"></span></button>` : ''; }
-document.addEventListener('change', e => { const k = e.target && e.target.dataset && e.target.dataset.cpk; if (!k || !E.comp) return; E.sujo = true; E.comp[k] = e.target.value; compExtras(); });
-const tiposCompHtml = () => Object.keys(TIPOS_COMP).map(t => `<button class="${E.comp.Tipo === t ? 'on' : ''}" data-a="cpTipo" data-v="${t}">${ic(TIPOS_COMP[t].ic)}${t}</button>`).join('');
+document.addEventListener('change', e => { const k = e.target && e.target.dataset && e.target.dataset.cpk; if (!k || !E.comp) return; E.sujo = true; E.comp[k] = e.target.value; if (k === 'Tipo') E.comp.tipoManual = 1; compExtras(); });
+const tiposCompHtml = () => `<select class="cp-sel" data-cpk="Tipo" aria-label="Tipo">${Object.keys(TIPOS_COMP).map(t => `<option ${E.comp.Tipo === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
 const opsCompHtml = k => ['Lembrar', 'Repetir', 'Ida'].includes(k) ? `<select class="cp-sel" data-cpk="${k}">${OPS_COMP[k].map(v => `<option ${E.comp[k] === v ? 'selected' : ''}>${v}</option>`).join('')}</select>` : OPS_COMP[k].map(v => `<button class="${E.comp[k] === v ? 'on' : ''}" data-a="cpOp" data-k="${k}" data-v="${v}">${v}</button>`).join('');
-function abrirComp(id, pre) {
+function abrirComp(id, pre) { E.cpCal = false; E.cpParse = null;
   const c = T('Compromissos').find(x => x.ID === id);
   E.comp = Object.assign({ Tipo: 'Pessoal', Data: hojeIso(), Hora: '', Local: '', Titulo: '', Lembrar: '1 h antes', Repetir: 'Não', NaAgenda: ls.get('mdd_naagenda') !== false, Obs: '' }, c || {}, pre || {});
   E.cpHoraBase = E.comp.Hora || ''; E.cpPer = null; // a hora escolhida antes (ou tocada na semana) não some ao digitar um texto sem hora
@@ -1760,9 +1760,8 @@ function abrirComp(id, pre) {
   if (!OPS_COMP.Lembrar.includes(o.Lembrar)) o.Lembrar = '1 h antes';
   if (!OPS_COMP.Repetir.includes(o.Repetir)) o.Repetir = 'Não'; if (!OPS_COMP.Ida.includes(o.Ida)) o.Ida = 'Sem';
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b>${c ? 'Editar compromisso' : 'Novo compromisso'}</b><button class="ibtn escuro" data-a="cpSalvar" aria-label="Salvar">${ic('check')}</button></div>
-    <div class="ag-gr"><div class="ag-f1">${c ? '' : `<label class="cp-l" for="cpTxt">Escreva do seu jeito</label><input class="cp-in rapido-cp" id="cpTxt" placeholder="Ex.: dentista sexta 14h" autocomplete="off" enterkeyhint="done">`}
-    <label class="cp-l" for="cpTit">O que é</label><input class="cp-in big" id="cpTit" value="${esc(o.Titulo)}" placeholder="Dentista, reunião, aula…" autocomplete="off">
-    <label class="cp-l">Tipo</label><div class="cp-tipos" id="cpTipos">${tiposCompHtml()}</div></div><div class="ag-c">
+    <div class="ag-gr"><div class="ag-f1"><label class="cp-l" for="cpTit">O que é</label><input class="cp-in big" id="cpTit" value="${esc(o.Titulo)}" placeholder="${c ? 'Dentista, reunião, aula…' : 'Ex.: dentista sexta 14h'}" autocomplete="off" enterkeyhint="done">
+    <div class="cp-linhas"><label class="cp-linha"><span>${ic('grid')}Tipo</span><span id="cpTipos">${tiposCompHtml()}</span></label></div></div><div class="ag-c">
     <input type="hidden" id="cpData" value="${esc(String(o.Data).slice(0, 10))}"><input type="hidden" id="cpHora" value="${esc(horaComp(o))}">
     <label class="cp-l">Quando</label><div class="cp-quando" id="cpQuando"></div>
     <label class="cp-l">Horário</label><div id="cpHorario"></div>
@@ -1784,8 +1783,9 @@ function abrirComp(id, pre) {
 function pintarQuando() {
   const hoje = hojeIso(), dt = $('cpData').value || hoje, hr = $('cpHora').value, [a, m] = E.cpMes.split('-').map(Number);
   const ats = [['Hoje', hoje], ['Amanhã', somaDias(hoje, 1)], [maiuscula(SEMANA[paraDate(somaDias(hoje, 2)).getDay()].split('-')[0]), somaDias(hoje, 2)], ['+1 semana', somaDias(hoje, 7)]];
-  let cal = `<div class="cpq-at">${ats.map(([l, k]) => `<button type="button" class="${dt === k ? 'on' : ''}" data-a="cpDia" data-d="${k}">${l}</button>`).join('')}</div>
-    <div class="cpq-cal" data-desliza="cpMes"><div class="mhead"><b>${nomeMes(E.cpMes)}</b><div class="arrows arrows-sw"><button type="button" data-a="cpMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="cpMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
+  const verCal = !!E.cpCal;
+  let cal = `<div class="cpq-at">${ats.map(([l, k]) => `<button type="button" class="${dt === k ? 'on' : ''}" data-a="cpDia" data-d="${k}">${l}</button>`).join('')}<button type="button" class="${!ats.some(x => x[1] === dt) ? 'on' : ''}" data-a="cpOutroDia">${!ats.some(x => x[1] === dt) ? fmtCurto(dt) : 'Outro dia'}</button></div>
+    <div class="cpq-cal ${verCal ? '' : 'esc'}" data-desliza="cpMes"><div class="mhead"><b>${nomeMes(E.cpMes)}</b><div class="arrows arrows-sw"><button type="button" data-a="cpMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="cpMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
     <div class="fc-g">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span class="h">${x}</span>`).join('')}`;
   for (let i = 0; i < new Date(a, m - 1, 1).getDay(); i++) cal += '<span></span>';
   for (let d = 1; d <= diasNoMes(a, m); d++) {
@@ -1797,12 +1797,12 @@ function pintarQuando() {
   const ocup = itensDoDia(dt).filter(i => i.a === 'editarComp' && i.id !== E.comp.ID && i.h).map(i => i.h);
   const per = E.cpPer || (!hr ? 'Manhã' : hr < '12' ? 'Manhã' : hr < '18' ? 'Tarde' : 'Noite');
   const faixas = { 'Manhã': [7, 12], 'Tarde': [12, 18], 'Noite': [18, 23] }, [h0, h1] = faixas[per], slots = [];
-  for (let h = h0; h < h1; h++) slots.push(pad(h) + ':00', pad(h) + ':30');
+  for (let h = h0; h < h1; h++) slots.push(pad(h) + ':00');
   const livre = hr && !slots.includes(hr);
   $('cpHorario').innerHTML = `<div class="cp-ops cpq-per">${Object.keys(faixas).map(p => `<button type="button" class="${p === per ? 'on' : ''}" data-a="cpPer" data-v="${p}">${p}</button>`).join('')}<button type="button" class="${!hr ? 'on' : ''}" data-a="cpHr" data-v="">Sem hora</button></div>
     <div class="cpq-slots">${slots.map(x => `<button type="button" class="${x === hr ? 'on' : ''} ${ocup.includes(x) ? 'ocup' : ''}" data-a="cpHr" data-v="${x}">${x}</button>`).join('')}</div>
     <label class="cpq-outra ${livre ? 'on' : ''}">Outro horário <input type="time" id="cpHoraLivre" value="${livre ? esc(hr) : ''}"></label>`;
-  const t = ($('cpTit') || {}).value || 'Compromisso';
+  const t = (!E.comp.ID && E.cpParse && E.cpParse.Titulo) || ($('cpTit') || {}).value || 'Compromisso';
   $('cpRes').innerHTML = `${esc(t)} · <b>${semCurta(dt).toLowerCase()}, ${fmtCurto(dt)}${hr ? ' às ' + hr : ''}</b>${ocup.includes(hr) ? ' <span class="cpq-av">já tem outro compromisso nesse horário</span>' : ''}`;
 }
 function pintarComp() {
@@ -1812,7 +1812,7 @@ function pintarComp() {
   $('cpRepetir').innerHTML = opsCompHtml('Repetir'); compExtras();
 }
 function lerComp() {
-  return Object.assign({}, E.comp, { Titulo: $('cpTit').value.trim(), Data: $('cpData').value, Hora: $('cpHora').value, Local: $('cpLocal').value.trim(), Obs: $('cpObs').value.trim() });
+  return Object.assign({}, E.comp, { Titulo: (!E.comp.ID && E.cpParse && E.cpParse.Titulo) || $('cpTit').value.trim(), Data: $('cpData').value, Hora: $('cpHora').value, Local: $('cpLocal').value.trim(), Obs: $('cpObs').value.trim() });
 }
 
 // "dentista sexta 14h", "reunião amanhã 9:30", "aula toda terça 19h", "aniversário 12/11"
@@ -6789,6 +6789,7 @@ const ACOES = {
   cpVou: ({ v }) => { const o = E.comp, c = o && (E.chats || []).find(x => x.id === o.Junto); if (!c || !o.JuntoK) return; pjGravar(c, { agenda: { [o.JuntoK]: { vai: { [meuUid()]: +v } } } }); const b = $('cpVai'); if (b) b.outerHTML = cpVaiHtml(o); toast(+v ? 'Confirmado ✓' : 'Avisado que não vai'); },
   cpFer: () => { E.sujo = true; E.comp.SemFeriado = !E.comp.SemFeriado; compExtras(); },
   cpTirarDia: () => { const o = E.comp, d = E.compDia; if (!o || !d) return; const exc = String(o.Exc || '').split(',').filter(Boolean); if (!exc.includes(d)) exc.push(d); fecharVeu(); salvarItem('Compromissos', Object.assign({}, T('Compromissos').find(c => c.ID === o.ID) || o, { Exc: exc.join(',') }), 'Tirado só deste dia ✓'); },
+  cpOutroDia: () => { E.cpCal = !E.cpCal; pintarQuando(); },
   cpDia: ({ d }) => { E.sujo = true; vibrar(8); $('cpData').value = d; E.cpMes = d.slice(0, 7); pintarQuando(); },
   cpMes: ({ n }) => { E.cpMes = somaMes(E.cpMes, +n); pintarQuando(); },
   cpPer: ({ v }) => { E.cpPer = v; pintarQuando(); },
@@ -6933,9 +6934,8 @@ document.addEventListener('input', e => { if ((e.target.id === 'ferIni' || e.tar
 document.addEventListener('change', e => { if (e.target.id === 'cpHoraLivre' && E.comp) { $('cpHora').value = e.target.value; E.cpPer = null; pintarQuando(); } });
 document.addEventListener('input', e => { if (e.target.id === 'cpTit' && E.comp && $('cpRes')) pintarQuando(); });
 document.addEventListener('input', e => {
-  if (e.target.id !== 'cpTxt' || !E.comp) return;
-  const o = interpretarCompromisso(e.target.value);
-  $('cpTit').value = o.Titulo || '';
+  if (e.target.id !== 'cpTit' || !E.comp || E.comp.ID) return;
+  const o = interpretarCompromisso(e.target.value); E.cpParse = o;
   if (o.Data) { $('cpData').value = o.Data; E.cpMes = o.Data.slice(0, 7); }
   $('cpHora').value = o.Hora || E.cpHoraBase || '';
   if (o.Tipo && !E.comp.tipoManual) E.comp.Tipo = o.Tipo;
