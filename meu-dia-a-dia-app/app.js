@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '358', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '359', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4022,10 +4022,10 @@ function telaMetas() {
   return `${cabeca('Metas', '', '')}
   <div class="faixa"><div><b>${ativas.length}</b><small>Em andamento</small></div><div><b>${quase}</b><small>Quase lá</small></div><div><b class="pos">${conc.length}</b><small>Concluídas</small></div></div>
   <div class="chips">${['Todas'].concat(Object.keys(AREAS_META)).concat(['Concluídas']).map(x => `<button class="chip ${f === x ? 'on' : ''}" data-a="fMetas" data-v="${x}">${x}</button>`).join('')}</div>
-  ${foco ? (() => { const [i, c] = ar(foco); return `<div class="tsec"><b>Em foco</b></div><div class="card mt4-foco" data-a="${foco.a}" data-id="${esc(foco.id)}" style="--c:${c}">${tile(i, c)}<div class="t"><small>${esc(foco.area)}</small><b>${esc(foco.nome)}</b><div class="mt4-v"><strong>${foco.p}%</strong><span>${foco.val}</span></div>${bar(foco.p, c)}</div></div>`; })() : ''}
+  ${foco ? (() => { const [i, c] = ar(foco); return `<div class="tsec"><b>Em foco</b></div><div class="card mt4-foco" data-a="${foco.a}" data-id="${esc(foco.id)}" style="--c:${c}">${foco.a === 'verDesejo' ? cofrinho(foco.p, c) : tile(i, c)}<div class="t"><small>${esc(foco.area)}</small><b>${esc(foco.nome)}</b><div class="mt4-v"><strong>${foco.p}%</strong><span>${foco.val}</span></div>${bar(foco.p, c)}</div></div>`; })() : ''}
   ${resto.length ? `<div class="tsec"><b>${f === 'Concluídas' ? 'Concluídas' : 'Outras metas'}</b></div>` : ''}
   <div class="mt4-g">${resto.map(x => { const [i, c] = ar(x); return `<div class="card mt4-c" data-a="${x.a}" data-id="${esc(x.id)}">
-    <div class="mt4-top">${tile(i, c)}${x.mais ? `<button class="maisq" data-a="metaMais" data-id="${esc(x.id)}" aria-label="Somar 1">+1</button>` : x.feita ? `<span class="pct">${ic('check')}</span>` : ''}</div>
+    <div class="mt4-top">${x.a === 'verDesejo' ? cofrinho(x.p, c) : tile(i, c)}${x.mais ? `<button class="maisq" data-a="metaMais" data-id="${esc(x.id)}" aria-label="Somar 1">+1</button>` : x.feita ? `<span class="pct">${ic('check')}</span>` : ''}</div>
     <b>${esc(x.nome)}</b><small>${x.val}</small>${bar(x.p, c)}<span class="mt4-p">${x.p}%</span></div>`; }).join('')}
     ${f === 'Concluídas' ? '' : `<button class="mt4-nova" data-a="novaMetaGeral">${ic('plus')}<b>Nova meta</b></button>`}</div>
   ${!vis.length ? '<div class="card vazio">Nenhuma meta aqui.</div>' : ''}`;
