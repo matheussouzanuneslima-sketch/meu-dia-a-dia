@@ -335,7 +335,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '364', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '365', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6438,22 +6438,6 @@ const ACOES = {
   ulGritar: () => { const L = E.ul; if (!L || L.fim) return; const ei = ulEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.ulPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('ulMao'), 'Última!', 'ult'); ulSalva(); ulAtualiza(); },
   ulReAbre: () => { const pk = $('ulRePk'); if (pk) { pk.hidden = !pk.hidden; jgSom('pop', .4); } }, ulReage: ({ v }) => ulReage(v),
   ulPegar: async ({ v }) => { const L = E.ul, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.ulPegaT); L.msg = `Pegou! ${L.js[k].n} compra 2`; ctSom('mais'); ctFx($('ulj' + k), '+2', 'mais'); ulAtualiza(); await ulDa(k, 2); ulSalva(); ulAtualiza(); },
-  jogoRota: () => jogoRota(), roModo: ({ v }) => { E.roEsc.modo = v; roEscolha(); }, roN: ({ v }) => { E.roEsc.n = +v; roEscolha(); }, roComecar: () => roComecar(), roNova: () => roEscolha(),
-  roNovaQ: () => { if (E.ro && !E.ro.fim && !confirm('Começar outra partida?')) return; roEscolha(); },
-  roVer: () => { E.roVisto = E.ro.vez; roAtualiza(); },
-  roCarta: ({ i }) => { const L = E.ro; if (!roPodeJ(L)) return; i = +i; const j = L.js[L.vez], c = j.mao[i], el = document.querySelector(`#roMao [data-i="${i}"]`); if (!c) return;
-    if (!roOk(L, c, i)) { ctTreme(el); if (c.v === 'ponte' && ctPode(c, roTopo(L), L.cor)) { L.msg = 'A ponte precisa de um peão na trilha'; roAtualiza(); } return; }
-    if (ctEsp(c)) { E.roEscCor = i; E.roSel = null; vibrar(6); return roAtualiza(); }
-    if (typeof c.v === 'number' || c.v === 'ponte') { const mv = roMovs(L, j, c); if (mv.length === 1 || (mv.length && mv.every(m => m.de === mv[0].de))) return roJogar(i, mv[0]); E.roSel = E.roSel === i ? null : i; vibrar(6); return roAtualiza(); }
-    roJogar(i); },
-  roPeao: ({ c, k }) => { const L = E.ro; if (!roPodeJ(L) || E.roSel == null) return; const j = L.js[L.vez]; if (j.c !== c) return; const m = roMovs(L, j, j.mao[E.roSel]).find(x => x.k === +k) || roMovs(L, j, j.mao[E.roSel]).find(x => x.de === j.ps[+k]); if (m) roJogar(E.roSel, Object.assign({}, m, j.ps[+k] === m.de ? { k: +k } : {})); },
-  roSolta: () => { E.roSel = null; roAtualiza(); },
-  roCor: ({ v }) => { const i = E.roEscCor; if (i == null || !roPodeJ(E.ro)) return; roJogar(i, null, v); },
-  roComprar: async () => { const L = E.ro; if (!roPodeJ(L) || L.comprou) return; E.roOcup = 1; L.msg = ''; E.roSel = null; const [c] = await roDa(L.vez, 1); E.roOcup = 0; L.comprou = 1; vibrar(8);
-    if (!c || !roServe(L, L.js[L.vez], c, L.js[L.vez].mao.length - 1)) { roAtualiza(); E.roOcup = 1; await ctPausa(700); E.roOcup = 0; L.msg = `${L.js[L.vez].n} comprou e passou`; L.vez = roNx(L); return roPassouVez(); } roSalva(); roAtualiza(); },
-  roPassar: () => { const L = E.ro; if (!roPodeJ(L) || !L.comprou) return; L.msg = `${L.js[L.vez].n} passou`; L.vez = roNx(L); roPassouVez(); },
-  roGritar: () => { const L = E.ro; if (!L || L.fim) return; const ei = roEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.roPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('roMao'), 'Última!', 'ult'); roSalva(); roAtualiza(); },
-  roPegar: ({ v }) => { const L = E.ro, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.roPegaT); L.js[k].perde = 1; L.msg = `Pegou! ${L.js[k].n} perde a próxima vez`; ctSom('mais'); ctFx($('roj' + k), CT_SVG.pula, 'pula'); roSalva(); roAtualiza(); },
   agVista: ({ v }) => { E.agVista = v; render(); }, agSemana: ({ n }) => { n = +n; if (!n) { E.diaAgenda = hojeIso(); E.mesPres = hojeIso().slice(0, 7); } else { E.diaAgenda = somaDias(diaSel(), n * 7); E.mesPres = E.diaAgenda.slice(0, 7); } render(); },
   jdClima: () => { if (cfg('ClimaReal', 'não') === 'sim') { salvarConfig({ ClimaReal: 'não' }, 'Clima de verdade desligado'); ls.set('mdd_clima', null); return render(); }
     if (!navigator.geolocation) return toast('Este aparelho não informa a localização', true);
@@ -14208,145 +14192,6 @@ function ulPlacar(L) { if ($('ulFimC')) return; const eu = (L.modo === 'ia' || L
   d.innerHTML = `<b>${L.ven < 0 ? 'Partida encerrada' : L.modo !== 'cel' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>${L.fim && L.fim.desistiu != null ? `${esc(L.js[L.fim.desistiu].n)} saiu da partida` : 'Acabou as cartas primeiro'}</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.mao.length} ${j.mao.length === 1 ? 'carta' : 'cartas'}</span></li>`).join('')}</ol>`;
   $('ulMesa').appendChild(d); if (ja) return; if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } else ctSom('mais'); }
 
-// ========== Rota das Cores ==========
-const RO_LS = 'mdd_rota', RO_LADO = ['y', 'r', 'g', 'b'], RO_M = 27; // peão entra no centro depois de três lados
-const RO_T = (() => { const t = []; for (let i = 0; i < 9; i++) t.push([i, 0]); for (let i = 0; i < 9; i++) t.push([9, i]); for (let i = 9; i > 0; i--) t.push([i, 9]); for (let i = 9; i > 0; i--) t.push([0, i]); return t; })();
-const roXYc = i => [4 + RO_T[i][0] * 9.2 + 4.6, 4 + RO_T[i][1] * 9.2 + 4.6];
-const roCorCasa = i => { const k = i % 9, s = Math.floor(i / 9); return k ? CT_ORD[(k + s * 2) % 4] : RO_LADO[s]; };
-const roDono = i => RO_LADO[Math.floor(i / 9)];
-const RO_BASE = { y: [24, 24], r: [76, 24], g: [76, 76], b: [24, 76] };
-const RO_OFF = [[-4.6, -4.6], [4.6, -4.6], [-4.6, 4.6], [4.6, 4.6]];
-const roEnt = c => RO_LADO.indexOf(c) * 9;
-const roAbs = (c, rel) => (roEnt(c) + rel) % 36;
-function roBaralho() { const m = []; CT_ORD.forEach(c => { for (let n = 1; n <= 9; n++) m.push({ c, v: n }, { c, v: n }); ['pula', 'inv', '+2', 'ponte'].forEach(v => m.push({ c, v }, { c, v })); });
-  for (let i = 0; i < 4; i++) m.push({ c: '', v: 'cor' }); return trEmb(m.map((x, i) => Object.assign(x, { id: i }))); }
-const roTopo = L => L.pilha[L.pilha.length - 1];
-const roEu = L => L.modo === 'ia' ? 0 : L.vez;
-const roPodeJ = L => !!L && !L.fim && !E.roOcup && L.js[L.vez].t !== 'ia' && (L.modo !== 'cel' || E.roVisto === L.vez);
-const roNx = (L, k = 1) => (((L.vez + L.dir * k) % L.js.length) + L.js.length * 4) % L.js.length;
-/** Para onde vai cada peão com essa carta: [{k, para}] (para = RO_M é o centro). */
-function roMovs(L, j, c) { const out = [], vistos = new Set(); j.ps.forEach((p, k) => { if (p >= RO_M) return; let para = null;
-    if (typeof c.v === 'number') para = p < 0 ? c.v - 1 : Math.min(RO_M, p + c.v);
-    else if (c.v === 'ponte') { if (p < 0) return; para = RO_M; for (let t = p + 1; t < RO_M; t++) if (roCorCasa(roAbs(j.c, t)) === c.c) { para = t; break; } }
-    if (para == null) return; const id = p + '>' + para; if (vistos.has(id)) return; vistos.add(id); out.push({ k, de: p, para }); }); return out; }
-const roServe = (L, j, c, i) => ctPode(c, roTopo(L), L.cor) && (!L.comprou || i === j.mao.length - 1) && (!(typeof c.v === 'number' || c.v === 'ponte') || roMovs(L, j, c).length > 0);
-const roOk = (L, c, i) => roPodeJ(L) && roServe(L, L.js[L.vez], c, i);
-function roSalva() { ls.set(RO_LS, E.ro); }
-function jogoRota() { const s = ls.get(RO_LS); if (s && !s.fim) { E.ro = s; return roDesenhar(); } roEscolha(); }
-function roEscolha() { const s = ls.get(RO_LS) || {}; E.roEsc = E.roEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4 }; const o = E.roEsc;
-  const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
-  abrirVeu(`${jgTopo('Rota das Cores')}<div class="xz-novo ro-novo"><div class="ro-capa">${roSvg(true)}<span>${ctCarta({ c: 'b', v: 5 }, '', '--r:-12deg')}${ctCarta({ c: 'r', v: 'ponte' }, '', '--r:10deg')}</span></div><h3>Nova partida</h3>
-    <small>Jogar</small><div class="xz-op">${op('roModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('roModo', 'cel', o.modo === 'cel', 'No mesmo celular')}</div>
-    <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('roN', n, o.n === n, n)).join('')}</div>
-    <button class="jg-nova xz-jogar" data-a="roComecar">Começar partida</button></div>`, 'medio jgx');
-}
-function roComecar() { const { modo, n } = E.roEsc, m = roBaralho(), cores = { 2: ['b', 'r'], 3: ['b', 'y', 'r'], 4: ['b', 'y', 'r', 'g'] }[n];
-  const js = cores.map((c, i) => ({ c, n: modo === 'ia' ? (i ? CT_C[c].n : 'Você') : CT_C[c].n, t: modo === 'ia' ? (i ? 'ia' : 'eu') : 'p', mao: m.splice(0, 7), ps: [-1, -1, -1, -1], perde: 0 }));
-  const k = m.findIndex(c => typeof c.v === 'number'), t = m.splice(k, 1)[0]; t.r = -6;
-  E.ro = { modo, js, monte: m, pilha: [t], cor: t.c, dir: 1, vez: 0, comprou: 0, fim: 0, ven: -1, msg: '', disse: -1, grito: -1, pega: -1 };
-  E.roVisto = modo === 'cel' ? -1 : 0; E.roNovo = 1; roSalva(); roDesenhar(); }
-function roSvg(mini) { let s = `<svg class="ro-svg" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="roF${mini ? 'm' : ''}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fbf3e2"/><stop offset="1" stop-color="#ead8b5"/></radialGradient></defs><rect width="100" height="100" rx="5" fill="url(#roF${mini ? 'm' : ''})"/>`;
-  RO_LADO.forEach((c, s2) => { const a = RO_T[s2 * 9], b = RO_T[s2 * 9 + 8], x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(a[0] - b[0]) + 1, h = Math.abs(a[1] - b[1]) + 1;
-    s += `<rect x="${(4 + x * 9.2 - 1.2).toFixed(1)}" y="${(4 + y * 9.2 - 1.2).toFixed(1)}" width="${(w * 9.2 + 2.4).toFixed(1)}" height="${(h * 9.2 + 2.4).toFixed(1)}" rx="3.4" fill="${CT_C[c].c}" opacity=".2"/>`; });
-  Object.entries(RO_BASE).forEach(([c, [x, y]]) => { s += `<rect x="${x - 11}" y="${y - 11}" width="22" height="22" rx="5" fill="${CT_C[c].c}" opacity=".16"/><rect x="${x - 11}" y="${y - 11}" width="22" height="22" rx="5" fill="none" stroke="${CT_C[c].c}" stroke-width=".7" stroke-dasharray="1.6 1.4" opacity=".8"/>` + RO_OFF.map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="2.6" fill="${CT_C[c].e}" opacity=".22"/>`).join(''); });
-  RO_T.forEach((_, i) => { const [x, y] = roXYc(i), c = CT_C[roCorCasa(i)], ent = i % 9 === 0;
-    s += `<g class="ro-c" id="roc${i}"><rect x="${(x - 4.1).toFixed(1)}" y="${(y - 3.6).toFixed(1)}" width="8.2" height="8.2" rx="2" fill="${c.e}" opacity=".5"/><rect x="${(x - 4.1).toFixed(1)}" y="${(y - 4.1).toFixed(1)}" width="8.2" height="8.2" rx="2" fill="${ent ? c.c : '#fffaf0'}" stroke="${c.c}" stroke-width="${ent ? 0 : 1.1}"/>`;
-    s += ent ? `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0-2.8L.8-.9 2.7-.8 1.2.4 1.7 2.3 0 1.2-1.7 2.3-1.2.4-2.7-.8-.8-.9Z" fill="#fff"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5" fill="${c.c}" opacity=".75"/>`; s += '</g>'; });
-  s += `<g transform="translate(50 50)"><rect x="-12" y="-12" width="24" height="24" rx="4" transform="rotate(45)" fill="#7a4f28" opacity=".25"/><polygon points="0,-15 15,0 0,0" fill="${CT_C.r.c}"/><polygon points="15,0 0,15 0,0" fill="${CT_C.g.c}"/><polygon points="0,15 -15,0 0,0" fill="${CT_C.b.c}"/><polygon points="-15,0 0,-15 0,0" fill="${CT_C.y.c}"/><circle r="4.2" fill="#fffaf0"/><path d="M0-2.4L.7-.8 2.3-.7 1-.3 1.5 2 0 1-1.5 2-1 .3-2.3-.7-.7-.8Z" fill="#d4a63c"/></g>`;
-  if (!mini) [[0, 'M-1.6-1.6 1.6 0-1.6 1.6'], [9, 'M-1.6-1.6 0 1.6 1.6-1.6'], [18, 'M1.6-1.6-1.6 0 1.6 1.6'], [27, 'M-1.6 1.6 0-1.6 1.6 1.6']].forEach(([i, d]) => { const [x, y] = roXYc(i), [dx, dy] = [[8.5, 0], [0, 8.5], [-8.5, 0], [0, -8.5]][i / 9]; s += `<path transform="translate(${(x + dx * .55).toFixed(1)} ${(y + dy * .55).toFixed(1)})" d="${d}" fill="none" stroke="#7a4f28" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`; });
-  return s + '</svg>'; }
-function roXY(j, k, p, ps) { if (p < 0) { const [x, y] = RO_BASE[j.c]; return [x + RO_OFF[k][0], y + RO_OFF[k][1]]; } if (p >= RO_M) return [50 + RO_OFF[k][0] * .8, 50 + RO_OFF[k][1] * .8]; return roXYc(roAbs(j.c, p)); }
-function roDesenhar() { const L = E.ro; E.roOcup = 0; E.roEscCor = null; E.roSel = null; E.roTopoId = null; if (L.modo === 'ia') E.roVisto = 0;
-  abrirVeu(`${jgTopo('Rota das Cores', `<button class="jgx-b" data-a="roNovaQ" aria-label="Nova partida">${ic('refresh')}</button>`)}<div class="rox"><div class="ro-js" id="roJs"></div>
-    <div class="ro-tab"><div class="ro-in" id="roTab">${roSvg()}<div class="ro-alvos" id="roAlvos"></div><div class="ro-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ro-p" data-a="roPeao" data-c="${j.c}" data-k="${k}" id="rop${j.c}${k}" style="--c:${CT_C[j.c].c};--e:${CT_C[j.c].e};--l:${CT_C[j.c].l}" aria-label="Peão ${CT_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div><div class="ro-bat" id="roBat"></div></div></div>
-    <div class="ro-bar"><button class="ul-monte ro-monte" id="roMonte" data-a="roComprar" aria-label="Comprar carta"></button><div class="ul-pilha ro-pilha" id="roPilha"></div><p class="jg-msg ro-msg" id="roMsg"></p></div>
-    <div class="ul-mao" id="roMao"></div><div class="tr-op ul-op" id="roOp"></div></div>`, 'medio jgx');
-  roPoePeoes(); roSegue(); setTimeout(() => { E.roNovo = 0; }, 1200); }
-function roPoePeoes() { const L = E.ro; if (!L) return; const cont = {}; L.js.forEach(j => j.ps.forEach((p, k) => { const el = $('rop' + j.c + k); if (!el) return; let [x, y] = roXY(j, k, p);
-  if (p >= 0 && p < RO_M) { const a = roAbs(j.c, p), n = cont[a] = (cont[a] || 0) + 1; if (n > 1) { x += (n % 2 ? -1 : 1) * 2.2 * Math.ceil((n - 1) / 2); y -= 1.2 * (n - 1); } }
-  el.style.left = x + '%'; el.style.top = y + '%'; el.style.zIndex = Math.round(y * 10); el.classList.toggle('fim', p >= RO_M); })); }
-function roAtualiza() { const L = E.ro; if (!L || !$('roTab')) return; const ei = roEu(L), eu = L.js[ei], pode = roPodeJ(L), oculta = L.modo === 'cel' && E.roVisto !== L.vez && !L.fim, topo = roTopo(L);
-  $('roJs').innerHTML = L.js.map((j, n) => `<div class="ul-j ro-j ${n === L.vez && !L.fim ? 'vez' : ''} ${L.fim && n === L.ven ? 'ven' : ''}" id="roj${n}" style="--c:${CT_C[j.c].c};--e:${CT_C[j.c].e};--l:${CT_C[j.c].l}"><i class="ld-pp"><i></i><i></i></i><div><b>${esc(j.n)}</b><span class="ul-q"><small class="ro-nc">${j.mao.length}</small><span class="ro-st">${[0, 1, 2, 3].map(k => `<em class="${j.ps[k] >= RO_M ? 'on' : ''}"></em>`).join('')}</span></span></div>${L.pega === n && !(L.modo === 'ia' && n === 0) ? `<button class="ul-pega" data-a="roPegar" data-v="${n}">Pegar!</button>` : ''}${L.grito === n ? '<span class="ul-balao">Última!</span>' : ''}</div>`).join('');
-  const sel = E.roSel != null && pode ? eu.mao[E.roSel] : null, mv = sel ? roMovs(L, eu, sel) : [];
-  document.querySelectorAll('.ro-p').forEach(b => b.classList.remove('pode'));
-  mv.forEach(m => { const b = $('rop' + eu.c + m.k); if (b) b.classList.add('pode'); });
-  $('roAlvos').innerHTML = mv.map(m => { const [x, y] = m.para >= RO_M ? [50, 50] : roXYc(roAbs(eu.c, m.para)); return `<i style="left:${x}%;top:${y}%;--c:${CT_C[eu.c].c}"></i>`; }).join('');
-  const novo = topo && topo.id !== E.roTopoId; E.roTopoId = topo && topo.id; const pil = L.pilha.slice(-3);
-  const mon = $('roMonte'); mon.innerHTML = `${ctCosta('', 'position:absolute;left:3px;top:-3px')}${ctCosta()}<em>${L.monte.length}</em>`; mon.disabled = !(pode && !L.comprou); mon.classList.toggle('chama', pode && !L.comprou && !eu.mao.some((c, i) => roOk(L, c, i)));
-  $('roPilha').innerHTML = pil.map((c, k) => ctCarta(c, k === pil.length - 1 ? 'topo' + (novo ? ' novo' : '') : '', `--r:${c.r || 0}deg`)).join('') + (CT_C[L.cor] ? `<i class="ul-anel" style="--c:${CT_C[L.cor].c}"></i>` : '') + (E.roEscCor != null ? ctCoresHtml('ro') : '');
-  const temJ = pode && eu.mao.some((c, i) => roOk(L, c, i)), vezN = L.js[L.vez].n;
-  $('roMsg').innerHTML = L.fim ? '' : L.js[L.vez].t === 'ia' ? `<span class="tr-pensa">${L.msg ? esc(L.msg) + ' · ' : ''}${esc(vezN)} está jogando<i></i><i></i><i></i></span>` : E.roEscCor != null ? 'Escolha a cor' : sel ? (sel.v === 'ponte' ? 'Escolha o peão que atravessa a ponte' : `Escolha o peão que anda ${sel.v}`) : oculta ? esc(L.msg || '') : temJ ? (L.msg ? esc(L.msg) + ' · ' : '') + (L.comprou ? 'Jogue a carta nova ou passe' : L.modo === 'cel' ? `Vez de ${esc(vezN)}` : 'Sua vez: escolha uma carta') : pode ? (L.comprou ? 'Não serviu: passe a vez' : 'Nenhuma carta serve: compre do monte') : esc(L.msg || '');
-  $('roMao').innerHTML = oculta ? `<button class="tr-ver" data-a="roVer">Vez de ${esc(vezN)} · mostrar cartas</button>` : ctMaoHtml(eu.mao, (c, i) => roOk(L, c, i), 'ro', E.roSel, E.roNovo, pode);
-  let op = ''; if (L.fim) op = `<button class="jg-nova" data-a="roNova">Nova partida</button>`;
-  else { if (sel) op += `<button class="tr-b" data-a="roSolta">${ic('x')} Trocar carta</button>`; if (pode && L.comprou && !sel) op += `<button class="tr-b" data-a="roPassar">Passar a vez</button>`;
-    if ((pode && eu.mao.length === 2 && temJ && L.disse !== L.vez) || (L.pega === ei && !oculta)) op += `<button class="ul-grita" data-a="roGritar">Última!</button>`;
-    if (L.disse === L.vez && pode) op += `<span class="ul-disse">Você disse Última!</span>`; }
-  $('roOp').innerHTML = op; if (L.fim) roPlacar(L); }
-function roSegue() { clearTimeout(roSegue.t); const L = E.ro; if (!L || !$('roTab')) return; roSalva(); roAtualiza(); if (L.fim || E.roOcup) return;
-  const j = L.js[L.vez];
-  if (j.perde) { j.perde = 0; L.msg = `${j.n} esqueceu o Última! e perdeu a vez`; E.roOcup = 1; roSalva(); roAtualiza(); ctSom('pula'); ctFx($('roj' + L.vez), CT_SVG.pula, 'pula').then(() => { E.roOcup = 0; L.vez = roNx(L); roPassouVez(); }); return; }
-  if (!j.mao.length) { E.roOcup = 1; L.msg = `${j.n} ficou sem cartas: +5`; roAtualiza(); roDa(L.vez, 5).then(() => { E.roOcup = 0; roSegue(); }); return; }
-  if (j.t === 'ia') roSegue.t = setTimeout(() => { if (E.ro !== L || !$('roTab') || E.roOcup) return; roIA(L); }, 900 + Math.random() * 400); }
-function roPassouVez() { const L = E.ro; L.comprou = 0; E.roSel = null; if (L.modo === 'cel') E.roVisto = -1; roSegue(); }
-async function roDa(k, q) { const L = E.ro, got = []; for (let x = 0; x < q; x++) { ctMonte(L); const c = L.monte.pop(); if (!c) break; got.push(c);
-    const alvo = k === roEu(L) && !(L.modo === 'cel' && E.roVisto !== k) ? $('roMao') : $('roj' + k); ctSom('compra');
-    await ctVoa($('roMonte'), alvo, ctCosta(), { ms: 300, s0: .7, s1: .7, rot: 8 }); L.js[k].mao.push(c); roAtualiza(); } return got; }
-function roPegaTimer(L, k) { clearTimeout(E.roPegaT); E.roPegaT = setTimeout(() => { if (E.ro !== L || L.pega !== k || L.fim) return; L.pega = -1;
-  if (L.modo === 'ia' && k === 0) { L.js[0].perde = 1; L.msg = `${L.js[1].n} pegou você: perde a próxima vez`; ctSom('mais'); } roSalva(); roAtualiza(); }, L.modo === 'ia' && k === 0 ? 1900 : 3400); }
-async function roAnda(j, k, para) { const el = $('rop' + j.c + k); let p = j.ps[k]; if (!el) { j.ps[k] = para; return; } el.classList.add('anda');
-  if (p < 0) { p = 0; j.ps[k] = 0; roPoePeoes(); ctSom('passo'); await ctPausa(240); }
-  while (p < para) { p++; j.ps[k] = Math.min(p, RO_M); if (p >= RO_M) { roPoePeoes(); ctSom('vence'); await ctPausa(380); break; } roPoePeoes(); el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); ctSom('passo'); await ctPausa(185); }
-  el.classList.remove('anda', 'pula'); }
-async function roVoaPonte(j, k, para) { const el = $('rop' + j.c + k); j.ps[k] = para; if (el) { el.classList.add('voa'); roPoePeoes(); ctSom('ult'); await ctPausa(720); el.classList.remove('voa'); } else roPoePeoes(); }
-const roDadoHtml = (v, cor) => `<span class="ro-d" style="--c:${cor}">${(LD_PIPS[v] || []).map(i => `<i style="grid-area:${Math.ceil(i / 3)}/${(i - 1) % 3 + 1}"></i>`).join('')}</span>`;
-async function roBatalha(L, ja, ka, jd, kd) { const b = $('roBat'); if (!b) return Math.random() < .55; const A = CT_C[ja.c], D = CT_C[jd.c];
-  const va = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6)), vd = [0, 0].map(() => 1 + Math.floor(Math.random() * 6)), ganha = Math.max(...va) > Math.max(...vd);
-  b.innerHTML = `<div class="ro-bx"><b>Batalha!</b><small>${esc(ja.n)} ataca com 3 · ${esc(jd.n)} defende com 2</small><div class="ro-dl" id="roDA">${va.map(() => roDadoHtml(1, A.c)).join('')}</div><div class="ro-vs">×</div><div class="ro-dl" id="roDD">${vd.map(() => roDadoHtml(1, D.c)).join('')}</div><p id="roBR"></p></div>`;
-  b.classList.add('on'); ctSom('bate'); vibrar([20, 40, 20]); await ctPausa(450);
-  for (let t = 0; t < 9; t++) { $('roDA').innerHTML = va.map(() => roDadoHtml(1 + Math.floor(Math.random() * 6), A.c)).join(''); $('roDD').innerHTML = vd.map(() => roDadoHtml(1 + Math.floor(Math.random() * 6), D.c)).join(''); document.querySelectorAll('#roBat .ro-d').forEach(d => d.classList.add('gira')); ctSom('tic'); await ctPausa(85); }
-  const ma = Math.max(...va), md = Math.max(...vd);
-  $('roDA').innerHTML = va.map(v => roDadoHtml(v, A.c).replace('class="ro-d"', `class="ro-d ${v === ma ? (ganha ? 'top' : '') : 'fraco'}"`)).join('');
-  $('roDD').innerHTML = vd.map(v => roDadoHtml(v, D.c).replace('class="ro-d"', `class="ro-d ${v === md ? (ganha ? '' : 'top') : 'fraco'}"`)).join('');
-  await ctPausa(500); $('roBR').innerHTML = ganha ? `<b style="color:${A.c}">${esc(ja.n)} venceu!</b> ${esc(jd.n)} volta para a base` : `<b style="color:${D.c}">${esc(jd.n)} defendeu!</b> ${esc(ja.n)} volta 3 casas`; ctSom(ganha ? 'ult' : 'mais');
-  await ctPausa(1500); b.classList.remove('on'); await ctPausa(250); return ganha; }
-async function roMexe(L, j, c, m) { const n0 = L.vez; if (c.v === 'ponte') await roVoaPonte(j, m.k, m.para); else await roAnda(j, m.k, m.para);
-  if (m.para >= RO_M) { L.msg = `${j.n} chegou ao centro!`; try { confete($('roTab'), 30); } catch (e) {} if (j.ps.every(p => p >= RO_M)) { roFim(L, n0); return 'fim'; } return; }
-  const a = roAbs(j.c, m.para); let alvo = null; L.js.forEach(o => { if (o === j || alvo) return; o.ps.forEach((p, k) => { if (!alvo && p >= 0 && p < RO_M && roAbs(o.c, p) === a) alvo = [o, k]; }); });
-  if (alvo) { const ganhou = await roBatalha(L, j, m.k, alvo[0], alvo[1]); if (ganhou) { alvo[0].ps[alvo[1]] = -1; L.msg = `${j.n} mandou ${alvo[0].n} para a base`; } else { j.ps[m.k] = Math.max(0, m.para - 3); L.msg = `${alvo[0].n} defendeu: ${j.n} volta 3 casas`; } const el = $(ganhou ? 'rop' + alvo[0].c + alvo[1] : 'rop' + j.c + m.k); if (el) el.classList.add('volta'); roPoePeoes(); await ctPausa(650); if (el) el.classList.remove('volta'); if (!ganhou) return; }
-  if (c.v === 'ponte') return; const dono = roDono(a), cor = roCorCasa(a), [x, y] = roXYc(a), tab = $('roTab'), r = tab ? tab.getBoundingClientRect() : null;
-  const bonus = typeof c.v === 'number' && cor === c.c ? 'Casa ' + CT_C[cor].n.toLowerCase() + '! +1 carta' : dono !== j.c && L.js.some(o => o.c === dono) ? `Reino do ${CT_C[dono].n}! +1 carta` : '';
-  if (bonus) { if (r) { const d = document.createElement('div'); d.className = 'tr-pop'; d.style.color = CT_C[cor === c.c ? cor : dono].l; d.textContent = bonus; d.style.left = Math.max(r.left + 70, Math.min(r.right - 70, r.left + r.width * x / 100)) + 'px'; d.style.top = (r.top + r.height * y / 100) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400); }
-    await roDa(n0, 1); } }
-async function roJogar(i, m, cor) { const L = E.ro, j = L.js[L.vez], c = j.mao[i]; if (!c || L.fim) return; E.roOcup = 1; E.roNovo = 0; E.roEscCor = null; E.roSel = null; roAtualiza();
-  const deIA = L.modo === 'ia' && L.vez !== 0, de = deIA ? $('roj' + L.vez) : document.querySelector(`#roMao [data-i="${i}"]`); c.r = Math.round(Math.random() * 28 - 14);
-  if (!deIA && de) de.style.visibility = 'hidden'; await ctVoa(de, $('roPilha'), ctCarta(c), { ms: 420, s0: deIA ? .55 : 1, s1: .8, r0: deIA ? -30 : 0, rot: c.r });
-  j.mao.splice(i, 1); L.pilha.push(c); L.cor = ctEsp(c) ? (cor || 'r') : c.c; L.comprou = 0; ctSom('carta'); vibrar(8); L.msg = '';
-  if (j.mao.length === 1) { if (L.disse === L.vez || (j.t === 'ia' && Math.random() < .85)) { L.grito = L.vez; ctSom('ult'); const g = L.vez; setTimeout(() => { if (L.grito === g) { L.grito = -1; roAtualiza(); } }, 2600); } else { L.pega = L.vez; roPegaTimer(L, L.vez); } }
-  L.disse = -1; roAtualiza();
-  const n = L.js.length, nm = k => L.js[k].n;
-  if (typeof c.v === 'number' || c.v === 'ponte') { const r = await roMexe(L, j, c, m); if (r === 'fim') { E.roOcup = 0; return roSegue(); } L.vez = roNx(L); }
-  else if (c.v === 'pula') { const v = roNx(L); L.msg = `${nm(v)} perdeu a vez`; roAtualiza(); ctSom('pula'); await ctFx($('roj' + v), CT_SVG.pula, 'pula'); L.vez = roNx(L, 2); }
-  else if (c.v === 'inv') { L.dir *= -1; L.msg = n === 2 ? `${nm(roNx(L))} perdeu a vez` : 'A ordem inverteu'; roAtualiza(); ctSom('pula'); await ctFx($('roTab'), CT_SVG.inv, 'inv'); L.vez = n === 2 ? L.vez : roNx(L); }
-  else if (c.v === '+2') { const v = roNx(L); L.msg = `${nm(v)} compra 2 e perde a vez`; roAtualiza(); ctSom('mais'); ctTreme($('roTab')); await ctFx($('roj' + v), '+2', 'mais'); await roDa(v, 2); L.vez = roNx(L, 2); }
-  else { L.vez = roNx(L); }
-  if (ctEsp(c)) L.msg = `Cor: ${CT_C[L.cor].n.toLowerCase()}`;
-  E.roOcup = 0; roPassouVez(); }
-async function roIA(L) { const j = L.js[L.vez]; let ops = [];
-  const monta = () => { ops = []; j.mao.forEach((c, i) => { if (!roServe(L, j, c, i)) return; if (typeof c.v === 'number' || c.v === 'ponte') roMovs(L, j, c).forEach(m => ops.push({ i, c, m })); else ops.push({ i, c }); }); };
-  monta();
-  if (!ops.length) { E.roOcup = 1; const [c] = await roDa(L.vez, 1); E.roOcup = 0; L.comprou = 1; monta(); if (!c || !ops.length) { L.comprou = 0; L.msg = `${j.n} comprou e passou`; L.vez = roNx(L); return roPassouVez(); } await ctPausa(400); }
-  const prox = L.js[roNx(L)], perto = prox.ps.filter(p => p >= RO_M).length + prox.ps.filter(p => p > RO_M - 9).length * .5;
-  ops.forEach(o => { const c = o.c, m = o.m; let s = Math.random() * .6;
-    if (m) { const a = m.para < RO_M ? roAbs(j.c, m.para) : -1, inimigo = a >= 0 && L.js.some(x => x !== j && x.ps.some(p => p >= 0 && p < RO_M && roAbs(x.c, p) === a));
-      s += m.para >= RO_M ? 30 + m.de / 3 : (m.para - Math.max(0, m.de)) * .55 + (m.de < 0 ? 3 + j.ps.filter(p => p < 0).length : 0) + (inimigo ? 7 : 0) + (a >= 0 && typeof c.v === 'number' && roCorCasa(a) === c.c ? 2.5 : 0) + (a >= 0 && roDono(a) !== j.c ? 1 : 0) + (m.de > RO_M - 9 ? 1.5 : 0); }
-    else if (c.v === 'pula' || c.v === '+2') s += 2 + perto * 3; else if (c.v === 'inv') s += 1.2; else s -= 3; o.s = s; });
-  ops.sort((a, b) => b.s - a.s); const o = ops[0], conta = {}; j.mao.forEach(c => { if (c.c) conta[c.c] = (conta[c.c] || 0) + 1; });
-  await roJogar(o.i, o.m, ctEsp(o.c) ? ((Object.entries(conta).sort((a, b) => b[1] - a[1])[0] || [])[0] || 'b') : null); }
-function roFim(L, k) { L.fim = 1; L.ven = k; E.roSel = null; if (L.modo === 'ia') { const r = Object.assign({ v: 0, d: 0 }, jgRec().rota); if (k === 0) r.v++; else r.d++; jgSalvar('rota', r); } }
-function roPlacar(L) { if ($('roFimC')) return; const eu = L.modo === 'ia' && L.ven === 0, d = document.createElement('div'); d.id = 'roFimC'; d.className = 'tr-fimc';
-  const o = L.js.map((j, n) => [j, n, j.ps.reduce((a, p) => a + Math.max(0, Math.min(RO_M, p + 1)), 0)]).sort((a, b) => b[2] - a[2]);
-  d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>4 peões no centro</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.ps.filter(p => p >= RO_M).length} de 4</span></li>`).join('')}</ol>`;
-  $('roTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } }
 // ---------- Desenhos do manual: tabuleirinhos, peças, setas e marcas ----------
 /** Tabuleiro n×m. o.pc: [[i, tipo, cor]] (tipo: texto/símbolo ou 'o' = disco), o.pt: casas com ponto, o.hl: casas destacadas, o.x: casas com x, o.set: [[de, para]] setas, o.xadrez: casas alternadas. */
 function mnTab(n, o = {}) { const m = o.m || n, s = 20, W = n * s, H = m * s, xy = i => [(i % n) * s + s / 2, Math.floor(i / n) * s + s / 2]; let g = '';
