@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '335', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '336', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2933,7 +2933,7 @@ function secLancamentos(ls) {
   const dias = [];
   mostrar.forEach(l => { const k = String(l.Data).slice(0, 10), d = dias[dias.length - 1]; if (d && d.k === k) d.ls.push(l); else dias.push({ k, ls: [l] }); });
   const origem = l => String(l.Origem).startsWith('fixo:') ? 'Fixo' : String(l.Origem).startsWith('parc:') ? 'Parcela' : String(l.Origem).startsWith('imp:') ? 'Do extrato' : '';
-  return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span class="ext-acs"><button class="lk" data-a="importar">Importar</button><button class="lk" data-a="todosLanc">${E.verTodosLanc ? 'ver menos' : 'ver tudo'}</button></span></div>
+  return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span class="ext-acs"><button class="ext-b" data-a="importar" aria-label="Importar extrato do banco" title="Importar">${ic('dl')}</button><button class="ext-b ${E.verTodosLanc ? 'on' : ''}" data-a="todosLanc" aria-label="${E.verTodosLanc ? 'Ver menos' : 'Ver tudo'}" title="${E.verTodosLanc ? 'Ver menos' : 'Ver tudo'}">${ic('list')}</button></span></div>
     <div class="chips mini">${[['', 'Tudo'], ['ent', 'Entradas'], ['sai', 'Saídas']].map(([v, l]) => `<button class="chip ${(E.tipoExt || '') === v ? 'on' : ''}" data-a="tipoExt" data-v="${v}">${l}</button>`).join('')}<button class="chip ${E.filtrosExt || filtrando ? 'on' : ''}" data-a="filtrosExt">${ic('search')} Filtrar</button></div>
     <div class="rapido" style="margin:0 0 10px"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div>
     ${E.filtrosExt || filtrando ? `<div class="filtros"><input id="fLancQ" class="todo" placeholder="Procurar: mercado, 50, >100, 20-80" value="${esc(f.q || '')}" autocomplete="off">
