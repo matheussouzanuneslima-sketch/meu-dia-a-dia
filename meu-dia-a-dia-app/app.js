@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '339', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '340', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -15620,7 +15620,8 @@ function abrirAtalho() {
   else if (a === 'diario') abrirDiario(hojeIso());
 }
 history.replaceState({ tela: E.tela }, '');
-iniciar();
+/* começa depois que o arquivo inteiro foi lido: partes definidas no fim (digital, tutorial, jogos) já existem */
+Promise.resolve().then(iniciar);
 if ('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'nova-versao') avisarVersaoNova(); if (e.data && e.data.tipo === 'abrir-chat') abrirChatDe(e.data.id); if (e.data && e.data.tipo === 'abrir-partida') tbAbrirPartida(e.data.id); });
