@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '333', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '334', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6992,17 +6992,22 @@ function telaEntrar(erro) {
   if (E.receber && FB && FB.lerEnvio) FB.lerEnvio(E.receber).then(d => { const el = $('recPrev'); if (el && d) el.innerHTML = cartaoEnvio(d, 'vira'); }).catch(() => {});
   document.body.classList.add('sem-nav');
   const contas = ls.get(CONTAS_LS) || [];
-  $('main').innerHTML = `<div class="conectar ent2">
-    <div class="ent-hero"><img class="logo-app" src="icone-192.png" alt=""><h1>Meu Dia</h1><p>Presença, hábitos, finanças, estudos e vida, num app só. Funciona sem internet.</p>
-      <div class="ent-chips"><span>📅 Agenda</span><span>✅ Hábitos</span><span>💰 Finanças</span><span>📚 Estudos</span><span>🎲 Jogos</span></div></div>
-    ${E.receber ? '<div id="recPrev" class="env-palco"></div><p class="nota" style="margin:10px 0 0"><b>Entre para salvar no seu app.</b></p>' : ''}
-    ${contas.length ? `<p class="ent-t">Continuar com</p><div class="ent-contas">${contas.map(c => `<button data-a="entrarGoogle" data-h="${esc(c.email)}">${c.foto ? `<span class="av3" style="background-image:url('${esc(c.foto)}')"></span>` : avatarChat(c.nome || c.email, '', c.email)}<span class="t"><b>${esc(c.nome || c.email.split('@')[0])}</b><small>${esc(c.email)}</small></span>${ic('chev')}</button>`).join('')}</div>` : ''}
-    <button class="btnp entrar-g" data-a="entrarGoogle">${G_SVG} ${contas.length ? 'Usar outra conta Google' : 'Continuar com Google'}</button>
-    <p class="nota ent-n">Aparece a lista das contas Google que já estão no seu celular: é só tocar na sua. Sem digitar e-mail nem senha.</p>
-    ${erro ? `<p class="nota ent-erro">${esc(erro)}</p>` : ''}
-    <div class="ch-ou">ou</div>
-    <button class="btn sec2 ent-conv" data-a="entrarConvidado">${ic('user')} Usar sem conta</button>
-    <p class="nota ent-n">Tudo fica guardado só neste aparelho. Quando quiser, crie a conta sem perder nada. Sem conta não tem Conversas, Desafios nem jogos online.</p></div>`;
+  $('main').innerHTML = `<div class="ent3">
+    <div class="e3-ceu"><i class="e3-b1"></i><i class="e3-b2"></i><i class="e3-b3"></i></div>
+    <div class="e3-top"><img class="e3-logo" src="icone-192.png" alt=""><h1>Meu Dia</h1><p>Seu dia inteiro num lugar só.</p></div>
+    <div class="e3-palco" aria-hidden="true">
+      <div class="e3-c e3-c1"><span class="e3-anel" style="--p:75%"><b>3/4</b></span><div><small>Hábitos</small><b>Quase lá hoje</b></div></div>
+      <div class="e3-c e3-c2"><span class="e3-ic" style="--c:#2563eb">${ic('calendar')}</span><div><small>Agenda · 14:00</small><b>Dentista</b></div></div>
+      <div class="e3-c e3-c3"><span class="e3-ic" style="--c:#16a34a">${ic('wallet')}</span><div><small>Sobrou no mês</small><b>R$ 1.240</b></div></div>
+    </div>
+    <div class="e3-folha">
+      ${E.receber ? '<div id="recPrev" class="env-palco"></div><p class="e3-nota"><b>Entre para salvar no seu app.</b></p>' : ''}
+      ${contas.length ? `<div class="ent-contas">${contas.map(c => `<button data-a="entrarGoogle" data-h="${esc(c.email)}">${c.foto ? `<span class="av3" style="background-image:url('${esc(c.foto)}')"></span>` : avatarChat(c.nome || c.email, '', c.email)}<span class="t"><b>${esc(c.nome || c.email.split('@')[0])}</b><small>${esc(c.email)}</small></span>${ic('chev')}</button>`).join('')}</div>` : ''}
+      <button class="e3-g" data-a="entrarGoogle">${G_SVG}<span>${contas.length ? 'Outra conta Google' : 'Continuar com Google'}</span></button>
+      ${erro ? `<p class="e3-nota e3-erro">${esc(erro)}</p>` : ''}
+      <button class="e3-conv" data-a="entrarConvidado">Usar sem conta</button>
+      <p class="e3-nota">Sem conta, fica só neste aparelho.</p>
+    </div></div>`;
 }
 function textoVirar() { return `<ul class="vc-l"><li><span>💬</span>Conversas com amigos e família</li><li><span>🎲</span>Jogos online com outra pessoa</li><li><span>🏆</span>Desafios em grupo</li><li><span>☁️</span>Seus dados no celular e no computador</li></ul>`; }
 function cartaoSemConta(oque) { return `<div class="card vc"><div class="vc-ic">🔐</div><b>Crie sua conta para ${esc(oque)}</b><p class="nota">É grátis e rápido: toque e escolha uma conta Google do aparelho. Tudo o que você já salvou continua aqui.</p>${textoVirar()}<button class="btnp entrar-g" data-a="virarConta">${G_SVG} Continuar com Google</button></div>`; }
