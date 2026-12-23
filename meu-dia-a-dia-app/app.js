@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '345', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '346', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6161,7 +6161,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
   document.body.className = document.body.className.replace(/\bt-\S+/g, '').trim(); document.body.classList.add('t-' + E.tela);
   if (!TELAS[E.tela]) E.tela = 'inicio';
-  $('main').innerHTML = telaTravada(E.tela) ? travaTelaHtml() : TELAS[E.tela](); colherMais(); try { tutTela(); } catch (e) {}
+  $('main').innerHTML = telaTravada(E.tela) ? travaTelaHtml() : TELAS[E.tela](); colherMais(); try { tutTela(); avisoConta(); } catch (e) {}
   if (E.tela === 'jogos') requestAnimationFrame(() => jgArtes($('main')));
   if (E.tela === 'inicio') setTimeout(() => enfeitarFesta(), 700);
   if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); } else { const mm = $('main'); semReprise(mm, true); requestAnimationFrame(() => semReprise(mm, true)); }
@@ -11401,7 +11401,8 @@ async function enviarUso(forcar) {
   if (!modoFirebase() || !FB || !FB.registrarUso || !navigator.onLine) return; let uid; try { uid = PonteFB.uid(); } catch (e) { return; }
   if (!forcar && Date.now() - USO.envio < 120000 && !USO.erros.length) return; USO.envio = Date.now();
   const p = plataformaApp(), hoje = hojeIso(), itens = TABELAS_APP.filter(t => t !== 'Config').reduce((a, t) => a + T(t).length, 0);
-  const base = { nome: nomeUso(), versao: APP_VERSAO, ultimo: Date.now(), dia: hoje, so: p.so, nav: p.nav, instalado: p.inst, itens, tema: cfg('Tema', 'Claro') };
+  let uE = null; try { uE = FB && FB.usuario && FB.usuario(); } catch (e) {}
+  const base = { nome: nomeUso(), email: uE && !uE.isAnonymous ? String(uE.email || '') : '', versao: APP_VERSAO, ultimo: Date.now(), dia: hoje, so: p.so, nav: p.nav, instalado: p.inst, itens, tema: cfg('Tema', 'Claro') };
   const telas = USO.telas, erros = USO.erros; USO.telas = {}; USO.erros = [];
   try { await FB.registrarUso(uid, base, telas, erros, hoje); } catch (e) { Object.entries(telas).forEach(([k, v]) => { USO.telas[k] = (USO.telas[k] || 0) + v; }); }
 }
@@ -11459,9 +11460,9 @@ function pintarPainelDono() { let ocultas = []; try { ocultas = JSON.parse(cfg('
     <div class="dn-cd"><div class="dn-t">Versão <small>${vAt} de ${us.length} na atual (v${APP_VERSAO})</small></div><div class="dn-prog"><i style="width:${us.length ? vAt / us.length * 100 : 0}%"></i></div>
       <div class="dn-mini">${kpi(us.filter(u => u.instalado).length, 'instalaram')}${excl.length ? `<div class="dn-btk" data-a="dnNaoContar">${kpi(excl.length, 'excluíram a conta')}</div>` : kpi(0, 'excluíram a conta')}${kpi(errs.length, 'erros diferentes')}</div></div>`;
   if (a === 'telas') corpo = `<div class="dn-cd"><div class="dn-t">Telas mais abertas <small>${ttot.toLocaleString('pt-BR')} aberturas</small></div>${tl.map(([n, v], k) => `<div class="dn-tl"><span>${esc(n)}</span><div><i style="width:${v / tl[0][1] * 100}%" class="${k < 3 ? 'top' : ''}"></i></div><em>${Math.round(v / ttot * 100)}%</em><small>${plural(quem[n] || 0, 'pessoa', 'pessoas')}</small></div>`).join('') || '<p class="vazio">Sem dados ainda.</p>'}</div>`;
-  if (a === 'pessoas') { const q = String(E.dnQ || '').toLowerCase(), l = us.filter(u => !q || String(u.nome).toLowerCase().includes(q)).sort((x, y) => num(y.ultimo) - num(x.ultimo));
+  if (a === 'pessoas') { us.filter(u => !u.email && /^Sem (conta|nome)/.test(String(u.nome || ''))).sort((x, y) => ini(x).localeCompare(ini(y))).forEach((u, k) => { u.nome = 'Sem conta ' + (k + 1); }); const q = String(E.dnQ || '').toLowerCase(), l = us.filter(u => !q || String(u.nome).toLowerCase().includes(q)).sort((x, y) => num(y.ultimo) - num(x.ultimo));
     corpo = `<div class="dn-busca">${ic('search')}<input id="dnQ" placeholder="Buscar pessoa" value="${esc(E.dnQ || '')}" autocomplete="off"></div><div class="dn-pl">${l.map(u => { const d30 = diasDe(u).filter(d => d >= somaDias(hoje, -29)).length, on = agora - num(u.ultimo) < 15 * 60e3, hj = agora - num(u.ultimo) < dia;
-      return `<div class="dn-p"><span class="dn-av" style="--h:${[...String(u.uid)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 3600, 7) % 360}">${esc(String(u.nome || '?').trim().charAt(0).toUpperCase())}<i class="${on ? 'on' : hj ? 'hj' : ''}"></i></span><div class="dn-pi"><b>${esc(u.nome || '—')}</b><small>${esc(u.so || '')}${u.instalado ? ' · instalado' : ''} · v${esc(u.versao || '?')} · ${num(u.itens)} itens</small><div class="dn-dots">${[...Array(14)].map((_, k) => `<i class="${(u.dias || {})[somaDias(hoje, k - 13)] ? 'on' : ''}"></i>`).join('')}</div></div><div class="dn-pr"><b>${quando(u.ultimo)}</b><small>${d30} dias/30</small></div></div>`; }).join('') || '<p class="vazio">Ninguém com esse nome.</p>'}</div>`; }
+      return `<div class="dn-p"><span class="dn-av" style="--h:${[...String(u.uid)].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 3600, 7) % 360}">${esc(String(u.nome || '?').trim().charAt(0).toUpperCase())}<i class="${on ? 'on' : hj ? 'hj' : ''}"></i></span><div class="dn-pi"><b>${esc(u.nome || '—')}</b><small class="dn-em">${u.email ? esc(u.email) : esc(u.so || 'Aparelho') + ' · desde ' + fmtCurto(ini(u))}</small><small>${u.email ? esc(u.so || '') + ' · ' : ''}${plural(diasDe(u).length, 'dia de uso', 'dias de uso')} · ${num(u.itens)} itens${u.instalado ? ' · instalado' : ''}</small><div class="dn-dots">${[...Array(14)].map((_, k) => `<i class="${(u.dias || {})[somaDias(hoje, k - 13)] ? 'on' : ''}"></i>`).join('')}</div></div><div class="dn-pr"><b>${quando(u.ultimo)}</b><small>${d30} dias/30</small></div></div>`; }).join('') || '<p class="vazio">Ninguém com esse nome.</p>'}</div>`; }
   if (a === 'erros') corpo = errs.length ? `<div class="dn-el">${errs.map(e => `<details class="dn-e"><summary><span class="dn-en">${e.n}</span><b>${esc(e.m)}</b><small>${quando(e.em)}</small></summary><div class="dn-ed"><span>Pessoas: ${esc([...e.quem].join(', '))}</span><span>Versões: ${[...e.v].map(v => 'v' + esc(v)).join(', ')}</span>${e.t.size ? `<span>Telas: ${esc([...e.t].join(', '))}</span>` : ''}${e.l || e.f ? `<span>Onde: ${e.l ? 'linha ' + e.l : ''}${e.f ? ' · ' + esc(e.f) : ''}</span>` : ''}</div></details>`).join('')}</div>` : `<div class="dn-ok">${ic('check')}<b>Nenhum erro</b></div>`;
   abrirVeu(`<h2>Painel</h2>
     <div class="dn-abas">${[['geral', 'Visão geral'], ['telas', 'Telas'], ['pessoas', 'Pessoas'], ['erros', 'Erros' + (errs.length ? ` <em>${errs.length}</em>` : '')]].map(([k, t]) => `<button class="${a === k ? 'on' : ''}" data-a="dnAba" data-v="${k}">${t}</button>`).join('')}<button class="dn-at" data-a="painelDono" aria-label="Atualizar">${ic('refresh')}</button></div>${corpo}`, 'largo dn-painel dn2');
@@ -16028,3 +16029,8 @@ if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() 
 /* Painel: contas de teste excluídas deixam de contar (o registro fica, só não entra na conta) */
 Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
   toast(`Não contar ${novas.length === 1 ? 'esta conta excluída' : novas.length + ' contas excluídas'}?`, false, { txt: 'Não contar', fn: () => { salvarConfig({ DnOcultas: JSON.stringify(o.concat(novas)) }, ''); pintarPainelDono(); toast('Pronto'); } }); } });
+
+/* Sem conta: convite discreto no Início para criar a conta (some por 5 dias no x) */
+function avisoConta() { if (E.tela !== 'inicio' || !convidado() || Date.now() - num(ls.get('mdd_av_conta')) < 5 * 864e5) return; const m = $('main'), h = m && m.querySelector('.cabeca'); if (!h || m.querySelector('.av-conta')) return;
+  h.insertAdjacentHTML('afterend', `<div class="av-conta"><span class="av-g">${G_SVG}</span><div><b>Conecte-se com sua conta</b><small>E libere mais recursos.</small></div><button class="av-ok" data-a="virarConta">Conectar</button><button class="av-x" data-a="avContaFecha" aria-label="Agora não">${ic('x')}</button></div>`); }
+Object.assign(ACOES, { avContaFecha: () => { ls.set('mdd_av_conta', Date.now()); const e = document.querySelector('.av-conta'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } } });
