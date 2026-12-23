@@ -3,7 +3,7 @@
   "appName": "Meu Dia",
   "webDir": "www",
   "server": {
-    "url": "https://matheussouzanuneslima-sketch.github.io/meu-dia-a-dia/",
+    "url": "https://matheussouzanuneslima-sketch.github.io/meu-dia-a-dia/meu-dia-a-dia-app/",
     "androidScheme": "https",
     "allowNavigation": ["matheussouzanuneslima-sketch.github.io"]
   },
