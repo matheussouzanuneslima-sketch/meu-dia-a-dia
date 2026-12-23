@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '355', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '356', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3178,24 +3178,27 @@ function barraCartao(c, s) {
 }
 function secCartoes() {
   const cs = T('Cartoes');
-  return `<div class="card" id="fin-cartoes"><div class="sec">Cartões</div><div class="cc2-car">
-    ${cs.map(c => { const s = situacaoCartao(c), cred = temCredito(c), vr = s.tipo === 'VA/VR';
-      const val = vr ? brl(s.saldo) : cred ? brl(s.fatura) : brl(s.debitoMes || 0), rot = vr ? 'Saldo' : cred ? 'Fatura' : 'No mês';
+  return `<div class="card" id="fin-cartoes"><div class="sec">Cartões <button class="lk" data-a="novoCartao">+ Novo</button></div>
+    ${cs.length ? cs.map(c => { const s = situacaoCartao(c), cred = temCredito(c), vr = s.tipo === 'VA/VR';
+      const val = vr ? brl(s.saldo) : cred ? brl(s.fatura) : brl(s.debitoMes || 0), rot = vr ? 'saldo' : cred ? 'fatura' : 'no mês';
       const p = cred && s.limite ? Math.min(100, s.usado / s.limite * 100) : vr && num(c.Recarga) ? Math.max(0, Math.min(100, s.saldo / num(c.Recarga) * 100)) : null;
-      const dir = s.vence ? fmtCurto(s.vence) : vr && num(c.Recarga) ? fmtCurto(s.recarga) : '';
-      return `<button class="cc2" data-a="verCartao" data-id="${esc(c.ID)}" style="--cc:${corCartao(c)}"><span class="cc2-top"><b>${esc(c.Nome)}</b><i>${c.Final ? '•••• ' + esc(String(c.Final).slice(-4)) : ''}</i></span>
-        <span class="cc2-v"><small>${rot}${dir ? ' · ' + (vr ? 'recarga ' : 'vence ') + dir : ''}</small><b class="${vr && s.saldo < 0 ? 'neg' : ''}">${val}</b></span>${p != null ? `<span class="cc2-b"><i style="width:${p}%"></i></span>` : ''}</button>`; }).join('')}
-    <button class="cc2 cc2-novo" data-a="novoCartao" aria-label="Novo cartão">${ic('plus')}</button></div></div>`;
+      const cor = p == null ? '' : (cred ? (p > 85 ? 'var(--r)' : p > 60 ? 'var(--o)' : 'var(--g)') : (p < 15 ? 'var(--r)' : p < 40 ? 'var(--o)' : 'var(--g)'));
+      const sub = cred && s.limite ? `${brlCurto(Math.max(0, s.livre))} livre` : vr && num(c.Recarga) ? `recarga ${fmtCurto(s.recarga)}` : s.vence ? `vence ${fmtCurto(s.vence)}` : '';
+      return `<div class="cc-l" data-a="verCartao" data-id="${esc(c.ID)}"><span class="cc-mini" style="--cc:${corCartao(c)}"><i></i></span>
+        <div class="t"><b>${esc(c.Nome)}</b><small>${vr && num(c.Recarga) ? 'recarga ' + fmtCurto(s.recarga) : c.Final ? '•••• ' + esc(String(c.Final).slice(-4)) : esc(s.tipo)}</small>${p != null ? `<div class="cc-b"><i style="width:${p}%;background:${cor}"></i></div>` : ''}</div>
+        <div class="v"><b class="${vr && s.saldo < 0 ? 'neg' : ''}">${val}</b><small>${rot}</small></div></div>`; }).join('')
+      : '<div class="vazio">Nenhum cartão ainda.</div>'}</div>`;
 }
 function abrirDetalheCartao(id) {
   const c = T('Cartoes').find(x => x.ID === id); if (!c) return;
   const s = situacaoCartao(c), ls = T('Lancamentos').filter(l => l.Cartao === c.Nome && l.Tipo !== 'Entrada' && l.Data <= hojeIso()).sort((a, b) => String(b.Data).localeCompare(String(a.Data))).slice(0, 8);
-  const info = [num(c.Fechamento) ? ['Fecha dia', num(c.Fechamento)] : null, num(c.Vencimento) ? ['Vence dia', num(c.Vencimento)] : null,
+  const info = [temCredito(c) && num(c.Limite) ? ['Limite', brlCurto(num(c.Limite))] : null, num(c.Fechamento) ? ['Fecha dia', num(c.Fechamento)] : null, num(c.Vencimento) ? ['Vence dia', num(c.Vencimento)] : null,
     c.Tipo === 'VA/VR' && num(c.Recarga) ? ['Recarga', brl(num(c.Recarga)) + ' · dia ' + (num(c.DiaRecarga) || 1)] : null].filter(Boolean);
   abrirVeu(`<div class="cc-det">${visualCartao(c, s)}</div>${barraCartao(c, s)}
-    ${info.length ? `<div class="cc2-info">${info.map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>` : ''}
-    <div class="sec" style="margin-top:14px">Últimas compras <button class="lk" data-a="verNoExtrato" data-c="${esc(c.Nome)}">Ver todas</button></div>${ls.map(l => `<div class="row" data-a="editarLanc" data-id="${esc(l.ID)}"><div class="ic" style="background:color-mix(in srgb, ${CORES_CAT[l.Categoria] || '#94a3b8'} 16%, var(--card));color:${CORES_CAT[l.Categoria] || '#94a3b8'}">${ICONE_CAT[l.Categoria] || ic('box')}</div><div class="t"><b>${esc(l.Descricao || l.Categoria)}</b><small>${fmtCurto(l.Data)} · ${esc(l.Pagamento || '')}</small></div><span class="val">− ${brl(l.Valor)}</span></div>`).join('') || '<p class="nota">Nenhuma compra neste cartão ainda. Ao lançar um gasto, escolha o cartão.</p>'}
-    <div class="acoes cc2-ac"><button class="btn sec2 ic-b" data-a="editarCartao" data-id="${esc(c.ID)}" aria-label="Editar cartão">${ic('pen')}</button><button class="btn pri" data-a="novoLancCartao" data-c="${esc(c.Nome)}">${ic('plus')} Gasto</button></div>`);
+    ${info.length ? `<div class="cc-info">${info.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>` : ''}
+    <div class="sec" style="margin-top:14px">Últimas compras</div>${ls.map(l => `<div class="row" data-a="editarLanc" data-id="${esc(l.ID)}"><div class="ic" style="background:color-mix(in srgb, ${CORES_CAT[l.Categoria] || '#94a3b8'} 16%, var(--card));color:${CORES_CAT[l.Categoria] || '#94a3b8'}">${ICONE_CAT[l.Categoria] || ic('box')}</div><div class="t"><b>${esc(l.Descricao || l.Categoria)}</b><small>${fmtCurto(l.Data)} · ${esc(l.Pagamento || '')}</small></div><span class="val">− ${brl(l.Valor)}</span></div>`).join('') || '<p class="nota">Nenhuma compra neste cartão ainda. Ao lançar um gasto, escolha o cartão.</p>'}
+    <button class="add" data-a="verNoExtrato" data-c="${esc(c.Nome)}">${ic('list')} Ver todas no extrato</button>
+    <div class="acoes"><button class="btn sec2" data-a="editarCartao" data-id="${esc(c.ID)}">${ic('pen')} Editar</button><button class="btn pri" data-a="novoLancCartao" data-c="${esc(c.Nome)}">+ Gasto</button></div>`);
 }
 
 function abrirLanc(id, pre, aviso = '') {
