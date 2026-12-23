@@ -1,0 +1,61 @@
+name: App Android
+
+on:
+  push:
+    branches: [main, claude/app-android]
+    paths: ['android-app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci --legacy-peer-deps
+      - run: npx cap sync android
+      - name: Chave de assinatura e Firebase (se existirem)
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > android/app/meudia.keystore; fi
+          if [ -n "$GS" ]; then printf '%s' "$GS" > android/app/google-services.json; fi
+          ls android/app
+      - name: Gerar o APK
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          cd android && chmod +x gradlew
+          if [ -f app/meudia.keystore ]; then
+            ./gradlew assembleRelease --no-daemon --stacktrace
+            cp app/build/outputs/apk/release/app-release.apk ../MeuDia.apk
+          else
+            ./gradlew assembleDebug --no-daemon --stacktrace
+            cp app/build/outputs/apk/debug/app-debug.apk ../MeuDia.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeuDia-apk
+          path: android-app/MeuDia.apk
+      - name: Publicar para baixar no celular
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-android
+          name: App Android (mais recente)
+          prerelease: true
+          make_latest: false
+          files: android-app/MeuDia.apk
+          body: Baixe o MeuDia.apk no celular e abra para instalar.

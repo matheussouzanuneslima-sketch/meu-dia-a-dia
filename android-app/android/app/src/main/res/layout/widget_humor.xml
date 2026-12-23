@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:gravity="center_vertical" android:padding="14dp" android:background="@drawable/widget_fundo">
+  <TextView android:id="@+id/titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Como está seu dia?" android:textColor="#3B2A1E" android:textSize="15sp" android:textStyle="bold"/>
+  <TextView android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="#8A7B6E" android:textSize="12sp" android:layout_marginBottom="8dp"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+    <ImageView android:id="@+id/h1" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/humor_1" android:contentDescription="Péssimo"/>
+    <ImageView android:id="@+id/h2" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/humor_2" android:contentDescription="Ruim"/>
+    <ImageView android:id="@+id/h3" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/humor_3" android:contentDescription="Normal"/>
+    <ImageView android:id="@+id/h4" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/humor_4" android:contentDescription="Bom"/>
+    <ImageView android:id="@+id/h5" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/humor_5" android:contentDescription="Ótimo"/>
+  </LinearLayout>
+</LinearLayout>

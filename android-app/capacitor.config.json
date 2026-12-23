@@ -1,0 +1,14 @@
+{
+  "appId": "com.meudiaadia.app",
+  "appName": "Meu Dia",
+  "webDir": "www",
+  "server": {
+    "url": "https://matheussouzanuneslima-sketch.github.io/meu-dia-a-dia/",
+    "androidScheme": "https",
+    "allowNavigation": ["matheussouzanuneslima-sketch.github.io"]
+  },
+  "android": { "backgroundColor": "#f6f1ea" },
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+  }
+}
