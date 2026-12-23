@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '332', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '333', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -468,6 +468,8 @@ async function carregarFirebase() {
     usuario: () => auth.currentUser,
     async entrar(dica) {
       const p = new A.GoogleAuthProvider(); p.setCustomParameters(dica ? { login_hint: dica } : { prompt: 'select_account' });
+      const fa = noApp() && window.Capacitor.Plugins.FirebaseAuthentication;
+      if (fa) { const rr = await fa.signInWithGoogle(); const tk = rr && rr.credential && rr.credential.idToken; if (!tk) throw new Error('Login cancelado'); return (await A.signInWithCredential(auth, A.GoogleAuthProvider.credential(tk))).user; }
       try { return (await A.signInWithPopup(auth, p)).user; } catch (e) {
         if (/popup-blocked|operation-not-supported/.test(e.code || '')) return A.signInWithRedirect(auth, p);
         throw e;
@@ -16003,3 +16005,13 @@ Object.assign(ACOES, {
   travaOnde: () => { const ks = Object.keys(TRAVA_OP), n = ks[(ks.indexOf(travaOnde()) + 1) % ks.length]; ls.set('mdd_trava_onde', n); E.destr = {}; document.body.classList.remove('travado'); toast('Digital: ' + TRAVA_OP[n][0]); render(); },
   tutOk: ({ v }) => { const l = ls.get('mdd_tut') || []; if (!l.includes(v)) l.push(v); ls.set('mdd_tut', l); const e = document.querySelector('.tut'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } },
 });
+
+/* ===== App Android: widget de humor ===== */
+function noApp() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W) return;
+  const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h), ds = new Set(T('Diario').filter(x => num(x.Humor) || x.Texto).map(x => String(x.Data).slice(0, 10)));
+  let seq = 0, k = ds.has(h) ? h : somaDias(h, -1); while (ds.has(k)) { seq++; k = somaDias(k, -1); }
+  const o = { humor: num(d && d.Humor), dia: h, seq }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
+window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
+  if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch (e) { return false; } };
+if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch (e) {} }, 4000); }
