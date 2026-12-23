@@ -209,7 +209,7 @@ const CLASSICO = {
     [-1, 1].forEach(sd => { cab.add(msh(esf('olhoC3', .024, 18, 12), ol, .12, .55, sd * .105)); cab.add(msh(esf('nariz3', .017, 12, 8), ol, .36, .33, sd * .045));
       const or = msh(GC.orelha2 || (GC.orelha2 = new T.ConeGeometry(.04, .12, 20)), m, -.01, .7, sd * .055); or.rotation.z = .25; or.rotation.x = sd * -.2; cab.add(or); });
     const crina = GC.crina3 || (GC.crina3 = new T.SphereGeometry(.05, 20, 14)); for (let i = 0; i < 9; i++) { const t = i / 8, b = msh(crina, m, -.19 + t * .13 - Math.sin(t * Math.PI) * .03, .1 + t * .54, 0); b.scale.set(.8, 1.2, .62); b.rotation.z = .4; cab.add(b); }
-    cab.position.y = .3; cab.rotation.y = Math.PI; g.add(cab); g.userData.cabeca = cab; return g; },
+    cab.position.y = .3; cab.rotation.y = Math.PI / 2; g.add(cab); g.userData.cabeca = cab; return g; },
   B(l) { const m = matC(l), g = baseC(l, { k: 'B', p: [[.22, .225], [.205, .25], [.17, .3], [.14, .4], [.118, .52], [.112, .6], [.15, .618], [.18, .634], [.182, .656], [.16, .672], [.11, .69], [.08, .7]] });
     g.add(msh(torno('mitra2', [[0, .66], [.07, .68], [.125, .72], [.162, .79], [.168, .86], [.15, .93], [.112, .99], [.06, 1.04], [.025, 1.065], [0, 1.07]]), m));
     g.add(anelC('B2', .158, .8, .009, m));
@@ -223,7 +223,7 @@ const CLASSICO = {
 const PROTO = {};
 function peca(code) { const k = ESTILO + code; if (!PROTO[k]) { const pz = ESTILO === 'jardim' ? PECAS[code[1]](PAL(code[0])) : CLASSICO[code[1]](code[0]); somb(pz); const u = pz.userData; pz.userData = { bi: (u.balanca || []).map(o => pz.children.indexOf(o)), ci: u.cabeca ? pz.children.indexOf(u.cabeca) : -1 }; PROTO[k] = pz; }
   const orig = PROTO[k], c = orig.clone(true), ud = orig.userData; c.userData = { code, bal: ud.bi.map(i => c.children[i]).filter(Boolean), cab: ud.ci >= 0 ? c.children[ud.ci] : null };
-  c.scale.setScalar(ESC); c.userData.s = ESC; c.userData.estilo = ESTILO; c.rotation.y = code[0] === 'w' ? 0 : Math.PI; c.userData.fase = Math.random() * 6; return c; }
+  c.scale.setScalar(ESC); c.userData.s = ESC; c.userData.estilo = ESTILO; c.rotation.y = (code[0] === 'w' ? 0 : Math.PI) + (ESTILO === 'jardim' && code[1] === 'N' ? Math.PI : 0); c.userData.fase = Math.random() * 6; return c; }
 
 /* ---------- Tabuleiro: ilha com casas de grama e pedra, moldura de madeira com letras ---------- */
 function tabuleiro() { const g = G(), r = rnd(77);
@@ -344,7 +344,7 @@ function vivas(s, dt) { const anim = new Set(); ANIMS.forEach(a => a.o && anim.a
     else if (PULO && PULO.k === k) { const u = (s - PULO.t0) / .55; if (u >= 1) PULO = null; else { y = Math.sin(u * Math.PI) * .12; rz = Math.sin(u * Math.PI * 2) * .08; } }
     o.position.y = y; o.rotation.z = rz; o.rotation.x = rx; o.scale.set(sc * (1 - resp * .5), sc * (1 + resp), sc * (1 - resp * .5));
     o.userData.bal.forEach(b => { b.rotation.z = Math.sin(s * 1.3 + f) * .05; b.rotation.x = Math.cos(s * 1.1 + f) * .035; });
-    if (o.userData.cab) o.userData.cab.rotation.y = (o.userData.estilo === 'jardim' ? 0 : Math.PI) + Math.sin(s * .8 + f) * .35 * (Math.sin(s * .27 + f) > .2 ? 1 : .1); } }
+    if (o.userData.cab) o.userData.cab.rotation.y = (o.userData.estilo === 'jardim' ? 0 : Math.PI / 2) + Math.sin(s * .8 + f) * .35 * (Math.sin(s * .27 + f) > .2 ? 1 : .1); } }
 let SUJO = true, ELEV = .9, ELEV_ALVO = .9;
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pede(); });
 const pede = () => { SUJO = true; if (!ATIVO && EL && EL.isConnected) { ATIVO = true; ULT = 0; RAF = requestAnimationFrame(quadro); } };
@@ -402,7 +402,7 @@ window.Xadrez3D = {
     [['wK', -.5, .5], ['bN', .5, -.5], ['wN', .5, .5], ['bK', -.5, -.5]].forEach(([c, x, z]) => { const o = peca(c); o.position.set(x, 0, z); sc.add(o); });
     const cam = new T.PerspectiveCamera(32, w / h, .1, 50); cam.position.set(0, 2.6, 3.4); cam.lookAt(0, .45, 0); const pw = R.getPixelRatio(), sz = new T.Vector2(); R.getSize(sz); R.setPixelRatio(2); R.setSize(w, h, false); R.shadowMap.needsUpdate = true; R.render(sc, cam); const url = R.domElement.toDataURL('image/jpeg', .86);
     R.setPixelRatio(pw); R.setSize(sz.x, sz.y, false); ESTILO = ant; ESC = antEsc; pede(); return url; },
-  monta(el, eu, onCasa) { if (!R) cria(); VEL = null; R.domElement.onclick = null; if (EL !== el && !el.querySelector('canvas.x3d-cv')) { AZ = .85; ELEV = Math.min(1.45, ELEV_ALVO + .3); } EL = el; EU = eu || 'w'; ON_CASA = onCasa; el.appendChild(R.domElement); tam(); pede(); if (window.ResizeObserver && !el._x3dRO) { el._x3dRO = new ResizeObserver(() => tam()); el._x3dRO.observe(el); } },
+  monta(el, eu, onCasa) { if (!R) cria(); VEL = null; R.domElement.onclick = null; if (EL !== el && !el.querySelector('canvas.x3d-cv') && !Object.keys(PC).length) { AZ = .85; ELEV = Math.min(1.45, ELEV_ALVO + .3); } EL = el; EU = eu || 'w'; ON_CASA = onCasa; el.appendChild(R.domElement); tam(); pede(); if (window.ResizeObserver && !el._x3dRO) { el._x3dRO = new ResizeObserver(() => tam()); el._x3dRO.observe(el); } },
   atualiza(e, A) { poeDestaques(e); pede(); if (A) return anima(A, e.b); if (ESPERA) { ESPERA = e.b; return 0; } reconcilia(e.b, Object.keys(PC).length > 0); return 0; },
   estilo(k) { k = k === 'jardim' ? 'jardim' : 'classico'; if (k === ESTILO && TAB) return; ESTILO = k; if (BOARD) { Object.values(PC).forEach(o => BOARD.remove(o)); PC = {}; poeTab(); pede(); } else ESC = k === 'jardim' ? 1.3 : 1; },
   vista(v) { VISTA = v === 'cima' ? 'cima' : 'incl'; ELEV_ALVO = VISTA === 'cima' ? 1.5 : .9; AZ_ALVO = 0; pede(); return VISTA; },
