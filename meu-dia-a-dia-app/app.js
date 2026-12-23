@@ -217,7 +217,7 @@ function fundoHtml(k, mini) {
       return `<div class="fdgira"><canvas class="fdceu" data-noite="${noite ? 1 : ''}"></canvas>` +
         rep(56, () => `<i class="fdtw" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(1.6, 3.2)};animation-duration:${r(2.5, 6)}s;animation-delay:-${r(0, 6)}s;--c:${pega(['#fff', '#fff', '#dbe6ff', '#fff1dc'])}"></b></i>`) +
         rep(11, () => `<i class="fdpt fdgr" style="--fx:${r(.05, .95)};--fy:${r(.05, .95)}"><b style="--s:${r(9, 16)};animation-duration:${r(3.5, 7)}s;animation-delay:-${r(0, 7)}s"></b></i>`) + '</div>' +
-        
+        (mini ? '' : '<i class="fdplan" style="--fx:.8;--fy:.11" aria-hidden="true"><b></b><u></u></i>') +
         [0, 1].map(i => `<i class="fdca" style="--fx:${r(.04, .5)};--fy:${r(.17, .42)};--d:${r(13, 19)}s;--dl:-${i * 8 + r(0, 5)}s"><b></b></i>`).join(''); }
     case 'brilho': return rep(30, () => `<i class="fdpt" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(5, k === 'brilho' ? 18 : 13)};animation-duration:${r(1.6, 3.8)}s;animation-delay:-${r(0, 3.8)}s"></b></i>`) +
       (k === 'estrelas' ? [0, 1].map(i => `<i class="fdca" style="--fx:${r(.05, .6)};--fy:${r(.02, .35)};--d:${r(7, 11)}s;--dl:-${i * 4 + r(0, 3)}s"><b></b></i>`).join('') : rep(8, () => `<i class="fdbk" style="--an:fdVaga;--d:${r(18, 30)}s;--dl:-${r(0, 20)}s;--fx:${r(0, 1)};--fy:${r(0, 1)};--a:${r(-80, 80)}px;--b:${r(-80, 80)}px;--c:${r(-80, 80)}px;--e:${r(-80, 80)}px"><b style="--s:${r(40, 90)}"></b></i>`));
@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '342', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '343', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -823,8 +823,8 @@ async function enviarFila() {
 }
 function marcarFila() {
   const n = (ls.get(FILA) || []).length;
-  document.body.classList.toggle('offline', n > 0);
-  $('selo').textContent = n ? `Sem internet · ${plural(n, 'alteração guardada', 'alterações guardadas')} para enviar` : '';
+  /* sem internet: guarda e envia sozinho depois, sem aviso na tela */
+  document.body.classList.remove('offline'); $('selo').textContent = ''; void n;
 }
 window.addEventListener('online', () => { document.body.classList.remove('sem-rede'); sincronizar(); });
 window.addEventListener('offline', () => document.body.classList.add('sem-rede'));
@@ -868,8 +868,8 @@ async function salvarLista(tab, objs, msg = 'Salvo ✓') {
   render();
   try {
     const r = await gravar('salvarVarios', tab, objs);
-    const pode = msg && tab !== 'Config' && !/^Sem internet/.test(msg) && !avisoOffline(r);
-    toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : msg, false, pode ? { txt: 'Desfazer', fn: async () => { const velhos = antes.filter(Boolean), novos = objs.filter((o, n) => !antes[n]).map(o => o[k]); if (novos.length) await excluirLista(tab, novos, ''); if (velhos.length) await salvarLista(tab, velhos, ''); toast('Desfeito'); } } : null);
+    const pode = msg && tab !== 'Config' && !/^Sem internet/.test(msg);
+    toast(msg, false, pode ? { txt: 'Desfazer', fn: async () => { const velhos = antes.filter(Boolean), novos = objs.filter((o, n) => !antes[n]).map(o => o[k]); if (novos.length) await excluirLista(tab, novos, ''); if (velhos.length) await salvarLista(tab, velhos, ''); toast('Desfeito'); } } : null);
     salvarCache();
     verificarConquistas();
   } catch (e) {
@@ -892,7 +892,7 @@ async function excluirLista(tab, chaves, msg = 'Excluído') {
   const removidos = copia.filter(x => chaves.includes(x[k]));
   try {
     const r = await gravar('excluirVarios', tab, chaves);
-    toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : msg, false, msg ? { txt: 'Desfazer', fn: () => salvarLista(tab, removidos, 'Restaurado ✓') } : null);
+    toast(msg, false, msg ? { txt: 'Desfazer', fn: () => salvarLista(tab, removidos, 'Restaurado ✓') } : null);
     salvarCache();
   } catch (e) {
     E.t[tab] = copia;
@@ -1507,7 +1507,7 @@ async function salvarDiaAtual(proximo) {
   render();
   try {
     const r = await gravar('salvarDia', novo);
-    toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : 'Salvo ✓');
+    toast('Salvo ✓');
     salvarCache();
     verificarConquistas();
   } catch (e) {
@@ -2336,7 +2336,7 @@ async function salvarCodigo(o, novo) {
   if (novo && E.porCodigo[reg.codigo]) return toast('Já existe o status ' + reg.codigo + '.', true);
   const antes = E.porCodigo[reg.codigo] ? Object.assign({}, E.porCodigo[reg.codigo]) : null;
   aplicarCodigo(reg); abrirCodigos(); render();
-  try { const r = await gravar('salvarVarios', 'Codigos', [reg]); salvarCache(); toast(avisoOffline(r) ? 'Sem internet: guardado no aparelho ⏳' : 'Status salvo ✓'); }
+  try { const r = await gravar('salvarVarios', 'Codigos', [reg]); salvarCache(); toast('Status salvo ✓'); }
   catch (e) { if (antes) aplicarCodigo(antes); else removerCodigo(reg.codigo); render(); toast('Erro ao salvar: ' + e.message, true); }
 }
 async function excluirCodigo(cod) {
