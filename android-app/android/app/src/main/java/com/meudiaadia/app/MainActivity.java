@@ -12,6 +12,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
+        // a letra grande do sistema quebrava o layout: o tamanho do texto fica com o ajuste do próprio app
+        if (getBridge() != null) getBridge().getWebView().getSettings().setTextZoom(100);
         tratar(getIntent());
     }
 
