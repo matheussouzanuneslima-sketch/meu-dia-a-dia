@@ -6758,3 +6758,17 @@
   .av-conta .av-x { border: 0; background: none; color: var(--tx); opacity: .5; width: 30px; height: 30px; display: grid; place-items: center; flex: none; } .av-conta .av-x svg { width: 16px; height: 16px; }
   .av-conta.sai { opacity: 0; transform: translateY(-20px); transition: .28s; }
   @keyframes avDesce { from { opacity: 0; transform: translateY(-40px) scale(.97); } }
+  /* ===== Ajustes e Manual enxutos ===== */
+  .aj2-eu { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin: 0 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left; }
+  .aj2-eu .av { width: 52px; height: 52px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 20px; background: var(--soft); background-size: cover; background-position: center; }
+  .aj2-eu .t { flex: 1; min-width: 0; display: flex; flex-direction: column; } .aj2-eu b { font-size: 17px; } .aj2-eu small { font-size: 12.5px; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .aj2-eu > svg { width: 18px; height: 18px; opacity: .4; flex: none; }
+  .aj2-conv { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; margin: 0 0 14px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); background: color-mix(in srgb, var(--acc) 12%, var(--card)); color: inherit; font: inherit; font-weight: 700; text-align: left; } .aj2-conv svg:first-child { width: 20px; height: 20px; background: #fff; border-radius: 50%; padding: 3px; box-sizing: content-box; } .aj2-conv span { flex: 1; } .aj2-conv > svg:last-child { width: 18px; height: 18px; opacity: .4; }
+  .aj2-t { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .55; margin: 4px 6px 8px; }
+  .aj2-g { border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; margin-bottom: 16px; }
+  .aj2-l { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; }
+  .aj2-g > .aj2-l:first-child, #veu .aj2-g > .aj2-l:first-child { border-top: 0; }
+  .aj2-l > i { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); font-style: normal; } .aj2-l > i svg { width: 17px; height: 17px; }
+  .aj2-l > b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .aj2-l > small { font-size: 13px; opacity: .55; white-space: nowrap; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; } .aj2-l > svg:last-child { width: 16px; height: 16px; opacity: .35; flex: none; }
+  .aj2-sw { width: 44px; height: 26px; border-radius: 99px; background: rgba(127,127,127,.3); position: relative; flex: none; transition: background .2s; } .aj2-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; } .aj2-sw.on { background: #22c55e; } .aj2-sw.on::after { transform: translateX(18px); }
+  .aj2-pdf { display: flex; gap: 10px; align-items: center; } .aj2-pdf select { flex: 1; }
+  .mg-lista { margin-top: 4px; } .mg-lista .aj2-l > b { white-space: normal; }
