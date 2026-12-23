@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '352', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '353', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4115,7 +4115,7 @@ function abrirFichaLugar(id) {
   const l = T('Lugares').find(x => x.ID === id); if (!l) return;
   const fs = fotosLugar(l), d = l.Data, fut = d && d >= hojeIso();
   const linha = (i, t, dir = '') => `<div><i>${ic(i)}</i><span>${t}</span>${dir ? `<em>${dir}</em>` : ''}</div>`;
-  abrirVeu(`<div class="lg-hero" style="${fundoLugar(l, fs[0])}">${fs[0] ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${esc(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : ic('pin')}
+  abrirVeu(`<div class="lg-hero ${fs[0] ? '' : 'sem-ft'}" style="${fundoLugar(l, fs[0])}">${fs[0] ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${esc(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : ic('pin')}
       <button class="lg-mais vidro" data-a="fotosDoLugar" data-id="${esc(l.ID)}" aria-label="Adicionar foto">${ic('camera')}</button>
       ${fs.length > 1 ? `<div class="lg-gal">${fs.slice(0, 4).map((u, k) => k === 3 && fs.length > 4
         ? `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="3" style="background-image:url('${esc(u)}')" aria-label="Ver todas as fotos"><b>+${fs.length - 3}</b></button>`
@@ -4124,7 +4124,7 @@ function abrirFichaLugar(id) {
       <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div>
     <div class="lg-fb">
     ${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
-      ${linha('pin', esc([l.Categoria, l.Status].filter(Boolean).join(' · ')), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
+      ${linha(l.Status === 'Visitado' ? 'check' : 'pin', esc(l.Status || 'Quero ir'), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
       ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
     ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
     ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
@@ -4403,19 +4403,16 @@ function telaFarmacia() {
   const venc = rs.filter(x => x.s.ord === 0).length, breve = rs.filter(x => x.s.ord === 1).length, ok = rs.filter(x => x.s.ord === 3).length;
   const lista = E.fFarm === 'Atenção' ? rs.filter(x => x.s.alerta) : rs;
   const meio = Math.ceil(lista.length / 2);
-  const item = ({ r, s }) => `<div class="med" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:${s.ic}">${ic('pill')}</div><div class="t">
-    <div class="linha1"><b>${esc(r.Nome)}</b><span class="pill ${s.p}">${s.t}</span></div><small>${esc(r.Indicacao || '')}</small>
-    <div class="meta">${r.Quantidade ? `<span>${ic('box')} ${esc(r.Quantidade)}</span>` : ''}<span>${ic('calendar')} ${fmtValidade(r.Validade)}</span></div>${r.Obs ? `<small style="margin-top:6px">${esc(r.Obs)}</small>` : ''}</div></div>`;
+  const item = ({ r, s }) => `<button class="fm2-l" data-a="editarRemedio" data-id="${esc(r.ID)}"><i class="fm2-ic fm2-${s.ord}">${ic('pill')}</i><span class="t"><b>${esc(r.Nome)}</b><small>${[r.Indicacao, r.Quantidade ? r.Quantidade + ' un' : '', r.Validade ? fmtValidade(r.Validade) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>${s.ord === 3 ? '' : `<em class="fm2-st fm2-${s.ord}">${s.t}</em>`}</button>`;
   const texto = rs.filter(x => x.s.ord !== 0).map(x => (x.r.Nome + ' ' + x.r.Indicacao).toLowerCase()).join(' | ');
   const kit = [['Analgésico/antitérmico', /dor|febre|analg/], ['Antiácido', /azia|antiácido|antiacido|sal de fruta/], ['Antialérgico', /alergi/], ['Curativos', /curativo|band/]];
   const emUso = T('Remedios').filter(r => r.EmUso === true || r.EmUso === 'true');
   return `${cabeca('Farmácia', '', ``)}
-  <div class="faixa"><div><b style="color:#fca5a5">${venc}</b><small>Vencidos</small></div><div><b style="color:#fcd34d">${breve}</b><small>Vencem em breve</small></div><div><b class="pos">${ok}</b><small>Em dia</small></div><div><b>${emUso.length}</b><small>Em uso</small></div></div>
-  ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${(e => e ? `<b class="rm-est ${e.dias <= 5 ? 'pouco' : ''}">${e.dias <= 0 ? 'Acabou · compre mais' : e.dias <= 5 ? `Acaba em ${plural(e.dias, 'dia', 'dias')} · compre mais` : `Dá para ${plural(e.dias, 'dia', 'dias')}`}</b> · ` : '')(estoqueRem(r))}${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
+    ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${(e => e ? `<b class="rm-est ${e.dias <= 5 ? 'pouco' : ''}">${e.dias <= 0 ? 'Acabou · compre mais' : e.dias <= 5 ? `Acaba em ${plural(e.dias, 'dia', 'dias')} · compre mais` : `Dá para ${plural(e.dias, 'dia', 'dias')}`}</b> · ` : '')(estoqueRem(r))}${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
     <p class="dica-t nota" style="margin-top:6px">Com as automações ligadas, chega um e-mail na hora de cada dose.</p></div>` : ''}
   <div class="chips">${[['Todos', rs.length], ['Atenção', venc + breve]].map(([s, n]) => `<button class="chip ${E.fFarm === s ? 'on' : ''}" data-a="fFarm" data-v="${s}">${s} ${n}</button>`).join('')}</div>
-  ${lista.length ? `<div class="grid g2"><div class="card">${lista.slice(0, meio).map(item).join('')}</div>${lista.length > 1 ? `<div class="card">${lista.slice(meio).map(item).join('')}</div>` : ''}</div>` : '<div class="card vazio">Nada por aqui.</div>'}
-  <div class="card" style="margin-top:14px"><div class="sec">Kit de emergência</div><div style="display:flex;flex-wrap:wrap;gap:6px">${kit.map(([n, re]) => `<span class="pill ${re.test(texto) ? 'pg' : 'pr'}">${ic(re.test(texto) ? 'check' : 'x')} ${n}</span>`).join('')}</div></div>`;
+  ${lista.length ? `<div class="fm2-g">${lista.map(item).join('')}</div>` : '<div class="card vazio">Nada por aqui.</div>'}
+  <div class="aj2-t" style="margin-top:18px">Kit de emergência</div><div class="fm2-kit">${kit.map(([n, re]) => `<span class="${re.test(texto) ? 'tem' : ''}">${ic(re.test(texto) ? 'check' : 'plus')} ${n.replace('Analgésico/antitérmico', 'Dor e febre')}</span>`).join('')}</div>`;
 }
 const HORAS_RAPIDAS = [['08:00', 'Manhã'], ['12:00', 'Almoço'], ['20:00', 'Noite'], ['de 8 em 8h', '8 em 8h'], ['de 12 em 12h', '12 em 12h']];
 function abrirRemedio(id) {
@@ -5225,8 +5222,8 @@ function telaDiario() {
         <div class="hum-x"><span>1</span><span>${Math.round(diasNoMes(a, m) / 2)}</span><span>${diasNoMes(a, m)}</span></div></div>`; })() : ''}
       ${cartaoSono()}${cartaoPadroes()}
       ${lembra.length ? `<div class="card lembr"><div class="sec">Lembranças</div>${lembra.map(({ l, d }) => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${l} · ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}</div>`).join('')}</div>` : ''}
-      <div class="card"><div class="sec">Anotações de ${MESES[m - 1]}</div>
-      ${doMes.map(d => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${maiuscula(SEMANA[paraDate(d.Data).getDay()])}, ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}${d.Foto ? `<img class="dia-foto" src="${esc(d.Foto)}" alt="" loading="lazy">` : ''}</div>`).join('') || '<div class="vazio">Nada escrito neste mês ainda.</div>'}</div>
+      ${doMes.some(d => String(d.Texto || '').trim() || d.Foto) ? `<div class="card"><div class="sec">Anotações de ${MESES[m - 1]}</div>
+      ${doMes.filter(d => String(d.Texto || '').trim() || d.Foto).map(d => `<div class="entrada" data-a="escreverDiario" data-d="${d.Data}" style="--hum:${num(d.Humor) ? HUMOR[num(d.Humor)].c : 'var(--line)'}"><b>${maiuscula(SEMANA[paraDate(d.Data).getDay()])}, ${fmtCurto(d.Data)}${num(d.Humor) ? ' · ' + HUMOR[num(d.Humor)].n : ''}</b>${d.Texto ? `<p>${esc(d.Texto)}</p>` : ''}${d.Foto ? `<img class="dia-foto" src="${esc(d.Foto)}" alt="" loading="lazy">` : ''}</div>`).join('')}</div>` : ''}
     </div>
   </div>`;
 }
@@ -6205,7 +6202,8 @@ const ACOES = {
   ajReserva: () => abrirForm({ titulo: 'Reserva de emergência', campos: [{ k: 'ReservaMeses', l: 'Quantos meses de gastos', t: 'num', meia: 1 }, { k: 'ReservaMeta', l: 'Ou um valor fixo (R$)', t: 'num', ph: 'Automático', meia: 1 }, { k: 'ReservaID', l: 'Onde ela está guardada', t: 'sel', op: [''].concat(T('Reservas').map(r => r.ID)), nomes: Object.assign({ '': 'Tudo que está guardado' }, Object.fromEntries(T('Reservas').map(r => [r.ID, r.Nome]))) }],
     valores: { ReservaMeses: cfg('ReservaMeses', 6), ReservaMeta: cfg('ReservaMeta', ''), ReservaID: cfg('ReservaID', '') }, salvar: o => { fecharVeu(); salvarConfig(o, 'Reserva ajustada ✓'); } }),
   abrirCasa: ({ id }) => { E.tela = 'conversas'; render(); setTimeout(() => { try { abrirChat(id); setTimeout(() => ACOES.pjAbre({ q: 'casa' }), 400); } catch (e) {} }, 60); },
-  simulador: () => { abrirVeu(`<h2>Se eu guardar…</h2><div class="sim"><label class="campo">Por mês (R$)<input id="simV" inputmode="decimal" placeholder="Ex.: 200" autocomplete="off"></label><label class="campo">Rende ao mês (%)<input id="simJ" inputmode="decimal" value="0,8" autocomplete="off"></label></div><div id="simRes"></div>`); setTimeout(() => { ['simV', 'simJ'].forEach(i => $(i) && $(i).addEventListener('input', pintarSim)); pintarSim(); $('simV') && $('simV').focus(); }, 50); },
+  simulador: () => { const g = E.simModo === 'gastar'; abrirVeu(`<div class="sim-seg nt-vis">${[['guardar', 'Guardar'], ['gastar', 'Gastar']].map(([k, n]) => `<button class="${(E.simModo || 'guardar') === k ? 'on' : ''}" data-a="simModo" data-v="${k}">${n}</button>`).join('')}</div><h2>${g ? 'Se eu gastar…' : 'Se eu guardar…'}</h2><div class="sim"><label class="campo">${g ? 'Quanto (R$)' : 'Por mês (R$)'}<input id="simV" inputmode="decimal" placeholder="${g ? 'Ex.: 15' : 'Ex.: 200'}" autocomplete="off"></label>${g ? `<label class="campo">A cada<select id="simF"><option value="30">dia</option><option value="4.3">semana</option><option value="1" selected>mês</option></select></label>` : ''}<label class="campo">Rende ao mês (%)<input id="simJ" inputmode="decimal" value="0,8" autocomplete="off"></label></div><div id="simRes"></div>`); setTimeout(() => { ['simV', 'simJ', 'simF'].forEach(i => $(i) && $(i).addEventListener('input', pintarSim)); pintarSim(); $('simV') && $('simV').focus(); }, 50); },
+  simModo: ({ v }) => { E.simModo = v; ACOES.simulador(); },
   relatorioMes: () => { const ym = E.mesFin, ls = lancMes(ym), ent = ls.filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0), sai = ls.filter(l => l.Tipo !== 'Entrada'), ts = sai.reduce((a, l) => a + num(l.Valor), 0);
     const pc = {}; sai.forEach(l => pc[l.Categoria || 'Outros'] = (pc[l.Categoria || 'Outros'] || 0) + num(l.Valor)); const cats = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 5), maior = sai.slice().sort((a, b) => num(b.Valor) - num(a.Valor))[0], ant = saidasMes(somaMes(ym, -1)).reduce((a, l) => a + num(l.Valor), 0);
     abrirVeu(`<div class="rel"><div class="rel-top"><small>Meu mês</small><b>${maiuscula(MESES[+ym.slice(5) - 1])} ${ym.slice(0, 4)}</b><div class="rel-v">${brl(ent - ts)}</div><span>Entrou ${brlCurto(ent)} · Saiu ${brlCurto(ts)}</span></div>
@@ -15792,6 +15790,9 @@ function secCasaFin() { const cs = (E.chats || []).filter(c => pjVivos(c, 'casa'
 /* 30 · simulador */
 function pintarSim() { const v = dvNum(($('simV') || {}).value), j = (dvNum(($('simJ') || {}).value) || 0) / 100, o = $('simRes'); if (!o) return;
   const fim = n => { let t = 0; for (let i = 0; i < n; i++) t = (t + v) * (1 + j); return t; }, ps = [[6, '6 meses'], [12, '1 ano'], [24, '2 anos'], [60, '5 anos']], mx = fim(60) || 1;
+  if (E.simModo === 'gastar') { const m = v * (+(($('simF') || {}).value) || 1), fimG = n => { let t = 0; for (let i = 0; i < n; i++) t = (t + m) * (1 + j); return t; }, pg = [[1, '1 mês'], [6, '6 meses'], [12, '1 ano'], [60, '5 anos']], mg = m * 60 || 1;
+    const ent = lancMes(hojeIso().slice(0, 7)).filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0);
+    o.innerHTML = v ? pg.map(([n, l]) => `<div class="sim-l"><span>${l}</span><div class="sim-b"><i style="width:${m * n / mg * 100}%;background:#ef4444"></i></div><b>${brl(m * n)}</b></div>`).join('') + `${ent ? `<p class="rel-p">${Math.round(m / ent * 100)}% do que entrou este mês</p>` : ''}${j ? `<p class="rel-p">Guardando, em 5 anos seriam <b>${brl(fimG(60))}</b></p>` : ''}` : '<p class="nota">Digite quanto pensa em gastar.</p>'; return; }
   o.innerHTML = v ? ps.map(([n, l]) => { const t = fim(n); return `<div class="sim-l"><span>${l}</span><div class="sim-b"><i style="width:${t / mx * 100}%"></i></div><b>${brl(t)}</b></div><small class="sim-j">${j ? `rendeu ${brl(t - v * n)}` : ''}</small>`; }).join('') : '<p class="nota">Digite quanto quer guardar por mês.</p>'; }
 /* 28 · relatório do mês (imagem para compartilhar) */
 async function relatorioImagem(ym) { const ls = lancMes(ym), ent = ls.filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0), sai = ls.filter(l => l.Tipo !== 'Entrada'), ts = sai.reduce((a, l) => a + num(l.Valor), 0);

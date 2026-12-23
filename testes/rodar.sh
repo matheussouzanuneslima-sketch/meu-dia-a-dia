@@ -2,7 +2,7 @@
 # Checagens antes de publicar. Uso: ./testes/rodar.sh [completo]
 # Rápido (padrão, ~1 min): arquivos, telas, abertura e toques em algumas telas.
 # Completo (~10 min): também toques em todas as telas, texto grande e jogos.
-cd "$(dirname "$0")"; APP=../meu-dia-a-dia-app; PORTA=${PORTA:-8124}; export URL="http://localhost:$PORTA/"; falhas=0
+cd "$(dirname "$0")"; APP=../meu-dia-a-dia-app; PORTA=${PORTA:-8199}; export URL="http://localhost:$PORTA/"; falhas=0
 ok() { echo "  ok    $1"; }; ruim() { echo "  FALHA $1"; falhas=$((falhas+1)); }
 filtra() { grep -v "agent-proxy\|allowed\|Read tool\|cloudflare\|If a host\|ERR_TUNNEL\|^$"; }
 
