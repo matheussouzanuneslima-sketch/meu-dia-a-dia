@@ -49,9 +49,9 @@ function idxPor(tab, chave = 'ID') { const arr = T(tab), k = tab + '|' + chave; 
 const cfg = (k, padrao) => { const c = T('Config').find(x => x.Chave === k); return c && c.Valor !== '' ? c.Valor : padrao; };
 /** Controle de presença no trabalho: quem já usa continua com ele; quem começa agora liga em Ajustes. */
 const usaPresenca = () => { const v = String(cfg('Presenca', '')).trim(); if (v) return !/^(não|nao)$/i.test(v); return !!(cfg('Admissao', '') || Object.keys(E.dias || {}).some(k => E.dias[k] && E.dias[k].codigo)); };
-/* céu do Início: padrão no claro e sem tema pronto; tema escolhido ou modo escuro ficam com o próprio visual */
+/* céu do Início: segue a hora no claro sem tema pronto; com tema escolhido ou no escuro fica sempre a cena da noite (lua e estrelas) */
 const ceuAtivo = () => { const t = String(cfg('TemaPronto', 'Nenhum') || 'Nenhum'); return (t === 'Nenhum') && !(typeof escuro === 'function' && escuro()); };
-const liga = k => k === 'Ceu' ? ceuAtivo() : !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
+const liga = k => k === 'Ceu' ? true : !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const nomeMes = ym => { const [a, m] = ym.split('-').map(Number); return MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1) + ' ' + a; };
@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '341', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '342', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -15715,7 +15715,7 @@ function cutucadasRecebidas(l, eu) { const vis = ls.get('mdd_cut_visto') || {}; 
 setInterval(() => { try { cutucarBotao(); } catch (e) {} }, 15000);
 
 /* 1 · Cartão "Seu dia" com fundo ilustrado: muda com a hora (manhã, tarde, pôr do sol, noite) e com o tempo de verdade, se ligado no Jardim. */
-function cenaDoDia() { if (!liga('Ceu')) { try { delete document.body.dataset.sd; } catch (e) {} return ''; } const f = faseDoCeu(), cl = cfg('ClimaReal', 'não') === 'sim' ? ((ls.get('mdd_clima') || {}).k || '') : '', noite = f === 'noite' || f === 'madrugada';
+function cenaDoDia() { if (!liga('Ceu')) { try { delete document.body.dataset.sd; } catch (e) {} return ''; } const f = ceuAtivo() ? faseDoCeu() : 'noite', cl = cfg('ClimaReal', 'não') === 'sim' ? ((ls.get('mdd_clima') || {}).k || '') : '', noite = f === 'noite' || f === 'madrugada';
   const k = cl === 'chuva' || cl === 'tempestade' ? 'chuva' : cl === 'neve' ? 'neve' : cl === 'nublado' || cl === 'neblina' ? 'nublado' : f;
   const gotas = k === 'chuva' ? [...Array(26)].map((_, i) => `<i style="left:${(i * 37) % 100}%;--d:-${(i * 0.13) % 1.1}s;--t:${0.7 + (i % 5) * 0.08}s"></i>`).join('') : '';
   const flocos = k === 'neve' ? [...Array(22)].map((_, i) => `<i style="left:${(i * 41) % 100}%;--d:-${(i * 0.7) % 6}s;--t:${5 + (i % 4)}s;--s:${3 + i % 3}px"></i>`).join('') : '';
