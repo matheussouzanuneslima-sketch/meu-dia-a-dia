@@ -49,7 +49,9 @@ function idxPor(tab, chave = 'ID') { const arr = T(tab), k = tab + '|' + chave; 
 const cfg = (k, padrao) => { const c = T('Config').find(x => x.Chave === k); return c && c.Valor !== '' ? c.Valor : padrao; };
 /** Controle de presença no trabalho: quem já usa continua com ele; quem começa agora liga em Ajustes. */
 const usaPresenca = () => { const v = String(cfg('Presenca', '')).trim(); if (v) return !/^(não|nao)$/i.test(v); return !!(cfg('Admissao', '') || Object.keys(E.dias || {}).some(k => E.dias[k] && E.dias[k].codigo)); };
-const liga = k => k === 'Ceu' || !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
+/* céu do Início: padrão no claro e sem tema pronto; tema escolhido ou modo escuro ficam com o próprio visual */
+const ceuAtivo = () => { const t = String(cfg('TemaPronto', 'Nenhum') || 'Nenhum'); return (t === 'Nenhum') && !(typeof escuro === 'function' && escuro()); };
+const liga = k => k === 'Ceu' ? ceuAtivo() : !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const nomeMes = ym => { const [a, m] = ym.split('-').map(Number); return MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1) + ' ' + a; };
@@ -323,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '340', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '341', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
