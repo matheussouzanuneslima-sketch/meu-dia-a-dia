@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '356', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '357', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16064,3 +16064,7 @@ Object.assign(ACOES, {
     ${velha ? `<button class="aj2-l" data-a="importarPlanilha"><i style="--c:#2563eb">${ic('down')}</i><b>Trazer da planilha</b>${ic('chev')}</button>` : ''}</div>`, 'medio'); },
   ajPdf: () => abrirVeu(`<h2>Mês em PDF</h2><div class="aj2-pdf"><select class="anosel" id="pdfMes">${[...Array(12)].map((_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.toISOString().slice(0, 7); return `<option value="${k}">${maiuscula(nomeMes(k))}</option>`; }).join('')}</select><button class="btnp" data-a="pdfMes">${ic('printer')} Gerar PDF</button></div>`, 'medio'),
 });
+
+/* Textos que precisam caber numa linha: encolhem a letra até caber */
+function caberLinha() { document.querySelectorAll('#main .di-dist + .leg, #main .kpis.k3 .kpi .l, #main .mos > .sec').forEach(e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth + 1 && f > 5 && n++ < 60) { f -= .5; alvo.style.fontSize = f + 'px'; } }); }
+(() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
