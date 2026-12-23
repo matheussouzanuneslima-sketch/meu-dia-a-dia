@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '346', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '347', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16030,7 +16030,9 @@ if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() 
 Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
   toast(`Não contar ${novas.length === 1 ? 'esta conta excluída' : novas.length + ' contas excluídas'}?`, false, { txt: 'Não contar', fn: () => { salvarConfig({ DnOcultas: JSON.stringify(o.concat(novas)) }, ''); pintarPainelDono(); toast('Pronto'); } }); } });
 
-/* Sem conta: convite discreto no Início para criar a conta (some por 5 dias no x) */
-function avisoConta() { if (E.tela !== 'inicio' || !convidado() || Date.now() - num(ls.get('mdd_av_conta')) < 5 * 864e5) return; const m = $('main'), h = m && m.querySelector('.cabeca'); if (!h || m.querySelector('.av-conta')) return;
-  h.insertAdjacentHTML('afterend', `<div class="av-conta"><span class="av-g">${G_SVG}</span><div><b>Conecte-se com sua conta</b><small>E libere mais recursos.</small></div><button class="av-ok" data-a="virarConta">Conectar</button><button class="av-x" data-a="avContaFecha" aria-label="Agora não">${ic('x')}</button></div>`); }
-Object.assign(ACOES, { avContaFecha: () => { ls.set('mdd_av_conta', Date.now()); const e = document.querySelector('.av-conta'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } } });
+/* Sem conta: convite em janela, uma vez por abertura, alguns segundos depois de chegar no Início ("Agora não" = 5 dias sem mostrar) */
+function avisoConta() { if (avisoConta.feito || E.tela !== 'inicio' || !convidado() || Date.now() - num(ls.get('mdd_av_conta')) < 5 * 864e5) return; avisoConta.feito = true;
+  setTimeout(() => { if (E.tela !== 'inicio' || $('veu').classList.contains('aberto') || document.body.classList.contains('travado')) { avisoConta.feito = false; return; }
+    abrirVeu(`<div class="av-pop"><span class="av-g">${G_SVG}</span><h2>Conecte-se com sua conta</h2><p>E libere mais recursos.</p>
+      <button class="btnp av-ok" data-a="virarConta">Conectar</button><button class="av-nao" data-a="avContaFecha">Agora não</button></div>`, 'medio'); }, 2500); }
+Object.assign(ACOES, { avContaFecha: () => { ls.set('mdd_av_conta', Date.now()); fecharVeu(); } });
