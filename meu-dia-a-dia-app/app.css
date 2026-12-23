@@ -6736,3 +6736,16 @@
   body:has(#main .esqueleto) :is(.bnav, .fab, .side) { opacity: 0 !important; pointer-events: none; }
   .ul-js { padding-left: 10px !important; padding-right: 10px !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent); }
   .bc-j .bc-cos.mini { margin-left: 10px; flex: none; }
+  /* ===== validação geral v344: telas estreitas e letra grande ===== */
+  #main .chips { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  #main .chips::-webkit-scrollbar { display: none; }
+  #main .chips > .chip { flex-shrink: 0; white-space: nowrap; }
+  .hab-grid > *, .hab-esq, .hab-dir { min-width: 0; }
+  .hab-grid .card { max-width: 100%; box-sizing: border-box; }
+  .hl-box { max-width: 100%; overflow: hidden; } .hl-s { min-width: 0; }
+  .tsec { min-width: 0; } .tsec > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tsec > :not(b) { flex-shrink: 0; }
+  .dt2-hc .t { min-width: 0; } .dt2-hc .t b { font-size: clamp(19px, 6vw, 26px); word-break: normal; overflow-wrap: normal; -webkit-hyphens: auto; hyphens: auto; }
+  .dt2-st small { -webkit-hyphens: auto; hyphens: auto; word-break: normal; overflow-wrap: normal; font-size: clamp(10px, 3vw, 12px); }
+  .dt2-bts a, .dt2-bts button { min-width: 0; text-align: center; line-height: 1.15; }
+  #main .chips:not(.mini), #main .fm-filtros { overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important; padding-top: 3px !important; padding-bottom: 8px !important; }
+  #bnav button.so-ic .lb { display: none !important; }

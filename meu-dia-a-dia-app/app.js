@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '343', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '344', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5584,7 +5584,7 @@ function abrirBusca() {
   abrirVeu(`<h2>Buscar</h2><input class="busca-in" id="busca" placeholder="Anotações, gastos, livros, jogos…" autocomplete="off" style="margin-top:10px">
     <div id="resBusca"><p class="nota" style="margin-top:12px">Procura em tudo, mesmo com erro de digitação: anotações do calendário, diário, gastos, metas, folgas, faculdade, cursos, livros, filmes, lugares, anotações, remédios, datas e treinos.</p></div>
     <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`);
-  setTimeout(() => $('busca').focus(), 50);
+  setTimeout(() => { const b = $('busca'); if (b) b.focus(); }, 50);
 }
 
 /** Busca aproximada: tolera acento, maiúscula, ordem das palavras e 1–2 letras erradas. */
@@ -6171,6 +6171,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   const barra = abasDaBarra(), sel = barra.some(b => b[0] === E.tela) ? E.tela : 'mais';
   const item = ([k, i, l]) => `<button class="${sel === k ? 'on' : ''}" data-a="ir" data-v="${k}"><span class="ico">${ic(i)}</span><span class="lb">${l}</span></button>`;
   $('bnav').innerHTML = barra.concat([['mais', 'grid', 'Apps']]).map(item).join('');
+  requestAnimationFrame(() => { const lb = document.querySelector('#bnav .on .lb'); if (lb) lb.parentElement.classList.toggle('so-ic', lb.scrollWidth > lb.clientWidth + 1); });
   if (!$('fab').innerHTML) $('fab').innerHTML = ic('plus');
   aplicarCeu();
   if (E.tela === 'foco' && estadoFoco() && !estadoFoco().pausa) tickFoco();
@@ -9916,7 +9917,7 @@ function desenharNota(focar) {
     <select id="ntPasta" hidden><option value="">Sem pasta</option>${ps.map(p => `<option ${n.Pasta === p.n ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}<option value="__nova">+ Nova pasta</option></select></div>`, 'medio nota-painel nb-painel');
   const pn = $('veu').querySelector('.painel'); if (pn) { pn.style.background = bg; pn.style.setProperty('--nt', tx); pn.style.setProperty('--nb', bg); pn.scrollTop = rolou; }
   ligarDoc(); calcTabelas($('ntDoc'));
-  if (focar === true && $('ntTit')) setTimeout(() => $('ntTit').focus(), 300);
+  if (focar === true && $('ntTit')) setTimeout(() => { const t = $('ntTit'); if (t) t.focus(); }, 300);
   if (typeof focar === 'number') { const el = $('veu').querySelector(`[data-ni="${focar}"]`); if (el) el.focus(); }
 }
 function salvarDoc() {
@@ -15445,7 +15446,7 @@ function girarRoleta() {
   const fs = E.roleta, n = fs.length, k = Math.floor(Math.random() * n), roda = $('rlRoda'); if (!roda) return; vibrar(20);
   const ang = 360 * 6 + (360 - (k + .5) / n * 360); roda.style.transition = semMovimento() ? 'none' : 'transform 4s cubic-bezier(.15,.85,.25,1)'; roda.style.transform = `rotate(${ang}deg)`;
   setTimeout(() => { const f = fs[k]; vibrar([30, 40, 80]); if (!semMovimento()) { const r = roda.getBoundingClientRect(); brilhos(r.left + r.width / 2, r.top + 40); }
-    $('rlRes').innerHTML = `<small>SORTEADO</small><b>${esc(f.Titulo)}</b><p>${esc([f.Duracao, f.Genero, f.Onde].filter(Boolean).join(' · '))}</p><div class="rl-ac"><button class="btn sec2" data-a="roletaGira">Girar de novo</button><button class="btn pri" data-a="verFilme" data-id="${esc(f.ID)}">Ver o filme</button></div>`; $('rlRes').classList.add('on'); }, semMovimento() ? 50 : 4100);
+    if (!$('rlRes')) return; $('rlRes').innerHTML = `<small>SORTEADO</small><b>${esc(f.Titulo)}</b><p>${esc([f.Duracao, f.Genero, f.Onde].filter(Boolean).join(' · '))}</p><div class="rl-ac"><button class="btn sec2" data-a="roletaGira">Girar de novo</button><button class="btn pri" data-a="verFilme" data-id="${esc(f.ID)}">Ver o filme</button></div>`; $('rlRes').classList.add('on'); }, semMovimento() ? 50 : 4100);
 }
 
 // ---------- Descobertas (aparecem no Início) ----------
