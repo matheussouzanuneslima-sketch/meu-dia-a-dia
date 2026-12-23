@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '351', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '352', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4797,8 +4797,8 @@ const AREAS = [
   ['conquistas', 'trophy', 'Conquistas', '#d97706'], ['busca', 'search', 'Buscar', '#64748b'], ['ajustes', 'gear', 'Ajustes', '#64748b'],
 ];
 function telaMais() {
-  return `${cabeca('Apps', '', '')}
-  <div class="apps so-icone">${AREAS.map(([k, i, n, c]) => `<button class="appi" data-a="${k === 'busca' || k === 'texto' ? k : 'ir'}" data-v="${k}">${tile(i, c)}${n}</button>`).join('')}</div>`;
+  return `${cabeca('Apps', '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="ir" data-v="ajustes" aria-label="Ajustes">${ic('gear')}</button>`)}
+  <div class="apps so-icone apps4">${AREAS.filter(([k]) => k !== 'busca' && k !== 'ajustes').map(([k, i, n, c]) => `<button class="appi" data-a="${k === 'texto' ? k : 'ir'}" data-v="${k}">${tile(i, c)}${n}</button>`).join('')}</div>`;
 }
 
 const AUTOMACOES = [

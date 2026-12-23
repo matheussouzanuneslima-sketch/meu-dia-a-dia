@@ -6772,3 +6772,4 @@
   .aj2-sw { width: 44px; height: 26px; border-radius: 99px; background: rgba(127,127,127,.3); position: relative; flex: none; transition: background .2s; } .aj2-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; } .aj2-sw.on { background: #22c55e; } .aj2-sw.on::after { transform: translateX(18px); }
   .aj2-pdf { display: flex; gap: 10px; align-items: center; } .aj2-pdf select { flex: 1; }
   .mg-lista { margin-top: 4px; } .mg-lista .aj2-l > b { white-space: normal; }
+  @media (max-width: 899px) { #main .apps.apps4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } #main .apps.apps4 .appi { padding: 12px 2px 10px; font-size: 11.5px; border-radius: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #main .apps.apps4 .appi .tile { width: 42px; height: 42px; margin-bottom: 6px; } }
