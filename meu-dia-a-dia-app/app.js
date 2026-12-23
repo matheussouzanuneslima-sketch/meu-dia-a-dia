@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '337', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '338', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13964,7 +13964,7 @@ function ctSom(t) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (windo
     bcRiffle: () => { for (let k = 0; k < 28; k++) setTimeout(() => ctSom('tic'), 20 + k * (36 - k * .7) + Math.random() * 6); setTimeout(() => ctSom('bcDist'), 760); setTimeout(() => ctSom('bcMesa'), 980); },
     bate: () => { ruido(.2, 300, .9); nota(110, 0, .25, .14); }, vence: () => { [523, 659, 784].forEach((f, k) => nota(f, k * .08, .25)); } })[t](); } catch (e) {} }
 function ctMaoHtml(mao, ok, pref, sel, novo, pode) { const n = mao.length;
-  const fila = idx => { const m = idx.length, sob = m > 5 ? -Math.min(46, Math.ceil((m * 62 - 316) / (m - 1))) : -6;
+  const fila = idx => { const m = idx.length, av = Math.max(230, Math.min(window.innerWidth || 390, 600) - 74), sob = m > 1 && m * 62 - 6 * (m - 1) > av ? -Math.min(46, Math.ceil((m * 62 - av) / (m - 1))) : -6;
     return `<div class="ct-mao" style="--sob:${sob}px">${idx.map((i, q) => { const c = mao[i], a = q - (m - 1) / 2, k = ok(c, i);
     return `<button class="ct-b ${k ? 'ok' : pode ? 'nao' : ''} ${(Array.isArray(sel) ? sel.includes(i) : sel === i) ? 'sel' : ''} ${novo ? 'entra' : ''}" data-a="${pref}Carta" data-i="${i}" style="--i:${i};--g:${(a * Math.min(4, 26 / m)).toFixed(1)};--y:${(Math.abs(a) * Math.min(3, 18 / m)).toFixed(1)}" ${pode ? '' : 'disabled'} aria-label="Carta ${esc(String(c.v))} ${CT_C[c.c] ? CT_C[c.c].n : 'coringa'}">${ctCarta(c)}</button>`; }).join('')}</div>`; };
   const idx = mao.map((_, i) => i); if (n <= 12) return fila(idx); const h = Math.ceil(n / 2); return `<div class="ct-maos">${fila(idx.slice(0, h))}${fila(idx.slice(h))}</div>`; }
