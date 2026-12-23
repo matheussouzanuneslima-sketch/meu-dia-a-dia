@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '347', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '348', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16034,5 +16034,5 @@ Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let 
 function avisoConta() { if (avisoConta.feito || E.tela !== 'inicio' || !convidado() || Date.now() - num(ls.get('mdd_av_conta')) < 5 * 864e5) return; avisoConta.feito = true;
   setTimeout(() => { if (E.tela !== 'inicio' || $('veu').classList.contains('aberto') || document.body.classList.contains('travado')) { avisoConta.feito = false; return; }
     abrirVeu(`<div class="av-pop"><span class="av-g">${G_SVG}</span><h2>Conecte-se com sua conta</h2><p>E libere mais recursos.</p>
-      <button class="btnp av-ok" data-a="virarConta">Conectar</button><button class="av-nao" data-a="avContaFecha">Agora não</button></div>`, 'medio'); }, 2500); }
+      <button class="btnp av-ok" data-a="virarConta">Conectar</button><button class="av-nao" data-a="avContaFecha">Agora não</button></div>`, 'medio av-topo'); }, 2500); }
 Object.assign(ACOES, { avContaFecha: () => { ls.set('mdd_av_conta', Date.now()); fecharVeu(); } });

@@ -6755,3 +6755,6 @@
   .av-pop .av-g { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 22px rgba(0,0,0,.16); margin-bottom: 14px; } .av-pop .av-g svg { width: 30px; height: 30px; }
   .av-pop h2 { margin: 0 0 6px; } .av-pop p { margin: 0 0 18px; opacity: .7; }
   .av-pop .av-ok { width: 100%; } .av-pop .av-nao { margin-top: 10px; border: 0; background: none; color: inherit; opacity: .6; font: inherit; font-weight: 600; padding: 8px 16px; }
+  #veu:has(.painel.av-topo) { align-items: flex-start !important; justify-content: center; }
+  #veu .painel.av-topo { position: relative; margin: calc(env(safe-area-inset-top, 0px) + 14px) 14px 0 !important; width: auto !important; max-width: 420px; height: auto !important; max-height: none !important; border-radius: 26px !important; animation: avDesce .38s cubic-bezier(.2,.9,.3,1.1) both !important; transform: none !important; }
+  @keyframes avDesce { from { opacity: 0; transform: translateY(-40px) scale(.97); } }
