@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '338', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '339', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -946,9 +946,10 @@ function ajustarBordaAndroid() {
 addEventListener('resize', ajustarBordaAndroid); setTimeout(ajustarBordaAndroid, 0);
 // Painel em tela cheia no celular: usa a altura real da tela (alguns navegadores medem 100vh/100dvh errado)
 function ajustarTeclado() { const v = $('veu'), vv = window.visualViewport; if (!v || !vv || innerWidth >= 900) return;
-  if (v.classList.contains('aberto') && vv.height < innerHeight * .86) { v.style.top = vv.offsetTop + 'px'; v.style.height = vv.height + 'px'; v.style.bottom = 'auto'; } else { v.style.top = v.style.height = v.style.bottom = ''; }
+  const ae = document.activeElement, digitando = ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable), z = parseFloat(document.documentElement.style.zoom) || 1;
+  if (v.classList.contains('aberto') && digitando && vv.height < innerHeight * .86) { v.style.top = vv.offsetTop / z + 'px'; v.style.height = vv.height / z + 'px'; v.style.bottom = 'auto'; } else { v.style.top = v.style.height = v.style.bottom = ''; }
   const m = $('chMsgs'); if (m && document.activeElement && document.activeElement.id === 'chTxt') m.scrollTop = m.scrollHeight; }
-if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarTeclado); visualViewport.addEventListener('scroll', ajustarTeclado); }
+if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarTeclado); visualViewport.addEventListener('scroll', ajustarTeclado); } document.addEventListener('focusout', () => setTimeout(ajustarTeclado, 120));
 // altura fixa do fundo animado: só muda ao girar a tela, nunca quando o teclado abre
 // em celular simples, o fundo animado descansa enquanto a tela rola
 if (fraco()) { let tR; addEventListener('scroll', () => { const h = document.documentElement; if (!h.classList.contains('rolando')) h.classList.add('rolando'); clearTimeout(tR); tR = setTimeout(() => h.classList.remove('rolando'), 160); }, { passive: true }); }
