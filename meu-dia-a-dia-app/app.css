@@ -6749,3 +6749,4 @@
   .dt2-bts a, .dt2-bts button { min-width: 0; text-align: center; line-height: 1.15; }
   #main .chips:not(.mini), #main .fm-filtros { overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important; padding-top: 3px !important; padding-bottom: 8px !important; }
   #bnav button.so-ic .lb { display: none !important; }
+  .dn-btk { display: contents; cursor: pointer; } .dn-btk > div { cursor: pointer; }

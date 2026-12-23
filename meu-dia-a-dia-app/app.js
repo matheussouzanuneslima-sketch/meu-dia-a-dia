@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '344', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '345', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11428,9 +11428,9 @@ async function abrirPainelDono() {
   const telas = {}; us.forEach(u => Object.entries(u.telas || {}).forEach(([k, v]) => { const n = NOMES_TELA[k] || k; telas[n] = (telas[n] || 0) + num(v); }));
   const totTelas = Math.max(...Object.values(telas), 1), erros = us.flatMap(u => (u.erros || []).map(e => Object.assign({ quem: u.nome }, e))).sort((a, b) => b.em - a.em).slice(0, 12);
   const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
-  E.dnUs = us; E.dnExcl = excl; E.dnAba = E.dnAba || 'geral'; pintarPainelDono();
+  E.dnUs = us; E.dnExclTodas = excl; E.dnAba = E.dnAba || 'geral'; pintarPainelDono();
 }
-function pintarPainelDono() { const us = E.dnUs || [], excl = E.dnExcl || [], agora = Date.now(), dia = 864e5, hoje = hojeIso(), a = E.dnAba || 'geral';
+function pintarPainelDono() { let ocultas = []; try { ocultas = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const us = E.dnUs || [], excl = (E.dnExclTodas || []).filter(u => !ocultas.includes(u.uid)), agora = Date.now(), dia = 864e5, hoje = hojeIso(), a = E.dnAba || 'geral';
   const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
   const diasDe = u => Object.keys(u.dias || {}).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort(), ini = u => diasDe(u)[0] || String(u.dia || '').slice(0, 10) || hoje;
   const ativosEm = d => us.filter(u => (u.dias || {})[d] || (d === hoje && agora - num(u.ultimo) < dia)).length, ativos = n => us.filter(u => agora - num(u.ultimo) < n * dia).length;
@@ -11457,7 +11457,7 @@ function pintarPainelDono() { const us = E.dnUs || [], excl = E.dnExcl || [], ag
     <div class="dn-cd"><div class="dn-t">Novas por semana <small id="dnTip2">últimas 8 semanas</small></div>${novos}</div>
     <div class="dn-cd dn-2">${rosca(conta('so'), 'Aparelho')}${rosca(conta('tema'), 'Tema')}</div>
     <div class="dn-cd"><div class="dn-t">Versão <small>${vAt} de ${us.length} na atual (v${APP_VERSAO})</small></div><div class="dn-prog"><i style="width:${us.length ? vAt / us.length * 100 : 0}%"></i></div>
-      <div class="dn-mini">${kpi(us.filter(u => u.instalado).length, 'instalaram')}${kpi(excl.length, 'excluíram a conta')}${kpi(errs.length, 'erros diferentes')}</div></div>`;
+      <div class="dn-mini">${kpi(us.filter(u => u.instalado).length, 'instalaram')}${excl.length ? `<div class="dn-btk" data-a="dnNaoContar">${kpi(excl.length, 'excluíram a conta')}</div>` : kpi(0, 'excluíram a conta')}${kpi(errs.length, 'erros diferentes')}</div></div>`;
   if (a === 'telas') corpo = `<div class="dn-cd"><div class="dn-t">Telas mais abertas <small>${ttot.toLocaleString('pt-BR')} aberturas</small></div>${tl.map(([n, v], k) => `<div class="dn-tl"><span>${esc(n)}</span><div><i style="width:${v / tl[0][1] * 100}%" class="${k < 3 ? 'top' : ''}"></i></div><em>${Math.round(v / ttot * 100)}%</em><small>${plural(quem[n] || 0, 'pessoa', 'pessoas')}</small></div>`).join('') || '<p class="vazio">Sem dados ainda.</p>'}</div>`;
   if (a === 'pessoas') { const q = String(E.dnQ || '').toLowerCase(), l = us.filter(u => !q || String(u.nome).toLowerCase().includes(q)).sort((x, y) => num(y.ultimo) - num(x.ultimo));
     corpo = `<div class="dn-busca">${ic('search')}<input id="dnQ" placeholder="Buscar pessoa" value="${esc(E.dnQ || '')}" autocomplete="off"></div><div class="dn-pl">${l.map(u => { const d30 = diasDe(u).filter(d => d >= somaDias(hoje, -29)).length, on = agora - num(u.ultimo) < 15 * 60e3, hj = agora - num(u.ultimo) < dia;
@@ -16024,3 +16024,7 @@ function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins
 window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
   if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch (e) { return false; } };
 if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch (e) {} }, 4000); }
+
+/* Painel: contas de teste excluídas deixam de contar (o registro fica, só não entra na conta) */
+Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
+  toast(`Não contar ${novas.length === 1 ? 'esta conta excluída' : novas.length + ' contas excluídas'}?`, false, { txt: 'Não contar', fn: () => { salvarConfig({ DnOcultas: JSON.stringify(o.concat(novas)) }, ''); pintarPainelDono(); toast('Pronto'); } }); } });
