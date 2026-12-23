@@ -6750,3 +6750,4 @@
   #main .chips:not(.mini), #main .fm-filtros { overflow-x: auto !important; overflow-y: hidden !important; flex-wrap: nowrap !important; padding-top: 3px !important; padding-bottom: 8px !important; }
   #bnav button.so-ic .lb { display: none !important; }
   .dn-btk { display: contents; cursor: pointer; } .dn-btk > div { cursor: pointer; }
+  .dn-pi .dn-em { opacity: .85 !important; font-weight: 600; }
