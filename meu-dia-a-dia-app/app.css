@@ -6569,3 +6569,43 @@
   #veu .visuais:not(.fechado) > button b, #veu .paletas:not(.fechado) > button b { display: block; white-space: nowrap; overflow: hidden; max-width: 100%; }
   /* Cores: 3 por linha, só as bolinhas e o nome */
   #veu .paletas:not(.fechado) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } #veu .paletas:not(.fechado) > button { padding: 10px 8px; justify-items: center; text-align: center; gap: 6px; } #veu .paletas:not(.fechado) .gr { display: none; } #veu .paletas:not(.fechado) .pl i { width: 20px; height: 20px; margin-left: -7px; } #veu .paletas:not(.fechado) .pl i:first-child { margin-left: 0; } #veu .paletas:not(.fechado) b { font-size: 12px; }
+  /* ===== Fundos novos ===== */
+  /* gradiente vivo */
+  .fx-malha i.fdml { animation: fdMalha var(--d) ease-in-out var(--dl) infinite alternate; }
+  .fx-malha b { width: 75cqw; height: 75cqw; border-radius: 50%; background: radial-gradient(circle, var(--c) 0%, color-mix(in srgb, var(--c) 40%, transparent) 40%, transparent 68%); filter: blur(calc(30px * var(--k))); opacity: .5; }
+  .fx-malha.esc b, html[data-theme="dark"] .fx-malha b { opacity: .32; }
+  @keyframes fdMalha { 0% { transform: translate3d(0, 0, 0) scale(1); } 33% { transform: translate3d(18cqw, 10cqh, 0) scale(1.2); } 66% { transform: translate3d(-12cqw, 18cqh, 0) scale(.9); } 100% { transform: translate3d(8cqw, -8cqh, 0) scale(1.1); } }
+  /* ondas */
+  .fx-ondas i.fdon { left: 0; top: auto; bottom: calc(var(--y) * 1cqh - 2px); width: 200cqw; height: 22cqh; display: flex; animation: fdOnda var(--d) linear var(--dl) infinite; opacity: var(--o); }
+  .fx-ondas i.fdon svg { width: 100cqw; height: 100%; flex: none; } .fx-ondas path { fill: #38bdf8; } .fx-ondas.esc path, html[data-theme="dark"] .fx-ondas path { fill: #0ea5e9; }
+  .fx-ondas i.fdon:nth-child(2) path { fill: #22d3ee; } .fx-ondas i.fdon:nth-child(3) path { fill: #818cf8; }
+  @keyframes fdOnda { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100cqw, 0, 0); } }
+  /* nebulosa */
+  .fx-nebulosa i.fdnb { animation: fdNeb var(--d) ease-in-out var(--dl) infinite alternate; }
+  .fx-nebulosa i.fdnb b { width: 95cqw; height: 60cqh; border-radius: 45% 55% 60% 40%; background: radial-gradient(ellipse, var(--c) 0%, color-mix(in srgb, var(--c) 35%, transparent) 45%, transparent 70%); filter: blur(calc(40px * var(--k))); opacity: .45; }
+  .fx-nebulosa:not(.esc) i.fdnb b { opacity: .22; }
+  .fx-nebulosa i.nbp b { width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: fdPisca ease-in-out infinite alternate; }
+  .fx-nebulosa:not(.esc) i.nbp b { background: #6d5bd0; box-shadow: none; opacity: .5; }
+  @keyframes fdNeb { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 100% { transform: translate3d(10cqw, 8cqh, 0) rotate(25deg) scale(1.25); } }
+  @keyframes fdPisca { from { opacity: .15; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+  /* holográfico */
+  .fx-holo i.fdho { left: -50cqw; top: -50cqh; width: 200cqw; height: 200cqh; animation: fdHolo var(--d) ease-in-out var(--dl) infinite alternate; }
+  .fx-holo i.fdho b { width: 100%; height: 100%; background: linear-gradient(var(--r), transparent 35%, rgba(244,114,182,.22) 42%, rgba(129,140,248,.22) 48%, rgba(34,211,238,.22) 54%, rgba(163,230,53,.16) 60%, transparent 67%); filter: blur(calc(14px * var(--k))); }
+  .fx-holo.esc i.fdho b, html[data-theme="dark"] .fx-holo i.fdho b { opacity: .7; }
+  @keyframes fdHolo { from { transform: translate3d(-18cqw, -10cqh, 0); } to { transform: translate3d(18cqw, 10cqh, 0); } }
+  /* neon */
+  .fx-grade i.fdgr { left: -50cqw; top: 58cqh; width: 200cqw; height: 60cqh; perspective: 260px; animation: none; overflow: hidden; }
+  .fx-grade i.fdgr b { width: 100%; height: 200%; transform-origin: 50% 0; transform: rotateX(62deg); background-image: linear-gradient(rgba(236,72,153,.55) 2px, transparent 2px), linear-gradient(90deg, rgba(168,85,247,.5) 2px, transparent 2px); background-size: 48px 48px; animation: fdGrade 2.4s linear infinite; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%); mask-image: linear-gradient(to bottom, transparent, #000 35%); }
+  .fx-grade:not(.esc) i.fdgr b { opacity: .45; }
+  .fxc.mini.fx-grade i.fdgr b { background-size: 16px 16px; animation-duration: 1.6s; }
+  @keyframes fdGrade { from { background-position: 0 0; } to { background-position: 0 48px; } }
+  .fx-grade i.fdgr-sol { left: 50%; top: 40cqh; animation: none; transform: translateX(-50%); }
+  .fx-grade i.fdgr-sol b { width: 42cqw; height: 42cqw; border-radius: 50%; background: linear-gradient(#fbbf24, #f472b6 60%, #a855f7); -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 9%, transparent 9% 11%); mask-image: repeating-linear-gradient(to bottom, #000 0 9%, transparent 9% 11%); opacity: .55; filter: drop-shadow(0 0 18px rgba(244,114,182,.6)); }
+  .fx-grade:not(.esc) i.fdgr-sol b { opacity: .3; }
+  /* prévia do escuro profundo */
+  .tema-op .mt.esc.prof { background: radial-gradient(120% 80% at 50% 0%, #2a2540, #0b0a12) !important; box-shadow: inset 0 0 0 1px rgba(160,140,255,.35); }
+  /* Fosco de verdade: cartão translúcido para o desfoque aparecer */
+  html body.fosco #main .card:not([class*="dest-"]):not(.escuro):not(.saldo2), html body.fosco #main .kpi { background: color-mix(in srgb, var(--card) 82%, transparent) !important; }
+  html[data-theme="dark"] body.fosco #main .card:not([class*="dest-"]):not(.escuro):not(.saldo2), html[data-theme="dark"] body.fosco #main .kpi { background: color-mix(in srgb, var(--card) 70%, transparent) !important; }
+  html.leve body.fosco #main .card:not([class*="dest-"]):not(.escuro):not(.saldo2), html.leve body.fosco #main .kpi { background: color-mix(in srgb, var(--card) 96%, transparent) !important; }
+  .fx-ondas i.fdon { height: 30cqh; } .fx-ondas i.fdon:nth-child(1) { opacity: .45; }

@@ -159,7 +159,7 @@ const PESOS_FONTE = { 'DM Serif Display': '400', 'Abril Fatface': '400', 'Bebas 
 const FONTE_TITULO = ['DM Serif Display', 'Abril Fatface', 'Bebas Neue', 'Archivo Black', 'Righteous', 'Lobster', 'Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Unbounded', 'Special Elite', 'VT323', 'Instrument Serif', 'Amatic SC', 'Indie Flower', 'Shadows Into Light', 'Bungee', 'Shrikhand'];
 const FONTE_TIPO = f => ['Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Lobster', 'Indie Flower', 'Shadows Into Light', 'Amatic SC'].includes(f) ? 'Cursiva' : ['Courier Prime', 'Space Mono', 'IBM Plex Mono', 'Special Elite', 'VT323'].includes(f) ? 'Máquina' : ['Lora', 'Playfair Display', 'Fraunces', 'Merriweather', 'DM Serif Display', 'Abril Fatface', 'Cormorant Garamond', 'EB Garamond', 'Instrument Serif'].includes(f) ? 'Serifada' : ['Bebas Neue', 'Archivo Black', 'Righteous', 'Unbounded', 'Bungee', 'Shrikhand'].includes(f) ? 'Forte' : 'Moderna';
 const urlFonte = fs => 'https://fonts.googleapis.com/css2?' + fs.map(f => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@' + (PESOS_FONTE[f] || '400;500;600;700;800')).join('&') + '&display=swap';
-const LOGOS = { 'Check': 'check', 'Sol': 'sun', 'Lua': 'moon', 'Estrela': 'star', 'Coração': 'heart', 'Alvo': 'target', 'Livro': 'book', 'Sorriso': 'smile', 'Troféu': 'trophy', 'Calendário': 'calendar' };
+const LOGOS = { 'Check': 'check', 'Sol': 'sun', 'Lua': 'moon', 'Estrela': 'star', 'Coração': 'heart', 'Alvo': 'target', 'Livro': 'book', 'Sorriso': 'smile', 'Troféu': 'trophy', 'Calendário': 'calendar', 'Folha': 'leaf', 'Faísca': 'sparkle', 'Fogo': 'fire', 'Planeta': 'globe', 'Presente': 'gift', 'Gota': 'drop', 'Paleta': 'palette', 'Varinha': 'wand', 'Porquinho': 'piggy', 'Avião': 'plane', 'Casa': 'home', 'Sino': 'bell', 'Pôr do sol': 'sunset', 'Chuva': 'umbrella' };
 const logoIc = () => LOGOS[cfg('Logo', 'Check')] || 'check';
 function aplicarFonte(previa) {
   const nome = FONTES[previa || cfg('Fonte', 'Urbanist (padrão)')] || 'Urbanist';
@@ -176,7 +176,7 @@ function aplicarLogo() {
   let ln = document.querySelector('link[rel="icon"]'); if (ln) ln.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 // ---------- Efeito de fundo (Aparência): partículas atrás dos cartões ----------
-const PARTICULAS_TEMA = { 'Oceano': 'bolhas', 'Floresta': 'vagalumes', 'Galáxia': 'estrelas', 'Neon': 'luzes', 'Natal': 'neve', 'Carnaval': 'confete', 'Páscoa': 'ovo', 'São João': 'faisca', 'Ano Novo': 'brilho' };
+const PARTICULAS_TEMA = { 'Oceano': 'ondas', 'Floresta': 'vagalumes', 'Galáxia': 'estrelas', 'Neon': 'luzes', 'Natal': 'neve', 'Carnaval': 'confete', 'Páscoa': 'ovo', 'São João': 'faisca', 'Ano Novo': 'brilho' };
 const FUNDOS = {
   'Do tema': { d: 'Segue o tema: neve no Natal, confete no Carnaval…' },
   'Nenhum': { d: 'Fundo limpo' },
@@ -186,7 +186,6 @@ const FUNDOS = {
   'Estrelas': { k: 'estrelas', d: 'Brilhos e estrela cadente' },
   'Vaga-lumes': { k: 'vagalumes', d: 'Luzinhas passeando' },
   'Folhas': { k: 'folhas', d: 'Outono girando no ar' },
-  'Bolhas': { k: 'bolhas', d: 'Bolhas de sabão furta-cor' },
   'Luzes': { k: 'luzes', d: 'Luzes desfocadas de festa' },
   'Aurora': { k: 'aurora', d: 'Faixas de cor no céu' },
   'Neve': { k: 'neve', d: 'Flocos caindo devagar' },
@@ -194,6 +193,11 @@ const FUNDOS = {
   'Faíscas': { k: 'faisca', d: 'Fogueira subindo' },
   'Ovinhos': { k: 'ovo', d: 'Ovos de Páscoa pintados' },
   'Brilho dourado': { k: 'brilho', d: 'Dourado de Ano Novo' },
+  'Gradiente vivo': { k: 'malha', d: 'Cores que se misturam devagar' },
+  'Ondas': { k: 'ondas', d: 'Mar em camadas' },
+  'Nebulosa': { k: 'nebulosa', d: 'Nuvens de cor no espaço' },
+  'Holográfico': { k: 'holo', d: 'Brilho furta-cor' },
+  'Neon': { k: 'grade', d: 'Grade neon e sol no horizonte' },
 };
 // celular mais simples (poucos núcleos ou pouca memória): menos partículas e sem desfoque de vidro
 function fraco() { if (fraco.v === undefined) { try { fraco.v = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch (e) { fraco.v = false; } } return fraco.v; }
@@ -227,6 +231,11 @@ function fundoHtml(k, mini) {
     case 'bolhas': return rep(18, () => p('fdSobe', r(10, 18), `--s:${r(14, 44)};--h:${r(0, 360)}deg;animation-duration:${r(1.8, 3)}s`, `--dx:${r(-60, 60)}`));
     case 'confete': return rep(48, () => { const s = r(7, 13); return p('fdCai', r(6, 11), `--s:${s};--c:${pega(['#a855f7', '#ec4899', '#facc15', '#22c55e', '#3b82f6', '#f97316', '#14b8a6'])};--ry:${r(-1, 1)};--f:${pega(['30% / 50%', '2px', '50%'])};animation-duration:${r(.9, 1.8)}s`, `--dx:${r(-70, 70)}`); });
     case 'luzes': return rep(14, () => p('fdVaga', r(24, 40), `--s:${r(50, 130)};--c:${pega(['#f472b6', '#a78bfa', '#60a5fa', '#fbbf24', '#34d399', '#fb7185'])};animation-duration:${r(4, 8)}s;animation-delay:-${r(0, 8)}s`, `--fy:${r(0, .95)};--a:${r(-120, 120)}px;--b:${r(-120, 120)}px;--c:${r(-120, 120)}px;--e:${r(-120, 120)}px`));
+    case 'malha': return [['#f472b6', .0, .05, 26], ['#818cf8', .55, .0, 32], ['#22d3ee', .1, .55, 29], ['#fbbf24', .6, .6, 35], ['#a78bfa', .3, .3, 23]].map(([c, x, y, d], i) => `<i class="fdml" style="--fx:${x - .15};--fy:${y - .1};--d:${d}s;--dl:-${i * 4}s"><b style="--c:${c}"></b></i>`).join('');
+    case 'ondas': return [0, 1, 2].map(i => `<i class="fdon" style="--d:${14 + i * 5}s;--dl:-${i * 3}s;--o:${.5 - i * .12};--y:${i * 7}"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 ${20 + i * 8} 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 ${20 + i * 8} 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg></i>`).join('');
+    case 'nebulosa': return [['#7c3aed', .05, .1, 40], ['#db2777', .5, .3, 46], ['#2563eb', .15, .6, 52]].map(([c, x, y, d], i) => `<i class="fdnb" style="--fx:${x - .2};--fy:${y - .15};--d:${d}s;--dl:-${i * 9}s"><b style="--c:${c}"></b></i>`).join('') + rep(30, () => `<i class="fdpt nbp" style="--fx:${r(0, 1)};--fy:${r(0, 1)}"><b style="--s:${r(1.5, 3.2)};animation-duration:${r(2, 5)}s;animation-delay:-${r(0, 5)}s"></b></i>`);
+    case 'holo': return [0, 1, 2].map(i => `<i class="fdho" style="--d:${16 + i * 6}s;--dl:-${i * 6}s;--r:${-25 + i * 20}deg"><b></b></i>`).join('');
+    case 'grade': return `<i class="fdgr-sol"><b></b></i><i class="fdgr"><b></b></i>`;
     case 'aurora': return [['#22d3ee', '#34d399', .05, .02], ['#a78bfa', '#22d3ee', .45, .08], ['#34d399', '#a3e635', .2, .2], ['#f472b6', '#a78bfa', .6, .3]].map(([a, b, x, y], i) => `<i class="fdau" style="--d:${20 + i * 6}s;--dl:-${i * 5}s;--fx:${x - .2};--fy:${y - .12}"><b style="--c1:${a};--c2:${b}"></b></i>`).join('');
     case 'faisca': return rep(36, () => p('fdSobe', r(4, 8), `--s:${r(3, 8)};animation-duration:${r(.5, 1.1)}s`, `--dx:${r(-70, 70)}`));
     case 'ovo': return rep(16, () => { const s = r(11, 18); return p('fdCai', r(11, 18), `--s:${s};--c:${pega(['#f9a8d4', '#93c5fd', '#fde68a', '#86efac', '#c4b5fd', '#fdba74'])};animation-duration:${r(2.4, 4)}s`, `--dx:${r(-40, 40)}`); });
@@ -262,7 +271,8 @@ function fundoFx(tipo) {
   n = document.createElement('div'); n.id = 'fundoFx'; n.className = 'fxc fx-' + tipo + (esc_ ? ' esc' : ''); n.dataset.t = chave; n.setAttribute('aria-hidden', 'true'); n.innerHTML = fundoHtml(tipo); document.body.prepend(n);
 }
 const FUNDO_TILE = { petalas: 'linear-gradient(160deg,#fff1f5,#fbd5e3)', coracoes: 'linear-gradient(160deg,#fff1f2,#fecdd3)', chuva: 'linear-gradient(170deg,#2f3338,#6b7078)', estrelas: 'linear-gradient(170deg,#0b1026,#1e2a5a)', vagalumes: 'linear-gradient(170deg,#0c1a14,#1d3b2c)', folhas: 'linear-gradient(160deg,#fff7ed,#fed7aa)', bolhas: 'linear-gradient(170deg,#7dd3fc,#c4b5fd)', luzes: 'linear-gradient(170deg,#1e1033,#3b1d4f)', aurora: 'linear-gradient(180deg,#05111f,#0b2a3a)', neve: 'linear-gradient(170deg,#1e3a5f,#4b77a8)', confete: 'linear-gradient(160deg,#faf5ff,#e9d5ff)', faisca: 'linear-gradient(0deg,#7c2d12,#1c0d06 70%)', ovo: 'linear-gradient(160deg,#fdf8f3,#fde7f0)', brilho: 'linear-gradient(170deg,#0b0b14,#2a2210)' };
-const FUNDO_ESCURO = ['chuva', 'estrelas', 'vagalumes', 'luzes', 'aurora', 'neve', 'faisca', 'brilho'];
+const FUNDO_ESCURO = ['chuva', 'estrelas', 'vagalumes', 'luzes', 'aurora', 'neve', 'faisca', 'brilho', 'nebulosa', 'grade'];
+Object.assign(FUNDO_TILE, { malha: 'linear-gradient(160deg,#fdf2f8,#e0e7ff)', ondas: 'linear-gradient(180deg,#e0f2fe,#bae6fd)', nebulosa: 'linear-gradient(170deg,#0b0820,#1c1240)', holo: 'linear-gradient(135deg,#f5f3ff,#ecfeff)', grade: 'linear-gradient(180deg,#120424,#2a0a4a)' });
 function fundoPreview(o) {
   const k = FUNDOS[o] && FUNDOS[o].k;
   if (!k) return `<i class="fx-pv ${o === 'Nenhum' ? 'nada' : 'tema'}">${o === 'Nenhum' ? '' : ic('wand')}</i>`;
@@ -325,7 +335,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '361', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '362', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4891,14 +4901,13 @@ function abrirConfig(grupo) {
         return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i>`; } },
       { k: 'Fundo', l: 'Fundo', t: 'visual', cw: 'ap-c', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
       { k: 'Estilo', l: 'Cartões', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
-      { k: 'Tema', l: 'Claro ou escuro', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+      { k: 'Tema', l: 'Claro ou escuro', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Escuro profundo', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Escuro profundo' ? 'esc prof' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'EscuroHoras', l: 'Horário do escuro', t: 'sel', oculto: cfg('Tema', 'Claro') !== 'Pelo horário', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
-      { k: 'EscuroProfundo', l: 'Brilho no escuro', t: 'bool' },
       { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i>` },
       { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }, { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
       { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' }],
-    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
-    salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
+    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro') === 'Escuro' && cfg('EscuroProfundo', 'não') === 'sim' ? 'Escuro profundo' : cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
+    salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.Tema === 'Escuro profundo' ? 'sim' : 'não'; if (o.Tema === 'Escuro profundo') o.Tema = 'Escuro'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
     titulo: 'Faculdade', campos: [{ k: 'Curso', l: 'Nome do curso' }, { k: 'SemestreAtual', l: 'Semestre atual', t: 'num', meia: 1 }, { k: 'TotalSemestres', l: 'Total de semestres', t: 'num', meia: 1 },
