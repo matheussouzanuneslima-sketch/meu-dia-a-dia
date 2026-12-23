@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '357', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '358', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3099,7 +3099,7 @@ function secFixos() {
   return `<div class="card" id="fin-fixos"><div class="sec">Fixos do mês <button class="lk" data-a="novoFixo">+ Fixo</button></div>
     ${fixos.map(r => { const ok = feitos.has('fixo:' + r.ID + ':' + ym);
       return `<div class="row" data-a="editarFixo" data-id="${esc(r.ID)}"><div class="ic">${r.Tipo === 'Entrada' ? ic('money') : ICONE_CAT[r.Categoria] || ic('repeat')}</div>
-      <div class="t"><b>${esc(r.Descricao)}</b><small>${textoDiaFixo(r)} · ${esc(r.Categoria || '')}${r.Pagamento ? ' · ' + esc(r.Pagamento) : ''}</small>${(rn => rn ? `<div class="fixo-dur ${rn.n <= 3 ? 'logo' : ''}">🔁 ${rn.n === 0 ? 'Renova hoje' : rn.n === 1 ? 'Renova amanhã' : `Renova em ${rn.n} dias`}</div>` : `<div class="fixo-dur">${duracaoFixo(r, ym)}</div>`)(ehAssin(r) && !fimFixo(r) ? proxAssin(r, feitos) : null)}</div>
+      <div class="t"><b>${esc(r.Descricao)}</b><small>${textoDiaFixo(r)}${r.Categoria ? ' · ' + esc(r.Categoria) : ''}</small>${(rn => rn ? `<div class="fixo-dur ${rn.n <= 3 ? 'logo' : ''}">🔁 ${rn.n === 0 ? 'Renova hoje' : rn.n === 1 ? 'Renova amanhã' : `Renova em ${rn.n} dias`}</div>` : fimFixo(r) ? `<div class="fixo-dur">${duracaoFixo(r, ym)}</div>` : '')(ehAssin(r) && !fimFixo(r) ? proxAssin(r, feitos) : null)}</div>
       <div style="text-align:right"><div class="val">${r.Varia === true ? '~ ' : ''}${brl(r.Valor)}</div>${r.Ativo === false ? '<span class="pill pn">Pausado</span>' : !fixoValeEm(r, ym) ? '<span class="pill pn">Encerrado</span>' : fixoAConfirmar(r, ym, feitos) ? `<button class="pill pb" data-a="confirmarFixo" data-id="${esc(r.ID)}">Confirmar valor</button>` : ok ? '<span class="pill pg">' + (r.Tipo === 'Entrada' ? 'Recebido' : 'Lançado') + '</span>' : '<span class="pill pb">' + fmtCurto(dataDoFixo(r, ym)) + '</span>'}</div></div>`; }).join('') || '<div class="vazio">Nenhum fixo ainda.</div>'}
     ${fixos.length ? `<div class="lin" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line)"><span>Gastos fixos por mês</span><span>${brl(totFixos)}</span></div>${assin.length ? `<div class="lin" style="margin-top:6px"><span>${plural(assin.length, 'assinatura', 'assinaturas')}</span><span>${brl(totAs)}/mês · ${brl(totAs * 12)}/ano</span></div>` : ''}${totEnt ? `<div class="lin" style="margin-top:6px"><span>Entradas fixas por mês</span><span class="pos">${brl(totEnt)}</span></div>` : ''}` : ''}</div>`;
 }
@@ -16066,5 +16066,8 @@ Object.assign(ACOES, {
 });
 
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
-function caberLinha() { document.querySelectorAll('#main .di-dist + .leg, #main .kpis.k3 .kpi .l, #main .mos > .sec').forEach(e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth + 1 && f > 5 && n++ < 60) { f -= .5; alvo.style.fontSize = f + 'px'; } }); }
+function caberLinha() {
+  const fit = e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > 5 && n++ < 60) { f -= .5; alvo.style.fontSize = f + 'px'; } return [alvo, f]; };
+  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta'].forEach(sel => {
+    const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.fontSize = min + 'px'); }); }
 (() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();

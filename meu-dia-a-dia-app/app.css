@@ -6557,3 +6557,6 @@
   #main .di-dist + .leg { flex-wrap: nowrap; justify-content: space-between; gap: 6px; font-size: 11px; white-space: nowrap; } #main .di-dist + .leg span { gap: 4px; flex: none; } #main .di-dist + .leg i { width: 8px; height: 8px; }
   #main .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } #main .kpis.k3 .kpi { padding: 12px 10px; } #main .kpis.k3 .kpi .l { white-space: nowrap; font-size: 10.5px; }
   #main .di-dist + .leg, #main .kpis.k3 .kpi .l, #main .mos > .sec { overflow: hidden; white-space: nowrap; } #main .mos > .sec { display: flex; align-items: baseline; gap: 8px; } #main .mos > .sec > span { margin-left: auto; font-size: .8em; }
+  #fin-fixos .row .t { min-width: 0; } #fin-fixos .row .t > small { display: block; white-space: nowrap; overflow: hidden; }
+  #main .cat-r { gap: 8px; } #main .cat-r .t b, #main .cat-r .t small, #main .cat-r .v .delta { display: block; white-space: nowrap; overflow: hidden; } @media (max-width: 480px) { #main .cat-r .mini { width: 52px !important; } #main .cat-r .v { min-width: 0; } }
+  #fin-fixos .row .t > b { display: block; white-space: nowrap; overflow: hidden; }
