@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '359', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '360', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1076,7 +1076,7 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     if (c.t === 'sel' && !c.menu && c.op.filter(o => o !== '').length <= 6 && c.op.every(o => String(c.nomes && c.nomes[o] != null ? c.nomes[o] : o).length <= 22)) {
       const op = c.op.includes(v) || v === '' ? c.op : c.op.concat(v), atual = v === '' && !op.includes('') ? op[0] : v;
       const nome = o => c.nomes && c.nomes[o] != null ? c.nomes[o] : o === '' ? 'Nenhum' : /[A-Z]/.test(o) && o === o.toUpperCase() ? maiuscula(String(o).toLowerCase()) : o;
-      return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(atual)}"><div class="opcs">${op.map(o => `<button type="button" class="${String(o) === String(atual) ? 'on' : ''}" data-a="pickOp" data-campo="${id}" data-v="${esc(o)}">${esc(nome(o))}</button>`).join('')}</div>${ajuda}</div>`;
+      return `<div class="campo" ${c.oculto ? 'hidden' : ''}>${c.l}<input type="hidden" id="${id}" value="${esc(atual)}"><div class="opcs">${op.map(o => `<button type="button" class="${String(o) === String(atual) ? 'on' : ''}" data-a="pickOp" data-campo="${id}" data-v="${esc(o)}">${esc(nome(o))}</button>`).join('')}</div>${ajuda}</div>`;
     }
     if (c.t === 'sel') { const op = c.op.includes(v) || v === '' ? c.op : c.op.concat(v);
       return `<label class="campo">${c.l}<select id="${id}">${op.map(o => `<option value="${esc(o)}" ${String(o) === String(v) ? 'selected' : ''}>${esc(c.nomes && c.nomes[o] != null ? c.nomes[o] : o)}</option>`).join('')}</select>${ajuda}</label>`; }
@@ -4887,17 +4887,17 @@ function abrirConfig(grupo) {
   }); perfilModo(false); const nc = $('f_Nome'); if (nc && !$('pfMold')) nc.closest('.campo').insertAdjacentHTML('afterend', moldurasHtml()); }
   else if (grupo === 'aparencia') abrirForm({
     titulo: 'Aparência',
-    campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS).filter(k => !(TEMAS_PRONTOS[k] || {}).loja || lojaTem('tema:' + k) || cfg('TemaPronto', '') === k), prev: o => { const t = TEMAS_PRONTOS[o];
+    campos: [{ k: 'TemaPronto', l: 'Tema pronto', t: 'visual', cw: 'ap-c', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS).filter(k => !(TEMAS_PRONTOS[k] || {}).loja || lojaTem('tema:' + k) || cfg('TemaPronto', '') === k), prev: o => { const t = TEMAS_PRONTOS[o];
         return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i>`; } },
-      { k: 'Fundo', l: 'Efeito de fundo', t: 'visual', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
-      { k: 'Estilo', l: 'Visual dos cartões', t: 'visual', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
-      { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
-      { k: 'EscuroHoras', l: 'Escuro pelo horário: quando', t: 'sel', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
-      { k: 'EscuroProfundo', l: 'Escuro com profundidade (camadas e brilho nas bordas)', t: 'bool' },
-      { k: 'Cor', l: 'Cor do app', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Efeito de vidro (barra de baixo, avisos e fotos)', t: 'visual', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
-      { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
-      { k: 'Festas', l: 'Enfeitar o app em datas especiais (Carnaval, Páscoa, São João, Ano Novo e seu aniversário marcado em Datas)', t: 'bool' },
-      { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
+      { k: 'Fundo', l: 'Fundo', t: 'visual', cw: 'ap-c', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
+      { k: 'Estilo', l: 'Cartões', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+      { k: 'Tema', l: 'Claro ou escuro', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
+      { k: 'EscuroHoras', l: 'Horário do escuro', t: 'sel', oculto: cfg('Tema', 'Claro') !== 'Pelo horário', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
+      { k: 'EscuroProfundo', l: 'Brilho no escuro', t: 'bool' },
+      { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
+      { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
+      { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' },
+      { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
     valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
     salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
@@ -16071,3 +16071,6 @@ function caberLinha() {
   ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta'].forEach(sel => {
     const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.fontSize = min + 'px'); }); }
 (() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
+
+/* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */
+(() => { const p0 = ACOES.pickOp; ACOES.pickOp = function (x) { const r = p0.apply(this, arguments); try { if (x && x.campo === 'f_Tema') { const h = $('f_EscuroHoras'); const c = h && h.closest('.campo'); if (c) c.hidden = x.v !== 'Pelo horário'; } } catch (e) {} return r; }; })();

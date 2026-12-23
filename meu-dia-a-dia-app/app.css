@@ -6560,3 +6560,6 @@
   #fin-fixos .row .t { min-width: 0; } #fin-fixos .row .t > small { display: block; white-space: nowrap; overflow: hidden; }
   #main .cat-r { gap: 8px; } #main .cat-r .t b, #main .cat-r .t small, #main .cat-r .v .delta { display: block; white-space: nowrap; overflow: hidden; } @media (max-width: 480px) { #main .cat-r .mini { width: 52px !important; } #main .cat-r .v { min-width: 0; } }
   #fin-fixos .row .t > b { display: block; white-space: nowrap; overflow: hidden; }
+  /* Aparência: linhas compactas */
+  #veu .campo.ap-c { margin-top: 10px; font-size: 13px; } #veu .campo.ap-c .visuais.recolhe.fechado > button.on { min-height: 0 !important; padding: 8px 12px !important; } #veu .campo.ap-c .visuais.recolhe.fechado > button.on .pv { width: 44px !important; height: 44px !important; min-width: 44px; flex: none; border-radius: 12px; overflow: hidden; }
+  #veu .campo[hidden] { display: none !important; } #veu .campo.ap-c .visuais.fonte-op.recolhe.fechado > button.on .pv { width: auto !important; min-width: 44px; padding: 0 6px; }
