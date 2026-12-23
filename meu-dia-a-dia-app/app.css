@@ -6563,3 +6563,9 @@
   /* Aparência: linhas compactas */
   #veu .campo.ap-c { margin-top: 10px; font-size: 13px; } #veu .campo.ap-c .visuais.recolhe.fechado > button.on { min-height: 0 !important; padding: 8px 12px !important; } #veu .campo.ap-c .visuais.recolhe.fechado > button.on .pv { width: 44px !important; height: 44px !important; min-width: 44px; flex: none; border-radius: 12px; overflow: hidden; }
   #veu .campo[hidden] { display: none !important; } #veu .campo.ap-c .visuais.fonte-op.recolhe.fechado > button.on .pv { width: auto !important; min-width: 44px; padding: 0 6px; }
+  /* Temas prontos: prévia como mini tela */
+  #veu .tp-op .tp-pv { display: grid !important; grid-template-columns: 1fr !important; grid-template-rows: 7px 1fr 9px; gap: 4px !important; width: 58px !important; height: 50px !important; padding: 6px !important; }
+  #veu .tp-op .tp-pv u:nth-child(1) { grid-row: auto !important; border-radius: 3px; width: 60%; } #veu .tp-op .tp-pv u:nth-child(2) { border-radius: 6px; } #veu .tp-op .tp-pv u:nth-child(3) { border-radius: 99px; width: 45%; justify-self: end; }
+  #veu .visuais:not(.fechado) > button b, #veu .paletas:not(.fechado) > button b { display: block; white-space: nowrap; overflow: hidden; max-width: 100%; }
+  /* Cores: 3 por linha, só as bolinhas e o nome */
+  #veu .paletas:not(.fechado) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } #veu .paletas:not(.fechado) > button { padding: 10px 8px; justify-items: center; text-align: center; gap: 6px; } #veu .paletas:not(.fechado) .gr { display: none; } #veu .paletas:not(.fechado) .pl i { width: 20px; height: 20px; margin-left: -7px; } #veu .paletas:not(.fechado) .pl i:first-child { margin-left: 0; } #veu .paletas:not(.fechado) b { font-size: 12px; }

@@ -325,7 +325,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '360', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '361', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4894,10 +4894,9 @@ function abrirConfig(grupo) {
       { k: 'Tema', l: 'Claro ou escuro', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'EscuroHoras', l: 'Horário do escuro', t: 'sel', oculto: cfg('Tema', 'Claro') !== 'Pelo horário', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
       { k: 'EscuroProfundo', l: 'Brilho no escuro', t: 'bool' },
-      { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i><small style="font-family:'${FONTES[o]}',sans-serif">Bom dia</small><em>${FONTE_TIPO(FONTES[o])}</em>` },
-      { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
-      { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' },
-      { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
+      { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i>` },
+      { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }, { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
+      { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' }],
     valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
     salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
@@ -16074,3 +16073,7 @@ function caberLinha() {
 
 /* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */
 (() => { const p0 = ACOES.pickOp; ACOES.pickOp = function (x) { const r = p0.apply(this, arguments); try { if (x && x.campo === 'f_Tema') { const h = $('f_EscuroHoras'); const c = h && h.closest('.campo'); if (c) c.hidden = x.v !== 'Pelo horário'; } } catch (e) {} return r; }; })();
+
+/* Nomes das opções (temas, cores, fundos) cabem numa linha */
+function caberNomesVeu() { document.querySelectorAll('#veu .visuais:not(.fechado), #veu .paletas:not(.fechado)').forEach(g => { const bs = [...g.querySelectorAll(':scope > button > b')]; if (!bs.length) return; bs.forEach(b => b.style.fontSize = ''); let f = parseFloat(getComputedStyle(bs[0]).fontSize), n = 0; while (bs.some(b => b.scrollWidth > b.clientWidth) && f > 8 && n++ < 20) { f -= .5; bs.forEach(b => b.style.fontSize = f + 'px'); } }); }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#veu')) setTimeout(() => requestAnimationFrame(caberNomesVeu), 30); }, true);
