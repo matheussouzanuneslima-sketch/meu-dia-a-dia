@@ -49,7 +49,7 @@ function idxPor(tab, chave = 'ID') { const arr = T(tab), k = tab + '|' + chave; 
 const cfg = (k, padrao) => { const c = T('Config').find(x => x.Chave === k); return c && c.Valor !== '' ? c.Valor : padrao; };
 /** Controle de presença no trabalho: quem já usa continua com ele; quem começa agora liga em Ajustes. */
 const usaPresenca = () => { const v = String(cfg('Presenca', '')).trim(); if (v) return !/^(não|nao)$/i.test(v); return !!(cfg('Admissao', '') || Object.keys(E.dias || {}).some(k => E.dias[k] && E.dias[k].codigo)); };
-const liga = k => !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' || k === 'Ceu' ? 'não' : 'sim')).trim());
+const liga = k => k === 'Ceu' || !/^(não|nao|false|0|off)$/i.test(String(cfg(k, k === 'Dicas' ? 'não' : 'sim')).trim());
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const nomeMes = ym => { const [a, m] = ym.split('-').map(Number); return MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1) + ' ' + a; };
@@ -323,7 +323,7 @@ const corLimite = p => p >= 100 ? 'var(--r)' : p >= 80 ? 'var(--o)' : 'var(--g)'
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '334', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '335', VERSAO_NOME = '74', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2933,7 +2933,7 @@ function secLancamentos(ls) {
   const dias = [];
   mostrar.forEach(l => { const k = String(l.Data).slice(0, 10), d = dias[dias.length - 1]; if (d && d.k === k) d.ls.push(l); else dias.push({ k, ls: [l] }); });
   const origem = l => String(l.Origem).startsWith('fixo:') ? 'Fixo' : String(l.Origem).startsWith('parc:') ? 'Parcela' : String(l.Origem).startsWith('imp:') ? 'Do extrato' : '';
-  return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span><button class="lk" data-a="importar">Importar</button> · <button class="lk" data-a="todosLanc">${E.verTodosLanc ? 'ver menos' : 'ver tudo'}</button></span></div>
+  return `<div class="card extrato" id="fin-lanc"><div class="sec">Extrato ${f.todos && filtrando ? '(todos os meses)' : 'do mês'} <span class="ext-acs"><button class="lk" data-a="importar">Importar</button><button class="lk" data-a="todosLanc">${E.verTodosLanc ? 'ver menos' : 'ver tudo'}</button></span></div>
     <div class="chips mini">${[['', 'Tudo'], ['ent', 'Entradas'], ['sai', 'Saídas']].map(([v, l]) => `<button class="chip ${(E.tipoExt || '') === v ? 'on' : ''}" data-a="tipoExt" data-v="${v}">${l}</button>`).join('')}<button class="chip ${E.filtrosExt || filtrando ? 'on' : ''}" data-a="filtrosExt">${ic('search')} Filtrar</button></div>
     <div class="rapido" style="margin:0 0 10px"><input id="rapidoFin" placeholder="Lançar rápido: mercado 52,30 pix" autocomplete="off" enterkeyhint="go"><button class="ibtn voz-b" data-a="falarLanc" aria-label="Lançar falando" title="Lançar falando">${ic('mic')}</button><button class="btns" data-a="rapidoLanc" data-campo="rapidoFin">Lançar</button></div>
     ${E.filtrosExt || filtrando ? `<div class="filtros"><input id="fLancQ" class="todo" placeholder="Procurar: mercado, 50, >100, 20-80" value="${esc(f.q || '')}" autocomplete="off">
@@ -4889,7 +4889,6 @@ function abrirConfig(grupo) {
     titulo: 'Aparência',
     campos: [{ k: 'TemaPronto', l: 'Tema pronto (muda todas as cores)', t: 'visual', cls: 'tp-op', op: Object.keys(TEMAS_PRONTOS).filter(k => !(TEMAS_PRONTOS[k] || {}).loja || lojaTem('tema:' + k) || cfg('TemaPronto', '') === k), prev: o => { const t = TEMAS_PRONTOS[o];
         return t ? `<i class="tp-pv" style="--a:${t.c[0]};--b:${t.c[1]};--c:${t.c[2]};--d:${t.c[3]}"><u></u><u></u><u></u></i>` : `<i class="tp-pv nada"><u></u><u></u><u></u></i>`; } },
-      { k: 'CeuTema', l: 'Céu do Início (o topo muda de cor com a hora)', t: 'visual', cls: 'ceu-op', op: ['Desligado', 'Minimalista', 'Com sol e lua', 'Paisagem'], prev: o => `<i class="ceu-pv ${o === 'Desligado' ? 'off' : o === 'Com sol e lua' ? 'sol' : o === 'Paisagem' ? 'sol pais' : ''}"><u></u></i>` },
       { k: 'Fundo', l: 'Efeito de fundo', t: 'visual', cls: 'fx-op', recolhe: 1, op: Object.keys(FUNDOS), prev: o => fundoPreview(o) },
       { k: 'Estilo', l: 'Visual dos cartões', t: 'visual', cls: 'tema-op', op: ['Fosco', 'Clássico'], prev: o => `<i class="mt ${o === 'Fosco' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'Tema', l: 'Tema', t: 'visual', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
@@ -4899,8 +4898,8 @@ function abrirConfig(grupo) {
       { k: 'Logo', l: 'Logo (menu, aba do navegador e abertura)', t: 'visual', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Abas da barra de baixo (escolha 4, na ordem)', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
       { k: 'Festas', l: 'Enfeitar o app em datas especiais (Carnaval, Páscoa, São João, Ano Novo e seu aniversário marcado em Datas)', t: 'bool' },
       { k: 'Tamanho', l: 'Tamanho do texto (só neste aparelho)', t: 'visual', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }],
-    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), CeuTema: !liga('Ceu') ? 'Desligado' : cfg('CeuEstilo', 'Minimalista'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
-    salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho; o.Ceu = o.CeuTema === 'Desligado' ? 'não' : 'sim'; if (o.CeuTema !== 'Desligado') o.CeuEstilo = o.CeuTema; delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
+    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
+    salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.EscuroProfundo ? 'sim' : 'não'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
     titulo: 'Faculdade', campos: [{ k: 'Curso', l: 'Nome do curso' }, { k: 'SemestreAtual', l: 'Semestre atual', t: 'num', meia: 1 }, { k: 'TotalSemestres', l: 'Total de semestres', t: 'num', meia: 1 },

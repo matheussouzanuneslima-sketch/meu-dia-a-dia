@@ -6722,3 +6722,6 @@
   .ent3 .ent-contas { display: flex; flex-direction: column; gap: 8px; } .ent3 .ent-contas button { background: rgba(255,255,255,.7); backdrop-filter: blur(10px); }
   html[data-theme="dark"] .ent3 .ent-contas button { background: rgba(40,32,52,.6); color: inherit; }
   @media (max-height: 640px) { .e3-palco { display: none; } .e3-top { padding-top: 6vh; } .e3-folha { margin-top: auto; } }
+  .extrato > .sec { flex-wrap: nowrap !important; white-space: nowrap; gap: 8px; } .extrato .ext-acs { display: flex; gap: 6px; flex: none; margin-left: auto; } .extrato .ext-acs .lk { white-space: nowrap; }
+  .extrato .chips.mini { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; } .extrato .chips.mini::-webkit-scrollbar { display: none; } .extrato .chips.mini .chip { flex: none; white-space: nowrap; }
+  .saldo2 .acoes-fin { flex-wrap: nowrap !important; } .saldo2 .acoes-fin > * { min-width: 0; flex: 1 1 0; } .saldo2 .acoes-fin small, .saldo2 .acoes-fin b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
