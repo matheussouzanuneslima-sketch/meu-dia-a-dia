@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '369', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '370', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14470,7 +14470,7 @@ function ldAtualiza() { const L = E.ld, tab = $('ldTab'); if (!L || !tab) return
   $('ldJs').innerHTML = L.js.map((jj, i) => `<span class="ld-j ${i === vez && !L.fim ? 'on' : ''} ${L.ven === jj.c ? 'ven' : ''}" style="${ldCv(jj.c)}"><i class="ld-pp"><i></i><i></i></i><span><b>${ldNome(L, jj)}</b><em>${L.ps[jj.c].filter(p => p === 56).length} de 4</em></span></span>`).join('');
   { const bs = [...$('ldJs').querySelectorAll('.ld-j b')]; let f = bs.length ? parseFloat(getComputedStyle(bs[0]).fontSize) : 0, n = 0; while (bs.some(b => b.scrollWidth > b.clientWidth + .5) && f > 8 && n++ < 16) { f -= .5; bs.forEach(b => { b.style.fontSize = f + 'px'; }); } }
   const d = $('ldDado'), humano = ldMeu(L, j), minha = !L.fim && L.fase === 'rolar' && humano && !E.ldVis && !E.ldEspera, cb = $('ldCubo'), tr = `rotateX(${L.rx || 0}deg) rotateY(${L.ry || 0}deg)`; if (cb && cb.style.transform !== tr) cb.style.transform = tr;
-  d.style.setProperty('--c', LD_C[j.c].c); d.classList.toggle('pode', minha); d.disabled = !minha;
+  { const k = ldCor(j.c, ldTema(L)), h = parseInt(k.c.slice(1), 16), lum = .299 * (h >> 16) + .587 * (h >> 8 & 255) + .114 * (h & 255); d.style.setProperty('--c', k.c); d.classList.toggle('escuro', lum < 45); } d.classList.toggle('pode', minha); d.disabled = !minha;
   const nm = ldNome(L, j), quem = nm === 'Você' ? 'Sua vez' : L.modo === 'cel' ? `Vez do ${ldNomeC(j.c)}` : j.t === 'on' ? `Vez de ${esc(nm)}` : `${ldNomeC(j.c)} jogando`, venJ = L.js.find(x => x.c === L.ven);
   $('ldMsg').innerHTML = L.fim ? (L.fim.enc ? `${esc(ldNome(L, L.js[L.fim.desistiu]))} saiu da partida` : !venJ ? 'Partida encerrada' : ldNome(L, venJ) === 'Você' ? 'Você venceu!' : `<b style="color:${LD_C[L.ven].l}">${esc(L.modo === 'cel' ? ldNomeC(L.ven) : ldNome(L, venJ))}</b> venceu${L.fim.desistiu != null ? ' · desistência' : ''}`) : L.msg || (L.fase === 'escolher' ? 'Escolha um peão' : minha ? `${quem} · toque no dado` : quem);
   $('ldOp').innerHTML = E.ldOn ? `<button data-a="ldPartidas">${ic('chevl')} Partidas</button>${L.fim ? '<button class="jg-nova" data-a="ldRevanche">Revanche</button>' : '<button data-a="ldDesiste">Desistir</button>'}` : L.fim ? `<button data-a="ldTrocar">Mudar jogadores</button><button class="jg-nova" data-a="ldDeNovo">Jogar de novo</button>` : `<button data-a="ldNova">Nova partida</button>`; }

@@ -6658,3 +6658,4 @@
   /* peão Fogo com degradê de chama */
   .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:last-child { background: linear-gradient(0deg, #7c2d12, #c2410c 25%, #f97316 55%, #fbbf24 80%, #fef08a); box-shadow: 0 0 6px rgba(249,115,22,.7); }
   .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:first-child { background: radial-gradient(70% 80% at 38% 30%, #fde047, #ea580c 52%, #7c2d12); }
+  .ld-dado.escuro { border-color: #000; box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 0 14px rgba(255,255,255,.25); background: radial-gradient(80% 80% at 50% 30%, rgba(255,255,255,.12), rgba(0,0,0,.6)); }
