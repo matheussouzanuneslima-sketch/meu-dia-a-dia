@@ -6704,3 +6704,7 @@
 
   .ct.esp.semanel .ct-o { display: none; }
   .ct-min .ct.esp.semanel .ct-v svg { width: 68%; height: 68%; }
+  /* chama com ponta para cima (base larga) */
+  .ld-fogo b { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 0C11 6 18 11 18 19a8 8 0 0 1-16 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 0-11 1-16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 0C11 6 18 11 18 19a8 8 0 0 1-16 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 0-11 1-16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; background: linear-gradient(0deg, #fffbe0 0%, #fde047 22%, #f97316 55%, #dc2626 85%, #7f1d1d 100%); }
+  .ld-dado.escuro { border-color: #050505; border-width: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 0 12px rgba(0,0,0,.8); background: radial-gradient(80% 80% at 50% 30%, rgba(255,255,255,.06), rgba(0,0,0,.75)); }
+  .ld-fogo b { height: 135%; width: 62%; } .ld-fogo b:nth-child(2) { height: 95%; width: 44%; } .ld-fogo b:nth-child(3) { height: 88%; width: 42%; }
