@@ -6633,3 +6633,4 @@
   .ld-caus { animation: ldCaus 9s ease-in-out infinite alternate; } @keyframes ldCaus { from { transform: translate(0, 0); } to { transform: translate(-8px, 6px); } }
   .ld-anel { transform-box: fill-box; transform-origin: center; animation: ldAnel2 4s ease-out infinite; } @keyframes ldAnel2 { 0% { transform: scale(.3); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
   html.leve :is(.ld-chama, .ld-gota, .ld-pulsa, .ld-caus, .ld-anel) { animation: none; }
+  .pc-slot .bc-mb { position: relative; isolation: isolate; } .bc-mao .bc-mb, .pf-bat .bc { isolation: isolate; }
