@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '368', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '369', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14319,15 +14319,21 @@ const LD_ESTRELA = new Set([4, 17, 30, 43]), LD_ATALHO = new Set([10, 23, 36, 49
 /* Modos especiais: casas A (4,17,30,43) e B (10,23,36,49) ganham regras e desenho próprios. */
 const LD_TEMAS = {
   noite: { n: 'Noite estrelada', d: '', extra: 'A', salto: { B: 13 }, rap: 1, fx: ['#c084fc', '#22d3ee', '#fff'] },
-  vulcao: { n: 'Coração do Vulcão', d: '', seguro: 'A', salto: { B: -5 }, fx: ['#f97316', '#fde047', '#7f1d1d'] },
+  vulcao: { n: 'Coração do Vulcão', d: '', fogo: 3, fx: ['#f97316', '#fde047', '#7f1d1d'] },
   oceano: { n: 'Lago de Lótus', d: '', salto: { A: 4, B: -4 }, fx: ['#22d3ee', '#e0f2fe', '#0284c7'] },
 };
 /* Tons de cada cor por modo (o nome da cor continua o mesmo) */
 const LD_TOM = {
-  vulcao: { g: ['#4d7c0f', '#a3e635', '#1a2e05'], y: ['#f59e0b', '#fde68a', '#78350f'], r: ['#dc2626', '#fdba74', '#450a0a'], b: ['#1d4ed8', '#93c5fd', '#0f172a'] },
+  vulcao: { g: ['#1c1917', '#78716c', '#000000'], y: ['#ea580c', '#fde047', '#7c2d12'], r: ['#b0103a', '#fb7185', '#3f0414'], b: ['#6b7280', '#e5e7eb', '#30343b'] },
   oceano: { g: ['#0d9488', '#5eead4', '#134e4a'], y: ['#fbbf24', '#fef3c7', '#a16207'], r: ['#f43f5e', '#fecdd3', '#881337'], b: ['#2563eb', '#bfdbfe', '#172554'] } };
+const LD_NOMES = { vulcao: { g: 'Obsidiana', y: 'Fogo', r: 'Carmesim', b: 'Fumaça' } };
+const ldNomeC = (c, tema) => ((LD_NOMES[tema === undefined ? ldTema(E.ld) : tema] || {})[c]) || LD_C[c].n;
 const ldCor = (c, tema) => { const t = LD_TOM[tema] && LD_TOM[tema][c], C = LD_C[c]; return t ? { c: t[0], l: t[1], e: t[2] } : { c: C.c, l: C.l, e: C.e }; };
 const ldCv = (c, tema) => { const k = ldCor(c, tema === undefined ? ldTema(E.ld) : tema); return `--c:${k.c};--e:${k.e};--l:${k.l}`; };
+/* Coração do Vulcão: chamas que mudam de casa a cada vez e queimam quem passa por cima */
+function ldNovoFogo(L) { const T = L && LD_TEMAS[L.tema]; if (!T || !T.fogo) return; const ocup = new Set(); L.js.forEach(({ c }) => (L.ps[c] || []).forEach(q => { if (q >= 0 && q <= 50) ocup.add(ldT(c, q)); }));
+  const livres = [...Array(52).keys()].filter(t => !LD_SEG.has(t) && !ocup.has(t) && !(L.fogo || []).includes(t)), novo = []; while (novo.length < T.fogo && livres.length) novo.push(livres.splice(Math.floor(Math.random() * livres.length), 1)[0]); L.fogo = novo; }
+const ldQueima = (L, c, de, para) => { if (!L || !L.fogo || !L.fogo.length || de < 0) return null; for (let q = de + 1; q <= Math.min(para, 50); q++) if (L.fogo.includes(ldT(c, q))) return q; return null; };
 const ldTema = L => (L && (L.tema || (L.esp ? 'noite' : ''))) || '';
 const ldGrupo = t => LD_ESTRELA.has(t) ? 'A' : LD_ATALHO.has(t) ? 'B' : '';
 const ldRegra = (L, t) => { const T = LD_TEMAS[ldTema(L)], g = ldGrupo(t); if (!T || !g) return {}; return { extra: T.extra === g, seguro: T.seguro === g, salto: (T.salto || {})[g] || 0 }; };
@@ -14417,15 +14423,16 @@ const LD_PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5,
 const LD_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
 const ldCubo = L => `<span class="ld-cubo" id="ldCubo" style="transform:rotateX(${L.rx || 0}deg) rotateY(${L.ry || 0}deg)">${[1, 2, 3, 4, 5, 6].map(n => `<span class="ld-f f${n}">${LD_PIPS[n].map(i => `<i style="grid-area:${Math.ceil(i / 3)}/${(i - 1) % 3 + 1}"></i>`).join('')}</span>`).join('')}</span>`;
 const ldPartida = () => E.ldOn && (E.partidas || []).find(x => x.id === E.ldOn.pid);
-const ldNome = (L, j) => { if (j.t === 'eu') return 'Você'; if (j.t === 'ia') return ['Bia', 'Leo', 'Nina'][Math.max(0, L.js.filter(x => x.t === 'ia').indexOf(j))] || LD_C[j.c].n; if (j.t === 'on' && E.ldOn) { const i = L.js.indexOf(j); if (i === E.ldOn.eu) return 'Você'; const p = ldPartida(), u = p && p.membros[i]; return u ? String((p.nomes || {})[u] || LD_C[j.c].n).split(' ')[0] : LD_C[j.c].n; } return LD_C[j.c].n; };
+const ldNome = (L, j) => { if (j.t === 'eu') return 'Você'; if (j.t === 'ia') return ['Bia', 'Leo', 'Nina'][Math.max(0, L.js.filter(x => x.t === 'ia').indexOf(j))] || ldNomeC(j.c); if (j.t === 'on' && E.ldOn) { const i = L.js.indexOf(j); if (i === E.ldOn.eu) return 'Você'; const p = ldPartida(), u = p && p.membros[i]; return u ? String((p.nomes || {})[u] || ldNomeC(j.c)).split(' ')[0] : ldNomeC(j.c); } return ldNomeC(j.c); };
 const ldMeu = (L, j) => j.t === 'eu' || j.t === 'p' || (j.t === 'on' && !!E.ldOn && L.js.indexOf(j) === E.ldOn.eu);
 const LD_GIRO = { b: 0, g: -90, y: 180, r: 90 };
 function ldSalva() { const L = E.ld; if (!L) return; if (!E.ldOn) return ls.set(LD_LS, L); const p = ldPartida(); L.n = (L.n || 0) + 1; const est = JSON.stringify(L);
   if (p) { p.est = est; p.em = Date.now(); }
   FB.mudarPartida(E.ldOn.pid, Object.assign({ est, em: Date.now(), vez: L.fim ? '' : p ? p.membros[L.vez] : '', fim: !!L.fim }, L.fim && p ? tbPlacarFim(p, { fim: L.fim }) : {})).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
-function ldEstadoOn(np, temaJ) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
+function ldEstadoOn(np, temaJ) { const est = ldEstadoOn0(np, temaJ); ldNovoFogo(est); return est; }
+function ldEstadoOn0(np, temaJ) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
   const o = E.ldEsc || {}, tema = temaJ != null ? temaJ : o.tema != null ? o.tema : (ls.get('mdd_ld_tema') || ''), rap = !!(LD_TEMAS[tema] || {}).rap; if (rap) cores.forEach(c => { ps[c][0] = 0; });
-  return { modo: 'on', np, tema, esp: tema === 'noite' ? 1 : 0, rap: rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
+  return { modo: 'on', np, tema, esp: tema === 'noite' ? 1 : 0, rap: rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0, fogo: null }; }
 function ldAbrirOnline(p, s) { E.ldOn = { pid: p.id, eu: p.membros.indexOf(meuUid()) }; E.ld = s; desenharLudo(); }
 function jogoLudo() { E.ldOn = null; E.capaVista = null; const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
 function ldEscolha() {
@@ -14435,18 +14442,18 @@ function ldEscolha() {
     <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ldModo', 'on', o.modo === 'on', 'Online')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
     <small>Modo</small><div class="xz-op ld-ext">${op('ldExt', 0, !o.tema, 'Clássico')}${Object.entries(LD_TEMAS).map(([k, T]) => op('ldExt', k, o.tema === k, T.n, T.d)).join('')}</div>
-    ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="${ldCv(c, o.tema || '')}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
+    ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="${ldCv(c, o.tema || '')}" aria-label="${ldNomeC(c, o.tema || '')}"><i class="ld-pp"><i></i><i></i></i><small>${ldNomeC(c, o.tema || '')}</small></button>`).join('')}</div>`}
     <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ld">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
 function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls.set('mdd_ld_tema', E.ldEsc.tema || ''); ls.set(TB_LS + '_ld', { modo: 'cel', np: n }); return tbAbrir('ld', 'on'); } E.ldOn = null; const i0 = LD_ORD.indexOf(cor);
   const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
   const js = cores.map((c, i) => ({ c, t: modo === 'cel' ? 'p' : i ? 'ia' : 'eu' })), ps = {}; cores.forEach(c => { ps[c] = [E.ldEsc.rap ? 0 : -1, -1, -1, -1]; });
-  E.ld = { modo, js, ps, tema: E.ldEsc.tema || '', esp: E.ldEsc.tema === 'noite' ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
+  E.ld = { modo, js, ps, tema: E.ldEsc.tema || '', esp: E.ldEsc.tema === 'noite' ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldNovoFogo(E.ld); ldSalva(); desenharLudo(); }
 function desenharLudo() { const L = E.ld; if (!L) return; const r = jgRec().ludo || {};
   E.ldVis = null; E.ldMostra = null; E.ldEspera = 0;
   abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '', 'ldSair')}<div class="ldx tm-${ldTema(L) || 'cl'}">
     <div class="ld-js" id="ldJs"></div>
-    <div class="ld-tab ${ldTema(L)}"><div class="ld-in" id="ldTab">${ldSvg('ld', false, ldTema(L))}<div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="${ldCv(j.c)}" aria-label="Peão ${LD_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
+    <div class="ld-tab ${ldTema(L)}"><div class="ld-in" id="ldTab">${ldSvg('ld', false, ldTema(L))}<div class="ld-fogos" id="ldFogos"></div><div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="${ldCv(j.c)}" aria-label="Peão ${ldNomeC(j.c)}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
     <div class="ld-bar"><p class="jg-msg" id="ldMsg"></p><button class="ld-dado" id="ldDado" data-a="ldRolar" aria-label="Jogar o dado">${ldCubo(L)}</button></div>
     <div class="jg-op" id="ldOp"></div></div>`, 'medio jgx');
   ldAtualiza(); ldSegue(); }
@@ -14459,11 +14466,13 @@ function ldAtualiza() { const L = E.ld, tab = $('ldTab'); if (!L || !tab) return
     el.style.left = ((it.x + o[0]) / 15 * 100) + '%'; el.style.top = ((it.y + o[1]) / 15 * 100) + '%';
     el.style.setProperty('--s', it.p === 56 ? .62 : n > 1 ? .74 : 1); el.style.zIndex = Math.round(zy(it.x + o[0], it.y + o[1]) * 10) + (vis[it.c + it.k] != null ? 200 : 0);
     el.classList.toggle('pode', L.fase === 'escolher' && !E.ldVis && !E.ldEspera && ldMeu(L, j) && j.c === it.c && (L.esc || []).includes(it.k)); el.classList.toggle('chegou', it.p === 56); }));
+  const fg = $('ldFogos'); if (fg) { const quer = (L.fogo || []).join(','); if (fg.dataset.f !== quer) { fg.dataset.f = quer; fg.innerHTML = (L.fogo || []).map(t => { const [rr, cc] = LD_PISTA[t]; return `<i class="ld-fogo" style="left:${(cc + .5) / 15 * 100}%;top:${(rr + .5) / 15 * 100}%"><b></b><b></b><b></b></i>`; }).join(''); } }
   $('ldJs').innerHTML = L.js.map((jj, i) => `<span class="ld-j ${i === vez && !L.fim ? 'on' : ''} ${L.ven === jj.c ? 'ven' : ''}" style="${ldCv(jj.c)}"><i class="ld-pp"><i></i><i></i></i><span><b>${ldNome(L, jj)}</b><em>${L.ps[jj.c].filter(p => p === 56).length} de 4</em></span></span>`).join('');
+  { const bs = [...$('ldJs').querySelectorAll('.ld-j b')]; let f = bs.length ? parseFloat(getComputedStyle(bs[0]).fontSize) : 0, n = 0; while (bs.some(b => b.scrollWidth > b.clientWidth + .5) && f > 8 && n++ < 16) { f -= .5; bs.forEach(b => { b.style.fontSize = f + 'px'; }); } }
   const d = $('ldDado'), humano = ldMeu(L, j), minha = !L.fim && L.fase === 'rolar' && humano && !E.ldVis && !E.ldEspera, cb = $('ldCubo'), tr = `rotateX(${L.rx || 0}deg) rotateY(${L.ry || 0}deg)`; if (cb && cb.style.transform !== tr) cb.style.transform = tr;
   d.style.setProperty('--c', LD_C[j.c].c); d.classList.toggle('pode', minha); d.disabled = !minha;
-  const nm = ldNome(L, j), quem = nm === 'Você' ? 'Sua vez' : L.modo === 'cel' ? `Vez do ${LD_C[j.c].n}` : j.t === 'on' ? `Vez de ${esc(nm)}` : `${LD_C[j.c].n} jogando`, venJ = L.js.find(x => x.c === L.ven);
-  $('ldMsg').innerHTML = L.fim ? (L.fim.enc ? `${esc(ldNome(L, L.js[L.fim.desistiu]))} saiu da partida` : !venJ ? 'Partida encerrada' : ldNome(L, venJ) === 'Você' ? 'Você venceu!' : `<b style="color:${LD_C[L.ven].l}">${esc(L.modo === 'cel' ? LD_C[L.ven].n : ldNome(L, venJ))}</b> venceu${L.fim.desistiu != null ? ' · desistência' : ''}`) : L.msg || (L.fase === 'escolher' ? 'Escolha um peão' : minha ? `${quem} · toque no dado` : quem);
+  const nm = ldNome(L, j), quem = nm === 'Você' ? 'Sua vez' : L.modo === 'cel' ? `Vez do ${ldNomeC(j.c)}` : j.t === 'on' ? `Vez de ${esc(nm)}` : `${ldNomeC(j.c)} jogando`, venJ = L.js.find(x => x.c === L.ven);
+  $('ldMsg').innerHTML = L.fim ? (L.fim.enc ? `${esc(ldNome(L, L.js[L.fim.desistiu]))} saiu da partida` : !venJ ? 'Partida encerrada' : ldNome(L, venJ) === 'Você' ? 'Você venceu!' : `<b style="color:${LD_C[L.ven].l}">${esc(L.modo === 'cel' ? ldNomeC(L.ven) : ldNome(L, venJ))}</b> venceu${L.fim.desistiu != null ? ' · desistência' : ''}`) : L.msg || (L.fase === 'escolher' ? 'Escolha um peão' : minha ? `${quem} · toque no dado` : quem);
   $('ldOp').innerHTML = E.ldOn ? `<button data-a="ldPartidas">${ic('chevl')} Partidas</button>${L.fim ? '<button class="jg-nova" data-a="ldRevanche">Revanche</button>' : '<button data-a="ldDesiste">Desistir</button>'}` : L.fim ? `<button data-a="ldTrocar">Mudar jogadores</button><button class="jg-nova" data-a="ldDeNovo">Jogar de novo</button>` : `<button data-a="ldNova">Nova partida</button>`; }
 function ldTimer(fn, ms) { const L = E.ld; if (!L) return; setTimeout(() => { if (E.ld === L && $('ldTab')) fn(); }, ms); }
 function ldSegue() { const L = E.ld; if (!L || L.fim) return; const j = L.js[L.vez];
@@ -14482,6 +14491,7 @@ function ldPerigo(c, t) { const L = E.ld; if (!L) return; if (LD_SEG.has(t) || l
 function ldIA(c, ms) { let melhor = ms[0], top = -1e9;
   ms.forEach(m => { let s = Math.random() * 4; if (m.de < 0) s += 42; if (m.para === 56) s += 58; else if (m.para > 50) s += m.de <= 50 ? 30 : 6;
     if (m.para <= 50) { const t = ldT(c, m.para); if (ldAlvos(c, t).length) s += 95; if (LD_SEG.has(t)) s += 14; { const g = ldRegra(E.ld, t); if (g.extra) s += 22; if (g.seguro) s += 12; if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) s += g.salto * 2.4; } if (ldPerigo(c, t)) s -= 38; }
+    if (ldQueima(E.ld, c, m.de, m.para) != null) s -= 90;
     if (m.de >= 0 && m.de <= 50 && ldPerigo(c, ldT(c, m.de))) s += 24; s += Math.max(m.de, 0) * .18; if (s > top) { top = s; melhor = m; } });
   return melhor; }
 function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], c = j.c, quem = ldNome(L, j);
@@ -14492,19 +14502,19 @@ function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], 
   if (j.t === 'ia') { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ldIA(c, ms)), 520); }
   const tipos = new Set(ms.map(m => m.de)); if (tipos.size === 1) { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ms[0]), 380); }
   L.fase = 'escolher'; L.esc = ms.map(m => m.k); L.msg = `${quem === 'Você' ? 'Tirou' : quem + ' tirou'} ${v}${quem === 'Você' || L.modo === 'cel' ? '. Escolha um peão' : ''}`; ldSalva(); ldAtualiza(); }
-function ldPassa(ms) { const L = E.ld; if (!L) return; const de = L.vez; L.vez = (de + 1) % L.js.length; L.seis = 0; L.fase = 'rolar'; ldSalva(); E.ldMostra = de; E.ldEspera = 1; ldAtualiza(); ldTimer(() => { E.ldMostra = null; E.ldEspera = 0; L.msg = ''; ldSegue(); }, ms); }
+function ldPassa(ms) { const L = E.ld; if (!L) return; const de = L.vez; L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L); L.fase = 'rolar'; ldSalva(); E.ldMostra = de; E.ldEspera = 1; ldAtualiza(); ldTimer(() => { E.ldMostra = null; E.ldEspera = 0; L.msg = ''; ldSegue(); }, ms); }
 function ldMover(m) { const L = E.ld; if (!L) return; const de = L.vez, j = L.js[de], c = j.c, v = L.dado; if (!m) return;
-  L.esc = null; let salto = null, estr = false;
-  if (ldTema(L) && m.para <= 50) { const g = ldRegra(L, ldT(c, m.para)); if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + g.salto }); } if (ldRegra(L, ldT(c, m.para)).extra) estr = true; }
+  L.esc = null; let salto = null, estr = false; const queima = ldQueima(L, c, m.de, m.para); if (queima != null) m = Object.assign({}, m, { para: -1 });
+  if (ldTema(L) && m.para >= 0 && m.para <= 50) { const g = ldRegra(L, ldT(c, m.para)); if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + g.salto }); } if (ldRegra(L, ldT(c, m.para)).extra) estr = true; }
   L.ps[c][m.k] = m.para;
-  const comidos = m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
-  const chegou = m.para === 56, venceu = L.ps[c].every(p => p === 56), extra = v === 6 || comidos.length || chegou || estr;
-  if (venceu) { L.fim = E.ldOn ? { g: de } : c; L.ven = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; } L.fase = 'rolar'; }
+  const comidos = m.para >= 0 && m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
+  const chegou = m.para === 56, venceu = L.ps[c].every(p => p === 56), extra = queima == null && (v === 6 || comidos.length || chegou || estr);
+  if (venceu) { L.fim = E.ldOn ? { g: de } : c; L.ven = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L); } L.fase = 'rolar'; }
   const quem = ldNome(L, j);
-  const TT = ldTema(L), recuo = salto != null && m.para < salto; L.msg = (salto != null ? ({ noite: 'Portal! ', vulcao: 'Lava! Voltou 5 casas. ', oceano: recuo ? 'Redemoinho! Voltou 4. ' : 'Correnteza! +4. ', gelo: 'Escorregou! +3. ' }[TT] || '') : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${LD_C[comidos[0][0]].n}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `${TT === 'floresta' ? 'Cogumelo' : 'Estrela'}! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
-  L.am = { c, k: m.k, de: m.de, para: m.para, salto, estr: estr ? 1 : 0, com: comidos.map(([c2, k], i) => [c2, k, velhos[i]]), vez: de, n: (L.n || 0) + 1 }; L.ult = { c, k: m.k };
+  const TT = ldTema(L), recuo = salto != null && m.para < salto; L.msg = queima != null ? `${quem === 'Você' ? 'Seu peão queimou' : 'O peão do ' + quem + ' queimou'} e voltou para a base` : (salto != null ? ({ noite: 'Portal! ', vulcao: 'Lava! Voltou 5 casas. ', oceano: recuo ? 'Redemoinho! Voltou 4. ' : 'Correnteza! +4. ', gelo: 'Escorregou! +3. ' }[TT] || '') : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${ldNomeC(comidos[0][0])}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `${TT === 'floresta' ? 'Cogumelo' : 'Estrela'}! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
+  L.am = { c, k: m.k, de: m.de, para: m.para, salto, queima, estr: estr ? 1 : 0, com: comidos.map(([c2, k], i) => [c2, k, velhos[i]]), vez: de, n: (L.n || 0) + 1 }; L.ult = { c, k: m.k };
   ldSalva(); ldAnima(L, L.am, () => { if (venceu) return ldFim(); ldTimer(ldSegue, comidos.length ? 800 : 380); }); }
-function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.com || [], chegou = am.para === 56, ate = am.salto != null ? am.salto : am.para;
+function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.com || [], chegou = am.para === 56, ate = am.queima != null ? am.queima : am.salto != null ? am.salto : am.para;
   const passos = am.de < 0 ? [0] : Array.from({ length: ate - am.de }, (_, i) => am.de + 1 + i); if (am.salto != null) passos.push(am.para);
   E.ldMostra = am.vez; E.ldVis = { [id]: am.de }; comidos.forEach(([c2, k, q]) => { E.ldVis[c2 + k] = q; });
   const el = $('ldp' + id), dt = semMovimento() ? 40 : am.de < 0 ? 260 : 175; let i = 0;
@@ -14513,6 +14523,8 @@ function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.co
     if (i < passos.length) { const pulo = am.salto != null && i === passos.length - 1;
       if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 18, 160); } catch (e) {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 22, 200); } catch (e) {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
       E.ldVis[id] = passos[i++]; ldAtualiza(); if (el) { el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); } if (i === passos.length || i % 2) vibrar(5); return setTimeout(passo, dt); }
+    if (am.queima != null) { if (el) { el.classList.add('queima'); try { jgFx.faisca(el, ['#fde047', '#f97316', '#dc2626', '#44403c'], 26, 220); } catch (e) {} } jgSom('captura'); vibrar([40, 30, 60]);
+      return setTimeout(() => { if (el) el.classList.remove('queima'); E.ldVis[id] = -1; ldAtualiza(); const e2 = $('ldp' + id); if (e2) { e2.classList.add('volta'); setTimeout(() => e2.classList.remove('volta'), 700); } setTimeout(fim, 350); }, 750); }
     if (am.estr && el) { jgSom('caixa'); try { jgFx.faisca(el, ['#fde047', '#f59e0b', '#fff'], 18, 180); } catch (e) {} }
     if (comidos.length) { vibrar([30, 40, 30]); jgSom('captura'); if (el) try { jgFx.faisca(el, ['#fff', LD_C[comidos[0][0]].l], 16, 200); } catch (e) {}
       // o peão comido volta andando pela pista até a base
