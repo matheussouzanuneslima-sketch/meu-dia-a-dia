@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '391', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '392', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14472,7 +14472,7 @@ function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls
   E.ld = { modo, js, ps, tema: E.ldEsc.tema || '', esp: E.ldEsc.tema === 'noite' ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldNovoFogo(E.ld); ldSalva(); desenharLudo(); }
 function desenharLudo() { const L = E.ld; if (!L) return; const r = jgRec().ludo || {};
   E.ldVis = null; E.ldMostra = null; E.ldEspera = 0;
-  abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '', 'ldSair')}<div class="ldx tm-${ldTema(L) || 'cl'}">
+  abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '', 'ldSair')}<div class="ldx tm-${ldTema(L) || 'cl'}">${ldTema(L) === 'noite' ? '<i class="ld-ceu" aria-hidden="true"><i></i></i>' : ''}
     <div class="ld-js" id="ldJs"></div>
     <div class="ld-tab ${ldTema(L)}"><div class="ld-in" id="ldTab">${ldSvg('ld', false, ldTema(L))}<div class="ld-fogos" id="ldFogos"></div><div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="${ldCv(j.c)}" aria-label="Peão ${ldNomeC(j.c)}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
     <div class="ld-bar"><p class="jg-msg" id="ldMsg"></p><button class="ld-dado" id="ldDado" data-a="ldRolar" aria-label="Jogar o dado">${ldCubo(L)}</button></div>
