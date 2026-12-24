@@ -14344,10 +14344,10 @@ const LD_TEMAS = {
 };
 /* Tons de cada cor por modo (o nome da cor continua o mesmo) */
 const LD_TOM = {
-  noite: { g: ['#14b8a6', '#99f6e4', '#0f4f4a'], y: ['#fbbf24', '#fef3c7', '#92400e'], r: ['#e11d74', '#fbcfe8', '#6b0f3a'], b: ['#7c3aed', '#ddd6fe', '#2e1065'] },
+  noite: { g: ['#4CC9F0', '#c3efff', '#14607a'], y: ['#FCBF49', '#fff1c9', '#8a5a00'], r: ['#F77F00', '#ffd2a1', '#7a3a00'], b: ['#9D4EDD', '#e5ccff', '#43126b'] },
   vulcao: { g: ['#1c1917', '#78716c', '#000000'], y: ['#ea580c', '#fde047', '#7c2d12'], r: ['#b0103a', '#fb7185', '#3f0414'], b: ['#6b7280', '#e5e7eb', '#30343b'] },
   oceano: { g: ['#0d9488', '#5eead4', '#134e4a'], y: ['#fbbf24', '#fef3c7', '#a16207'], r: ['#f43f5e', '#fecdd3', '#881337'], b: ['#2563eb', '#bfdbfe', '#172554'] } };
-const LD_NOMES = { noite: { g: 'Aurora', y: 'Sol', r: 'Supernova', b: 'Nebulosa' }, vulcao: { g: 'Obsidiana', y: 'Fogo', r: 'Carmesim', b: 'Fumaça' } };
+const LD_NOMES = { noite: { g: 'Celeste', y: 'Constelação', r: 'Marte', b: 'Galáxia' }, vulcao: { g: 'Obsidiana', y: 'Fogo', r: 'Carmesim', b: 'Fumaça' } };
 const ldNomeC = (c, tema) => ((LD_NOMES[tema === undefined ? ldTema(E.ld) : tema] || {})[c]) || LD_C[c].n;
 const ldCor = (c, tema) => { const t = LD_TOM[tema] && LD_TOM[tema][c], C = LD_C[c]; return t ? { c: t[0], l: t[1], e: t[2] } : { c: C.c, l: C.l, e: C.e }; };
 const ldCv = (c, tema) => { const k = ldCor(c, tema === undefined ? ldTema(E.ld) : tema); return `--c:${k.c};--e:${k.e};--l:${k.l}`; };
