@@ -14423,9 +14423,9 @@ const LD_GIRO = { b: 0, g: -90, y: 180, r: 90 };
 function ldSalva() { const L = E.ld; if (!L) return; if (!E.ldOn) return ls.set(LD_LS, L); const p = ldPartida(); L.n = (L.n || 0) + 1; const est = JSON.stringify(L);
   if (p) { p.est = est; p.em = Date.now(); }
   FB.mudarPartida(E.ldOn.pid, Object.assign({ est, em: Date.now(), vez: L.fim ? '' : p ? p.membros[L.vez] : '', fim: !!L.fim }, L.fim && p ? tbPlacarFim(p, { fim: L.fim }) : {})).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
-function ldEstadoOn(np) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
-  const o = E.ldEsc || {}; if (o.rap) cores.forEach(c => { ps[c][0] = 0; });
-  return { modo: 'on', np, tema: o.tema || '', esp: o.tema === 'noite' ? 1 : 0, rap: o.rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
+function ldEstadoOn(np, temaJ) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
+  const o = E.ldEsc || {}, tema = temaJ != null ? temaJ : o.tema != null ? o.tema : (ls.get('mdd_ld_tema') || ''), rap = !!(LD_TEMAS[tema] || {}).rap; if (rap) cores.forEach(c => { ps[c][0] = 0; });
+  return { modo: 'on', np, tema, esp: tema === 'noite' ? 1 : 0, rap: rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
 function ldAbrirOnline(p, s) { E.ldOn = { pid: p.id, eu: p.membros.indexOf(meuUid()) }; E.ld = s; desenharLudo(); }
 function jogoLudo() { E.ldOn = null; E.capaVista = null; const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
 function ldEscolha() {
@@ -14438,7 +14438,7 @@ function ldEscolha() {
     ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="${ldCv(c, o.tema || '')}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
     <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ld">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
-function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls.set(TB_LS + '_ld', { modo: 'cel', np: n }); return tbAbrir('ld', 'on'); } E.ldOn = null; const i0 = LD_ORD.indexOf(cor);
+function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls.set('mdd_ld_tema', E.ldEsc.tema || ''); ls.set(TB_LS + '_ld', { modo: 'cel', np: n }); return tbAbrir('ld', 'on'); } E.ldOn = null; const i0 = LD_ORD.indexOf(cor);
   const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
   const js = cores.map((c, i) => ({ c, t: modo === 'cel' ? 'p' : i ? 'ia' : 'eu' })), ps = {}; cores.forEach(c => { ps[c] = [E.ldEsc.rap ? 0 : -1, -1, -1, -1]; });
   E.ld = { modo, js, ps, tema: E.ldEsc.tema || '', esp: E.ldEsc.tema === 'noite' ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
@@ -14544,12 +14544,12 @@ Object.assign(ACOES, {
     const m = ldMovs(c, L.dado).find(x => x.k === +k); if (m) { L.fase = 'anda'; ldMover(m); } },
   ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirm('Começar uma partida nova?')) return; ldEscolha(); },
   ldPartidas: () => { E.ldOn = null; tbAbrir('ld', 'on'); },
-  ldRevanche: () => { const L = E.ld, p = ldPartida(); if (!p) return; const np = p.membros.length, c = ((L.comeca || 0) + 1) % np, n = Object.assign(ldEstadoOn(np), { vez: c, comeca: c, n: L.n || 0 }); E.ld = n; ldSalva(); desenharLudo(); },
+  ldRevanche: () => { const L = E.ld, p = ldPartida(); if (!p) return; const np = p.membros.length, c = ((L.comeca || 0) + 1) % np, n = Object.assign(ldEstadoOn(np, ldTema(L)), { vez: c, comeca: c, n: L.n || 0 }); E.ld = n; ldSalva(); desenharLudo(); },
   ldDesiste: () => { const L = E.ld, p = ldPartida(); if (!p || L.fim || !confirm('Desistir desta partida?')) return; const eu = E.ldOn.eu, np = L.js.length;
     L.fim = np > 2 ? { g: '=', desistiu: eu, enc: 1 } : { g: 1 - eu, desistiu: eu }; L.ven = np > 2 ? '' : L.js[1 - eu].c; L.fase = 'fim'; L.am = null; ldSalva(); ldAtualiza(); },
   ldDeNovo: () => { const L = E.ld; E.ldEsc = { modo: L.modo, n: L.js.length, cor: L.js[0].c }; ldComecar(); }, ldTrocar: () => ldEscolha(),
 });
-Object.assign(TBJ, { ld: { nome: 'Ludo', p: ['', '', '', ''], proprio: true, ini: np => ldEstadoOn(np || 2), revanche: (c, np) => Object.assign(ldEstadoOn(np), { vez: c, comeca: c }), jogar: () => null, tela: () => '' } });
+Object.assign(TBJ, { ld: { nome: 'Ludo', p: ['', '', '', ''], proprio: true, ini: np => ldEstadoOn(np || 2), revanche: (c, np) => Object.assign(ldEstadoOn(np, E.ld ? ldTema(E.ld) : undefined), { vez: c, comeca: c }), jogar: () => null, tela: () => '' } });
 TB_MULTI.push('ld');
 Object.assign(TBJ, { ul: { nome: 'Última!', p: ['', '', '', ''], proprio: true, ini: np => ulEstadoOn(np || 2), revanche: (c, np) => Object.assign(ulEstadoOn(np), { vez: c, comeca: c }), jogar: () => null, tela: () => '' } });
 TB_MULTI.push('ul');
