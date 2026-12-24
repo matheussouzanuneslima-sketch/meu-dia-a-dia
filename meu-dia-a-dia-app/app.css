@@ -6730,3 +6730,6 @@
   /* tabuleiro estelar: moldura escura com fio dourado */
   .ld-tab.noite { background: linear-gradient(160deg, #141a44, #0b1030 55%, #060818) !important; box-shadow: inset 0 0 0 1px rgba(214,178,94,.55), 0 0 36px -8px rgba(157,78,221,.55), 0 18px 40px rgba(0,0,0,.55) !important; }
   .ld-tab.noite .ld-in { box-shadow: none !important; }
+  /* estelar: fio dourado fora do tabuleiro e peões com contorno escuro */
+  .ld-tab.noite .ld-in { box-shadow: 0 0 0 3px #0a0e2a, 0 0 0 3.8px rgba(214,178,94,.8), 0 0 0 6px #0a0e2a, 0 0 0 6.5px rgba(214,178,94,.45) !important; border-radius: 4px; }
+  .ld-tab.noite .ld-pp, .ldx.tm-noite .ld-p .ld-pp { filter: drop-shadow(0 0 .8px rgba(0,0,0,.95)) drop-shadow(0 0 .8px rgba(0,0,0,.95)) drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 5px rgba(255,255,255,.18)) !important; }
