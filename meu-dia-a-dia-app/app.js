@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '371', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '372', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14555,7 +14555,7 @@ Object.assign(ACOES, {
     if (L.fase === 'rolar' && ldMeu(L, j) && j.c === c) { const d = $('ldDado'); if (d) { d.classList.remove('treme'); void d.offsetWidth; d.classList.add('treme'); } return; }
     if (L.fase !== 'escolher' || !ldMeu(L, j) || j.c !== c || !(L.esc || []).includes(+k)) return;
     const m = ldMovs(c, L.dado).find(x => x.k === +k); if (m) { L.fase = 'anda'; ldMover(m); } },
-  ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirm('Começar uma partida nova?')) return; ldEscolha(); },
+  ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirm('Começar uma partida nova?')) return; if (!L || E.ldOn || L.modo === 'on') return ldEscolha(); const eu = L.js.find(j => j.t === 'eu') || L.js[0]; E.ldEsc = Object.assign({}, E.ldEsc || {}, { modo: L.modo, n: L.js.length, cor: eu.c, tema: L.tema || '', rap: !!L.rap }); ldComecar(); },
   ldPartidas: () => { E.ldOn = null; tbAbrir('ld', 'on'); },
   ldRevanche: () => { const L = E.ld, p = ldPartida(); if (!p) return; const np = p.membros.length, c = ((L.comeca || 0) + 1) % np, n = Object.assign(ldEstadoOn(np, ldTema(L)), { vez: c, comeca: c, n: L.n || 0 }); E.ld = n; ldSalva(); desenharLudo(); },
   ldDesiste: () => { const L = E.ld, p = ldPartida(); if (!p || L.fim || !confirm('Desistir desta partida?')) return; const eu = E.ldOn.eu, np = L.js.length;
