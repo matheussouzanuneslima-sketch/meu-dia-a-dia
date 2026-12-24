@@ -6634,3 +6634,27 @@
   .ld-anel { transform-box: fill-box; transform-origin: center; animation: ldAnel2 4s ease-out infinite; } @keyframes ldAnel2 { 0% { transform: scale(.3); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
   html.leve :is(.ld-chama, .ld-gota, .ld-pulsa, .ld-caus, .ld-anel) { animation: none; }
   .pc-slot .bc-mb { position: relative; isolation: isolate; } .bc-mao .bc-mb, .pf-bat .bc { isolation: isolate; }
+  /* Coração do Vulcão: chamas que andam */
+  .ld-fogos { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .ld-fogo { position: absolute; width: 6.667%; height: 6.667%; transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot, 0deg))); animation: ldFogoNasce .5s ease-out; }
+  .ld-fogo::before { content: ''; position: absolute; inset: 4%; border-radius: 22%; background: radial-gradient(circle at 50% 70%, rgba(254,240,138,.9), rgba(249,115,22,.75) 45%, rgba(127,29,29,.6) 75%, transparent); box-shadow: 0 0 10px rgba(249,115,22,.9), 0 0 22px rgba(220,38,38,.6); animation: ldFogoBrasa 1.4s ease-in-out infinite alternate; }
+  .ld-fogo b { position: absolute; left: 50%; bottom: 18%; width: 54%; height: 110%; transform-origin: 50% 100%; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 50% 85%, #fffbe0 0 12%, #fde047 24%, #f97316 50%, #dc2626 72%, rgba(127,29,29,0) 82%); filter: blur(.3px) drop-shadow(0 0 3px #f97316); animation: ldChamaV .7s ease-in-out infinite alternate; translate: -50% 0; }
+  .ld-fogo b:nth-child(2) { width: 38%; height: 80%; left: 30%; animation-duration: .55s; animation-delay: -.2s; opacity: .9; }
+  .ld-fogo b:nth-child(3) { width: 36%; height: 74%; left: 70%; animation-duration: .62s; animation-delay: -.4s; opacity: .85; }
+  @keyframes ldChamaV { 0% { transform: scale(.88, .82) skewX(-5deg); } 50% { transform: scale(1.04, 1.08) skewX(4deg); } 100% { transform: scale(.94, 1.2) skewX(-2deg); } }
+  @keyframes ldFogoBrasa { from { opacity: .7; } to { opacity: 1; } } @keyframes ldFogoNasce { from { opacity: 0; transform: translate(-50%, -30%) scale(.4); } to { opacity: 1; } }
+  .ld-p.queima .ld-pp { animation: ldQueima .7s ease-in forwards; } @keyframes ldQueima { 0% { filter: none; } 40% { filter: brightness(2) sepia(1) saturate(4) hue-rotate(-20deg); transform: scale(1.1); } 100% { filter: brightness(.2); transform: scale(.2) translateY(-30%); opacity: 0; } }
+  .ldx.tm-vulcao .ld-pp, .ld-novo.tm-vulcao .ld-pp { filter: drop-shadow(0 0 3px rgba(249,115,22,.45)); }
+  /* Coração do Vulcão: chamas que andam e queimam */
+  .ld-fogos { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .ld-fogo { position: absolute; width: 6.667%; height: 6.667%; transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot, 0deg))); animation: ldFogoNasce .5s ease-out; }
+  .ld-fogo::before { content: ''; position: absolute; inset: 4%; border-radius: 22%; background: radial-gradient(circle at 50% 70%, rgba(254,240,138,.9), rgba(249,115,22,.75) 45%, rgba(127,29,29,.6) 75%, transparent); box-shadow: 0 0 10px rgba(249,115,22,.9), 0 0 22px rgba(220,38,38,.6); animation: ldFogoBrasa 1.4s ease-in-out infinite alternate; }
+  .ld-fogo b { position: absolute; left: 50%; bottom: 18%; width: 54%; height: 110%; transform-origin: 50% 100%; translate: -50% 0; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; background: radial-gradient(ellipse at 50% 85%, #fffbe0 0 12%, #fde047 24%, #f97316 50%, #dc2626 72%, rgba(127,29,29,0) 82%); filter: drop-shadow(0 0 3px #f97316); animation: ldChamaV .7s ease-in-out infinite alternate; }
+  .ld-fogo b:nth-child(2) { width: 38%; height: 80%; left: 30%; animation-duration: .55s; animation-delay: -.2s; opacity: .9; }
+  .ld-fogo b:nth-child(3) { width: 36%; height: 74%; left: 70%; animation-duration: .62s; animation-delay: -.4s; opacity: .85; }
+  @keyframes ldChamaV { 0% { transform: scale(.88, .82) skewX(-5deg); } 50% { transform: scale(1.04, 1.08) skewX(4deg); } 100% { transform: scale(.94, 1.2) skewX(-2deg); } }
+  @keyframes ldFogoBrasa { from { opacity: .7; } to { opacity: 1; } } @keyframes ldFogoNasce { from { opacity: 0; } to { opacity: 1; } }
+  .ld-p.queima { animation: ldQueima .75s ease-in forwards !important; z-index: 9; } @keyframes ldQueima { 0% { filter: none; } 35% { filter: brightness(2.2) sepia(1) saturate(5) hue-rotate(-15deg); transform: scale(1.15); } 100% { filter: brightness(.15); transform: scale(.15) translateY(-40%); opacity: 0; } }
+  /* peão Fogo com degradê de chama */
+  .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:last-child { background: linear-gradient(0deg, #7c2d12, #c2410c 25%, #f97316 55%, #fbbf24 80%, #fef08a); box-shadow: 0 0 6px rgba(249,115,22,.7); }
+  .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:first-child { background: radial-gradient(70% 80% at 38% 30%, #fde047, #ea580c 52%, #7c2d12); }
