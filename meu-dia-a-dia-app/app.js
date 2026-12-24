@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '396', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '397', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14440,7 +14440,8 @@ function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 
     for (let i = 0; i < (mini ? 40 : 110); i++) { const x = (rnd() * 150).toFixed(1), y = (rnd() * 150).toFixed(1), r = (.18 + rnd() * rnd() * .7).toFixed(2), cor = ['#fff', '#fff', '#e0e7ff', '#a5f3fc', '#fde68a', '#f5d0fe'][Math.floor(rnd() * 6)];
       s += `<circle class="${rnd() < .45 ? 'ld-astro' : ''}" style="animation-delay:-${(rnd() * 4).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="${cor}"/>`; } }
   if (!mini && !V) for (let i = 0; i < 22; i++) { const y = 3 + i * 7 + Math.sin(i * 7.3) * 2.5, a = Math.sin(i * 3.1) * 4; s += `<path d="M0 ${y.toFixed(1)}C40 ${(y + a).toFixed(1)} 95 ${(y - a).toFixed(1)} 150 ${(y + a * .4).toFixed(1)}" fill="none" stroke="#9a6428" stroke-opacity="${(.06 + (i % 3) * .025).toFixed(3)}" stroke-width="${i % 4 ? .45 : .9}"/>`; }
-  const traco = V ? V[4] : 'rgba(110,66,24,.32)';
+  if (esp) s += `<linearGradient id="${pre}Au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="150"><stop offset="0" stop-color="#fff3c4"/><stop offset=".18" stop-color="#e0b34a"/><stop offset=".35" stop-color="#9a6f22"/><stop offset=".52" stop-color="#ffe9a3"/><stop offset=".7" stop-color="#c8922f"/><stop offset=".85" stop-color="#8a6420"/><stop offset="1" stop-color="#f7dc8a"/></linearGradient>`;
+  const traco = esp ? `url(#${pre}Au)` : V ? V[4] : 'rgba(110,66,24,.32)';
   LD_ORD.forEach(c => { const C = Object.assign({}, LD_C[c], ldCor(c, tema)), x = C.bc * 10, y = C.br * 10;
     if (esp) { s += ldBaseAstral(c, C, x, y, pre, mini, k => ldPonto(c, k, -1)); return; }
     s += tema === 'vulcao' ? `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="url(#${pre}Rk)" stroke="#fb923c" stroke-width="1.1"/>${ldRachas(x + 3, y + 3, 54, x * 7 + y, pre, mini)}<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="none" stroke="${C.c}" stroke-width="1.6"/><rect x="${x + 4.2}" y="${y + 4.2}" width="51.6" height="51.6" rx="5" fill="none" stroke="${C.l}" stroke-opacity=".5" stroke-width=".5"/>` : tema === 'oceano' ? `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="#ecfeff" fill-opacity=".06" stroke="${C.c}" stroke-opacity=".9" stroke-width="1.4"/>` : `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="${C.c}" fill-opacity=".1" stroke="${C.c}" stroke-opacity=".55" stroke-width=".9"/>`;
