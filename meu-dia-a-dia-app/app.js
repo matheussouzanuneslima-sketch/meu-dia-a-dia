@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '379', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '380', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13838,7 +13838,7 @@ const CT_SVG = {
   inv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg>',
   '÷2': '<svg viewBox="0 0 34 24" fill="currentColor"><circle cx="9" cy="4.6" r="2.7"/><rect x="1.5" y="10.4" width="15" height="3.4" rx="1.7"/><circle cx="9" cy="19.6" r="2.7"/><text x="19" y="20.5" font-size="21" font-weight="900" font-family="Urbanist, sans-serif">2</text></svg>',
   troca: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><rect x="4.3" y="12.35" width="5.2" height="7.5" rx="1" stroke="#2f7fd0" transform="rotate(-14 6.9 16.1)" style="stroke-width:0.65px"/><rect x="14.65" y="4.5" width="5.2" height="7.5" rx="1" stroke="#e5533c" transform="rotate(-14 17.25 8.25)" style="stroke-width:0.65px"/><path d="M6.15 10.75Q7.6 6.6 12.75 6.15M11.4 4.85l1.35 1.3-1.35 1.25" stroke="#e8e8e8" style="stroke-width:0.55px"/><path d="M17.9 13.25Q17.1 17.3 11.25 17.65M12.6 16.4l-1.35 1.25 1.35 1.3" stroke="#e8e8e8" style="stroke-width:0.55px"/></svg>',
-  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><path d="M12 .65Q7.5 3.6 2.65 4V11.75Q2.65 19.2 12 23.35" stroke="#2f7fd0" style="stroke-width:0.9px"/><path d="M12 .65Q16.5 3.6 21.35 4V11.75Q21.35 19.2 12 23.35" stroke="#e5533c" style="stroke-width:0.9px"/><path d="M12 3.75Q8.8 5.9 5.25 6.25V12Q5.25 17.8 12 20.75" stroke="#7cc04b" style="stroke-width:0.6px"/><path d="M12 3.75Q15.2 5.9 18.75 6.25V12Q18.75 17.8 12 20.75" stroke="#f2c230" style="stroke-width:0.6px"/></svg>',
   espelho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
   roleta: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 9 9h-9z" fill="#e5483c"/><path d="M21 12a9 9 0 0 1-9 9v-9z" fill="#f2b417"/><path d="M12 21a9 9 0 0 1-9-9h9z" fill="#2fa35a"/><path d="M3 12a9 9 0 0 1 9-9v9z" fill="#2f6fd8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>',
   pulat: '<svg viewBox="0 0 24 24" style="overflow:visible"><path style="stroke-width:1.6px" d="M1.6 22.4 22.4 1.6" style="stroke-width:2px" stroke="#fff" stroke-linecap="round"/></svg>',
@@ -13855,7 +13855,7 @@ const capaAnim = k => { const a = E.capaVista !== k; E.capaVista = k; return a ?
 const ctPausa = ms => new Promise(r => setTimeout(r, ms));
 function ctCarta(c, cls = '', sty = '', extra = '') { const k = CT_C[c.c], s = CT_SVG[c.v], t = c.v === 'cor' ? '' : esc(String(c.v));
   const w = ctPedeCor(c) && CT_C[c.w]; // as pretas em que se escolhe a cor ficam com a cor escolhida
-  return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${c.v === 'inv4' || c.v === 'troca' ? 'semanel' : ''} ${w ? 'pintada' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${w ? `--wc:${w.c};--we:${w.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'} ${String(c.v).length > 2 ? 'l3' : ''}">${s || t}</b><small>${CT_SVG_CANTO[c.v] || s || t}</small><small class="z">${CT_SVG_CANTO[c.v] || s || t}</small></span>`; }
+  return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${['inv4', 'troca', 'escudo'].includes(c.v) ? 'semanel' : ''} ${w ? 'pintada' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${w ? `--wc:${w.c};--we:${w.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'} ${String(c.v).length > 2 ? 'l3' : ''}">${s || t}</b><small>${CT_SVG_CANTO[c.v] || s || t}</small><small class="z">${CT_SVG_CANTO[c.v] || s || t}</small></span>`; }
 const ctCosta = (cls = '', sty = '') => `<span class="ct costas ${cls}" style="${sty}"><i></i><b>!</b></span>`;
 const ctPode = (c, topo, cor) => ctEsp(c) || !cor || c.c === cor || (!!topo && c.v === topo.v);
 function ctMonte(L) { if (!L.monte.length && L.pilha.length > 1) { const t = L.pilha.pop(); L.monte = trEmb(L.pilha.map(x => { delete x.r; delete x.w; return x; })); L.pilha = [t]; } }
