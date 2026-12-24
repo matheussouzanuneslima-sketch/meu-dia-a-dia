@@ -6686,3 +6686,14 @@
   /* peão Fogo com degradê de chama */
   .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:last-child { background: linear-gradient(0deg, #7c2d12, #c2410c 25%, #f97316 55%, #fbbf24 80%, #fef08a); box-shadow: 0 0 6px rgba(249,115,22,.7); }
   .ld-tab.vulcao .ld-p[data-c="y"] .ld-pp > i:first-child { background: radial-gradient(70% 80% at 38% 30%, #fde047, #ea580c 52%, #7c2d12); }
+  /* Xadrez Tempestade: buraco do raio mais claro (cratera + raio + lances que faltam) */
+  .xz-c.buraco .xz-bur { inset: 22%; background: none !important; animation: none !important; border: 0 !important; -webkit-mask: none !important; mask: none !important; }
+  .xz-c.buraco .xz-bur::before { content: ''; position: absolute; inset: -10%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z' fill='%23fde68a' stroke='%23f59e0b' stroke-width='.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 3px #fbbf24); animation: xzRaioPisca 2.4s ease-in-out infinite; }
+  @keyframes xzRaioPisca { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+  .xz-bur-n { position: absolute; right: 2px; bottom: 1px; z-index: 3; min-width: 13px; height: 13px; padding: 0 3px; border-radius: 7px; background: #0f172a; color: #fde68a; font: 800 9px/13px system-ui; text-align: center; box-shadow: 0 0 0 1px rgba(253,230,138,.6); pointer-events: none; }
+  /* Damas Lava: tabuleiro de rocha vulcânica */
+  .dm-t.lava { background: #120a07; box-shadow: 0 0 0 3px #1c0f0a, 0 0 0 5px #7c2d12, 0 0 28px rgba(234,88,12,.55), 0 30px 60px -20px rgba(0,0,0,.9) !important; }
+  .dm-t.lava .dm-c:not(.e) { background: radial-gradient(120% 120% at 30% 25%, #4a3a33, #2e2420 60%, #1f1815) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 3px rgba(0,0,0,.5); }
+  .dm-t.lava .dm-c.e:not(.lava) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M0 13L9 16L15 9L24 14L31 7L40 11M15 9L13 0M24 14L22 26L30 33L40 30M22 26L11 29L6 40M11 29L0 24M30 33L33 40' fill='none' stroke='%23f97316' stroke-width='1.1' stroke-opacity='.55'/%3E%3Cpath d='M0 13L9 16L15 9L24 14L31 7L40 11M24 14L22 26L30 33L40 30M22 26L11 29L6 40' fill='none' stroke='%23fde68a' stroke-width='.35' stroke-opacity='.6'/%3E%3C/svg%3E") center / cover, radial-gradient(120% 120% at 35% 30%, #1d1412, #0c0706 75%) !important; box-shadow: inset 0 0 8px rgba(0,0,0,.8), inset 0 0 0 .5px rgba(249,115,22,.18); }
+  .dm-t.lava .dm-c.e:not(.lava)::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(249,115,22,.18), transparent 70%); animation: dmRocha 3.4s ease-in-out infinite alternate; } @keyframes dmRocha { from { opacity: .3; } to { opacity: 1; } }
+  .dm-t.lava .dm-brasas { z-index: 4; }

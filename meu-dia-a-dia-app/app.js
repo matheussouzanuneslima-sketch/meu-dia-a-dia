@@ -14660,7 +14660,7 @@ function desenharXadrez() { skAplica();
   const casas = vis.map(i => { const p = st.b[i], r = i >> 3, c = i & 7, alvo = alvos.find(m => m.para === i), pode = minhaVez && X.sel < 0 && legais.some(m => m.de === i);
     const cls = ['xz-c', (r + c) % 2 ? 'e' : 'cl', X.dica && X.dica.de === i ? 'dica-de' : '', X.dica && X.dica.para === i ? 'dica-para' : '', X.sel === i ? 'sel' : '', X.ult && (X.ult[0] === i || X.ult[1] === i) ? 'ult' : '', i === xeque ? 'xq' : '', alvo ? (p || alvo.ep ? 'come' : 'vai') : '', pode ? 'pode' : ''].filter(Boolean).join(' ');
     const coordL = (X.eu === 'w' ? c === 0 : c === 7) ? `<small class="xz-n">${8 - r}</small>` : '', coordC = (X.eu === 'w' ? r === 7 : r === 0) ? `<small class="xz-l">${'abcdefgh'[c]}</small>` : '';
-    if (p === 'xX') return `<button class="${cls} buraco ${X.raio === i ? 'raio' : ''}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}<i class="xz-bur"></i></button>`;
+    if (p === 'xX') return `<button class="${cls} buraco ${X.raio === i ? 'raio' : ''}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}<i class="xz-bur"></i>${(() => { const h = (X.bur || []).find(h => h.i === i); return h ? `<b class="xz-bur-n">${Math.max(1, h.ate - X.lances.length)}</b>` : ''; })()}</button>`;
     return `<button class="${cls}" data-a="xzCasa" data-i="${i}">${coordL}${coordC}${p ? `<i class="xz-pz ${p[0]}" data-t="${p[1]}">${XGLIFO[p[1]]}</i>` : ''}</button>`; }).join('');
   const lances = X.lances.reduce((a, s, k) => a + (k % 2 ? ` <span>${s}</span></li>` : `<li><em>${k / 2 + 1}.</em> <span>${s}</span>`), '') + (X.lances.length % 2 ? '</li>' : '');
   const fimTx = X.desistiu ? `Você desistiu. As ${X.fim === 'brancas' ? 'brancas' : 'pretas'} vencem.` : X.porTempo ? `Tempo esgotado! As ${X.fim === 'brancas' ? 'brancas' : 'pretas'} vencem.` : { brancas: 'Xeque-mate! As brancas vencem.', pretas: 'Xeque-mate! As pretas vencem.', afogado: 'Afogamento: empate.', material: 'Empate por falta de peças.', '50': 'Empate pela regra dos 50 lances.' }[X.fim] || '';
@@ -15957,7 +15957,7 @@ function cenaFx(tipo) { let sd = 13, s = ''; const r = () => ((sd = (sd * 16807)
       <rect width="100" height="100" fill="url(#${id}w)"/><rect class="cfx-caus" x="-6" y="-6" width="112" height="70" filter="url(#${id}k)" opacity=".28"/>`;
     for (let i = 0; i < 5; i++) s += `<polygon class="cfx-raio" style="animation-delay:-${i * 1.3}s;transform-origin:${12 + i * 20}px 0" points="${8 + i * 20},0 ${16 + i * 20},0 ${26 + i * 20},100 ${6 + i * 20},100" fill="url(#${id}y)"/>`;
     s += `<path d="M0 90Q20 84 40 89T80 87T100 88V100H0Z" fill="url(#${id}a)"/>`; for (let i = 0; i < 14; i++) s += `<ellipse cx="${f(r() * 100)}" cy="${f(92 + r() * 7)}" rx="${(.5 + r()).toFixed(2)}" ry=".45" fill="#a8896a" opacity=".6"/>`;
-    const coral = (x, cor, k) => `<g transform="translate(${x} 92) scale(${k})" class="cfx-coral"><path d="M0 0V-6M0-4L-3-8M0-3L3-7M-3-8L-4.5-10M-3-8L-1.5-10.5M3-7L4.5-9.5M3-7L1.8-9.8" stroke="${cor}" stroke-width="1.1" stroke-linecap="round" fill="none"/></g>`;
+    const coral = (x, cor, k) => `<g transform="translate(${x} 92) scale(${k})"><path d="M0 0V-6M0-4L-3-8M0-3L3-7M-3-8L-4.5-10M-3-8L-1.5-10.5M3-7L4.5-9.5M3-7L1.8-9.8" stroke="${cor}" stroke-width="1.1" stroke-linecap="round" fill="none"/></g>`;
     s += coral(14, '#fb7185', 1.1) + coral(30, '#f472b6', .8) + coral(70, '#fb923c', 1) + coral(88, '#e879f9', .9);
     for (let i = 0; i < 18; i++) s += `<circle class="cfx-bolha" style="animation-duration:${f(5 + r() * 5)}s;animation-delay:-${f(r() * 8)}s" cx="${f(r() * 100)}" cy="104" r="${(.4 + r() * .8).toFixed(2)}" fill="rgba(224,242,254,.18)" stroke="#e0f2fe" stroke-opacity=".7" stroke-width=".2"/>`;
   }
@@ -15968,7 +15968,9 @@ function cenaFx(tipo) { let sd = 13, s = ''; const r = () => ((sd = (sd * 16807)
     s += `<path class="cfx-relampago" d="M62 -2L56 18L62 18L52 44L66 14L60 14L68 -2Z" fill="#e0f2fe" filter="url(#${id}g)"/><rect class="cfx-clarao" width="100" height="100" fill="#e0f2fe"/>`;
   }
   return s + '</svg>'; }
+/* as animações seguem o relógio: se a mesa redesenha, o efeito continua de onde estava em vez de recomeçar */
+function cfxSincroniza(svg) { if (!svg) return; const agora = performance.now(); svg.querySelectorAll('[class^="cfx-"]').forEach(el => { const cs = getComputedStyle(el), d = parseFloat(cs.animationDuration) * 1000; if (!d) return; const a = parseFloat(el.style.animationDelay || cs.animationDelay) * 1000 || 0; el.style.animationDelay = (-((agora - a) % d) / 1000).toFixed(3) + 's'; }); }
 const CFX_ALVOS = [['.bcx.tc.cassino .tc-mesa', 'cassino'], ['.bcx.dc.lua .dc-mesa', 'lua'], ['.pcx.aq', 'aquario'], ['.xz-tab.temp', 'tempestade']];
-function poeCenasFx() { if (!document.getElementById('veu')) return; CFX_ALVOS.forEach(([sel, t]) => document.querySelectorAll('#veu ' + sel).forEach(el => { if (!el.querySelector(':scope > .cfx')) el.insertAdjacentHTML('afterbegin', cenaFx(t)); }));
+function poeCenasFx() { if (!document.getElementById('veu')) return; CFX_ALVOS.forEach(([sel, t]) => document.querySelectorAll('#veu ' + sel).forEach(el => { if (!el.querySelector(':scope > .cfx')) { el.insertAdjacentHTML('afterbegin', cenaFx(t)); cfxSincroniza(el.querySelector(':scope > .cfx')); } }));
   document.querySelectorAll('#veu .xz-tab:not(.temp) > .cfx, #veu .pcx:not(.aq) > .cfx').forEach(x => x.remove()); }
 (() => { let ag = 0; const obs = new MutationObserver(() => { if (ag) return; ag = requestAnimationFrame(() => { ag = 0; try { poeCenasFx(); } catch (e) {} }); }); const ini = () => { const v = document.getElementById('veu'); if (v) obs.observe(v, { childList: true, subtree: true }); else setTimeout(ini, 500); }; ini(); })();
