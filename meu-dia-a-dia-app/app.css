@@ -6727,3 +6727,6 @@
   .ld-galaxia { animation: ldGalaxia 30s linear infinite; } @keyframes ldGalaxia { to { transform: rotate(360deg); } }
   .ld-nucleo { animation: ldNucleo 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes ldNucleo { from { opacity: .7; transform: scale(.85); } to { opacity: 1; transform: scale(1.15); } }
   html.leve :is(.ld-galaxia, .ld-nucleo) { animation: none; }
+  /* tabuleiro estelar: moldura escura com fio dourado */
+  .ld-tab.noite { background: linear-gradient(160deg, #141a44, #0b1030 55%, #060818) !important; box-shadow: inset 0 0 0 1px rgba(214,178,94,.55), 0 0 36px -8px rgba(157,78,221,.55), 0 18px 40px rgba(0,0,0,.55) !important; }
+  .ld-tab.noite .ld-in { box-shadow: none !important; }

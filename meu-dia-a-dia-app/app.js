@@ -14363,7 +14363,7 @@ function ldPonto(c, k, p) { const C = LD_C[c];
   if (p < 0) return [C.bc + (k % 2 ? 4 : 2), C.br + (k < 2 ? 2 : 4)];
   if (p === 56) return [C.fx, C.fy];
   const [r, cc] = p <= 50 ? LD_PISTA[ldT(c, p)] : LD_CASA[c](p - 51); return [cc + .5, r + .5]; }
-const LD_VIS = { noite: ['#27306b', '#141a44', '#090c24', 'rgba(129,140,248,.13)', 'rgba(165,180,252,.35)', 'rgba(199,210,254,.55)', '#fff'],
+const LD_VIS = { noite: ['#161c4a', '#0b1030', '#05071a', 'rgba(6,9,28,.62)', 'rgba(214,178,98,.62)', 'rgba(240,206,128,.85)', '#fff'],
   vulcao: ['#4a1410', '#250a08', '#120403', '', '#fb923c', 'rgba(254,215,170,.75)', '#fdba74'],
   oceano: ['#0b4a6e', '#082f4a', '#04182b', 'rgba(240,253,250,.42)', 'rgba(255,255,255,.8)', 'rgba(8,145,178,.8)', '#a5f3fc'] };
 /* Desenho das casas especiais de cada modo (A e B) */
@@ -14410,6 +14410,24 @@ function ldCena(tema, pre, mini) { let s = '', sd = 7; const rnd = () => ((sd = 
     for (let i = 0; i < (mini ? 6 : 16); i++) s += `<circle class="ld-sobe" style="animation-duration:${(4 + rnd() * 4).toFixed(1)}s;animation-delay:-${(rnd() * 8).toFixed(1)}s;--dx:${(rnd() * 10 - 5).toFixed(0)}px" cx="${(rnd() * 150).toFixed(1)}" cy="156" r="${(.35 + rnd() * .5).toFixed(2)}" fill="${i % 3 ? '#fdba74' : '#fef08a'}" filter="url(#${pre}g)"/>`;
   }
   return s; }
+/* Tabuleiro estelar: estrela de 4 pontas, bases com astros, constelações e moldura dourada. */
+const ldAstro4 = (cx, cy, R, r, rot = 0) => { let d = ''; for (let i = 0; i < 8; i++) { const a = rot - Math.PI / 2 + i * Math.PI / 4, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+const ldAstro8 = (cx, cy, R, r) => { let d = ''; for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, rr = i % 2 ? r : (i % 4 ? R * .72 : R); d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+function ldBaseAstral(c, C, x, y, pre, mini, ponto) { const X = x + 3, Y = y + 3, W = 54, cx = x + 30, cy = y + 30, id = pre + 'B' + c;
+  let s = `<radialGradient id="${id}" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="${C.l}" stop-opacity=".55"/><stop offset=".55" stop-color="${C.c}" stop-opacity=".42"/><stop offset="1" stop-color="${C.e}" stop-opacity=".7"/></radialGradient><filter id="${id}g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>`;
+  s += `<rect x="${X}" y="${Y}" width="${W}" height="${W}" rx="7" fill="none" stroke="${C.c}" stroke-width="2.6" opacity=".55" filter="url(#${id}g)"/><rect x="${X}" y="${Y}" width="${W}" height="${W}" rx="7" fill="url(#${id})" stroke="${C.l}" stroke-width="1"/>`;
+  if (!mini) { const k = 'ygrb'.indexOf(c); // um astro diferente em cada base
+    if (k === 0) s += `<ellipse cx="${cx}" cy="${cy}" rx="14" ry="5.5" fill="none" stroke="${C.l}" stroke-width=".5" opacity=".7" transform="rotate(-20 ${cx} ${cy})"/><circle cx="${cx + 11}" cy="${cy - 5}" r="1.3" fill="#fff"/><path d="${ldAstro4(cx, cy, 5.5, 1.1)}" fill="#fff7d6"/>`;
+    else if (k === 2) s += `<path d="${ldAstro4(cx, cy, 10, 1.6)}" fill="#fff1dc" opacity=".9"/><path d="${ldAstro4(cx, cy, 5, 1.2, Math.PI / 4)}" fill="${C.l}"/>`;
+    else { let d = ''; for (const b of [0, Math.PI]) { for (let t = 0; t <= 1.0001; t += .05) { const an = b + t * 4, rr = 1 + t * 11; d += (t ? 'L' : 'M') + (cx + Math.cos(an) * rr).toFixed(2) + ' ' + (cy + Math.sin(an) * rr).toFixed(2); } }
+      s += `<path d="${d}" fill="none" stroke="${C.l}" stroke-width="2.4" opacity=".35" filter="url(#${id}g)"/><path d="${d}" fill="none" stroke="#fff" stroke-width=".5" opacity=".7"/><circle cx="${cx}" cy="${cy}" r="2.2" fill="#fff" opacity=".9"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="${C.l}" stroke-width=".55" opacity=".85"/>`;
+    [[cx, cy - 23.5], [cx, cy + 23.5], [cx - 23.5, cy], [cx + 23.5, cy]].forEach(([a, b]) => { s += `<path d="${ldAstro4(a, b, 2.2, .5)}" fill="${C.l}" opacity=".9"/>`; }); }
+  [0, 1, 2, 3].forEach(k => { const [a, b] = ponto(k); s += `<circle cx="${a * 10}" cy="${b * 10}" r="5" fill="rgba(5,7,26,.45)" stroke="${C.l}" stroke-width=".7"/>` + (mini ? '' : `<path d="${ldAstro4(a * 10, b * 10, 2.6, .6)}" fill="${C.l}" opacity=".85"/>`); });
+  return s; }
+function ldMolduraAstral() { const o = '#d6b25e'; let s = `<rect x="1.6" y="1.6" width="146.8" height="146.8" rx="2.5" fill="none" stroke="${o}" stroke-width=".55"/><rect x="3.2" y="3.2" width="143.6" height="143.6" rx="1.8" fill="none" stroke="${o}" stroke-width=".3" opacity=".8"/>`;
+  [[0, 0, 1, 1], [150, 0, -1, 1], [0, 150, 1, -1], [150, 150, -1, -1]].forEach(([x, y, sx, sy]) => { s += `<path d="M${x + sx * 5} ${y + sy * 12}V${y + sy * 5}H${x + sx * 12}M${x + sx * 7} ${y + sy * 16}V${y + sy * 7}H${x + sx * 16}" fill="none" stroke="${o}" stroke-width=".35"/><path d="${ldAstro4(x + sx * 5, y + sy * 5, 2.4, .5)}" fill="${o}"/>`; });
+  return s + '</svg>'; }
 function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 'noite'; const esp = tema === 'noite', V = LD_VIS[tema];
   const q = (r, c, f, x = '') => `<rect x="${c * 10 + .5}" y="${r * 10 + .5}" width="9" height="9" rx="1.4" fill="${f}" ${x}/>`;
   const estrela = (r, c, cor) => { const cx = c * 10 + 5, cy = r * 10 + 5; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 1.5 : 3.4; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return `<path d="${d}Z" fill="none" stroke="${cor}" stroke-width=".65" stroke-linejoin="round"/>`; };
@@ -14425,6 +14443,7 @@ function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 
   if (!mini && !V) for (let i = 0; i < 22; i++) { const y = 3 + i * 7 + Math.sin(i * 7.3) * 2.5, a = Math.sin(i * 3.1) * 4; s += `<path d="M0 ${y.toFixed(1)}C40 ${(y + a).toFixed(1)} 95 ${(y - a).toFixed(1)} 150 ${(y + a * .4).toFixed(1)}" fill="none" stroke="#9a6428" stroke-opacity="${(.06 + (i % 3) * .025).toFixed(3)}" stroke-width="${i % 4 ? .45 : .9}"/>`; }
   const traco = V ? V[4] : 'rgba(110,66,24,.32)';
   LD_ORD.forEach(c => { const C = Object.assign({}, LD_C[c], ldCor(c, tema)), x = C.bc * 10, y = C.br * 10;
+    if (esp) { s += ldBaseAstral(c, C, x, y, pre, mini, k => ldPonto(c, k, -1)); return; }
     s += tema === 'vulcao' ? `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="url(#${pre}Rk)" stroke="#fb923c" stroke-width="1.1"/>${ldRachas(x + 3, y + 3, 54, x * 7 + y, pre, mini)}<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="none" stroke="${C.c}" stroke-width="1.6"/><rect x="${x + 4.2}" y="${y + 4.2}" width="51.6" height="51.6" rx="5" fill="none" stroke="${C.l}" stroke-opacity=".5" stroke-width=".5"/>` : tema === 'oceano' ? `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="#ecfeff" fill-opacity=".06" stroke="${C.c}" stroke-opacity=".9" stroke-width="1.4"/>` : `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="${C.c}" fill-opacity=".1" stroke="${C.c}" stroke-opacity=".55" stroke-width=".9"/>`;
     if (!mini) { s += `<rect x="${x + 9}" y="${y + 9}" width="42" height="42" rx="9" fill="none" stroke="${traco}" stroke-width=".7"/><rect x="${x + 11}" y="${y + 11}" width="38" height="38" rx="7" fill="none" stroke="${traco}" stroke-width=".35" stroke-dasharray="1.2 1.4"/>`;
       [[x + 9, y + 30], [x + 51, y + 30], [x + 30, y + 9], [x + 30, y + 51]].forEach(([a, b]) => { s += `<circle cx="${a}" cy="${b}" r="1.6" fill="#f0d6a6" stroke="${traco}" stroke-width=".6"/>`; }); }
@@ -14439,25 +14458,14 @@ function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 
     if (esp && LD_ATALHO.has(t)) { const cx = c * 10 + 5, cy = r * 10 + 5;
       s += `<circle cx="${cx}" cy="${cy}" r="4.4" fill="url(#${pre}P)"/><g class="ld-portal" style="transform-origin:${cx}px ${cy}px"><path d="M${cx} ${cy - 3.6}a3.6 3.6 0 0 1 3.6 3.6M${cx} ${cy + 3.6}a3.6 3.6 0 0 1 -3.6 -3.6M${cx + 2} ${cy}a2 2 0 0 1 -2 2M${cx - 2} ${cy}a2 2 0 0 1 2 -2" fill="none" stroke="#f5d0fe" stroke-width=".7" stroke-linecap="round"/></g>`; } });
   LD_ORD.forEach(c => { for (let k = 0; k < 5; k++) { const [r, cc] = LD_CASA[c](k); s += `<rect x="${cc * 10 + .5}" y="${r * 10 + 1.3}" width="9" height="9" rx="1.4" fill="${ldCor(c, tema).e}"/>` + q(r, cc, `url(#${pre}${c})`) + `<rect x="${cc * 10 + 1.6}" y="${r * 10 + 1.2}" width="6.8" height=".9" rx=".45" fill="#fff" fill-opacity=".35"/>`; } });
-  if (!mini) [[7, 0, 0], [0, 7, 90], [7, 14, 180], [14, 7, 270]].forEach(([r, c, g]) => { s += `<path transform="translate(${c * 10 + 5} ${r * 10 + 5}) rotate(${g})" d="M-2.8 0H2.2M.4-1.9 2.4 0 .4 1.9" fill="none" stroke="rgba(110,66,24,.6)" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  if (!mini) [[7, 0, 0], [0, 7, 90], [7, 14, 180], [14, 7, 270]].forEach(([r, c, g]) => { s += `<path transform="translate(${c * 10 + 5} ${r * 10 + 5}) rotate(${g})" d="M-2.8 0H2.2M.4-1.9 2.4 0 .4 1.9" fill="none" stroke="${esp ? '#e8c879' : 'rgba(110,66,24,.6)'}" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>`; });
   const tri = { g: '60 60,60 90,75 75', y: '60 60,90 60,75 75', r: '90 60,90 90,75 75', b: '60 90,90 90,75 75' };
   LD_ORD.forEach(c => { s += `<polygon points="${tri[c]}" fill="url(#${pre}${c})" stroke="#e9c993" stroke-width=".8" stroke-linejoin="round"/>`; });
-  if (esp) { // galáxia girando no centro
-    const esp2 = (b, t0, t1, n = 40) => { let d = ''; for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0) * k / n, an = b + t * 4.2, r = 1.2 + Math.pow(t, 1.15) * 12.6; d += (k ? 'L' : 'M') + (75 + Math.cos(an) * r).toFixed(2) + ' ' + (75 + Math.sin(an) * r).toFixed(2); } return d; };
-    let g = `<radialGradient id="${pre}Gx"><stop offset="0" stop-color="#2a0f55"/><stop offset=".55" stop-color="#120830"/><stop offset="1" stop-color="#0b0620" stop-opacity="0"/></radialGradient><radialGradient id="${pre}Gn"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff7d6"/><stop offset=".45" stop-color="#FCBF49" stop-opacity=".85"/><stop offset=".75" stop-color="#9D4EDD" stop-opacity=".45"/><stop offset="1" stop-color="#9D4EDD" stop-opacity="0"/></radialGradient>`;
-    g += `<linearGradient id="${pre}Ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#9D4EDD"/><stop offset="1" stop-color="#4CC9F0"/></linearGradient><linearGradient id="${pre}Gb" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cffafe"/><stop offset=".5" stop-color="#4CC9F0"/><stop offset="1" stop-color="#9D4EDD"/></linearGradient>`;
-    g += `<filter id="${pre}Gf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="${pre}Gs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".45"/></filter>`;
-    g += `<circle cx="75" cy="75" r="14.4" fill="url(#${pre}Gx)"/><g class="${mini ? '' : 'ld-galaxia'}" style="transform-origin:75px 75px" fill="none" stroke-linecap="round">`;
-    [[0, 'Ga'], [Math.PI, 'Gb']].forEach(([b, gr]) => {
-      g += `<path d="${esp2(b, 0, 1)}" stroke="url(#${pre}${gr})" stroke-width="4.2" opacity=".42" filter="url(#${pre}Gf)"/>`;
-      g += `<path d="${esp2(b, 0, .92)}" stroke="url(#${pre}${gr})" stroke-width="1.7" opacity=".75" filter="url(#${pre}Gs)"/>`;
-      g += `<path d="${esp2(b, 0, .7)}" stroke="#fff" stroke-width=".45" opacity=".8"/>`;
-      g += `<path d="${esp2(b + .5, .15, .8)}" stroke="#F77F00" stroke-width=".9" opacity=".35" filter="url(#${pre}Gs)"/>`; });
-    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let k = 0; k < 46; k++) { const b = rnd() < .5 ? 0 : Math.PI, t = rnd(), an = b + t * 4.2 + (rnd() - .5) * .5, r = 1.2 + Math.pow(t, 1.15) * 12.6 + (rnd() - .5) * 1.6;
-      g += `<circle cx="${(75 + Math.cos(an) * r).toFixed(2)}" cy="${(75 + Math.sin(an) * r).toFixed(2)}" r="${(.12 + rnd() * .3).toFixed(2)}" fill="${['#fff', '#e0e7ff', '#a5f3fc', '#fde68a'][Math.floor(rnd() * 4)]}" opacity="${(.5 + rnd() * .5).toFixed(2)}"/>`; }
-    g += `</g><circle cx="75" cy="75" r="6.2" fill="url(#${pre}Gn)" filter="url(#${pre}Gs)"/><circle class="${mini ? '' : 'ld-nucleo'}" cx="75" cy="75" r="1.5" fill="#fff"/>`;
-    s += g + `<rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
+  if (esp) { // estrela no centro, com anéis e moldura dourada
+    let g = `<radialGradient id="${pre}Cg"><stop offset="0" stop-color="#fffbe8"/><stop offset=".25" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient><filter id="${pre}Cf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".7"/></filter>`;
+    g += `<circle cx="75" cy="75" r="11" fill="url(#${pre}Cg)" opacity=".55"/><g class="${mini ? '' : 'ld-galaxia'}" style="transform-origin:75px 75px" fill="none" stroke="#fde9b0"><circle cx="75" cy="75" r="6.2" stroke-width=".3" stroke-dasharray="1.6 1.2" opacity=".8"/><circle cx="75" cy="75" r="9.2" stroke-width=".25" opacity=".55"/><circle cx="75" cy="75" r="12" stroke-width=".2" stroke-dasharray=".6 1.6" opacity=".5"/></g>`;
+    g += `<path class="${mini ? '' : 'ld-nucleo'}" d="${ldAstro4(75, 75, 9.5, 1.3)}" fill="#fffaf0" filter="url(#${pre}Cf)"/><path d="${ldAstro4(75, 75, 9.5, 1.3)}" fill="#fffdf5"/><path d="${ldAstro4(75, 75, 4.6, 1, Math.PI / 4)}" fill="#fde68a" opacity=".9"/><circle cx="75" cy="75" r="1.4" fill="#fff"/>`;
+    s += g + ldMolduraAstral();
   } else s += `<circle cx="75" cy="75" r="3.2" fill="#ecd09d" stroke="${traco}" stroke-width=".6"/><rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
   return s; }
 const LD_PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
