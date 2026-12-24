@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '370', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '371', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14331,7 +14331,7 @@ const ldNomeC = (c, tema) => ((LD_NOMES[tema === undefined ? ldTema(E.ld) : tema
 const ldCor = (c, tema) => { const t = LD_TOM[tema] && LD_TOM[tema][c], C = LD_C[c]; return t ? { c: t[0], l: t[1], e: t[2] } : { c: C.c, l: C.l, e: C.e }; };
 const ldCv = (c, tema) => { const k = ldCor(c, tema === undefined ? ldTema(E.ld) : tema); return `--c:${k.c};--e:${k.e};--l:${k.l}`; };
 /* Coração do Vulcão: chamas que mudam de casa a cada vez e queimam quem passa por cima */
-function ldNovoFogo(L) { const T = L && LD_TEMAS[L.tema]; if (!T || !T.fogo) return; const ocup = new Set(); L.js.forEach(({ c }) => (L.ps[c] || []).forEach(q => { if (q >= 0 && q <= 50) ocup.add(ldT(c, q)); }));
+function ldNovoFogo(L, rodada) { const T = L && LD_TEMAS[L.tema]; if (!T || !T.fogo) return; if (rodada) { L.fogoN = (L.fogoN || 0) + 1; if (L.fogoN < L.js.length && L.fogo) return; } L.fogoN = 0; const ocup = new Set(); L.js.forEach(({ c }) => (L.ps[c] || []).forEach(q => { if (q >= 0 && q <= 50) ocup.add(ldT(c, q)); }));
   const livres = [...Array(52).keys()].filter(t => !LD_SEG.has(t) && !ocup.has(t) && !(L.fogo || []).includes(t)), novo = []; while (novo.length < T.fogo && livres.length) novo.push(livres.splice(Math.floor(Math.random() * livres.length), 1)[0]); L.fogo = novo; }
 const ldQueima = (L, c, de, para) => { if (!L || !L.fogo || !L.fogo.length || de < 0) return null; for (let q = de + 1; q <= Math.min(para, 50); q++) if (L.fogo.includes(ldT(c, q))) return q; return null; };
 const ldTema = L => (L && (L.tema || (L.esp ? 'noite' : ''))) || '';
@@ -14491,7 +14491,7 @@ function ldPerigo(c, t) { const L = E.ld; if (!L) return; if (LD_SEG.has(t) || l
 function ldIA(c, ms) { let melhor = ms[0], top = -1e9;
   ms.forEach(m => { let s = Math.random() * 4; if (m.de < 0) s += 42; if (m.para === 56) s += 58; else if (m.para > 50) s += m.de <= 50 ? 30 : 6;
     if (m.para <= 50) { const t = ldT(c, m.para); if (ldAlvos(c, t).length) s += 95; if (LD_SEG.has(t)) s += 14; { const g = ldRegra(E.ld, t); if (g.extra) s += 22; if (g.seguro) s += 12; if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) s += g.salto * 2.4; } if (ldPerigo(c, t)) s -= 38; }
-    if (ldQueima(E.ld, c, m.de, m.para) != null) s -= 90;
+    if (ldQueima(E.ld, c, m.de, m.para) != null) s -= 30;
     if (m.de >= 0 && m.de <= 50 && ldPerigo(c, ldT(c, m.de))) s += 24; s += Math.max(m.de, 0) * .18; if (s > top) { top = s; melhor = m; } });
   return melhor; }
 function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], c = j.c, quem = ldNome(L, j);
@@ -14502,16 +14502,16 @@ function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], 
   if (j.t === 'ia') { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ldIA(c, ms)), 520); }
   const tipos = new Set(ms.map(m => m.de)); if (tipos.size === 1) { L.msg = ''; ldAtualiza(); return ldTimer(() => ldMover(ms[0]), 380); }
   L.fase = 'escolher'; L.esc = ms.map(m => m.k); L.msg = `${quem === 'Você' ? 'Tirou' : quem + ' tirou'} ${v}${quem === 'Você' || L.modo === 'cel' ? '. Escolha um peão' : ''}`; ldSalva(); ldAtualiza(); }
-function ldPassa(ms) { const L = E.ld; if (!L) return; const de = L.vez; L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L); L.fase = 'rolar'; ldSalva(); E.ldMostra = de; E.ldEspera = 1; ldAtualiza(); ldTimer(() => { E.ldMostra = null; E.ldEspera = 0; L.msg = ''; ldSegue(); }, ms); }
+function ldPassa(ms) { const L = E.ld; if (!L) return; const de = L.vez; L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L, 1); L.fase = 'rolar'; ldSalva(); E.ldMostra = de; E.ldEspera = 1; ldAtualiza(); ldTimer(() => { E.ldMostra = null; E.ldEspera = 0; L.msg = ''; ldSegue(); }, ms); }
 function ldMover(m) { const L = E.ld; if (!L) return; const de = L.vez, j = L.js[de], c = j.c, v = L.dado; if (!m) return;
-  L.esc = null; let salto = null, estr = false; const queima = ldQueima(L, c, m.de, m.para); if (queima != null) m = Object.assign({}, m, { para: -1 });
-  if (ldTema(L) && m.para >= 0 && m.para <= 50) { const g = ldRegra(L, ldT(c, m.para)); if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + g.salto }); } if (ldRegra(L, ldT(c, m.para)).extra) estr = true; }
+  L.esc = null; let salto = null, estr = false; const queima = ldQueima(L, c, m.de, m.para), recuoF = queima != null ? 1 + Math.floor(Math.random() * 5) : 0; if (queima != null) m = Object.assign({}, m, { para: Math.max(0, queima - recuoF) });
+  if (queima == null && ldTema(L) && m.para >= 0 && m.para <= 50) { const g = ldRegra(L, ldT(c, m.para)); if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + g.salto }); } if (ldRegra(L, ldT(c, m.para)).extra) estr = true; }
   L.ps[c][m.k] = m.para;
-  const comidos = m.para >= 0 && m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
+  const comidos = queima == null && m.para >= 0 && m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
   const chegou = m.para === 56, venceu = L.ps[c].every(p => p === 56), extra = queima == null && (v === 6 || comidos.length || chegou || estr);
-  if (venceu) { L.fim = E.ldOn ? { g: de } : c; L.ven = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L); } L.fase = 'rolar'; }
+  if (venceu) { L.fim = E.ldOn ? { g: de } : c; L.ven = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; ldNovoFogo(L, 1); } L.fase = 'rolar'; }
   const quem = ldNome(L, j);
-  const TT = ldTema(L), recuo = salto != null && m.para < salto; L.msg = queima != null ? `${quem === 'Você' ? 'Seu peão queimou' : 'O peão do ' + quem + ' queimou'} e voltou para a base` : (salto != null ? ({ noite: 'Portal! ', vulcao: 'Lava! Voltou 5 casas. ', oceano: recuo ? 'Redemoinho! Voltou 4. ' : 'Correnteza! +4. ', gelo: 'Escorregou! +3. ' }[TT] || '') : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${ldNomeC(comidos[0][0])}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `${TT === 'floresta' ? 'Cogumelo' : 'Estrela'}! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
+  const TT = ldTema(L), recuo = salto != null && m.para < salto; L.msg = queima != null ? `${quem === 'Você' ? 'Seu peão queimou' : 'O peão do ' + quem + ' queimou'} e voltou ${queima - m.para} casa${queima - m.para > 1 ? 's' : ''}` : (salto != null ? ({ noite: 'Portal! ', vulcao: 'Lava! Voltou 5 casas. ', oceano: recuo ? 'Redemoinho! Voltou 4. ' : 'Correnteza! +4. ', gelo: 'Escorregou! +3. ' }[TT] || '') : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${ldNomeC(comidos[0][0])}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `${TT === 'floresta' ? 'Cogumelo' : 'Estrela'}! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
   L.am = { c, k: m.k, de: m.de, para: m.para, salto, queima, estr: estr ? 1 : 0, com: comidos.map(([c2, k], i) => [c2, k, velhos[i]]), vez: de, n: (L.n || 0) + 1 }; L.ult = { c, k: m.k };
   ldSalva(); ldAnima(L, L.am, () => { if (venceu) return ldFim(); ldTimer(ldSegue, comidos.length ? 800 : 380); }); }
 function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.com || [], chegou = am.para === 56, ate = am.queima != null ? am.queima : am.salto != null ? am.salto : am.para;
@@ -14524,7 +14524,8 @@ function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.co
       if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 18, 160); } catch (e) {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 22, 200); } catch (e) {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
       E.ldVis[id] = passos[i++]; ldAtualiza(); if (el) { el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); } if (i === passos.length || i % 2) vibrar(5); return setTimeout(passo, dt); }
     if (am.queima != null) { if (el) { el.classList.add('queima'); try { jgFx.faisca(el, ['#fde047', '#f97316', '#dc2626', '#44403c'], 26, 220); } catch (e) {} } jgSom('captura'); vibrar([40, 30, 60]);
-      return setTimeout(() => { if (el) el.classList.remove('queima'); E.ldVis[id] = -1; ldAtualiza(); const e2 = $('ldp' + id); if (e2) { e2.classList.add('volta'); setTimeout(() => e2.classList.remove('volta'), 700); } setTimeout(fim, 350); }, 750); }
+      let q = am.queima; const atras = () => { if (E.ld !== L || !$('ldTab')) return fim(); if (q > am.para) { q--; E.ldVis[id] = q; ldAtualiza(); const e2 = $('ldp' + id); if (e2) { e2.classList.remove('pula'); void e2.offsetWidth; e2.classList.add('pula'); } jgSom('toc', .3); return setTimeout(atras, semMovimento() ? 30 : 190); } setTimeout(fim, 250); };
+      return setTimeout(() => { if (el) el.classList.remove('queima'); atras(); }, 750); }
     if (am.estr && el) { jgSom('caixa'); try { jgFx.faisca(el, ['#fde047', '#f59e0b', '#fff'], 18, 180); } catch (e) {} }
     if (comidos.length) { vibrar([30, 40, 30]); jgSom('captura'); if (el) try { jgFx.faisca(el, ['#fff', LD_C[comidos[0][0]].l], 16, 200); } catch (e) {}
       // o peão comido volta andando pela pista até a base
