@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '388', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '389', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11617,7 +11617,7 @@ const jgRec = () => ls.get(JG_LS) || {}, jgSalvar = (k, v) => { const r = jgRec(
 const jgMarca = k => { const r = jgRec(), cq = Object.assign({}, r.cq); if (cq[k]) return; cq[k] = 1; jgSalvar('cq', cq); };
 function telaJogos() {
   const r = jgRec(), xz = ls.get(XZ_LS), xr = r.xadrez || {};
-  const card = (a, cls, titulo, sub, info, arte) => { const b = `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${titulo}</b><small>${sub[0] + sub.slice(1).toLowerCase()}</small></span><span class="jgc-ir">${ic('chev')}</span></button>`;
+  const card = (a, cls, titulo, sub, info, arte) => { const b = `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${titulo}</b></span><span class="jgc-ir">${ic('chev')}</span></button>`;
     return b; };
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
@@ -11649,12 +11649,12 @@ function jgVisual(j) { const volta = { xz: 'xzNovo', dm: 'jogoDamas', q4: 'jogoQ
   abrirVeu(`${jgTopo('Personalizar', '', volta)}<div class="mn-visual"><small>Peças</small>${j === 'xz' ? xzVisual() : skOpcoes(j)}${j === 'xz' ? `<button class="mn-link xz-verp" data-a="xzVitrine" ${xz3dOn() ? '' : 'hidden'}>${ic('eye')} Ver as peças de perto</button>` : ''}
     <button class="mn-loja" data-a="lojaAba" data-v="pecas">${ic('plus')} Mais visuais na Loja</button></div>`, 'medio jgx'); x3Fotos($('veu')); }
 /* Os três dominós num lugar só. */
-function jogoDominos() { const card = (a, cls, t, sub, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${t}</b><small>${sub}</small></span><span class="jgc-ir">${ic('chev')}</span></button>`;
+function jogoDominos() { const card = (a, cls, t, sub, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${t}</b></span><span class="jgc-ir">${ic('chev')}</span></button>`;
   abrirVeu(`${jgTopo('Dominós')}<div class="jg-lista bx-lista">${card('jogoDomino', 'jk-dc', 'Clássico', '2 a 4 pessoas', `<span class="dc-arte">${dcPeca({ a: 6, b: 6 })}${dcPeca({ a: 2, b: 5 })}</span>`)}${card('jogoDomino5', 'jk-d5', '5 em 5', 'Pontos nas pontas', `<span class="dc-arte">${dcPeca({ a: 5, b: 5 })}${dcPeca({ a: 0, b: 5 })}</span>`)}
     ${card('jogoTri', 'jk-tr', 'Triangular', 'Encaixe as pontas', `<i class="tr-arte"><svg viewBox="0 0 120 92">${trPecaSvg([1, 3, 5], [[34, 6], [64, 58], [4, 58]])}${trPecaSvg([3, 5, 2], [[34, 6], [94, 6], [64, 58]], 'b')}</svg></i>`)}</div>`, 'medio jgx'); }
 /* Todos os jogos de baralho comum num lugar só. */
 function jogoBaralho() { const r = jgRec();
-  const card = (a, cls, titulo, sub, info, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${titulo}</b><small>${sub[0] + sub.slice(1).toLowerCase()}</small></span><span class="jgc-ir">${ic('chev')}</span></button>`;
+  const card = (a, cls, titulo, sub, info, arte) => `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${titulo}</b></span><span class="jgc-ir">${ic('chev')}</span></button>`;
   bxAplica(); abrirVeu(`${jgTopo('Baralho')}<button class="jg-man bx-man" data-a="bxVisual"><i class="bx-v" style="width:20px;height:28px;border-radius:3px;box-shadow:inset 0 0 0 2px #fff;background:var(--bx-verso)"></i><b>Mesa e cartas</b>${ic('chev')}</button><div class="jg-lista bx-lista">
     ${card('jogoTruco', 'jk-tc', 'Truco', '2 OU 4 PESSOAS', '', BC_ARTE([{ r: 4, s: 3 }, { r: 7, s: 1 }, { r: 1, s: 0 }]))}
     ${card('jogoBuraco', 'jk-bu', 'Buraco', '2 PESSOAS', '', BC_ARTE([{ r: 2, s: 3 }, { r: 5, s: 1 }, { r: 6, s: 1 }]))}
@@ -13016,7 +13016,15 @@ const pcVerm = c => c.s === 1 || c.s === 2;
 function pcNovo() { const b = []; for (let s = 0; s < 4; s++) for (let n = 1; n <= 13; n++) b.push({ n, s, up: false }); b.sort(() => Math.random() - .5);
   const col = [...Array(7)].map((_, i) => { const c = b.splice(0, i + 1); c[c.length - 1].up = true; return c; });
   E.pc = { est: b, des: [], fun: [[], [], [], []], col, mov: 0, hist: [], fim: false, tres: ls.get('mdd_pc_tres') === true }; pcSalva(); desenharPac(); }
-function jogoPaciencia() { const s = ls.get(PC_LS); if (s && !s.fim) { E.pc = s; return desenharPac(); } pcNovo(); }
+function jogoPaciencia() { pcMenu(); }
+/* Menu da Paciência: modo, quantas cartas virar e continuar o jogo salvo. */
+function pcMenu() { const s = ls.get(PC_LS), anda = s && !s.fim && s.mov > 0, aq = ls.get('mdd_pc_aq') === true, tres = ls.get('mdd_pc_tres') === true;
+  const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
+  const capa = [{ n: 13, s: 0 }, { n: 12, s: 1 }, { n: 1, s: 3 }, { n: 11, s: 2 }, { n: 10, s: 0 }].map((c, k) => `<span class="pc-capa-c" style="--k:${k - 2}">${pcCarta(Object.assign({ up: true }, c))}</span>`).join('');
+  abrirVeu(`${jgTopo('Paciência')}<div class="xz-novo pc-novo"><div class="pc-capa ${capaAnim('pc')}">${capa}</div><h3>${anda ? 'Paciência' : 'Novo jogo'}</h3>
+    <small>Modo</small><div class="xz-op">${op('pcMenuAq', 0, !aq, 'Clássico')}${op('pcMenuAq', 1, aq, 'Aquário')}</div>
+    <small>Virar</small><div class="xz-op">${op('pcMenuTres', 0, !tres, '1 carta')}${op('pcMenuTres', 1, tres, '3 cartas')}</div>
+    ${anda ? `<button class="jg-nova xz-jogar" data-a="pcContinuar">Continuar jogo</button><button class="tr-b pc-menu-novo" data-a="pcComecar">Começar outro</button>` : `<button class="jg-nova xz-jogar" data-a="pcComecar">Começar</button>`}<button class="mn-link" data-a="jgManual" data-v="pc">${ic('book')} Como jogar</button></div>`, 'medio jgx'); }
 const pcSalva = () => ls.set(PC_LS, E.pc);
 function pcGuarda() { const P = E.pc; if (!P) return; P.hist.push(JSON.stringify({ est: P.est, des: P.des, fun: P.fun, col: P.col, mov: P.mov })); if (P.hist.length > 40) P.hist.shift(); }
 const pcId = c => c.s * 13 + c.n;
@@ -13034,7 +13042,7 @@ function desenharPac() { bxAplica(); const P = E.pc, nFun = P.fun.reduce((a, f) 
   const larg = Math.min(innerWidth - 32, 520), cw = (larg - 30) / 7, ch = cw / .7, alt = Math.max(260, (window.visualViewport ? visualViewport.height : innerHeight) - ch - 230);
   const desc = P.des.slice(-3);
   abrirVeu(`${jgTopo('Paciência', `<span>${r ? plural(r, 'vitória', 'vitórias') : ''}</span>`, 'jogoBaralho')}<div class="pcx${P.fim ? ' ganhou' : ''}${ls.get('mdd_pc_aq') === true ? ' aq' : ''}" id="pcX">${ls.get('mdd_pc_aq') === true ? pcAquario() : ''}
-    <div class="pc-info"><span>${ic('repeat')} ${P.mov} ${P.mov === 1 ? 'jogada' : 'jogadas'}</span><button class="pc-modo" data-a="pcModo">${P.tres ? 'Virar 3' : 'Virar 1'}</button><button class="pc-modo ${ls.get('mdd_pc_aq') === true ? 'on' : ''}" data-a="pcAq">Aquário</button>${pm ? `<span>${ic('trophy')} ${pm.mov}</span>` : ''}<span id="pcTempo">${ic('clock')} ${pcTempo(P)}</span></div>
+    <div class="pc-info"><span>${ic('repeat')} ${P.mov} ${P.mov === 1 ? 'jogada' : 'jogadas'}</span>${pm ? `<span>${ic('trophy')} ${pm.mov}</span>` : ''}<span id="pcTempo">${ic('clock')} ${pcTempo(P)}</span></div>
     <div class="pc-topo"><button class="pc-slot" data-a="pcEst" aria-label="Monte">${P.est.length ? `<span class="pc-c costas"></span><small class="pc-qt">${P.est.length}</small>` : '<span class="pc-vazio">↻</span>'}</button>
       <div class="pc-slot pc-des" data-a="pcDes" aria-label="Carta virada">${desc.length ? desc.map((c, k) => `<span class="pc-dk${k === desc.length - 1 ? ' topo' : ''}" style="--k:${k - desc.length + 1}" ${k === desc.length - 1 ? 'data-pc="d"' : ''}>${pcCarta(c)}</span>`).join('') : '<span class="pc-vazio"></span>'}</div><span></span>
       ${P.fun.map((f, k) => `<span class="pc-slot fun" data-f="${k}" ${f.length ? `data-pc="f" data-fi="${k}"` : ''}>${f.length > 1 ? pcCarta(f[f.length - 2], 'baixo') : ''}${f.length ? pcCarta(f[f.length - 1]) : `<span class="pc-vazio">${PC_NAI[k]}</span>`}</span>`).join('')}</div>
@@ -13042,7 +13050,7 @@ function desenharPac() { bxAplica(); const P = E.pc, nFun = P.fun.reduce((a, f) 
       let top = 0; const h = c.map((x, i) => { const t = top; top += x.up ? up : dn; return `<button class="pc-k" style="top:${t.toFixed(1)}px" data-a="pcCol" data-c="${ci}" data-i="${i}" ${x.up ? 'data-pc="c"' : 'disabled'}>${pcCarta(x)}</button>`; }).join('');
       return `<div class="pc-col" data-c="${ci}" style="height:${(top - (c.length ? (c[c.length - 1].up ? up : dn) : 0) + ch + 8).toFixed(0)}px">${c.length ? '' : '<span class="pc-vazio">K</span>'}${h}</div>`; }).join('')}</div>
     <p class="jg-msg">${P.fim ? `Ganhou em ${P.mov} jogadas e ${pcTempo(P)}!` : 'Arraste as cartas ou toque para mandar ao melhor lugar'}</p>
-    <div class="jg-op">${auto ? '<button class="jg-nova" data-a="pcAuto">Terminar sozinho</button>' : ''}<button data-a="pcDesfazer" ${P.hist.length ? '' : 'disabled'}>${ic('undo')} Desfazer</button>${P.fim ? '' : `<button data-a="pcDica">${ic('star')} Dica</button>`}<button class="${auto ? '' : 'jg-nova'}" data-a="pcNovo">Novo jogo</button></div></div>`, 'medio jgx');
+    <div class="jg-op">${auto ? '<button class="jg-nova" data-a="pcAuto">Terminar sozinho</button>' : ''}<button data-a="pcDesfazer" ${P.hist.length ? '' : 'disabled'}>${ic('undo')} Desfazer</button>${P.fim ? '' : `<button data-a="pcDica">${ic('star')} Dica</button>`}<button class="${auto ? '' : 'jg-nova'}" data-a="jogoPaciencia">Novo jogo</button></div></div>`, 'medio jgx');
   if (subiu >= 0) setTimeout(() => pcBolhas(document.querySelector(`#pcX .pc-slot.fun[data-f="${subiu}"]`)), 260);
   requestAnimationFrame(() => document.querySelectorAll('#pcX .pc-c[data-id]').forEach(e => { const a = antes[e.dataset.id]; if (!a) return; const b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
     const vira = viradas.has(e.dataset.id) && !e.classList.contains('costas');
@@ -13108,7 +13116,8 @@ Object.assign(ACOES, {
   dsDesfaz: () => { (E.dsTr || []).pop(); E.dsRedesenha && E.dsRedesenha(); }, dsLimpa: () => { E.dsTr = []; E.dsRedesenha && E.dsRedesenha(); }, dsPronto: () => dsPronto(), dsChuta: () => dsChuta(),
   
   jogoCaca: () => jogoCaca(), ccToca: ({ i }) => ccToca(+i), ccNovo: () => jogoCaca(true),
-  jogoPaciencia: () => jogoPaciencia(), pcNovo: () => { if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirm('Começar um jogo novo?')) return; pcNovo(); },
+  jogoPaciencia: () => jogoPaciencia(), pcMenuAq: ({ v }) => { ls.set('mdd_pc_aq', !!+v); vibrar(6); pcMenu(); }, pcMenuTres: ({ v }) => { ls.set('mdd_pc_tres', !!+v); vibrar(6); pcMenu(); },
+  pcContinuar: () => { const s = ls.get(PC_LS); if (!s) return pcNovo(); E.pc = s; desenharPac(); }, pcComecar: () => { const s = ls.get(PC_LS); if (s && !s.fim && s.mov > 3 && !confirm('Começar um jogo novo?')) return; pcNovo(); }, pcNovo: () => { if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirm('Começar um jogo novo?')) return; pcNovo(); },
   pcDica: () => pcDica(), pcAq: () => { ls.set('mdd_pc_aq', !(ls.get('mdd_pc_aq') === true)); vibrar(6); desenharPac(); }, pcModo: () => { const novo = !(ls.get('mdd_pc_tres') === true); if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirm('Mudar começa um jogo novo. Continuar?')) return; ls.set('mdd_pc_tres', novo); pcNovo(); toast(novo ? 'Virando 3 cartas' : 'Virando 1 carta'); },
   pcEst: () => { const P = E.pc; if (!num(P.t0)) P.t0 = Date.now(); pcGuarda(); if (P.est.length) { const q = P.tres ? Math.min(3, P.est.length) : 1; for (let z = 0; z < q; z++) { const c = P.est.pop(); c.up = true; P.des.push(c); } } else if (P.des.length) { P.est = P.des.reverse().map(c => Object.assign(c, { up: false })); P.des = []; } else P.hist.pop(); pcSalva(); desenharPac(); },
   pcDes: () => { if (Date.now() - num(E.pcArr) < 400) return; const P = E.pc, c = P.des[P.des.length - 1]; if (!c) return; const d = pcDestino([c], -1); if (!d) return pcTreme('.pc-topo .pc-slot:nth-child(2)'); pcGuarda(); P.des.pop(); pcAplica([c], d); desenharPac(); },
