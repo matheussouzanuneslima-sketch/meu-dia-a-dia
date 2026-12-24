@@ -13851,9 +13851,23 @@ const ctPedeCor = c => ctEsp(c) && (/^\+/.test(String(c.v)) || c.v === 'roleta' 
 /** Animação da capa só na primeira vez que a tela aparece (ou quando muda o que ela mostra). */
 const capaAnim = k => { const a = E.capaVista !== k; E.capaVista = k; return a ? 'anim' : ''; };
 const ctPausa = ms => new Promise(r => setTimeout(r, ms));
-function ctCarta(c, cls = '', sty = '', extra = '') { const k = CT_C[c.c], s = CT_SVG[c.v], t = c.v === 'cor' ? '' : esc(String(c.v));
+/* Ícones de traço fino no centro das cartas coloridas: cartinhas em contorno para +1/+2/+4, setas na diagonal para inverter. */
+const CT_LINHA = (() => { const sw = '.6', cartas = (n, cores) => { const w = 7, h = 10, d = n === 1 ? 0 : n === 2 ? 3.4 : 2.4; let g = ''; const x0 = 12 - (w + d * (n - 1)) / 2, y0 = 12 - (h + d * (n - 1)) / 2 + (n - 1) * d;
+    for (let i = 0; i < n; i++) g += `<rect x="${(x0 + i * d).toFixed(1)}" y="${(y0 - i * d * (n === 2 ? 1.3 : 1)).toFixed(1)}" width="${w}" height="${h}" rx="1.2" fill="none" stroke="${cores ? cores[i] : 'currentColor'}"/>`;
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round">${g}</svg>`; };
+  const seta = (x1, y1, x2, y2) => { const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1); return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2} ${y2}h${-dx * 3.2}M${x2} ${y2}v${-dy * 3.2}"/>`; };
+  const inv = (extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${seta(5.5, 14.5, 13, 7)}${seta(18.5, 9.5, 11, 17)}${extra}</svg>`;
+  const CORES = ['#f2b417', '#e5483c', '#2fa35a', '#2f6fd8'];
+  return { '+1': cartas(1), '+2': cartas(2), '+4': cartas(4), e2: cartas(2, [CORES[3], CORES[1]]), e4: cartas(4, CORES),
+    inv: inv(), inv4: inv(`<text x="19" y="21" font-size="5.4" font-weight="400" text-anchor="middle" fill="currentColor" stroke="none" font-family="Urbanist, sans-serif">+4</text>`),
+    pula: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}"><circle cx="12" cy="12" r="6.5"/><path d="M7.4 16.6 16.6 7.4"/></svg>`,
+    pulat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}"><circle cx="8.5" cy="9.5" r="4.6"/><path d="M5.2 12.8l6.6-6.6"/><circle cx="15.5" cy="14.5" r="4.6"/><path d="M12.2 17.8l6.6-6.6"/></svg>`,
+    seq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round"><rect x="4" y="9" width="6.5" height="9.5" rx="1.2"/><rect x="8.8" y="7" width="6.5" height="9.5" rx="1.2"/><rect x="13.6" y="5" width="6.5" height="9.5" rx="1.2"/></svg>`,
+    denovo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="M17.6 9.4A6.3 6.3 0 1 0 18.2 13"/><path d="M18.2 5.4v4.2H14"/></svg>` }; })();
+const CT_CANTO = { '+1': '+1', '+2': '+2', '+4': '+4', inv4: '+4' };
+function ctCarta(c, cls = '', sty = '', extra = '') { const k = CT_C[c.c], lin = ctEsp(c) ? (c.v === '+2' ? CT_LINHA.e2 : c.v === '+4' ? CT_LINHA.e4 : null) : CT_LINHA[c.v], s = lin || CT_SVG[c.v], t = c.v === 'cor' ? '' : esc(String(c.v)), cn = CT_CANTO[c.v] && c.v !== 'inv4' && (lin || !ctEsp(c)) ? CT_CANTO[c.v] : (s || t), sub = c.v === 6 || c.v === 9 ? ' sub' : '';
   const w = ctPedeCor(c) && CT_C[c.w]; // as pretas em que se escolhe a cor ficam com a cor escolhida
-  return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${w ? 'pintada' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${w ? `--wc:${w.c};--we:${w.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'} ${String(c.v).length > 2 ? 'l3' : ''}">${s || t}</b><small>${s || t}</small><small class="z">${s || t}</small></span>`; }
+  return `<span class="ct ${ctEsp(c) ? 'esp' : ''} ${ctEsp(c) && lin ? 'semanel' : ''} ${w ? 'pintada' : ''} ${cls}" style="${k ? `--c:${k.c};--e:${k.e};` : ''}${w ? `--wc:${w.c};--we:${w.e};` : ''}${sty}" ${extra}><i class="ct-o"></i><b class="ct-v ${typeof c.v === 'number' ? '' : 's'} ${String(c.v).length > 2 ? 'l3' : ''}${lin ? ' lin' : ''}${sub}">${s || t}</b><small class="${sub}">${cn}</small><small class="z${sub}">${cn}</small></span>`; }
 const ctCosta = (cls = '', sty = '') => `<span class="ct costas ${cls}" style="${sty}"><i></i><b>!</b></span>`;
 const ctPode = (c, topo, cor) => ctEsp(c) || !cor || c.c === cor || (!!topo && c.v === topo.v);
 function ctMonte(L) { if (!L.monte.length && L.pilha.length > 1) { const t = L.pilha.pop(); L.monte = trEmb(L.pilha.map(x => { delete x.r; delete x.w; return x; })); L.pilha = [t]; } }
