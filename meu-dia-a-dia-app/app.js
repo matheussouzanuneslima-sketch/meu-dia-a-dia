@@ -14318,9 +14318,9 @@ const LD_SEG = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 const LD_ESTRELA = new Set([4, 17, 30, 43]), LD_ATALHO = new Set([10, 23, 36, 49]); // casas especiais (opção)
 /* Modos especiais: casas A (4,17,30,43) e B (10,23,36,49) ganham regras e desenho próprios. */
 const LD_TEMAS = {
-  noite: { n: 'Noite estrelada', d: 'Estrelas e portais', extra: 'A', salto: { B: 13 }, rap: 1, fx: ['#c084fc', '#22d3ee', '#fff'] },
-  vulcao: { n: 'Fogo', d: 'Lava e pedras', seguro: 'A', salto: { B: -5 }, fx: ['#f97316', '#fde047', '#7f1d1d'] },
-  oceano: { n: 'Água', d: 'Correntes e redemoinhos', salto: { A: 4, B: -4 }, fx: ['#22d3ee', '#e0f2fe', '#0284c7'] },
+  noite: { n: 'Noite estrelada', d: '', extra: 'A', salto: { B: 13 }, rap: 1, fx: ['#c084fc', '#22d3ee', '#fff'] },
+  vulcao: { n: 'Coração do Vulcão', d: '', seguro: 'A', salto: { B: -5 }, fx: ['#f97316', '#fde047', '#7f1d1d'] },
+  oceano: { n: 'Lago de Lótus', d: '', salto: { A: 4, B: -4 }, fx: ['#22d3ee', '#e0f2fe', '#0284c7'] },
 };
 /* Tons de cada cor por modo (o nome da cor continua o mesmo) */
 const LD_TOM = {
@@ -14434,7 +14434,7 @@ function ldEscolha() {
   abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo tm-${o.tema || 'cl'}"><div class="ld-capa ${o.tema || ''} ${capaAnim('ld')}">${ldSvg('ldk', true, o.tema || '')}</div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ldModo', 'on', o.modo === 'on', 'Online')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
-    <small>Modo</small><div class="xz-op ld-ext">${op('ldExt', 0, !o.tema, 'Clássico', 'O de sempre')}${Object.entries(LD_TEMAS).map(([k, T]) => op('ldExt', k, o.tema === k, T.n, T.d)).join('')}</div>
+    <small>Modo</small><div class="xz-op ld-ext">${op('ldExt', 0, !o.tema, 'Clássico')}${Object.entries(LD_TEMAS).map(([k, T]) => op('ldExt', k, o.tema === k, T.n, T.d)).join('')}</div>
     ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="${ldCv(c, o.tema || '')}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
     <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ld">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
