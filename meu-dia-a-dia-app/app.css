@@ -6601,3 +6601,16 @@
   /* Aparência: sem bordas brancas */
   #veu .visuais > button, #veu .paletas > button { border-color: var(--line) !important; box-shadow: none !important; }
   #veu .visuais:not(.fechado) > button.on, #veu .paletas:not(.fechado) > button.on { border-color: var(--acc) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent) !important; }
+  /* Ludo: modos novos */
+  .ld-tab.vulcao { background: linear-gradient(160deg, #7c2d12, #431407 55%, #1c0904); box-shadow: inset 0 2px 0 rgba(253,186,116,.35), inset 0 -3px 0 rgba(0,0,0,.4), 0 0 40px -6px rgba(249,115,22,.55), 0 18px 40px rgba(0,0,0,.5); }
+  .ld-tab.oceano { background: linear-gradient(160deg, #0e7490, #0c4a6e 55%, #082f49); box-shadow: inset 0 2px 0 rgba(165,243,252,.35), inset 0 -3px 0 rgba(0,0,0,.35), 0 0 40px -6px rgba(34,211,238,.5), 0 18px 40px rgba(0,0,0,.45); }
+  .ld-tab.floresta { background: linear-gradient(160deg, #3f6212, #14532d 55%, #052e16); box-shadow: inset 0 2px 0 rgba(187,247,208,.3), inset 0 -3px 0 rgba(0,0,0,.4), 0 0 40px -6px rgba(74,222,128,.45), 0 18px 40px rgba(0,0,0,.45); }
+  .ld-tab.gelo { background: linear-gradient(160deg, #e0f2fe, #93c5fd 55%, #60a5fa); box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 0 rgba(30,64,175,.25), 0 0 40px -6px rgba(147,197,253,.7), 0 18px 40px rgba(30,64,175,.3); }
+  .ld-tab:is(.vulcao,.oceano,.floresta) .ld-in { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 0 0 2px rgba(0,0,0,.35); } .ld-tab:is(.vulcao,.oceano,.floresta,.gelo) .ld-pp { filter: drop-shadow(0 0 4px rgba(255,255,255,.3)); }
+  .ld-capa:is(.vulcao,.oceano,.floresta,.gelo) { border-radius: 14px; overflow: hidden; box-shadow: 0 0 30px -8px rgba(0,0,0,.6); }
+  .ld-lava { transform-box: fill-box; transform-origin: center; animation: ldLava 1.8s ease-in-out infinite; filter: drop-shadow(0 0 2px #f97316); } @keyframes ldLava { 50% { transform: scale(1.12); filter: drop-shadow(0 0 3.5px #fb923c); } }
+  .ld-brasa { animation: ldBrasa 4.2s ease-in-out infinite; } @keyframes ldBrasa { 0% { transform: translateY(0); opacity: .2; } 50% { opacity: .95; } 100% { transform: translateY(-9px); opacity: 0; } }
+  .ld-onda { animation: ldOnda 7s linear infinite; } @keyframes ldOnda { to { transform: translateX(15px); } }
+  .ld-corr { animation: ldCorr 1.4s ease-in-out infinite; } @keyframes ldCorr { 50% { transform: translateX(1.4px); opacity: .7; } }
+  .ld-neve { animation: ldNeve 6s ease-in-out infinite; } @keyframes ldNeve { 0%, 100% { transform: translate(0, 0); opacity: .9; } 50% { transform: translate(1.5px, 3px); opacity: .5; } }
+  .ld-novo .ld-ext { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .ld-novo .ld-ext button { min-width: 0; } .ld-novo .ld-ext button b, .ld-novo .ld-ext button small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }

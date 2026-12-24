@@ -14316,21 +14316,52 @@ const LD_PISTA = (() => { const p = [], s = (r, c, dr, dc, n) => { for (let k = 
 const LD_CASA = { g: k => [7, 1 + k], y: k => [1 + k, 7], r: k => [7, 13 - k], b: k => [13 - k, 7] };
 const LD_SEG = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 const LD_ESTRELA = new Set([4, 17, 30, 43]), LD_ATALHO = new Set([10, 23, 36, 49]); // casas especiais (opção)
+/* Modos especiais: casas A (4,17,30,43) e B (10,23,36,49) ganham regras e desenho próprios. */
+const LD_TEMAS = {
+  noite: { n: 'Noite estrelada', d: 'Estrelas e portais', extra: 'A', salto: { B: 13 }, rap: 1, fx: ['#c084fc', '#22d3ee', '#fff'] },
+  vulcao: { n: 'Vulcão', d: 'Lava e pedras', seguro: 'A', salto: { B: -5 }, fx: ['#f97316', '#fde047', '#7f1d1d'] },
+  oceano: { n: 'Oceano', d: 'Correntes e redemoinhos', salto: { A: 4, B: -4 }, fx: ['#22d3ee', '#e0f2fe', '#0284c7'] },
+  floresta: { n: 'Floresta', d: 'Cogumelos e arbustos', extra: 'A', seguro: 'B', fx: ['#fde047', '#4ade80', '#fff'] },
+  gelo: { n: 'Gelo', d: 'Gelo e iglus', seguro: 'A', salto: { B: 3 }, fx: ['#e0f2fe', '#7dd3fc', '#fff'] },
+};
+const ldTema = L => (L && (L.tema || (L.esp ? 'noite' : ''))) || '';
+const ldGrupo = t => LD_ESTRELA.has(t) ? 'A' : LD_ATALHO.has(t) ? 'B' : '';
+const ldRegra = (L, t) => { const T = LD_TEMAS[ldTema(L)], g = ldGrupo(t); if (!T || !g) return {}; return { extra: T.extra === g, seguro: T.seguro === g, salto: (T.salto || {})[g] || 0 }; };
 const ldT = (c, p) => (LD_C[c].i + p) % 52;
 function ldPonto(c, k, p) { const C = LD_C[c];
   if (p < 0) return [C.bc + (k % 2 ? 4 : 2), C.br + (k < 2 ? 2 : 4)];
   if (p === 56) return [C.fx, C.fy];
   const [r, cc] = p <= 50 ? LD_PISTA[ldT(c, p)] : LD_CASA[c](p - 51); return [cc + .5, r + .5]; }
-function ldSvg(pre = 'ld', mini = false, esp = false) {
+const LD_VIS = { noite: ['#27306b', '#141a44', '#090c24', 'rgba(129,140,248,.13)', 'rgba(165,180,252,.35)', 'rgba(199,210,254,.55)'],
+  vulcao: ['#5a1a10', '#2a0b07', '#140403', 'rgba(251,146,60,.10)', 'rgba(251,146,60,.32)', 'rgba(254,215,170,.5)'],
+  oceano: ['#0e7490', '#0b4f6c', '#082f49', 'rgba(165,243,252,.14)', 'rgba(165,243,252,.35)', 'rgba(207,250,254,.6)'],
+  floresta: ['#2f6b2f', '#1a4220', '#0c2410', 'rgba(220,252,231,.13)', 'rgba(187,247,208,.3)', 'rgba(220,252,231,.55)'],
+  gelo: ['#f8fbff', '#dbeafe', '#bfdbfe', 'rgba(255,255,255,.62)', 'rgba(30,64,175,.22)', 'rgba(30,64,175,.4)'] };
+/* Desenho das casas especiais de cada modo (A e B) */
+function ldEspecial(tema, g, r, c, pre) { const cx = c * 10 + 5, cy = r * 10 + 5, bx = `<rect x="${c * 10 + .5}" y="${r * 10 + .5}" width="9" height="9" rx="1.4"`;
+  if (tema === 'vulcao') return g === 'B' ? `${bx} fill="#7c1d06"/><circle class="ld-lava" cx="${cx}" cy="${cy}" r="3.8" fill="url(#${pre}L)"/><circle cx="${cx - 1.4}" cy="${cy - .8}" r=".7" fill="#fde68a" opacity=".85"/><circle cx="${cx + 1.3}" cy="${cy + 1}" r=".5" fill="#fde68a" opacity=".7"/>`
+    : `${bx} fill="rgba(120,113,108,.45)" stroke="rgba(214,211,209,.55)" stroke-width=".45"/><path d="M${cx - 3.4} ${cy + 1.8}Q${cx - 3} ${cy - 2.6} ${cx} ${cy - 2.8}Q${cx + 3.4} ${cy - 2.4} ${cx + 3.4} ${cy + 1.6}Q${cx} ${cy + 3.2} ${cx - 3.4} ${cy + 1.8}Z" fill="#a8a29e" stroke="#e7e5e4" stroke-width=".4"/><path d="M${cx - 1.6} ${cy - 1.4}l1.2 1.2" stroke="#57534e" stroke-width=".4"/>`;
+  if (tema === 'oceano') return g === 'A' ? `${bx} fill="rgba(34,211,238,.22)" stroke="#67e8f9" stroke-opacity=".6" stroke-width=".45"/><g class="ld-corr" style="transform-origin:${cx}px ${cy}px"><path d="M${cx - 3} ${cy - 2.2}l2.2 2.2-2.2 2.2M${cx + .2} ${cy - 2.2}l2.2 2.2-2.2 2.2" fill="none" stroke="#ecfeff" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/></g>`
+    : `${bx} fill="rgba(3,105,161,.55)"/><g class="ld-portal" style="transform-origin:${cx}px ${cy}px"><path d="M${cx} ${cy}m-.6 0a.6.6 0 1 1 1.2 0a1.6 1.6 0 1 1 -3.2 0a2.8 2.8 0 1 1 5.6 0a3.6 3.6 0 0 1 -1 2.6" fill="none" stroke="#bae6fd" stroke-width=".65" stroke-linecap="round"/></g>`;
+  if (tema === 'floresta') return g === 'A' ? `${bx} fill="rgba(253,224,71,.14)" stroke="#fde047" stroke-opacity=".5" stroke-width=".45"/><g class="ld-estr"><rect x="${cx - .9}" y="${cy - .2}" width="1.8" height="3" rx=".6" fill="#fef3c7"/><path d="M${cx - 3.6} ${cy + .2}a3.6 3.2 0 0 1 7.2 0z" fill="#dc2626" stroke="#fde047" stroke-width=".35"/><circle cx="${cx - 1.6}" cy="${cy - 1.2}" r=".55" fill="#fff"/><circle cx="${cx + .9}" cy="${cy - 1.9}" r=".5" fill="#fff"/><circle cx="${cx + 1.9}" cy="${cy - .4}" r=".45" fill="#fff"/></g>`
+    : `${bx} fill="rgba(22,101,52,.5)"/><circle cx="${cx - 1.8}" cy="${cy + .8}" r="2.3" fill="#15803d"/><circle cx="${cx + 1.8}" cy="${cy + .8}" r="2.3" fill="#16a34a"/><circle cx="${cx}" cy="${cy - 1.2}" r="2.6" fill="#22c55e"/><circle cx="${cx - .8}" cy="${cy - 2}" r=".8" fill="#86efac" opacity=".7"/>`;
+  if (tema === 'gelo') return g === 'B' ? `${bx} fill="url(#${pre}G)" stroke="#7dd3fc" stroke-width=".45"/><path class="ld-brilho" d="M${cx - 3} ${cy + 2.4}l4.4-5" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/><path d="M${cx + .2} ${cy + 2.8}l2.6-3" stroke="#fff" stroke-width=".55" stroke-linecap="round" opacity=".7"/>`
+    : `${bx} fill="rgba(255,255,255,.75)" stroke="rgba(30,64,175,.3)" stroke-width=".45"/><path d="M${cx - 3.6} ${cy + 2.4}a3.6 3.6 0 0 1 7.2 0z" fill="#fff" stroke="#93c5fd" stroke-width=".45"/><path d="M${cx - 1.1} ${cy + 2.4}v-1.2a1.1 1.1 0 0 1 2.2 0v1.2" fill="#bfdbfe"/><path d="M${cx - 3} ${cy + .6}h6M${cx - 2} ${cy - .7}h4" stroke="#bfdbfe" stroke-width=".35"/>`;
+  return ''; }
+function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 'noite'; const esp = tema === 'noite', V = LD_VIS[tema];
   const q = (r, c, f, x = '') => `<rect x="${c * 10 + .5}" y="${r * 10 + .5}" width="9" height="9" rx="1.4" fill="${f}" ${x}/>`;
   const estrela = (r, c, cor) => { const cx = c * 10 + 5, cy = r * 10 + 5; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 1.5 : 3.4; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return `<path d="${d}Z" fill="none" stroke="${cor}" stroke-width=".65" stroke-linejoin="round"/>`; };
   let s = `<svg class="ld-svg" viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="${pre}M" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset=".55" stop-color="#e7c48c"/><stop offset="1" stop-color="#d7ac72"/></linearGradient>`;
   LD_ORD.forEach(c => { const C = LD_C[c]; s += `<linearGradient id="${pre}${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.l}"/><stop offset=".35" stop-color="${C.c}"/><stop offset="1" stop-color="${C.e}"/></linearGradient>`; });
-  if (esp) s += `<radialGradient id="${pre}N" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#27306b"/><stop offset=".6" stop-color="#141a44"/><stop offset="1" stop-color="#090c24"/></radialGradient><radialGradient id="${pre}P"><stop offset="0" stop-color="#f0abfc"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#3b0764"/></radialGradient>`;
-  s += `</defs><rect width="150" height="150" fill="url(#${pre}${esp ? 'N' : 'M'})"/>`;
+  if (V) s += `<radialGradient id="${pre}N" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="${V[0]}"/><stop offset=".6" stop-color="${V[1]}"/><stop offset="1" stop-color="${V[2]}"/></radialGradient><radialGradient id="${pre}P"><stop offset="0" stop-color="#f0abfc"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#3b0764"/></radialGradient><radialGradient id="${pre}L"><stop offset="0" stop-color="#fef08a"/><stop offset=".4" stop-color="#f97316"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><linearGradient id="${pre}G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>`;
+  s += `</defs><rect width="150" height="150" fill="url(#${pre}${V ? 'N' : 'M'})"/>`;
+  if (tema === 'vulcao') { for (let i = 0; i < 9; i++) { const x = (i * 37.3) % 150, y = (i * 61.7) % 150; s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(5 + i % 3 * 3)} ${(3 - i % 4 * 2)}l${(4 + i % 2 * 3)} ${(4 + i % 3)}" fill="none" stroke="#f97316" stroke-opacity=".28" stroke-width=".6"/>`; } for (let i = 0; i < 26; i++) { const x = (i * 53.7) % 150, y = (i * 97.3 + i * i * .7) % 150; s += `<circle class="ld-brasa" style="animation-delay:-${(i % 7) * .6}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.35 + (i % 3) * .2).toFixed(2)}" fill="${i % 2 ? '#fdba74' : '#f97316'}"/>`; } }
+  if (tema === 'oceano') for (let i = 0; i < 12; i++) { const y = 6 + i * 12.5; s += `<path class="ld-onda" style="animation-delay:-${i * .7}s" d="M-20 ${y}q7.5 -2.2 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0" fill="none" stroke="#a5f3fc" stroke-opacity="${(.1 + (i % 3) * .05).toFixed(2)}" stroke-width=".6"/>`; }
+  if (tema === 'floresta') { for (let i = 0; i < 40; i++) { const x = (i * 41.3) % 150, y = (i * 73.1 + i * i * .3) % 150; s += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l-.8 -2M${x.toFixed(1)} ${y.toFixed(1)}l.2 -2.4M${x.toFixed(1)} ${y.toFixed(1)}l1 -1.8" stroke="#4ade80" stroke-opacity=".28" stroke-width=".4" stroke-linecap="round"/>`; } for (let i = 0; i < 16; i++) { const x = (i * 67.1) % 150, y = (i * 29.9 + 11) % 150; s += `<circle class="ld-brilho" style="animation-delay:${(i % 6) * .5}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".7" fill="#fde047"/>`; } }
+  if (tema === 'gelo') for (let i = 0; i < 36; i++) { const x = (i * 53.7) % 150, y = (i * 97.3 + i * i * .7) % 150; s += `<circle class="ld-neve" style="animation-delay:-${(i % 9) * .8}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.4 + (i % 3) * .25).toFixed(2)}" fill="#fff" stroke="#93c5fd" stroke-width=".15"/>`; }
   if (esp) for (let i = 0; i < 70; i++) { const x = (i * 53.7) % 150, y = (i * 97.3 + i * i * .7) % 150; s += `<circle class="ld-brilho" style="animation-delay:${(i % 9) * .4}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.25 + (i % 4) * .12).toFixed(2)}" fill="#fff" opacity=".7"/>`; }
-  if (!mini && !esp) for (let i = 0; i < 22; i++) { const y = 3 + i * 7 + Math.sin(i * 7.3) * 2.5, a = Math.sin(i * 3.1) * 4; s += `<path d="M0 ${y.toFixed(1)}C40 ${(y + a).toFixed(1)} 95 ${(y - a).toFixed(1)} 150 ${(y + a * .4).toFixed(1)}" fill="none" stroke="#9a6428" stroke-opacity="${(.06 + (i % 3) * .025).toFixed(3)}" stroke-width="${i % 4 ? .45 : .9}"/>`; }
-  const traco = esp ? 'rgba(165,180,252,.35)' : 'rgba(110,66,24,.32)';
+  if (!mini && !V) for (let i = 0; i < 22; i++) { const y = 3 + i * 7 + Math.sin(i * 7.3) * 2.5, a = Math.sin(i * 3.1) * 4; s += `<path d="M0 ${y.toFixed(1)}C40 ${(y + a).toFixed(1)} 95 ${(y - a).toFixed(1)} 150 ${(y + a * .4).toFixed(1)}" fill="none" stroke="#9a6428" stroke-opacity="${(.06 + (i % 3) * .025).toFixed(3)}" stroke-width="${i % 4 ? .45 : .9}"/>`; }
+  const traco = V ? V[4] : 'rgba(110,66,24,.32)';
   LD_ORD.forEach(c => { const C = LD_C[c], x = C.bc * 10, y = C.br * 10;
     s += `<rect x="${x + 3}" y="${y + 3}" width="54" height="54" rx="6" fill="${C.c}" fill-opacity=".1" stroke="${C.c}" stroke-opacity=".55" stroke-width=".9"/>`;
     if (!mini) { s += `<rect x="${x + 9}" y="${y + 9}" width="42" height="42" rx="9" fill="none" stroke="${traco}" stroke-width=".7"/><rect x="${x + 11}" y="${y + 11}" width="38" height="38" rx="7" fill="none" stroke="${traco}" stroke-width=".35" stroke-dasharray="1.2 1.4"/>`;
@@ -14338,7 +14369,8 @@ function ldSvg(pre = 'ld', mini = false, esp = false) {
     [0, 1, 2, 3].forEach(k => { const [a, b] = ldPonto(c, k, -1); s += `<circle cx="${a * 10}" cy="${b * 10 + .8}" r="4.6" fill="${C.e}" fill-opacity=".55"/><circle cx="${a * 10}" cy="${b * 10}" r="4.6" fill="url(#${pre}${c})"/><ellipse cx="${a * 10 - 1.2}" cy="${b * 10 - 1.7}" rx="2" ry="1.1" fill="#fff" fill-opacity=".35"/>`; });
   });
   LD_PISTA.forEach(([r, c], t) => { const dono = LD_ORD.find(k => LD_C[k].i === t);
-    s += dono ? q(r, c, `url(#${pre}${dono})`) + (mini ? '' : estrela(r, c, 'rgba(255,255,255,.75)')) : q(r, c, esp ? 'rgba(129,140,248,.13)' : 'rgba(255,250,236,.38)', `stroke="${traco}" stroke-width=".45"`) + (LD_SEG.has(t) && !mini ? estrela(r, c, esp ? 'rgba(199,210,254,.55)' : 'rgba(120,72,26,.5)') : '');
+    s += dono ? q(r, c, `url(#${pre}${dono})`) + (mini ? '' : estrela(r, c, 'rgba(255,255,255,.75)')) : q(r, c, V ? V[3] : 'rgba(255,250,236,.38)', `stroke="${traco}" stroke-width=".45"`) + (LD_SEG.has(t) && !mini ? estrela(r, c, V ? V[5] : 'rgba(120,72,26,.5)') : '');
+    if (V && !esp && ldGrupo(t)) s += ldEspecial(tema, ldGrupo(t), r, c, pre);
     if (esp && LD_ESTRELA.has(t)) { const cx = c * 10 + 5, cy = r * 10 + 5; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 1.7 : 3.9; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); }
       s += `<rect x="${c * 10 + .5}" y="${r * 10 + .5}" width="9" height="9" rx="1.4" fill="rgba(253,224,71,.16)" stroke="#fde047" stroke-opacity=".55" stroke-width=".5"/><path class="ld-estr" d="${d}Z" fill="#fde047" stroke="#fff7cc" stroke-width=".4" stroke-linejoin="round"/>`; }
     if (esp && LD_ATALHO.has(t)) { const cx = c * 10 + 5, cy = r * 10 + 5;
@@ -14361,28 +14393,28 @@ function ldSalva() { const L = E.ld; if (!L) return; if (!E.ldOn) return ls.set(
   FB.mudarPartida(E.ldOn.pid, Object.assign({ est, em: Date.now(), vez: L.fim ? '' : p ? p.membros[L.vez] : '', fim: !!L.fim }, L.fim && p ? tbPlacarFim(p, { fim: L.fim }) : {})).catch(e => toast('A jogada não foi: ' + (e.message || e), true)); }
 function ldEstadoOn(np) { const cores = (np === 2 ? [0, 2] : np === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(3 + d) % 4]), ps = {}; cores.forEach(c => { ps[c] = [-1, -1, -1, -1]; });
   const o = E.ldEsc || {}; if (o.rap) cores.forEach(c => { ps[c][0] = 0; });
-  return { modo: 'on', np, esp: o.esp ? 1 : 0, rap: o.rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
+  return { modo: 'on', np, tema: o.tema || '', esp: o.tema === 'noite' ? 1 : 0, rap: o.rap ? 1 : 0, js: cores.map(c => ({ c, t: 'on' })), ps, vez: 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null, n: 0, comeca: 0 }; }
 function ldAbrirOnline(p, s) { E.ldOn = { pid: p.id, eu: p.membros.indexOf(meuUid()) }; E.ld = s; desenharLudo(); }
 function jogoLudo() { E.ldOn = null; E.capaVista = null; const s = ls.get(LD_LS); if (s && !s.fim) { E.ld = s; return desenharLudo(); } ldEscolha(); }
 function ldEscolha() {
   const s = ls.get(LD_LS) || {}; E.ldEsc = E.ldEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 4, cor: (s.js && s.js[0].c) || 'b' }; const o = E.ldEsc;
   const op = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
-  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa ${o.esp ? 'noite' : ''} ${capaAnim('ld')}">${ldSvg('ldk', true, !!o.esp)}</div><h3>Nova partida</h3>
+  abrirVeu(`${jgTopo('Ludo')}<div class="xz-novo ld-novo"><div class="ld-capa ${o.tema || ''} ${capaAnim('ld')}">${ldSvg('ldk', true, o.tema || '')}</div><h3>Nova partida</h3>
     <small>Jogar</small><div class="xz-op">${op('ldModo', 'ia', o.modo === 'ia', 'Contra o sistema')}${op('ldModo', 'cel', o.modo === 'cel', 'No mesmo celular')}${op('ldModo', 'on', o.modo === 'on', 'Online')}</div>
     <small>Jogadores</small><div class="xz-op">${[2, 3, 4].map(n => op('ldN', n, o.n === n, n)).join('')}</div>
-    <small>Modo</small><div class="xz-op ld-ext">${op('ldExt', 0, !o.esp, 'Clássico', 'O de sempre')}${op('ldExt', 1, !!o.esp, 'Noite estrelada', 'Estrelas, portais e saída rápida')}</div>
+    <small>Modo</small><div class="xz-op ld-ext">${op('ldExt', 0, !o.tema, 'Clássico', 'O de sempre')}${Object.entries(LD_TEMAS).map(([k, T]) => op('ldExt', k, o.tema === k, T.n, T.d)).join('')}</div>
     ${o.modo === 'on' ? '' : `<small>${o.modo === 'ia' ? 'Sua cor' : 'Quem começa'}</small><div class="ld-cores">${LD_ORD.map(c => `<button class="${o.cor === c ? 'on' : ''}" data-a="ldCor" data-v="${c}" style="--c:${LD_C[c].c};--e:${LD_C[c].e};--l:${LD_C[c].l}" aria-label="${LD_C[c].n}"><i class="ld-pp"><i></i><i></i></i><small>${LD_C[c].n}</small></button>`).join('')}</div>`}
     <button class="jg-nova xz-jogar" data-a="ldComecar">${o.modo === 'on' ? 'Escolher quem joga' : 'Começar partida'}</button><button class="mn-link" data-a="jgManual" data-v="ld">${ic('book')} Como jogar</button></div>`, 'medio jgx');
 }
 function ldComecar() { const { modo, n, cor } = E.ldEsc; if (modo === 'on') { ls.set(TB_LS + '_ld', { modo: 'cel', np: n }); return tbAbrir('ld', 'on'); } E.ldOn = null; const i0 = LD_ORD.indexOf(cor);
   const cores = (n === 2 ? [0, 2] : n === 3 ? [0, 1, 2] : [0, 1, 2, 3]).map(d => LD_ORD[(i0 + d) % 4]);
   const js = cores.map((c, i) => ({ c, t: modo === 'cel' ? 'p' : i ? 'ia' : 'eu' })), ps = {}; cores.forEach(c => { ps[c] = [E.ldEsc.rap ? 0 : -1, -1, -1, -1]; });
-  E.ld = { modo, js, ps, esp: E.ldEsc.esp ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
+  E.ld = { modo, js, ps, tema: E.ldEsc.tema || '', esp: E.ldEsc.tema === 'noite' ? 1 : 0, rap: E.ldEsc.rap ? 1 : 0, vez: modo === 'ia' ? Math.floor(Math.random() * js.length) : 0, dado: 0, fase: 'rolar', seis: 0, msg: '', fim: '', ven: '', esc: null, rx: -20, ry: 25, ult: null }; ldSalva(); desenharLudo(); }
 function desenharLudo() { const L = E.ld; if (!L) return; const r = jgRec().ludo || {};
   E.ldVis = null; E.ldMostra = null; E.ldEspera = 0;
   abrirVeu(`${jgTopo('Ludo', E.ldOn ? '' : r.v ? `<span>${plural(r.v, 'vitória', 'vitórias')}</span>` : '', 'ldSair')}<div class="ldx">
     <div class="ld-js" id="ldJs"></div>
-    <div class="ld-tab ${L.esp ? 'noite' : ''}"><div class="ld-in" id="ldTab">${ldSvg('ld', false, !!L.esp)}<div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="--c:${LD_C[j.c].c};--e:${LD_C[j.c].e};--l:${LD_C[j.c].l}" aria-label="Peão ${LD_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
+    <div class="ld-tab ${ldTema(L)}"><div class="ld-in" id="ldTab">${ldSvg('ld', false, ldTema(L))}<div class="ld-ps">${L.js.map(j => [0, 1, 2, 3].map(k => `<button class="ld-p" data-a="ldPeca" data-c="${j.c}" data-k="${k}" id="ldp${j.c}${k}" style="--c:${LD_C[j.c].c};--e:${LD_C[j.c].e};--l:${LD_C[j.c].l}" aria-label="Peão ${LD_C[j.c].n}"><i class="ld-pp"><i></i><i></i></i></button>`).join('')).join('')}</div></div></div>
     <div class="ld-bar"><p class="jg-msg" id="ldMsg"></p><button class="ld-dado" id="ldDado" data-a="ldRolar" aria-label="Jogar o dado">${ldCubo(L)}</button></div>
     <div class="jg-op" id="ldOp"></div></div>`, 'medio jgx');
   ldAtualiza(); ldSegue(); }
@@ -14412,12 +14444,12 @@ function ldRolar() { const L = E.ld; if (!L || L.fase !== 'rolar' || L.fim || E.
   const cb = $('ldCubo'), d = $('ldDado'); if (cb) cb.style.transform = `rotateX(${L.rx}deg) rotateY(${L.ry}deg)`; if (d) { d.disabled = true; d.classList.remove('pode', 'joga'); void d.offsetWidth; d.classList.add('joga'); }
   $('ldMsg').textContent = ''; vibrar(12); ldTimer(() => ldAposDado(v), semMovimento() ? 150 : 820); }
 function ldMovs(c, v) { const L = E.ld; if (!L) return; const ms = []; L.ps[c].forEach((p, k) => { if (p === 56) return; if (p < 0) { if (v === 6) ms.push({ k, de: -1, para: 0 }); } else if (p + v <= 56) ms.push({ k, de: p, para: p + v }); }); return ms; }
-function ldAlvos(c, t) { const L = E.ld; if (!L) return; const r = []; if (LD_SEG.has(t)) return r; L.js.forEach(({ c: c2 }) => { if (c2 !== c) L.ps[c2].forEach((q, k) => { if (q >= 0 && q <= 50 && ldT(c2, q) === t) r.push([c2, k]); }); }); return r; }
-function ldPerigo(c, t) { const L = E.ld; if (!L) return; if (LD_SEG.has(t)) return false;
+function ldAlvos(c, t) { const L = E.ld; if (!L) return; const r = []; if (LD_SEG.has(t) || ldRegra(L, t).seguro) return r; L.js.forEach(({ c: c2 }) => { if (c2 !== c) L.ps[c2].forEach((q, k) => { if (q >= 0 && q <= 50 && ldT(c2, q) === t) r.push([c2, k]); }); }); return r; }
+function ldPerigo(c, t) { const L = E.ld; if (!L) return; if (LD_SEG.has(t) || ldRegra(L, t).seguro) return false;
   return L.js.some(({ c: c2 }) => c2 !== c && L.ps[c2].some(q => { if (q < 0 || q > 50) return false; const d = (t - ldT(c2, q) + 52) % 52; return d >= 1 && d <= 6 && q + d <= 50; })); }
 function ldIA(c, ms) { let melhor = ms[0], top = -1e9;
   ms.forEach(m => { let s = Math.random() * 4; if (m.de < 0) s += 42; if (m.para === 56) s += 58; else if (m.para > 50) s += m.de <= 50 ? 30 : 6;
-    if (m.para <= 50) { const t = ldT(c, m.para); if (ldAlvos(c, t).length) s += 95; if (LD_SEG.has(t)) s += 14; if (E.ld.esp && LD_ESTRELA.has(t)) s += 22; if (E.ld.esp && LD_ATALHO.has(t) && m.para + 13 <= 50) s += 30; if (ldPerigo(c, t)) s -= 38; }
+    if (m.para <= 50) { const t = ldT(c, m.para); if (ldAlvos(c, t).length) s += 95; if (LD_SEG.has(t)) s += 14; { const g = ldRegra(E.ld, t); if (g.extra) s += 22; if (g.seguro) s += 12; if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) s += g.salto * 2.4; } if (ldPerigo(c, t)) s -= 38; }
     if (m.de >= 0 && m.de <= 50 && ldPerigo(c, ldT(c, m.de))) s += 24; s += Math.max(m.de, 0) * .18; if (s > top) { top = s; melhor = m; } });
   return melhor; }
 function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], c = j.c, quem = ldNome(L, j);
@@ -14431,13 +14463,13 @@ function ldAposDado(v) { const L = E.ld; if (!L) return; const j = L.js[L.vez], 
 function ldPassa(ms) { const L = E.ld; if (!L) return; const de = L.vez; L.vez = (de + 1) % L.js.length; L.seis = 0; L.fase = 'rolar'; ldSalva(); E.ldMostra = de; E.ldEspera = 1; ldAtualiza(); ldTimer(() => { E.ldMostra = null; E.ldEspera = 0; L.msg = ''; ldSegue(); }, ms); }
 function ldMover(m) { const L = E.ld; if (!L) return; const de = L.vez, j = L.js[de], c = j.c, v = L.dado; if (!m) return;
   L.esc = null; let salto = null, estr = false;
-  if (L.esp && m.para <= 50) { if (LD_ATALHO.has(ldT(c, m.para)) && m.para + 13 <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + 13 }); } if (LD_ESTRELA.has(ldT(c, m.para))) estr = true; }
+  if (ldTema(L) && m.para <= 50) { const g = ldRegra(L, ldT(c, m.para)); if (g.salto && m.para + g.salto >= 0 && m.para + g.salto <= 50) { salto = m.para; m = Object.assign({}, m, { para: m.para + g.salto }); } if (ldRegra(L, ldT(c, m.para)).extra) estr = true; }
   L.ps[c][m.k] = m.para;
   const comidos = m.para <= 50 ? ldAlvos(c, ldT(c, m.para)) : [], velhos = comidos.map(([c2, k]) => L.ps[c2][k]); comidos.forEach(([c2, k]) => { L.ps[c2][k] = -1; });
   const chegou = m.para === 56, venceu = L.ps[c].every(p => p === 56), extra = v === 6 || comidos.length || chegou || estr;
   if (venceu) { L.fim = E.ldOn ? { g: de } : c; L.ven = c; L.fase = 'fim'; } else { if (!extra) { L.vez = (de + 1) % L.js.length; L.seis = 0; } L.fase = 'rolar'; }
   const quem = ldNome(L, j);
-  L.msg = (salto != null ? 'Portal! ' : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${LD_C[comidos[0][0]].n}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `Estrela! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
+  const TT = ldTema(L), recuo = salto != null && m.para < salto; L.msg = (salto != null ? ({ noite: 'Portal! ', vulcao: 'Lava! Voltou 5 casas. ', oceano: recuo ? 'Redemoinho! Voltou 4. ' : 'Correnteza! +4. ', gelo: 'Escorregou! +3. ' }[TT] || '') : '') + (comidos.length ? `${quem} comeu ${comidos.length > 1 ? 'dois peões' : 'o peão'} do ${LD_C[comidos[0][0]].n}${extra && !venceu ? ' · joga de novo' : ''}` : chegou && !venceu ? `${quem} levou um peão para casa · joga de novo` : estr && !venceu ? `${TT === 'floresta' ? 'Cogumelo' : 'Estrela'}! ${quem} joga de novo` : v === 6 && !venceu ? `${quem} tirou 6 · joga de novo` : '');
   L.am = { c, k: m.k, de: m.de, para: m.para, salto, estr: estr ? 1 : 0, com: comidos.map(([c2, k], i) => [c2, k, velhos[i]]), vez: de, n: (L.n || 0) + 1 }; L.ult = { c, k: m.k };
   ldSalva(); ldAnima(L, L.am, () => { if (venceu) return ldFim(); ldTimer(ldSegue, comidos.length ? 800 : 380); }); }
 function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.com || [], chegou = am.para === 56, ate = am.salto != null ? am.salto : am.para;
@@ -14447,7 +14479,7 @@ function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.co
   const fim = () => { E.ldVis = null; E.ldMostra = null; ldAtualiza(); depois(); };
   const passo = () => { if (E.ld !== L || !$('ldTab')) { E.ldVis = null; E.ldMostra = null; return; }
     if (i < passos.length) { const pulo = am.salto != null && i === passos.length - 1;
-      if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, ['#c084fc', '#22d3ee', '#fff'], 18, 160); } catch (e) {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, ['#c084fc', '#22d3ee', '#fff'], 22, 200); } catch (e) {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
+      if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 18, 160); } catch (e) {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 22, 200); } catch (e) {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
       E.ldVis[id] = passos[i++]; ldAtualiza(); if (el) { el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); } if (i === passos.length || i % 2) vibrar(5); return setTimeout(passo, dt); }
     if (am.estr && el) { jgSom('caixa'); try { jgFx.faisca(el, ['#fde047', '#f59e0b', '#fff'], 18, 180); } catch (e) {} }
     if (comidos.length) { vibrar([30, 40, 30]); jgSom('captura'); if (el) try { jgFx.faisca(el, ['#fff', LD_C[comidos[0][0]].l], 16, 200); } catch (e) {}
@@ -14472,7 +14504,7 @@ function ldFim() { const L = E.ld; if (!L) return; ldAtualiza(); if (E.ldOn) { i
   if (ganhei) { som('festa'); vibrar([30, 40, 60]); if (!semMovimento()) setTimeout(() => brilhos(), 250); } else vibrar([40, 40, 40]); jgResultado(ganhei ? 'v' : 'd'); }
 Object.assign(ACOES, {
   jogoLudo: () => jogoLudo(), ldComecar: () => ldComecar(),
-  ldModo: ({ v }) => { E.ldEsc.modo = v; ldEscolha(); }, ldN: ({ v }) => { E.ldEsc.n = +v; ldEscolha(); }, ldCor: ({ v }) => { E.ldEsc.cor = v; ldEscolha(); }, ldExt: ({ v }) => { E.ldEsc.esp = E.ldEsc.rap = !!+v; ldEscolha(); },
+  ldModo: ({ v }) => { E.ldEsc.modo = v; ldEscolha(); }, ldN: ({ v }) => { E.ldEsc.n = +v; ldEscolha(); }, ldCor: ({ v }) => { E.ldEsc.cor = v; ldEscolha(); }, ldExt: ({ v }) => { E.ldEsc.tema = v === '0' ? '' : v; E.ldEsc.rap = !!(LD_TEMAS[E.ldEsc.tema] || {}).rap; ldEscolha(); },
   ldRolar: () => { const L = E.ld; if (L && ldMeu(L, L.js[L.vez]) && !E.ldEspera) ldRolar(); },
   ldPeca: ({ c, k }) => { const L = E.ld; if (!L || E.ldVis || E.ldEspera) return; const j = L.js[L.vez];
     if (L.fase === 'rolar' && ldMeu(L, j) && j.c === c) { const d = $('ldDado'); if (d) { d.classList.remove('treme'); void d.offsetWidth; d.classList.add('treme'); } return; }
