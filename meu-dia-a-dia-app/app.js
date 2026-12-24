@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '377', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '378', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13842,12 +13842,12 @@ const CT_SVG = {
   espelho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
   roleta: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 9 9h-9z" fill="#e5483c"/><path d="M21 12a9 9 0 0 1-9 9v-9z" fill="#f2b417"/><path d="M12 21a9 9 0 0 1-9-9h9z" fill="#2fa35a"/><path d="M3 12a9 9 0 0 1 9-9v9z" fill="#2f6fd8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>',
   pulat: '<svg viewBox="0 0 24 24" style="overflow:visible"><path style="stroke-width:1.6px" d="M1.6 22.4 22.4 1.6" style="stroke-width:2px" stroke="#fff" stroke-linecap="round"/></svg>',
-  inv4: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><path d="M4 5h14l-4-4M20 11H6l4 4"/><text x="12" y="25" font-size="8" font-weight="600" text-anchor="middle" fill="currentColor" stroke="none" font-family="Urbanist, sans-serif">+4</text></svg>',
+  inv4: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><rect x="13.7" y="0" width="8.5" height="11.3" rx="1.5" stroke="#e5483c" style="stroke-width:.65px"/><rect x="9.7" y="4.2" width="8.5" height="11.3" rx="1.5" stroke="#7cc04b" style="stroke-width:.65px"/><rect x="1.9" y="12.6" width="8.5" height="11.3" rx="1.5" stroke="#f2c230" style="stroke-width:.65px"/><rect x="5.7" y="8.4" width="8.5" height="11.3" rx="1.5" stroke="#2f6fd8" style="stroke-width:.65px"/><path d="M5.8 10.6h10.2l-2.8-2.8M17.4 14.6H7.2l2.8 2.8" stroke="#242428" style="stroke-width:1.7px"/><path d="M5.8 10.6h10.2l-2.8-2.8M17.4 14.6H7.2l2.8 2.8" stroke="#fff" style="stroke-width:.85px"/></svg>',
   denovo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5A7.5 7.5 0 1 0 19 15.5"/><path d="M19.5 4v6h-6"/></svg>',
   seq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="9" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".15"/><rect x="8" y="6" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".3"/><rect x="13.5" y="3" width="8" height="12" rx="1.8" fill="currentColor" fill-opacity=".5"/></svg>',
   ponte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 15q10-12 20 0M7 10.5V18M17 10.5V18M2 18h20"/></svg>' };
 const ctEsp = c => !c.c;
-const CT_SVG_CANTO = { pulat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg>', inv4: '<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:auto"><path d="M3 8h14l-4-4M19 16H5l4 4"/><text x="32" y="18" font-size="16" font-weight="600" text-anchor="middle" fill="currentColor" stroke="none">+4</text></svg>' };
+const CT_SVG_CANTO = { pulat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg>', inv4: '<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:auto"><path d="M3 8h14l-4-4M19 16H5l4 4"/><text x="32" y="18" font-size="16" font-weight="500" text-anchor="middle" fill="currentColor" stroke="none">+4</text></svg>' };
 /** Pretas que pedem cor: as de +, a Roleta e o Coringa (e ficam pintadas). Escudo, Espelho, Troca e ÷2 mantêm a cor da partida. */
 const ctPedeCor = c => ctEsp(c) && (/^\+/.test(String(c.v)) || c.v === 'roleta' || c.v === 'cor' || c.v === 'inv4');
 /** Animação da capa só na primeira vez que a tela aparece (ou quando muda o que ela mostra). */

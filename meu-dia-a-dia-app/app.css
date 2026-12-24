@@ -6703,3 +6703,4 @@
   .mn-sobre > .painel { max-height: none !important; height: 100% !important; bottom: auto !important; }
 
   .ct.esp.semanel .ct-o { display: none; }
+  .ct-min .ct.esp.semanel .ct-v svg { width: 68%; height: 68%; }
