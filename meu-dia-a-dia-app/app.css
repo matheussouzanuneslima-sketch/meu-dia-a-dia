@@ -6634,3 +6634,31 @@
   .ld-anel { transform-box: fill-box; transform-origin: center; animation: ldAnel2 4s ease-out infinite; } @keyframes ldAnel2 { 0% { transform: scale(.3); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
   html.leve :is(.ld-chama, .ld-gota, .ld-pulsa, .ld-caus, .ld-anel) { animation: none; }
   .pc-slot .bc-mb { position: relative; isolation: isolate; } .bc-mao .bc-mb, .pf-bat .bc { isolation: isolate; }
+  /* ===== Cenários dos modos especiais ===== */
+  .bcx.tc.cassino .tc-mesa, .bcx.dc.lua .dc-mesa, .pcx.aq, .xz-tab.temp { isolation: isolate; }
+  .cfx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit; display: block; }
+  .xz-tab.temp { position: relative; } .xz-tab.temp > .cfx { z-index: 4; mix-blend-mode: screen; opacity: .85; } .xz-tab.temp::after { display: none !important; }
+  .bcx.dc.lua .dc-mesa::before, .bcx.dc.lua .dc-mesa::after { display: none !important; } .pcx.aq > .pc-aqf { display: none; }
+  .cfx-glint { transform-box: fill-box; transform-origin: center; animation: cfxGlint 3.2s ease-in-out infinite; } @keyframes cfxGlint { 0%, 70%, 100% { opacity: 0; transform: scale(.3); } 80% { opacity: 1; transform: scale(1.6); } }
+  .cfx-pisca { animation: cfxPisca 3s ease-in-out infinite alternate; } @keyframes cfxPisca { from { opacity: .15; } to { opacity: 1; } }
+  .cfx-nuvem { animation: cfxNuvem linear infinite; } @keyframes cfxNuvem { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+  .cfx-cadente { stroke-dasharray: 16; stroke-dashoffset: 16; animation: cfxCadente 7s ease-in infinite; } @keyframes cfxCadente { 0%, 82% { stroke-dashoffset: 16; opacity: 0; } 86% { opacity: 1; } 95% { stroke-dashoffset: -16; opacity: 0; } 100% { opacity: 0; } }
+  .cfx-reflexo { animation: cfxReflexo 2.4s ease-in-out infinite alternate; } @keyframes cfxReflexo { from { opacity: .15; transform: translateX(-1px); } to { opacity: .6; transform: translateX(1.5px); } }
+  .cfx-caus { animation: cfxCaus 10s ease-in-out infinite alternate; } @keyframes cfxCaus { to { transform: translate(-5px, 3px); } }
+  .cfx-raio { animation: cfxRaio 6s ease-in-out infinite alternate; } @keyframes cfxRaio { from { transform: skewX(-4deg); opacity: .5; } to { transform: skewX(5deg); opacity: 1; } }
+  .cfx-coral { transform-box: fill-box; transform-origin: 50% 100%; animation: cfxCoral 4s ease-in-out infinite alternate; } @keyframes cfxCoral { to { transform: rotate(3deg); } }
+  .cfx-bolha { animation: cfxBolha linear infinite; } @keyframes cfxBolha { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(2px, -55px); } 100% { transform: translate(-1px, -112px); opacity: 0; } }
+  .cfx-nuvens { animation: cfxNuvens 24s linear infinite alternate; } @keyframes cfxNuvens { to { transform: translateX(26px); } }
+  .cfx-chuva { animation: cfxChuva linear infinite; } @keyframes cfxChuva { to { transform: translate(-12px, 118px); } }
+  .cfx-relampago { opacity: 0; animation: cfxRelampago 6.5s linear infinite; } @keyframes cfxRelampago { 0%, 88%, 100% { opacity: 0; } 89% { opacity: 1; } 90% { opacity: .2; } 91% { opacity: 1; } 93% { opacity: 0; } }
+  .cfx-clarao { opacity: 0; animation: cfxClarao 6.5s linear infinite; } @keyframes cfxClarao { 0%, 88%, 100% { opacity: 0; } 89% { opacity: .35; } 90% { opacity: .05; } 91% { opacity: .28; } 94% { opacity: 0; } }
+  /* Damas: lava de verdade nas casas */
+  .dm-c.lava.e { background: radial-gradient(circle at 50% 50%, rgba(255,247,174,.55), transparent 55%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .82 0 0 0 0 .25 0 0 0 2.6 -1.05'/%3E%3C/filter%3E%3Crect width='40' height='40' fill='%23b91c1c'/%3E%3Crect width='40' height='40' fill='%23ea580c' opacity='.6'/%3E%3Crect width='40' height='40' filter='url(%23t)'/%3E%3C/svg%3E") center / cover, #c2410c !important; box-shadow: inset 0 0 10px rgba(127,29,29,.9), inset 0 0 0 1px rgba(253,186,116,.6) !important; position: relative; overflow: hidden; }
+  .dm-c.lava.e::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #fff7ae, transparent 60%); mix-blend-mode: screen; animation: dmLavaPulsa 2.2s ease-in-out infinite alternate; pointer-events: none; } @keyframes dmLavaPulsa { from { opacity: .1; } to { opacity: .55; } }
+  .dm-c.lava.e::before { content: ''; position: absolute; width: 18%; height: 18%; left: 38%; bottom: 10%; border-radius: 50%; background: radial-gradient(circle, #fffbe0, #fbbf24 60%, #ea580c); box-shadow: 0 0 6px #fbbf24; animation: dmGota 2.8s ease-in infinite; pointer-events: none; } @keyframes dmGota { 0% { transform: translateY(0) scale(.3); opacity: 0; } 15% { opacity: 1; } 50% { transform: translateY(-140%) scale(1); } 80% { transform: translateY(0) scale(.7); opacity: 1; } 100% { transform: translateY(0) scale(.2); opacity: 0; } }
+  /* Xadrez: buraco do raio em brasa */
+  .xz-c.buraco { background: radial-gradient(circle at 50% 55%, #000 0 26%, #1c0a05 34%, #7c2d12 44%, rgba(234,88,12,.55) 52%, rgba(30,41,59,.85) 62%, transparent 74%), var(--xz-e, #6b4f3a) !important; }
+  .xz-c.buraco::after { content: ''; position: absolute; inset: 18%; border-radius: 50%; box-shadow: 0 0 0 2px rgba(251,146,60,.7), 0 0 12px rgba(249,115,22,.8); animation: xzBrasa 1.8s ease-in-out infinite alternate; pointer-events: none; } @keyframes xzBrasa { from { opacity: .35; } to { opacity: 1; } }
+  html.leve :is(.cfx-glint, .cfx-pisca, .cfx-nuvem, .cfx-cadente, .cfx-reflexo, .cfx-caus, .cfx-raio, .cfx-coral, .cfx-bolha, .cfx-nuvens, .cfx-chuva, .cfx-relampago, .cfx-clarao) { animation: none; }
+  .pcx.aq > .cfx { position: absolute !important; inset: 0 !important; z-index: 0 !important; height: 100% !important; }
+  .xz-tab.temp > .cfx { mix-blend-mode: normal; opacity: 1; } .xz-tab.temp .cfx-nuvens { opacity: .3; }
