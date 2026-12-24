@@ -6724,3 +6724,6 @@
   .ld-ceu > i { background-image: radial-gradient(3px 3px at 30px 60px, #fff, transparent 70%), radial-gradient(2.4px 2.4px at 160px 120px, #a5f3fc, transparent 70%), radial-gradient(3.2px 3.2px at 230px 30px, #fff, transparent 70%), radial-gradient(2.4px 2.4px at 90px 230px, #f5d0fe, transparent 70%), radial-gradient(2.6px 2.6px at 200px 200px, #fde68a, transparent 70%); background-size: 260px 260px; filter: drop-shadow(0 0 2px #fff); }
   .ld-astro { animation: ldAstro 2.6s ease-in-out infinite alternate; } @keyframes ldAstro { from { opacity: .15; } to { opacity: 1; } }
   html.leve .ld-astro { animation: none; }
+  .ld-galaxia { animation: ldGalaxia 30s linear infinite; } @keyframes ldGalaxia { to { transform: rotate(360deg); } }
+  .ld-nucleo { animation: ldNucleo 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes ldNucleo { from { opacity: .7; transform: scale(.85); } to { opacity: 1; transform: scale(1.15); } }
+  html.leve :is(.ld-galaxia, .ld-nucleo) { animation: none; }

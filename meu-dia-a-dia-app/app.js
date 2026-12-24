@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '393', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '394', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14442,7 +14442,23 @@ function ldSvg(pre = 'ld', mini = false, tema = '') { if (tema === true) tema = 
   if (!mini) [[7, 0, 0], [0, 7, 90], [7, 14, 180], [14, 7, 270]].forEach(([r, c, g]) => { s += `<path transform="translate(${c * 10 + 5} ${r * 10 + 5}) rotate(${g})" d="M-2.8 0H2.2M.4-1.9 2.4 0 .4 1.9" fill="none" stroke="rgba(110,66,24,.6)" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"/>`; });
   const tri = { g: '60 60,60 90,75 75', y: '60 60,90 60,75 75', r: '90 60,90 90,75 75', b: '60 90,90 90,75 75' };
   LD_ORD.forEach(c => { s += `<polygon points="${tri[c]}" fill="url(#${pre}${c})" stroke="#e9c993" stroke-width=".8" stroke-linejoin="round"/>`; });
-  s += `<circle cx="75" cy="75" r="3.2" fill="#ecd09d" stroke="${traco}" stroke-width=".6"/><rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
+  if (esp) { // galáxia girando no centro
+    const esp2 = (b, t0, t1, n = 40) => { let d = ''; for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0) * k / n, an = b + t * 4.2, r = 1.2 + Math.pow(t, 1.15) * 12.6; d += (k ? 'L' : 'M') + (75 + Math.cos(an) * r).toFixed(2) + ' ' + (75 + Math.sin(an) * r).toFixed(2); } return d; };
+    let g = `<radialGradient id="${pre}Gx"><stop offset="0" stop-color="#2a0f55"/><stop offset=".55" stop-color="#120830"/><stop offset="1" stop-color="#0b0620" stop-opacity="0"/></radialGradient><radialGradient id="${pre}Gn"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#fff7d6"/><stop offset=".45" stop-color="#FCBF49" stop-opacity=".85"/><stop offset=".75" stop-color="#9D4EDD" stop-opacity=".45"/><stop offset="1" stop-color="#9D4EDD" stop-opacity="0"/></radialGradient>`;
+    g += `<linearGradient id="${pre}Ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#9D4EDD"/><stop offset="1" stop-color="#4CC9F0"/></linearGradient><linearGradient id="${pre}Gb" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cffafe"/><stop offset=".5" stop-color="#4CC9F0"/><stop offset="1" stop-color="#9D4EDD"/></linearGradient>`;
+    g += `<filter id="${pre}Gf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="${pre}Gs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".45"/></filter>`;
+    g += `<circle cx="75" cy="75" r="14.4" fill="url(#${pre}Gx)"/><g class="${mini ? '' : 'ld-galaxia'}" style="transform-origin:75px 75px" fill="none" stroke-linecap="round">`;
+    [[0, 'Ga'], [Math.PI, 'Gb']].forEach(([b, gr]) => {
+      g += `<path d="${esp2(b, 0, 1)}" stroke="url(#${pre}${gr})" stroke-width="4.2" opacity=".42" filter="url(#${pre}Gf)"/>`;
+      g += `<path d="${esp2(b, 0, .92)}" stroke="url(#${pre}${gr})" stroke-width="1.7" opacity=".75" filter="url(#${pre}Gs)"/>`;
+      g += `<path d="${esp2(b, 0, .7)}" stroke="#fff" stroke-width=".45" opacity=".8"/>`;
+      g += `<path d="${esp2(b + .5, .15, .8)}" stroke="#F77F00" stroke-width=".9" opacity=".35" filter="url(#${pre}Gs)"/>`; });
+    let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 46; k++) { const b = rnd() < .5 ? 0 : Math.PI, t = rnd(), an = b + t * 4.2 + (rnd() - .5) * .5, r = 1.2 + Math.pow(t, 1.15) * 12.6 + (rnd() - .5) * 1.6;
+      g += `<circle cx="${(75 + Math.cos(an) * r).toFixed(2)}" cy="${(75 + Math.sin(an) * r).toFixed(2)}" r="${(.12 + rnd() * .3).toFixed(2)}" fill="${['#fff', '#e0e7ff', '#a5f3fc', '#fde68a'][Math.floor(rnd() * 4)]}" opacity="${(.5 + rnd() * .5).toFixed(2)}"/>`; }
+    g += `</g><circle cx="75" cy="75" r="6.2" fill="url(#${pre}Gn)" filter="url(#${pre}Gs)"/><circle class="${mini ? '' : 'ld-nucleo'}" cx="75" cy="75" r="1.5" fill="#fff"/>`;
+    s += g + `<rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
+  } else s += `<circle cx="75" cy="75" r="3.2" fill="#ecd09d" stroke="${traco}" stroke-width=".6"/><rect x=".8" y=".8" width="148.4" height="148.4" rx="3" fill="none" stroke="rgba(90,52,18,.45)" stroke-width="1.6"/></svg>`;
   return s; }
 const LD_PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
 const LD_ROT = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
