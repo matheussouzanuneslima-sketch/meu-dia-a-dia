@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '384', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '385', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -12310,7 +12310,7 @@ const bcRevanche = (j, mais) => { const G = bcG(j), p = (E.partidas || []).find(
 /* Arrastar a carta para cima até a mesa joga a carta (tocar continua funcionando). */
 function cartaLanca(b, e, alvo, faz) { if (!alvo) return; const r0 = b.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, f = document.createElement('div'); f.className = 'carta-fant'; f.innerHTML = b.innerHTML; f.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px`; document.body.appendChild(f); b.style.opacity = '.25'; alvo.classList.add('alvo-carta'); vibrar(6); let dentro = false;
   const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; f.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-14, Math.min(14, dx / 12))}deg) scale(1.08)`; const q = alvo.getBoundingClientRect(), m = 30; dentro = ev.clientX > q.left - m && ev.clientX < q.right + m && ev.clientY > q.top - m && ev.clientY < q.bottom + m; alvo.classList.toggle('perto', dentro); };
-  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); E.bcArr = Date.now(); alvo.classList.remove('alvo-carta', 'perto'); f.remove(); b.style.opacity = ''; if (dentro) faz(); };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); E.bcArr = Date.now(); alvo.classList.remove('alvo-carta', 'perto'); if (dentro) E.ctSolto = { r: f.getBoundingClientRect(), b, t: Date.now() }; f.remove(); b.style.opacity = ''; if (dentro) { try { faz(); } finally { E.ctSolto = null; } } };
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); }
 function bcLancaCfg(at, i) { const ei = bcEu();
   if (at === 'tcCarta') { const T = E.tc; return T && T.vez === ei && T.fase === 'jogar' && !T.pede ? [$('tcPano'), () => { const enc = E.tcEnc; E.tcEnc = false; tcJoga(ei, i, enc); }] : null; }
@@ -13861,7 +13861,8 @@ const ctPode = (c, topo, cor) => ctEsp(c) || !cor || c.c === cor || (!!topo && c
 function ctMonte(L) { if (!L.monte.length && L.pilha.length > 1) { const t = L.pilha.pop(); L.monte = trEmb(L.pilha.map(x => { delete x.r; delete x.w; return x; })); L.pilha = [t]; } }
 /** Carta voando de um elemento para outro (entre a mão, o monte, a pilha e as pessoas). */
 function ctVoa(de, para, html, o = {}) { if (!de || !para || !de.isConnected || !para.isConnected || !$('veu').classList.contains('aberto')) return ctPausa(o.ms || 300);
-  const a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), d = document.createElement('div'), w = 60, h = 89, ms = o.ms || 430;
+  const S = E.ctSolto, solto = S && Date.now() - S.t < 800 && (de === S.b || de.contains(S.b) || S.b.contains(de)); if (solto) E.ctSolto = null; // carta arrastada: sai de onde foi solta, não volta para a mão
+  const a = solto ? S.r : de.getBoundingClientRect(), b = para.getBoundingClientRect(), d = document.createElement('div'), w = 60, h = 89, ms = o.ms || 430;
   d.className = 'ct-voa'; d.innerHTML = html; d.style.setProperty('--ms', ms + 'ms');
   d.style.transform = `translate(${a.left + a.width / 2 - w / 2}px,${a.top + a.height / 2 - h / 2}px) scale(${o.s0 || 1}) rotate(${o.r0 || 0}deg)`; document.body.appendChild(d); d.getBoundingClientRect();
   d.style.transform = `translate(${b.left + b.width / 2 - w / 2}px,${b.top + b.height / 2 - h / 2}px) scale(${o.s1 || 1}) rotate(${o.rot || 0}deg)`;
