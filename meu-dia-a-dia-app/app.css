@@ -6740,3 +6740,9 @@
   .ld-tab.noite .ld-in::after { inset: -8px; padding: .9px; border-radius: 9px; opacity: .75; }
   @keyframes ldOuro { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
   html.leve .ld-tab.noite .ld-in::before, html.leve .ld-tab.noite .ld-in::after { animation: none; }
+
+  /* Mesa Cassino em Mesa e cartas (todos os jogos de baralho) */
+  html[data-bxm="cassino"] .bc-mesa { background: repeating-linear-gradient(45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px), radial-gradient(70% 55% at 50% 40%, rgba(255,214,140,.22), transparent 70%), radial-gradient(120% 90% at 50% 35%, #c2181d, #6b0b0f 68%, #2a0406) !important; box-shadow: inset 0 0 0 3px #e8c065, inset 0 0 0 9px #3a0608, inset 0 0 0 11px #b8892e, inset 0 18px 40px rgba(0,0,0,.45), 0 20px 46px -16px rgba(0,0,0,.75), 0 0 40px -8px rgba(250,204,21,.35) !important; }
+  html[data-bxm="cassino"] .bc-mesa::before { content: ''; position: absolute; inset: 3px; border-radius: inherit; pointer-events: none; padding: 6px; background: conic-gradient(from var(--tcA), transparent 0 70%, rgba(255,247,200,.95) 80%, transparent 90%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: tcGira 2.4s linear infinite; z-index: 1; }
+  html[data-bxm="cassino"] .bc-mesa::after { content: ''; position: absolute; inset: 5px; border-radius: inherit; pointer-events: none; border: 4px dotted #fde68a; filter: drop-shadow(0 0 3px #fbbf24) drop-shadow(0 0 8px rgba(251,191,36,.6)); animation: tcPisca 1.2s steps(2) infinite; }
+  html[data-bxm="cassino"] .bc-mesa { position: relative; isolation: isolate; }
