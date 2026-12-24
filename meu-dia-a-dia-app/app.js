@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '373', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '374', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -13898,7 +13898,7 @@ const UL_AV = ['#f97316', '#8b5cf6', '#06b6d4', '#ec4899', '#22c55e', '#eab308',
 const UL_LS = 'mdd_ultima', UL_MAIS = { '+1': 1, '+2': 2, '+4': 4, '+4T': 4, '+6': 6, '+8': 8, '+10': 10 };
 const ulMais = c => UL_MAIS[c.v] || 0;
 function ulBaralho(guerra) { const m = []; CT_ORD.forEach(c => { m.push({ c, v: 0 }); for (let n = 1; n <= 9; n++) m.push({ c, v: n }, { c, v: n }); ['pula', 'inv', '+2'].forEach(v => m.push({ c, v }, { c, v })); if (guerra) m.push({ c, v: '+4' }, { c, v: '+1' }, { c, v: 'seq' }, { c, v: 'seq' }); });
-  for (let i = 0; i < 4; i++) m.push({ c: '', v: 'cor' }, { c: '', v: '+4' });
+  for (let i = 0; i < 4; i++) { m.push({ c: '', v: 'cor' }); if (!guerra) m.push({ c: '', v: '+4' }); } // no Guerra o +4 é só o colorido
   if (guerra) { for (let i = 0; i < 2; i++) m.push({ c: '', v: '+6' }, { c: '', v: '+4T' }, { c: '', v: '+2' }, { c: '', v: '++4' }); m.push({ c: '', v: '+8' }, { c: '', v: '+10' }); for (let i = 0; i < 4; i++) m.push({ c: '', v: '÷2' }); for (let i = 0; i < 2; i++) m.push({ c: '', v: 'troca' }, { c: '', v: 'espelho' }, { c: '', v: 'roleta' }); for (let i = 0; i < 3; i++) m.push({ c: '', v: 'escudo' }); }
   return trEmb(m.map((x, i) => Object.assign(x, { id: i }))); }
 const ulTopo = L => L.pilha[L.pilha.length - 1];
