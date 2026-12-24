@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '383', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '384', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4958,11 +4958,11 @@ function abrirRapidas() {
     ['pen', '#a16207', 'Diário de hoje', 'escreverDiario', `data-d="${hojeIso()}"`], ['dumb', '#16a34a', 'Treino', 'novoTreino', ''], ['gift', '#db2777', 'Data importante', 'novaData', ''],
     ['habits', '#16a34a', 'Hábito', 'novoHabito', ''], ['pill', '#dc2626', 'Remédio', 'novoRemedio', ''], ['book', '#3f7d1c', 'Livro', 'novoLivro', ''], ['pin', '#0d9488', 'Lugar', 'novoLugar', ''], ['note', '#a16207', 'Anotação', 'novaNota', ''], ['target', '#7c3aed', 'Nova meta', 'novaMetaGeral', '']];
   // O que faz sentido na aba aberta vem primeiro ("Nesta tela"); o resto fica em "Outros"
-  const extra = { novaFerias: ['sun', '#0e7c86', 'Férias'], novoFixo: ['repeat', '#0284c7', 'Gasto fixo'], novoCurso: ['laptop', '#0d9488', 'Curso'], fotosViagem: ['camera', '#7c3aed', 'Fotos da viagem'], novoDesejoF: ['target', '#7c3aed', 'Meta de dinheiro'] };
+  const extra = { novaFerias: ['sun', '#0e7c86', 'Férias'], novoFixo: ['repeat', '#0284c7', 'Gasto fixo'], novoCurso: ['laptop', '#0d9488', 'Curso'], fotosViagem: ['camera', '#7c3aed', 'Fotos da viagem'], novoDesejoF: ['target', '#7c3aed', 'Meta de dinheiro'], novoFilme: ['film', '#be185d', 'Filme ou série'], estMais: ['cap', '#2563eb', 'Matéria ou prova'] };
   const DA_TELA = { presenca: ['novoComp', 'abrirDia', 'novaFolga', 'novaFerias'], financeiro: ['novoLanc', 'irFin', 'novoFixo', 'novoDesejoF'], habitos: ['novoHabito', 'novaTarefa'],
     estudos: ['estMais', 'novaAtividade', 'novoCurso'], leitura: ['novoLivro'], filmes: ['novoFilme'], diario: ['escreverDiario'], treinos: ['novoTreino'], lugares: ['novoLugar', 'fotosViagem'], notas: ['novaNota'], farmacia: ['novoRemedio'],
     datas: ['novaData'], metas: ['novaMetaGeral', 'irFin'] };
-  const daTela = (DA_TELA[E.tela] || []).filter(a => a !== 'fotosViagem' || T('Lugares').length);
+  const daTela = (DA_TELA[E.tela] || []).filter(a => (a !== 'fotosViagem' || T('Lugares').length) && (ops.some(o => o[3] === a) || extra[a]));
   const op = a => ops.find(o => o[3] === a) || (extra[a] ? extra[a].concat(a === 'novoDesejoF' ? 'novoDesejo' : a, '') : null);
   const btnOp = ([i, c, n, a, x], dest) => `<button data-a="${a}" ${x} ${dest ? 'class="dest"' : ''} data-atalho="${esc(JSON.stringify([i, c, n, a, x]))}">${tile(i, c)}${n}</button>`;
   abrirVeu(`<h2>Adicionar</h2>
