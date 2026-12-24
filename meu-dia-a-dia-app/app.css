@@ -6746,3 +6746,26 @@
   html[data-bxm="cassino"] .bc-mesa::before { content: ''; position: absolute; inset: 3px; border-radius: inherit; pointer-events: none; padding: 6px; background: conic-gradient(from var(--tcA), transparent 0 70%, rgba(255,247,200,.95) 80%, transparent 90%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: tcGira 2.4s linear infinite; z-index: 1; }
   html[data-bxm="cassino"] .bc-mesa::after { content: ''; position: absolute; inset: 5px; border-radius: inherit; pointer-events: none; border: 4px dotted #fde68a; filter: drop-shadow(0 0 3px #fbbf24) drop-shadow(0 0 8px rgba(251,191,36,.6)); animation: tcPisca 1.2s steps(2) infinite; }
   html[data-bxm="cassino"] .bc-mesa { position: relative; isolation: isolate; }
+  /* ===== Rouba-Monte ===== */
+  .jgc.jk-rm { background: linear-gradient(135deg, #3b0764, #7c3aed 55%, #2e1065); }
+  .bcx.rm .rm-mesa { display: flex; align-items: center; gap: 10px; min-height: 150px; }
+  .bcx.rm .rm-mesa .bc-monte { flex: none; }
+  .rm-abertas { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; }
+  .rm-abertas .bc { --w: 40px; animation: rmEntra .35s cubic-bezier(.2,1.4,.4,1); } @keyframes rmEntra { from { transform: scale(.6); opacity: 0; } }
+  .rm-vazia { color: rgba(255,255,255,.55); font-weight: 600; }
+  .rm-pilha { position: relative; display: inline-flex; align-items: flex-end; gap: 4px; }
+  .rm-pilha > em { font-style: normal; font-weight: 800; font-size: 12px; min-width: 20px; height: 20px; line-height: 20px; padding: 0 5px; border-radius: 10px; background: rgba(0,0,0,.45); color: #fff; text-align: center; }
+  .bc-j .rm-pilha .bc { --w: 26px; }
+  .bc.vazio.mini { --w: 26px; }
+  .rm-eu { display: flex; align-items: flex-end; gap: 10px; justify-content: center; padding: 0 8px; }
+  .rm-meu { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rm-meu > small { font-size: 11px; font-weight: 700; color: var(--mut, #94a3b8); white-space: nowrap; }
+  .rm-meu .bc { --w: 46px; }
+  .rm-eu #rmMao { flex: 1; min-width: 0; }
+  .bcx.rm .bc-roda { display: flex; flex-direction: column; gap: 10px; }
+  .bcx.rm .bc-js { position: static; display: flex; justify-content: center; gap: 8px; flex-wrap: nowrap; }
+  .bcx.rm .bc-j.rm-j { position: static; transform: none; flex: 0 1 auto; min-width: 0; }
+  .bcx.rm .rm-mesa { width: 100%; box-sizing: border-box; }
+  .rm-abertas .bc { --w: 44px; }
+  .bcx.rm .bc-carimbo { font-size: 38px; } .bcx.rm .bc-carimbo small { font-size: 14px !important; }
+  .bcx.rm .bc-js { gap: 5px; padding: 0 4px; } .bcx.rm .bc-j.rm-j { padding-right: 6px; gap: 5px; } .bc-j .rm-pilha .bc { --w: 22px; } .bcx.rm .bc-j .rm-pilha > em { font-size: 11px; min-width: 18px; height: 18px; line-height: 18px; }

@@ -11660,6 +11660,7 @@ function jogoBaralho() { const r = jgRec();
     ${card('jogoBuraco', 'jk-bu', 'Buraco', '2 PESSOAS', '', BC_ARTE([{ r: 2, s: 3 }, { r: 5, s: 1 }, { r: 6, s: 1 }]))}
     ${card('jogoPife', 'jk-pf', 'Pife', '2 A 4 PESSOAS', '', BC_ARTE([{ r: 9, s: 2 }, { r: 9, s: 0 }, { r: 9, s: 3 }]))}
     ${card('jogoCacheta', 'jk-ch', 'Cacheta', '2 A 4 PESSOAS', '', BC_ARTE([{ r: 5, s: 3 }, { r: 5, s: 1 }, { r: 5, s: 2 }]))}
+    ${card('jogoRouba', 'jk-rm', 'Rouba-Monte', '2 A 4 PESSOAS', '', BC_ARTE([{ r: 12, s: 1 }, { r: 12, s: 0 }, { r: 12, s: 2 }]))}
     ${card('jogoPaciencia', 'jk-pc', 'Paciência', 'SOZINHO', ls.get(PC_LS) && !ls.get(PC_LS).fim ? 'Jogo em andamento · continuar' : r.paciencia ? plural(r.paciencia, 'vitória', 'vitórias') : 'O clássico de cartas', `<i class="pc-arte"><b style="--r:-20deg;--x:-22px">K<em>♠</em></b><b class="v" style="--r:0deg;--x:0px">Q<em>♥</em></b><b class="v" style="--r:20deg;--x:22px">A<em>♦</em></b></i>`)}
   </div>`, 'medio jgx'); }
 const tbInfo = (j, pad) => { const x = (jgRec().tb || {})[j]; return x ? `${x.v} vitórias · ${x.e} empates · ${x.d} derrotas` : pad; };
@@ -12247,7 +12248,7 @@ function bxVisual() { bxAplica(); const m = cfg('BxMesa', 'verde'), v = cfg('BxV
     <h4>Frente das cartas</h4><div class="bx-g bx-gf">${Object.entries(BX_FRENTES).filter(([k]) => bxTem('frente', k)).map(([k, x]) => `<button class="${k === cfg('BxFrente', 'classica') ? 'on' : ''}" data-a="bxUsa" data-v="frente:${k}">${bxFrentePv(k)}${esc(x[0])}</button>`).join('')}<button class="bx-loja" data-a="lojaAba" data-v="baralho">${ic('plus')}Loja</button></div>
     <h4>Verso das cartas</h4><div class="bx-g">${Object.entries(BX_VERSOS).filter(([k]) => bxTem('verso', k)).map(([k, x]) => `<button class="${k === v ? 'on' : ''}" data-a="bxUsa" data-v="verso:${k}"><i class="bx-v" style="background:${x[2]}"></i>${esc(x[0])}</button>`).join('')}<button class="bx-loja" data-a="lojaAba" data-v="baralho">${ic('plus')}Loja</button></div></div>`, 'medio jgx'); }
 /* Vitórias, sequência e melhor partida de cada jogo. */
-const BC_KEY = { tc: 'truco', bu: 'buraco', pf: 'pife', ch: 'cacheta', dc: 'domino' };
+const BC_KEY = { tc: 'truco', bu: 'buraco', pf: 'pife', ch: 'cacheta', dc: 'domino', rm: 'roubamonte' };
 function bcRec(key, ganhou, o = {}) { const r = Object.assign({ v: 0, d: 0, seq: 0, rec: 0 }, jgRec()[key]); if (ganhou) { r.v++; r.seq = (r.seq || 0) + 1; r.rec = Math.max(r.rec || 0, r.seq); if (o.mel != null && !(r.mel >= o.mel)) r.mel = o.mel; if (o.rap != null && !(r.rap <= o.rap)) r.rap = o.rap; } else { r.d++; r.seq = 0; } jgSalvar(key, r); return r; }
 function bcStatsHtml(j) { const r = jgRec()[BC_KEY[j]]; if (!r || !(r.v + r.d)) return '';
   const mel = (j === 'bu' || j === 'dc') && r.mel ? [r.mel.toLocaleString('pt-BR'), 'pontos'] : j === 'tc' && r.mel != null ? [`12 × ${12 - r.mel}`, 'maior vitória'] : r.rap ? [r.rap, 'jogadas p/ bater'] : null;
@@ -14297,6 +14298,10 @@ const JG_MAN = {
   pf: { n: 'Pife', tag: 'Baralho · 2 a 4 pessoas', obj: 'Ser o primeiro a formar 3 jogos com as 9 cartas.', a: 'jogoPife', s: [
     { t: 'Jogos', l: ['Trinca: 3 cartas do mesmo número com naipes diferentes.', 'Sequência: 3 cartas seguidas do mesmo naipe (o Ás pode ser antes do 2 ou depois do K).'] },
     { t: 'Na sua vez', l: ['Compre do monte ou pegue a carta de cima do descarte.', 'Descarte uma. Quando as 9 cartas formarem 3 jogos, toque em Bater!', 'Arraste as cartas da mão para organizar do seu jeito.'] }] },
+  rm: { n: 'Rouba-Monte', tag: 'Baralho · 2 a 4 pessoas', obj: 'Terminar com o maior monte de cartas.', a: 'jogoRouba', s: [
+    { t: 'Começo', l: ['Cada pessoa recebe 4 cartas e 4 cartas ficam abertas na mesa.', 'Quando todos jogam as 4, cada um recebe mais 4, até o baralho acabar.'] },
+    { t: 'Na sua vez', l: ['Jogue uma carta da mão.', 'Se ela for igual à carta de cima do monte de alguém, você rouba o monte inteiro.', 'Se for igual a cartas da mesa, você leva essas cartas para o seu monte.', 'Se for igual à carta de cima do seu monte, ela entra no seu monte.', 'Se não servir em nada, ela fica aberta na mesa.'] },
+    { t: 'Fim', l: ['Quando o baralho e as mãos acabam, ganha quem tiver o maior monte.'] }] },
   ch: { n: 'Cacheta', tag: 'Baralho · 2 a 4 pessoas', obj: 'Ser o primeiro a formar jogos com as 10 cartas.', a: 'jogoCacheta', s: [
     { t: 'Coringa', l: ['Uma carta é virada na mesa. O número seguinte é coringa e vale por qualquer carta (fica marcado em dourado).'] },
     { t: 'Jogos', l: ['Trinca: 3 ou 4 cartas do mesmo número com naipes diferentes.', 'Sequência: 3 ou mais cartas seguidas do mesmo naipe.', 'As 10 cartas precisam formar jogos para bater.'] },
@@ -16025,3 +16030,51 @@ function poeCenasFx() { if (!document.getElementById('veu')) return; CFX_ALVOS.f
   document.querySelectorAll('#veu .xz-tab:not(.temp) > .cfx, #veu .pcx:not(.aq) > .cfx').forEach(x => x.remove());
   if (document.documentElement.dataset.bxm !== 'cassino') document.querySelectorAll('#veu .bc-mesa > .cfx').forEach(x => { if (!x.parentElement.closest('.bcx.tc.cassino')) x.remove(); }); }
 (() => { let ag = 0; const obs = new MutationObserver(() => { if (ag) return; ag = requestAnimationFrame(() => { ag = 0; try { poeCenasFx(); } catch (e) {} }); }); const ini = () => { const v = document.getElementById('veu'); if (v) obs.observe(v, { childList: true, subtree: true }); else setTimeout(ini, 500); }; ini(); })();
+
+// ========== Rouba-Monte ==========
+const RM_LS = 'mdd_rm';
+function jogoRouba() { const s = ls.get(RM_LS) || {}; E.rmEsc = E.rmEsc || { n: s.n || 2 }; const o = E.rmEsc;
+  const op = (v, b) => `<button class="${o.n === v ? 'on' : ''}" data-a="rmN" data-v="${v}"><b>${b}</b></button>`;
+  abrirVeu(`${jgTopo('Rouba-Monte', mnIcones('rm', ''), 'jogoBaralho')}<div class="xz-novo bc-novo"><div class="bc-capa ${capaAnim('bcrm')}">${BC_ARTE([{ r: 12, s: 1 }, { r: 12, s: 0 }, { r: 12, s: 2 }])}</div><h3>Nova partida</h3>
+    <small>Jogadores</small><div class="xz-op">${op(2, '2')}${op(3, '3')}${op(4, '4')}</div>${bcStatsHtml('rm')}<button class="jg-nova xz-jogar" data-a="rmComecar">Começar partida</button></div>`, 'medio jgx'); }
+async function rmComecar(n) { n = n || E.rmEsc.n; ls.set(RM_LS, { n }); bxAplica(); const nomes = ['Bia', 'Leo', 'Nina'];
+  const R = E.rm = { js: [...Array(n)].map((_, i) => ({ n: i ? nomes[i - 1] : 'Você', t: i ? 'ia' : 'eu', mao: [], monte: [] })), baralho: bcBaralho(), mesa: [], vez: 0, fim: 0, msg: '', sess: (E.rm ? E.rm.sess || 0 : 0) + 1 };
+  R.mesa = R.baralho.splice(0, 4); rmDesenhar(); bcSom('embaralha'); await ctPausa(500); await rmDistribui(R); R.msg = ''; rmAtualiza(); rmSegue(); }
+async function rmDistribui(R) { const sess = R.sess;
+  for (let r = 0; r < 4; r++) for (let k = 0; k < R.js.length; k++) { if (E.rm !== R || R.sess !== sess || !R.baralho.length) return; const c = R.baralho.pop(); bcSom('dist'); bcVoa($('rmMonte'), k ? $('rmj' + k) : $('rmMao'), k ? null : c, { ms: 200 }); R.js[k].mao.push(c); await ctPausa(70); rmAtualiza(); } }
+function rmDesenhar() { abrirVeu(`${jgTopo('Rouba-Monte', mnIcones('rm', ''), 'jogoRouba')}<div class="bcx rm"><div class="bc-roda" id="rmRoda"><div class="bc-js" id="rmJs"></div>
+  <div class="bc-mesa rm-mesa"><button class="bc-monte" id="rmMonte" disabled></button><div class="rm-abertas" id="rmMesa"></div></div></div>
+  <p class="jg-msg" id="rmMsg"></p><div class="rm-eu"><div class="rm-meu" id="rmMeu"></div><div id="rmMao"></div></div><div class="tr-op" id="rmOp"></div></div>`, 'medio jgx'); rmAtualiza(); }
+const rmTopo = j => j.monte[j.monte.length - 1];
+function rmAtualiza() { const R = E.rm; if (!R || !$('rmMao')) return; const outs = R.js.map((_, k) => k).filter(k => k); bcRodaN('rm', 1);
+  $('rmJs').innerHTML = outs.map((k, oi) => { const j = R.js[k], t = rmTopo(j); return `<div class="bc-j rm-j ${R.vez === k && !R.fim ? 'vez' : ''}" id="rmj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b>${jgPersTag ? jgPersTag(j.n) : ''}<span class="rm-pilha">${t ? bcCarta(t, 'mini') : '<span class="bc vazio mini"></span>'}<em>${j.monte.length}</em></span></span></div>`; }).join('');
+  $('rmMonte').innerHTML = R.baralho.length ? bcCostas(R.baralho.length) : '';
+  $('rmMesa').innerHTML = R.mesa.map(c => bcCarta(c, '', `data-c="${c.id}"`)).join('') || '<small class="rm-vazia">Mesa vazia</small>';
+  const eu = R.js[0], t = rmTopo(eu), minha = R.vez === 0 && !R.fim && !E.rmOcup;
+  $('rmMeu').innerHTML = `<small>Seu monte</small><span class="rm-pilha">${t ? bcCarta(t) : '<span class="bc vazio"></span>'}<em>${eu.monte.length}</em></span>`;
+  bcPoe($('rmMao'), bcMao(eu.mao, 'rmJoga', [], minha));
+  $('rmMsg').innerHTML = R.fim ? (R.fim === 'v' ? '<b>Você venceu!</b>' : `<b>${esc(R.js[R.ven].n)}</b> venceu`) : R.msg ? esc(R.msg) : minha ? 'Jogue uma carta' : `<span class="tr-pensa">${esc(R.js[R.vez].n)} está jogando<i></i><i></i><i></i></span>`;
+  $('rmOp').innerHTML = R.fim ? '<button class="tr-b ok" data-a="rmDeNovo">Nova partida</button>' : ''; }
+/* O que a carta faz: roubar monte (o maior), levar da mesa, somar no próprio monte ou ficar na mesa. */
+function rmPlano(R, k, c) { let alvo = -1, maior = 0; R.js.forEach((j, q) => { const t = rmTopo(j); if (q !== k && t && t.r === c.r && j.monte.length > maior) { maior = j.monte.length; alvo = q; } });
+  if (alvo >= 0) return { tipo: 'rouba', alvo, ganho: maior + 1 };
+  const mesa = R.mesa.filter(x => x.r === c.r); if (mesa.length) return { tipo: 'mesa', cartas: mesa, ganho: mesa.length + 1 };
+  const t = rmTopo(R.js[k]); if (t && t.r === c.r) return { tipo: 'meu', ganho: 1 };
+  return { tipo: 'larga', ganho: 0 }; }
+async function rmJogar(k, i) { const R = E.rm; if (!R || R.fim || R.vez !== k || E.rmOcup) return; const j = R.js[k], c = j.mao[i]; if (!c) return; E.rmOcup = 1; const P = rmPlano(R, k, c);
+  const de = k ? $('rmj' + k) : document.querySelector(`#rmMao [data-i="${i}"]`); if (!k && de) de.style.visibility = 'hidden';
+  const para = P.tipo === 'rouba' ? $('rmj' + P.alvo) || $('rmMeu') : P.tipo === 'mesa' ? document.querySelector(`#rmMesa [data-c="${P.cartas[0].id}"]`) || $('rmMesa') : P.tipo === 'meu' ? (k ? $('rmj' + k) : $('rmMeu')) : $('rmMesa');
+  await bcVoa(de, para, c, { ms: 360 }); j.mao.splice(i, 1); bcSom('carta');
+  if (P.tipo === 'rouba') { const v = R.js[P.alvo], cs = v.monte.splice(0); rmAtualiza(); await bcVoa($('rmj' + P.alvo) || $('rmMeu'), k ? $('rmj' + k) : $('rmMeu'), rmTopo({ monte: cs }), { ms: 420 }); j.monte.push(...cs, c); R.msg = `${k ? j.n : 'Você'} roubou o monte ${P.alvo ? 'de ' + v.n : 'seu'} (${cs.length} cartas)`; ctSom('captura'); vibrar([20, 30, 40]); }
+  else if (P.tipo === 'mesa') { R.mesa = R.mesa.filter(x => !P.cartas.includes(x)); j.monte.push(...P.cartas, c); R.msg = `${k ? j.n : 'Você'} levou ${P.cartas.length} ${P.cartas.length > 1 ? 'cartas' : 'carta'} da mesa`; bcSom('mesa'); }
+  else if (P.tipo === 'meu') { j.monte.push(c); R.msg = `${k ? j.n : 'Você'} somou no próprio monte`; }
+  else { R.mesa.push(c); R.msg = ''; }
+  R.vez = (k + 1) % R.js.length; E.rmOcup = 0; rmAtualiza(); setTimeout(rmSegue, P.tipo === 'larga' ? 300 : 900); }
+async function rmSegue() { const R = E.rm; if (!R || R.fim || !$('rmMao')) return;
+  if (R.js.every(j => !j.mao.length)) { if (R.baralho.length) { E.rmOcup = 1; await rmDistribui(R); E.rmOcup = 0; R.msg = ''; rmAtualiza(); } else return rmFim(R); }
+  const j = R.js[R.vez]; if (!j.mao.length) { R.vez = (R.vez + 1) % R.js.length; return rmSegue(); }
+  if (j.t === 'ia') { const sess = R.sess; await ctPausa(650); if (E.rm !== R || R.sess !== sess) return; let melhor = 0, top = -1; j.mao.forEach((c, i) => { const P = rmPlano(R, R.vez, c), v = P.ganho * 10 + (P.tipo === 'rouba' ? 50 : 0) + Math.random(); if (v > top) { top = v; melhor = i; } }); rmJogar(R.vez, melhor); } }
+function rmFim(R) { let ven = 0; R.js.forEach((j, k) => { if (j.monte.length > R.js[ven].monte.length) ven = k; }); R.ven = ven; R.fim = ven === 0 ? 'v' : 'd'; rmAtualiza();
+  bcRec('roubamonte', ven === 0); if (ven === 0) { jgVitoria(); jgGanha(8 + 2 * R.js.length); bcCarimbo('Venceu!', 'ok', `${R.js[0].monte.length} cartas`); } else { jgDerrota(); bcCarimbo(`${R.js[ven].n} venceu`, '', `${R.js[ven].monte.length} a ${R.js[0].monte.length}`); } }
+Object.assign(ACOES, { jogoRouba: () => jogoRouba(), rmN: ({ v }) => { E.rmEsc.n = +v; vibrar(6); jogoRouba(); }, rmComecar: () => rmComecar(), rmDeNovo: () => rmComecar(E.rm ? E.rm.js.length : 2),
+  rmJoga: ({ i }) => { const R = E.rm; if (!R || R.vez !== 0 || R.fim || E.rmOcup) return; rmJogar(0, +i); } });
