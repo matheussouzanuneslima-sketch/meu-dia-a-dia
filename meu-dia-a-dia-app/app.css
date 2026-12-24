@@ -6622,3 +6622,8 @@
   .ld-vaga { animation: ldVagaP ease-in-out infinite alternate; } @keyframes ldVagaP { 0% { transform: translate(0, 0); opacity: .15; } 50% { opacity: 1; } 100% { transform: translate(var(--a), var(--b)); opacity: .25; } }
   .ld-aura { transform-box: fill-box; transform-origin: center; animation: ldAura 2.6s ease-in-out infinite; opacity: .35; } @keyframes ldAura { 50% { opacity: .65; transform: scale(1.12); } }
   html.leve :is(.ld-neb, .ld-sobe, .ld-cai, .ld-vaga, .ld-aura) { animation: none; }
+  .ld-agua { animation: ldAgua 6s ease-in-out infinite alternate; } @keyframes ldAgua { to { transform: translate(-4px, 1.5px); } }
+  .ld-koi { animation: ldKoi ease-in-out infinite alternate; } @keyframes ldKoi { to { transform: translate(var(--a), var(--b)); } }
+  .ld-lavafx { animation: ldLavaFx 5s ease-in-out infinite alternate; } @keyframes ldLavaFx { from { opacity: .25; } to { opacity: .7; } }
+  .ld-tab.oceano { background: linear-gradient(160deg, #0e7490, #155e75 55%, #164e63); }
+  html.leve :is(.ld-agua, .ld-koi, .ld-lavafx) { animation: none; }
