@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '399', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '400', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14040,7 +14040,7 @@ async function ulJogar(i, cor) { const L = E.ul; if (!L) return; const quem = L.
   if (seq) { if (p.mao.some(x => x.c === seq.cor)) { L.combo = Object.assign(seq, { q: seq.q + 1 }); L.msg = ''; E.ulOcup = 0; ulAtualiza();
       if (p.t === 'ia') { await ctPausa(380); const k = p.mao.findIndex(x => x.c === seq.cor); return ulJogar(k, L.cor); } return; }
     L.combo = null; return ulResolve(seq.carta, seq.q + 1, quem, 1); }
-  if (p.mao.length && p.mao.some(x => x.v === c.v)) { L.combo = { v: c.v, q }; E.ulOcup = 0; ulAtualiza();
+  if (c.v !== 'denovo' && p.mao.length && p.mao.some(x => x.v === c.v)) { L.combo = { v: c.v, q }; E.ulOcup = 0; ulAtualiza();
     if (p.t === 'ia') { await ctPausa(450); const k = p.mao.findIndex(x => x.v === c.v); return ulJogar(k, L.cor); } return; }
   L.combo = null; await ulResolve(c, q, quem); }
 /** Efeito da jogada (q = quantas cartas iguais foram jogadas juntas). */
