@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '400', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '401', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -14800,13 +14800,16 @@ function jgSom(tipo, vol = 1) { if (!liga('Sons')) return; try { AUDIO = AUDIO |
 const jgFx = { cv: null, ps: [], raf: 0,
   liga() { if (this.cv && this.cv.isConnected) return; const c = this.cv = document.createElement('canvas'); c.className = 'jg-fx'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); this.tam(); if (!this.ouve) { this.ouve = 1; addEventListener('resize', () => this.tam()); } },
   tam() { const c = this.cv; if (!c) return; const d = Math.min(2, devicePixelRatio || 1); c.width = innerWidth * d; c.height = innerHeight * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); },
-  add(ps) { if (semMovimento()) return; this.liga(); this.ps.push(...ps); if (this.raf) return; let t0 = performance.now();
+  /* Some com o efeito de vez: para o laço, esvazia e tira o canvas da tela (no celular um canvas só limpo às vezes fica com o último quadro). */
+  limpa() { clearTimeout(this.to); if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; this.ps = []; if (this.cv) { this.cv.remove(); this.cv = null; } },
+  add(ps) { if (semMovimento()) return; this.liga(); this.ps.push(...ps); const vida = Math.max(...this.ps.map(q => q.v || 0)); clearTimeout(this.to); this.to = setTimeout(() => this.limpa(), vida * 1000 + 1200);
+    if (!this.ouveV) { this.ouveV = 1; document.addEventListener('visibilitychange', () => { if (document.hidden) this.limpa(); }); } if (this.raf) return; let t0 = performance.now();
     const passo = t => { const dt = Math.min(.05, (t - t0) / 1000), x = this.cv.getContext('2d'); t0 = t; x.clearRect(0, 0, innerWidth, innerHeight); this.ps = this.ps.filter(q => (q.v -= dt) > 0);
       this.ps.forEach(q => { q.vy += (q.g == null ? 900 : q.g) * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r = (q.r || 0) + (q.dr || 0) * dt; const al = Math.min(1, q.v / q.v0 * 1.6); x.globalAlpha = al;
         if (q.tipo === 'anel') { x.strokeStyle = q.c; x.lineWidth = 3 * al; x.beginPath(); x.arc(q.x, q.y, 4 + q.s * (1 - q.v / q.v0), 0, 7); x.stroke(); }
         else if (q.tipo === 'conf') { x.fillStyle = q.c; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.scale(1, Math.cos(q.r * 1.7)); x.fillRect(-q.s / 2, -q.s / 4, q.s, q.s / 2); x.restore(); }
         else { x.fillStyle = q.c; x.shadowColor = q.c; x.shadowBlur = 8; x.beginPath(); x.arc(q.x, q.y, Math.max(.3, q.s * al), 0, 7); x.fill(); x.shadowBlur = 0; } });
-      x.globalAlpha = 1; if (this.ps.length) this.raf = requestAnimationFrame(passo); else { this.raf = 0; x.clearRect(0, 0, innerWidth, innerHeight); } };
+      x.globalAlpha = 1; if (this.ps.length) this.raf = requestAnimationFrame(passo); else this.limpa(); };
     this.raf = requestAnimationFrame(passo); },
   centro(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; },
   faisca(el, cores, n = 18, forca = 240) { if (!el) return; const [x, y] = el.nodeType ? this.centro(el) : el, ps = [];
