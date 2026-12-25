@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '401', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '402', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16042,21 +16042,23 @@ function jogoRouba() { const s = ls.get(RM_LS) || {}; E.rmEsc = E.rmEsc || { n: 
     <small>Jogadores</small><div class="xz-op">${op(2, '2')}${op(3, '3')}${op(4, '4')}</div>${bcStatsHtml('rm')}<button class="jg-nova xz-jogar" data-a="rmComecar">Começar partida</button></div>`, 'medio jgx'); }
 async function rmComecar(n) { n = n || E.rmEsc.n; ls.set(RM_LS, { n }); bxAplica(); const nomes = ['Bia', 'Leo', 'Nina'];
   const R = E.rm = { js: [...Array(n)].map((_, i) => ({ n: i ? nomes[i - 1] : 'Você', t: i ? 'ia' : 'eu', mao: [], monte: [] })), baralho: bcBaralho(), mesa: [], vez: 0, fim: 0, msg: '', sess: (E.rm ? E.rm.sess || 0 : 0) + 1 };
-  R.mesa = R.baralho.splice(0, 4); rmDesenhar(); bcSom('embaralha'); await ctPausa(500); await rmDistribui(R); R.msg = ''; rmAtualiza(); rmSegue(); }
-async function rmDistribui(R) { const sess = R.sess;
-  for (let r = 0; r < 4; r++) for (let k = 0; k < R.js.length; k++) { if (E.rm !== R || R.sess !== sess || !R.baralho.length) return; const c = R.baralho.pop(); bcSom('dist'); bcVoa($('rmMonte'), k ? $('rmj' + k) : $('rmMao'), k ? null : c, { ms: 200 }); R.js[k].mao.push(c); await ctPausa(70); rmAtualiza(); } }
+  R.mesa = R.baralho.splice(0, 4); E.rmOcup = 1; rmDesenhar(); bcSom('embaralha'); await ctPausa(500); await rmDistribui(R); if (E.rm !== R) return; R.msg = ''; rmAtualiza(); rmSegue(); }
+async function rmDistribui(R) { const sess = R.sess; E.rmOcup = 1; R.dist = 1; const voos = [];
+  for (let r = 0; r < 4; r++) for (let k = 0; k < R.js.length; k++) { if (E.rm !== R || R.sess !== sess || !R.baralho.length) break; const c = R.baralho.pop(); bcSom('dist'); if ($('rmMonte')) $('rmMonte').innerHTML = R.baralho.length ? bcCostas(R.baralho.length) : '';
+    voos.push(bcVoa($('rmMonte'), k ? $('rmj' + k) : $('rmMao'), k ? null : c, k ? { ms: 240, s1: .45 } : { ms: 240 }).then(() => { if (E.rm !== R || R.sess !== sess) return; R.js[k].mao.push(c); if (!k) rmAtualiza(); })); await ctPausa(90); }
+  await Promise.all(voos); await ctPausa(150); R.dist = 0; if (E.rm === R && R.sess === sess) E.rmOcup = 0; }
 function rmDesenhar() { abrirVeu(`${jgTopo('Rouba-Monte', mnIcones('rm', ''), 'jogoRouba')}<div class="bcx rm"><div class="bc-roda" id="rmRoda"><div class="bc-js" id="rmJs"></div>
   <div class="bc-mesa rm-mesa"><button class="bc-monte" id="rmMonte" disabled></button><div class="rm-abertas" id="rmMesa"></div></div></div>
   <p class="jg-msg" id="rmMsg"></p><div class="rm-eu"><div class="rm-meu" id="rmMeu"></div><div id="rmMao"></div></div><div class="tr-op" id="rmOp"></div></div>`, 'medio jgx'); rmAtualiza(); }
 const rmTopo = j => j.monte[j.monte.length - 1];
 function rmAtualiza() { const R = E.rm; if (!R || !$('rmMao')) return; const outs = R.js.map((_, k) => k).filter(k => k); bcRodaN('rm', 1);
-  $('rmJs').innerHTML = outs.map((k, oi) => { const j = R.js[k], t = rmTopo(j); return `<div class="bc-j rm-j ${R.vez === k && !R.fim ? 'vez' : ''}" id="rmj${k}"><i>${esc(j.n[0])}</i><span><b>${esc(j.n)}</b>${jgPersTag ? jgPersTag(j.n) : ''}<span class="rm-pilha">${t ? bcCarta(t, 'mini') : '<span class="bc vazio mini"></span>'}<em>${j.monte.length}</em></span></span></div>`; }).join('');
+  $('rmJs').innerHTML = outs.map((k, oi) => { const j = R.js[k], t = rmTopo(j); return `<div class="rm-op ${R.vez === k && !R.fim ? 'vez' : ''}" id="rmj${k}"><div class="rm-quem"><i>${esc(j.n[0])}</i><b>${esc(j.n)}</b></div><div class="rm-cartas">${bcCostas(j.mao.length, 'mini')}<span class="rm-pilha">${t ? bcCarta(t) : '<span class="bc vazio"></span>'}<em>${j.monte.length}</em></span></div></div>`; }).join('');
   $('rmMonte').innerHTML = R.baralho.length ? bcCostas(R.baralho.length) : '';
   $('rmMesa').innerHTML = R.mesa.map(c => bcCarta(c, '', `data-c="${c.id}"`)).join('') || '<small class="rm-vazia">Mesa vazia</small>';
   const eu = R.js[0], t = rmTopo(eu), minha = R.vez === 0 && !R.fim && !E.rmOcup;
   $('rmMeu').innerHTML = `<small>Seu monte</small><span class="rm-pilha">${t ? bcCarta(t) : '<span class="bc vazio"></span>'}<em>${eu.monte.length}</em></span>`;
   bcPoe($('rmMao'), bcMao(eu.mao, 'rmJoga', [], minha));
-  $('rmMsg').innerHTML = R.fim ? (R.fim === 'v' ? '<b>Você venceu!</b>' : `<b>${esc(R.js[R.ven].n)}</b> venceu`) : R.msg ? esc(R.msg) : minha ? 'Jogue uma carta' : `<span class="tr-pensa">${esc(R.js[R.vez].n)} está jogando<i></i><i></i><i></i></span>`;
+  $('rmMsg').innerHTML = R.fim ? (R.fim === 'v' ? '<b>Você venceu!</b>' : `<b>${esc(R.js[R.ven].n)}</b> venceu`) : R.dist ? '' : R.msg ? esc(R.msg) : minha ? 'Jogue uma carta' : `<span class="tr-pensa">${esc(R.js[R.vez].n)} está jogando<i></i><i></i><i></i></span>`;
   $('rmOp').innerHTML = R.fim ? '<button class="tr-b ok" data-a="rmDeNovo">Nova partida</button>' : ''; }
 /* O que a carta faz: roubar monte (o maior), levar da mesa, somar no próprio monte ou ficar na mesa. */
 function rmPlano(R, k, c) { let alvo = -1, maior = 0; R.js.forEach((j, q) => { const t = rmTopo(j); if (q !== k && t && t.r === c.r && j.monte.length > maior) { maior = j.monte.length; alvo = q; } });
@@ -16074,7 +16076,7 @@ async function rmJogar(k, i) { const R = E.rm; if (!R || R.fim || R.vez !== k ||
   else { R.mesa.push(c); R.msg = ''; }
   R.vez = (k + 1) % R.js.length; E.rmOcup = 0; rmAtualiza(); setTimeout(rmSegue, P.tipo === 'larga' ? 300 : 900); }
 async function rmSegue() { const R = E.rm; if (!R || R.fim || !$('rmMao')) return;
-  if (R.js.every(j => !j.mao.length)) { if (R.baralho.length) { E.rmOcup = 1; await rmDistribui(R); E.rmOcup = 0; R.msg = ''; rmAtualiza(); } else return rmFim(R); }
+  if (R.js.every(j => !j.mao.length)) { if (R.baralho.length) { await rmDistribui(R); if (E.rm !== R) return; R.msg = ''; rmAtualiza(); } else return rmFim(R); }
   const j = R.js[R.vez]; if (!j.mao.length) { R.vez = (R.vez + 1) % R.js.length; return rmSegue(); }
   if (j.t === 'ia') { const sess = R.sess; await ctPausa(650); if (E.rm !== R || R.sess !== sess) return; let melhor = 0, top = -1; j.mao.forEach((c, i) => { const P = rmPlano(R, R.vez, c), v = P.ganho * 10 + (P.tipo === 'rouba' ? 50 : 0) + Math.random(); if (v > top) { top = v; melhor = i; } }); rmJogar(R.vez, melhor); } }
 function rmFim(R) { let ven = 0; R.js.forEach((j, k) => { if (j.monte.length > R.js[ven].monte.length) ven = k; }); R.ven = ven; R.fim = ven === 0 ? 'v' : 'd'; rmAtualiza();
