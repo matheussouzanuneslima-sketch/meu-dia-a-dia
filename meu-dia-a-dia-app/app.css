@@ -6775,3 +6775,9 @@
   .rm-cartas .rm-pilha > em { position: absolute; right: -10px; bottom: -4px; min-width: 18px; height: 18px; line-height: 18px; font-size: 10px; padding: 0 4px; background: #0f172a; }
   .rm-cartas .bc-cos.mini { margin: 0; }
   .bcx.rm .rm-mesa { width: 100%; box-sizing: border-box; padding: 14px 12px; }
+
+  /* Baralho Claude: frente em imagem (folha 13 x 4, na ordem ♠ ♥ ♦ ♣) */
+  :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc) { background: #fff url('baralho-claude.webp') no-repeat !important; background-size: 1300% 400% !important; background-position: calc(var(--bxc, 0) * 100% / 12) calc(var(--bxl, 0) * 100% / 3) !important; overflow: hidden; }
+  :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc) > b, :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc) > em, :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc)::before { visibility: hidden !important; }
+  .bc[data-r="A"] { --bxc: 0; } .bc[data-r="2"] { --bxc: 1; } .bc[data-r="3"] { --bxc: 2; } .bc[data-r="4"] { --bxc: 3; } .bc[data-r="5"] { --bxc: 4; } .bc[data-r="6"] { --bxc: 5; } .bc[data-r="7"] { --bxc: 6; } .bc[data-r="8"] { --bxc: 7; } .bc[data-r="9"] { --bxc: 8; } .bc[data-r="10"] { --bxc: 9; } .bc[data-r="J"] { --bxc: 10; } .bc[data-r="Q"] { --bxc: 11; } .bc[data-r="K"] { --bxc: 12; }
+  .bc.n0 { --bxl: 0; } .bc.n1 { --bxl: 1; } .bc.n2 { --bxl: 2; } .bc.n3 { --bxl: 3; }
