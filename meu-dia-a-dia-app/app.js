@@ -340,7 +340,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '415', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '416', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5781,24 +5781,140 @@ function supBotHTML(c, ms) {
 /* Cada texto detalhado do manual fica dentro do guia do mesmo assunto ("Em detalhes"). */
 const MAN_GUIA = { 'Privacidade': 'comecar', 'Como o app se organiza': 'comecar', 'Início': 'inicio', 'Agenda': 'agenda', 'Financeiro': 'financas', 'Hábitos e to-dos': 'habitos', 'Estudos': 'estudos',
   'Leitura': 'leitura', 'Filmes e séries': 'leitura', 'Lugares': 'lugares', 'Anotações': 'notas', 'Vida': 'vida', 'Conquistas e busca': 'paineis', 'Ajustes e avisos': 'aparencia', 'Sem internet e problemas comuns': 'atualizar', 'Instalar e atualizar': 'atualizar' };
-/* Texto detalhado no mesmo visual dos passos: subtítulos viram separadores e cada parágrafo ou item vira um cartão com ícone. */
-const MAN_IC = [[/^(toque|arraste|segure|deslize)|gesto/, 'wand'], [/folga|f[eé]rias|feriado/, 'sun'], [/compromisso|lembrete|aviso|notifica/, 'bell'], [/gasto|saldo|entrada|sa[ií]da|cart[aã]o|fatura|r\$|dinheiro|or[cç]amento|pix/, 'wallet'],
-  [/guard|meta|reserva/, 'piggy'], [/h[aá]bito|to-do|tarefa|rotina/, 'habits'], [/foto|imagem|capa|c[aâ]mera/, 'camera'], [/busca|procur|lupa/, 'search'], [/livro|leitura|p[aá]gina/, 'book'], [/filme|s[eé]rie/, 'film'], [/lugar|viagem|mapa/, 'pin'],
-  [/nota|anota/, 'note'], [/mat[eé]ria|faculdade|prova|curso|estud/, 'cap'], [/treino|academia/, 'dumb'], [/rem[eé]dio|farm[aá]cia/, 'pill'], [/di[aá]rio|humor/, 'smile'], [/conquista|medalha/, 'trophy'], [/compartilh|amigo|convid|convers/, 'users'],
-  [/internet|offline|sincron|nuvem/, 'wifi'], [/atualiz|vers[aã]o/, 'refresh'], [/instal/, 'laptop'], [/apar[eê]ncia|tema|cor|fonte/, 'palette'], [/privacidade|seguran|digital|senha/, 'lock'], [/apag|excluir|lixeira/, 'trash'], [/arrast|toque|segure|gesto/, 'wand'], [/ajuste|configura|engrenagem/, 'gear'], [/presen[cç]a/, 'check'], [/calend|agenda|semana|\bano\b|m[eê]s|data/, 'calendar']];
-const manIcone = (t, pad) => { const x = semAcento(t).toLowerCase(); const m = MAN_IC.find(([re]) => re.test(x)); return m ? m[1] : pad; };
+/* Manual em cartões curtos: [ícone, título, frase] ou ['', 'Separador'] */
+const MAN_CURTO = {
+  comecar: [['', 'Como o app se organiza'],
+    ['grid', 'Barra de baixo', 'Início, Agenda, Finanças, Hábitos e Apps. No computador, fica tudo no menu da lateral.'],
+    ['plus', 'Botão +', 'Adiciona qualquer coisa rápido. Em cima aparece o que combina com a tela aberta.'],
+    ['wand', 'Tocar para editar', 'Tudo que aparece numa lista abre ao tocar, para editar ou apagar.'],
+    ['refresh', 'Desfazer', 'Apagou sem querer? Toque em "Desfazer" logo depois.'],
+    ['x', 'Fechar painéis', 'Use o X, Cancelar ou Salvar. Tocar fora não fecha, para você não perder nada.'],
+    ['search', 'Busca geral', 'A lupa do Início procura em tudo: compromissos, gastos, livros, notas…'],
+    ['eye', 'Esconder valores', 'O olho em Finanças troca os valores por "R$ ••••".'],
+    ['down', 'Sincronizar', 'Puxe a tela para baixo no topo para atualizar os dados.'],
+    ['share', 'Comprovante de Pix', 'Compartilhe o texto do comprovante com o Meu Dia e o gasto já vem preenchido.'],
+    ['', 'Privacidade'],
+    ['lock', 'Seus dados', 'Ficam no celular e na sua conta Google. Só você vê.'],
+    ['users', 'Notas compartilhadas', 'Quem você convida vê só aquela nota. Dá para tirar a pessoa quando quiser.'],
+    ['trash', 'Apagar a conta', 'Ajustes → Sua conta → Excluir minha conta.']],
+  inicio: [['sun', 'Céu do dia', 'O topo muda de cor com a hora, com Bom dia, Boa tarde ou Boa noite.'],
+    ['calendar', 'Semana', 'Os 7 dias. A bolinha mostra que tem algo marcado. Toque para abrir na Agenda.'],
+    ['smile', 'Seu dia', 'O anel é o placar de hoje. As carinhas guardam seu humor no Diário.'],
+    ['bell', 'Sua agenda', 'Os próximos compromissos, folgas e aniversários, com quantos dias faltam.'],
+    ['check', 'Para resolver hoje', 'Arraste para a direita para concluir ou para a esquerda para deixar para amanhã.'],
+    ['habits', 'Rotina de hoje', 'Seus hábitos do dia. Toque para marcar.'],
+    ['gear', 'Escolher os cartões', 'Ajustes → Aparência → Cartões do Início: o que aparece e em que ordem.']],
+  agenda: [['', 'Calendário'],
+    ['calendar', 'Marcar presença', 'Toque num dia e depois de novo para abrir. Escolha P, folga, falta…'],
+    ['wand', 'Trocar de mês', 'Arraste o calendário para os lados. "Hoje" volta para hoje.'],
+    ['pen', 'Título e observação', 'Dentro do dia você escreve um título e uma observação.'],
+    ['check', 'Resumo do mês', 'No topo: presença, folgas, extras e faltas do mês e do ano.'],
+    ['', 'Compromissos'],
+    ['bell', 'Novo compromisso', 'Escreva do seu jeito, tipo "dentista sexta 14h". O app preenche o resto.'],
+    ['repeat', 'Repetir', 'Toda semana, todo mês ou todo ano.'],
+    ['mail', 'Lembrete', 'Na hora, 1 hora antes ou 1 dia antes.'],
+    ['', 'Folgas e férias'],
+    ['sun', 'Folgas', 'Cadastre em "+ Nova". A folga entra sozinha no calendário.'],
+    ['clock', 'Prazo da compensatória', 'Faltando 15 dias, ela aparece em destaque no Início.'],
+    ['plane', 'Férias', 'Toque em "+ Programar" e escolha o primeiro e o último dia.'],
+    ['info', 'Saldo de férias', 'O app mostra quantos dias você tem para tirar e até quando.'],
+    ['gear', 'Engrenagem', 'Feriados da cidade, data de admissão e outros ajustes da Agenda.']],
+  financas: [['', 'Lançar'],
+    ['wallet', 'Saída e entrada', 'Use os botões do topo ou o + para lançar um gasto ou entrada.'],
+    ['text', 'Escrever do seu jeito', 'Tipo "mercado 52,30 pix" ou "uber 18 ontem". O app entende.'],
+    ['card', 'Parcelado', '"fone 300 3x crédito" cria uma parcela em cada mês.'],
+    ['down', 'Importar extrato', 'Traga o arquivo do banco (CSV ou OFX) e confira antes de salvar.'],
+    ['', 'Acompanhar'],
+    ['money', 'Saldo do mês', 'Arraste o cartão do topo para os lados para ver outros meses.'],
+    ['clock', 'Até o próximo salário', 'Quanto ainda está livre e quanto dá para gastar por dia.'],
+    ['target', 'Orçamento', 'Um limite por categoria. Fica laranja perto e vermelho quando estoura.'],
+    ['repeat', 'Fixos', 'Aluguel, salário e contas do mês entram sozinhos no dia certo.'],
+    ['piggy', 'Metas', 'Guarde aos poucos e veja quando vai chegar lá.'],
+    ['card', 'Cartões', 'Compras do mês em cada cartão e o dia do vencimento.']],
+  habitos: [['habits', 'Marcar', 'Toque no bloco do hábito para marcar ou desmarcar hoje.'],
+    ['plus', 'Novo hábito', 'O + cria um hábito com nome, ícone e meta.'],
+    ['drop', 'Com quantidade', 'Ex.: 2 L de água. Cada toque soma até chegar na meta.'],
+    ['calendar', 'Semana', 'A grade mostra a semana toda. Arraste para trocar de semana.'],
+    ['target', 'Meta por semana', 'Para hábitos que não são diários, como academia 3x.'],
+    ['pen', 'Editar', 'Toque em "Editar", escolha o hábito e depois em "Pronto".'],
+    ['list', 'To-dos', 'Listas da semana, do mês e metas do ano.'],
+    ['leaf', 'Seu jardim', 'Cada dia com hábito marcado faz sua planta crescer até florir.']],
+  estudos: [['cap', 'Trilhas', 'Faculdade, Cursos e as que você criar. Ficam no topo.'],
+    ['calendar', 'Períodos', 'Separe por semestre, bimestre ou módulo. Os botões trocam o período.'],
+    ['book', 'Matérias', 'Dentro ficam as provas e trabalhos, com nota, peso e faltas.'],
+    ['target', 'Quanto preciso tirar', 'O app calcula a média e quanto falta para passar.'],
+    ['bell', 'Chegando', 'As próximas entregas e provas. As urgentes vão para o Início.'],
+    ['text', 'Lançar rápido', 'Escreva "prova 26/11 peso 5" dentro da matéria.'],
+    ['list', 'Boletim', 'O botão no topo mostra as médias de todas as matérias.'],
+    ['laptop', 'Cursos livres', 'O botão "+ aula" avança o progresso do curso.']],
+  leitura: [['', 'Livros'],
+    ['book', 'Lendo agora', 'Seus livros atuais. "Atualizar página" guarda onde você parou.'],
+    ['search', 'Preencher pelo nome', 'Escreva o nome e o app traz autor, páginas, sinopse e capa.'],
+    ['camera', 'Capa', 'Tire foto, procure na internet ou cole um link.'],
+    ['star', 'Ficha do livro', 'Estrelas, resenha, sinopse e trechos favoritos.'],
+    ['target', 'Meta do ano', 'Mude na engrenagem. O topo mostra quantos já leu.'],
+    ['', 'Filmes e séries'],
+    ['film', 'Adicionar', 'Toque no + e procure pelo nome: vem o pôster e a sinopse.'],
+    ['plus', '+1 episódio', 'Nas séries, o +1 avança o episódio sem abrir nada.'],
+    ['check', 'Status', 'Quero ver, Assistindo ou Visto.']],
+  lugares: [['pin', 'Seus lugares', 'Lugares para conhecer e os que já visitou.'],
+    ['camera', 'Fotos da viagem', 'Adicione várias fotos. No cartão elas viram um slide.'],
+    ['map', 'Ver no mapa', 'Abre o Google Maps com o nome e a cidade.'],
+    ['heart', 'Favorito e Já fui', 'O coração marca favorito. "Já fui" marca como visitado.'],
+    ['calendar', 'Próximo passeio', 'O passeio planejado aparece em destaque e vai para a Agenda.']],
+  notas: [['', 'Escrever'],
+    ['note', 'Nova página', 'Toque no + e escreva. Salva sozinha enquanto você digita.'],
+    ['ntRaio', 'Nota rápida', 'O raio guarda uma ideia em 1 toque na "Caixa de entrada".'],
+    ['text', 'Blocos', 'Digite / para inserir título, lista, tarefa, tabela, imagem…'],
+    ['img', 'Imagens', 'Cole com Ctrl+V ou arraste. Toque na imagem para mudar o tamanho.'],
+    ['copy', 'Colar de fora', 'Texto de sites entra limpo. Markdown vira formatação.'],
+    ['', 'Organizar'],
+    ['folder', 'Pastas e subpáginas', 'Organize em pastas ou crie páginas dentro de páginas.'],
+    ['ntCmd', 'Comandos', 'O ⌘ (ou Ctrl+K no computador) procura páginas e faz ações rápidas.'],
+    ['ntHist', 'Versões', 'O app guarda versões da página. Dá para voltar a uma anterior.'],
+    ['link', 'Citada em', 'No fim da página aparecem as notas que falam dela.'],
+    ['users', 'Editar junto', 'Compartilhe uma nota para editar com outra pessoa.'],
+    ['save', 'Exportar', 'Baixe em PDF ou em Markdown pelos comandos.']],
+  vida: [['', 'Diário'],
+    ['smile', 'Humor do dia', 'Toque numa carinha no Início ou escreva no Diário.'],
+    ['calendar', 'Lembranças', 'O que você escreveu há 1 semana, 1 mês e 1 ano.'],
+    ['', 'Treinos'],
+    ['dumb', 'Registrar', 'Exercício, séries e repetições. Já vem com o da última vez.'],
+    ['repeat', 'Repetir treino', 'Copia o último treino inteiro para hoje em 1 toque.'],
+    ['trophy', 'Recorde', 'Bateu seu máximo? Cai confete.'],
+    ['', 'Farmácia'],
+    ['pill', 'Remédios de casa', 'Nome, quantidade e validade. Os vencidos aparecem no Início.'],
+    ['clock', 'Em uso', 'Ligue "Estou tomando agora" e coloque os horários das doses.'],
+    ['', 'Metas e datas'],
+    ['target', 'Metas', 'Metas de dinheiro e de vida. Podem contar sozinhas por um hábito.'],
+    ['gift', 'Datas importantes', 'Aniversários com contagem e botão de mandar parabéns.']],
+  paineis: [['wand', 'Abrir', 'Toque em qualquer item para abrir os detalhes.'],
+    ['x', 'Fechar', 'Use o X. No celular, o voltar também fecha se você não digitou nada.'],
+    ['wand', 'Arrastar', 'Arraste cartões e calendários para os lados para trocar de mês ou semana.'],
+    ['trophy', 'Conquistas', '20 medalhas que você ganha usando o app.'],
+    ['search', 'Buscar', 'A lupa procura em tudo. No computador, a tecla / também abre.']],
+  aparencia: [['palette', 'Tema e cores', 'Ajustes → Aparência: claro, escuro, temas prontos e cores.'],
+    ['text', 'Tamanho do texto', 'Pequeno, Normal ou Grande no celular. No computador, também Muito grande.'],
+    ['home', 'Cartões do Início', 'Escolha o que aparece no Início e a ordem.'],
+    ['quote', 'Frase do dia', 'Muda todo dia ou fica sempre a sua favorita.'],
+    ['bell', 'Notificações', 'Ligue em Ajustes → Notificações e permita no celular.'],
+    ['lock', 'Bloquear com digital', 'Ajustes → Sua conta. Pede a digital ao abrir o app.']],
+  atualizar: [['', 'Sem internet'],
+    ['wifi', 'Funciona offline', 'O app abre e salva sem internet. Envia tudo quando voltar.'],
+    ['refresh', 'Sincronizar agora', 'Ajustes → Sua conta → Sincronizar agora.'],
+    ['', 'Instalar'],
+    ['laptop', 'No celular', 'Abra no Chrome e toque em ⋮ → Instalar app.'],
+    ['user', 'Entrar', 'Use a mesma conta Google no celular e no computador.'],
+    ['refresh', 'Atualizar', 'O app se atualiza sozinho. Se não mudar, feche e abra de novo.'],
+    ['', 'Problemas comuns'],
+    ['user', 'Pediu para entrar de novo', 'Entre com a mesma conta Google: os dados voltam.'],
+    ['users', 'Não aparece no outro aparelho', 'Confira se é a mesma conta e toque em Sincronizar agora.'],
+    ['bell', 'Avisos não chegam', 'Veja se as notificações estão ligadas no app e no celular.'],
+    ['save', 'Cópia de tudo', 'Ajustes → Sua conta → Baixar cópia.']],
+};
 function manualCartoes(g, termo) {
-  const tm = semAcento((termo || '').trim()).toLowerCase(), marca = tm.length >= 3 ? termo : '', out = []; let n = 0;
-  const cartao = (txt) => { const m = txt.match(/^\*\*([^*]{1,60}?):?\*\*:?\s*(.*)$/s), tit = m && m[2] ? m[1].replace(/:$/, '') : '', corpo = m && m[2] ? m[2] : txt;
-    out.push(`<div class="mg-p mg-d" style="--i:${Math.min(n++, 12)};--c:${g.cor}"><div class="mg-n"><i>${ic(manIcone(tit + ' ' + corpo, g.ic))}</i></div><div class="mg-tx">${tit ? `<b class="mg-dt">${mdManual(tit, marca).replace(/^<p>|<\/p>$/g, '')}</b>` : ''}${mdManual(corpo, marca)}</div></div>`); };
-  detalhesGuia(g.k).forEach(([ti, tx], k, ds) => {
-    if (ds.length > 1 || semAcento(ti) !== semAcento(g.t)) out.push(`<h3 class="mg-sec" style="--c:${g.cor}">${esc(ti)}</h3>`);
-    tx.split(/\n{2,}/).forEach(bl => { const b = bl.trim(); if (!b) return;
-      if (/^\*\*[^*]+\*\*$/.test(b)) return out.push(`<h4 class="mg-sec2">${esc(b.replace(/\*\*/g, '').replace(/:$/, ''))}</h4>`);
-      if (b.startsWith('|')) return out.push(`<div class="mg-p mg-d mg-tab" style="--c:${g.cor}"><div class="mg-tx">${mdManual(b, marca)}</div></div>`);
-      const ls = b.split('\n'); if (ls.every(l => /^(- |\d+\. )/.test(l))) return ls.forEach(l => cartao(l.replace(/^(- |\d+\. )/, '')));
-      cartao(ls.join(' ')); }); });
-  return out.join('');
+  const tm = semAcento((termo || '').trim()).toLowerCase(), marca = tm.length >= 3 ? termo : '', hl = t => { let h = esc(t); if (marca) h = h.replace(new RegExp('(' + marca.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); return h; };
+  return (MAN_CURTO[g.k] || []).map(([i, t, x], n) => !i ? `<h3 class="mg-sec" style="--c:${g.cor}">${esc(t)}</h3>` : `<div class="mg-p mg-d" style="--i:${Math.min(n, 12)};--c:${g.cor}"><div class="mg-n"><i>${ic(i)}</i></div><div class="mg-tx"><b class="mg-dt">${hl(t)}</b><p>${hl(x)}</p></div></div>`).join('');
 }
 const detalhesGuia = k => MANUAL.filter(([t]) => (MAN_GUIA[t] || 'comecar') === k);
 function telaManual() {
@@ -5808,7 +5924,7 @@ function telaManual() {
     <div class="mg-passos">${g.p.map(([i, txt, il], n) => `<div class="mg-p" style="--i:${n};--c:${g.cor}"><div class="mg-n"><i>${ic(i)}</i><em>${n + 1}</em></div><div class="mg-tx"><p>${txt}</p>${il || ''}</div></div>`).join('')}
     ${manualCartoes(g, E.buscaManual)}</div>
     ${(() => { const k = GUIAS.indexOf(g), prox = GUIAS[k + 1]; return prox ? `<button class="mg-prox" data-a="manGuia" data-v="${prox.k}"><small>Próximo</small><b>${esc(prox.t)}</b>${ic('chev')}</button>` : ''; })()}`; }
-  const ws = faqPalavras(t), lista = GUIAS.filter(g => { if (t.length < 2) return true; const tx = semAcento(g.t + ' ' + g.r + ' ' + g.p.map(x => x[1]).join(' ') + ' ' + detalhesGuia(g.k).map(x => x[0] + ' ' + x[1]).join(' ')).toLowerCase(); return tx.includes(t) || (ws.length && ws.every(w => tx.includes(w))); });
+  const ws = faqPalavras(t), lista = GUIAS.filter(g => { if (t.length < 2) return true; const tx = semAcento(g.t + ' ' + g.r + ' ' + g.p.map(x => x[1]).join(' ') + ' ' + (MAN_CURTO[g.k] || []).map(x => x[1] + ' ' + (x[2] || '')).join(' ')).toLowerCase(); return tx.includes(t) || (ws.length && ws.every(w => tx.includes(w))); });
   return `${cab('', 'Manual')}
   <label class="lg-busca">${ic('search')}<input id="manualBusca" type="search" placeholder="Pergunte ou procure (ex.: como divido uma conta?)" value="${esc(E.buscaManual || '')}" autocomplete="off"></label>
   ${secDuvidas(E.buscaManual)}
