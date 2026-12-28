@@ -1,0 +1,17 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["meu-dia-a-dia-app/*.js", "testes/*.js", "!meu-dia-a-dia-app/*.min.js"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "correctness": { "noUndeclaredVariables": "error", "noUnusedVariables": "warn", "noUnreachable": "error", "noInvalidUseBeforeDeclaration": "error", "noSelfAssign": "error" },
+      "suspicious": { "noDuplicateObjectKeys": "error", "noRedeclare": "error", "noDuplicateCase": "error", "noSelfCompare": "error", "noDuplicateParameters": "error" }
+    }
+  },
+  "overrides": [
+    { "includes": ["testes/*.js"], "linter": { "rules": { "correctness": { "noUndeclaredVariables": "off" } } } }
+  ]
+}

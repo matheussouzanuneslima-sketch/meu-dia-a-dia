@@ -1,0 +1,26 @@
+# Roda as checagens a cada envio para o GitHub (e em pedidos de mudança).
+name: Testes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Biome (erros de código)
+        run: npx --yes @biomejs/biome@2.6.12 lint --max-diagnostics=60
+      - name: Instalar o navegador dos testes
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Testes do app
+        run: ./testes/rodar.sh

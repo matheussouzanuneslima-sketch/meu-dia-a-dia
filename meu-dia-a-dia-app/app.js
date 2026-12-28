@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '418', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '419', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16481,17 +16481,25 @@ function ntExportarMd(n) { n = n || E.nota; if (!n) return toast('Abra uma pági
   ntBaixar((tituloNota(n).replace(/[\\/:*?"<>|]+/g, '').trim() || 'pagina') + '.md', md, 'text/markdown;charset=utf-8'); toast('Markdown baixado ✓'); }
 
 /* ----- Versões leves (no aparelho): até 8 por página, guardadas ao abrir e a cada 10 min de edição ----- */
-const NT_VER = 'mdd_ntver', NT_VER_MAX = 8, NT_VER_TOTAL = 1500000;
-const ntVerLer = () => { try { return ls.get(NT_VER) || {}; } catch (e) { return {}; } };
+/* Versões das páginas: ficam no IndexedDB do aparelho (fora do limite de ~5 MB do localStorage). As antigas do localStorage vêm junto uma vez. */
+const NT_VER = 'mdd_ntver', NT_VER_MAX = 12, NT_VER_TOTAL = 4000000;
+let ntVerMem = null, ntVerPronto = null, ntVerT = 0;
+const ntVerLer = () => { if (!ntVerMem) { ntVerMem = ls.get(NT_VER) || {}; ntVerCarregar(); } return ntVerMem; };
+function ntVerCarregar() { return ntVerPronto || (ntVerPronto = FotoLocal.ler('ntver').then(d => {
+  const base = d && typeof d === 'object' ? d : {}, velho = ls.get(NT_VER) || {}, mem = ntVerMem || {};
+  new Set([...Object.keys(velho), ...Object.keys(mem)]).forEach(id => { const l = [...(mem[id] || []), ...(base[id] || []), ...(velho[id] || [])], vistos = new Set();
+    base[id] = l.filter(v => v && !vistos.has(v.em + v.h.length) && vistos.add(v.em + v.h.length)).sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, NT_VER_MAX); });
+  ntVerMem = base; if (Object.keys(velho).length) return FotoLocal.gravar('ntver', base).then(() => { try { localStorage.removeItem(NT_VER); } catch (e) {} }); }).catch(() => {})); }
+const ntVerSalvar = () => { clearTimeout(ntVerT); ntVerT = setTimeout(() => FotoLocal.gravar('ntver', ntVerMem || {}), 800); };
 function ntVerGuardar(n, motivo) {
   if (!n || !n.ID || (!n.Html && !n.Texto && !n.Titulo)) return; const tudo = ntVerLer(), l = tudo[n.ID] = tudo[n.ID] || [], h = n.Html || textoParaHtml(n.Texto || '');
   if (l[0] && l[0].h === h && l[0].t === (n.Titulo || '')) return; l.unshift({ em: agoraIso(), t: n.Titulo || '', h, m: motivo || '' }); l.splice(NT_VER_MAX);
   const tamV = v => JSON.stringify(v).length + 1; let tam = JSON.stringify(tudo).length; const todas = Object.entries(tudo).flatMap(([id, vs]) => vs.map(v => [id, v])).sort((a, b) => String(a[1].em).localeCompare(String(b[1].em)));
   while (tam > NT_VER_TOTAL && todas.length) { const [id, v] = todas.shift(); if (id === n.ID && tudo[id].length <= 1) continue; tudo[id] = tudo[id].filter(x => x !== v); tam -= tamV(v); if (!tudo[id].length) { delete tudo[id]; tam -= id.length + 6; } }
-  try { ls.set(NT_VER, tudo); } catch (e) {} E.ntVerEm = Date.now();
+  ntVerSalvar(); E.ntVerEm = Date.now();
 }
-function ntVersoes() {
-  const n = E.nota; if (!n) return toast('Abra uma página para ver as versões.', true); const l = ntVerLer()[n.ID] || [];
+async function ntVersoes() {
+  const n = E.nota; if (!n) return toast('Abra uma página para ver as versões.', true); ntVerLer(); await ntVerCarregar(); if (E.nota !== n) return; const l = ntVerLer()[n.ID] || [];
   ntCamada(`<b class="nt-cm-t">${ic('ntHist')} Versões desta página</b><p class="nota">Guardadas neste aparelho ao abrir a página e a cada 10 minutos de edição.</p>
     ${l.length ? l.map((v, i) => `<button class="nt-ver" data-ntver="${i}"><b>${esc(fmtCurto(String(v.em).slice(0, 10)))} · ${esc(String(v.em).slice(11, 16))}</b><small>${esc((v.t || 'Sem título') + ' · ' + htmlParaTexto(v.h).replace(/\s+/g, ' ').slice(0, 90))}</small></button>`).join('') : '<p class="nota">Nenhuma versão guardada ainda.</p>'}`, el => el.addEventListener('click', e => {
     const b = e.target.closest('[data-ntver]'); if (!b) return; const v = l[+b.dataset.ntver]; if (!v || !confirm('Voltar a página para esta versão? A versão atual fica guardada no histórico.')) return;
