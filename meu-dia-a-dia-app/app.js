@@ -591,12 +591,13 @@ const PonteFB = {
   mem: {}, onde: {},
   uid() { const u = FB && FB.usuario(); if (!u) throw Object.assign(new Error('Entre com a sua conta Google.'), { codigo: 'login' }); return u.uid; },
   chave: tab => CHAVE_FB[tab] || 'ID',
-  docDe(tab, o) { const c = ANUAIS_FB[tab]; return c ? tab + '_' + (String(o[c] || '').slice(0, 4) || 'sem') : tab; },
+  docDe(tab, o) { if (tab === 'Notas') return ntDocFb(o, (this.onde.Notas || {})[String(o.ID)]); const c = ANUAIS_FB[tab]; return c ? tab + '_' + (String(o[c] || '').slice(0, 4) || 'sem') : tab; },
   gravarTab(tab, lista, apagar = []) {
     const uid = this.uid(), k = this.chave(tab), porDoc = {}, poe = (d, id, v) => { (porDoc[d] = porDoc[d] || {})[id] = v; };
     const m = this.mem[tab] = this.mem[tab] || {}, w = this.onde[tab] = this.onde[tab] || {};
     lista.forEach(o0 => {
       const o = Object.assign({}, o0), id = String(o[k]), d = this.docDe(tab, o), img = IMAGENS_FB[tab];
+      if (tab === 'Notas' && ntTam(o) > NT_DOC_MAX) toast('Esta página passou de 1 MB e pode não salvar na nuvem. Tire imagens coladas no texto ou divida em subpáginas.', true);
       if (img && /^data:/.test(o[img] || '')) { FB.gravarImagem(uid, tab + '_' + id, o[img]).catch(erroFb); o[img] = '@img'; }
       else if (img && m[id] && m[id][img] === '@img' && !o[img]) FB.gravarImagem(uid, tab + '_' + id, null).catch(erroFb);
       if (w[id] && w[id] !== d) poe(w[id], id, null); // mudou de ano: sai do documento antigo
@@ -610,14 +611,33 @@ const PonteFB = {
     });
     Object.entries(porDoc).forEach(([d, mud]) => FB.gravar(uid, d, mud).catch(erroFb)); // não espera o servidor: offline também funciona
   },
+  /** Leva as notas para o documento certo (o antigo "Notas" tinha todas juntas e limite de 1 MB).
+   *  Primeiro grava no lugar novo; só depois de confirmado tira do antigo: nunca fica sem cópia. */
+  async migrarNotas() {
+    if (this.migrando) return 0; const uid = this.uid(), m = this.mem.Notas || {}, w = this.onde.Notas || (this.onde.Notas = {});
+    const mover = Object.keys(m).filter(id => m[id] && w[id] !== this.docDe('Notas', m[id])).slice(0, 400); if (!mover.length) return 0;
+    this.migrando = true; const novo = {}, sai = {}, destino = {};
+    mover.forEach(id => { const d = destino[id] = this.docDe('Notas', m[id]); (novo[d] = novo[d] || {})[id] = m[id]; if (w[id]) (sai[w[id]] = sai[w[id]] || {})[id] = null; });
+    try { await Promise.all(Object.entries(novo).map(([d, mud]) => FB.gravar(uid, d, mud)));
+      const ainda = {}; Object.entries(sai).forEach(([d, mud]) => Object.keys(mud).forEach(id => { if (w[id] === d) (ainda[d] = ainda[d] || {})[id] = null; w[id] = destino[id]; }));
+      await Promise.all(Object.entries(ainda).map(([d, mud]) => FB.gravar(uid, d, mud))); ls.set('mdd_nt_mig', { em: agoraIso(), n: mover.length }); return mover.length; }
+    finally { this.migrando = false; }
+  },
   async getDados() {
-    const uid = this.uid(), { docs, imagens } = await FB.lerTudo(uid), tab = {};
+    const uid = this.uid(), { docs, imagens } = await FB.lerTudo(uid), tab = {}, vistos = {}, limpar = {};
     this.mem = {}; this.onde = {};
     Object.entries(docs).forEach(([docId, data]) => {
       const nome = docId.split('_')[0], img = IMAGENS_FB[nome];
       const m = this.mem[nome] = this.mem[nome] || {}, w = this.onde[nome] = this.onde[nome] || {};
-      Object.entries(data.r || {}).forEach(([id, o]) => { m[id] = o; w[id] = docId; (tab[nome] = tab[nome] || []).push(img && o[img] === '@img' ? Object.assign({}, o, { [img]: imagens[nome + '_' + id] || '' }) : o); });
+      Object.entries(data.r || {}).forEach(([id, o]) => {
+        if (!o) return; const lista = tab[nome] = tab[nome] || [], pos = (vistos[nome] = vistos[nome] || {});
+        if (w[id] && w[id] !== docId) { // o mesmo registro em dois documentos (uma mudança de lugar que não terminou): fica o mais novo e limpa o outro
+          const velho = String((m[id] || {}).Atualizado || '') > String(o.Atualizado || ''), sobra = velho ? docId : w[id]; (limpar[sobra] = limpar[sobra] || {})[id] = null; if (velho) return; }
+        m[id] = o; w[id] = docId; const v = img && o[img] === '@img' ? Object.assign({}, o, { [img]: imagens[nome + '_' + id] || '' }) : o;
+        if (pos[id] != null) lista[pos[id]] = v; else { pos[id] = lista.length; lista.push(v); } });
     });
+    Object.entries(limpar).forEach(([d, mud]) => FB.gravar(uid, d, mud).catch(() => {}));
+    clearTimeout(this.tMig); this.tMig = setTimeout(() => this.migrarNotas().catch(() => {}), 5000); // notas do documento antigo vão aos poucos para os novos
     const vazio = !Object.keys(docs).length;
     if (!(tab.Codigos || []).length) { // conta nova: códigos de presença padrão
       tab.Codigos = CODIGOS_PADRAO.map(([codigo, descricao, categoria, comExtra, fundo, texto], i) => ({ codigo, descricao, categoria, comExtra, fundo, texto, ordem: i + 1, cor: '' }));
@@ -4199,9 +4219,10 @@ document.addEventListener('scroll', e => { const kb = e.target; if (!kb.classLis
   document.addEventListener('touchmove', e => { if (D && D.on) e.preventDefault(); }, { passive: false });
   document.addEventListener('pointerup', () => fim(true)); document.addEventListener('pointercancel', () => { if (D && D.on) return; fim(false); });
 })();
-function telaNotas() {
+function telaNotas() { const corpo = telaNotasCorpo(); return ntDesk() ? `<div class="nt-desk ${ntLadoAberto() ? 'lado' : ''}"><aside class="nt-side" id="ntSide" aria-label="Páginas">${ntLado()}</aside><section class="nt-area">${corpo}</section></div>` : corpo; }
+function telaNotasCorpo() {
   const ps = pastasNotas(), ns = T('Notas'), cont = p => ns.filter(n => n.Pasta === p).length;
-  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
+  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `${ntDesk() && !ntLadoAberto() ? `<button class="ibtn" data-a="ntLado" aria-label="Mostrar a barra lateral" title="Barra lateral (${ntK()}+\\)">${ic('ntLado')}</button>` : ''}<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural'], ['quadro', 'Quadro']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
   ${E.nVista === 'quadro' && !E.qNota ? quadroTarefas() : (E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas recentes</b></div>
@@ -6415,7 +6436,7 @@ const ACOES = {
   trCarga: ({ v }) => { E.trCarga = v; render(); },
   notaVista: ({ v }) => { E.nVista = v; render(); }, kbAvanca: ({ id }) => { const t = T('Tarefas').find(x => x.ID === id); if (!t) return; const i = KB_COLS.indexOf(kbCol(t)); kbMover(id, i < 2 ? KB_COLS[i + 1] : KB_COLS[0]); },
  kbIrCol: ({ v }) => { E.kbCol = +v; kbMostraCol(+v); }, kbFiltro: ({ v }) => { E.kbProj = v; render(); }, kbNova: ({ v }) => abrirKb(null, v), kbEditar: ({ id }) => abrirKb(id),
-  pgAbre: ({ id }) => { E.nAb = E.nAb || {}; E.nAb[id] = !E.nAb[id]; const r = $('ntRes'); if (r && E.tela === 'notas') r.innerHTML = paginasNotas(); else render(); },
+  pgAbre: ({ id }) => { E.nAb = E.nAb || {}; E.nAb[id] = !E.nAb[id]; const r = $('ntRes'), sd = $('ntSide'); if (E.tela === 'notas' && (r || sd)) { if (r && (E.nVista || 'pag') === 'pag' && !E.qNota) r.innerHTML = paginasNotas(); if (sd) { sd.innerHTML = ntLado(); ntDock(); } } else render(); },
   pgSub: ({ id }) => { if (E.nota) gravarNota(true); E.notaPai = id; E.nAb = Object.assign(E.nAb || {}, { [id]: 1 }); E.nota = null; abrirNota(null); },
   notaFav: () => { E.nota.Fav = E.nota.Fav ? '' : 'sim'; gravarNota(true); desenharNota(); },
   notaMais: () => notaMaisOpcoes(),
@@ -9806,21 +9827,27 @@ function linhaPagina(n, nivel) {
   return `<div class="pg2" style="--n:${nivel}"><button class="pg2-ar ${fs.length ? '' : 'vz'}" data-a="pgAbre" data-id="${esc(n.ID)}" aria-label="Abrir">${fs.length ? (ab ? '▾' : '▸') : '•'}</button><span class="pg2-e">${iconeNota(n)}</span>
     <span class="pg2-t" data-a="verNota" data-id="${esc(n.ID)}">${esc(tituloNota(n))}${n.Comp ? `<i class="nc-ic">${ic('users')}</i>` : ''}${n.Fav ? ' <em>★</em>' : ''}</span><button class="pg2-mais" data-a="pgSub" data-id="${esc(n.ID)}" aria-label="Nova página dentro">${ic('plus')}</button></div>${ab ? fs.map(f => linhaPagina(f, nivel + 1)).join('') : ''}`;
 }
-function paginasNotas() {
+/** Árvore de pastas e páginas (Pai/Pasta/Ref), usada na aba e na barra lateral do computador. */
+function arvoreNotas() {
   const ns = T('Notas'), ids = new Set(ns.map(n => n.ID)), raiz = ns.filter(n => !n.Pai || !ids.has(n.Pai));
   const ord = (a, b) => (b.Fixa ? 1 : 0) - (a.Fixa ? 1 : 0) || String(b.Atualizado || '').localeCompare(String(a.Atualizado || ''));
-  const recentes = ns.slice().sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))).slice(0, 4), favs = ns.filter(n => n.Fav);
   const pasta = (nome, cor, lista, chave) => { const ab = (E.nAb || {})[chave];
     return `<div class="pg2 pasta" style="--n:0"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(chave)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${cor}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(chave)}">${esc(nome)} <small>${lista.length}</small></span></div>${ab ? lista.sort(ord).map(n => linhaPagina(n, 1)).join('') : ''}`; };
   const pastaRec = (p, nv) => { const ch = 'pasta:' + p.n, ab = (E.nAb || {})[ch], subs = ps.filter(x => x.p === p.n && x.n !== p.n), lista = raiz.filter(n => n.Pasta === p.n);
     return `<div class="pg2 pasta" style="--n:${nv}"><button class="pg2-ar" data-a="pgAbre" data-id="${esc(ch)}">${ab ? '▾' : '▸'}</button><span class="pg2-e">${ab ? '📂' : '📁'}</span><span class="pg2-t" data-a="pgAbre" data-id="${esc(ch)}">${esc(p.n)} <small>${subs.length + lista.length}</small></span><button class="pg2-mais" data-a="pastaMais" data-v="${esc(p.n)}" aria-label="Opções da pasta">${ic('dots')}</button></div>${ab ? subs.map(x => pastaRec(x, nv + 1)).join('') + lista.sort(ord).map(n => linhaPagina(n, nv + 1)).join('') + (subs.length + lista.length ? '' : `<div class="pg2 vz" style="--n:${nv + 1}"><small>Pasta vazia</small></div>`) : ''}`; };
   const ps = pastasNotas(), soltas = raiz.filter(n => !n.Ref && (!n.Pasta || !ps.some(p => p.n === n.Pasta))).sort(ord), lig = raiz.filter(n => n.Ref && !n.Pasta);
+  if (!ps.length && !soltas.length && !lig.length) return '';
+  return ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('') + soltas.map(n => linhaPagina(n, 0)).join('') + (lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : '');
+}
+function paginasNotas() {
+  const ns = T('Notas'), arv = arvoreNotas();
+  const recentes = ns.slice().sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))).slice(0, 4), favs = ns.filter(n => n.Fav);
   const rapido = `<div class="sh2"><b>Começar rápido</b></div><div class="mod-r"><button data-a="novaNota"><span>📄</span>Em branco</button>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaNovaModelo" data-v="${esc(k)}"><span>${e}</span>${esc(k)}</button>`).join('')}</div>`;
   return `${rapido}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc3">${recentes.map(cartaoNotaCor).join('')}</div>` : ''}
-    ${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
+    <div class="pg2-sec">${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
-    ${ps.length || soltas.length || lig.length ? '' : '<p class="nota pg2-vz">Nenhuma página ainda. Comece por um modelo acima ou toque em + Adicionar.</p>'}<div class="card pg2-l" ${ps.length || soltas.length || lig.length ? '' : 'hidden'}>${ps.filter(p => !p.p || !ps.some(x => x.n === p.p)).map(p => pastaRec(p, 0)).join('')}${soltas.map(n => linhaPagina(n, 0)).join('')}${lig.length ? pasta('Ligadas a coisas do app', '🔗', lig, 'lig') : ''}
-      </div>`;
+    ${arv ? '' : '<p class="nota pg2-vz">Nenhuma página ainda. Comece por um modelo acima ou toque em + Adicionar.</p>'}<div class="card pg2-l" ${arv ? '' : 'hidden'}>${arv}
+      </div></div>`;
 }
 // ---------- Editor ----------
 function docNota(n) {
@@ -16089,3 +16116,154 @@ function rmFim(R) { let ven = 0; R.js.forEach((j, k) => { if (j.monte.length > R
   bcRec('roubamonte', ven === 0); if (ven === 0) { jgVitoria(); jgGanha(8 + 2 * R.js.length); bcCarimbo('Venceu!', 'ok', `${R.js[0].monte.length} cartas`); } else { jgDerrota(); bcCarimbo(`${R.js[ven].n} venceu`, '', `${R.js[ven].monte.length} a ${R.js[0].monte.length}`); } }
 Object.assign(ACOES, { jogoRouba: () => jogoRouba(), rmN: ({ v }) => { E.rmEsc.n = +v; vibrar(6); jogoRouba(); }, rmComecar: () => rmComecar(), rmDeNovo: () => rmComecar(E.rm ? E.rm.js.length : 2),
   rmJoga: ({ i }) => { const R = E.rm; if (!R || R.vez !== 0 || R.fim || E.rmOcup) return; rmJogar(0, +i); } });
+
+/* =====================================================================
+   Anotações · Fase 1
+   - Firestore: cada nota vai para um de 16 documentos (Notas_s0…Notas_sf); notas grandes ganham documento próprio
+     (Notas_p<ID>). O documento antigo "Notas" continua sendo lido e se esvazia aos poucos (PonteFB.migrarNotas).
+   - Computador (>= 700px): barra lateral com a árvore, editor encaixado ao lado (split-view) ou em foco total,
+     barra flutuante de formatação, alça de bloco (⋮⋮) para mover/converter, paleta de busca e atalhos.
+   O editor (desenharNota) não muda por dentro: as camadas novas ficam por fora e chamam as mesmas funções (nbF).
+   ===================================================================== */
+IC.ntLado = '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>'; IC.ntExp = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; IC.ntRed = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+const NT_DOC_GRANDE = 60000, NT_DOC_VOLTA = 40000, NT_DOC_MAX = 950000;
+const ntTam = o => { try { return JSON.stringify(o).length; } catch (e) { return 0; } };
+/** Documento do Firestore de uma nota: pequeno → um de 16 grupos pelo ID; grande → documento só dela (com folga para não ficar trocando). */
+function ntDocFb(o, atual) {
+  const id = String((o && o.ID) || '').replace(/[^\w-]/g, '') || 'x', t = ntTam(o), proprio = 'Notas_p' + id;
+  if (t > NT_DOC_GRANDE || (atual === proprio && t > NT_DOC_VOLTA)) return proprio;
+  let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 'Notas_s' + (h % 16).toString(16);
+}
+const NT_MQ = matchMedia('(min-width: 700px)');
+const ntDesk = () => NT_MQ.matches;
+const ntFino = () => matchMedia('(pointer: fine)').matches;
+const ntK = () => (/Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl');
+const ntLadoAberto = () => { const v = ls.get('mdd_nt_lado'); return v == null ? innerWidth >= 1100 : !!v; };
+function ntLado() {
+  const favs = T('Notas').filter(n => n.Fav), arv = arvoreNotas(), K = ntK();
+  return `<div class="nts-top"><button class="nts-busca" data-a="ntPaleta" title="Procurar páginas (${K}+K)">${ic('search')}<span>Procurar</span><kbd>${K} K</kbd></button><button class="ibtn nts-fecha" data-a="ntLado" title="Esconder a barra (${K}+\\)" aria-label="Esconder a barra lateral">${ic('chevl')}</button></div>
+    <button class="nts-nova" data-a="novaNota" title="Nova página (${K}+Alt+N)">${ic('plus')}<span>Nova página</span></button>
+    ${favs.length ? `<div class="nts-sec"><small>Favoritos</small></div><div class="nts-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
+    <div class="nts-sec"><small>Páginas</small><button class="ibtn" data-a="novaPasta" title="Nova pasta" aria-label="Nova pasta">${ic('plus')}</button></div>
+    <div class="nts-l">${arv || '<p class="nota">Nenhuma página ainda.</p>'}</div>`;
+}
+/** Encaixa o editor ao lado da barra (só no computador, na aba Anotações) e marca a página aberta na árvore. */
+function ntDock() {
+  const v = $('veu'), pn = v && v.querySelector(':scope > .painel.nb-painel'), on = !!pn && ntDesk() && E.tela === 'notas';
+  document.body.classList.toggle('nt-dock', on); document.body.classList.toggle('nt-foco', on && !!E.ntFoco);
+  document.querySelectorAll('#ntSide .pg2.on').forEach(x => x.classList.remove('on'));
+  if (!on) return;
+  const sd = document.querySelector('#main .nt-desk.lado .nt-side'), ar = document.querySelector('#main .nt-area'), rs = sd && sd.getBoundingClientRect();
+  const esq = E.ntFoco ? 16 : rs && rs.width ? rs.right + 14 : ar ? ar.getBoundingClientRect().left : 16;
+  document.documentElement.style.setProperty('--nt-dock-l', Math.round(esq) + 'px');
+  const id = E.nota && E.nota.ID; if (id) document.querySelectorAll('#ntSide .pg2-t[data-id]').forEach(t => { if (t.dataset.id === id) t.closest('.pg2').classList.add('on'); });
+  const acs = pn.querySelector('.nb-acs'); if (acs && !acs.querySelector('[data-a="ntFoco"]')) acs.insertAdjacentHTML('afterbegin', `<button class="ibtn nt-foco-b" data-a="ntFoco" aria-label="Foco total" title="Foco total (${ntK()}+Shift+F)">${ic(E.ntFoco ? 'ntRed' : 'ntExp')}</button>`);
+}
+{ const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(ntDock); } catch (e) {} return x; }; }
+{ const d0 = desenharNota; desenharNota = function () { const x = d0.apply(this, arguments); try { ntDock(); ntAlcaLiga(); } catch (e) {} return x; }; }
+addEventListener('resize', () => { clearTimeout(ntDock.t); ntDock.t = setTimeout(ntDock, 60); });
+new MutationObserver(() => { if (!$('veu').classList.contains('aberto')) { document.body.classList.remove('nt-dock', 'nt-foco'); ntAlcaEsconde(); } }).observe($('veu'), { attributes: true, attributeFilter: ['class'] });
+
+/* ----- Barra flutuante de formatação (aparece ao selecionar texto no computador) ----- */
+const NT_FLUT = [['b', '<b>B</b>', 'Negrito (Ctrl+B)'], ['i', '<i>I</i>', 'Itálico (Ctrl+I)'], ['u', '<u>U</u>', 'Sublinhado (Ctrl+U)'], ['s', '<s>S</s>', 'Riscado'], ['code', '&lt;/&gt;', 'Código'], ['link', '🔗', 'Link (Ctrl+K)'], ['|'],
+  ['h1', 'H1', 'Título'], ['h2', 'H2', 'Subtítulo'], ['lista', '•', 'Lista'], ['check', '☑', 'Tarefa'], ['cit', '❝', 'Citação'], ['|'], ['c:#dc2626', '<i class="nb-fc" style="--c:#dc2626"></i>', 'Vermelho'], ['c:#2563eb', '<i class="nb-fc" style="--c:#2563eb"></i>', 'Azul'], ['m:#fde68a', '<i class="nb-fc m" style="--c:#fde68a"></i>', 'Marca-texto'], ['limpa', '⌫', 'Limpar estilo']];
+function ntFlutua() {
+  let f = $('nbFlut'); const s = getSelection(), d = $('ntDoc');
+  const ok = d && ntDesk() && ntFino() && s.rangeCount && !s.isCollapsed && d.contains(s.anchorNode) && d.contains(s.focusNode) && String(s).trim() && !(s.anchorNode.parentElement && s.anchorNode.parentElement.closest('td'));
+  if (!ok) { if (f) f.hidden = true; return; }
+  if (!f) { f = document.createElement('div'); f.id = 'nbFlut'; f.className = 'nb-flut'; f.setAttribute('role', 'toolbar'); f.setAttribute('aria-label', 'Formatar texto');
+    f.innerHTML = NT_FLUT.map(([k, h, t]) => k === '|' ? '<i class="nb-fs"></i>' : `<button data-a="nbF" data-v="${k}" title="${t}" aria-label="${t}">${h}</button>`).join('');
+    f.addEventListener('mousedown', e => e.preventDefault()); document.body.appendChild(f); }
+  f.hidden = false; const r = s.getRangeAt(0).getBoundingClientRect(), w = f.offsetWidth, h = f.offsetHeight;
+  f.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; f.style.top = (r.top - h - 10 < 8 ? r.bottom + 10 : r.top - h - 10) + 'px';
+}
+document.addEventListener('selectionchange', () => { cancelAnimationFrame(ntFlutua.r); ntFlutua.r = requestAnimationFrame(ntFlutua); });
+
+/* ----- Alça de bloco (⋮⋮): arrastar para reordenar; tocar abre mover, duplicar, apagar e transformar ----- */
+let ntArr = null;
+const ntBloco = (d, el) => { while (el && el.parentNode !== d) el = el.parentNode; return el && el.nodeType === 1 ? el : null; };
+function ntAlcaEsconde() { const a = $('nbAlca'); if (a) a.hidden = true; const m = $('nbAlcaMenu'); if (m) m.remove(); const l = $('nbDrop'); if (l) l.hidden = true; }
+function ntAlcaLiga() {
+  const d = $('ntDoc'), pn = d && d.closest('.painel'); if (!d || !pn || pn.dataset.alca) return; pn.dataset.alca = 1;
+  let a = $('nbAlca'); if (!a) { a = document.createElement('button'); a.id = 'nbAlca'; a.className = 'nb-alca'; a.hidden = true; a.setAttribute('aria-label', 'Mover ou transformar o bloco'); a.title = 'Arraste para mover · clique para opções'; a.textContent = '⋮⋮'; document.body.appendChild(a); ntAlcaEventos(a); }
+  d.addEventListener('mousemove', e => { if (ntArr || !ntDesk() || !ntFino()) return; const b = ntBloco(d, e.target); if (!b || b === a.bloco && !a.hidden) return; a.bloco = b; const rb = b.getBoundingClientRect(), rd = d.getBoundingClientRect();
+    a.hidden = false; a.style.left = Math.round(rd.left - 26) + 'px'; a.style.top = Math.round(rb.top + Math.min(rb.height, 28) / 2 - 12) + 'px'; });
+  pn.addEventListener('mouseleave', e => { if (!ntArr && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#nbAlca, #nbAlcaMenu'))) { const x = $('nbAlca'); if (x && !$('nbAlcaMenu')) x.hidden = true; } });
+  pn.addEventListener('scroll', () => { if (!ntArr) ntAlcaEsconde(); }, { passive: true });
+}
+function ntAlcaEventos(a) {
+  a.addEventListener('pointerdown', e => { const d = $('ntDoc'), b = a.bloco; if (!d || !b || !d.contains(b)) return; e.preventDefault(); a.setPointerCapture(e.pointerId); ntArr = { b, y0: e.clientY, move: false, alvo: null, antes: true }; });
+  a.addEventListener('pointermove', e => { if (!ntArr) return; const d = $('ntDoc'); if (!d) return; if (!ntArr.move && Math.abs(e.clientY - ntArr.y0) < 5) return;
+    if (!ntArr.move) { ntArr.move = true; ntArr.b.classList.add('nb-arrasta'); const fl = $('nbFlut'); if (fl) fl.hidden = true; }
+    let l = $('nbDrop'); if (!l) { l = document.createElement('div'); l.id = 'nbDrop'; l.className = 'nb-drop'; document.body.appendChild(l); }
+    const rd = d.getBoundingClientRect(), x = rd.left + 40, sob = document.elementsFromPoint(x, e.clientY).find(el => d.contains(el) && el !== d), alvo = (sob && ntBloco(d, sob)) || [...d.children].reduce((m, c) => { const rc = c.getBoundingClientRect(), dist = Math.abs(e.clientY - (rc.top + rc.height / 2)); return !m || dist < m[1] ? [c, dist] : m; }, null)?.[0];
+    if (!alvo) return; const r = alvo.getBoundingClientRect(), antes = e.clientY < r.top + r.height / 2; ntArr.alvo = alvo; ntArr.antes = antes;
+    l.hidden = false; l.style.left = rd.left + 'px'; l.style.width = rd.width + 'px'; l.style.top = Math.round(antes ? r.top - 2 : r.bottom) + 'px'; a.style.top = Math.round(e.clientY - 12) + 'px'; });
+  const fim = e => { if (!ntArr) return; const { b, move, alvo, antes } = ntArr; ntArr = null; b.classList.remove('nb-arrasta'); const l = $('nbDrop'); if (l) l.hidden = true;
+    if (move) { if (alvo && alvo !== b) { if (antes) alvo.before(b); else alvo.after(b); salvarDoc(); b.classList.add('nb-movido'); setTimeout(() => b.classList.remove('nb-movido'), 600); } a.hidden = true; return; }
+    ntAlcaMenu(b); };
+  a.addEventListener('pointerup', fim); a.addEventListener('pointercancel', () => { if (ntArr) { ntArr.b.classList.remove('nb-arrasta'); ntArr = null; } const l = $('nbDrop'); if (l) l.hidden = true; });
+}
+const NT_ALCA = [['Transformar em', [['p', 'Aa', 'Texto'], ['h1', 'H1', 'Título'], ['h2', 'H2', 'Subtítulo'], ['lista', '•', 'Lista'], ['num', '1.', 'Numerada'], ['check', '☑', 'Tarefa'], ['cit', '❝', 'Citação'], ['call', '💡', 'Destaque']]],
+  ['Bloco', [['up', '↑', 'Subir'], ['down', '↓', 'Descer'], ['dup', '⧉', 'Duplicar'], ['del', '✕', 'Apagar']]]];
+function ntAlcaMenu(b) {
+  const a = $('nbAlca'); let m = $('nbAlcaMenu'); if (m) { m.remove(); return; }
+  m = document.createElement('div'); m.id = 'nbAlcaMenu'; m.className = 'nb-alca-m'; m.setAttribute('role', 'menu');
+  m.innerHTML = NT_ALCA.map(([t, its]) => `<small>${t}</small>${its.map(([k, g, n]) => `<button role="menuitem" data-ntalca="${k}"><span>${g}</span>${n}</button>`).join('')}`).join('');
+  m.addEventListener('mousedown', e => e.preventDefault());
+  m.addEventListener('click', e => { const bt = e.target.closest('[data-ntalca]'); if (!bt) return; const k = bt.dataset.ntalca; m.remove(); if (a) a.hidden = true; const d = $('ntDoc'); if (!d || !d.contains(b)) return;
+    if (['p', 'h1', 'h2', 'lista', 'num', 'cit'].includes(k) && b.tagName === 'DIV' && b.className) { const q = b.querySelector('.nb-ct, .nb-cc, .nb-tgt'), np = document.createElement('p'); np.innerHTML = (q ? q.innerHTML : b.textContent) || '<br>'; b.replaceWith(np); b = np; }
+    d.focus(); const alvo = b.querySelector('.nb-ct, .nb-cc, .nb-tgt, li') || b; caretEm(alvo, true); E.nbUlt = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : E.nbUlt; nbF(k); });
+  document.body.appendChild(m); const r = a.getBoundingClientRect(); m.style.left = Math.round(r.left) + 'px'; m.style.top = Math.round(Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8)) + 'px';
+  setTimeout(() => document.addEventListener('mousedown', function fora(e) { if (!e.target.closest('#nbAlcaMenu, #nbAlca')) { const x = $('nbAlcaMenu'); if (x) x.remove(); } document.removeEventListener('mousedown', fora); }), 0);
+}
+
+/* ----- Paleta de busca rápida (Ctrl/⌘+K): procura no título e no texto e mostra o trecho encontrado ----- */
+function ntTrecho(n, q) {
+  const t = String(n.Texto || '').replace(/\s+/g, ' ').trim(); if (!t) return ''; if (!q) return esc(t.slice(0, 80));
+  const i = semAcento(t).indexOf(q); if (i < 0) return esc(t.slice(0, 80)); const ini = Math.max(0, i - 30), fim = Math.min(t.length, i + q.length + 50);
+  return (ini ? '…' : '') + esc(t.slice(ini, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, fim)) + (fim < t.length ? '…' : '');
+}
+function ntPaletaRes() {
+  const el = $('ntPalR'), q = semAcento(($('ntPalQ') || {}).value || '').trim(); if (!el) return;
+  const ns = T('Notas'), por = n => String(n.Atualizado || n.Data || '');
+  const lista = q ? ns.map(n => { const ti = semAcento(tituloNota(n)), tx = semAcento([n.Texto, n.Pasta].concat(itensNota(n).map(x => x.t)).join(' ')); const p = ti.startsWith(q) ? 3 : ti.includes(q) ? 2 : tx.includes(q) ? 1 : 0; return [n, p]; })
+      .filter(x => x[1]).sort((a, b) => b[1] - a[1] || por(b[0]).localeCompare(por(a[0]))).slice(0, 12).map(x => x[0]) : ns.slice().sort((a, b) => por(b).localeCompare(por(a))).slice(0, 8);
+  E.ntPalSel = Math.min(E.ntPalSel || 0, Math.max(0, lista.length - (q ? 0 : 1)));
+  const cam = n => { const c = caminhoNota(n).map(tituloNota); if (n.Pasta) c.unshift(n.Pasta); return c.join(' › '); };
+  el.innerHTML = (q ? '' : '<small class="nt-pal-t">Recentes</small>') + lista.map((n, i) => `<button class="nt-pal-i ${i === E.ntPalSel ? 'on' : ''}" data-ntpal="${esc(n.ID)}"><span class="nt-pal-e">${iconeNota(n)}</span><span class="nt-pal-x"><b>${esc(tituloNota(n))}</b>${cam(n) ? `<em>${esc(cam(n))}</em>` : ''}${q ? `<small>${ntTrecho(n, q)}</small>` : ''}</span></button>`).join('')
+    + (q ? `<button class="nt-pal-i nova ${E.ntPalSel === lista.length ? 'on' : ''}" data-ntpal="__nova"><span class="nt-pal-e">＋</span><span class="nt-pal-x"><b>Criar a página “${esc(($('ntPalQ') || {}).value.trim())}”</b></span></button>` : '')
+    + (!lista.length && !q ? '<p class="nota">Nenhuma página ainda.</p>' : '');
+}
+function ntPaletaFecha() { const p = $('ntPal'); if (p) p.remove(); }
+function ntPaletaAbre(id) {
+  ntPaletaFecha(); if (id === '__nova') { const t = (($('ntPalQ') || {}).value || '').trim(); E.notaPai = ''; abrirNota(null); if (E.nota && t) { E.nota.Titulo = t; const i = $('ntTit'); if (i) i.value = t; gravarNota(true); } return; }
+  if (ntDesk() && E.tela !== 'notas') { irPara('notas'); render(); } abrirNota(id);
+}
+function ntPaleta() {
+  if ($('ntPal')) return ntPaletaFecha(); E.ntPalSel = 0;
+  const p = document.createElement('div'); p.id = 'ntPal'; p.className = 'nt-pal';
+  p.innerHTML = `<div class="nt-pal-c" role="dialog" aria-label="Procurar páginas"><label class="nt-pal-q">${ic('search')}<input id="ntPalQ" type="search" placeholder="Procurar páginas e textos…" autocomplete="off"></label><div id="ntPalR" class="nt-pal-r"></div><small class="nt-pal-d">↑ ↓ escolher · Enter abrir · Esc fechar</small></div>`;
+  document.body.appendChild(p); ntPaletaRes(); const i = $('ntPalQ'); i.focus();
+  i.addEventListener('input', () => { E.ntPalSel = 0; ntPaletaRes(); });
+  i.addEventListener('keydown', e => { const its = [...p.querySelectorAll('[data-ntpal]')]; if (e.key === 'Escape') { e.preventDefault(); return ntPaletaFecha(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!its.length) return; E.ntPalSel = (E.ntPalSel + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length; its.forEach((x, k) => x.classList.toggle('on', k === E.ntPalSel)); its[E.ntPalSel].scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter') { e.preventDefault(); const x = its[E.ntPalSel]; if (x) ntPaletaAbre(x.dataset.ntpal); } });
+  p.addEventListener('click', e => { const x = e.target.closest('[data-ntpal]'); if (x) return ntPaletaAbre(x.dataset.ntpal); if (!e.target.closest('.nt-pal-c')) ntPaletaFecha(); });
+}
+
+/* ----- Atalhos de teclado das Anotações ----- */
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey; if (!mod) return; const k = e.key.toLowerCase(), noDoc = e.target && e.target.closest && e.target.closest('#ntDoc');
+  if (k === 'k' && !e.shiftKey && !e.altKey) { if (noDoc && !getSelection().isCollapsed) { e.preventDefault(); return nbF('link'); } e.preventDefault(); return ntPaleta(); }
+  if (e.altKey && e.code === 'KeyN') { e.preventDefault(); ntPaletaFecha(); if (ntDesk() && E.tela !== 'notas') { irPara('notas'); render(); } return abrirNota(null); }
+  if (k === '\\' && E.tela === 'notas' && ntDesk()) { e.preventDefault(); return ACOES.ntLado(); }
+  if (e.shiftKey && e.code === 'KeyF' && document.body.classList.contains('nt-dock')) { e.preventDefault(); return ACOES.ntFoco(); }
+  if (k === 's' && !e.shiftKey && E.nota && $('ntDoc')) { e.preventDefault(); salvarDoc(); gravarNota(true); toast('Salvo ✓'); }
+}, true);
+
+Object.assign(ACOES, {
+  ntLado: () => { ls.set('mdd_nt_lado', !ntLadoAberto()); E.ntFoco = false; render(); },
+  ntFoco: () => { E.ntFoco = !E.ntFoco; const b = document.querySelector('.nt-foco-b'); if (b) b.remove(); ntDock(); },
+  ntPaleta: () => ntPaleta(),
+});
