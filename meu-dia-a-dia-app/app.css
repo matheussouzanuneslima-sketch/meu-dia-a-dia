@@ -7003,3 +7003,16 @@
   .nt-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
   .nt-mods button { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border: 1px solid var(--line); background: var(--card); color: var(--tx); border-radius: 16px; padding: 14px; font: inherit; text-align: left; }
   .nt-mods button span { font-size: 24px; } .nt-mods button b { font-size: 14px; white-space: nowrap; }
+  /* Modelos: prévia em miniatura da página */
+  .nt-mods { grid-template-columns: 1fr 1fr !important; }
+  .nt-mods button { padding: 8px !important; gap: 0 !important; overflow: hidden; }
+  .nt-mpv { position: relative; width: 100%; height: 112px; border-radius: 11px; overflow: hidden; background: color-mix(in srgb, var(--tx) 5%, var(--card)); border: 1px solid var(--line); pointer-events: none; }
+  .nt-mpv > i { position: absolute; inset: 0 0 auto; height: 16px; }
+  .nt-mpv-d { position: absolute; top: 22px; left: 10px; width: 280%; transform: scale(.36); transform-origin: top left; color: var(--tx); font-size: 15px; line-height: 1.45; }
+  .nt-mpv-d h2 { font-size: 24px; margin: 0 0 6px; } .nt-mpv-d h3 { font-size: 17px; margin: 10px 0 4px; } .nt-mpv-d p, .nt-mpv-d ul, .nt-mpv-d ol { margin: 0 0 4px; } .nt-mpv-d table { width: 100%; border-collapse: collapse; } .nt-mpv-d td { border: 1px solid var(--line); padding: 4px 6px; }
+  .nt-mpv::after { content: ''; position: absolute; inset: auto 0 0; height: 26px; background: linear-gradient(transparent, color-mix(in srgb, var(--tx) 5%, var(--card))); }
+  .nt-mn { display: flex; align-items: center; gap: 7px; padding: 9px 4px 3px; min-width: 0; } .nt-mn span { font-size: 18px !important; } .nt-mn b { font-size: 14px; white-space: nowrap; }
+  /* Seletor Páginas / Mural / Quadro na largura toda */
+  .nt-vis { display: flex !important; width: 100%; } .nt-vis button { flex: 1; text-align: center; }
+  .nt-mpv-d .nb-ck { display: flex; align-items: center; gap: 8px; min-height: 24px; } .nt-mpv-d .nb-cb { flex: none; display: inline-block; width: 16px; height: 16px; border: 2px solid color-mix(in srgb, var(--tx) 45%, transparent); border-radius: 5px; }
+  .nt-mpv-d .nb-ct:empty::after, .nt-mpv-d .nb-ct:has(> br:only-child)::after { content: ''; display: block; width: 120px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--tx) 14%, transparent); }

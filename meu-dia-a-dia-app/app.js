@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '417', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '418', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6332,7 +6332,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
 }
 
 const ACOES = {
-  ntModelos: () => abrirVeu(`<h2>Modelos</h2><div class="nt-mods">${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaNovaModelo" data-v="${esc(k)}"><span>${e}</span><b>${esc(k)}</b></button>`).join('')}</div><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
+  ntModelos: () => abrirVeu(`<h2>Modelos</h2><div class="nt-mods">${Object.entries(MODELOS_NOTA).map(([k, [e, c, h]]) => `<button data-a="notaNovaModelo" data-v="${esc(k)}"><div class="nt-mpv" aria-hidden="true"><i style="background:${CAPAS_NOTA[c] || 'var(--line)'}"></i><div class="nt-mpv-d"><h2>${e} ${esc(k)}</h2>${h}</div></div><div class="nt-mn"><span>${e}</span><b>${esc(k)}</b></div></button>`).join('')}</div><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`),
   ir: ({ v }) => { contaTela(v);
     if (v === 'desejos') v = 'metas';
     if (v === 'evolucao') v = 'inicio'; // tela antiga: evolução virou cartão opcional do Início
