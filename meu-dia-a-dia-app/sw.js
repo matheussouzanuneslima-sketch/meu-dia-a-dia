@@ -1,10 +1,10 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v405';
+const VERSAO = 'mdd-v406';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
-const APP = '410'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
+const APP = '411'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
 const LIBS = 'mdd-libs'; // fontes, Firebase e o motor 3D: não mudam a cada versão, então ficam guardados entre versões
-const EXTRAS = ['baralho-claude.webp', 'baralho-claude-v1.webp', 'baralho-claude-v2.webp', 'jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
+const EXTRAS = ['jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
 const ARQUIVOS = ['./', 'index.html', 'app.js?v=' + APP, 'app.css?v=' + APP, 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO && n !== IMAGENS && n !== LIBS).map(n => caches.delete(n))))
+    .then(nomes => Promise.all(nomes.filter(n => n !== VERSAO && n !== IMAGENS && n !== LIBS && n !== 'm3d-1').map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   }
   // Abre na hora com o que está guardado e, em paralelo, busca a versão nova para a próxima abertura
   const chave = req.mode === 'navigate' ? 'index.html' : req;
-  const fixo = fonte || /three\.min\.js$/.test(url.pathname);
+  const fixo = fonte || /three\.min\.js$|baralho-claude[\w-]*\.webp$/.test(url.pathname); // baralho Claude: baixa só quando aparece e fica guardado entre versões
   e.respondWith(caches.open(fixo ? LIBS : VERSAO).then(async cache => {
     const guardado = await cache.match(chave, { ignoreSearch: req.mode === 'navigate' });
     const paraComparar = guardado && req.mode === 'navigate' ? guardado.clone() : null; // a original vai para a página

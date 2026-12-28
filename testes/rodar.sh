@@ -9,7 +9,7 @@ filtra() { grep -v "agent-proxy\|allowed\|Read tool\|cloudflare\|If a host\|ERR_
 echo "1. Arquivos"
 v=$(grep -o "const APP_VERSAO = '[0-9]*'" $APP/app.js | grep -o "[0-9]\+")
 [ "$(grep -c "$v" $APP/index.html)" -ge 4 ] && grep -q "const APP = '$v'" $APP/sw.js && ok "versão $v igual em app.js, index.html e sw.js" || ruim "versão diferente entre app.js, index.html e sw.js"
-node --check $APP/app.js && ok "app.js sem erro de escrita" || ruim "app.js com erro de escrita"
+for f in app.js sw.js jardim3d.js ilhas3d.js xadrez3d.js; do node --check $APP/$f && ok "$f sem erro de escrita" || ruim "$f com erro de escrita"; done
 c=$(python3 -c "s=open('$APP/app.css').read(); print(s.count('{')-s.count('}'))"); [ "$c" = 0 ] && ok "app.css com chaves fechadas" || ruim "app.css com $c chaves abertas"
 grep -qE "[A-Za-z0-9._%+-]+@gmail\.com" $APP/index.html $APP/app.js $APP/app.css $APP/sw.js $APP/privacidade.html && ruim "e-mail pessoal em arquivo público" || ok "nenhum e-mail pessoal nos arquivos públicos"
 
