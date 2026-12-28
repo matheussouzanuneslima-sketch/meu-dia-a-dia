@@ -7016,3 +7016,34 @@
   .nt-vis { display: flex !important; width: 100%; } .nt-vis button { flex: 1; text-align: center; }
   .nt-mpv-d .nb-ck { display: flex; align-items: center; gap: 8px; min-height: 24px; } .nt-mpv-d .nb-cb { flex: none; display: inline-block; width: 16px; height: 16px; border: 2px solid color-mix(in srgb, var(--tx) 45%, transparent); border-radius: 5px; }
   .nt-mpv-d .nb-ct:empty::after, .nt-mpv-d .nb-ct:has(> br:only-child)::after { content: ''; display: block; width: 120px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--tx) 14%, transparent); }
+  /* ===== Prévia de melhorias ===== */
+  /* Atalhos de seção (Finanças e Agenda) */
+  .sec-atal { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 30; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: 0 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--card) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border: 1px solid var(--line); box-shadow: 0 8px 20px -14px rgba(0,0,0,.45); }
+  .sec-atal::-webkit-scrollbar { display: none; }
+  .sec-atal button { flex: none; border: 0; background: none; color: var(--mut); font: inherit; font-weight: 800; font-size: 13px; padding: 7px 13px; border-radius: 999px; white-space: nowrap; transition: background .25s, color .25s; }
+  .sec-atal button.on { background: var(--tx); color: var(--card); }
+  [id^="fin-"], #cardCal, #diaSel, #cal-ferias, #cal-folgas { scroll-margin-top: 70px; }
+  @media (min-width: 900px) { .sec-atal { top: 12px; } }
+  /* Pacotes de hábitos */
+  .ph-branco { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; width: 100%; margin-top: 12px; padding: 14px; border: 1.5px dashed var(--line); border-radius: 16px; background: none; color: var(--tx); font: inherit; text-align: left; }
+  .ph-branco svg { grid-row: span 2; width: 22px; height: 22px; } .ph-branco b { font-size: 15px; } .ph-branco small { color: var(--mut); font-size: 12.5px; }
+  .ph-lista { display: grid; gap: 10px; margin-top: 10px; }
+  .ph-pk { display: grid; gap: 4px; text-align: left; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, var(--card)), var(--card) 70%); color: var(--tx); font: inherit; }
+  .ph-ics { display: flex; gap: 6px; margin-bottom: 4px; } .ph-ics span { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); } .ph-ics svg { width: 17px; height: 17px; }
+  .ph-pk b { font-size: 15px; } .ph-pk small { color: var(--mut); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  /* Modelos: os seus */
+  .nt-mc { position: relative; display: grid; } .nt-mc > button:first-child { width: 100%; }
+  .nt-mx { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--card) 85%, transparent); color: var(--tx); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .nt-mx svg { width: 13px; height: 13px; }
+  .nt-mdica { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; } .nt-mdica svg { width: 14px; height: 14px; }
+  /* Carregando */
+  .esq i { display: block; border-radius: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--tx) 7%, transparent) 30%, color-mix(in srgb, var(--tx) 15%, transparent) 50%, color-mix(in srgb, var(--tx) 7%, transparent) 70%); background-size: 300% 100%; animation: esqBrilho 1.3s ease-in-out infinite; }
+  .esq-capas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; } .esq-capas i { aspect-ratio: 2 / 3; }
+  .esq-lista { display: grid; gap: 8px; margin-top: 12px; } .esq-lista i { height: 62px; } .esq-lista i:nth-child(2n) { width: 86%; }
+  @keyframes esqBrilho { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  /* Telas vazias que ensinam */
+  .vazio.vz2 { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 22px 12px; }
+  .vazio.vz2 > svg { width: 30px; height: 30px; opacity: .55; } .vazio.vz2 b { font-size: 14.5px; color: var(--tx); }
+  .vazio.vz2 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13.5px; } .vazio.vz2 .btn svg { width: 15px; height: 15px; }
+  /* Reduzir movimento: vale para o app todo */
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
