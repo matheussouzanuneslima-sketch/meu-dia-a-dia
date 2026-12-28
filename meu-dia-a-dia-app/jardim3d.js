@@ -1,6 +1,8 @@
 /* Meu Dia — jardim em 3D (estilo massinha). Carregado só quando precisa; usa three.min.js. */
 (function () {
 'use strict';
+/* Libera a memória de vídeo de um objeto 3D (forma e materiais) */
+const livrar = o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { try { x.dispose(); } catch (e) {} }); };
 /* ===== Jardim 3D (estilo massinha) — núcleo ===== */
 let THREE = null;
 const garante = () => { THREE = window.THREE; if (!THREE) throw new Error('sem three'); };
@@ -1119,7 +1121,7 @@ function criarLote(canvas, op = {}) {
   if (op.cresceu) { plv.scale.multiplyScalar(.01); toques.push({ t: 0, alvo: plv, tipo: 'cresce', s0: plv.userData.esc = pl0() }); setTimeout(() => brilhos(new THREE.Vector3(0, .8, 0), 26), 350); }
   function pl0() { return op.planta && ARV.test(op.planta.nome) ? 1.25 : 1.7; }
   let raf = 0, vivo = true, fora = 0; const t0 = performance.now(); let tAnt = t0;
-  let naoVisto = false; try { new IntersectionObserver(es => { naoVisto = !es[es.length - 1].isIntersecting; }).observe(canvas); } catch (e) {} // fora da tela: não desenha (poupa bateria)
+  let naoVisto = false, io = null; try { io = new IntersectionObserver(es => { naoVisto = !es[es.length - 1].isIntersecting; }); io.observe(canvas); } catch (e) {} // fora da tela: não desenha (poupa bateria)
   function quadro(t) { if (!vivo) return; raf = requestAnimationFrame(quadro); if (!canvas.isConnected) { if (!fora) fora = t; if (t - fora > 15000) api.parar(); return; } fora = 0; if (document.hidden || naoVisto) return;
     const s = (t - t0) / 1000, dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
     if (!arr && op.balanco !== false && t - ultimo > 2500) alvo += (bAng + Math.sin(s * .25) * .12 - alvo) * dt * .3;
@@ -1134,7 +1136,7 @@ function criarLote(canvas, op = {}) {
   const ro = new ResizeObserver(() => enquadra()); ro.observe(canvas);
   const api = { ativo: () => vivo, setNoite: n => { setNoite(n); }, foto: () => { r.render(cena, cam); return canvas.toDataURL('image/png'); }, brilhos: () => brilhos(new THREE.Vector3(0, .8, 0), 26),
     girar: d => { alvo += d; bAng = alvo; ultimo = performance.now(); },
-    parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); cena.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); try { r.forceContextLoss(); } catch (e) {} } };
+    parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); ro.disconnect(); if (io) io.disconnect(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); cena.traverse(livrar); r.dispose(); try { r.forceContextLoss(); } catch (e) {} } };
   quadro(t0); return api;
 }
 // ===== miniaturas (um renderizador só, reaproveitado) =====
@@ -1311,7 +1313,7 @@ function objeto(canvas, tipo, op = {}) {
     if (obj.userData.tick) obj.userData.tick(s, dt); if (obj.userData.tampa) obj.userData.tampa.position.y = .38 + Math.max(0, Math.min(1, (s - .5) * 2)) * .5, obj.userData.tampa.rotation.z = Math.max(0, Math.min(1, (s - .5) * 2)) * -.5;
     conf.forEach(c => { if (s < .25) return; c.visible = true; c.position.addScaledVector(c.userData.v, dt); c.userData.v.y -= 6 * dt; c.userData.v.multiplyScalar(.99); c.rotation.x += c.userData.w.x * dt; c.rotation.y += c.userData.w.y * dt; if (c.position.y < -4) c.visible = false; });
     r.render(cena, cam); }
-  function parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); cena.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
+  function parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); cena.traverse(livrar); r.dispose(); try { r.forceContextLoss(); } catch (e) {} }
   raf = requestAnimationFrame(q); return { parar };
 }
 /* ===== vida: detalhes pequenos e grandes + animações (aplicado em cada ilha) ===== */
@@ -1800,7 +1802,7 @@ function criarMundo(canvas, op = {}) {
     adicionar(k, cor) { const x = I[cur]; if (!x) return; if (cor) (op.cores = op.cores || {})[k] = cor; /* guarda a cor para quando a ilha for redesenhada */ const e = { k }, rr = raioDe(k); let v = null; for (let i = 0; i < 90 && !v; i++) { const a = i * 2.39996, d = Math.sqrt(i / 90) * 2.5, px = Math.cos(a) * d, pz = Math.sin(a) * d; if (Math.abs(px) < tam / 2 - .35 && Math.abs(pz) < tam / 2 - .35 && ilhas[cur].mapa.every(m => Math.hypot(m.x - px, m.z - pz) > raioDe(m.k) + rr)) v = [px, pz]; }
       v = v || [0, 1.5]; e.x = +v[0].toFixed(2); e.z = +v[1].toFixed(2); e.r = 0; ilhas[cur].mapa.push(e); const o = fazerCoisa(e, rng(Date.now() % 997), x.M.B, { planta: op.planta, cores: { [k]: cor || (op.cores || {})[k] || 0 } }, x.M.mundo, x.M.toques); if (!o) return; o.userData.k = k; o.userData.e = e; if (x.M.B.neve && !k.startsWith('ani:')) nevar(o);
       if (!k.startsWith('ani:')) { o.position.x = e.x; o.position.z = e.z; } x.M.coisas.add(o); o.traverse(c => { if (c.userData.tick) x.ticks.push(c); if (c.userData.casa) c.userData.mundo = x.M.vidaM; }); aplicaNoite(o, L, noite, x.M.B.magica); envInt(o, .45); toquesG().push({ t: 0, alvo: o, tipo: 'cresce', s0: o.scale.x }); o.scale.multiplyScalar(.01); selecionar(o); salvar(); },
-    parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancela); cena.traverse(o => { if (o.geometry) o.geometry.dispose(); }); r.dispose(); try { r.forceContextLoss(); } catch (e) {} } };
+    parar() { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancela); cena.traverse(livrar); r.dispose(); try { r.forceContextLoss(); } catch (e) {} } };
   setTimeout(() => { if (!vivo) return; constroi(cur + 1); constroi(cur - 1); visiveis(); setNoite(noite); }, 1200);
   // prepara os materiais sem travar a tela e só então mostra a ilha
   canvas.style.opacity = 0; const comeca = () => { if (!vivo) return; canvas.style.transition = 'opacity .35s'; canvas.style.opacity = 1; quadro(performance.now()); if (op.onPronto) op.onPronto(); };
