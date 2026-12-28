@@ -34,11 +34,15 @@ const brl = v => E.ocultar ? 'R$ ••••' : 'R$ ' + (Number(v) || 0).toLoca
 const brlCurto = v => E.ocultar ? 'R$ ••••' : 'R$ ' + Math.round(Number(v) || 0).toLocaleString('pt-BR');
 // Tamanho do texto: vale só para este aparelho (no S25 um, no computador outro)
 const TAMANHOS = { 'Pequeno': 0.88, 'Normal': 1, 'Grande': 1.12, 'Muito grande': 1.25 };
-const tamanhoAtual = () => { const t = ls.get('mdd_tamanho'); return TAMANHOS[t] ? t : 'Normal'; };
+/* No celular o texto vai até "Grande" (a fonte do próprio celular já aumenta). "Muito grande" só no computador, que tem tela maior. */
+const telaPequena = () => Math.min(innerWidth, (screen && screen.width) || innerWidth) < 700;
+const tamanhosAqui = () => Object.keys(TAMANHOS).filter(t => !(t === 'Muito grande' && telaPequena()));
+const tamanhoAtual = () => { const t = ls.get('mdd_tamanho'); return !TAMANHOS[t] ? 'Normal' : t === 'Muito grande' && telaPequena() ? 'Grande' : t; };
 function aplicarTamanho() { document.documentElement.style.zoom = TAMANHOS[tamanhoAtual()]; }
+addEventListener('resize', () => { clearTimeout(aplicarTamanho.t); aplicarTamanho.t = setTimeout(aplicarTamanho, 150); });
 function abrirTamanho() {
   abrirVeu(`<h2>Tamanho do texto</h2><div class="sub">Vale só para este aparelho. Use se as letras estiverem grandes ou pequenas demais.</div>
-    <div class="tamanhos">${Object.keys(TAMANHOS).map(t => `<button class="${t === tamanhoAtual() ? 'on' : ''}" data-a="tamanho" data-v="${t}"><span style="font-size:${Math.round(15 * TAMANHOS[t])}px">Aa</span>${t}</button>`).join('')}</div>
+    <div class="tamanhos">${tamanhosAqui().map(t => `<button class="${t === tamanhoAtual() ? 'on' : ''}" data-a="tamanho" data-v="${t}"><span style="font-size:${Math.round(15 * TAMANHOS[t])}px">Aa</span>${t}</button>`).join('')}</div>
     <div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`);
 }
 const botaoOlho = () => `<button class="ibtn olho" data-a="olho" aria-label="${E.ocultar ? 'Mostrar valores' : 'Esconder valores'}" title="${E.ocultar ? 'Mostrar valores' : 'Esconder valores'}">${ic(E.ocultar ? 'eyeoff' : 'eye')}</button>`;
@@ -336,7 +340,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '414', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '415', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4898,7 +4902,7 @@ function abrirConfig(grupo) {
       { k: 'Tema', l: 'Claro ou escuro', t: 'visual', cw: 'ap-c', cls: 'tema-op', op: ['Automático', 'Claro', 'Escuro', 'Escuro profundo', 'Pelo horário'], ajuda: '', prev: o => `<i class="mt ${o === 'Escuro' ? 'esc' : o === 'Escuro profundo' ? 'esc prof' : o === 'Automático' || o === 'Pelo horário' ? 'auto' : ''}"><u></u><u></u><u></u></i>` },
       { k: 'EscuroHoras', l: 'Horário do escuro', t: 'sel', oculto: cfg('Tema', 'Claro') !== 'Pelo horário', op: ['18h às 6h', '19h às 6h', '20h às 6h', '20h às 7h', '21h às 7h', '22h às 7h'] },
       { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i>` },
-      { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: Object.keys(TAMANHOS), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }, { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
+      { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: tamanhosAqui(), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }, { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
       { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' }],
     valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro') === 'Escuro' && cfg('EscuroProfundo', 'não') === 'sim' ? 'Escuro profundo' : cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
     salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.Tema === 'Escuro profundo' ? 'sim' : 'não'; if (o.Tema === 'Escuro profundo') o.Tema = 'Escuro'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
