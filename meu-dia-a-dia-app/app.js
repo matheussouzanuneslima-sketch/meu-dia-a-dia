@@ -4163,10 +4163,11 @@ function cardNota(n, i) {
 }
 function resultadosNotas() {
   const q = semAcento(E.qNota || ''), aba = E.nAba || 'Todas', pasta = E.nPasta || '', ini = somaDias(hojeIso(), -6);
-  const ns = T('Notas').filter(n => (!pasta || n.Pasta === pasta) && (aba !== 'Fixadas' || n.Fixa) && (aba !== 'Listas' || itensNota(n).length) && (aba !== 'Ligadas' || n.Ref) && (aba !== 'Esta semana' || String(n.Atualizado || n.Data || '').slice(0, 10) >= ini)
+  const ns = T('Notas').filter(n => (!pasta || n.Pasta === pasta) && (aba !== 'Fixadas' || n.Fixa) && (aba !== 'Listas' || itensNota(n).length) && (aba !== 'Ligadas' || n.Ref) && (aba !== 'Esta semana' || String(n.Atualizado || n.Data || '').slice(0, 10) >= ini) && (aba !== 'Com imagem' || /<img|data-f=/.test(n.Html || '')) && (aba !== 'Tarefas abertas' || ntTemTarefaAberta(n))
     && (!q || semAcento([n.Titulo, n.Texto, n.Pasta].concat(itensNota(n).map(x => x.t)).join(' ')).includes(q)))
     .sort((a, b) => (b.Fixa ? 1 : 0) - (a.Fixa ? 1 : 0) || String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || '')));
   if (!T('Notas').length) return '<div class="card vazio">Nenhuma anotação ainda.</div>';
+  if (q && ns.length) return `<div class="card nt-res">${ns.slice(0, 60).map(n => `<button class="nt-res-i" data-a="verNota" data-id="${esc(n.ID)}"><span class="nt-pal-e">${iconeNota(n)}</span><span class="nt-pal-x"><b>${esc(tituloNota(n))}</b>${n.Pasta ? `<em>${esc(caminhoPasta(n.Pasta))}</em>` : ''}<small>${ntTrecho(n, q)}</small></span></button>`).join('')}</div>`;
   return ns.length ? `<div class="nt-mural">${ns.map(cardNota).join('')}</div>` : '<div class="card vazio">Nenhuma anotação aqui.</div>';
 }
 // ---------- Quadro de tarefas: A fazer, Fazendo e Feito, ligado aos projetos dos Estudos ----------
@@ -4222,14 +4223,14 @@ document.addEventListener('scroll', e => { const kb = e.target; if (!kb.classLis
 function telaNotas() { const corpo = telaNotasCorpo(); return ntDesk() ? `<div class="nt-desk ${ntLadoAberto() ? 'lado' : ''}"><aside class="nt-side" id="ntSide" aria-label="Páginas">${ntLado()}</aside><section class="nt-area">${corpo}</section></div>` : corpo; }
 function telaNotasCorpo() {
   const ps = pastasNotas(), ns = T('Notas'), cont = p => ns.filter(n => n.Pasta === p).length;
-  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `${ntDesk() && !ntLadoAberto() ? `<button class="ibtn" data-a="ntLado" aria-label="Mostrar a barra lateral" title="Barra lateral (${ntK()}+\\)">${ic('ntLado')}</button>` : ''}<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
+  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="ntRapida" aria-label="Nota rápida" title="Nota rápida para a caixa de entrada">${ic('ntRaio')}</button><button class="ibtn" data-a="ntPaleta" aria-label="Comandos e busca" title="Comandos e busca (${ntK()}+K)">${ic('ntCmd')}</button>${ntDesk() && !ntLadoAberto() ? `<button class="ibtn" data-a="ntLado" aria-label="Mostrar a barra lateral" title="Barra lateral (${ntK()}+\\)">${ic('ntLado')}</button>` : ''}<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural'], ['quadro', 'Quadro']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
   ${E.nVista === 'quadro' && !E.qNota ? quadroTarefas() : (E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas recentes</b></div>
   <div class="nt-pastas rec">${ps.map(p => [p, ns.filter(n => n.Pasta === p.n).reduce((m, n) => String(n.Atualizado || n.Data || '') > m ? String(n.Atualizado || n.Data || '') : m, '')]).sort((a, b) => b[1].localeCompare(a[1])).map(([p]) => p).map(p => { const [bg, tx] = corNota(p.c);
     return `<div class="nt-p ${E.nPasta === p.n ? 'on' : ''}" data-a="notaPasta" data-v="${esc(p.n)}" style="background:${bg};color:${tx};--tom:${TOM_PASTA[p.c] || TOM_PASTA.Azul}"><div class="tp"><i>${ic('folder')}</i><button data-a="editarPasta" data-v="${esc(p.n)}" aria-label="Editar pasta">${ic('dots')}</button></div><div><b>${esc(p.n)}</b><small>${plural(cont(p.n), 'nota', 'notas')}</small></div></div>`; }).join('')}
     <button class="nt-p nv" data-a="novaPasta">${ic('plus')}Nova pasta</button></div>
-  <div class="nt-abas">${['Todas', 'Fixadas', 'Listas', 'Ligadas', 'Esta semana'].map(a => `<button class="${(E.nAba || 'Todas') === a ? 'on' : ''}" data-a="notaAba" data-v="${a}">${a}</button>`).join('')}${E.nPasta ? `<button class="on pas" data-a="notaPasta" data-v="${esc(E.nPasta)}">${ic('folder')}${esc(E.nPasta)} ${ic('x')}</button>` : ''}</div>
+  <div class="nt-abas">${['Todas', 'Fixadas', 'Com imagem', 'Tarefas abertas', 'Listas', 'Ligadas', 'Esta semana'].map(a => `<button class="${(E.nAba || 'Todas') === a ? 'on' : ''}" data-a="notaAba" data-v="${a}">${a}</button>`).join('')}${E.nPasta ? `<button class="on pas" data-a="notaPasta" data-v="${esc(E.nPasta)}">${ic('folder')}${esc(E.nPasta)} ${ic('x')}</button>` : ''}</div>
   <div id="ntRes">${resultadosNotas()}</div>`}`;
 }
 function abrirPasta(nome, pai) {
@@ -9804,13 +9805,14 @@ const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Títu
 /** Só deixa o que o editor sabe mostrar (nada de scripts). */
 function limpaHtml(h) {
   const t = document.createElement('template'); t.innerHTML = String(h || '');
-  const OK = /^(P|BR|B|STRONG|I|EM|U|S|STRIKE|H2|H3|H4|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|IMG|A|MARK|SUP|SUB)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
+  const OK = /^(P|BR|B|STRONG|I|EM|U|S|STRIKE|H2|H3|H4|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|FIGCAPTION|IMG|A|MARK|SUP|SUB)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
   [...t.content.querySelectorAll('*')].forEach(el => {
     if (!OK.test(el.tagName)) { el.replaceWith(document.createTextNode(el.textContent)); return; }
     [...el.attributes].forEach(a => { const n = a.name;
       if (n === 'style') { const ok = []; ['color', 'background-color', 'text-align', 'font-size', 'font-family', 'margin-left', 'font-weight', 'font-style', 'text-decoration-line', 'text-decoration', 'width', 'height'].forEach(p => { const v = el.style.getPropertyValue(p); if (v && !/url|expression|[<>]/i.test(v)) ok.push(p + ':' + v); }); if (ok.length) el.setAttribute('style', ok.join(';')); else el.removeAttribute('style'); return; }
       if (n === 'href' && el.tagName === 'A' && /^https?:\/\//i.test(a.value)) return;
       if (/^data-(tipo|op|fmt|cf|filtro)$/.test(n) && a.value.length < 4000) return;
+      if (n === 'data-lang' && /^[a-z0-9+#-]{1,12}$/.test(a.value)) return;
       if (n === 'class' || n === 'data-f' || n === 'data-fx' || n === 'data-id' || n === 'contenteditable' || (n === 'data-a' && ACT.test(a.value)) || (n === 'src' && /^(data:image\/|https:)/.test(a.value))) return; el.removeAttribute(n); });
   });
   return t.innerHTML;
@@ -10222,6 +10224,7 @@ function painelNb(p) {
       ['Aparência', [['cab', 'Cabeçalho', ic('cabT')], ['zebra', 'Listrada', ic('zebra')], ['borda', 'Sem bordas', ic('semB')], ['compacta', 'Compacta', ic('compT')], ['ref', 'Letras e números', gT('A1', 'font-size:12px')], ['fixa', 'Fixar cabeçalho', ic('fixa')], ['fixaCol', 'Fixar 1ª coluna', ic('fixaC')],
         ['cE', 'Célula à esquerda', ic('alL')], ['cC', 'Célula no centro', ic('alC')], ['cD', 'Célula à direita', ic('alR')]]],
       ['Cor da célula', NB_CEL.map(([n, c]) => ['bg:' + c, n, `<i class="nb-sw ${c ? '' : 'vz'}" style="background:${c || 'transparent'}"></i>`])],
+      ['Ver e analisar', [['tCards', tb.classList.contains('cartoes') ? 'Ver como tabela' : 'Ver como cartões (celular)', gT('▤')], ['tGraf', 'Gráfico desta coluna', gT('▮▮')]]],
       ['', [['tabDel', 'Apagar tabela', ic('trash')]]]]]
       : ['Tabela', [['', [['tabNova', 'Inserir tabela', ic('tbl')], ['fxAjuda', 'Como usar fórmulas', gT('fx', 'font-style:italic;font-family:Georgia,serif')]]]], '<small class="nb-dica">Toque numa célula da tabela para ver todas as ferramentas dela.</small>'],
   };
@@ -16267,3 +16270,285 @@ Object.assign(ACOES, {
   ntFoco: () => { E.ntFoco = !E.ntFoco; const b = document.querySelector('.nt-foco-b'); if (b) b.remove(); ntDock(); },
   ntPaleta: () => ntPaleta(),
 });
+
+/* =====================================================================
+   Anotações · Ferramentas (PC + telefone)
+   Paleta com comandos, backlinks, versões locais, nota rápida, imagens (colar/arrastar/tamanho/legenda/galeria),
+   tabelas (colar do Excel, cartões, gráfico), colagem inteligente, blocos de código, atalhos e status de salvamento.
+   Tudo fica por fora do #ntDoc (nada disso é salvo na nota), menos o que o limpaHtml já permite.
+   ===================================================================== */
+IC.ntRaio = '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/>'; IC.ntCmd = '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>';
+IC.ntHist = '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>';
+const ntTemTarefaAberta = n => itensNota(n).some(x => !x.ok) || /class="nb-ck(?:\s+sub)?"/.test(n.Html || '');
+
+/* ----- Markdown: exportar e colar ----- */
+function htmlParaMd(html) {
+  const d = document.createElement('div'); d.innerHTML = limpaHtml(html || '');
+  const inl = el => [...el.childNodes].map(n => { if (n.nodeType === 3) return n.textContent.replace(/\u00a0/g, ' '); if (n.nodeType !== 1) return ''; const t = n.tagName, x = inl(n);
+    if (t === 'B' || t === 'STRONG') return x.trim() ? `**${x}**` : x; if (t === 'I' || t === 'EM') return x.trim() ? `*${x}*` : x; if (t === 'S' || t === 'STRIKE') return `~~${x}~~`;
+    if (t === 'CODE') return '`' + n.textContent + '`'; if (t === 'A') return n.getAttribute('href') ? `[${x}](${n.getAttribute('href')})` : x; if (t === 'BR') return '\n'; if (t === 'IMG') return '![imagem]()'; return x; }).join('');
+  const bloco = (el, pre = '') => { const t = el.tagName, c = el.className || '';
+    if (t === 'H2') return '# ' + inl(el); if (t === 'H3') return '## ' + inl(el); if (t === 'H4') return '### ' + inl(el);
+    if (t === 'BLOCKQUOTE') return inl(el).split('\n').map(l => '> ' + l).join('\n'); if (t === 'PRE') return '```' + (el.dataset.lang || '') + '\n' + el.textContent.replace(/\n$/, '') + '\n```';
+    if (t === 'HR') return '---'; if (t === 'UL' || t === 'OL') return [...el.children].map((li, i) => pre + (t === 'OL' ? (i + 1) + '. ' : '- ') + inl(li)).join('\n');
+    if (t === 'TABLE') { const ls = [...el.querySelectorAll('tr')].map(tr => [...tr.cells].map(td => (td.dataset.fx || td.textContent).replace(/\|/g, '\\|').trim())); if (!ls.length) return ''; return ['| ' + ls[0].join(' | ') + ' |', '| ' + ls[0].map(() => '---').join(' | ') + ' |'].concat(ls.slice(1).map(l => '| ' + l.join(' | ') + ' |')).join('\n'); }
+    if (/nb-ck/.test(c)) return (/\bsub\b/.test(c) ? '  ' : '') + (/\bok\b/.test(c) ? '- [x] ' : '- [ ] ') + inl(el.querySelector('.nb-ct') || el);
+    if (/nb-call/.test(c)) return '> ' + ((el.querySelector('.nb-ce') || {}).textContent || '💡') + ' ' + inl(el.querySelector('.nb-cc') || el);
+    if (/nb-tg/.test(c)) return '**' + inl(el.querySelector('.nb-tgt') || el) + '**\n' + [...(el.querySelector('.nb-tgc') || el).children].map(x => bloco(x)).join('\n');
+    if (/nb-cols/.test(c)) return [...el.children].map(col => [...col.children].map(x => bloco(x)).join('\n\n')).join('\n\n');
+    if (t === 'FIGURE') { const cap = el.querySelector('figcaption'); return '![' + (cap ? cap.textContent : 'imagem') + ']()'; } if (/nb-toc/.test(c)) return '';
+    return inl(el); };
+  return [...d.children].map(x => bloco(x)).filter(x => x !== '').join('\n\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+function mdParaHtml(md) {
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<i>$2</i>').replace(/~~(.+?)~~/g, '<s>$1</s>').replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+  const ls = String(md || '').replace(/\r/g, '').split('\n'), out = []; let i = 0;
+  while (i < ls.length) { const l = ls[i];
+    if (/^```/.test(l)) { const lang = l.slice(3).trim().toLowerCase().replace(/[^a-z0-9+#-]/g, ''), c = []; i++; while (i < ls.length && !/^```/.test(ls[i])) c.push(ls[i++]); i++; out.push(`<pre class="nb-code"${lang ? ` data-lang="${lang}"` : ''}>${esc(c.join('\n')) || '<br>'}</pre>`); continue; }
+    let m;
+    if ((m = l.match(/^(#{1,3})\s+(.*)$/))) { out.push(`<h${m[1].length + 1}>${inl(m[2])}</h${m[1].length + 1}>`); i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+    if ((m = l.match(/^(\s*)[-*]\s+\[( |x|X)\]\s+(.*)$/))) { out.push(`<div class="nb-ck${m[1] ? ' sub' : ''}${m[2].trim() ? ' ok' : ''}"><span class="nb-cb" contenteditable="false"></span><div class="nb-ct">${inl(m[3]) || '<br>'}</div></div>`); i++; continue; }
+    if (/^\s*[-*]\s+/.test(l)) { const it = []; while (i < ls.length && /^\s*[-*]\s+(?!\[[ xX]\])/.test(ls[i])) it.push(`<li>${inl(ls[i++].replace(/^\s*[-*]\s+/, ''))}</li>`); out.push(`<ul>${it.join('')}</ul>`); continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)) { const it = []; while (i < ls.length && /^\s*\d+[.)]\s+/.test(ls[i])) it.push(`<li>${inl(ls[i++].replace(/^\s*\d+[.)]\s+/, ''))}</li>`); out.push(`<ol>${it.join('')}</ol>`); continue; }
+    if (/^>\s?/.test(l)) { const it = []; while (i < ls.length && /^>\s?/.test(ls[i])) it.push(inl(ls[i++].replace(/^>\s?/, ''))); out.push(`<blockquote>${it.join('<br>')}</blockquote>`); continue; }
+    if (/^\|.*\|\s*$/.test(l) && i + 1 < ls.length && /^\|?\s*:?-{2,}/.test(ls[i + 1])) { const cel = x => x.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()); const rows = [cel(l)]; i += 2; while (i < ls.length && /^\|.*\|\s*$/.test(ls[i])) rows.push(cel(ls[i++]));
+      out.push(`<table class="nb-tb"><tbody>${rows.map((r, k) => `<tr>${r.map(c => `<td>${k ? esc(c) || '<br>' : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue; }
+    out.push(l.trim() ? `<p>${inl(l)}</p>` : ''); i++; }
+  return out.filter(Boolean).join('') || '<p><br></p>';
+}
+const pareceMd = t => /(^|\n)(#{1,3}\s|[-*]\s|\d+[.)]\s|>\s|```|\|.+\|)/.test(t) || /\*\*[^*]+\*\*/.test(t);
+function ntBaixar(nome, conteudo, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+function ntExportarMd(n) { n = n || E.nota; if (!n) return toast('Abra uma página para exportar.', true); if ($('ntDoc') && E.nota && n.ID === E.nota.ID) salvarDoc();
+  const md = '# ' + tituloNota(n) + '\n\n' + (itensNota(n).length ? itensNota(n).map(x => `- [${x.ok ? 'x' : ' '}] ${x.t}`).join('\n') + '\n\n' : '') + htmlParaMd(n.Html || textoParaHtml(n.Texto));
+  ntBaixar((tituloNota(n).replace(/[\\/:*?"<>|]+/g, '').trim() || 'pagina') + '.md', md, 'text/markdown;charset=utf-8'); toast('Markdown baixado ✓'); }
+
+/* ----- Versões leves (no aparelho): até 8 por página, guardadas ao abrir e a cada 10 min de edição ----- */
+const NT_VER = 'mdd_ntver', NT_VER_MAX = 8, NT_VER_TOTAL = 1500000;
+const ntVerLer = () => { try { return ls.get(NT_VER) || {}; } catch (e) { return {}; } };
+function ntVerGuardar(n, motivo) {
+  if (!n || !n.ID || (!n.Html && !n.Texto && !n.Titulo)) return; const tudo = ntVerLer(), l = tudo[n.ID] = tudo[n.ID] || [], h = n.Html || textoParaHtml(n.Texto || '');
+  if (l[0] && l[0].h === h && l[0].t === (n.Titulo || '')) return; l.unshift({ em: agoraIso(), t: n.Titulo || '', h, m: motivo || '' }); l.splice(NT_VER_MAX);
+  let tam = JSON.stringify(tudo).length; const todas = Object.entries(tudo).flatMap(([id, vs]) => vs.map(v => [id, v])).sort((a, b) => String(a[1].em).localeCompare(String(b[1].em)));
+  while (tam > NT_VER_TOTAL && todas.length) { const [id, v] = todas.shift(); if (id === n.ID && tudo[id].length <= 1) continue; tudo[id] = tudo[id].filter(x => x !== v); if (!tudo[id].length) delete tudo[id]; tam = JSON.stringify(tudo).length; }
+  try { ls.set(NT_VER, tudo); } catch (e) {} E.ntVerEm = Date.now();
+}
+function ntVersoes() {
+  const n = E.nota; if (!n) return toast('Abra uma página para ver as versões.', true); const l = ntVerLer()[n.ID] || [];
+  ntCamada(`<b class="nt-cm-t">${ic('ntHist')} Versões desta página</b><p class="nota">Guardadas neste aparelho ao abrir a página e a cada 10 minutos de edição.</p>
+    ${l.length ? l.map((v, i) => `<button class="nt-ver" data-ntver="${i}"><b>${esc(fmtCurto(String(v.em).slice(0, 10)))} · ${esc(String(v.em).slice(11, 16))}</b><small>${esc((v.t || 'Sem título') + ' · ' + htmlParaTexto(v.h).replace(/\s+/g, ' ').slice(0, 90))}</small></button>`).join('') : '<p class="nota">Nenhuma versão guardada ainda.</p>'}`, el => el.addEventListener('click', e => {
+    const b = e.target.closest('[data-ntver]'); if (!b) return; const v = l[+b.dataset.ntver]; if (!v || !confirm('Voltar a página para esta versão? A versão atual fica guardada no histórico.')) return;
+    salvarDoc(); ntVerGuardar(E.nota, 'antes de restaurar'); E.nota.Html = v.h; E.nota.Titulo = v.t; E.nota.Texto = htmlParaTexto(v.h); ntCamadaFecha(); desenharNota(); gravarNota(true); toast('Versão restaurada ✓'); }));
+}
+
+/* ----- Camada leve (por cima de tudo, não troca o painel da nota) ----- */
+function ntCamada(html, liga, cls = '') { ntCamadaFecha(); const c = document.createElement('div'); c.id = 'ntCamada'; c.className = 'nt-pal nt-cm ' + cls;
+  c.innerHTML = `<div class="nt-pal-c" role="dialog"><button class="ibtn nt-cm-x" data-ntcm="x" aria-label="Fechar">${ic('x')}</button><div class="nt-cm-b">${html}</div></div>`; document.body.appendChild(c);
+  c.addEventListener('click', e => { if (e.target === c || e.target.closest('[data-ntcm="x"]')) ntCamadaFecha(); }); if (liga) liga(c); return c; }
+function ntCamadaFecha() { const c = $('ntCamada'); if (c) c.remove(); }
+
+/* ----- Nota rápida: 1 toque, vai para a "Caixa de entrada" ----- */
+const NT_INBOX = 'Caixa de entrada';
+function ntRapida() {
+  ntCamada(`<b class="nt-cm-t">${ic('ntRaio')} Nota rápida</b><textarea id="ntRapTxt" rows="5" placeholder="Escreva e guarde. Depois você move para uma pasta ou página." aria-label="Texto da nota rápida"></textarea><div class="nt-cm-ac"><button class="btn sec2" data-ntcm="x">Cancelar</button><button class="btn pri" id="ntRapOk">Guardar</button></div>`, c => {
+    const t = c.querySelector('#ntRapTxt'); setTimeout(() => t.focus(), 30);
+    const ok = () => { const v = t.value.trim(); if (!v) return ntCamadaFecha(); const [l1, ...resto] = v.split('\n'), ps = pastasNotas();
+      if (!ps.some(p => p.n === NT_INBOX)) salvarConfig({ PastasNotas: JSON.stringify([{ n: NT_INBOX, c: 'Amarelo', p: '' }].concat(ps)) }, '');
+      const n = { ID: uid(), Titulo: l1.slice(0, 80), Texto: resto.join('\n'), Html: resto.length ? (pareceMd(resto.join('\n')) ? mdParaHtml(resto.join('\n')) : textoParaHtml(resto.join('\n'))) : '', Itens: [], Cor: 'Padrão', Pasta: NT_INBOX, Ref: '', Pai: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() };
+      ntCamadaFecha(); salvarItem('Notas', n, 'Guardada ✓'); };
+    c.querySelector('#ntRapOk').addEventListener('click', ok); t.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ok(); } }); });
+}
+
+/* ----- Paleta: além de páginas, comandos (criar, modelo, pasta, foco, exportar, versões) ----- */
+function ntComandos() {
+  const n = E.nota && $('ntDoc') ? E.nota : null, c = [['📄', 'Nova página', () => { if (ntDesk() && E.tela !== 'notas') { irPara('notas'); render(); } abrirNota(null); }], ['⚡', 'Nota rápida (caixa de entrada)', ntRapida]];
+  Object.entries(MODELOS_NOTA).forEach(([k, [e]]) => c.push([e, 'Modelo: ' + k, () => ACOES.notaNovaModelo({ v: k })]));
+  pastasNotas().forEach(p => c.push(['📁', 'Abrir pasta: ' + p.n, () => { irPara('notas'); E.nVista = 'pag'; E.qNota = ''; E.nAb = Object.assign(E.nAb || {}, { ['pasta:' + p.n]: 1 }); if (ntDesk()) ls.set('mdd_nt_lado', true); fecharVeu(); render(); }]));
+  c.push(['🎯', (E.ntFoco ? 'Sair do' : 'Entrar no') + ' modo foco', () => ACOES.ntFoco()]);
+  c.push(['↔️', E.ntLargo ? 'Largura de leitura (texto mais estreito)' : 'Largura total do texto', () => { E.ntLargo = !E.ntLargo; document.body.classList.toggle('nt-largo', E.ntLargo); }]);
+  if (n) c.push(['⬇️', 'Exportar esta página em Markdown (.md)', () => ntExportarMd(n)], ['🕘', 'Versões desta página', ntVersoes]);
+  c.push(['⬆️', 'Importar Markdown (.md) como nova página', ntImportarMd]);
+  return c;
+}
+function ntImportarMd() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.md,.markdown,.txt,text/markdown,text/plain';
+  i.onchange = async () => { const f = i.files[0]; if (!f) return; const t = await f.text(), m = t.match(/^#\s+(.+)\n/), tit = m ? m[1].trim() : f.name.replace(/\.(md|markdown|txt)$/i, ''), corpo = m ? t.slice(m[0].length) : t;
+    const n = { ID: uid(), Titulo: tit.slice(0, 120), Html: limpaHtml(mdParaHtml(corpo)), Itens: [], Cor: 'Padrão', Pasta: E.nPasta || '', Ref: '', Pai: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() }; n.Texto = htmlParaTexto(n.Html);
+    await salvarItem('Notas', n, 'Página importada ✓'); abrirNota(n.ID); }; i.click(); }
+{ const pr0 = ntPaletaRes; ntPaletaRes = function () { pr0.apply(this, arguments); const el = $('ntPalR'); if (!el) return; const q = semAcento(($('ntPalQ') || {}).value || '').trim();
+    const cmds = ntComandos().map((x, i) => [x, i]).filter(([x]) => !q || semAcento(x[1]).includes(q)).slice(0, q ? 8 : 6); if (!cmds.length) return;
+    const htmlC = `<small class="nt-pal-t">${q ? 'Comandos' : 'Ações'}</small>` + cmds.map(([[e, t], i]) => `<button class="nt-pal-i cmd" data-ntpal="cmd:${i}"><span class="nt-pal-e">${e}</span><span class="nt-pal-x"><b>${esc(t)}</b></span></button>`).join('');
+    const nova = el.querySelector('.nt-pal-i.nova'), temNota = el.querySelector('[data-ntpal]:not(.nova)'); if (q && !temNota) el.insertAdjacentHTML('afterbegin', htmlC); else if (nova) nova.insertAdjacentHTML('beforebegin', htmlC); else el.insertAdjacentHTML(q ? 'beforeend' : 'afterbegin', htmlC);
+    const its = [...el.querySelectorAll('[data-ntpal]')]; its.forEach((x, k) => x.classList.toggle('on', k === (E.ntPalSel || 0))); }; }
+{ const pa0 = ntPaletaAbre; ntPaletaAbre = function (id) { if (String(id).startsWith('cmd:')) { const c = ntComandos()[+id.slice(4)]; ntPaletaFecha(); if (c) c[2](); return; } return pa0.apply(this, arguments); }; }
+
+/* ----- Backlinks: "Citada em" (menções e páginas ligadas à mesma coisa do app) ----- */
+function ntBacklinks(n) {
+  if (!n || !n.ID) return ''; const id = n.ID, ns = T('Notas').filter(x => x.ID !== id), cit = ns.filter(x => String(x.Html || '').includes(`data-id="${id}"`));
+  const mesma = n.Ref ? ns.filter(x => x.Ref === n.Ref && !cit.includes(x)) : [], vers = (ntVerLer()[id] || []).length;
+  if (!cit.length && !mesma.length && !vers) return '';
+  const it = x => `<button class="nt-bl-i" data-a="verNota" data-id="${esc(x.ID)}">${iconeNota(x)} ${esc(tituloNota(x))}</button>`, o = origemNota(n);
+  return `<div class="nt-bl" contenteditable="false">${cit.length ? `<small>Citada em</small><div>${cit.map(it).join('')}</div>` : ''}${mesma.length ? `<small>Também sobre ${esc(o ? o[1] : 'o mesmo item')}</small><div>${mesma.map(it).join('')}</div>` : ''}
+    ${vers ? `<button class="nt-bl-v" data-a="ntVersoes">${ic('ntHist')} ${plural(vers, 'versão guardada', 'versões guardadas')}</button>` : ''}</div>`;
+}
+
+/* ----- Status de salvamento: Salvando, Salvo, Offline (na fila), Erro ----- */
+const NT_ST = { salvando: 'Salvando…', salvo: 'Salvo', offline: 'Offline · vai sincronizar', erro: 'Erro ao salvar' };
+function ntStatus(s) { E.ntSt = s; document.querySelectorAll('.nt-st').forEach(el => { el.className = 'nt-st ' + s; el.textContent = NT_ST[s] || ''; el.title = s === 'offline' ? 'Guardado no aparelho. Envia sozinho quando a internet voltar.' : ''; });
+  clearTimeout(ntStatus.t); if (s === 'salvando') ntStatus.t = setTimeout(() => { if (E.ntSt === 'salvando') ntStatus(navigator.onLine ? 'salvo' : 'offline'); }, 3000); }
+{ const g0 = gravar; gravar = async function (fn, tab) { const nota = tab === 'Notas'; if (nota) ntStatus('salvando'); try { const r = await g0.apply(this, arguments); if (nota) ntStatus(r && r.__offline || !navigator.onLine ? 'offline' : 'salvo'); return r; } catch (e) { if (nota) ntStatus('erro'); throw e; } }; }
+{ const gn0 = gravarNota; gravarNota = function () { if (E.nota && $('ntDoc')) { ntStatus('salvando'); if (!E.ntVerEm || Date.now() - E.ntVerEm > 600000) setTimeout(() => ntVerGuardar(E.nota, 'edição'), 0); } return gn0.apply(this, arguments); }; }
+addEventListener('online', () => { if (E.ntSt === 'offline') setTimeout(() => ntStatus((ls.get(FILA) || []).length ? 'offline' : 'salvo'), 1500); });
+addEventListener('offline', () => { if (E.ntSt === 'salvo') ntStatus('offline'); });
+
+/* ----- Cursor preservado quando o editor é redesenhado ----- */
+function ntCaretOff(d) { const s = getSelection(); if (!s.rangeCount || !d.contains(s.anchorNode)) return null; const r = document.createRange(); r.selectNodeContents(d); r.setEnd(s.anchorNode, s.anchorOffset); return r.toString().length; }
+function ntCaretPor(d, off) { if (off == null) return; const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); let n, k = 0; while ((n = w.nextNode())) { if (k + n.length >= off) { const r = document.createRange(); r.setStart(n, off - k); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; } k += n.length; } }
+
+/* ----- Extras do editor (rodam a cada desenho do editor, no PC e no telefone) ----- */
+{ const d0 = desenharNota; desenharNota = function () {
+    const d = $('ntDoc'), mesma = d && E.nota && E.ntUlt === E.nota.ID, off = mesma ? ntCaretOff(d) : null, foco = mesma && document.activeElement === d;
+    if (E.nota && E.ntUlt !== E.nota.ID) { const salva = T('Notas').find(x => x.ID === E.nota.ID); if (salva) ntVerGuardar(salva, 'abertura'); E.ntUlt = E.nota.ID; }
+    const x = d0.apply(this, arguments); try { ntEditorExtras(); if (foco && $('ntDoc')) { $('ntDoc').focus({ preventScroll: true }); ntCaretPor($('ntDoc'), off); } } catch (e) {} return x; }; }
+function ntEditorExtras() {
+  const d = $('ntDoc'), pn = d && d.closest('.painel'); if (!d || !pn) return;
+  const acs = pn.querySelector('.nb-acs'); if (acs && !acs.querySelector('.nt-st')) acs.insertAdjacentHTML('afterbegin', `<span class="nt-st ${E.ntSt || ''}" aria-live="polite"></span><button class="ibtn nt-cmd-b" data-a="ntPaleta" aria-label="Comandos" title="Comandos (${ntK()}+K)">${ic('ntCmd')}</button>`);
+  ntStatus(E.ntSt === 'salvando' ? 'salvando' : (E.ntSt || 'salvo'));
+  const bl = ntBacklinks(E.nota), velho = pn.querySelector('.nt-bl'); if (velho) velho.remove(); if (bl) d.insertAdjacentHTML('afterend', bl);
+  ntTabelasVista(d); ntCodigos(d);
+  if (!d.dataset.ntx) { d.dataset.ntx = 1; d.addEventListener('paste', ntColar); d.addEventListener('drop', ntSoltar); d.addEventListener('dragover', e => { if ([...(e.dataTransfer.items || [])].some(i => i.kind === 'file')) e.preventDefault(); });
+    d.addEventListener('click', ntCliqueDoc); d.addEventListener('dblclick', e => { const im = e.target.closest('figure.nb-img img'); if (im) ntGaleria(im); });
+    d.addEventListener('focusout', e => { const pre = e.target.closest && e.target.closest('pre.nb-code.hl'); if (pre) ntRealce(pre); }); }
+  document.body.classList.toggle('nt-largo', !!E.ntLargo); document.body.classList.toggle('nt-foco-m', !!E.ntFoco && !ntDesk());
+  const sair = pn.querySelector('.nt-foco-sair'); if (E.ntFoco && !ntDesk()) { if (!sair) pn.insertAdjacentHTML('beforeend', `<button class="nt-foco-sair" data-a="ntFoco">${ic('ntRed')} Sair do foco</button>`); } else if (sair) sair.remove();
+}
+Object.assign(ACOES, { ntRapida: () => ntRapida(), ntVersoes: () => ntVersoes(),
+  ntFoco: () => { E.ntFoco = !E.ntFoco; document.querySelectorAll('[data-a="ntFoco"]').forEach(b => b.remove()); ntDock(); ntEditorExtras(); } });
+
+/* ----- Imagens: colar, arrastar, compressão, tamanho, alinhamento, legenda e galeria ----- */
+const NtMidia = { // camada de mídia: hoje grava na galeria (base64, 1 documento por imagem); amanhã troca para o Storage sem mudar quem chama
+  async comprimir(arq, max = 1600, alvo = 260000) { const url = URL.createObjectURL(arq); try { const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = url; });
+      const k = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      const webp = cv.toDataURL('image/webp', .8).startsWith('data:image/webp'), tipo = webp ? 'image/webp' : 'image/jpeg'; let q = .82, d = cv.toDataURL(tipo, q); while (d.length > alvo && q > .35) { q -= .08; d = cv.toDataURL(tipo, q); }
+      if (d.length > alvo) { cv.width = Math.round(cv.width * .7); cv.height = Math.round(cv.height * .7); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); d = cv.toDataURL(tipo, .7); } return d; } finally { URL.revokeObjectURL(url); } },
+  guardar(src) { if (!modoFirebase()) return { src }; const fid = 'n' + uid(); gravarFotoNuvem(fid, src); return { src, fid }; },
+};
+function ntFigura(m) { const fig = document.createElement('figure'); fig.className = 'nb-img'; fig.setAttribute('contenteditable', 'false'); const img = document.createElement('img'); if (m.fid) img.setAttribute('data-f', m.fid); img.src = m.src; fig.appendChild(img); return fig; }
+async function ntInserirImagens(arqs, onde) {
+  const d = $('ntDoc'); if (!d) return; const imgs = [...arqs].filter(f => /^image\//.test(f.type)).slice(0, 10); if (!imgs.length) return false; ntStatus('salvando');
+  let ref = onde && d.contains(onde) ? ntBloco(d, onde) : blocoAtual(); for (const f of imgs) { let src; try { src = await NtMidia.comprimir(f); } catch (e) { toast('Não deu para abrir essa imagem.', true); continue; }
+    const fig = ntFigura(NtMidia.guardar(src)); if (ref && ref.parentNode === d) { if (!ref.textContent.trim() && !ref.querySelector('img,table,hr')) { ref.replaceWith(fig); } else ref.after(fig); } else d.append(fig); ref = fig; }
+  if (ref) { const p = document.createElement('p'); p.innerHTML = '<br>'; ref.after(p); caretEm(p); } salvarDoc(); return true;
+}
+function ntSoltar(e) { const fs = e.dataTransfer && e.dataTransfer.files; if (!fs || ![...fs].some(f => /^image\//.test(f.type))) return; e.preventDefault();
+  const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null; ntInserirImagens(fs, r && r.startContainer.nodeType === 1 ? r.startContainer : r && r.startContainer.parentElement); }
+function ntCliqueDoc(e) { const fig = e.target.closest('figure.nb-img'); if (fig && $('ntDoc').contains(fig) && !e.target.closest('figcaption')) { e.preventDefault(); ntImgBarra(fig); } }
+function ntImgFecha() { const b = $('nbImgBar'); if (b) b.remove(); const o = $('nbImgSel'); if (o) o.remove(); }
+function ntImgBarra(fig) {
+  ntImgFecha(); const bar = document.createElement('div'); bar.id = 'nbImgBar'; bar.className = 'nb-imgbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Imagem');
+  const w = fig.style.width || '', al = (fig.className.match(/\bal-(e|c|d)\b/) || [])[1] || 'c';
+  bar.innerHTML = [['w:25%', '25%'], ['w:50%', '50%'], ['w:100%', '100%'], ['w:full', 'Inteira']].map(([k, t]) => `<button data-ntimg="${k}" class="${(k === 'w:full' ? fig.classList.contains('larga') : !fig.classList.contains('larga') && (w || '100%') === k.slice(2)) ? 'on' : ''}">${t}</button>`).join('')
+    + '<i class="nb-fs"></i>' + [['al:e', '⟸', 'À esquerda'], ['al:c', '⟺', 'No centro'], ['al:d', '⟹', 'À direita']].map(([k, t, n]) => `<button data-ntimg="${k}" class="${al === k.slice(3) ? 'on' : ''}" aria-label="${n}" title="${n}">${t}</button>`).join('')
+    + `<i class="nb-fs"></i><button data-ntimg="cap" title="Legenda">Aa</button><button data-ntimg="ver" aria-label="Ver em tela cheia" title="Ver em tela cheia">⤢</button><button data-ntimg="del" aria-label="Apagar imagem" title="Apagar imagem">✕</button>`;
+  bar.addEventListener('mousedown', e => e.preventDefault()); document.body.appendChild(bar);
+  const sel = document.createElement('div'); sel.id = 'nbImgSel'; sel.className = 'nb-imgsel'; sel.innerHTML = '<i class="nb-imgh" title="Arraste para mudar o tamanho"></i>'; document.body.appendChild(sel);
+  const pos = () => { if (!fig.isConnected) return ntImgFecha(); const r = (fig.querySelector('img') || fig).getBoundingClientRect(); Object.assign(sel.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    const bw = bar.offsetWidth; bar.style.left = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)) + 'px'; bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + 'px'; };
+  pos(); const pn = fig.closest('.painel'); const onSc = () => pos(); pn && pn.addEventListener('scroll', onSc, { passive: true });
+  const fim = () => { salvarDoc(); pos(); };
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-ntimg]'); if (!b) return; const [k, v] = b.dataset.ntimg.split(':');
+    if (k === 'w') { fig.classList.toggle('larga', v === 'full'); fig.style.width = v === 'full' || v === '100%' ? '' : v; } if (k === 'al') { fig.classList.remove('al-e', 'al-c', 'al-d'); if (v !== 'c') fig.classList.add('al-' + v); }
+    if (k === 'cap') { let c = fig.querySelector('figcaption'); if (!c) { c = document.createElement('figcaption'); c.setAttribute('contenteditable', 'true'); c.innerHTML = '<br>'; fig.appendChild(c); } ntImgFecha(); c.focus(); caretEm(c); salvarDoc(); return; }
+    if (k === 'ver') { ntImgFecha(); return ntGaleria(fig.querySelector('img')); } if (k === 'del') { const p = fig.nextElementSibling; fig.remove(); ntImgFecha(); if (p) caretEm(p, false); salvarDoc(); return; }
+    ntImgBarra(fig); fim(); });
+  sel.querySelector('.nb-imgh').addEventListener('pointerdown', e => { e.preventDefault(); const h = e.currentTarget, dw = $('ntDoc').getBoundingClientRect().width, x0 = e.clientX, w0 = (fig.querySelector('img') || fig).getBoundingClientRect().width; h.setPointerCapture(e.pointerId);
+    const mv = ev => { const pct = Math.max(15, Math.min(100, Math.round((w0 + ev.clientX - x0) / dw * 100))); fig.classList.remove('larga'); fig.style.width = pct >= 99 ? '' : pct + '%'; pos(); };
+    const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); fim(); ntImgBarra(fig); }; h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); });
+  setTimeout(() => document.addEventListener('pointerdown', function fora(e) { if (!e.target.closest('#nbImgBar, #nbImgSel') && !(e.target.closest('figure.nb-img') === fig)) { ntImgFecha(); pn && pn.removeEventListener('scroll', onSc); document.removeEventListener('pointerdown', fora, true); } }, true), 0);
+}
+function ntGaleria(img0) {
+  const d = $('ntDoc'), imgs = d ? [...d.querySelectorAll('figure.nb-img img')].filter(i => i.src) : [img0]; let i = Math.max(0, imgs.indexOf(img0)); if (!imgs.length) return;
+  const g = document.createElement('div'); g.id = 'ntGal'; g.className = 'nt-gal'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Imagens da página');
+  g.innerHTML = `<button class="nt-gal-x" aria-label="Fechar">${ic('x')}</button>${imgs.length > 1 ? '<button class="nt-gal-n a" aria-label="Anterior">‹</button><button class="nt-gal-n p" aria-label="Próxima">›</button>' : ''}<figure><img alt=""><figcaption></figcaption></figure><small class="nt-gal-c"></small>`;
+  document.body.appendChild(g); const mostra = () => { const im = imgs[i], cap = im.closest('figure').querySelector('figcaption'); g.querySelector('img').src = im.src; g.querySelector('figcaption').textContent = cap ? cap.textContent.trim() : ''; g.querySelector('.nt-gal-c').textContent = imgs.length > 1 ? `${i + 1} de ${imgs.length}` : ''; };
+  const fecha = () => { g.remove(); removeEventListener('keydown', tecla, true); }, vai = k => { i = (i + k + imgs.length) % imgs.length; mostra(); };
+  const tecla = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecha(); } if (e.key === 'ArrowRight') vai(1); if (e.key === 'ArrowLeft') vai(-1); };
+  addEventListener('keydown', tecla, true); g.addEventListener('click', e => { if (e.target.closest('.nt-gal-x') || e.target === g) fecha(); if (e.target.closest('.nt-gal-n.a')) vai(-1); if (e.target.closest('.nt-gal-n.p')) vai(1); });
+  let x0 = null; g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); g.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) vai(dx < 0 ? 1 : -1); x0 = null; });
+  mostra();
+}
+
+/* ----- Colagem inteligente: imagem, planilha (Excel/Sheets), HTML de fora limpo, Markdown ----- */
+function ntColar(e) {
+  const cd = e.clipboardData; if (!cd) return; const fs = [...(cd.files || [])];
+  if (fs.some(f => /^image\//.test(f.type))) { e.preventDefault(); ntInserirImagens(fs); return; }
+  const txt = cd.getData('text/plain') || '', html = cd.getData('text/html') || '', td = tdAtual();
+  if (td && /\t|\n./.test(txt.replace(/\r/g, '').replace(/\n$/, ''))) { e.preventDefault(); return ntColarTabela(td, txt); }
+  if (td) return; // dentro da célula: o padrão já cola texto
+  if (e.target.closest && e.target.closest('pre')) { e.preventDefault(); document.execCommand('insertText', false, txt); return; }
+  if (html && !/data-ntx-int/.test(html)) { e.preventDefault(); let h = limpaHtml(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(meta|style|script|title)[^>]*>[\s\S]*?<\/\1>/gi, ''));
+    const t = document.createElement('template'); t.innerHTML = h; t.content.querySelectorAll('*').forEach(el => { if (!['IMG'].includes(el.tagName)) { el.removeAttribute('style'); if (!/^(nb-|fx)/.test(el.className || '')) el.removeAttribute('class'); } if (el.tagName === 'IMG' && !/^data:image\//.test(el.getAttribute('src') || '')) el.remove(); if (el.tagName === 'SPAN' && !el.attributes.length) el.replaceWith(...el.childNodes); });
+    document.execCommand('insertHTML', false, t.innerHTML || esc(txt)); salvarDoc(); return; }
+  if (txt && pareceMd(txt) && txt.includes('\n')) { e.preventDefault(); document.execCommand('insertHTML', false, limpaHtml(mdParaHtml(txt))); salvarDoc(); toast('Markdown convertido ✓', false, { txt: 'Colar como texto', fn: () => { document.execCommand('undo'); document.execCommand('insertText', false, txt); salvarDoc(); } }); }
+}
+function ntColarTabela(td, txt) {
+  const linhas = txt.replace(/\r/g, '').replace(/\n$/, '').split('\n').map(l => l.split('\t')), tb = td.closest('table'), tbody = tb.tBodies[0] || tb; let tr = td.parentNode; const c0 = td.cellIndex;
+  const precisaCols = c0 + Math.max(...linhas.map(l => l.length)), cols = () => Math.max(...[...tb.rows].map(r => r.cells.length));
+  while (cols() < precisaCols) [...tb.rows].forEach(r => { const n = document.createElement('td'); n.innerHTML = '<br>'; r.appendChild(n); });
+  linhas.forEach((l, k) => { if (k) { if (!tr.nextElementSibling) { const n = document.createElement('tr'); for (let j = 0; j < cols(); j++) { const c = document.createElement('td'); c.innerHTML = '<br>'; n.appendChild(c); } tbody.appendChild(n); } tr = tr.nextElementSibling; }
+    l.forEach((v, j) => { const c = tr.cells[c0 + j]; if (!c || c.dataset.tipo) return; delete c.dataset.fx; c.classList.remove('fx', 'fx-rot'); c.textContent = v.trim(); if (!c.textContent) c.innerHTML = '<br>'; }); });
+  calcTabelas($('ntDoc')); salvarDoc(); ntTabelasVista($('ntDoc')); toast(`Colado: ${linhas.length} ${linhas.length > 1 ? 'linhas' : 'linha'} ✓`);
+}
+/* ----- Tabelas: cartões no celular (rótulo vem do cabeçalho) e gráfico rápido de uma coluna ----- */
+function ntTabelasVista(d) { (d || document).querySelectorAll('table.nb-tb').forEach(tb => { const cab = tb.rows[0] ? [...tb.rows[0].cells].map(c => c.textContent.trim()) : []; [...tb.rows].forEach((r, i) => [...r.cells].forEach((c, j) => { if (i && cab[j]) c.dataset.h = cab[j]; else delete c.dataset.h; })); }); }
+{ const f0 = nbF; nbF = function (k) {
+    if (k === 'tCards') { const td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null), tb = td && td.closest('table'); if (!tb) return toast('Toque numa célula da tabela primeiro.'); tb.classList.toggle('cartoes'); ntTabelasVista(); salvarDoc(); fecharMenuNb(); return toast(tb.classList.contains('cartoes') ? 'No celular, a tabela aparece em cartões' : 'Tabela normal de novo'); }
+    if (k === 'tGraf') { const td = tdAtual() || (E.nbTd && E.nbTd.isConnected ? E.nbTd : null); if (!td) return toast('Toque numa célula da coluna primeiro.'); fecharMenuNb(); return ntGrafico(td); }
+    return f0.apply(this, arguments); }; }
+function ntGrafico(td) {
+  const tb = td.closest('table'), j = td.cellIndex, rows = [...tb.rows], num = t => { const v = parseFloat(String(t).replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(v) ? v : null; };
+  const dados = rows.slice(1).map(r => [(r.cells[0] && r.cells[0].textContent.trim()) || '', num(r.cells[j] && r.cells[j].textContent)]).filter(x => x[1] != null).slice(0, 24);
+  if (!dados.length) return toast('Essa coluna não tem números.', true);
+  const tit = (rows[0].cells[j] && rows[0].cells[j].textContent.trim()) || 'Valores', W = 560, H = 300, m = { l: 92, r: 54, t: 16, b: 8 }, alto = Math.min(26, (H - m.t - m.b) / dados.length - 6), max = Math.max(...dados.map(x => Math.abs(x[1]))) || 1;
+  const fmtN = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 2 }), h = m.t + dados.length * (alto + 6) + m.b;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" font-family="system-ui, sans-serif"><rect width="${W}" height="${h}" fill="#ffffff"/>${dados.map(([n, v], i) => { const y = m.t + i * (alto + 6), w = Math.max(2, Math.abs(v) / max * (W - m.l - m.r));
+      return `<text x="${m.l - 8}" y="${y + alto / 2 + 4}" text-anchor="end" font-size="12" fill="#475569">${esc(String(n).slice(0, 14))}</text><rect x="${m.l}" y="${y}" width="${w}" height="${alto}" rx="4" fill="${v < 0 ? '#dc2626' : '#2563eb'}"/><text x="${m.l + w + 6}" y="${y + alto / 2 + 4}" font-size="12" font-weight="700" fill="#0f172a">${fmtN(v)}</text>`; }).join('')}</svg>`;
+  ntCamada(`<b class="nt-cm-t">📊 ${esc(tit)}</b><div class="nt-graf">${svg}</div><div class="nt-cm-ac"><button class="btn sec2" data-ntcm="x">Fechar</button><button class="btn pri" id="ntGrafIns">Inserir na página</button></div>`, c => c.querySelector('#ntGrafIns').addEventListener('click', async () => {
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode(); const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = h * 2; const x = cv.getContext('2d'); x.scale(2, 2); x.drawImage(img, 0, 0);
+    const fig = ntFigura(NtMidia.guardar(cv.toDataURL('image/png'))); const cap = document.createElement('figcaption'); cap.setAttribute('contenteditable', 'true'); cap.textContent = tit; fig.appendChild(cap); tb.after(fig); ntCamadaFecha(); salvarDoc(); toast('Gráfico inserido ✓'); }), 'nt-cm-larga');
+}
+/* ----- Blocos de código: linguagem, copiar e destaque sob demanda ----- */
+const NT_LANGS = [['', 'Texto'], ['js', 'JavaScript'], ['py', 'Python'], ['html', 'HTML'], ['css', 'CSS'], ['sql', 'SQL'], ['json', 'JSON'], ['sh', 'Terminal']];
+const NT_KW = { js: 'const|let|var|function|return|if|else|for|while|class|new|import|from|export|async|await|try|catch|true|false|null|undefined|this', py: 'def|return|if|elif|else|for|while|class|import|from|as|try|except|True|False|None|lambda|with|in|and|or|not|self', sql: 'select|from|where|join|left|right|inner|on|group|by|order|insert|into|values|update|set|delete|create|table|and|or|not|null|as|limit', css: '', html: '', json: 'true|false|null', sh: 'cd|ls|echo|git|npm|sudo|export|if|then|fi|for|do|done' };
+function ntRealce(pre) { const lang = pre.dataset.lang || '', t = pre.textContent; if (!pre.classList.contains('hl')) { pre.textContent = t; return; }
+  const kw = NT_KW[lang] ? new RegExp(`\\b(${NT_KW[lang]})\\b`, lang === 'sql' ? 'gi' : 'g') : null, com = lang === 'py' || lang === 'sh' ? /#.*$/gm : lang === 'sql' ? /--.*$/gm : lang === 'html' ? /<!--[\s\S]*?-->/g : /\/\/.*$|\/\*[\s\S]*?\*\//gm;
+  const partes = []; const re = new RegExp(`(${com.source})|("(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|\`(?:\\\\.|[^\`\\\\])*\`)|(\\b\\d+(?:\\.\\d+)?\\b)${kw ? '|' + kw.source : ''}`, 'g' + (lang === 'sql' ? 'i' : '') + (com.flags.includes('m') ? 'm' : ''));
+  let k = 0, m; while ((m = re.exec(t))) { if (m.index > k) partes.push(esc(t.slice(k, m.index))); const c = m[1] ? 'tk-c' : m[2] ? 'tk-s' : m[3] ? 'tk-n' : 'tk-k'; partes.push(`<span class="${c}">${esc(m[0])}</span>`); k = m.index + m[0].length; if (!m[0].length) re.lastIndex++; }
+  partes.push(esc(t.slice(k))); pre.innerHTML = partes.join('') || '<br>'; }
+function ntCodigos(d) { (d || document).querySelectorAll('pre.nb-code.hl').forEach(ntRealce); }
+function ntCodeBarra() {
+  const s = getSelection(), d = $('ntDoc'), pre = d && s.rangeCount && s.anchorNode && (s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement).closest('#ntDoc pre'); let b = $('nbCodeBar');
+  if (!pre) { if (b && !b.matches(':hover') && !b.contains(document.activeElement)) b.remove(); return; }
+  if (!b || b.pre !== pre) { if (b) b.remove(); b = document.createElement('div'); b.id = 'nbCodeBar'; b.className = 'nb-codebar'; b.pre = pre; if (!pre.classList.contains('nb-code')) pre.classList.add('nb-code');
+    b.innerHTML = `<select aria-label="Linguagem">${NT_LANGS.map(([k, n]) => `<option value="${k}" ${pre.dataset.lang === k || (!pre.dataset.lang && !k) ? 'selected' : ''}>${n}</option>`).join('')}</select><button data-ntcode="hl" class="${pre.classList.contains('hl') ? 'on' : ''}" title="Colorir o código">Cores</button><button data-ntcode="cp" title="Copiar o código">Copiar</button>`;
+    b.querySelector('select').addEventListener('change', e => { if (e.target.value) pre.dataset.lang = e.target.value; else delete pre.dataset.lang; ntRealce(pre); salvarDoc(); });
+    b.addEventListener('mousedown', e => { if (e.target.tagName !== 'SELECT') e.preventDefault(); });
+    b.addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.ntcode; if (k === 'cp') { navigator.clipboard && navigator.clipboard.writeText(pre.textContent).then(() => toast('Código copiado ✓')); } if (k === 'hl') { pre.classList.toggle('hl'); e.target.classList.toggle('on'); ntRealce(pre); salvarDoc(); } });
+    document.body.appendChild(b); }
+  const r = pre.getBoundingClientRect(); b.style.left = Math.max(8, r.right - b.offsetWidth - 6) + 'px'; b.style.top = Math.max(8, r.top - b.offsetHeight - 4) + 'px';
+}
+document.addEventListener('selectionchange', () => { cancelAnimationFrame(ntCodeBarra.r); ntCodeBarra.r = requestAnimationFrame(ntCodeBarra); });
+
+/* ----- Alça no toque: aparece ao lado do bloco onde está o cursor (sem precisar de hover) ----- */
+document.addEventListener('selectionchange', () => { if (ntFino() || ntArr) return; const s = getSelection(), d = $('ntDoc'), a = $('nbAlca'); if (!d || !a || !s.rangeCount || !d.contains(s.anchorNode)) return;
+  const b = ntBloco(d, s.anchorNode); if (!b) return; a.bloco = b; const rb = b.getBoundingClientRect(), rd = d.getBoundingClientRect(); a.hidden = false; a.classList.add('toque');
+  a.style.left = '0px'; a.style.top = Math.round(rb.top + Math.min(rb.height, 30) / 2 - 16) + 'px'; });
+
+/* ----- Atalhos dentro do editor (PC) ----- */
+document.addEventListener('keydown', e => {
+  const d = $('ntDoc'); if (!d || !e.target || !e.target.closest || !e.target.closest('#ntDoc')) { if (e.key === 'Escape' && ($('ntCamada') || $('nbImgBar'))) { ntCamadaFecha(); ntImgFecha(); e.preventDefault(); e.stopPropagation(); } return; }
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && !e.shiftKey && !e.altKey && e.code === 'KeyD') { e.preventDefault(); return nbF('dup'); }
+  if (e.altKey && e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); return nbF(e.key === 'ArrowUp' ? 'up' : 'down'); }
+  if (e.key === 'Escape') { const f = $('nbFlut'), m = $('nbAlcaMenu'); if ((f && !f.hidden) || m || $('nbImgBar')) { e.preventDefault(); e.stopPropagation(); if (m) m.remove(); ntImgFecha(); getSelection().collapseToEnd(); ntAlcaEsconde(); return; } }
+}, true);
