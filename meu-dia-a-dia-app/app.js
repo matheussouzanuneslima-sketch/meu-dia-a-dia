@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '403', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '404', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3662,7 +3662,7 @@ function telaLeitura() {
       ${capa(l)}<div class="lk-t"><b>${esc(l.Titulo)}</b><small>${esc(l.Autor || '')}</small></div></div>`;
   };
   return `${cabeca('Leitura', '', `<button class="ibtn foco-mini" data-a="focoDe" data-d="Leitura" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button>`)}
-  <div class="faixa"><div><b>${lidosAno}</b><small>Lidos em ${ano}</small></div><div><b>${lendo.length}</b><small>Lendo</small></div><div><b>${fila}</b><small>Na fila</small></div><div><b class="pos">${ls.filter(l => l.Status === 'Lido').length}</b><small>Lidos no total</small></div></div>
+  <div class="faixa"><div><b>${lidosAno}</b><small>Em ${ano}</small></div><div><b>${lendo.length}</b><small>Lendo</small></div><div><b>${fila}</b><small>Na fila</small></div><div><b class="pos">${ls.filter(l => l.Status === 'Lido').length}</b><small>Lidos</small></div></div>
   ${lendo.length ? `<div class="tsec"><b>Lendo agora</b></div><div class="lendo-g lk-grade">${lendo.map(cardLendo).join('')}</div>` : ''}
   ${cartaoCitacao()}
   <div class="tsec" style="margin-top:16px"><b>Estante</b></div>
@@ -3691,7 +3691,7 @@ function telaFilmes() {
   const cont = f => `<div class="fm-cont" data-a="verFilme" data-id="${esc(f.ID)}">${f.Capa ? `<div class="bg" style="background-image:url('${esc(f.Capa)}')"></div>` : `<div class="bg" style="background:linear-gradient(135deg,${corLivro(f)},#111)"></div>`}
       <div class="tx"><small>SÉRIE${f.Onde ? ' · ' + esc(f.Onde).toUpperCase() : ''}</small><b>${esc(f.Titulo)}</b></div></div>`;
   return `${cabeca('Filmes e séries', '', `<button class="ibtn rl-ico" data-a="roleta" aria-label="Sortear o que assistir" title="O que assistir hoje?">${ic('dice')}</button>`)}
-  <div class="faixa"><div><b>${vistosAno}</b><small>Vistos em ${ano}</small></div><div><b>${vendo.length}</b><small>Assistindo</small></div><div><b>${fila}</b><small>Na lista</small></div><div><b class="pos">${media == null ? '—' : media.toFixed(1).replace('.', ',')}</b><small>Nota média</small></div></div>
+  <div class="faixa"><div><b>${vistosAno}</b><small>Em ${ano}</small></div><div><b>${vendo.length}</b><small>Assistindo</small></div><div><b>${fila}</b><small>Na lista</small></div><div><b class="pos">${media == null ? '—' : media.toFixed(1).replace('.', ',')}</b><small>Nota</small></div></div>
   ${vendo.length ? `<div class="tsec"><b>Assistindo</b></div><div class="fm-row">${vendo.map(cont).join('')}</div>` : ''}
   <div class="tsec" style="margin-top:14px"><b>Minha lista</b><button data-a="novoFilme">+ adicionar</button></div>
   <div class="chips fm-filtros">${['Todos'].concat(ST_FILME).map(s => `<button class="chip ${aba === s ? 'on' : ''}" data-a="abaFilmes" data-v="${s}">${s === 'Visto' ? 'Vistos' : s}<em>${s === 'Todos' ? fs.length : fs.filter(f => f.Status === s).length}</em></button>`).join('')}<button class="chip fm-tipo ${tipo !== 'Todos' ? 'on' : ''}" data-a="tipoFilmes" data-v="${tipo === 'Todos' ? 'Filme' : tipo === 'Filme' ? 'Série' : 'Todos'}" title="Trocar entre filmes e séries">${ic('film')}<span>${tipo === 'Todos' ? 'Tudo' : tipo === 'Filme' ? 'Filmes' : 'Séries'}</span></button></div>
@@ -6004,7 +6004,7 @@ function resumoSemana(ini) {
   const hum = T('Diario').filter(d => dentro(String(d.Data)) && num(d.Humor)), mh = hum.length ? hum.reduce((a, d) => a + num(d.Humor), 0) / hum.length : null;
   const itens = [];
   if (pHab != null) itens.push(['Hábitos', Math.round(pHab * 100) + '%', '']);
-  if (gasto) itens.push(['Gastou', brlCurto(gasto), gastoAnt ? (gasto <= gastoAnt ? '− ' + brlCurto(gastoAnt - gasto) + ' que a anterior' : '+ ' + brlCurto(gasto - gastoAnt) + ' que a anterior') : '']);
+  if (gasto) itens.push(['Gastou', brlCurto(gasto), gastoAnt ? (gasto <= gastoAnt ? brlCurto(gastoAnt - gasto) + ' a menos' : brlCurto(gasto - gastoAnt) + ' a mais') : '']);
   if (treinos) itens.push(['Treinos', String(treinos), '']);
   if (filmes) itens.push(['Filmes e séries', String(filmes), '']);
   if (mh != null) itens.push(['Humor médio', mh.toFixed(1).replace('.', ','), HUMOR[Math.round(mh)].n]);
@@ -15978,9 +15978,12 @@ Object.assign(ACOES, {
 
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
 function caberLinha() {
-  const fit = e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > 5 && n++ < 60) { f -= .5; alvo.style.fontSize = f + 'px'; } return [alvo, f]; };
-  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta'].forEach(sel => {
-    const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.fontSize = min + 'px'); }); }
+  const fit = e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > 5 && n++ < 60) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
+  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .ext .t > small', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
+    const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', min + 'px', 'important')); });
+  /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
+  document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b').forEach(fit);
+  document.querySelectorAll('#main .stk-n, #main .mt2-vazio').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
 (() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
 
 /* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */

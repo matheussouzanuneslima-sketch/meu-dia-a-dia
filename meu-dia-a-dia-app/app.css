@@ -6781,3 +6781,14 @@
   :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc) > b, :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc) > em, :is(html[data-bxf="claude"] .bc:not(.costas):not(.vazio):not(.bx-fpv .bc), .bx-fpv[data-bxp="claude"] .bc)::before { visibility: hidden !important; }
   .bc[data-r="A"] { --bxc: 0; } .bc[data-r="2"] { --bxc: 1; } .bc[data-r="3"] { --bxc: 2; } .bc[data-r="4"] { --bxc: 3; } .bc[data-r="5"] { --bxc: 4; } .bc[data-r="6"] { --bxc: 5; } .bc[data-r="7"] { --bxc: 6; } .bc[data-r="8"] { --bxc: 7; } .bc[data-r="9"] { --bxc: 8; } .bc[data-r="10"] { --bxc: 9; } .bc[data-r="J"] { --bxc: 10; } .bc[data-r="Q"] { --bxc: 11; } .bc[data-r="K"] { --bxc: 12; }
   .bc.n0 { --bxl: 0; } .bc.n1 { --bxl: 1; } .bc.n2 { --bxl: 2; } .bc.n3 { --bxl: 3; }
+  /* Textos de uma linha só (encolhem para caber, sem "…") */
+  .apps .appi, .cabeca .mesano, .est-res .t > b, .mt2-vazio > span, .ext .t > small, .stk-n span, .stk-n em { white-space: nowrap; }
+  .apps .appi, .stk-f small, .hl-nav b { text-overflow: clip !important; }
+  .stk-n { overflow: hidden; }
+  .gx-retro .rt-g em { white-space: nowrap; }
+  .jgc-tx > b, .jg-at button b, .jd-il span > b, .jd-il span > small, .fc-st small, .dt2-st small, .faixa-blocos small, .gy-fogo > span, .dt2-it .t > b, .ag-evr .t > b, .fin-atal button span, .sz-b .btn, .hello small, .top .btnp { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: clip !important; }
+  .jgc-tx > b, .jd-il span > b, .jd-il span > small, .fc-st small, .dt2-st small, .faixa-blocos small, .gy-fogo > span, .dt2-it .t > b, .ag-evr .t > b, .fin-atal button span, .hello small { display: block; }
+  .ag-meta span, .tr-lista .sec .nota, .donut .d span div { white-space: nowrap; }
+  .faixa-blocos small, .saldo2 .comp, .term-l > span, .dt2-bts > *, .dt2-st small, .dt2-hero b { white-space: nowrap !important; hyphens: none !important; overflow: hidden; }
+  .saldo2 .comp { display: block; max-width: 100%; } .term-l > span { display: block; }
+  .mos-g { grid-template-columns: 12px repeat(31, minmax(0, 1fr)); min-width: 0; } .mos { min-width: 0; overflow: hidden; }
