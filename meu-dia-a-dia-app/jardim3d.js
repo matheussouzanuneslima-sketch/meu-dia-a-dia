@@ -180,12 +180,18 @@ function florDeHaste(cab, cor, n, alt, st, rnd, folhaCor = VERDE, larg = .045) {
 }
 function copa(rnd, cores, r = .36, n = 4) { const g = G(em(copaNuvem(r, cores, rnd, 16), 0, r * .6, 0)); for (let i = 0; i < Math.min(n, 4); i++) { const a = i / n * 6.28 + rnd(), rr = r * (.5 + rnd() * .15); g.add(em(copaNuvem(rr, [cores[1 + i % 2], cores[0], cores[2]], rnd, 8), Math.cos(a) * r * .72, r * .35 + rnd() * r * .5, Math.sin(a) * r * .72)); } return g; }
 function pontinhos(grupo, raio, y0, n, cor, tam, rnd, alt = .8) { for (let i = 0; i < n; i++) { const v = new THREE.Vector3(rnd() - .5, rnd() * alt, rnd() - .5).normalize().multiplyScalar(raio); grupo.add(em(esfera(tam, cor, 1, 1, 1, 10), v.x, y0 + v.y, v.z)); } }
+/* Pontinhos (botões, flores, frutos) presos na superfície da copa: mira de fora para o centro e para onde bate na folhagem. */
+function naCopa(c, n, cor, tam, rnd, alt = .8) { c.updateWorldMatrix(true, true); const alvos = []; c.traverse(m => { if (m.isMesh) alvos.push(m); }); if (!alvos.length) return;
+  const caixa = new THREE.Box3().setFromObject(c), ctr = caixa.getCenter(new THREE.Vector3()), R = caixa.getSize(new THREE.Vector3()).length() + .1, ray = new THREE.Raycaster(), pts = [];
+  for (let i = 0, t = 0; pts.length < n && t < n * 6; t++) { const d = new THREE.Vector3(rnd() - .5, rnd() * alt - .12, rnd() - .5).normalize(); ray.set(ctr.clone().addScaledVector(d, R), d.clone().negate()); const h = ray.intersectObjects(alvos, false)[0]; if (!h) continue;
+    const pw = h.point.clone(); if (h.face) pw.addScaledVector(h.face.normal.clone().transformDirection(h.object.matrixWorld), tam * .35); pts.push(c.worldToLocal(pw)); }
+  pts.forEach(v => { const e = em(esfera(tam, cor, 1, 1, 1, 10), v.x, v.y, v.z); e.scale.y = 1 / (c.scale.y || 1); c.add(e); }); }
 function arvoreGen(st, rnd, o) { // o: {cores, tronco, frutos, flores, escala, largura}
   const k = K(st), g = G(), h = (o.h || .75) * k, t = tronco(h, .05 + .03 * k, o.tronco || 0x9a6a48, o.curva ?? .12, rnd); g.add(t); const topo = t.userData.topo;
   const coresCopa = st === 5 && o.coresFlor ? o.coresFlor : o.cores, rc = (o.r || .36) * (.4 + .6 * k); const c = o.forma ? G(em(copaForma(o.forma, rc, coresCopa, rnd), 0, rc * .6, 0)) : copa(rnd, coresCopa, rc, o.n || 4); c.position.set(topo.x, topo.y - .05, topo.z); c.scale.y = o.achata || 1; g.add(c);
-  if (st === 4 && o.botoes) pontinhos(c, (o.r || .36) * 1.05, (o.r || .36) * .6, 14, o.botoes, .02, rnd);
-  if (st === 5 && o.frutos) pontinhos(c, (o.r || .36) * 1.08, (o.r || .36) * .55, o.nf || 12, o.frutos, o.tf || .04, rnd, .7);
-  if (st === 5 && o.flores) pontinhos(c, (o.r || .36) * 1.07, (o.r || .36) * .6, 18, o.flores, .022, rnd);
+  if (st === 4 && o.botoes) naCopa(c, 14, o.botoes, .02, rnd);
+  if (st === 5 && o.frutos) naCopa(c, o.nf || 12, o.frutos, o.tf || .04, rnd, .7);
+  if (st === 5 && o.flores) naCopa(c, 18, o.flores, .022, rnd);
   g.userData.copa = c; return g;
 }
 function palmeira(st, rnd, banana) {
