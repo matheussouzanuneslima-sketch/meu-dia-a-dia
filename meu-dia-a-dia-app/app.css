@@ -6980,3 +6980,10 @@
   .mg-det { margin-top: 22px; display: grid; gap: 8px; } .mg-det h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 2px 2px; } .mg-det h3 svg.i { width: 17px; height: 17px; color: var(--sub); }
   .mg-det details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; } .mg-det details summary { font-weight: 800; cursor: pointer; }
   .mg-det details[open] summary { margin-bottom: 8px; } .mg-det .corpo { line-height: 1.55; font-size: 14.5px; }
+  /* Manual: cada guia é um texto só (passos e detalhes no mesmo cartão, sem separar) */
+  .mg-doc { margin-top: 14px; background: var(--card); border-radius: 22px; padding: 16px 16px 20px; box-shadow: 0 1px 2px rgba(60,45,30,.05), 0 8px 18px -14px rgba(60,45,30,.3); }
+  .mg-doc .mg-p { background: none; box-shadow: none; border-radius: 0; padding: 0 0 14px; }
+  .mg-doc .mg-sub { font-size: 16px; margin: 14px 0 6px; }
+  .mg-doc .mg-texto { font-size: 14.5px; line-height: 1.55; } .mg-doc .mg-texto > :first-child { margin-top: 0; }
+  .mg-doc .mg-texto p { margin: 0 0 10px; } .mg-doc .mg-texto ul, .mg-doc .mg-texto ol { margin: 4px 0 12px; padding-left: 20px; } .mg-doc .mg-texto li { margin: 0 0 6px; }
+  .mg-doc .mg-texto h3, .mg-doc .mg-texto h4 { margin: 16px 0 6px; font-size: 15px; } .mg-doc .mg-texto .tab { overflow-x: auto; margin: 6px 0 12px; }
