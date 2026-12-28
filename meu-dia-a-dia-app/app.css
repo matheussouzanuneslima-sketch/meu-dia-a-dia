@@ -6793,3 +6793,26 @@
   .saldo2 .comp { display: block; max-width: 100%; } .term-l > span { display: block; }
   .mos-g { grid-template-columns: 12px repeat(31, minmax(0, 1fr)); min-width: 0; } .mos { min-width: 0; overflow: hidden; }
   .conq > b, .conq > small, .cfg .t > small, .cfg .t > b, .aj2-l > b { white-space: nowrap !important; overflow: hidden; text-overflow: clip !important; max-width: 100%; display: block; }
+
+  /* Dominó Retrô: peças em azul-petróleo, creme, terracota e mostarda; metade vazia vira um sol */
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas)[data-c="0"], .sk-pv.sk-dc[data-sk="retro"] .dc-p[data-c="0"]) { background: #1f5a6b !important; box-shadow: inset 0 -3px 0 #163f4c, 0 3px 8px rgba(0,0,0,.35) !important; border-color: #163f4c !important; --pip: #e3a83f; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas)[data-c="1"], .sk-pv.sk-dc[data-sk="retro"] .dc-p[data-c="1"]) { background: #f4ebda !important; box-shadow: inset 0 -3px 0 #dccfb6, 0 3px 8px rgba(0,0,0,.35) !important; border-color: #dccfb6 !important; --pip: #1f5a6b; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas)[data-c="2"], .sk-pv.sk-dc[data-sk="retro"] .dc-p[data-c="2"]) { background: #cf5a33 !important; box-shadow: inset 0 -3px 0 #a8431f, 0 3px 8px rgba(0,0,0,.35) !important; border-color: #a8431f !important; --pip: #f6ecd9; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas)[data-c="3"], .sk-pv.sk-dc[data-sk="retro"] .dc-p[data-c="3"]) { background: #dca63f !important; box-shadow: inset 0 -3px 0 #b9862a, 0 3px 8px rgba(0,0,0,.35) !important; border-color: #b9862a !important; --pip: #f6ecd9; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas), .sk-pv.sk-dc[data-sk="retro"] .dc-p) .dc-m b.p::after { background: var(--pip) !important; box-shadow: inset 0 1px 1px rgba(0,0,0,.25) !important; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas), .sk-pv.sk-dc[data-sk="retro"] .dc-p) > u { background: var(--pip) !important; opacity: .85; }
+  :is(html[data-skdc="retro"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas), .sk-pv.sk-dc[data-sk="retro"] .dc-p) .dc-m:not(:has(b.p)) { background: radial-gradient(circle at 50% 100%, var(--pip) 0 26%, transparent 27%), repeating-conic-gradient(from -90deg at 50% 100%, transparent 0 7deg, var(--pip) 7deg 11deg, transparent 11deg 18deg); -webkit-mask: radial-gradient(circle at 50% 100%, #000 0 70%, transparent 71%); mask: radial-gradient(circle at 50% 100%, #000 0 70%, transparent 71%); }
+  /* Xadrez Pastel: casas escuras em degradê (laranja, rosa, lilás, azul), peças de argila */
+  html[data-skxz="pastel"] .xz-tab { background: linear-gradient(135deg, #fb923c, #f472b6 38%, #a78bfa 68%, #60a5fa) !important; }
+  html[data-skxz="pastel"] .xz-c.cl, .sk-pv.sk-xz[data-sk="pastel"] b.cl { background: #fffaf3 !important; }
+  html[data-skxz="pastel"] .xz-c.e { background: transparent !important; } .sk-pv.sk-xz[data-sk="pastel"] b.e { background: linear-gradient(135deg, #f472b6, #a78bfa) !important; }
+  html[data-skxz="pastel"] .xz-pz.w, .sk-pv.sk-xz[data-sk="pastel"] em.w { color: #fbf6ee !important; -webkit-text-stroke: .8px #c9bba6 !important; text-shadow: 0 2px 0 #e2d6c4, 0 4px 6px rgba(80,60,40,.35) !important; }
+  html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b { color: transparent !important; -webkit-text-stroke: 0 !important; -webkit-background-clip: text !important; background-clip: text !important; text-shadow: none !important; filter: drop-shadow(0 3px 3px rgba(60,40,80,.35)); }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="K"] { background-image: linear-gradient(170deg, #c4b5fd,#f9a8d4) !important; }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="Q"] { background-image: linear-gradient(170deg, #5eead4,#3b82f6) !important; }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="R"] { background-image: linear-gradient(170deg, #f9a8d4,#fb923c) !important; }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="B"] { background-image: linear-gradient(170deg, #fde047,#f59e0b) !important; }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="N"] { background-image: linear-gradient(170deg, #c4b5fd,#818cf8) !important; }
+  :is(html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b)[data-t="P"] { background-image: linear-gradient(170deg, #fbbf24,#f472b6) !important; }
+  html[data-skxz="pastel"] .xz-tab:not(.x3d) { box-shadow: 0 0 0 6px #fbcfe8, 0 0 0 9px #f472b6, 0 16px 30px -12px rgba(0,0,0,.55) !important; }
+  html[data-skxz="pastel"] .xz-pz.b, .sk-pv.sk-xz[data-sk="pastel"] em.b { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 3px 3px rgba(60,40,80,.4)) !important; }
