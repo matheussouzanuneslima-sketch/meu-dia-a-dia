@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '413', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '414', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5777,13 +5777,32 @@ function supBotHTML(c, ms) {
 /* Cada texto detalhado do manual fica dentro do guia do mesmo assunto ("Em detalhes"). */
 const MAN_GUIA = { 'Privacidade': 'comecar', 'Como o app se organiza': 'comecar', 'Início': 'inicio', 'Agenda': 'agenda', 'Financeiro': 'financas', 'Hábitos e to-dos': 'habitos', 'Estudos': 'estudos',
   'Leitura': 'leitura', 'Filmes e séries': 'leitura', 'Lugares': 'lugares', 'Anotações': 'notas', 'Vida': 'vida', 'Conquistas e busca': 'paineis', 'Ajustes e avisos': 'aparencia', 'Sem internet e problemas comuns': 'atualizar', 'Instalar e atualizar': 'atualizar' };
+/* Texto detalhado no mesmo visual dos passos: subtítulos viram separadores e cada parágrafo ou item vira um cartão com ícone. */
+const MAN_IC = [[/^(toque|arraste|segure|deslize)|gesto/, 'wand'], [/folga|f[eé]rias|feriado/, 'sun'], [/compromisso|lembrete|aviso|notifica/, 'bell'], [/gasto|saldo|entrada|sa[ií]da|cart[aã]o|fatura|r\$|dinheiro|or[cç]amento|pix/, 'wallet'],
+  [/guard|meta|reserva/, 'piggy'], [/h[aá]bito|to-do|tarefa|rotina/, 'habits'], [/foto|imagem|capa|c[aâ]mera/, 'camera'], [/busca|procur|lupa/, 'search'], [/livro|leitura|p[aá]gina/, 'book'], [/filme|s[eé]rie/, 'film'], [/lugar|viagem|mapa/, 'pin'],
+  [/nota|anota/, 'note'], [/mat[eé]ria|faculdade|prova|curso|estud/, 'cap'], [/treino|academia/, 'dumb'], [/rem[eé]dio|farm[aá]cia/, 'pill'], [/di[aá]rio|humor/, 'smile'], [/conquista|medalha/, 'trophy'], [/compartilh|amigo|convid|convers/, 'users'],
+  [/internet|offline|sincron|nuvem/, 'wifi'], [/atualiz|vers[aã]o/, 'refresh'], [/instal/, 'laptop'], [/apar[eê]ncia|tema|cor|fonte/, 'palette'], [/privacidade|seguran|digital|senha/, 'lock'], [/apag|excluir|lixeira/, 'trash'], [/arrast|toque|segure|gesto/, 'wand'], [/ajuste|configura|engrenagem/, 'gear'], [/presen[cç]a/, 'check'], [/calend|agenda|semana|\bano\b|m[eê]s|data/, 'calendar']];
+const manIcone = (t, pad) => { const x = semAcento(t).toLowerCase(); const m = MAN_IC.find(([re]) => re.test(x)); return m ? m[1] : pad; };
+function manualCartoes(g, termo) {
+  const tm = semAcento((termo || '').trim()).toLowerCase(), marca = tm.length >= 3 ? termo : '', out = []; let n = 0;
+  const cartao = (txt) => { const m = txt.match(/^\*\*([^*]{1,60}?):?\*\*:?\s*(.*)$/s), tit = m && m[2] ? m[1].replace(/:$/, '') : '', corpo = m && m[2] ? m[2] : txt;
+    out.push(`<div class="mg-p mg-d" style="--i:${Math.min(n++, 12)};--c:${g.cor}"><div class="mg-n"><i>${ic(manIcone(tit + ' ' + corpo, g.ic))}</i></div><div class="mg-tx">${tit ? `<b class="mg-dt">${mdManual(tit, marca).replace(/^<p>|<\/p>$/g, '')}</b>` : ''}${mdManual(corpo, marca)}</div></div>`); };
+  detalhesGuia(g.k).forEach(([ti, tx], k, ds) => {
+    if (ds.length > 1 || semAcento(ti) !== semAcento(g.t)) out.push(`<h3 class="mg-sec" style="--c:${g.cor}">${esc(ti)}</h3>`);
+    tx.split(/\n{2,}/).forEach(bl => { const b = bl.trim(); if (!b) return;
+      if (/^\*\*[^*]+\*\*$/.test(b)) return out.push(`<h4 class="mg-sec2">${esc(b.replace(/\*\*/g, '').replace(/:$/, ''))}</h4>`);
+      if (b.startsWith('|')) return out.push(`<div class="mg-p mg-d mg-tab" style="--c:${g.cor}"><div class="mg-tx">${mdManual(b, marca)}</div></div>`);
+      const ls = b.split('\n'); if (ls.every(l => /^(- |\d+\. )/.test(l))) return ls.forEach(l => cartao(l.replace(/^(- |\d+\. )/, '')));
+      cartao(ls.join(' ')); }); });
+  return out.join('');
+}
 const detalhesGuia = k => MANUAL.filter(([t]) => (MAN_GUIA[t] || 'comecar') === k);
 function telaManual() {
   const t = semAcento((E.buscaManual || '').trim());
   if (E.guia) { const g = GUIAS.find(x => x.k === E.guia); if (g) return `<div class="mg-top"><button class="ibtn" data-a="manGuia" data-v="" aria-label="Voltar">${ic('chevl')}</button></div>
     <div class="mg-hero" style="--c:${g.cor}"><span>${ic(g.ic)}</span><h1>${esc(g.t)}</h1><p>${esc(g.r)}</p></div>
-    <div class="mg-doc" style="--c:${g.cor}">${g.p.map(([i, txt, il], n) => `<div class="mg-p" style="--i:${n};--c:${g.cor}"><div class="mg-n"><i>${ic(i)}</i><em>${n + 1}</em></div><div class="mg-tx"><p>${txt}</p>${il || ''}</div></div>`).join('')}
-    ${(() => { const ds = detalhesGuia(g.k), tm = semAcento((E.buscaManual || '').trim()).toLowerCase(); return ds.map(([ti, tx]) => `${ds.length > 1 || semAcento(ti) !== semAcento(g.t) ? `<h3 class="mg-sub">${esc(ti)}</h3>` : ''}<div class="corpo mg-texto">${mdManual(tx, tm.length >= 3 ? E.buscaManual : '')}</div>`).join(''); })()}</div>
+    <div class="mg-passos">${g.p.map(([i, txt, il], n) => `<div class="mg-p" style="--i:${n};--c:${g.cor}"><div class="mg-n"><i>${ic(i)}</i><em>${n + 1}</em></div><div class="mg-tx"><p>${txt}</p>${il || ''}</div></div>`).join('')}
+    ${manualCartoes(g, E.buscaManual)}</div>
     ${(() => { const k = GUIAS.indexOf(g), prox = GUIAS[k + 1]; return prox ? `<button class="mg-prox" data-a="manGuia" data-v="${prox.k}"><small>Próximo</small><b>${esc(prox.t)}</b>${ic('chev')}</button>` : ''; })()}`; }
   const ws = faqPalavras(t), lista = GUIAS.filter(g => { if (t.length < 2) return true; const tx = semAcento(g.t + ' ' + g.r + ' ' + g.p.map(x => x[1]).join(' ') + ' ' + detalhesGuia(g.k).map(x => x[0] + ' ' + x[1]).join(' ')).toLowerCase(); return tx.includes(t) || (ws.length && ws.every(w => tx.includes(w))); });
   return `${cab('', 'Manual')}
