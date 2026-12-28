@@ -332,7 +332,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '408', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '409', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4757,7 +4757,7 @@ function telaInicio() {
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
       <button class="btns" data-a="novoFixo">${ic('money')} Salário e contas fixas</button><button class="btns" data-a="ir" data-v="manual">${ic('book')} Manual</button></div></div>` : '';
-  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> ${esc(nome)}` : ola + '!'), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="irAjustes" aria-label="Configurações">${ic('dots')}</button><button class="avatar ${cfg('Moldura', '') ? 'mold-' + cfg('Moldura', '') : ''}" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
+  return `${cabeca(`<small class="h-mes">${esc(mesAno(hoje).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small>` + (nome ? `<span class="ola">${ola},</span> <span class="ola-n">${esc(nome)}</span>` : `<span class="ola">${ola}!</span>`), '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="irAjustes" aria-label="Configurações">${ic('dots')}</button><button class="avatar ${cfg('Moldura', '') ? 'mold-' + cfg('Moldura', '') : ''}" data-a="editarCfg" data-g="perfil" aria-label="Perfil" style="${avatarHTML().st}">${avatarHTML().html}</button>`)}
   ${faixaFesta()}${passos} <div class="inicio">${cartoes.map(([k, h]) => `<section class="ci ci-${k}">${h}</section>`).join('')}</div>${blocoBem() ? `<div class="ini-desc">${blocoBem()}</div>` : ''}`;
 }
 
@@ -11621,7 +11621,7 @@ function telaJogos() {
     return b; };
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
   return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
-  <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online com quem está nas suas Conversas, ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
+  <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <div class="jg-at">${jgDesafioCard()}<button data-a="jgNumeros">${ic('target')}<b>Números</b></button><button data-a="jgConquistas">${ic('trophy')}<b>Conquistas</b><em>${jgConqs().filter(c => c.ok).length}/${JG_CONQ.length}</em></button><button data-a="jgManuais">${ic('book')}<b>Como jogar</b></button></div>
   <div class="jg-lista">
     ${card('jogoXadrez', 'jk-xz', 'Xadrez', 'CLÁSSICO', xz && !xz.fim ? 'Partida em andamento · continuar' : xr.v || xr.d || xr.e ? `${xr.v || 0} vitórias · ${xr.e || 0} empates · ${xr.d || 0} derrotas` : 'Contra o sistema, a dois ou online', `<i>♞</i>`)}
@@ -15978,12 +15978,15 @@ Object.assign(ACOES, {
 
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
 function caberLinha() {
-  const fit = e => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > 5 && n++ < 60) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
-  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .ext .t > small', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
+  const fit = (e, i, l, min = 5) => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > min && n++ < 60) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
+  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
     const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', min + 'px', 'important')); });
   /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
+  document.querySelectorAll('#main .cabeca h1:not(:has(.ola)), #main .suaagenda .ag .t > span, #main .hl-n b, #main .tsec > b, #main .jd-ambs b, #main .fm2-l .t > b, #main .mt2-vazio > span, #main .h-mes').forEach(e => fit(e, 0, 0, 11));
+  document.querySelectorAll('#main .ext .t > small').forEach(e => fit(e, 0, 0, 10));
+  [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);
-  document.querySelectorAll('#main .stk-n, #main .mt2-vazio').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
+  document.querySelectorAll('#main .stk-n, #main .stk-s').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
 (() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
 
 /* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */

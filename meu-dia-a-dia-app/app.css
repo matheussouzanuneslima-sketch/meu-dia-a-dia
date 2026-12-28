@@ -6832,3 +6832,15 @@
   :is(html[data-skdc="pastel"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas)[data-c="3"], .sk-pv.sk-dc[data-sk="pastel"] .dc-p[data-c="3"]) { background: linear-gradient(160deg, #93c5fd, #60a5fa) !important; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), 0 3px 8px rgba(0,0,0,.35) !important; }
   :is(html[data-skdc="pastel"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas), .sk-pv.sk-dc[data-sk="pastel"] .dc-p) .dc-m b.p::after { background: radial-gradient(circle at 35% 30%, #fff, #fff4fb) !important; box-shadow: 0 1px 1px rgba(0,0,0,.2) !important; } :is(html[data-skdc="pastel"] :is(.bcx.dc, .dc-fant, .dc-voa) .dc-p:not(.costas), .sk-pv.sk-dc[data-sk="pastel"] .dc-p) > u { background: rgba(255,255,255,.8) !important; }
   html[data-skdc="retro"] :is(.bcx.dc, .dc-fant) .dc-p:not(.costas)[data-c="0"] { box-shadow: inset 0 -3px 0 #163f4c, 0 0 0 1.5px rgba(244,235,218,.75), 0 3px 8px rgba(0,0,0,.35) !important; }
+  /* Textos grandes: títulos e nomes não partem no meio da palavra; encolhem para caber */
+  .cabeca h1 { overflow-wrap: normal !important; } .cabeca h1:not(:has(.ola)) { white-space: nowrap; overflow: hidden; }
+  .cabeca h1 :is(.ola, .ola-n) { display: block; white-space: nowrap; overflow: hidden; }
+  .suaagenda .ag .t > span, .hl-n b, .tsec > b, .jd-ambs b, .fm2-l .t > b { text-overflow: clip !important; }
+  .ext .t > small { display: block !important; overflow: hidden; }
+  .acoes-fin button { white-space: nowrap; overflow: hidden; min-width: 0; }
+  .stk-s { overflow: hidden; }
+  .mt2-vazio > span { display: block; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .mt2-vazio { overflow: hidden; }
+  .cabeca .h-mes { display: block; white-space: nowrap; overflow: hidden; }
+  /* Céu claro (tarde/manhã): texto branco ganha uma sombra suave para ler bem sobre o laranja e o amarelo */
+  html:not([data-theme="dark"]) :is(.saldo2.escuro, .ag-hero, .dest-esc) { text-shadow: 0 1px 2px rgba(110, 50, 0, .38), 0 0 1px rgba(110, 50, 0, .25); }
+  html:not([data-theme="dark"]) :is(.saldo2.escuro, .ag-hero, .dest-esc) :is(input, .btn, button.pri, .ver) { text-shadow: none; }
