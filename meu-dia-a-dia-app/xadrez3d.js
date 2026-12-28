@@ -1,8 +1,8 @@
 /* Meu Dia — Xadrez do Jardim em 3D. Peças de plantas e bichos com textura, luz e sombra. Usa three.min.js. */
 (function () {
 'use strict';
-let T = null, R = null, CENA = null, CAM = null, BOARD = null, TAB = null, EL = null, RAF = 0, ATIVO = false, EU = 'w', ON_CASA = null, AZ = 0, AZ_ALVO = 0;
-const FRACO = (() => { try { return (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch (e) { return false; } })();
+let T = null, R = null, CENA = null, CAM = null, BOARD = null, TAB = null, EL = null, ATIVO = false, EU = 'w', ON_CASA = null, AZ = 0, AZ_ALVO = 0;
+const FRACO = (() => { try { return (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch { return false; } })();
 const GC = {}, MC = {}, TX = {};
 function rnd(seed) { let s = (seed >>> 0) || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 const G = (...f) => { const g = new T.Group(); f.forEach(x => x && g.add(x)); return g; };
@@ -230,7 +230,7 @@ function tabuleiro() { const g = G(), r = rnd(77);
   const tCla = tex('pedra', 512, T_PEDRA(0xcdb995), [1, 1]), tEsc = tex('grama', 512, T_GRAMA(0x4f8c3a), [1, 1]);
   const mCla = std({ map: tCla, bumpMap: tCla, bumpScale: 2, roughness: .9 }), mEsc = std({ map: tEsc, bumpMap: tEsc, bumpScale: 3, roughness: 1 });
   const cg = new T.BoxGeometry(.96, .16, .96, 2, 1, 2);
-  for (let i = 0; i < 64; i++) { const rr = i >> 3, c = i & 7, cl = (rr + c) % 2 === 0, m = msh(cg, cl ? mCla : mEsc, c - 3.5, -.08 + (cl ? 0 : -.01), rr - 3.5); m.castShadow = false; m.material = cl ? mCla : mEsc; const tx = m.material.map; g.add(m); }
+  for (let i = 0; i < 64; i++) { const rr = i >> 3, c = i & 7, cl = (rr + c) % 2 === 0, m = msh(cg, cl ? mCla : mEsc, c - 3.5, -.08 + (cl ? 0 : -.01), rr - 3.5); m.castShadow = false; m.material = cl ? mCla : mEsc; g.add(m); }
   const lam = new T.ConeGeometry(.012, .09, 4); lam.translate(0, .045, 0); const esc = []; for (let i = 0; i < 64; i++) if (((i >> 3) + (i & 7)) % 2) esc.push(i);
   const nL = FRACO ? 14 : 30, im = new T.InstancedMesh(lam, std({ color: 0x6fae4c, roughness: .9 }), esc.length * nL), d = new T.Object3D(), cor = new T.Color(); let k = 0;
   esc.forEach(i => { for (let j = 0; j < nL; j++) { let x = (r() - .5) * .9, z = (r() - .5) * .9; if (Math.hypot(x, z) < .3) { x *= 1.8; z *= 1.8; if (Math.abs(x) > .45 || Math.abs(z) > .45) { x = Math.sign(x) * .44; } } d.position.set((i & 7) - 3.5 + x, 0, (i >> 3) - 3.5 + z); d.rotation.set((r() - .5) * .5, r() * 3, (r() - .5) * .5); d.scale.set(1, .6 + r() * .9, 1); d.updateMatrix(); im.setMatrixAt(k, d.matrix); im.setColorAt(k, cor.setHSL(.27 + r() * .06, .45, .32 + r() * .16)); k++; } });
@@ -289,7 +289,7 @@ function poeDestaques(e) { SEL = e.sel >= 0 ? e.sel : -1; const xqAnt = XQ; XQ =
   if (e.dica) { em(HL.dica[0], e.dica.de); em(HL.dica[1], e.dica.para); } }
 
 /* ---------- Peças no tabuleiro ---------- */
-let PC = {}, ANIMS = [], PETALAS = [], ESPERA = null, ATE = 0, VAGA = null;
+let PC = {}, ANIMS = [], PETALAS = [], ESPERA = null, ATE = 0;
 function reconcilia(b, novo) { const fica = {}; for (let i = 0; i < 64; i++) { const o = PC[i]; if (o && o.userData.code === b[i]) { fica[i] = o; delete PC[i]; } }
   Object.values(PC).forEach(o => BOARD.remove(o));
   for (let i = 0; i < 64; i++) if (b[i] && !fica[i]) { const o = peca(b[i]), [x, z] = pos(i); o.position.set(x, 0, z); if (novo) { o.scale.setScalar(.01); ANIMS.push({ o, t0: performance.now(), d: 380, f: t => o.scale.setScalar(ESC * (.01 + Math.sin(Math.min(1, t) * Math.PI * .5) * .99 * (1 + Math.sin(t * Math.PI) * .12))) }); } BOARD.add(o); fica[i] = o; }
@@ -321,11 +321,11 @@ function anima(A, b) { const o = PC[A.de]; if (!o) { reconcilia(b, true); return
 /* ---------- Laço de desenho ---------- */
 let LUZ = null, ULT = 0;
 /* Modo leve automático: se o celular não der conta (menos de ~28 quadros por segundo nas animações), baixa a resolução e a sombra; fica lembrado. */
-let FPS_N = 0, FPS_S = 0, LEVE = (() => { try { return +localStorage.getItem('mdd_3d_leve') || 0; } catch (e) { return 0; } })();
+let FPS_N = 0, FPS_S = 0, LEVE = (() => { try { return +localStorage.getItem('mdd_3d_leve') || 0; } catch { return 0; } })();
 function aplicaLeve() { if (!R) return; const base = Math.min(FRACO ? 1.25 : 1.75, devicePixelRatio || 1); R.setPixelRatio(Math.max(1, base * (LEVE > 1 ? .62 : LEVE ? .8 : 1))); if (LEVE > 1 && LUZ && LUZ.shadow.mapSize.x > 768) { LUZ.shadow.mapSize.set(768, 768); if (LUZ.shadow.map) { LUZ.shadow.map.dispose(); LUZ.shadow.map = null; } } tam(); }
-function mede(ms) { if (!(ms > 0) || ms > 250) return; FPS_N++; FPS_S += ms; if (FPS_N < 90) return; const m = FPS_S / FPS_N; FPS_N = FPS_S = 0; if (m > 36 && LEVE < 2) { LEVE++; try { localStorage.setItem('mdd_3d_leve', LEVE); } catch (e) {} aplicaLeve(); } }
-function quadro(t) { RAF = 0; if (!EL || !EL.isConnected) { ATIVO = false; return; }
-  if (document.hidden) { ATIVO = false; return; } RAF = requestAnimationFrame(quadro);
+function mede(ms) { if (!(ms > 0) || ms > 250) return; FPS_N++; FPS_S += ms; if (FPS_N < 90) return; const m = FPS_S / FPS_N; FPS_N = FPS_S = 0; if (m > 36 && LEVE < 2) { LEVE++; try { localStorage.setItem('mdd_3d_leve', LEVE); } catch {} aplicaLeve(); } }
+function quadro(t) { if (!EL || !EL.isConnected) { ATIVO = false; return; }
+  if (document.hidden) { ATIVO = false; return; } requestAnimationFrame(quadro);
   const mexe = ANIMS.length || PETALAS.length || ESPERA || Math.abs(AZ - AZ_ALVO) > .002 || Math.abs(ELEV - ELEV_ALVO) > .002; if (!mexe && !SUJO && t - ULT < 40) return;
   R.shadowMap.needsUpdate = !!(mexe || SUJO); SUJO = false; if (mexe && ULT) mede(t - ULT); const dt = Math.min(.05, (t - (ULT || t)) / 1000); ULT = t;
   { const atual = ANIMS; ANIMS = []; const fica = atual.filter(a => { const u = (t - a.t0) / a.d; if (u < 0) return true; a.f(Math.min(1, u)); return u < 1; }); ANIMS = fica.concat(ANIMS); }
@@ -347,7 +347,7 @@ function vivas(s, dt) { const anim = new Set(); ANIMS.forEach(a => a.o && anim.a
     if (o.userData.cab) o.userData.cab.rotation.y = (o.userData.estilo === 'jardim' ? 0 : Math.PI / 2) + Math.sin(s * .8 + f) * .35 * (Math.sin(s * .27 + f) > .2 ? 1 : .1); } }
 let SUJO = true, ELEV = .9, ELEV_ALVO = .9;
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pede(); });
-const pede = () => { SUJO = true; if (!ATIVO && EL && EL.isConnected) { ATIVO = true; ULT = 0; RAF = requestAnimationFrame(quadro); } };
+const pede = () => { SUJO = true; if (!ATIVO && EL && EL.isConnected) { ATIVO = true; ULT = 0; requestAnimationFrame(quadro); } };
 /* Câmera: inclinada ou de cima; sempre enquadra o tabuleiro inteiro em qualquer tela. */
 const _v = () => new T.Vector3();
 let NEVOA_D = 16;
@@ -368,20 +368,19 @@ function cria() { garanteT();
   BOARD = G(); CENA.add(BOARD); BOARD.add(destaques()); poeTab(); if (LEVE) aplicaLeve();
   const ray = new T.Raycaster(), v = new T.Vector2(), plano = new T.Plane(new T.Vector3(0, 1, 0), 0), ponto = new T.Vector3(); let x0 = 0, y0 = 0, a0 = 0, arr = false, id = null;
   const cv = R.domElement; cv.style.touchAction = 'none';
-  cv.addEventListener('pointerdown', e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; a0 = AZ_ALVO; arr = false; try { cv.setPointerCapture(id); } catch (er) {} });
+  cv.addEventListener('pointerdown', e => { id = e.pointerId; x0 = e.clientX; y0 = e.clientY; a0 = AZ_ALVO; arr = false; try { cv.setPointerCapture(id); } catch {} });
   cv.addEventListener('pointermove', e => { if (id !== e.pointerId) return; const dx = e.clientX - x0; if (Math.abs(dx) > 10 || Math.abs(e.clientY - y0) > 10) arr = true; if (arr) { AZ_ALVO = Math.max(-.6, Math.min(.6, a0 - dx / 280)); pede(); } });
   const solta = e => { if (id !== e.pointerId) return; id = null; if (arr) { setTimeout(() => { AZ_ALVO = 0; pede(); }, 1400); return; } const r0 = cv.getBoundingClientRect(); v.set((e.clientX - r0.left) / r0.width * 2 - 1, -(e.clientY - r0.top) / r0.height * 2 + 1); ray.setFromCamera(v, CAM);
     const hit = ray.intersectObjects(Object.values(PC), true)[0]; let i = -1; if (hit) { let o = hit.object; while (o && o.parent !== BOARD) o = o.parent; const k = Object.keys(PC).find(q => PC[q] === o); if (k != null) i = +k; }
     if (i < 0 && ray.ray.intersectPlane(plano, ponto)) { const c = Math.floor(ponto.x + 4), rr = Math.floor(ponto.z + 4); if (c >= 0 && c < 8 && rr >= 0 && rr < 8) i = rr * 8 + c; }
     if (i >= 0 && ON_CASA) ON_CASA(i); };
-  const dedos = new Map();
-  cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', e => { id = null; });
+  cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', () => { id = null; });
   if (window.ResizeObserver) new ResizeObserver(() => tam()).observe(document.body);
 }
 function poeTab() { if (TAB) BOARD.remove(TAB); TAB = ESTILO === 'jardim' ? tabuleiro() : tabuleiroC(); BOARD.add(TAB); CENA.background = ESTILO === 'jardim' ? ceu() : fundoC(); CENA.fog = ESTILO === 'jardim' ? new T.Fog(0xe9dcc8, NEVOA_D + 4, NEVOA_D + 24) : null; ESC = ESTILO === 'jardim' ? 1.3 : 1; }
 function garanteT() { T = window.THREE; if (!T) throw new Error('sem three'); }
 /* Vitrine: as 6 peças de um lado girando devagar, bem de perto. */
-let VIT = null, VCAM = null, VLADO = 'w', VEL = null;
+let VIT = null, VCAM = null, VEL = null;
 function vitrineCena() { VIT = new T.Scene(); VIT.background = ceu(); VIT.environment = CENA.environment; VIT.add(new T.HemisphereLight(0xdcecff, 0x4a3a2a, .5));
   const l = new T.DirectionalLight(0xffe8c8, 2.6); l.position.set(-3, 6, 5); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); const sc = l.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 4; sc.bottom = -2; l.shadow.bias = -.0004; l.shadow.normalBias = .02; VIT.add(l);
   const f2 = new T.DirectionalLight(0xc8d8ff, .7); f2.position.set(4, 3, -3); VIT.add(f2);

@@ -89,7 +89,7 @@ function fraseDoDia() {
   const todas = (E.frases || []).filter(f => !ocultas.includes(f)).concat(minhas).filter((f, i, a) => a.indexOf(f) === i);
   if (!todas.length) return 'Toque para escrever sua frase.';
   const h = hojeIso();
-  let sem = 0; try { const id = (typeof meuUid === 'function' && meuUid()) || String(cfg('Nome', '')); for (const ch of String(id)) sem = (sem * 31 + ch.charCodeAt(0)) >>> 0; } catch (e) {}
+  let sem = 0; try { const id = (typeof meuUid === 'function' && meuUid()) || String(cfg('Nome', '')); for (const ch of String(id)) sem = (sem * 31 + ch.charCodeAt(0)) >>> 0; } catch {}
   return todas[(Math.floor(Date.UTC(+h.slice(0, 4), +h.slice(5, 7) - 1, +h.slice(8)) / 864e5) + sem) % todas.length];
 }
 const noiteHor = () => { const [a, b] = String(cfg('EscuroHoras', '19h às 6h')).match(/\d+/g).map(Number), h = new Date().getHours(); return a > b ? (h >= a || h < b) : (h >= a && h < b); };
@@ -208,7 +208,7 @@ const FUNDOS = {
   'Neon': { k: 'grade', d: 'Grade neon e sol no horizonte' },
 };
 // celular mais simples (poucos núcleos ou pouca memória): menos partículas e sem desfoque de vidro
-function fraco() { if (fraco.v === undefined) { try { fraco.v = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch (e) { fraco.v = false; } } return fraco.v; }
+function fraco() { if (fraco.v === undefined) { try { fraco.v = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch { fraco.v = false; } } return fraco.v; }
 if (fraco()) document.documentElement.classList.add('leve');
 function fundoHtml(k, mini) {
   const r = (a, b) => +(a + Math.random() * (b - a)).toFixed(3), pega = l => l[Math.floor(Math.random() * l.length)], q = n => mini ? Math.max(6, Math.round(n / 3)) : fraco() ? Math.max(6, Math.round(n * .55)) : n;
@@ -318,7 +318,7 @@ function aplicarCor(previa) {
   const nome = previa || cfg('Cor', 'Caramelo'), pr = ct ? c.base : nome === 'Caramelo' ? (e ? '#e0703c' : '#c2410c') : (e ? c.txtE : c.acc);
   st.setProperty('--sel', pr); st.setProperty('--pri', pr); st.setProperty('--sel-tx', ct ? (corClara(pr) ? '#1a1a1a' : '#fff') : e && nome !== 'Caramelo' ? '#111' : '#fff');
   E.corPrevia = previa || ''; E.corTema = pr;
-  try { aplicarFonte(); aplicarLogo(); aplicarTemaPronto(); } catch (er) {}
+  try { aplicarFonte(); aplicarLogo(); aplicarTemaPronto(); } catch {}
 }
 
 function ring(p, cor = '#22c55e', trilho = 'var(--line)', texto = 'var(--tx)') {
@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '419', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '420', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -469,7 +469,7 @@ const CODIGO_DA_FOLGA_PADRAO = { 'FOLGA COMPENSATÓRIA': 'FC', 'BANCO DE HORAS':
 const CHAVE_FB = { Presenca: 'data', Folgas: 'id', Codigos: 'codigo', Config: 'Chave', Orcamentos: 'Categoria', Diario: 'Data' };
 const ANUAIS_FB = { Presenca: 'data', HabitosLog: 'Data', Lancamentos: 'Data', Diario: 'Data', Treinos: 'Data', Movimentos: 'Data', Foco: 'Data', Checkins: 'Data' };
 /** Corta a busca na internet que travou (rede ruim), em vez de ficar em "Procurando…" para sempre. */
-const tempoRede = ms => { try { return AbortSignal.timeout(ms); } catch (e) { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; } };
+const tempoRede = ms => { try { return AbortSignal.timeout(ms); } catch { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; } };
 const IMAGENS_FB = { Livros: 'Capa', Filmes: 'Capa', Lugares: 'Foto', Diario: 'Foto' }; // fotos ficam num documento próprio (cada documento tem limite de 1 MB)
 const TABELAS_APP = ['Compromissos', 'Ferias', 'Habitos', 'HabitosLog', 'Tarefas', 'Lancamentos', 'Recorrentes', 'Orcamentos', 'Reservas', 'Cartoes', 'Desejos',
   'Movimentos', 'Atividades', 'Cursos', 'Livros', 'Filmes', 'Lugares', 'Notas', 'Foco', 'Remedios', 'Metas', 'Diario', 'Datas', 'Treinos', 'Checkins', 'Divisoes', 'Config'];
@@ -727,7 +727,7 @@ const PonteFB = {
     try {
       const r = await fetch(url, { mode: 'cors', signal: tempoRede(9000) }), b = await r.blob();
       if (r.ok && /^image\//.test(b.type) && b.size < 4e6) return await new Promise((ok, erro) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = erro; f.readAsDataURL(b); });
-    } catch (e) { /* o site não deixa baixar: usa o link */ }
+    } catch { /* o site não deixa baixar: usa o link */ }
     return url;
   },
   statusAutomacoes: () => ({ ativo: false, firebase: true }),
@@ -739,15 +739,15 @@ const PonteFB = {
 const COPIA_LOCAL = ['mdd_jogos', 'mdd_taro', 'mdd_feitos', 'mdd_adiados', 'mdd_foco', 'mdd_fila', 'mdd_trilha', 'mdd_tab', 'mdd_ultima', 'mdd_ludo', 'mdd_reinos3', 'mdd_sudoku', 'mdd_paciencia', 'mdd_caca', 'mdd_rm'];
 /* Restaurar uma cópia baixada: junta com o que já existe (não apaga nada) */
 function restaurarCopia() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return;
-    let d; try { d = JSON.parse(await f.text()); } catch (e) { return toast('Esse arquivo não é uma cópia do Meu Dia.', true); } if (!d || d.app !== 'Meu Dia' || !d.tabelas) return toast('Esse arquivo não é uma cópia do Meu Dia.', true);
+    let d; try { d = JSON.parse(await f.text()); } catch { return toast('Esse arquivo não é uma cópia do Meu Dia.', true); } if (!d || d.app !== 'Meu Dia' || !d.tabelas) return toast('Esse arquivo não é uma cópia do Meu Dia.', true);
     const tabs = Object.entries(d.tabelas).filter(([, l]) => Array.isArray(l) && l.length), total = tabs.reduce((a, [, l]) => a + l.length, 0) + (d.registros || []).length + (d.folgas || []).length + (d.codigos || []).length;
     E.copiaRest = d; abrirVeu(`<h2>Restaurar cópia</h2><div class="cp-rest"><i>${ic('save')}</i><b>${esc(new Date(d.data).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }))}</b><small>${plural(total, 'item', 'itens')} · ${plural(tabs.length, 'lista', 'listas')}</small></div>
       <p class="nota">Junta com o que já está no app. Nada é apagado.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn" data-a="copiaRestOk">Restaurar</button></div>`); }; i.click(); }
 async function copiaRestOk() { const d = E.copiaRest; if (!d) return; E.copiaRest = null; fecharVeu(); toast('Restaurando…');
   try { for (const [tab, l] of Object.entries(d.tabelas || {})) if (Array.isArray(l) && l.length) await salvarLista(tab, l.map(o => Object.assign({}, o)), '');
-    if (Array.isArray(d.registros) && d.registros.length) { try { await gravar('marcarDias', d.registros); } catch (e) {} d.registros.forEach(x => { E.dias[x.data] = { codigo: x.codigo, obs: x.obs || '', titulo: x.titulo || '' }; }); }
-    const cods = (Array.isArray(d.codigos) ? d.codigos : []).filter(c => c && c.codigo && !E.porCodigo[c.codigo]); if (cods.length) { cods.forEach(c => aplicarCodigo(Object.assign({}, c))); try { await gravar('salvarVarios', 'Codigos', cods); } catch (e) {} }
-    const ids = new Set((E.folgas || []).map(f => f.id)), fols = (Array.isArray(d.folgas) ? d.folgas : []).filter(f => f && f.id && !ids.has(f.id)); if (fols.length) { E.folgas = (E.folgas || []).concat(fols.map(f => Object.assign({}, f))); try { await gravar('salvarVarios', 'Folgas', fols); } catch (e) {} }
+    if (Array.isArray(d.registros) && d.registros.length) { try { await gravar('marcarDias', d.registros); } catch {} d.registros.forEach(x => { E.dias[x.data] = { codigo: x.codigo, obs: x.obs || '', titulo: x.titulo || '' }; }); }
+    const cods = (Array.isArray(d.codigos) ? d.codigos : []).filter(c => c && c.codigo && !E.porCodigo[c.codigo]); if (cods.length) { cods.forEach(c => aplicarCodigo(Object.assign({}, c))); try { await gravar('salvarVarios', 'Codigos', cods); } catch {} }
+    const ids = new Set((E.folgas || []).map(f => f.id)), fols = (Array.isArray(d.folgas) ? d.folgas : []).filter(f => f && f.id && !ids.has(f.id)); if (fols.length) { E.folgas = (E.folgas || []).concat(fols.map(f => Object.assign({}, f))); try { await gravar('salvarVarios', 'Folgas', fols); } catch {} }
     Object.entries(d.local || {}).forEach(([k, v]) => { if (COPIA_LOCAL.includes(k)) ls.set(k, v); }); salvarCache(); render(); toast('Cópia restaurada ✓'); } catch (e) { toast('Não deu para restaurar: ' + (e.message || e), true); } }
 function baixarCopia() {
   const local = {}; COPIA_LOCAL.forEach(k => { const v = ls.get(k); if (v != null) local[k] = v; });
@@ -792,7 +792,7 @@ async function chamarPonte(c, fn, args) {
   } finally { clearTimeout(t); }
   if (!r.ok) throw new Error('network: http ' + r.status);
   let j;
-  try { j = await r.json(); } catch (e) { throw new Error('A ponte não respondeu como esperado. Confira o endereço (deve terminar em /exec) e se a implantação está como “Qualquer pessoa”.'); }
+  try { j = await r.json(); } catch { throw new Error('A ponte não respondeu como esperado. Confira o endereço (deve terminar em /exec) e se a implantação está como “Qualquer pessoa”.'); }
   if (j.ok) return j.r;
   if (/^Função desconhecida/.test(j.erro || '')) throw Object.assign(new Error('Isso precisa da ponte nova. Atualize o código da planilha: Ajustes → Atualizações.'), { codigo: 'ponte' });
   throw Object.assign(new Error(j.erro || 'Erro na planilha'), { codigo: j.codigo });
@@ -812,14 +812,14 @@ function toast(msg, erro, acao) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => t.className = 'toast', acao ? 5000 : erro ? 5000 : 1800);
 }
-const vibrar = (ms = 12) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sem vibração */ } };
+const vibrar = (ms = 12) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch { /* sem vibração */ } };
 
 const CHAVE = { Config: 'Chave', Orcamentos: 'Categoria', Diario: 'Data' };
 
 // ---------- Aparelho: cache para abrir rápido e fila para quando a internet cair ----------
 const ls = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem armazenamento: segue sem cache */ } },
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem armazenamento: segue sem cache */ } },
 };
 const FILA = 'mdd_fila', CACHE = 'mdd_cache';
 const semRede = e => !navigator.onLine || /network|connection|http 0|failed to fetch|timeout|tempo esgotado/i.test(String((e && e.message) || e));
@@ -859,7 +859,7 @@ async function enviarFila() {
       enviados++;
     }
     if (enviados) toast('Alterações enviadas ✓');
-  } catch (e) { /* ainda sem conexão: tenta de novo depois */ } finally { enviandoFila = false; marcarFila(); }
+  } catch { /* ainda sem conexão: tenta de novo depois */ } finally { enviandoFila = false; marcarFila(); }
 }
 function marcarFila() {
   const n = (ls.get(FILA) || []).length;
@@ -868,7 +868,7 @@ function marcarFila() {
 }
 window.addEventListener('online', () => { document.body.classList.remove('sem-rede'); sincronizar(); });
 window.addEventListener('offline', () => document.body.classList.add('sem-rede'));
-try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(j => { if (!j) navigator.storage.persist(); }); } catch (e) {}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(j => { if (!j) navigator.storage.persist(); }); } catch {}
 if (!navigator.onLine) document.body.classList.add('sem-rede');
 let tCache = null;
 let cachePendente = false;
@@ -877,9 +877,9 @@ function gravarCache() {
   if (!E.codigos.length) return;
   const dados = { codigos: E.codigos, registros: Object.entries(E.dias).map(([data, v]) => Object.assign({ data }, v)), folgas: E.folgas,
     tabelas: E.t, prazoFolga: E.prazoFolga, codigoDaFolga: E.codigoDaFolga, frases: E.frases };
-  try { localStorage.setItem(CACHE, JSON.stringify(dados)); return; } catch (e) { /* passou do limite do aparelho: tenta sem as fotos grandes */ }
+  try { localStorage.setItem(CACHE, JSON.stringify(dados)); return; } catch { /* passou do limite do aparelho: tenta sem as fotos grandes */ }
   const leve = JSON.stringify(dados, (k, v) => typeof v === 'string' && v.length > 6000 && v.startsWith('data:') ? '' : v);
-  try { localStorage.setItem(CACHE, leve); } catch (e) { try { localStorage.removeItem(CACHE); } catch (e2) { /* sem armazenamento */ } }
+  try { localStorage.setItem(CACHE, leve); } catch { try { localStorage.removeItem(CACHE); } catch { /* sem armazenamento */ } }
 }
 function salvarCache(agora) {
   clearTimeout(tCache);
@@ -907,7 +907,7 @@ async function salvarLista(tab, objs, msg = 'Salvo ✓') {
   });
   render();
   try {
-    const r = await gravar('salvarVarios', tab, objs);
+    await gravar('salvarVarios', tab, objs);
     const pode = msg && tab !== 'Config' && !/^Sem internet/.test(msg);
     toast(msg, false, pode ? { txt: 'Desfazer', fn: async () => { const velhos = antes.filter(Boolean), novos = objs.filter((o, n) => !antes[n]).map(o => o[k]); if (novos.length) await excluirLista(tab, novos, ''); if (velhos.length) await salvarLista(tab, velhos, ''); toast('Desfeito'); } } : null);
     salvarCache();
@@ -931,7 +931,7 @@ async function excluirLista(tab, chaves, msg = 'Excluído') {
   render();
   const removidos = copia.filter(x => chaves.includes(x[k]));
   try {
-    const r = await gravar('excluirVarios', tab, chaves);
+    await gravar('excluirVarios', tab, chaves);
     toast(msg, false, msg ? { txt: 'Desfazer', fn: () => salvarLista(tab, removidos, 'Restaurado ✓') } : null);
     salvarCache();
   } catch (e) {
@@ -945,11 +945,11 @@ async function copiarTexto(texto, idCampo) {
   try {
     await navigator.clipboard.writeText(texto);
     toast('Copiado ✓');
-  } catch (e) {
+  } catch {
     const el = $(idCampo);
     if (el) { el.focus(); el.select(); }
     let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
     toast(ok ? 'Copiado ✓' : 'Texto selecionado: use Copiar do seu aparelho.');
   }
 }
@@ -964,7 +964,7 @@ function crescerFicha(p, r) { if (semMovimento() || !p.animate) return; p.classL
   [...p.children].forEach(c => c.animate && c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 160, easing: 'ease-out', fill: 'backwards' })); }
 function abrirVeu(html, cls = '') {
   { const ae = document.activeElement, v0 = $('veu'); if (ae && ae.blur && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !ae.closest('#veu')) ae.blur(); if (v0) v0.style.top = v0.style.height = v0.style.bottom = ''; }
-  if (/data-m3d=/.test(html)) setTimeout(() => { try { pintar3D($('veu')); } catch (e) {} }, 60); // miniaturas 3D dentro do painel também aparecem
+  if (/data-m3d=/.test(html)) setTimeout(() => { try { pintar3D($('veu')); } catch {} }, 60); // miniaturas 3D dentro do painel também aparecem
   E.sujo = false; // vira true quando você digita algo no painel
   if (!veuNoHistorico) { if (ignorarPop) E.pushDepois = 1; else history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; } // se um "voltar" ainda está a caminho, marca o painel novo só depois dele
   const x = /class="cp-top"/.test(html) ? '' : `<button class="ibtn x-veu" data-a="fechar" aria-label="Fechar">${ic('x')}</button>`; // todo painel tem como fechar (tocar fora não fecha)
@@ -998,7 +998,7 @@ document.addEventListener('touchstart', e => { if (e.target.closest && e.target.
 // altura fixa do fundo animado: só muda ao girar a tela, nunca quando o teclado abre
 // em celular simples, o fundo animado descansa enquanto a tela rola
 if (fraco()) { let tR; addEventListener('scroll', () => { const h = document.documentElement; if (!h.classList.contains('rolando')) h.classList.add('rolando'); clearTimeout(tR); tR = setTimeout(() => h.classList.remove('rolando'), 160); }, { passive: true }); }
-const fundoAltura = (() => { const alto = () => Math.max(innerHeight, outerHeight || 0, (screen && screen.height) || 0, document.documentElement.clientHeight || 0); let w = innerWidth, h = alto(); const set = () => document.documentElement.style.setProperty('--fxh', h + 'px'); set(); addEventListener('load', () => { h = Math.max(h, alto()); set(); });
+(() => { const alto = () => Math.max(innerHeight, outerHeight || 0, (screen && screen.height) || 0, document.documentElement.clientHeight || 0); let w = innerWidth, h = alto(); const set = () => document.documentElement.style.setProperty('--fxh', h + 'px'); set(); addEventListener('load', () => { h = Math.max(h, alto()); set(); });
   addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40) { w = innerWidth; h = alto(); } else h = Math.max(h, innerHeight); set(); }); return set; })();
 function ajustarSide() {
   const sd = $('side'); if (!sd || innerWidth < 900 || document.body.classList.contains('side-mini')) return; const its = sd.querySelectorAll('.navi'); if (!its.length) return;
@@ -1034,7 +1034,7 @@ function pedirFechar() {
   vibrar(10);
 }
 /* Fechou o painel de um jogo (pelo X, pelo voltar do app ou do celular): para tudo que estava rodando escondido. */
-function jgParar() { if (typeof E === 'undefined') return; if (E.ul || E.ulDist) { E.ulSess = (E.ulSess || 0) + 1; try { clearTimeout(ulSegue.t); } catch (e) {} clearInterval(E.ulRelT); E.ulOcup = 0; E.ulDist = null; }
+function jgParar() { if (typeof E === 'undefined') return; if (E.ul || E.ulDist) { E.ulSess = (E.ulSess || 0) + 1; try { clearTimeout(ulSegue.t); } catch {} clearInterval(E.ulRelT); E.ulOcup = 0; E.ulDist = null; }
   document.querySelectorAll('.ct-voa, .ct-splash').forEach(e => e.remove());
   setTimeout(() => { const v = $('veu'); if (!v || v.classList.contains('aberto')) return; const pn = v.querySelector('.painel.jgx'); if (pn) pn.innerHTML = ''; }, 500); }
 function fecharVeu(trocandoTela) {
@@ -1322,7 +1322,7 @@ function semanaGrade(sel) {
   its.forEach(xs => { xs.sort((a, b) => a.ini - b.ini); let gr = [], fim = 0; const fecha = () => { const n = Math.max(...gr.map(x => x.lane)) + 1; gr.forEach(x => { x.nl = n; }); gr = []; };
     xs.forEach(x => { if (gr.length && x.ini >= fim) fecha(); const usa = gr.filter(y => y.ini + y.dur > x.ini).map(y => y.lane); let l = 0; while (usa.includes(l)) l++; x.lane = l; gr.push(x); fim = Math.max(fim, x.ini + x.dur); }); if (gr.length) fecha(); });
   const todos = its.flat(), h0 = Math.min(7, ...todos.map(i => Math.floor(i.ini / 60))), h1 = Math.max(19, ...todos.map(i => Math.ceil((i.ini + i.dur) / 60))), agora = new Date(), nowM = agora.getHours() * 60 + agora.getMinutes();
-  const quente = i => /Lazer|Pessoal|Academia|Saúde/.test(i.k || '') ? 'lima' : 'lilas';
+  
   setTimeout(() => { const g = $('agSemG'), hj = g && g.querySelector('.sg-col.hj'); if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - 70); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
   return `<div class="card sg"><div class="mhead sg-top"><b>${fmtCurto(ini)} a ${fmtCurto(somaDias(ini, 6))}</b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
     <div class="sg-g" id="agSemG"><div class="sg-in" style="--h:${(h1 - h0) * PX}px">
@@ -1432,7 +1432,7 @@ function daquiAPouco() {
   const quando = new Date(paraDate(x.k).getTime()); const [hh, mm] = x.i.h.split(':').map(Number); quando.setHours(hh, mm || 0, 0, 0);
   const min = Math.max(0, Math.round((quando - new Date()) / 60000)), H = Math.floor(min / 60), M = min % 60;
   const dia = x.k === hojeIso() ? 'hoje' : x.k === somaDias(hojeIso(), 1) ? 'amanhã' : fmtCurto(x.k);
-  let f = 'tarde'; try { f = faseDoCeu(); } catch (e) {}
+  let f = 'tarde'; try { f = faseDoCeu(); } catch {}
   return `<div class="ag-hero ceu-${f}" ${attrsItem(x.i, x.k)}><i class="agh-astro"></i><svg class="agh-mor" viewBox="0 0 400 120" preserveAspectRatio="none"><path class="m1" d="M0 70 C70 40 130 55 200 62 C270 69 330 38 400 50 V120 H0Z"/><path class="m2" d="M0 92 C90 72 160 86 240 88 C310 90 360 74 400 80 V120 H0Z"/></svg><small>DAQUI A POUCO</small><b>${esc(x.i.t)}</b><span>${x.i.h} · ${dia}${x.i.s ? ' · ' + esc(x.i.s) : ''}</span>
     <div class="cd">${H >= 24 ? `<div><b>${Math.floor(H / 24)}</b><em>DIA${H >= 48 ? 'S' : ''}</em></div>` : ''}<div><b>${H % 24}</b><em>HORAS</em></div><div><b>${M}</b><em>MIN</em></div><span class="go">Ver</span></div></div>`;
 }
@@ -1446,7 +1446,7 @@ function cardProximos(soTarefas) {
   const st = n => n === 0 ? ['Hoje', 'po'] : n === 1 ? ['Amanhã', 'pp'] : n <= 7 ? ['Esta semana', 'pt'] : ['Em breve', 'pn'];
   const evs = its.length ? `<div class="card ag-ev"><div class="sec">Próximos eventos</div>${its.map(({ k, i }) => { const n = difDias(hoje, k), d = paraDate(k), [sl, sc] = st(n);
       return `<div class="ag-evr" ${attrsItem(i, k)}><div class="ag-dt"><b>${d.getDate()}</b><small>${SEMANA[d.getDay()].slice(0, 3).toUpperCase()}</small></div><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div><span class="pill ${sc}">${sl}</span><div hidden></div></div>`; }).join('')}</div>` : '';
-  const ini = inicioSemana(hoje), tars = T('Tarefas').filter(t => (t.Escopo === 'semana' && String(t.Periodo) === periodo('semana')) || (t.Escopo === 'quadro' && t.Prazo && t.Prazo <= somaDias(hoje, 14))).sort((a, b) => (a.Feito ? 1 : 0) - (b.Feito ? 1 : 0) || String(a.Prazo || '9').localeCompare(String(b.Prazo || '9'))).slice(0, 7);
+  const tars = T('Tarefas').filter(t => (t.Escopo === 'semana' && String(t.Periodo) === periodo('semana')) || (t.Escopo === 'quadro' && t.Prazo && t.Prazo <= somaDias(hoje, 14))).sort((a, b) => (a.Feito ? 1 : 0) - (b.Feito ? 1 : 0) || String(a.Prazo || '9').localeCompare(String(b.Prazo || '9'))).slice(0, 7);
   const tl = tars.length ? `<div class="card ag-td"><div class="sec">Tarefas <button class="lk" data-a="kbNova" data-v="A fazer">+ Tarefa</button></div>${tars.map(t => `<div class="ag-tdr ${t.Feito ? 'ok' : ''}"><button class="ag-ck" data-a="tarefa" data-id="${esc(t.ID)}" aria-label="Feita">${t.Feito ? ic('check') : ''}</button><b data-a="${t.Escopo === 'quadro' ? 'kbEditar' : 'editarTarefa'}" data-id="${esc(t.ID)}">${esc(t.Titulo)}</b>${t.Prazo ? `<span class="pill ${!t.Feito && t.Prazo < hoje ? 'pr' : 'pn'}">${fmtCurto(t.Prazo)}</span>` : ''}</div>`).join('')}</div>` : '';
   return evs + tl;
 }
@@ -1527,7 +1527,7 @@ async function salvarDiaAtual(proximo) {
   if (proximo) abrirDia(somaDias(k, 1)); else fecharVeu();
   render();
   try {
-    const r = await gravar('salvarDia', novo);
+    await gravar('salvarDia', novo);
     toast('Salvo ✓');
     salvarCache();
     verificarConquistas();
@@ -1616,15 +1616,15 @@ function quandoFerias(f) {
   return [n === 1 ? 'Amanhã' : 'em ' + n + ' dias', n <= 30 ? 'po' : 'pb'];
 }
 function cardFerias() {
-  const fi = feriasInfo(), hoje = hojeIso(), ano = hoje.slice(0, 4);
-  const doAno = Object.keys(E.dias).filter(k => k.startsWith(ano) && ehFerias(k));
-  const tiradas = doAno.filter(k => k <= hoje).length, marcadas = Object.keys(E.dias).filter(k => k > hoje && ehFerias(k)).length;
+  const fi = feriasInfo(), hoje = hojeIso();
+  
+  
   const todas = T('Ferias').filter(f => f.Inicio).concat(feriasDoCalendario()).sort((a, b) => String(a.Inicio).localeCompare(String(b.Inicio)));
   const fimDe = f => f.fim || fimFerias(f);
-  const vindo = todas.filter(f => fimDe(f) >= hoje), foram = todas.filter(f => fimDe(f) < hoje).reverse().slice(0, E.feriasMais ? 99 : 3);
-  const ant = vindo.filter(antecipada), venc = fi ? fi.ps.filter(p => p.st === 'vencidas') : [];
-  const anteci = fi ? fi.ps.filter(p => p.st === 'aquisicao' && p.usados) : [];
-  const linhaF = f => { const [q, qc] = quandoFerias(f), st = ST_FERIAS.find(s => s[0] === f.Status) || ST_FERIAS[0], fim = fimDe(f);
+  const vindo = todas.filter(f => fimDe(f) >= hoje);
+  const venc = fi ? fi.ps.filter(p => p.st === 'vencidas') : [];
+  
+  f => { const [q, qc] = quandoFerias(f), st = ST_FERIAS.find(s => s[0] === f.Status) || ST_FERIAS[0], fim = fimDe(f);
     let v = somaDias(fim, 1); while (!diaUtilFerias(v)) v = somaDias(v, 1);
     return `<div class="row" ${f.doCal ? `data-a="feriasDoCal" data-d="${f.Inicio}" data-n="${f.Dias}"` : `data-a="editarFerias" data-id="${esc(f.ID)}"`}><div class="ic">${ic('sun')}</div><div class="t"><b>${fmtCurto(f.Inicio)} a ${fmtCurto(fim)} · ${plural(num(f.Dias), 'dia', 'dias')}</b>
       <small>Volta ${semCurta(v).toLowerCase()}, ${fmtCurto(v)} · ${f.doCal ? 'do calendário' : `<span class="pill ${st[2]}" style="padding:1px 7px">${st[1]}</span>`}${antecipada(f) ? ' · <b style="color:var(--o)">adiantada</b>' : ''}</small></div><span class="pill ${qc}">${q}</span></div>`; };
@@ -1638,11 +1638,8 @@ function cardFerias() {
       <small class="nota">${fmtCurto(p.ini)}/${p.ini.slice(2, 4)} a ${fmtCurto(p.fimAq)}/${p.fimAq.slice(2, 4)} · ${linha2}</small>
       ${bar(p.usados / p.direito * 100, p.st === 'vencidas' ? '#dc2626' : p.st === 'aquisicao' ? '#f59e0b' : '#0d9488')}</div>`;
   };
-  const disp = fi ? fi.ps.filter(p => p.st === 'disponivel') : [], prox = disp[0], ganhando = fi && fi.ps.find(p => p.st === 'aquisicao');
-  const aviso = !fi ? '<p class="nota mb">Informe a data de admissão na engrenagem da Agenda.</p>'
-    : venc.length ? `<div class="aviso r">${ic('bell')}<span><b>Férias atrasadas:</b> ${plural(venc.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')} · prazo era ${fmt(venc[0].limite)}</span></div>`
-    : prox ? `<div class="aviso ${difDias(hoje, prox.limite) <= 90 ? 'o' : 'g'}">${ic(difDias(hoje, prox.limite) <= 90 ? 'bell' : 'check')}<span><b>${plural(disp.reduce((a, p) => a + p.saldo, 0), 'dia', 'dias')}</b> para tirar até <b>${fmt(prox.limite)}</b></span></div>`
-    : `<div class="aviso g">${ic('check')}<span><b>Férias em dia</b>${ganhando ? ` · próximas em ${fmt(somaDias(ganhando.fimAq, 1))}` : ''}</span></div>`;
+  const disp = fi ? fi.ps.filter(p => p.st === 'disponivel') : [], ganhando = fi && fi.ps.find(p => p.st === 'aquisicao');
+  
   const agora = vindo.find(f => String(f.Inicio).slice(0, 10) <= hoje && fimDe(f) >= hoje), proxF = vindo.find(f => f !== agora);
   const volta = f => { let v = somaDias(fimDe(f), 1); while (!diaUtilFerias(v)) v = somaDias(v, 1); return v; };
   let hero = '';
@@ -1990,8 +1987,8 @@ const JARDIM_ESP = {
   'Edelvais': { e: '', t: 'flor', g: 'Geleira', amb: 'geleira', vis: ['abelha'] },
 };
 const semLiberada = e => { const x = JARDIM_ESP[e]; return x.amb ? ambTem(x.amb) || (ENFEITE_DE[x.amb] && ambNaEpoca(x.amb)) : !x.p || lojaTem('sem:' + e); };
-const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'null'); return p && JARDIM_ESP[p.e] ? p : null; } catch (e) { return null; } };
-const jardimColecao = () => { try { return JSON.parse(cfg('JardimColecao', '') || '[]'); } catch (e) { return []; } };
+const jardimPlanta = () => { try { const p = JSON.parse(cfg('Jardim', '') || 'null'); return p && JARDIM_ESP[p.e] ? p : null; } catch { return null; } };
+const jardimColecao = () => { try { return JSON.parse(cfg('JardimColecao', '') || '[]'); } catch { return []; } };
 const jardimEtapa = (p, st) => { const x = JARDIM_ESP[p.e]; return st === 5 ? (x.fim || 'Florida') : st >= 2 && x.n && !(p.s && st < 2) ? x.n[st - 2] : JARDIM_NOMES[st]; };
 const jardimNome = (p, st) => p.s && st < 2 ? 'Semente surpresa' : p.e;
 /** v206 · cartão da planta: miniatura, nome, idade e anel de progresso até florir (sem textos de ajuda). */
@@ -2108,7 +2105,7 @@ function cartaoJardim() {
     <div class="jd-t"><small>Seu jardim</small><b>Plante uma semente</b><p>Ela cresce com os seus hábitos</p></div>${ic('chev')}</button>`;
   const chave = j.p.d + j.p.e, ant = ls.get('mdd_jardim2') || {}, cresceu = ant.k === chave && j.st > ant.st; if (ant.k !== chave || ant.st !== j.st) ls.set('mdd_jardim2', { k: chave, st: j.st }); if (cresceu) E.jdCresceu = 1;
   jardimGuardaFlor(j);
-  if (cresceu && j.st === 5 && grande('flor', { e: j.p.e })) {} else if (cresceu) setTimeout(() => { const esp = JARDIM_ESP[j.p.e]; toast(j.p.s && j.st >= 2 && ant.st < 2 ? `Surpresa: é ${/a$/.test(j.p.e) ? 'uma' : 'um'} ${j.p.e}!` : j.st === 5 ? `${/a$/.test(j.p.e) ? 'Sua' : 'Seu'} ${j.p.e.toLowerCase()} floresceu` : 'Seu jardim cresceu'); vibrar([20, 40, 20]); }, 600);
+  if (cresceu && j.st === 5 && grande('flor', { e: j.p.e })) {} else if (cresceu) setTimeout(() => {  toast(j.p.s && j.st >= 2 && ant.st < 2 ? `Surpresa: é ${/a$/.test(j.p.e) ? 'uma' : 'um'} ${j.p.e}!` : j.st === 5 ? `${/a$/.test(j.p.e) ? 'Sua' : 'Seu'} ${j.p.e.toLowerCase()} floresceu` : 'Seu jardim cresceu'); vibrar([20, 40, 20]); }, 600);
   const frase = j.sede ? 'Está com sede: marque um hábito hoje' : jardimEtapa(j.p, j.st);
   const pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
   return `<button class="card jardim ${j.sede ? 'sede' : ''} ${cresceu ? 'cresceu' : ''} st-${j.st}" data-a="jardimAbre"><div class="jd-vaso ${tem3D() ? 'v3d' : ''}">${tem3D() ? img3d('card:' + (j.p.s && j.st < 2 ? '' : j.p.e) + ':' + j.st + ':' + (j.sede ? 1 : 0)) : svgPlanta(j.st, j.sede, false, j.p.e, j.p.s) + (j.st === 5 && !j.sede ? jardimVisitante(j.p) : '')}${j.hojeTudo && !j.sede ? '<i class="jd-br"></i><i class="jd-br"></i><i class="jd-br"></i>' : ''}</div>
@@ -2124,7 +2121,7 @@ async function climaReal() {
   const lat = num(cfg('ClimaLat', '')), lon = num(cfg('ClimaLon', '')); if (!lat && !lon) { pedirLocalClima(); return ''; }
   try { const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=weather_code,temperature_2m`), cur = (await r.json()).current || {}, w = num(cur.weather_code), tp = cur.temperature_2m;
     const k = w >= 95 ? 'tempestade' : (w >= 71 && w <= 77) || w === 85 || w === 86 ? 'neve' : (w >= 51 && w <= 67) || (w >= 80 && w <= 82) ? 'chuva' : w === 45 || w === 48 ? 'neblina' : w >= 3 ? 'nublado' : 'limpo';
-    ls.set('mdd_clima', { k, em: Date.now(), tp: tp == null ? null : Math.round(tp) }); return k; } catch (e) { return c ? c.k : ''; } }
+    ls.set('mdd_clima', { k, em: Date.now(), tp: tp == null ? null : Math.round(tp) }); return k; } catch { return c ? c.k : ''; } }
 const estacaoAgora = () => { const m = new Date().getMonth(), sul = num(cfg('ClimaLat', '-1')) <= 0, e = ['verao', 'verao', 'outono', 'outono', 'outono', 'inverno', 'inverno', 'inverno', 'primavera', 'primavera', 'primavera', 'verao'][m];
   return sul ? e : { verao: 'inverno', inverno: 'verao', outono: 'primavera', primavera: 'outono' }[e]; };
 async function aplicarClimaJd() { const w = $('jdPalcoW'), cam = w && w.querySelector('.jd-clima'); if (!cam) return; const k = await climaReal(), est = estacaoAgora();
@@ -2134,12 +2131,12 @@ async function aplicarClimaJd() { const w = $('jdPalcoW'), cam = w && w.querySel
 function jardimInfo() { ACOES.ir({ v: 'jardim' }); }
 const TROCA_SEM = 100, trocaPaga = () => false;
 // v211 · fila de vasos: com uma planta crescendo não dá para trocar; as próximas esperam na fila (até 4)
-const JD_FILA_MAX = 4, jdFila = () => { try { return JSON.parse(cfg('JardimFila', '') || '[]'); } catch (e) { return []; } };
+const JD_FILA_MAX = 4, jdFila = () => { try { return JSON.parse(cfg('JardimFila', '') || '[]'); } catch { return []; } };
 const jdCrescendo = () => { const j = jardimEstado(); return !!(j && j.p && j.st < 5); };
 function jdFilaHtml(edita) { const f = jdFila(); return `<div class="jd-fila">${[...Array(JD_FILA_MAX)].map((_, i) => { const x = f[i];
   return x ? `<button class="tem" ${edita ? `data-a="jdFilaTira" data-i="${i}" aria-label="Tirar da fila"` : 'data-a="jardimSementes"'}>${x.s ? '<span class="jd-q">?</span>' : img3d('sem:' + x.e)}${edita ? `<i>${ic('x')}</i>` : ''}</button>` : `<button data-a="jardimSementes" aria-label="Escolher a próxima semente">${ic('plus')}</button>`; }).join('')}</div>`; }
 function jardimSementes() {
-  const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {}, paga = trocaPaga(); E.semConf = '';
+  const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {}; E.semConf = '';
   Object.keys(JARDIM_ESP).forEach(e => (grupos[JARDIM_ESP[e].g] = grupos[JARDIM_ESP[e].g] || []).push(e));
   const fila = jdCrescendo();
   abrirVeu(`<h2>${fila ? 'Seus vasos' : 'Escolha uma semente'}</h2>${fila ? `<div class="lj-gt">Próximas a cuidar</div>${jdFilaHtml(true)}<div class="lj-gt">Catálogo</div>` : ''}
@@ -2357,7 +2354,7 @@ async function salvarCodigo(o, novo) {
   if (novo && E.porCodigo[reg.codigo]) return toast('Já existe o status ' + reg.codigo + '.', true);
   const antes = E.porCodigo[reg.codigo] ? Object.assign({}, E.porCodigo[reg.codigo]) : null;
   aplicarCodigo(reg); abrirCodigos(); render();
-  try { const r = await gravar('salvarVarios', 'Codigos', [reg]); salvarCache(); toast('Status salvo ✓'); }
+  try { await gravar('salvarVarios', 'Codigos', [reg]); salvarCache(); toast('Status salvo ✓'); }
   catch (e) { if (antes) aplicarCodigo(antes); else removerCodigo(reg.codigo); render(); toast('Erro ao salvar: ' + e.message, true); }
 }
 async function excluirCodigo(cod) {
@@ -2682,7 +2679,7 @@ function secaoHabitos(parte) {
         const alvo = metaSemana(h) ? Math.max(at ? 1 : 0, Math.round(metaSemana(h) * at / 7)) : at;
         return `<div style="margin-bottom:12px"><div class="lin"><span>${icHabTxt(h)} ${esc(h.Nome)}</span><span>${n}/${alvo} ${metaSemana(h) ? '(meta ' + metaSemana(h) + 'x/sem)' : 'dias'}</span></div>${bar(alvo ? n / alvo * 100 : 0, '#16a34a')}</div>`; }).join('') || '<div class="vazio">Nenhum hábito.</div>'}`;
   }
-  const esc_ = E.abaTodo || 'semana', titulos = { semana: 'Da semana', mes: 'Do mês', ano: 'Metas do ano' };
+  const titulos = { semana: 'Da semana', mes: 'Do mês', ano: 'Metas do ano' };
   if (parte === 'todo') return `<div id="cal-todos" class="discreto" style="scroll-margin-top:60px"><div class="card"><div class="sec">To-dos</div>${Object.entries(titulos).map(([k, l]) => grupoTarefas(k, l)).join('')}</div></div>`;
   return `<div class="discreto" id="cal-habitos" style="scroll-margin-top:60px"><div class="card"><div class="sec">Hábitos <button class="lk" data-a="novoHabito">+ Hábito</button></div>
       <div class="chips mini">${[['semana', 'Semana'], ['mes', 'Mês']].map(([k, l]) => `<button class="chip ${E.abaHab === k ? 'on' : ''}" data-a="abaHab" data-v="${k}">${l}</button>`).join('')}</div><div ${E.abaHab === 'semana' ? 'data-swipe="semHab" data-passo="7"' : 'data-swipe="mesHab"'}>${corpo}</div></div></div>`;
@@ -2908,7 +2905,7 @@ function dvPaguei(id) { const m = E.chatMsgs.find(x => x.id === id); if (!m) ret
   document.body.appendChild(v); requestAnimationFrame(() => v.classList.add('on')); }
 const dvPgFecha = () => { const v = document.querySelector('.dv-pg'); if (v) { v.classList.remove('on'); setTimeout(() => v.parentNode && v.parentNode.removeChild(v), 250); } };
 async function dvComprovante(id) { const m = E.chatMsgs.find(x => x.id === id) || (E.dvPg && E.dvPg.id === id ? E.dvPg : null); dvPgFecha(); if (!m) return;
-  const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); }
+  const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch { return toast('Não deu para abrir a foto.', true); }
   enviarMsg({ tipo: 'foto', d, x: `🧾 Comprovante: ${m.desc} · R$ ${dvFmt(num(m.v))}` }); toast('Comprovante enviado ✓'); }
 
 function secMetas() {
@@ -3196,7 +3193,7 @@ function secCartoes() {
       const val = vr ? brl(s.saldo) : cred ? brl(s.fatura) : brl(s.debitoMes || 0), rot = vr ? 'saldo' : cred ? 'fatura' : 'no mês';
       const p = cred && s.limite ? Math.min(100, s.usado / s.limite * 100) : vr && num(c.Recarga) ? Math.max(0, Math.min(100, s.saldo / num(c.Recarga) * 100)) : null;
       const cor = p == null ? '' : (cred ? (p > 85 ? 'var(--r)' : p > 60 ? 'var(--o)' : 'var(--g)') : (p < 15 ? 'var(--r)' : p < 40 ? 'var(--o)' : 'var(--g)'));
-      const sub = cred && s.limite ? `${brlCurto(Math.max(0, s.livre))} livre` : vr && num(c.Recarga) ? `recarga ${fmtCurto(s.recarga)}` : s.vence ? `vence ${fmtCurto(s.vence)}` : '';
+      
       return `<div class="cc-l" data-a="verCartao" data-id="${esc(c.ID)}"><span class="cc-mini" style="--cc:${corCartao(c)}"><i></i></span>
         <div class="t"><b>${esc(c.Nome)}</b><small>${vr && num(c.Recarga) ? 'recarga ' + fmtCurto(s.recarga) : c.Final ? '•••• ' + esc(String(c.Final).slice(-4)) : esc(s.tipo)}</small>${p != null ? `<div class="cc-b"><i style="width:${p}%;background:${cor}"></i></div>` : ''}</div>
         <div class="v"><b class="${vr && s.saldo < 0 ? 'neg' : ''}">${val}</b><small>${rot}</small></div></div>`; }).join('')
@@ -3326,7 +3323,7 @@ function abrirFixo(id, pre) {
       delete o.Duracao;
       fecharVeu();
       salvarItem('Recorrentes', o);
-      const hoje = hojeIso(), ym = hoje.slice(0, 7), origem = 'fixo:' + o.ID + ':' + ym, [a, m] = ym.split('-').map(Number);
+      const hoje = hojeIso(), ym = hoje.slice(0, 7), origem = 'fixo:' + o.ID + ':' + ym;
       const dia = dataDoFixo(o, ym);
       if (o.Varia) { if (fixoValeEm(o, ym) && dia <= hoje && !T('Lancamentos').some(l => l.Origem === origem)) setTimeout(() => confirmarFixo(o.ID), 350); }
       else if (fixoValeEm(o, ym) && dia <= hoje && !T('Lancamentos').some(l => l.Origem === origem))
@@ -3505,15 +3502,15 @@ const CORES_DISC = ['#3f9f62', '#8d5fcf', '#4a7fd6', '#e0a326', '#d4568a', '#2f8
 // Trilhas de estudo: Faculdade, Ensino Médio, Curso, ENEM, Idioma… (o que já existia vira a trilha "fac")
 const TIPOS_TRILHA = { 'Faculdade': ['cap', 'semestre'], 'Ensino Médio': ['book', 'bimestre'], 'Fundamental': ['pen', 'bimestre'], 'Técnico': ['brief', 'modulo'], 'Pós / MBA': ['trophy', 'modulo'], 'ENEM / Concurso': ['target', 'modulo'], 'Idioma': ['lang', 'modulo'], 'Curso': ['laptop', 'modulo'] };
 const DIVS = { semestre: ['Semestre', 'Semestres', n => n + 'º sem'], bimestre: ['Bimestre', 'Bimestres', n => n + 'º bim'], trimestre: ['Trimestre', 'Trimestres', n => n + 'º tri'], ano: ['Ano', 'Anos', n => n + 'º ano'], modulo: ['Módulo', 'Módulos', n => 'Módulo ' + n] };
-function trilhaFac() { let x = {}; try { x = JSON.parse(cfg('TrilhaFac', '{}')) || {}; } catch (e) {} return { id: 'fac', oculta: !!x.oculta, tipo: x.tipo || 'Faculdade', div: x.div || 'semestre', nome: cfg('Curso', '') || x.tipo || 'Faculdade', atual: Math.max(1, num(cfg('SemestreAtual', 1)) || 1), total: Math.max(1, num(cfg('TotalSemestres', 5)) || 5), min: num(String(cfg('MediaMin', 7)).replace(',', '.')) || 7 }; }
-function trilhas() { let o = []; try { o = JSON.parse(cfg('Trilhas', '[]')); } catch (e) {} const fc = trilhaFac(); return (fc.oculta ? [] : [fc]).concat(Array.isArray(o) ? o.filter(t => t && t.id && t.id !== 'fac') : []); }
+function trilhaFac() { let x = {}; try { x = JSON.parse(cfg('TrilhaFac', '{}')) || {}; } catch {} return { id: 'fac', oculta: !!x.oculta, tipo: x.tipo || 'Faculdade', div: x.div || 'semestre', nome: cfg('Curso', '') || x.tipo || 'Faculdade', atual: Math.max(1, num(cfg('SemestreAtual', 1)) || 1), total: Math.max(1, num(cfg('TotalSemestres', 5)) || 5), min: num(String(cfg('MediaMin', 7)).replace(',', '.')) || 7 }; }
+function trilhas() { let o = []; try { o = JSON.parse(cfg('Trilhas', '[]')); } catch {} const fc = trilhaFac(); return (fc.oculta ? [] : [fc]).concat(Array.isArray(o) ? o.filter(t => t && t.id && t.id !== 'fac') : []); }
 const trilhaAtual = () => { const id = ls.get('mdd_trilha') || 'fac', ts = trilhas(); return ts.some(t => t.id === id) ? id : ts[0] ? ts[0].id : 'fac'; };
 const trilhaObj = () => trilhas().find(t => t.id === trilhaAtual()) || trilhaFac();
 const naTrilha = x => (x.Trilha || x.trilha || 'fac') === trilhaAtual();
 const rotPer = (n, t = trilhaObj()) => (DIVS[t.div] || DIVS.semestre)[2](n);
 const rotPerH = (n, t) => '<span>' + esc(rotPer(n, t)).replace('º', '<span class="ord">o</span>') + '</span>';
 const facCfg = () => { const t = trilhaObj(); return { atual: Math.max(1, num(t.atual) || 1), total: Math.max(1, num(t.total) || 1), min: num(String(t.min || 7).replace(',', '.')) || 7 }; };
-const discInfo = () => { try { const o = JSON.parse(cfg('Disciplinas', '{}')); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+const discInfo = () => { try { const o = JSON.parse(cfg('Disciplinas', '{}')); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
 const semDe = a => num(a.Semestre) || facCfg().atual;
 const pesoDe = a => num(a.Peso) || 1;
 const fmtNota = v => v == null ? '—' : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
@@ -3545,8 +3542,8 @@ function anoDoSem(s) {
 }
 /** Lembra onde você estava em Estudos (só neste aparelho). */
 const EST_KEY = 'mdd_est';
-function lembrarEst() { try { localStorage.setItem(EST_KEY, JSON.stringify({ v: E.est.v, sem: E.est.sem, disc: E.est.disc, t: Date.now() })); } catch (e) {} }
-function ultimoEst() { try { return JSON.parse(localStorage.getItem(EST_KEY) || 'null'); } catch (e) { return null; } }
+function lembrarEst() { try { localStorage.setItem(EST_KEY, JSON.stringify({ v: E.est.v, sem: E.est.sem, disc: E.est.disc, t: Date.now() })); } catch {} }
+function ultimoEst() { try { return JSON.parse(localStorage.getItem(EST_KEY) || 'null'); } catch { return null; } }
 function entrarEstudos() {
   const u = ultimoEst();
   E.est = { v: 'geral', sem: facCfg().atual };
@@ -3684,7 +3681,7 @@ function telaLeitura() {
   const ls = T('Livros'), ano = hojeIso().slice(0, 4);
   const lendo = ls.filter(l => l.Status === 'Lendo');
   const lidosAno = ls.filter(l => l.Status === 'Lido' && String(l.Fim).slice(0, 4) === ano).length;
-  const meta = num(cfg('MetaLivros', 1)) || 1;
+  
   const fila = ls.filter(l => l.Status === 'Quero ler').length;
   const aba = E.abaLeitura || 'Todos', estante = ls.filter(l => aba === 'Todos' || l.Status === aba)
     .sort((a, b) => (b.Status === 'Lendo') - (a.Status === 'Lendo') || String(b.Fim || b.Inicio || '').localeCompare(String(a.Fim || a.Inicio || '')));
@@ -3782,7 +3779,7 @@ async function buscarFilmeNet(q, pag = 0) {
   const out = [], add = r => { if (r && r.Titulo) { if (r.Genero) r.Genero = generoPt(r.Genero); else if (r.Sinopse) r.Genero = generoDeTexto(r.Sinopse.slice(0, 300)); out.push(r); } };
   const poster = u => String(u || '').replace(/\/\d+x\d+bb\./, '/600x900bb.');
   const ano = t => (String(t || '').match(/\b(19[0-9]{2}|20[0-9]{2})\b/) || [])[1] || '';
-  const limpa = t => String(t || '').replace(/<[^>]+>/g, '').trim();
+  
   const lim = 15 * (pag + 1);
   const wiki = termo => pegaJson(`https://pt.wikipedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrlimit=10&gsroffset=${pag * 10}&gsrsearch=${encodeURIComponent(termo)}&prop=pageimages|extracts|description&piprop=original|thumbnail&pithumbsize=600&exintro=1&explaintext=1&exsentences=3`)
     .then(j => Object.values((j.query || {}).pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0)).forEach(p => {
@@ -3851,8 +3848,8 @@ E.fotos = {}; E.fotosPedidas = {};
 // cópia das fotos no aparelho: a capa aparece na hora, sem esperar a nuvem
 const FotoLocal = (() => { let db = null;
   const abre = () => db || (db = new Promise((ok, no) => { try { const r = indexedDB.open('mdd-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } }));
-  const op = (modo, f) => abre().then(b => new Promise(ok => { try { const t = b.transaction('f', modo), q = f(t.objectStore('f')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ok(''); } catch (e) { ok(''); } })).catch(() => '');
-  const k = id => { try { return (PonteFB.uid() || '') + ':' + id; } catch (e) { return ':' + id; } };
+  const op = (modo, f) => abre().then(b => new Promise(ok => { try { const t = b.transaction('f', modo), q = f(t.objectStore('f')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ok(''); } catch { ok(''); } })).catch(() => '');
+  const k = id => { try { return (PonteFB.uid() || '') + ':' + id; } catch { return ':' + id; } };
   return { ler: id => op('readonly', st => st.get(k(id))), gravar: (id, d) => op('readwrite', st => d ? st.put(d, k(id)) : st.delete(k(id))) }; })();
 const gravarFotoNuvem = (fid, d) => { try { if (FB) FB.gravarFoto(PonteFB.uid(), fid, d).catch(erroFb); } catch (e) { erroFb(e); } if (d) E.fotos[fid] = d; else delete E.fotos[fid]; FotoLocal.gravar(fid, d); };
 function carregarFotos(ids) {
@@ -3917,7 +3914,7 @@ async function buscarLivroNet(titulo, autor) {
     res = (j.items || []).map(it => { const v = it.volumeInfo || {};
       return { Titulo: v.title || '', Autor: (v.authors || []).join(', '), Ano: String(v.publishedDate || '').slice(0, 4), Editora: v.publisher || '', Paginas: v.pageCount || '', Genero: generoPt((v.categories || [])[0] || ''),
         Sintese: String(v.description || '').slice(0, 900), Capa: String((v.imageLinks || {}).thumbnail || '').replace('http://', 'https://').replace('&edge=curl', ''), pt: v.language === 'pt' }; });
-  } catch (e) { /* Google Livros fora: segue com a Open Library */ }
+  } catch { /* Google Livros fora: segue com a Open Library */ }
   if (!res.length) {
     const j = await pegaJson('https://openlibrary.org/search.json?limit=8&fields=key,title,author_name,first_publish_year,number_of_pages_median,subject,cover_i,language,publisher&q=' + encodeURIComponent(titulo + (autor ? ' ' + autor : '')));
     res = (j.docs || []).map(d => ({ Titulo: d.title || '', Autor: (d.author_name || []).slice(0, 2).join(', '), Ano: d.first_publish_year ? String(d.first_publish_year) : '', Editora: (d.publisher || [])[0] || '', Paginas: d.number_of_pages_median || '',
@@ -3926,7 +3923,7 @@ async function buscarLivroNet(titulo, autor) {
   res.sort((a, b) => parecido(b.Titulo, titulo) - parecido(a.Titulo, titulo) || (b.pt - a.pt) || (!!b.Capa - !!a.Capa) || (!!b.Sintese - !!a.Sintese));
   const r0 = res[0];
   if (r0 && !r0.Sintese && r0.chave) { // sinopse da Open Library vem à parte
-    try { const w = await pegaJson('https://openlibrary.org' + r0.chave + '.json'); r0.Sintese = String((w.description && w.description.value) || w.description || '').slice(0, 900); } catch (e) { /* sem sinopse */ }
+    try { const w = await pegaJson('https://openlibrary.org' + r0.chave + '.json'); r0.Sintese = String((w.description && w.description.value) || w.description || '').slice(0, 900); } catch { /* sem sinopse */ }
   }
   return res;
 }
@@ -3987,7 +3984,7 @@ async function detalharLugar(titulo) {
       if (ids('P31').some(x => CIDADE_WD.includes(x))) out.Cidade = s.title;
       else if (ids('P131')[0]) { const l = await pegaJson('https://www.wikidata.org/w/api.php?origin=*&action=wbgetentities&format=json&props=labels&languages=pt|en&ids=' + ids('P131')[0]);
         const e = Object.values(l.entities)[0] || {}; out.Cidade = ((e.labels || {}).pt || (e.labels || {}).en || {}).value || ''; }
-    } catch (e) { /* sem cidade */ }
+    } catch { /* sem cidade */ }
   }
   return out;
 }
@@ -4023,7 +4020,7 @@ function atualMeta(m) {
 }
 const metaFeita = m => m.Feita === true || (num(m.Alvo) > 0 && atualMeta(m) >= num(m.Alvo));
 function telaMetas() {
-  const f = E.fMetas || 'Todas', hoje = hojeIso(), fin = T('Desejos'), pes = T('Metas');
+  const f = E.fMetas || 'Todas', fin = T('Desejos'), pes = T('Metas');
   const lista = fin.map(d => { const g = guardadoDesejo(d), p = num(d.Preco) ? Math.min(100, Math.round(g / num(d.Preco) * 100)) : 0, dt = T('Datas').find(x => x.MetaID === d.ID);
       return { id: d.ID, a: 'verDesejo', area: 'Financeira', nome: d.Nome, p, feita: d.Status === 'Comprado', val: `${brlCurto(g)} de ${brlCurto(d.Preco)}`, ic: dt ? 'gift' : '' }; })
     .concat(pes.map(m => { const a = atualMeta(m), alvo = num(m.Alvo), feita = metaFeita(m), p = alvo ? Math.min(100, Math.round(a / alvo * 100)) : feita ? 100 : 0;
@@ -4158,7 +4155,7 @@ function cartaoNotaCor(n, i) {
   return `<button class="rc3-c" data-a="verNota" data-id="${esc(n.ID)}" style="--nf:${fundo}"><b>${esc(tituloNota(n))}</b>${corpo}<small>${ic('clock')}${esc(quandoNota(n) || '')}</small></button>`;
 }
 const corNota = c => CORES_NOTA[c] || CORES_NOTA.Amarelo;
-function pastasNotas() { try { const p = JSON.parse(cfg('PastasNotas', '[]')); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+function pastasNotas() { try { const p = JSON.parse(cfg('PastasNotas', '[]')); return Array.isArray(p) ? p : []; } catch { return []; } }
 const itensNota = n => Array.isArray(n.Itens) ? n.Itens : [];
 const quandoNota = n => { const d = String(n.Atualizado || n.Data || ''), dia = d.slice(0, 10), h = d.slice(11, 16); if (!dia) return '';
   const df = difDias(dia, hojeIso()); return (df === 0 ? 'Hoje' : df === 1 ? 'Ontem' : fmtCurto(dia)) + (df === 0 && h ? ' · ' + h : ''); };
@@ -4190,11 +4187,11 @@ const projetosEstudo = () => T('Atividades').filter(a => a.Tipo === 'Projeto').s
 function quadroTarefas() {
   const ps = projetosEstudo(), todas = T('Tarefas').filter(t => t.Escopo === 'quadro'), f = ps.some(a => a.ID === E.kbProj) || E.kbProj === '-' ? E.kbProj : '', hoje = hojeIso();
   const ts = todas.filter(t => !f || (f === '-' ? !t.Proj : t.Proj === f)), pjDe = id => ps.find(x => x.ID === id), pj = f && f !== '-' ? pjDe(f) : null;
-  const atr = ts.filter(t => !t.Feito && t.Prazo && t.Prazo < hoje).length, feitas = ts.filter(t => t.Feito).length, pct = ts.length ? Math.round(feitas / ts.length * 100) : 0;
+  const feitas = ts.filter(t => t.Feito).length;
   const chip = (v, n, c) => `<button class="chip ${f === v ? 'on' : ''}" data-a="kbFiltro" data-v="${esc(v)}">${n}${c ? ` <small>${c}</small>` : ''}</button>`;
   const cor = id => ['#7c3aed', '#0891b2', '#c2410c', '#16a34a', '#db2777'][Math.max(0, ps.findIndex(x => x.ID === id)) % 5];
   const prazo = t => { if (!t.Prazo) return ''; const d = difDias(hoje, t.Prazo); return `<span class="kb-pz ${t.Feito ? '' : d < 0 ? 'atr' : d <= 2 ? 'logo' : ''}">${ic('clock')}${t.Feito || d > 7 ? fmtCurto(t.Prazo) : d < 0 ? 'atrasada' : d === 0 ? 'hoje' : d === 1 ? 'amanhã' : d + ' dias'}</span>`; };
-  const kpi = (i, l, v, tag, cls) => `<div class="kpi"><div class="v ${cls === 'ruim' && v ? 'neg' : ''}">${v}</div><div class="l">${l}</div></div>`;
+  
   return `  <div class="chips kb-f">${chip('', 'Tudo', todas.length)}${ps.map(a => chip(a.ID, esc(a.Titulo), todas.filter(t => t.Proj === a.ID).length)).join('')}${todas.some(t => !t.Proj) ? chip('-', 'Sem projeto') : ''}</div>
   ${pj ? `<div class="kb-pj-c" data-a="editarAtividade" data-id="${esc(pj.ID)}"><span class="kb-pj-e">${(TIPOS_AV.Projeto || ['🚀'])[0]}</span><div><b>${esc(pj.Titulo)}</b><small>${esc(pj.Disciplina || '')}${pj.Data ? ' · entrega ' + fmtCurto(pj.Data) : ''}</small>${ts.length ? bar(feitas / ts.length * 100, '#16a34a') : ''}</div><em>${feitas}/${ts.length}</em></div>` : ''}
   <div class="kb kb2" id="kb">${KB_COLS.map((c, ci) => { const xs = ts.filter(t => kbCol(t) === c);
@@ -4215,7 +4212,7 @@ function abrirKb(id, col) {
 function kbMover(id, col) { const t = T('Tarefas').find(x => x.ID === id); if (!t || kbCol(t) === col) return; vibrar(12); if (col === 'Feito') som('ok');
   E.kbUlt = id; E.kbCol = KB_COLS.indexOf(col); clearTimeout(kbMover.t); kbMover.t = setTimeout(() => { E.kbUlt = null; }, 900);
   salvarItem('Tarefas', Object.assign({}, t, { Quadro: col, Feito: col === 'Feito' }), '');
-  requestAnimationFrame(() => { kbMostraCol(E.kbCol, false); if (col === 'Feito') { const el = document.querySelector(`.kb-c[data-id="${id}"]`); try { confete(el, 24); } catch (e) {} } }); }
+  requestAnimationFrame(() => { kbMostraCol(E.kbCol, false); if (col === 'Feito') { const el = document.querySelector(`.kb-c[data-id="${id}"]`); try { confete(el, 24); } catch {} } }); }
 document.addEventListener('keydown', e => { const c = e.target.dataset && e.target.dataset.kbadd; if (!c || e.key !== 'Enter') return; e.preventDefault(); const t = e.target.value.trim(); if (!t) return;
   const pj = projetosEstudo().some(a => a.ID === E.kbProj) ? E.kbProj : ''; E.kbUlt = 'novo'; salvarItem('Tarefas', { ID: uid(), Titulo: t, Escopo: 'quadro', Quadro: c, Feito: c === 'Feito', Proj: pj }, ''); vibrar(8);
   requestAnimationFrame(() => { const i = document.querySelector(`[data-kbadd="${c}"]`); if (i) i.focus({ preventScroll: true }); kbMostraCol(KB_COLS.indexOf(c), false); }); });
@@ -4414,9 +4411,9 @@ function estadoRemedio(r) {
 const fmtValidade = v => /^\d{4}-\d{2}/.test(String(v)) ? String(v).slice(5, 7) + '/' + String(v).slice(0, 4) : '—';
 function telaFarmacia() {
   const rs = T('Remedios').map(r => ({ r, s: estadoRemedio(r) })).sort((a, b) => a.s.ord - b.s.ord || String(a.r.Nome).localeCompare(String(b.r.Nome)));
-  const venc = rs.filter(x => x.s.ord === 0).length, breve = rs.filter(x => x.s.ord === 1).length, ok = rs.filter(x => x.s.ord === 3).length;
+  const venc = rs.filter(x => x.s.ord === 0).length, breve = rs.filter(x => x.s.ord === 1).length;
   const lista = E.fFarm === 'Atenção' ? rs.filter(x => x.s.alerta) : rs;
-  const meio = Math.ceil(lista.length / 2);
+  
   const item = ({ r, s }) => `<button class="fm2-l" data-a="editarRemedio" data-id="${esc(r.ID)}"><i class="fm2-ic fm2-${s.ord}">${ic('pill')}</i><span class="t"><b>${esc(r.Nome)}</b><small>${[r.Indicacao, r.Quantidade ? r.Quantidade + ' un' : '', r.Validade ? fmtValidade(r.Validade) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>${s.ord === 3 ? '' : `<em class="fm2-st fm2-${s.ord}">${s.t}</em>`}</button>`;
   const texto = rs.filter(x => x.s.ord !== 0).map(x => (x.r.Nome + ' ' + x.r.Indicacao).toLowerCase()).join(' | ');
   const kit = [['Analgésico/antitérmico', /dor|febre|analg/], ['Antiácido', /azia|antiácido|antiacido|sal de fruta/], ['Antialérgico', /alergi/], ['Curativos', /curativo|band/]];
@@ -4542,7 +4539,7 @@ function itensDoDia(k) {
   E.folgas.forEach(f => { if (f.folga === k) out.push({ t: 'Folga', s: maiuscula(String(f.tipo || '').toLowerCase()), ic: 'sun', cor: '#ea580c', f: 'trabalho', a: 'editarFolga', id: f.id }); });
   T('Datas').forEach(x => {
     if (!/^\d{4}-\d{2}-\d{2}/.test(String(x.Data)) || String(x.Data).slice(5, 10) !== k.slice(5)) return;
-    const n = idadeEm(x, k);
+    
     out.push({ t: x.Nome, s: x.Tipo === 'Aniversário' || x.Tipo === 'Casamento' ? (textoIdade(x, k) || x.Tipo) : x.Tipo || 'Data importante', ic: 'gift', cor: '#db2777', f: 'comp', a: 'editarData', id: x.ID });
   });
   T('Lugares').forEach(l => { if (l.Data === k && l.Status === 'Planejado') out.push({ t: l.Nome, s: 'Passeio planejado', ic: 'pin', cor: '#0d9488', f: 'comp', a: 'editarLugar', id: l.ID }); });
@@ -4634,9 +4631,9 @@ function rotinaDeHoje(link = true) {
 
 /** Rotina na aba Hábitos: blocos lado a lado (cabem mais na tela que a lista do Início). */
 function rotinaGrade() {
-  const hoje = hojeIso(), hab = habitosAtivos(), feitos = hab.filter(h => feito(hoje, h.ID)).length;
+  const hoje = hojeIso(), hab = habitosAtivos();
   if (!hab.length) return `<div class="tsec"><b>Rotina de hoje</b></div><div class="vazio-ag">${ic('habits')}<b>Nenhum hábito ainda</b><button class="bt2" data-a="novoHabito">${ic('plus')}Hábito</button></div>`;
-  const falta = hab.length - feitos;
+  
   const ed = E.editHab;
   const lista = rotLista() && !ed;
   return `<div class="tsec"><b>Rotina de hoje</b>${ed ? '' : `<button class="rot-modo" data-a="novoHabito" aria-label="Novo hábito">${ic('plus')}</button><button class="rot-modo" data-a="rotModo" aria-label="${lista ? 'Ver em grade' : 'Ver em lista'}">${ic(lista ? 'grid' : 'list')}</button>`}<button class="lk" data-a="modoEditarHab" style="font-weight:800">${ed ? 'Pronto' : 'Editar'}</button></div>
@@ -4709,8 +4706,8 @@ const CARTAO = {
   rotina: () => rotinaDeHoje(),
   jardim() {
     const j = jardimEstado(); if (!j || j.vazio) return '';
-    const esp = j.p.s && j.st < 2 ? '' : j.p.e, k = 'card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0), pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
-    let c = null; try { c = JSON.parse(localStorage.getItem('mdd_jdIni') || 'null'); } catch (e) {}
+    const esp = j.p.s && j.st < 2 ? '' : j.p.e, k = 'card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0);
+    let c = null; try { c = JSON.parse(localStorage.getItem('mdd_jdIni') || 'null'); } catch {}
     const img = c && c.k === k ? `<span class="m3d pronto"><img class="ok" src="${c.src}" alt=""></span>` : img3d(k);
     return cartaoPlanta(j, img, 'data-a="ir" data-v="jardim"');
   },
@@ -4756,7 +4753,7 @@ const mesAno = k => `${maiuscula(MESES[+k.slice(5, 7) - 1])}<small>${k.slice(0, 
 /** Avatar do perfil: foto, um desenho escolhido ou a inicial do nome. */
 const AVATARES = { 'Inicial do nome': '', 'Sol': ['sun', '#f59e0b', '#f97316'], 'Lua': ['moon', '#6366f1', '#312e81'], 'Estrela': ['star', '#eab308', '#ca8a04'], 'Coração': ['heart', '#ec4899', '#be185d'],
   'Livro': ['book', '#16a34a', '#15803d'], 'Café': ['apple', '#a16207', '#78350f'], 'Planta': ['drop', '#0d9488', '#115e59'], 'Foguete': ['trophy', '#8b5cf6', '#5b21b6'], 'Música': ['film', '#0ea5e9', '#0369a1'], 'Sorriso': ['smile', '#fb923c', '#ea580c'] };
-const emailConta = () => { try { const u = FB && FB.usuario(); return (u && u.email) || cfg('Email', '') || ''; } catch (e) { return cfg('Email', '') || ''; } };
+const emailConta = () => { try { const u = FB && FB.usuario(); return (u && u.email) || cfg('Email', '') || ''; } catch { return cfg('Email', '') || ''; } };
 document.addEventListener('input', e => { if (e.target.id === 'f_Nome' && $('pfNome')) { const n = e.target.value.trim(); if (document.activeElement !== $('pfNome')) $('pfNome').textContent = n || 'Seu nome'; const i = document.querySelector('.pf-top .ini'); if (i) i.textContent = (n[0] || emailConta()[0] || 'V').toUpperCase(); } });
 /* Molduras da foto: ficam no perfil (compra com moedas, escolhe e já usa) */
 function moldurasHtml() { const atual = cfg('Moldura', ''), meus = LOJA.molduras.filter(([id]) => lojaTem('mold:' + id) || id === atual);
@@ -5116,7 +5113,7 @@ function falarLanc() {
     if (mn) { fecharVeu(); abrirNota(null); E.nota.Html = `<p>${esc(mn[1].charAt(0).toUpperCase() + mn[1].slice(1))}</p>`; gravarNota(true); desenharNota(); toast('Nota criada ✓'); return; }
     const o = falaParaLanc(final); if (!o.Valor) { const el = $('vozTx'); if (el) el.innerHTML = `“${esc(final.trim())}”<br><small>Não achei o valor. Tente de novo dizendo quanto foi.</small>`; return; }
     vibrar(12); abrirLanc(null, o); };
-  try { r.start(); } catch (e) { toast('Não deu para ligar o microfone agora.', true); }
+  try { r.start(); } catch { toast('Não deu para ligar o microfone agora.', true); }
 }
 
 /** Texto compartilhado de um comprovante (Pix, transferência, compra): tira valor, data, destino e tipo. */
@@ -5274,14 +5271,14 @@ function graficoCarga(ts) {
     <div class="tc-x"><span>${fmtCurto(ds[0])}</span><span>${plural(ds.length, 'treino', 'treinos')}</span><span>${fmtCurto(ds[ds.length - 1])}</span></div></div>`;
 }
 function telaTreinos() {
-  const ts = T('Treinos'), hoje = hojeIso(), ym = hoje.slice(0, 7);
+  const ts = T('Treinos'), hoje = hojeIso();
   const dias = [...new Set(ts.map(t => t.Data))].sort().reverse();
-  const doMes = new Set(ts.filter(t => String(t.Data).startsWith(ym)).map(t => t.Data)).size;
+  
   let semanas = 0, ini = inicioSemana(hoje);
   if (!ts.some(t => t.Data >= ini)) ini = somaDias(ini, -7);
   while (ts.some(t => t.Data >= ini && t.Data <= somaDias(ini, 6))) { semanas++; ini = somaDias(ini, -7); }
   const vol = t => (num(t.Series) || 1) * num(t.Reps);
-  const repsMes = ts.filter(t => String(t.Data).startsWith(ym)).reduce((a, t) => a + vol(t), 0);
+  
   const exs = [...new Set(ts.map(t => t.Exercicio))];
   const porEx = exs.map(e => {
     const xs = ts.filter(t => t.Exercicio === e), sessoes = [...new Set(xs.map(t => t.Data))].sort();
@@ -5577,7 +5574,7 @@ function telaConquistas() {
   const badge = c => { const ok = c.atual >= c.alvo, p = Math.min(1, c.atual / c.alvo);
     return `<div class="conq ${ok ? 'ok' : ''}" ${ok ? `data-a="conqImg" data-id="${esc(c.id)}"` : ''}><div class="cq-ic" style="--p:${Math.round(p * 100)}%">${ic(ICONE_CONQ[c.id] || 'trophy')}</div><b>${esc(c.nome)}</b><small>${esc(c.desc)}</small>
       <span class="cq-st">${ok ? 'Desbloqueada' : `${Math.min(c.atual, c.alvo).toLocaleString('pt-BR')} / ${c.alvo.toLocaleString('pt-BR')}`}</span></div>`; };
-  const anoR = new Date().getMonth() < 1 ? String(new Date().getFullYear() - 1) : hojeIso().slice(0, 4);
+  
   return `${cabeca('Conquistas', '', '')}
   <div class="faixa"><div><b class="pos">${feitas.length}</b><small>Desbloqueadas</small></div><div><b>${cs.length - feitas.length}</b><small>Faltam</small></div><div><b>${Math.round(feitas.length / cs.length * 100)}%</b><small>Do total</small></div></div>
   ${feitas.length ? `<div class="tsec"><b>Desbloqueadas</b></div><div class="conqs">${ord.filter(c => c.atual >= c.alvo).map(badge).join('')}</div>` : ''}
@@ -5660,26 +5657,8 @@ function abrirPersonalizar() {
 }
 
 // =====================================================================
-// Manual (o texto vem de MANUAL.md; veja MANUAL:INICIO abaixo)
+// Manual
 // =====================================================================
-/** Markdown simples do manual: parágrafos, **negrito**, *itálico*, `código`, listas e tabelas. */
-function mdManual(texto, termo) {
-  const inline = t => {
-    let h = esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
-    if (termo) h = h.replace(new RegExp('(' + termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'gi'), '<mark>$1</mark>');
-    return h;
-  };
-  return texto.split(/\n{2,}/).map(bloco => {
-    const ls = bloco.split('\n');
-    if (ls[0].startsWith('|')) {
-      const cel = l => l.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-      return `<div class="tab"><table><tr>${cel(ls[0]).map(c => `<th>${inline(c)}</th>`).join('')}</tr>${ls.slice(2).map(l => `<tr>${cel(l).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-    }
-    if (/^- /.test(ls[0])) return `<ul>${ls.map(l => `<li>${inline(l.replace(/^- /, ''))}</li>`).join('')}</ul>`;
-    if (/^\d+\. /.test(ls[0])) return `<ol>${ls.map(l => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
-    return `<p>${inline(ls.join(' '))}</p>`;
-  }).join('');
-}
 // ---------- v62 · Manual novo: guias curtas, com ícones e desenhos ----------
 const MIL = {
   fab: () => `<div class="mil"><div class="mil-tela"><i class="mil-l w60"></i><i class="mil-l w40"></i><i class="mil-c"></i><i class="mil-c"></i></div><span class="mil-fab">${ic('plus')}<b class="mil-dedo"></b></span></div>`,
@@ -5784,8 +5763,6 @@ function supBotHTML(c, ms) {
   return bolha(`<p class="ch-bot-q">${esc(q)}</p><p>${faqTx(tx)}</p>${faqBotao(a)}`, `<div class="ch-bot-ok"><button data-a="supOk" data-id="${esc(ult.id)}">Resolveu ✓</button><button data-a="supNao" data-id="${esc(ult.id)}">Quero falar com o Adm</button></div>${r.filter(x => x.p >= .9).length > 1 ? `<small class="ch-bot-tb">Talvez seja:</small>${chips(r.slice(1).filter(x => x.p >= .9).map(x => x.i))}` : ''}`);
 }
 /* Cada texto detalhado do manual fica dentro do guia do mesmo assunto ("Em detalhes"). */
-const MAN_GUIA = { 'Privacidade': 'comecar', 'Como o app se organiza': 'comecar', 'Início': 'inicio', 'Agenda': 'agenda', 'Financeiro': 'financas', 'Hábitos e to-dos': 'habitos', 'Estudos': 'estudos',
-  'Leitura': 'leitura', 'Filmes e séries': 'leitura', 'Lugares': 'lugares', 'Anotações': 'notas', 'Vida': 'vida', 'Conquistas e busca': 'paineis', 'Ajustes e avisos': 'aparencia', 'Sem internet e problemas comuns': 'atualizar', 'Instalar e atualizar': 'atualizar' };
 /* Manual em cartões curtos: [ícone, título, frase] ou ['', 'Separador'] */
 const MAN_CURTO = {
   comecar: [['', 'Como o app se organiza'],
@@ -5921,7 +5898,6 @@ function manualCartoes(g, termo) {
   const tm = semAcento((termo || '').trim()).toLowerCase(), marca = tm.length >= 3 ? termo : '', hl = t => { let h = esc(t); if (marca) h = h.replace(new RegExp('(' + marca.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); return h; };
   return (MAN_CURTO[g.k] || []).map(([i, t, x], n) => !i ? `<h3 class="mg-sec" style="--c:${g.cor}">${esc(t)}</h3>` : `<div class="mg-p mg-d" style="--i:${Math.min(n, 12)};--c:${g.cor}"><div class="mg-n"><i>${ic(i)}</i></div><div class="mg-tx"><b class="mg-dt">${hl(t)}</b><p>${hl(x)}</p></div></div>`).join('');
 }
-const detalhesGuia = k => MANUAL.filter(([t]) => (MAN_GUIA[t] || 'comecar') === k);
 function telaManual() {
   const t = semAcento((E.buscaManual || '').trim());
   if (E.guia) { const g = GUIAS.find(x => x.k === E.guia); if (g) return `<div class="mg-top"><button class="ibtn" data-a="manGuia" data-v="" aria-label="Voltar">${ic('chevl')}</button></div>
@@ -5936,9 +5912,6 @@ function telaManual() {
   <div class="aj2-g mg-lista">${lista.map((g, n) => `<button class="aj2-l" data-a="manGuia" data-v="${g.k}" style="--i:${n}"><i style="--c:${g.cor}">${ic(g.ic)}</i><b>${esc(g.t)}</b>${ic('chev')}</button>`).join('') || (t.length >= 3 && faqAchar(t, 1).length ? '' : '<div class="card vazio">Nada encontrado.</div>')}</div>
 `;
 }
-// MANUAL:INICIO (gerado a partir de MANUAL.md)
-const MANUAL = [["Privacidade", "Seus dados são seus. Veja o que acontece com eles:\n\n- **Onde ficam:** no seu celular e na nuvem do Google (Firebase), na sua conta. Só a sua conta consegue ler os seus dados.\n- **Notas compartilhadas:** quem você chama para editar junto vê e edita só aquela nota. Você pode tirar a pessoa ou parar de compartilhar quando quiser.\n- **Conversas:** as mensagens ficam guardadas para você e para quem participa da conversa.\n- **Compartilhar:** quando você manda um link, só o que você escolheu mandar vai junto.\n- **Apagar:** dá para excluir a conta e tudo que está nela em Ajustes → Sua conta → Excluir minha conta.\n- **Dúvidas:** Ajustes → Sua conta → Falar com o Adm."],["Anotações","Fica no menu (no celular, em Apps → Anotações). Toque no **+** para escrever: a nota salva sozinha enquanto você digita.\n\n- **Cor:** escolha na barra de baixo da nota.\n- **Lista de tarefas:** o botão de lista transforma as linhas em itens para marcar. Enter cria o próximo item.\n- **Fixar:** o alfinete deixa a nota no topo.\n- **Pastas:** crie em **Nova pasta** e escolha a pasta pelo botão de pasta dentro da nota. Tocar numa pasta mostra só as notas dela.\n- **Buscar:** a lupa procura no título, no texto e nos itens.\n- **Notas ligadas:** lugares, filmes e livros têm um bloco **Anotações** com **+ nota**. A nota fica ligada àquilo e também aparece aqui, na aba **Ligadas**.\n- **No Hoje:** o botão **Anotação**, ao lado de Compromisso, abre uma nota nova."],["Lugares","Procure pelo nome ou cidade e filtre pela categoria. Toque num lugar para ver a foto grande, as fotos da viagem, a avaliação e o botão **Abrir no mapa** (abre o Google Maps). O coração marca como favorito e o **Já fui** marca como visitado. O gasto fica escondido: toque nos pontinhos para ver."],["Filmes e séries","Fica em Apps → Filmes (no computador, no menu Estudos). Toque em **+**, escreva o nome e use **Procurar pelo nome**: o app traz o pôster, o ano, o gênero e a sinopse (filmes e séries). Depois é só escolher o status: **Quero ver**, **Assistindo** ou **Visto**.\n\nEm **Assistindo agora**, as séries têm o botão **+1** para avançar o episódio sem abrir nada; os filmes têm o botão de visto. Tocando no pôster abre a ficha, com estrelas, sinopse, sua opinião e as cenas e frases favoritas. Os filtros separam filmes e séries."],["Estudos","A tela Estudos fica no menu Mais (ou na lateral, no computador). No topo ficam as **trilhas**: Faculdade, Cursos e as que você criar (curso técnico, idioma, concurso…). Toque no **+** para criar uma.\n\n**Divisão:** cada trilha pode ser separada em semestres, bimestres, trimestres, anos ou módulos. Os botões logo abaixo (1º sem, 2º sem…) trocam o período.\n\n**Editar ou apagar:** toque na trilha que já está escolhida (ou na engrenagem) para mudar nome, tipo, divisão, período atual e média para passar. Lá embaixo fica **Apagar trilha**, que remove também as matérias e avaliações dela, depois de confirmar.\n\n**Matéria:** dentro dela ficam as avaliações (trabalhos, listas e provas). Toque no círculo para marcar entregue e no quadrado da direita para lançar a nota. Cada avaliação tem um **peso**; a média é calculada com os pesos e o app diz quanto você precisa tirar no que falta para passar. Também tem as faltas (botões − e +), as anotações da matéria e a opção de fixar a matéria nos atalhos.\n\n**Chegando:** as próximas entregas e provas. As atrasadas e as dos próximos 7 dias também vão para os Pendentes do Início e para a Agenda.\n\n**Lançar rápido:** dentro da matéria, escreva tipo `prova 26/11 peso 5` e toque em Lançar.\n\n**Boletim:** o botão no topo mostra as médias de todas as matérias do período.\n\n**Cursos livres:** o botão **+ aula** avança o progresso (pela quantidade de aulas, se você informar \"26 aulas\" na carga)."],["Como o app se organiza","No celular, a barra de baixo tem 5 abas: **Início**, **Agenda**, **Finanças**, **Hábitos** e **Apps**. O botão marrom redondo **+** fica flutuando no canto. No computador, tudo fica no menu da lateral, com o botão **Adicionar** no topo. Estudos e Vida são grupos que abrem e fecham; os números ao lado mostram o que pede atenção (compromissos de hoje, hábitos feitos, entregas, remédios, datas). A setinha no topo recolhe o menu e deixa só os ícones.\n\n| Onde | O que faz |\n| --- | --- |\n| **Início** | Semana, placar do dia, humor, frase do dia, sua agenda, o que resolver hoje e a rotina |\n| **Agenda** | Resumo do mês, calendário de presença com as anotações, os compromissos do dia, férias e folgas, numa página só |\n| **Finanças** | Tudo do dinheiro, numa página só com seções. O salário aparece só aqui |\n| **Hábitos** | Rotina de hoje, grade da semana, mês e to-dos (no computador, os to-dos ficam na coluna da direita) |\n| **Apps** | Todas as outras áreas (ícone e nome). Tamanho do texto e Manual ficam em Ajustes |\n| **+** (flutuando) | Adicionar qualquer coisa rápido |\n\n**O botão +** (no computador, **Adicionar**) abre o menu de adicionar. Em cima vem **Nesta tela**, com o que faz sentido na aba aberta (ex.: em Lugares, \"Lugar\" e \"Fotos da viagem\"; em Finanças, gasto, guardar, fixo e meta); embaixo, **Outros**, com o resto: compromisso, presença de hoje, gasto ou entrada, guardar numa meta, folga, entrega da faculdade, tarefa da semana, diário de hoje, treino, data importante, hábito, remédio, livro, lugar e nova meta. No Início e em Finanças tem também a caixa para escrever um gasto do seu jeito (veja Financeiro).\n\n**Regras que valem em todo o app**\n\n- Tudo que aparece numa lista é tocável: abre o formulário para editar ou excluir.\n- Valores em dinheiro aceitam vírgula: `186,40` ou `1.234,56`.\n- A **engrenagem** no topo de uma tela abre os ajustes daquela tela (Agenda, Estudos, Leitura).\n- O app usa ícones de traço; os emojis ficam só onde você escolhe (ícone de uma meta, de um lugar, de um hábito) e nas conquistas.\n- A **lupa** no topo do Início abre a busca geral (inclui compromissos). No computador, a tecla `/` faz o mesmo.\n- O **olho** no topo de Finanças esconde todos os valores em R$ (vira \"R$ ••••\"). Toque de novo para mostrar.\n- **Tamanho do texto:** Ajustes → Aparência → Tamanho do texto (ou Apps → Tamanho do texto). Pequeno, Normal, Grande ou Muito grande. Vale só para o aparelho em que você escolheu, então o celular e o computador podem ficar diferentes.\n- **Escolhas pequenas são botões:** quando há poucas opções (cartão, tipo, status…), toque no botão da opção; o escolhido fica escuro. Listas grandes, como categorias e forma de pagamento, continuam em menu.\n- **Formulário aberto trava o fundo:** enquanto um formulário ou painel está aberto, só ele rola.\n- **Excluiu sem querer?** Logo depois de excluir, aparece \"Desfazer\" por alguns segundos.\n- **Painéis só fecham no X:** tocar fora de um formulário ou painel não faz nada, e o Esc do teclado também não. Para sair, use o **X**, **Cancelar** ou **Salvar**. No celular, o voltar fecha o painel só se você não digitou nada nele.\n- **Céu do dia:** o topo do Início muda de cor conforme a hora: amanhecer, manhã, tarde, pôr do sol, noite e madrugada. A saudação acompanha (Bom dia, Boa tarde, Boa noite, Boa madrugada). Em Ajustes → Aparência → Céu do Início, escolha: **Minimalista** (só o degradê e uma luz suave), **Com sol e lua** (o sol nasce, nuvens passam e à noite aparece a lua) ou **Desligado** (topo liso).\n- **Dicas de uso:** Ajustes → Aparência → Dicas de uso mostra ou esconde, no app inteiro, os textos que explicam como usar (ex.: \"Toque num dia para ver\").\n- **Puxe a tela para baixo** no topo de qualquer tela para sincronizar.\n- **Compartilhar para o app:** no celular, compartilhe o texto de um comprovante (Pix, transferência) e escolha **Meu Dia**. O lançamento abre já preenchido, para você conferir.\n- **Versão nova:** quando o app for atualizado, aparece \"Nova versão disponível · Atualizar\".\n- Ao salvar, o app mostra a mudança na hora e grava na sua conta em seguida. Se der erro, ele desfaz e avisa."],["Início","A aba **Início** abre com \"Bom dia\", \"Boa tarde\" ou \"Boa noite\" e o mês. A lupa abre a busca; a bolinha com sua inicial abre os Ajustes. Embaixo, em ordem:\n\n| Parte | O que mostra e o que dá para fazer |\n| --- | --- |\n| **Semana** | Os 7 dias, com hoje em preto e uma bolinha colorida nos dias que têm algo marcado. Toque num dia para abrir a Agenda nele |\n| **Seu dia** | O anel é o placar de hoje: presença lançada + hábitos feitos (ex.: 6 de 9 = 67%). Toque nele para ir aos Hábitos. As 5 carinhas gravam o humor de hoje no Diário; \"escrever no diário\" abre o texto. Embaixo, a frase do dia, que muda sozinha todo dia |\n| **Sua agenda** | Os 3 próximos itens das próximas 3 semanas: compromissos, folgas, entregas, aniversários, feriados e passeios, com \"em N dias\". Toque para abrir a Agenda naquele dia. Botões **+ Compromisso**, **Folga** e **Entrega** |\n| **Para resolver hoje** | 3 abas: **Pendentes** (o que pede ação), **Hoje** (tudo que cai hoje) e **Feitos** (o que você concluiu hoje). Arraste um pendente **para a direita** para concluir e **para a esquerda** para deixar para amanhã. Tocar abre o item |\n| **Rotina de hoje** | Seus hábitos numa linha do tempo. Toque para marcar; hábito com quantidade abre os botões − e + |\n\n**O que entra em \"Pendentes\"**\n\n- Presença de hoje ainda não lançada (arrastar → lança o código sugerido: P no dia de semana, SÁB, DOM ou FERI).\n- Folga compensatória perto do prazo (15 dias ou menos) ou com prazo vencido.\n- Entregas da faculdade atrasadas, de hoje ou dos próximos 7 dias (arrastar → marca como entregue).\n- Categoria do orçamento com 90% do limite ou mais.\n- Remédios vencidos ou vencendo.\n- Férias com prazo vencendo em 90 dias ou já vencido.\n- Aniversários e datas importantes dentro do aviso que você escolheu (7 dias, se não escolher).\n\nOs outros pendentes, ao arrastar para a direita, somem até amanhã e vão para \"Feitos\". Logo depois de arrastar aparece \"Desfazer\". O que você adiou ou concluiu assim fica guardado só no aparelho.\n\n**Personalizar:** Ajustes → Aparência → Cartões do Início escolhe o que aparece e a ordem. Dá para ligar também **Lendo agora**, **Últimos 12 meses** (gráficos de presença, dinheiro, hábitos, treinos e humor) e **Conquistas**. Nada de dinheiro aparece no Início."],["Agenda","A Agenda é uma página só: no topo, o resumo do mês; depois o calendário com as anotações do mês; embaixo, os compromissos do dia escolhido, as férias e as folgas. O mês e o ano aparecem só no calendário. No topo da tela: lupa (ir para uma data), engrenagem (ajustes da agenda) e o **+** preto (novo compromisso no dia escolhido).\n\n**Resumo (faixa escura):** presença do mês (dias presentes de dias previstos), folgas (FC, FBH, TRF, DAYOFF somadas), dias com extra e faltas. Embaixo, o ano: \"Em 2026 até agora: 97% de presença (223/230) · 10 folgas · 25 com extra · 0 faltas\". Fim de semana, folga e férias não contam como previstos; meses sem nada lançado ficam fora da conta do ano.\n\n**Calendário**\n\n- **Como usar:** o botão (i) ao lado do nome do mês mostra ou esconde a dica \"\".\n- **Toque num dia** para ver o que tem nele (aparece embaixo). **Toque de novo no mesmo dia** para abrir o painel do dia.\n- **Arraste para os lados** em cima do calendário para trocar de mês. As setas só aparecem no computador (com mouse). **Hoje** volta para hoje.\n- **Ano:** a caixinha ao lado do nome do mês troca o ano.\n- Cada dia tem a cor do status. Bolinha no canto = tem compromisso, entrega, aniversário ou outro evento. Tracinho embaixo do número = tem título ou observação. Dias tracejados = férias planejadas (ainda não agendadas).\n- **Legenda:** só as siglas que aparecem naquele mês (sem SÁB, DOM e SEG), compromissos e férias planejadas. Segure o dedo numa sigla (ou passe o mouse) para ver o nome.\n- **Folgas no calendário:** toda folga com data (FC, FBH, DAYOFF) entra sozinha no dia, com o código dela. As que já existiam e ainda não estavam no calendário entram ao abrir o app.\n\n**Compromissos do dia** (seção logo abaixo do calendário)\n\n- Mostra só o que tem no dia: a data com a sigla do status e o título, **o dia todo** (aniversários, feriados, folgas, entregas, passeios) e **Manhã, Tarde e Noite** (compromissos com hora e doses dos remédios em uso).\n- Toque na data para abrir o painel do dia. Para criar um compromisso nesse dia, use o **+** preto do topo.\n\n**Painel do dia** (toque duas vezes no dia, ou na data embaixo do calendário)\n\n1. **Status de presença:** se o dia já tem status, aparece só ele (ex.: \"P · Presente\"); toque em **Trocar** para ver todas as siglas, inclusive SÁB, DOM e SEG. Segure o dedo numa sigla para ver o nome.\n2. **Título:** aparece na lista \"Anotações\" embaixo do calendário. Ex.: \"Aniversário do time\".\n3. **Observação:** o texto que você quiser, de qualquer tamanho. Só aparece quando você abre o dia.\n4. **Compromissos e eventos** daquele dia, com o botão para criar um novo.\n5. **Salvar**, ou **Salvar e próximo** para ir lançando a semana em sequência. As setas do topo trocam de dia.\n\n**Anotações do mês** (dentro do cartão do calendário; a setinha esconde e mostra a lista): os dias com título, observação, feriado ou um status que não seja presença comum (folga, férias, falta, atestado…). Sábado, domingo e segunda de folga ficam de fora, e as férias aparecem numa linha só por período (ex.: \"Férias · 21/12 a 09/01 · 16 dias\"). Sem título, aparece o significado do status (ex.: \"Folga compensatória\", \"Feriado\"); depois você troca pelo título que quiser. A observação não aparece aqui: um texto grande fica só dentro do painel. Dias antigos que só têm uma observação curta (até 40 letras, uma linha) aparecem com ela como título.\n\n**Novo compromisso**\n\n1. Em **Escreva do seu jeito**, digite algo como `dentista sexta 14h`, `reunião amanhã 9:30`, `aula de inglês toda terça 19h` ou `prova dia 28 às 8h`. O app preenche o nome, a data, a hora, o tipo e a repetição sozinho.\n2. Confira **O que é** e o **Tipo** (Saúde, Trabalho, Estudos ou Pessoal). Em **Quando**, use os atalhos (Hoje, Amanhã, o dia seguinte, +1 semana) ou o mini calendário (o pontinho mostra dias que já têm compromisso). Em **Horário**, escolha Manhã, Tarde ou Noite e toque no horário; os que já estão ocupados aparecem riscados. **Outro horário** aceita qualquer hora, e **Sem hora** deixa para o dia todo. Depois, o **Local**.\n3. **Lembrar:** na hora, 1 h antes ou 1 dia antes (por e-mail; ligue \"Lembrete de compromisso\" em Ajustes).\n4. **Repetir:** não, semanal (mesmo dia da semana), mensal (mesmo dia; em mês curto, o último dia) ou anual.\n5. **Colocar no Google Agenda:** o compromisso vira evento no seu Google Agenda (ligue \"Copiar para o Google Agenda\" em Ajustes).\n6. **Salvar compromisso.** Para editar ou excluir, toque nele na Agenda ou no Início.\n\nEntende: hoje, amanhã, depois de amanhã, dia da semana (também \"próxima sexta\"), `dd/mm`, `dd/mm/aaaa`, \"dia 28\", horas como `14h`, `14:30`, `14h30` ou `8 horas`, e \"toda terça\", \"todo mês\", \"todo ano\".\n\n**Status de presença (os códigos):** na engrenagem da Agenda → **Status de presença**, ou em Ajustes. Mostra todos os códigos, quantos dias cada um tem e deixa:\n\n- mudar o **nome**, o **grupo** (Presença, Folga, Férias, Não trabalha, Falta, Atestado, Afastado, Suspenso, Outro), se **conta como extra**, a **cor** e a **ordem**;\n- criar um **status novo** (ex.: HO = Home office);\n- **excluir** um status que não está em nenhum dia.\n\nA sigla de um status existente não muda, porque os dias lançados usam ela. O grupo decide as contas: Presença conta como dia trabalhado, Folga entra nas folgas, Férias nas férias, Não trabalha fica fora dos previstos. Sem cor escolhida, o status usa a cor do grupo.\n\nOs status que vêm prontos:\n\n| Grupo | Códigos |\n| --- | --- |\n| Presença | P Presente · PA Parcialmente ausente · PP Parcialmente presente · SNG Sinergia Centauro |\n| Presença com extra | PH · HE · SÁB+ · DOM+ · FERI+ |\n| Folga | FC Compensatória · FBH Banco de horas · DAYOFF Aniversário · TRF Troca de folga |\n| Não trabalha | SÁB · DOM · SEG · FERI Feriado |\n| Outros | F Falta · AT Atestado · AF Afastado · S Suspenso · FE Férias |\n\n**Preparar os meses sozinho:** ao abrir o app, o mês atual e o próximo são preenchidos uma vez, só nos dias vazios: domingos como DOM, feriados como FERI (com o nome no título) e, se você ligar, sábados como SÁB. O que você já lançou nunca muda, e um dia que você apagar depois não volta. Tudo isso se ajusta na engrenagem da Agenda, que também tem o botão \"Preencher este mês agora\".\n\n**Folgas**\n\n- **+ Nova** cadastra a folga: tipo (Folga compensatória, Banco de horas ou Day off), data trabalhada, data da folga, nº do chamado e anotações.\n- Com a data da folga preenchida, o dia entra no calendário com o código (FC, FBH ou DAYOFF) na hora. Se mudar a data, o dia antigo é limpo.\n- **Por ano:** o cartão mostra as folgas do ano aberto na agenda (pela data da folga ou do dia trabalhado). Uma compensatória pendente que vence no ano seguinte aparece nos dois anos. O botão **Todos os anos** mostra tudo.\n- **Folga compensatória tem prazo:** 60 dias a partir do dia trabalhado (mude na engrenagem). Faltando 15 dias ou menos, ela aparece em destaque e nos Pendentes do Início.\n- **E-mail para o RH:** dentro da folga, monta o texto pronto para copiar. O modelo se edita na engrenagem, com `{folga}`, `{trabalhada}` e `{tipoDia}`.\n- No topo do cartão, quantas de cada tipo você tirou no ano (ex.: \"Em 2026: 5 FC · 6 FBH · 1 DAYOFF\").\n\n**Férias**\n\n- No topo do cartão: **dias tirados** no ano, **dias agendados** (os próximos já marcados) e **dias para tirar** (o que você tem de direito e ainda não usou).\n- **Como funciona (CLT):** a cada 12 meses trabalhados, contados da **admissão** (o dia em que você começou, como está na carteira), você ganha 30 dias. A empresa tem os **12 meses seguintes** para te dar. Passou o prazo sem tirar tudo? As férias estão **atrasadas** e a empresa deve pagar esses dias em dobro.\n- O aviso no topo diz se está **em dia**, quantos dias você tem **para tirar e até quando**, ou se há férias **atrasadas**.\n- **Lê o calendário:** os dias marcados como FE viram férias na lista sozinhos (\"do calendário\"), mesmo sem cadastro. Fim de semana e feriado no meio não quebram o bloco. Toque num deles para dar um status ou observação.\n- **+ Programar:** no calendário, toque no **primeiro** e no **último dia**: o período fica pintado (dias que não contam aparecem mais claros). Ou toque no primeiro dia e use os botões 5, 10, 15, 20, 30 ou outro número. O app mostra o **último dia** e o **dia de voltar**, e avisa se a parte tem menos de 5 dias, se começa nos 2 dias antes de domingo ou feriado (CLT) ou se é antecipada.\n- **Fim de semana e feriado não contam:** por padrão, as férias contam só dias úteis; sábado, domingo e feriado (os nacionais, os da sua cidade e os dias que você marcou como FERI) ficam de fora, tanto na conta quanto na marcação. Se a sua empresa conta dias corridos, ligue \"Nas férias, fim de semana e feriado também contam\" na engrenagem da Agenda.\n- **Adiantar:** os dias de férias vão primeiro para o ano mais antigo que ainda tem saldo; se nenhum ano completo tem saldo, contam como adiantados do ano que você ainda está ganhando.\n- **Status:** Pretensão, Pendente (de aprovação do gestor) ou Agendada. **Agendada** marca os dias como FE no calendário sozinha; se mudar a data ou voltar para outro status, os dias são desmarcados. Pretensão e pendente aparecem tracejadas no calendário.\n- Cada férias mostra se ainda vai acontecer (\"em 20 dias\"), se está acontecendo ou se já passou. A semana antes do início também vai para os Pendentes do Início e para o e-mail da manhã.\n- **Seus anos de trabalho:** cada ano mostra o status (Ainda ganhando, Para tirar, Perto do prazo, Atrasada ou Em dia), quando você ganha os dias, o prazo para tirar e quantos já tirou. Precisa da data de admissão na engrenagem da Agenda.\n\n**Ano de relance:** no fim da página, os 12 meses em miniatura, coloridos por status, com a porcentagem de presença de cada um. Toque num mês para abrir ele no calendário.\n\n**Feriados:** os nacionais já vêm calculados, inclusive Páscoa e Corpus Christi. Os da sua cidade entram na engrenagem, um por linha, como `22/05 Santa Rita`. O nome do feriado aparece no dia e nas anotações."],["Hábitos e to-dos","Os hábitos têm aba própria no menu de baixo. No topo, a faixa escura mostra quantos você fez hoje, a porcentagem da semana e sua melhor sequência. O **+** preto cria um hábito.\n\n**Rotina de hoje:** cada hábito é um bloco (2 por linha no celular, mais no computador), com o ícone, a sequência ou a meta da semana e uma bolinha que fica verde quando feito. Toque no bloco para marcar ou desmarcar. Para editar ou excluir: toque em **Editar** (ao lado de \"Rotina de hoje\"), toque no hábito e depois em **Pronto**. No celular, também dá para **segurar o dedo** no bloco. Hábito com quantidade mostra \"1,5 de 2 L\", uma barrinha e o botão **+0,5** que soma direto. Em cima aparece quantos faltam hoje. (No Início, a rotina continua em linha do tempo.)\n\nNo computador, a rotina e a grade ficam na coluna da esquerda e os **to-dos** ocupam a coluna da direita inteira.\n\n**Hábitos**\n\n- **Semana:** uma grade com cada hábito × os 7 dias. Toque na bolinha para marcar ou desmarcar. Arraste a grade para os lados para trocar de semana (no computador, use as setas); dias futuros ficam bloqueados.\n- **Mês:** uma barra por hábito, com quantos dias você fez no mês.\n- **+ Hábito** (ou toque no nome de um hábito): nome, ícone, meta por semana, quantidade por dia, ordem e ativo.\n- **Meta por semana:** para hábitos que não são diários (ex.: academia 3x). Aí a sequência conta semanas seguidas cumprindo a meta, e a grade mostra \"2/3\".\n- **Ativo desmarcado** esconde o hábito sem apagar o histórico.\n- **Hábito com quantidade** (ex.: 2 L de água, 10 páginas): preencha \"Quantidade por dia\", a unidade e quanto soma cada toque. Conta como feito quando chega na meta, e na grade aparece o valor parcial em verde claro.\n- O ícone na rotina vem do nome: água, leitura, devocional, treino, caminhada, idioma, remédio, estudo e sono ganham um desenho próprio.\n\nEmbaixo da grade, a porcentagem da semana cumprida e a da semana anterior.\n\n**To-dos**\n\nUm cartão com 3 listas: **Da semana**, **Do mês** e **Metas do ano**. Toque no quadradinho para marcar como feito; toque no texto para editar ou excluir. Cada lista é do período atual: na semana que vem, a lista da semana começa vazia.\n\n**Seu jardim 🌱:** em Hábitos, toque no cartão do jardim e escolha uma semente: girassol, rosa, tulipa, margarida, lavanda, cacto, suculenta, ipê-amarelo, laranjeira ou **Surpresa** (só dá para saber qual é quando ela vira muda). Cada dia em que você marca pelo menos um hábito conta para ela crescer: brota com 1 dia, vira muda com 3, ganha folhas com 6, botões com 9 e floresce com 12. Se passar 2 dias sem marcar nada, ela fica com sede e murcha, mas volta ao normal quando você retoma. Quando floresce, aparecem visitas (borboleta, beija-flor, abelha ou passarinho) e ela entra na lista **Já floresceram**. Depois é só plantar outra."],["Financeiro","Finanças é uma página só, com seções: Resumo, Extrato, Metas, Fixos, Orçamento, Categorias, Guardado e Cartões. É só rolar a página.\n\n**Saldo do mês:** o cartão do topo mostra o saldo (entradas menos saídas), quanto entrou, saiu e foi guardado, e a comparação com o mês anterior. No celular, **arraste o cartão para os lados** para trocar o mês; no computador, use as setas. O **olho** esconde todos os valores.\n\n**Botões rápidos:** **Saída** (seta para cima), **Entrada** (seta para baixo), **Guardar** (vai para as metas) e **Mais** (fixo, meta, onde guardo, cartão, limite de categoria, importar extrato).\n\n**Extrato:** as entradas e saídas do mês agrupadas por dia (Hoje, Ontem, Seg 20/10…), com o saldo de cada dia. Botões **Tudo / Entradas / Saídas**, **Filtrar** (texto, categoria, pagamento, todos os meses) e **ver tudo**. Embaixo, a caixa de lançar rápido por texto.\n\n**Lançar um gasto ou entrada**\n\n- **+ Lançar:** tipo (Saída ou Entrada), descrição, valor, data, categoria, forma de pagamento, cartão e parcelas. Escolheu um cartão com Pix ou Dinheiro marcado? O app troca para Crédito (no Débito o cartão também fica).\n- **Parcelas:** numa compra parcelada, o app cria uma parcela por mês, cada uma no mês certo.\n- **Do seu jeito, por texto:** no + ou no fim do Extrato, escreva e aperte Lançar. O app preenche o formulário e você só confere.\n\n| Você escreve | O app entende |\n| --- | --- |\n| `mercado 52,30 pix` | Saída de R$ 52,30, Alimentação, Pix, hoje |\n| `uber 18 ontem` | Saída de R$ 18, Transporte, data de ontem |\n| `fone 300 3x crédito` | R$ 300 no crédito em 3 parcelas |\n| `farmácia 25,90 12/10` | Saída de R$ 25,90, Saúde, em 12/10 |\n| `recebi salário 3.500,00` | Entrada de R$ 3.500, Salário |\n| `+ 100 reembolso` | Entrada de R$ 100, \"Reembolso\" |\n\nA categoria vem primeiro do que você já lançou com o mesmo nome; se for a primeira vez, de palavras conhecidas (mercado, uber, netflix, farmácia…). Formas de pagamento reconhecidas: pix, débito, crédito ou cartão, dinheiro, boleto e vale/VR/VA. O nome de um cartão seu também funciona.\n\n**Até o próximo salário** (em Finanças, logo abaixo do saldo do mês atual): conta o que entrou desde o último pagamento (salário ou adiantamento cadastrados nos Fixos, categoria Salário), tira o que você gastou desde então e os fixos e parcelas que ainda vão cair antes do próximo pagamento. O resultado é quanto está livre e quanto dá por dia. Vale refeição (pagamento Voucher) fica de fora.\n\n**Filtrar o extrato:** toque em **Filtrar** e filtre por texto, categoria ou forma de pagamento. Marque \"Procurar em todos os meses\" para buscar além do mês aberto. O total do filtro aparece em cima da lista.\n\n**Importar extrato:** no Extrato, toque em **Importar** (ou Mais → Importar extrato do banco) e escolha o extrato baixado do banco (CSV ou OFX; funciona com Nubank, Inter, Itaú, Bradesco, C6 e outros). Você confere a lista antes: a categoria vem dos seus lançamentos anteriores com o mesmo nome, e o que parece já lançado (mesma data e valor) vem desmarcado. Para fatura de cartão, escolha Crédito e o cartão.\n\n**Metas e desejos** (as metas financeiras; também aparecem na tela Metas)\n\n- **+ Meta:** o que é, ícone, tipo (Desejo ou Necessidade), preço, prioridade, link da loja e quanto já tinha guardado antes do app.\n- Toque numa meta para **+ Guardar** ou **− Retirar**, com data, valor e onde o dinheiro está guardado. O histórico fica dentro da meta. No fim do detalhe tem **Excluir meta** (apaga também o histórico; logo depois aparece \"Desfazer\").\n- A meta mostra a previsão de quando você chega lá, pelo ritmo dos últimos 3 meses.\n- Filtros: Todos, Necessidade, Desejo e Comprados. Marque Status \"Comprado\" quando comprar.\n\n**Fixos do mês** (gastos e entradas que se repetem)\n\n- Entram sozinhos nos lançamentos, no dia certo, quando você abre o app ou às 7h (se os e-mails automáticos estiverem ligados).\n- **Quando cai:** *Dia do mês* (ex.: aluguel dia 5); *Dia útil* (o número vira o Nº dia útil: 5 = 5º dia útil, como o salário); *Dia do mês ou útil anterior* (ex.: adiantamento dia 20; em fim de semana ou feriado, vale o dia útil antes).\n- **Sábado conta como dia útil:** marque se a sua empresa conta o sábado (a CLT conta; muitas empresas não).\n- **Status:** *Fixo* entra todo mês, sem data para acabar; *Prazo* para no último mês escolhido (ex.: curso até 06/2027) e mostra quantos meses faltam. Depois disso aparece como Encerrado.\n- **Modelos prontos** no fim do formulário novo: Salário (5º dia útil), Adiantamento (dia 20) e Vale refeição (dia 1). Você só preenche o valor.\n- Cada fixo mostra a data deste mês e se já foi Lançado (ou Recebido). No rodapé: total de gastos fixos e de entradas fixas por mês.\n- **O valor muda todo mês** (ex.: salário que varia, comissão): marque esta opção. O valor do fixo vira uma estimativa e o app **não lança sozinho**: no dia, aparece em \"Para resolver\" e nos Fixos o botão **Confirmar valor**. Ele abre o lançamento já preenchido (com o valor do mês passado); você só corrige e salva. O \"Até o próximo salário\" usa a estimativa até você confirmar.\n- Desmarcar **Ativo** pausa o fixo. Excluir um fixo não apaga os lançamentos antigos.\n\n**Orçamento:** um limite por mês para cada categoria. A barra fica laranja perto do limite e vermelha quando estoura; a partir de 90% o aviso vai para os Pendentes do Início.\n\n**Categorias:** gráfico de rosca dos gastos do mês, a comparação de cada categoria com o mês anterior (▲ subiu, ▼ caiu, \"novo\" se não existia) e o total por forma de pagamento.\n\n**Onde está guardado:** os seus locais (ex.: Cofre, Caixinha, Tesouro), com o valor que já havia e uma meta opcional. O que você guarda nas metas usando o mesmo nome de local soma aqui.\n\n**Cartões:** nome e dia do vencimento. Mostra as compras do mês em cada cartão, e o vencimento entra no e-mail da manhã."],["Leitura",".\n\n**Faculdade**\n\n- No topo: entregas concluídas, quanto falta para a próxima, média das notas e número de disciplinas.\n- **+ Atividade:** nome, disciplina, data de entrega, status (Pendente ou Entregue) e nota.\n- Cada atividade mostra o estado: Atrasada, Hoje, \"em X dias\" ou Entregue. As atrasadas e as dos próximos 7 dias vão para os Pendentes do Início, para a Agenda e para o e-mail da manhã.\n- Com o Google Agenda ligado, as entregas viram eventos na sua agenda.\n- A engrenagem (só na aba Faculdade) muda o nome do curso que aparece no topo. O **+** preto cria uma atividade (Faculdade) ou um curso (Cursos).\n\n**Cursos**\n\n- Agrupados por plataforma (ex.: Hashtag, ADA), com o botão \"Abrir portal\" quando o curso tem link.\n- Filtros: Todos, Cursando, A fazer e Concluído.\n- **+ Curso:** nome, plataforma, carga horária, status (A fazer, Cursando, Pausado, Concluído), progresso em % e link do portal.\n\n**Leitura**\n\n- No topo: lidos no ano (de quantos da meta), lendo, na fila e lidos no total. A meta se muda na engrenagem.\n- **Lendo agora:** cartões que deslizam para o lado, com a capa, o nome e o autor. \"Atualizar página\" pede a página em que você está.\n- **Estante:** as capas grandes, com filtro Todos, Lendo, Quero ler e Lidos. No computador ela ocupa a largura toda.\n- **Ficha do livro:** toque num livro para abrir a ficha, no estilo de diário de leitura, numa coluna só: capa, título, autor, estrelas (toque para avaliar), **como leu** (Físico, E-book, Audiobook) e, logo embaixo, os detalhes (gênero, páginas, ano, início, fim). Depois vêm os **favoritos** e um quadro único de **resenha e sinopse**, com dois botões para alternar. Textos longos mostram o começo e **Ler tudo**. O lápis abre o formulário para escrever.\n- **+ Livro:** nome, autor, ano, gênero, páginas, status, início, fim, avaliação em estrelas, como leu, capa, favoritos, resenha e sinopse. Os campos curtos ficam lado a lado; no computador, o formulário fica largo, com capa, favoritos, resenha e sinopse na coluna da direita.\n- **Capa:** três jeitos, todos ficam salvos na sua conta (o app reduz a imagem):\n  - **Foto ou galeria:** tire uma foto do livro ou escolha uma imagem do celular.\n  - **Procurar na internet:** com o nome (e o autor) preenchidos, o app mostra capas do Google Livros, da Open Library (edições em português primeiro) e da Wikipédia, com as de nome mais parecido no começo. Toque numa para usar. Não achou? Os atalhos para o Google Imagens e o Pinterest ficam logo abaixo.\n  - **Colar link:** cole o link de uma imagem ou de um pin do Pinterest (no Pinterest: abra o pin → compartilhar → copiar link). O app acha a imagem do pin e baixa.\n- **Preencher pelo nome:** escreva o nome do livro e toque no botão. O app procura no Google Livros (e, se ele estiver fora, na Open Library) e preenche sozinho o que estiver vazio: autor, ano, páginas, gênero, sinopse e capa. Não era esse? Toque em **Não é esse** no aviso para ver os outros resultados."],["Vida","Seis telas no menu Mais: Diário, Treinos, Lugares, Farmácia, Metas e Datas.\n\n**Diário**\n\n- Um registro por dia: humor de 1 a 5 (carinhas, de péssimo a ótimo) e um texto, se quiser.\n- O jeito mais rápido continua sendo tocar numa carinha no cartão \"Seu dia\" do Início.\n- O calendário do mês fica colorido pelo humor; toque num dia para ler ou escrever. Arraste para os lados para trocar de mês (no computador, use as setas). Embaixo, uma barra mostra como foi o humor do mês e quantos dias de cada.\n- **Lembranças:** o que você escreveu há 1 semana, 1 mês e 1 ano, no mesmo dia.\n- Números do mês: humor médio, dias escritos e **dias seguidos** escrevendo.\n\n**Treinos**\n\n- No topo: dias de treino no mês, semanas seguidas treinando, repetições no mês e quantos exercícios você já fez.\n- **Hoje:** as séries de hoje, cada uma com **+ série** para repetir o exercício. Sem treino hoje, o botão **Repetir o treino de (dia)** copia o último treino inteiro para hoje num toque (e marca o hábito de treino). Embaixo, **Começar por** mostra os exercícios que você mais faz.\n- **Frequência:** as últimas 10 semanas, um quadradinho por dia; quanto mais escuro, mais repetições.\n- **Evolução por exercício:** o último treino, o **recorde**, quanto você evoluiu desde o primeiro treino (%) e um gráfico das últimas sessões. Toque para registrar de novo.\n- **Histórico:** os treinos por dia, com o total de repetições. Toque numa série para editar.\n- **Registrar:** exercício, séries, repetições (ou segundos, na prancha), carga extra, data e observação. O formulário mostra o que você fez da última vez e já vem preenchido com isso.\n- **Recorde:** se você bater o seu máximo de repetições num exercício, cai confete.\n- **Marcar o hábito junto:** se você tem um hábito como Calistenia, o formulário oferece marcá-lo como feito no mesmo toque.\n\n**Lugares**\n\n- Lista de lugares para conhecer: nome, cidade, **capa**, **fotos da viagem**, categoria, status (Quero ir, Planejado, Visitado), data, avaliação em estrelas e observações.\n- **Fotos da viagem:** no lugar, toque em **Adicionar fotos** e escolha quantas quiser da galeria do celular. No cartão do lugar elas viram um **slide**: arraste para o lado para ver (as bolinhas mostram em qual está). O × tira uma foto. Funciona entrando com a conta Google.\n- **Capa:** igual à capa dos livros. **Foto ou galeria**; **Procurar na internet** (com o nome e a cidade preenchidos, mostra fotos da Wikipédia e do Wikimedia Commons, e atalhos para o Pinterest e o Google Imagens); ou **Colar link** de uma imagem ou de um pin. A foto aparece no cartão do lugar.\n- No topo: quantos quer ir, planejados e visitados. O próximo passeio planejado aparece em destaque, com quantos dias faltam; os planejados também vão para a Agenda.\n- Cada lugar tem o link **Ver no mapa** (abre o Google Maps procurando pelo nome e a cidade).\n\n**Farmácia**\n\n- No topo: vencidos, que vencem em breve, em dia e em uso.\n- Inventário dos remédios de casa: nome, para que serve, quantidade, validade (mês/ano) e observações.\n- **Editar remédio:** no topo, o estado (OK, vencido…) com a validade e a quantidade. Ligue **Estou tomando agora** para aparecer a dose e os horários, com botões rápidos (Manhã 08:00, Almoço 12:00, Noite 20:00, 8 em 8h, 12 em 12h).\n- Estados: Vencido, Vence este mês, Vence em breve (45 dias), OK. Vencidos e vencendo vão para os Pendentes do Início.\n- **Em uso agora:** marque \"Estou tomando agora\" e preencha a dose e os horários, como `08:00, 20:00`, `8h e 20h` ou `de 8 em 8h`. As doses aparecem na Agenda (Manhã, Tarde, Noite) e, com o e-mail \"Hora do remédio\" ligado, chega um aviso na hora (pode atrasar até 1 hora).\n\n**Metas** (menu Mais)\n\n- Junta as metas **financeiras** (as de Finanças, com o dinheiro guardado em cada uma) e as **outras**: Academia, Alimentação, Estudos, Saúde, Trabalho e Pessoal.\n- **+** pergunta o tipo. Financeira abre a meta de dinheiro; as outras pedem a meta, quanto quer chegar (opcional), unidade, prazo e observação.\n- **Contar sozinha por um hábito:** escolha um hábito (ex.: Calistenia) e cada dia que você marcar ele soma 1 na meta, a partir do início. Ex.: \"Treinar 150 vezes\" ligada ao hábito de treino.\n- Sem hábito, o botão **+1** soma na hora; meta sem número tem o botão **Feita**.\n- Filtros por tipo e **Concluídas**. No topo: em andamento, concluídas e quanto já foi guardado para as metas financeiras.\n\n**Datas importantes**\n\n- **Destaque da próxima data:** contagem regressiva, a idade (ou anos de casados) e o signo. **Mandar parabéns** abre o WhatsApp da pessoa com a mensagem pronta (precisa do número cadastrado). **Ideias de presente** abre a data no campo de presente.\n- No topo: datas do mês, aniversários, outras datas e quanto você gastou com presentes no ano (lançamentos na categoria Presentes).\n- Filtros por tipo e a lista por mês, com a inicial da pessoa, o dia da semana e quantos dias faltam.\n- **O ano todo:** um gráfico com quantas datas tem em cada mês; toque num mês para ir até ele.\n- **+ Data:** tipo (Aniversário, Casamento, Comemorativa, Outra), nome, data (com o ano, para calcular a idade), quando avisar (no dia, 1 dia, 3 dias, 1 semana), WhatsApp, ideias de presente e observação.\n- **WhatsApp é opcional:** sem número, o **Mandar parabéns** abre o WhatsApp para você escolher o contato lá, já com a mensagem escrita. Com número, abre direto a conversa. No celular, o botão **Contatos** pega o número (e o nome) da sua agenda. Em todo caso, é você quem aperta enviar.\n- **Guardar para o presente:** cria uma meta em Finanças ligada à data, com quanto você quer gastar. O quanto já guardou aparece na lista.\n- O aviso aparece no Início, na Agenda e no e-mail da manhã, a partir do número de dias que você escolheu (7, se ficar vazio)."],["Conquistas e busca","**Conquistas:** 20 medalhas que se desbloqueiam sozinhas conforme você usa o app. Quando uma desbloqueia, cai confete e aparece um aviso. A tela Conquistas separa as desbloqueadas das em andamento; o anel em volta de cada ícone mostra quanto falta.\n\n| Área | Conquistas |\n| --- | --- |\n| Presença | Mês perfeito (100% num mês) · Calendário em dia (30 dias seguidos lançados) |\n| Hábitos | Pegando o ritmo (7 dias seguidos) · Hábito de ferro (30) · Imparável (100) · Semana perfeita (todos os hábitos numa semana) |\n| Dinheiro | Primeiros mil (R$ 1.000 guardados) · Reserva de respeito (R$ 5.000) · Objetivo alcançado (completar uma meta) · No orçamento (um mês sem estourar limite) |\n| Diário | Querido diário (7 dias) · Escritor (30 dias) |\n| Treinos | Em forma (10 dias) · Atleta (50 dias) |\n| Estudos | Primeiro livro · Meta de leitura (a meta do ano) · Aluno exemplar (5 entregas, nenhuma atrasada) · Certificado (concluir um curso) |\n| Vida | Explorador (visitar 5 lugares) · Farmácia em ordem (5 ou mais remédios, nenhum vencido) |\n\n**Busca geral:** a lupa no topo do Início (ou Buscar no menu). Digite 2 letras ou mais: procura sem ligar para acentos em compromissos, observações do calendário, diário, lançamentos, metas, folgas, faculdade, cursos, livros, lugares, remédios, datas, treinos e tarefas. Toque num resultado para abrir; num treino, ele já abre para repetir o exercício."],["Ajustes e avisos","Ajustes fica no menu Mais, nos três pontinhos do topo do Início ou tocando na sua inicial. As opções de cada tela ficam na engrenagem dela, e Ajustes também lista esses atalhos.\n\n| Bloco | O que dá para mudar |\n| --- | --- |\n| **Você** | Nome (aparece no \"Olá\"), foto e e-mail para avisos |\n| **Aparência** | Tema, cor, fonte e logo, tamanho do texto (só no aparelho), tela em que o app abre, céu do dia, cartões do Início e frase do dia |\n| **Ajustes de cada tela** | Agenda e presença, status de presença, faculdade e as outras telas |\n| **Sua conta** | Sincronizar agora, **Baixar cópia** (um arquivo com tudo), sair e bloqueio com digital |\n| **Atualizações** | Versão do app, procurar atualização, convidar alguém e instalar o app |\n\n**Bloqueio com digital:** em Ajustes → Sua conta, ligue \"Bloquear com digital\". O app pede a digital ou o rosto ao abrir e depois de 1 minuto fora dele. É uma trava da tela neste aparelho; cada aparelho liga a sua.\n\n**Cartões do Início:** marque os que quer ver e use as setas para mudar a ordem. \"Voltar ao padrão\" desfaz tudo.\n\n**Frase do dia:** no modo Automático, muda todo dia (60 frases do app + as suas). No modo Fixa, mostra sempre a sua frase favorita.\n\n**Notificações**\n\nLigue em Ajustes → **Notificações** e permita as notificações quando o celular perguntar.\n\n| Aviso | Quando chega |\n| --- | --- |\n| Mensagem nova | Quando alguém te manda mensagem em Conversas. Tocar no aviso abre a conversa |\n| Compromisso | Na hora, 1 h antes ou 1 dia antes, como escolhido em cada compromisso |\n| Hora do remédio | Na hora de cada dose dos remédios em uso |\n| Presença do dia | No fim do dia, se o dia de hoje ainda estiver vazio |\n| Fatura e fim do foco | No vencimento do cartão e quando o tempo do Foco acaba |\n\nOs avisos chegam com o app aberto ou em segundo plano. Com o app totalmente fechado, alguns só aparecem quando você abrir de novo."],["Sem internet e problemas comuns","**Sem internet:** o app fica guardado no aparelho e abre normalmente, até no modo avião, com os dados da última sincronização. O que você salvar sem conexão aparece na hora e fica guardado; uma faixa laranja no topo mostra quantas alterações esperam a internet. Quando a conexão volta, o app envia tudo sozinho e traz o que mudou em outro aparelho. Para forçar, use **Ajustes → Sua conta → Sincronizar agora**.\n\nNa primeira vez em cada aparelho é preciso internet, para entrar e baixar os dados. Se o mesmo item for mudado no celular sem internet e no computador ao mesmo tempo, vale a última alteração enviada.\n\n| Problema | O que fazer |\n| --- | --- |\n| Pede para entrar de novo | Toque em **Entrar com Google** e use a mesma conta de sempre: os dados voltam sozinhos |\n| Não aparece o que fiz no outro aparelho | Confira se os dois estão na mesma conta Google e use **Sincronizar agora** |\n| Datas um dia antes ou depois | Confira a data, a hora e o fuso horário do aparelho (São Paulo) |\n| Avisos não chegam | Ajustes → Notificações: veja se está ligado e se o celular permite notificações do app |\n| Gasto fixo não entrou | Ele entra no dia calculado (veja a data na etiqueta). Confira se está Ativo e, se for Prazo, se o último mês já passou |\n| Salário caiu num dia diferente do holerite | Teste a opção \"Sábado conta como dia útil\" no fixo e cadastre os feriados da sua cidade na engrenagem da Agenda |\n| Um domingo apagado não voltou | É de propósito: cada mês é preparado uma vez só. Use \"Preencher este mês agora\" na engrenagem da Agenda |\n| Quero uma cópia de tudo | **Ajustes → Sua conta → Baixar cópia** salva um arquivo com todos os seus dados |\n| Perdi o celular | Seus dados estão na conta, não no celular. Entre no aparelho novo com a mesma conta Google; se quiser, desconecte o celular perdido nas configurações da sua conta Google |\n| A tela não mudou depois de uma atualização | **Ajustes → Atualizar**, ou feche o app por completo e abra de novo |"],["Instalar e atualizar","**Entrar:** o app guarda os dados na sua conta Google (Firebase, grátis). Na primeira vez, toque em **Entrar com Google**. Use a mesma conta no celular e no computador.\n\n**Para outra pessoa usar:** mande o link do app (Ajustes → Atualizações → **Convidar alguém**). Ela entra com a própria conta Google e vê só os dados dela; ninguém vê os dados de ninguém.\n\n**Instalar no celular**\n\n1. Abra o endereço do app no **Chrome**.\n2. Toque em **⋮ → Instalar app** (ou em Ajustes → Atualizações → **Instalar app**).\n3. O ícone vai para a tela inicial. Abra por ele: o app ocupa a tela toda, sem barra do navegador.\n4. Toque em **Entrar com Google**.\n\nSegure o ícone do app para ver os atalhos: Lançar gasto, Presença de hoje e Diário de hoje. O botão voltar do celular fecha o painel aberto ou volta para a tela anterior.\n\n**No computador:** abra o mesmo endereço no navegador, entre com a mesma conta Google e salve nos favoritos.\n\n**Atualizar:** o app se atualiza sozinho. Para conferir na hora, use **Ajustes → Atualizar**. Se nada mudar, feche o app por completo e abra de novo.\n\n**Modo planilha (avançado):** na tela de entrada, \"Usar com uma planilha do Google\" conecta o app a uma planilha sua, como nas versões antigas. Se este aparelho já usou uma planilha, **Ajustes → Sua conta → Trazer da planilha** copia esses dados para a sua conta."]];
-// MANUAL:FIM
 
 // =====================================================================
 // Navegação e ações
@@ -5963,19 +5936,15 @@ function contadoresNav() {
     const hab = habitosAtivos(); if (hab.length) { const f = hab.filter(h => feito(hoje, h.ID)).length; c.habitos = [f + '/' + hab.length, f === hab.length ? 'g' : 'n']; }
     const ent = T('Atividades').filter(a => a.Status !== 'Entregue' && a.Data && (a.Data < hoje || ate7(a.Data))).length; if (ent) c.estudos = [ent, 'r'];
     const dts = T('Datas').filter(x => ate7(proximaOcorrencia(x.Data))).length; if (dts) c.datas = [dts, 'p'];
-  } catch (e) { /* sem dados ainda */ }
+  } catch { /* sem dados ainda */ }
   return c;
 }
 function menuLateral() {
-  const mini = !!ls.get(NAV_MINI), cont = contadoresNav(), abertos = ls.get(NAV_ABERTOS) || {};
+  const mini = !!ls.get(NAV_MINI), cont = contadoresNav();
   document.body.classList.toggle('side-mini', mini);
   const item = ([k, i, l], sub) => { const n = cont[k];
     return `<button class="navi ${sub ? 'sub' : ''} ${k === E.tela ? 'on' : ''}" data-a="${k === 'busca' ? 'busca' : 'ir'}" data-v="${k}" title="${l}">${ic(i)}<span class="tx">${l}</span>${n ? `<span class="nb ${n[1]}">${n[0]}</span>` : ''}</button>`; };
-  const grupo = ([g, i, l, its]) => {
-    const aqui = its.some(x => x[0] === E.tela), aberto = abertos[g] !== undefined ? abertos[g] : aqui, alerta = its.some(x => cont[x[0]]);
-    return `<button class="navi grp ${aqui ? 'tem' : ''}" data-a="navGrupo" data-g="${g}" title="${l}">${ic(i)}<span class="tx">${l}</span>${!aberto && alerta ? '<span class="nb dot"></span>' : ''}<span class="chev ${aberto ? 'ab' : ''}">${ic('chev')}</span></button>
-      <div class="nav-sub ${aberto ? 'ab' : ''}"><div>${its.map(x => item(x, true)).join('')}</div></div>`;
-  };
+  
   const tema = escuro() ? 'Escuro' : 'Claro', nome = String(cfg('Nome', '')).trim(), av = avatarHTML();
   return `<div class="logo"><i>${ic(logoIc())}</i><span class="tx">Meu Dia</span><button class="side-tog" data-a="navMini" aria-label="${mini ? 'Abrir menu' : 'Recolher menu'}">${ic(mini ? 'chev' : 'chevl')}</button></div>
     <label class="nav-busca" title="Buscar">${ic('search')}<input id="navBusca" class="tx" placeholder="Procurar…" autocomplete="off" value="${esc(E.qNav || '')}"><kbd class="tx">/</kbd></label>
@@ -6073,7 +6042,7 @@ function tirarCapa(forca) {
   if (!forca && document.querySelector('#main .esqueleto')) return;
   const min = c.classList.contains('capa-rapida') ? 450 : 2700, falta = Math.max(0, min - (Date.now() - (window.CAPA_INI || 0)));
   c.dataset.saindo = 1;
-  try { const n = String(cfg('Nome', '')).trim().split(/\s+/)[0]; ls.set('mdd_capa', { n, lg: logoIc() === 'check' ? '' : ic(logoIc(), 'gx-lg') }); } catch (e) {}
+  try { const n = String(cfg('Nome', '')).trim().split(/\s+/)[0]; ls.set('mdd_capa', { n, lg: logoIc() === 'check' ? '' : ic(logoIc(), 'gx-lg') }); } catch {}
   setTimeout(() => { c.classList.add('sai'); setTimeout(() => c.remove(), 820); }, falta);
 }
 setTimeout(() => tirarCapa(true), 8000);
@@ -6087,7 +6056,7 @@ function proximaGrande() {
   gAtiva = true;
   const [tipo, d] = it, g = GRANDES[tipo](d), el = document.createElement('div');
   el.className = 'gx ' + (g.cls || 'gx-claro') + ' gxt-' + tipo; el.innerHTML = g.html;
-  document.body.appendChild(el); vibrar && vibrar(); try { gx3D(el, tipo, d); } catch (e) {}
+  document.body.appendChild(el); vibrar && vibrar(); try { gx3D(el, tipo, d); } catch {}
   let fechou = false;
   const fechar = () => { if (fechou) return; fechou = true; el.classList.add('sai'); setTimeout(() => { el.remove(); proximaGrande(); }, 480); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { const f = g.acoes && g.acoes[b.dataset.g]; if (f) f(); fechar(); } else if (!g.html.includes('data-g=')) fechar(); });
@@ -6191,7 +6160,7 @@ function resumoSemana(ini) {
 function grandesDoHoje() {
   if (E.tela !== 'inicio' || !grandesLigadas() || document.querySelector('#main .esqueleto') || E.grandesHoje) return;
   E.grandesHoje = true;
-  const hoje = hojeIso(), uma = (chave, f) => { try { if (localStorage.getItem('mdd_g_' + chave)) return; localStorage.setItem('mdd_g_' + chave, '1'); } catch (e) {} f(); };
+  const hoje = hojeIso(), uma = (chave, f) => { try { if (localStorage.getItem('mdd_g_' + chave)) return; localStorage.setItem('mdd_g_' + chave, '1'); } catch {} f(); };
   if (hoje.slice(8) <= '03' && T('Lancamentos').length) uma('mes_' + hoje.slice(0, 7), () => grande('novoMes', hoje.slice(0, 7)));
   T('Datas').filter(x => proximaOcorrencia(x.Data) === hoje).slice(0, 2).forEach(x => uma('aniv_' + hoje + x.ID, () => grande('aniversario', Object.assign({ idade: idadeEm(x, hoje) }, x))));
   const dw = paraDate(hoje).getDay();
@@ -6200,7 +6169,7 @@ function grandesDoHoje() {
   if (fer && fer.Inicio === hoje) uma('fer_' + hoje, () => grande('ferias', { dias: num(fer.Dias) }));
 }
 /** Ao religar as animações de uma tela que já apareceu, elas não podem tocar de novo: pulam direto para o fim (as que repetem para sempre seguem normais). */
-function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(a => { const t = a.effect && a.effect.getTiming(); if (t && t.iterations !== Infinity && a.playState !== 'finished') a.finish(); }); } catch (e) {} }
+function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(a => { const t = a.effect && a.effect.getTiming(); if (t && t.iterations !== Infinity && a.playState !== 'finished') a.finish(); }); } catch {} }
 function trocaDeTela() {
   if (semMovimento()) return;
   const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth;
@@ -6260,7 +6229,7 @@ function estiloSolto() {
 let revelador = null;
 const CASCATA = '.faixa > div, .nums4 > div, .kpi, .chips .chip, .abas button, .row, .cfg, .appi, .lugar, .med, .conq, .tr-grade i, .hum, .pill, .ext, .ext-dia, .cat-r, .lg > div, .partes span, .rot .it, .rg, .faces button, .ops-ag button, .tk, .anoGrid > *, .evg, .mfin, .io2 span, .wk .h, .tr-ex, .tr-serie, .conqs > *, .est-atalhos button, .est-sem, .est-disc, .est-av, .card.solto > *, .fm-it, .est-curso, .bol-l, .cc-it, .cc-l';
 function depoisDeDesenhar() {
-  try { jardimMontar(); pintar3D($('main')); } catch (e) {}
+  try { jardimMontar(); pintar3D($('main')); } catch {}
   if (E.tela === 'jardim') aplicarClimaJd().catch(() => {});
   // bolinha que desliza até a aba ativa
   const bn = $('bnav'), on = bn && bn.querySelector('button.on');
@@ -6293,9 +6262,9 @@ function abasDaBarra() { const todas = ABAS_BARRA(), ks = String(cfg('BarraAbas'
   return (ks.length ? ks : ['inicio', 'presenca', 'financeiro', 'habitos']).map(k => todas.find(a => a[0] === k)); }
 // Animações de enfeite que repetiam para sempre gastavam bateria: agora tocam poucas vezes e param
 const ANIM_LIMITE = new Set(['brilho', 'respira', 'pulsaHoje', 'pulsaBadge', 'respiraFab', 'brilhoBotao']);
-function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch (e) {} }
+function limitarAnimacoes() { try { document.getAnimations().forEach(a => { const t = a.effect && a.effect.getTiming && a.effect.getTiming(); if (t && t.iterations === Infinity && ANIM_LIMITE.has(a.animationName)) a.effect.updateTiming({ iterations: 3 }); }); } catch {} }
 setInterval(() => { if (!document.hidden) limitarAnimacoes(); }, 4000);
-function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; try { document.body.dataset.fase = faseDoCeu(); } catch (e) {}
+function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; try { document.body.dataset.fase = faseDoCeu(); } catch {}
   idxVer++;
   document.body.classList.toggle('fosco', cfg('Estilo', 'Fosco') !== 'Clássico');
   if (!render.dsfOk && modoFirebase() && meuUid()) { render.dsfOk = true; setTimeout(ligarDesafios, 3000); }
@@ -6309,7 +6278,7 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
   document.body.classList.toggle('sem-dicas', !liga('Dicas'));
   document.body.className = document.body.className.replace(/\bt-\S+/g, '').trim(); document.body.classList.add('t-' + E.tela);
   if (!TELAS[E.tela]) E.tela = 'inicio';
-  $('main').innerHTML = telaTravada(E.tela) ? travaTelaHtml() : TELAS[E.tela](); colherMais(); try { tutTela(); avisoConta(); } catch (e) {}
+  $('main').innerHTML = telaTravada(E.tela) ? travaTelaHtml() : TELAS[E.tela](); colherMais(); try { tutTela(); avisoConta(); } catch {}
   if (E.tela === 'jogos') requestAnimationFrame(() => jgArtes($('main')));
   if (E.tela === 'inicio') setTimeout(() => enfeitarFesta(), 700);
   if (E.anima) { E.anima = false; animarEntrada(); trocaDeTela(); } else { const mm = $('main'); semReprise(mm, true); requestAnimationFrame(() => semReprise(mm, true)); }
@@ -6352,7 +6321,7 @@ const ACOES = {
   tipoExt: ({ v }) => { E.tipoExt = v; render(); },
   ajReserva: () => abrirForm({ titulo: 'Reserva de emergência', campos: [{ k: 'ReservaMeses', l: 'Quantos meses de gastos', t: 'num', meia: 1 }, { k: 'ReservaMeta', l: 'Ou um valor fixo (R$)', t: 'num', ph: 'Automático', meia: 1 }, { k: 'ReservaID', l: 'Onde ela está guardada', t: 'sel', op: [''].concat(T('Reservas').map(r => r.ID)), nomes: Object.assign({ '': 'Tudo que está guardado' }, Object.fromEntries(T('Reservas').map(r => [r.ID, r.Nome]))) }],
     valores: { ReservaMeses: cfg('ReservaMeses', 6), ReservaMeta: cfg('ReservaMeta', ''), ReservaID: cfg('ReservaID', '') }, salvar: o => { fecharVeu(); salvarConfig(o, 'Reserva ajustada ✓'); } }),
-  abrirCasa: ({ id }) => { E.tela = 'conversas'; render(); setTimeout(() => { try { abrirChat(id); setTimeout(() => ACOES.pjAbre({ q: 'casa' }), 400); } catch (e) {} }, 60); },
+  abrirCasa: ({ id }) => { E.tela = 'conversas'; render(); setTimeout(() => { try { abrirChat(id); setTimeout(() => ACOES.pjAbre({ q: 'casa' }), 400); } catch {} }, 60); },
   simulador: () => { const g = E.simModo === 'gastar'; abrirVeu(`<div class="sim-seg nt-vis">${[['guardar', 'Guardar'], ['gastar', 'Gastar']].map(([k, n]) => `<button class="${(E.simModo || 'guardar') === k ? 'on' : ''}" data-a="simModo" data-v="${k}">${n}</button>`).join('')}</div><h2>${g ? 'Se eu gastar…' : 'Se eu guardar…'}</h2><div class="sim"><label class="campo">${g ? 'Quanto (R$)' : 'Por mês (R$)'}<input id="simV" inputmode="decimal" placeholder="${g ? 'Ex.: 15' : 'Ex.: 200'}" autocomplete="off"></label>${g ? `<label class="campo">A cada<select id="simF"><option value="30">dia</option><option value="4.3">semana</option><option value="1" selected>mês</option></select></label>` : ''}<label class="campo">Rende ao mês (%)<input id="simJ" inputmode="decimal" value="0,8" autocomplete="off"></label></div><div id="simRes"></div>`); setTimeout(() => { ['simV', 'simJ', 'simF'].forEach(i => $(i) && $(i).addEventListener('input', pintarSim)); pintarSim(); $('simV') && $('simV').focus(); }, 50); },
   simModo: ({ v }) => { E.simModo = v; ACOES.simulador(); },
   relatorioMes: () => { const ym = E.mesFin, ls = lancMes(ym), ent = ls.filter(l => l.Tipo === 'Entrada').reduce((a, l) => a + num(l.Valor), 0), sai = ls.filter(l => l.Tipo !== 'Entrada'), ts = sai.reduce((a, l) => a + num(l.Valor), 0);
@@ -6361,7 +6330,7 @@ const ACOES = {
       <div class="sec">Para onde foi</div>${cats.map(([k, v]) => `<div class="sim-l"><span>${esc(k)}</span><div class="sim-b"><i style="width:${v / (cats[0][1] || 1) * 100}%;background:${CORES_CAT[k] || '#94a3b8'}"></i></div><b>${brlCurto(v)}</b></div>`).join('') || '<p class="nota">Nenhum gasto.</p>'}
       ${maior ? `<p class="rel-p">Maior gasto: <b>${esc(maior.Descricao || maior.Categoria)}</b> · ${brl(maior.Valor)}</p>` : ''}${ant ? `<p class="rel-p">${ts > ant ? '↑' : '↓'} ${Math.abs(Math.round((ts - ant) / ant * 100))}% em relação a ${MESES[+somaMes(ym, -1).slice(5) - 1]}</p>` : ''}
       <button class="btn pri" style="width:100%;margin-top:14px" data-a="relCompartilhar">${ic('up')} Compartilhar imagem</button></div>`); },
-  relCompartilhar: async () => { const b = await relatorioImagem(E.mesFin); if (!b) return; const f = new File([b], 'meu-mes.png', { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'meu-mes.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
+  relCompartilhar: async () => { const b = await relatorioImagem(E.mesFin); if (!b) return; const f = new File([b], 'meu-mes.png', { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f] }); } catch { return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'meu-mes.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); },
   catSub: ({ v }) => { E.catSub = E.catSub === v ? '' : v; render(); },
   fPer: ({ v }) => { E.fLanc = Object.assign({}, E.fLanc || {}, { per: v }); render(); },
   filtrosExt: () => { E.filtrosExt = !E.filtrosExt; if (!E.filtrosExt) E.fLanc = {}; render(); if (E.filtrosExt) setTimeout(() => { const el = $('fLancQ'); if (el) el.focus(); }, 30); },
@@ -6528,7 +6497,6 @@ const ACOES = {
   novaAtividade: () => abrirAtividade(null), editarAtividade: ({ id }) => abrirAtividade(id),
   fCursos: ({ v }) => { E.fCursos = v; render(); }, novoCurso: () => abrirCurso(null), editarCurso: ({ id }) => abrirCurso(id),
   abaLeitura: ({ v }) => { E.abaLeitura = v; render(); },
-  verLivro: ({ id }) => abrirFichaLivro(id),
   compartilhar: ({ t, id }) => abrirCompartilhar(t, id),
   presencaTog: () => salvarConfig({ Presenca: usaPresenca() ? 'não' : 'sim' }, usaPresenca() ? 'Presença desligada' : 'Presença ligada ✓'),
   avisosCel: async () => { if (!('Notification' in window)) return toast('Este navegador não mostra avisos.', true); if (liga('AvisosCel') && Notification.permission === 'granted') { salvarConfig({ AvisosCel: 'não' }, 'Avisos desligados'); return; } const p = await Notification.requestPermission(); if (p !== 'granted') return toast('Permita os avisos nas configurações do celular.', true); salvarConfig({ AvisosCel: 'sim' }, 'Avisos ligados ✓'); avisar('Avisos ligados', 'Vou te lembrar dos compromissos, remédios e faturas.'); render(); },
@@ -6586,7 +6554,7 @@ const ACOES = {
   jdDoaV: ({ u, v }) => { v = num(v); if (moedas() < v) return toast(`Faltam ${v - moedas()} moedas`, true); if (!jdSocial(u, { tipo: 'jd', jd: 'doa', v, x: `Doei ${v} moedas` })) return;
     const d = lojaDados(); d.g = num(d.g) + v; salvarConfig({ Loja: JSON.stringify(d) }, ''); som('festa'); vibrar([20, 30, 20]); const p = $('jdDoa'); if (p) p.hidden = true; toast(`${v} moedas doadas`); },
   jdReceber: ({ id }) => { const m = (E.chatMsgs || []).find(x => x.id === id); if (!m || m.de === meuUid()) return; if (!lojaReceber(m.jd === 'doa' ? Math.min(500, num(m.v)) : 5, id)) return toast('Já recebido');
-    som('festa'); toast(`+${m.jd === 'doa' ? Math.min(500, num(m.v)) : 5} moedas`); try { desenharMsgs(); } catch (e) {} },
+    som('festa'); toast(`+${m.jd === 'doa' ? Math.min(500, num(m.v)) : 5} moedas`); try { desenharMsgs(); } catch {} },
   jdVerAmigo: ({ u, n }) => verJardimDe(u, n),
   trCarga: ({ v }) => { E.trCarga = v; render(); },
   notaVista: ({ v }) => { E.nVista = v; render(); }, kbAvanca: ({ id }) => { const t = T('Tarefas').find(x => x.ID === id); if (!t) return; const i = KB_COLS.indexOf(kbCol(t)); kbMover(id, i < 2 ? KB_COLS[i + 1] : KB_COLS[0]); },
@@ -6600,7 +6568,7 @@ const ACOES = {
     $('veu').querySelector('h2').insertAdjacentHTML('afterend', `<div class="emo-tec"><input id="emoTec" inputmode="text" placeholder="Toque e escolha qualquer emoji do teclado" autocomplete="off" maxlength="16"><button class="btn pri" data-a="notaIconeTec">Usar</button></div>`);
     const i = $('emoTec'); i.addEventListener('input', () => { const m = i.value.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u); if (m) { E.nota.Icone = m[0]; gravarNota(true); desenharNota(); } }); },
   notaIconeTec: () => { const v = String(($('emoTec') || {}).value || '').trim(); if (!v) return toast('Escolha um emoji no teclado.', true); E.nota.Icone = [...v].slice(0, 2).join(''); gravarNota(true); desenharNota(); },
-  notaCapaFoto: async () => { if (!modoFirebase()) return toast('Capa com foto funciona entrando com a conta Google.', true); const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); }
+  notaCapaFoto: async () => { if (!modoFirebase()) return toast('Capa com foto funciona entrando com a conta Google.', true); const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch { return toast('Não deu para abrir a foto.', true); }
     const fid = 'nc' + uid(); gravarFotoNuvem(fid, d); E.nota.Capa = 'foto:' + fid; gravarNota(true); desenharNota(); },
   notaIconeSel: ({ v }) => { E.nota.Icone = v; gravarNota(true); desenharNota(); },
   notaCapa: () => { notaEscolher('Capa da página', Object.entries(CAPAS_NOTA).map(([k, g]) => [k, `<i style="background:${g}"></i><small>${k}</small>`]).concat([['', '<small>Sem capa</small>']]), 'notaCapaSel'); $('veu').querySelector('h2').insertAdjacentHTML('afterend', `<button class="btn sec2 capa-foto" data-a="notaCapaFoto">${ic('camera')} Usar uma foto como capa</button>`); },
@@ -6646,7 +6614,7 @@ const ACOES = {
   cbIniciar: () => E.cobra && E.cobra.comecar(), cbContinuar: () => E.cobra && E.cobra.pausar(),
   xzNivel: ({ v }) => { E.xzEsc.nivel = v; $('veu').querySelectorAll('[data-a="xzNivel"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
   xzTemp: ({ v }) => { E.xzEsc.temp = !!+v; vibrar(6); $('veu').querySelectorAll('[data-a="xzTemp"]').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); },
-  xzDica: () => xzDicaLance(), xzRel: ({ v }) => { E.xzEsc.relM = +v; const s = ls.get(XZ_LS) || {}; $('veu').querySelectorAll('[data-a="xzRel"]').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); },
+  xzDica: () => xzDicaLance(), xzRel: ({ v }) => { E.xzEsc.relM = +v;  $('veu').querySelectorAll('[data-a="xzRel"]').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); },
   xzVis: ({ v }) => { E.xzEsc.v3d = v === '3d'; $('veu').querySelectorAll('.sk-op button').forEach(b => b.classList.toggle('on', b.dataset.a === 'xzVis')); const vp = $('veu').querySelector('.xz-verp'); if (vp) vp.hidden = v !== '3d'; if (v === '3d') carregarX3D().catch(() => {}); },
   xzVitrine: () => { abrirVeu(`${jgTopo(xz3dEstilo() === 'jardim' ? 'Peças do Jardim' : 'Peças 3D', '', 'jgVisualXz')}<div class="x3d-vit" id="x3dVit"><button class="x3d-seta e" data-a="xzPassa" data-v="-1" aria-label="Anterior">${ic('chevl')}</button><button class="x3d-seta d" data-a="xzPassa" data-v="1" aria-label="Próxima">${ic('chev')}</button></div><div class="x3d-nome" id="x3dNome"></div>`, 'medio jgx');
     const jd = xz3dEstilo() === 'jardim', NOMES = jd ? { K: ['Rei', 'Carvalho coroado'], Q: ['Rainha', 'Rosa real'], B: ['Bispo', 'Tulipa'], N: ['Cavalo', 'Raposa', 'Lobo da noite'], R: ['Torre', 'Toco com porta'], P: ['Peão', 'Cogumelo'] } : { K: ['Rei', 'Bordo'], Q: ['Rainha', 'Bordo'], B: ['Bispo', 'Bordo'], N: ['Cavalo', 'Bordo', 'Ébano'], R: ['Torre', 'Bordo'], P: ['Peão', 'Bordo'] };
@@ -6659,7 +6627,7 @@ const ACOES = {
   xzDesistir: () => { if (!E.xzConf) { E.xzConf = 1; setTimeout(() => { E.xzConf = 0; }, 2500); return toast('Toque de novo em Desistir para confirmar.'); } const X = E.xz; X.fim = X.eu === 'w' ? 'pretas' : 'brancas'; X.desistiu = 1; xzTerminou(); salvarXz(); desenharXadrez(); },
   menuDono: () => abrirMenuDono(), pfEditar: () => document.querySelector('#veu .painel.pf-edita') ? ACOES.formSalvar({}) : perfilModo(true), painelDono: () => abrirPainelDono(), donoFuncoes: () => abrirFuncoesDono(), donoFuncao: ({ k }) => trocarFuncao(k), donoModerar: () => abrirModerar(), donoOcultar: ({ id }) => ocultarPerfil(id), privacidade: () => abrirPrivacidade(),
   chAbrir: ({ id }) => abrirChat(id), chNova: () => abrirNovaConversa(), chAchar: () => acharCodigo(), chMeuCodigo: () => abrirMeuCodigo(),
-  chCopiar: ({ v }) => { try { navigator.clipboard.writeText(v); toast('Código copiado ✓'); } catch (e) { toast(v); } },
+  chCopiar: ({ v }) => { try { navigator.clipboard.writeText(v); toast('Código copiado ✓'); } catch { toast(v); } },
   chFiltro: ({ v }) => { E.chFiltro = v; render(); }, chGrupo: () => abrirNovoGrupo(), grpSel: ({ v }) => { E.grpSel[v] = !E.grpSel[v]; $('veu').querySelector(`[data-a="grpSel"][data-v="${CSS.escape(v)}"]`).classList.toggle('on', !!E.grpSel[v]); }, grpCriar: () => criarGrupo(),
   chEnviar: () => { if (E.grav) return pararAudio(true); enviarTexto(); }, chCancAudio: () => pararAudio(false),
   chMais: () => { const a = $('chAnx'); if (a) a.hidden = !a.hidden; }, chAnexo: ({ v }) => anexoChat(v),
@@ -6767,7 +6735,7 @@ const ACOES = {
   notaRapida: () => { const el = $('notaRapida'), t = el && el.value.trim(); if (!t) { if (el) el.focus(); return; } vibrar(); const n = { ID: uid(), Titulo: '', Texto: t, Itens: [], Cor: 'Amarelo', Pasta: '', Ref: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() };
     const primeira = !T('Notas').length; el.value = ''; salvarItem('Notas', n, 'Anotado ✓'); if (primeira) grande('primeiraNota', n); },
   temaRapido: ({ v }) => { document.body.classList.add('troca-tema'); salvarConfig({ Tema: v }, v === 'Escuro' ? 'Modo escuro' : 'Modo claro'); aplicarTema(v); document.body.classList.add('troca-tema'); setTimeout(() => document.body.classList.remove('troca-tema'), 700); },
-  verLivro: ({ id }) => abrirFichaLivro(id), editarMetaP: ({ id }) => abrirMetaP(id),
+  verLivro: ({ id }) => abrirFichaLivro(id),
   notaAba: ({ v }) => { E.nAba = v; render(); }, notaPasta: ({ v }) => { E.nPasta = E.nPasta === v ? '' : v; render(); },
   notaBuscar: () => { E.nBusca = !E.nBusca; if (!E.nBusca) E.qNota = ''; render(); if (E.nBusca && $('ntBusca')) $('ntBusca').focus(); },
   novaPasta: () => abrirPasta(null), editarPasta: ({ v }) => abrirPasta(v),
@@ -6797,7 +6765,7 @@ const ACOES = {
     abrirVeu(`<textarea id="diaObs">${esc(g.obs || '')}</textarea><input id="diaTit" value="${esc(g.titulo || (fer && /^FERI/.test(c) ? fer : ''))}">`); // painel invisível: reaproveita o salvamento do dia
     fecharVeuSilencioso(); salvarDiaAtual(false);
   },
-  falarLanc: () => falarLanc(), vozParar: () => { if (E.voz) { try { E.voz.stop(); } catch (e) {} } else falarLanc(); },
+  falarLanc: () => falarLanc(), vozParar: () => { if (E.voz) { try { E.voz.stop(); } catch {} } else falarLanc(); },
   rapidoTudo: () => { const el = $('rapidoTxt'), r = el && entenderRapido(el.value); if (!r) { toast('Escreva algo, por exemplo “mercado 52 pix”.', true); return el && el.focus(); } salvarRapido(r); },
   rapidoLanc: ({ campo }) => {
     const el = $(campo || 'rapidoTxt');
@@ -6938,7 +6906,7 @@ const ACOES = {
   tamanho: ({ v }) => { ls.set('mdd_tamanho', v); aplicarTamanho(); abrirTamanho(); },
   texto: () => abrirTamanho(),
   olho: () => { E.ocultar = !E.ocultar; ls.set('mdd_ocultar', E.ocultar); vibrar(); render(); },
-  instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch (e) {} },
+  instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch {} },
   instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
   instalarApp: () => pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
@@ -6969,8 +6937,8 @@ const ACOES = {
   supNao: ({ id }) => { (E.supVisto = E.supVisto || {})[id] = 1; desenharMsgs(); toast('Certo! O Adm vai ler e responder aqui.'); }, excluirConta: () => excluirConta(),
   sairConta: async () => {
     if (!confirm(convidado() ? 'Sair sem criar conta? O que está salvo neste aparelho vai ser perdido.' : 'Sair da sua conta neste aparelho? Seus dados continuam guardados na nuvem.')) return;
-    try { await FB.sair(); } catch (e) { /* sem internet: sai mesmo assim */ }
-    [CACHE, FILA, UID].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } });
+    try { await FB.sair(); } catch { /* sem internet: sai mesmo assim */ }
+    [CACHE, FILA, UID].forEach(k => { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } });
     location.reload();
   },
   importarPlanilha: () => { fecharVeu(); importarDaPlanilha(); },
@@ -6980,7 +6948,7 @@ const ACOES = {
   convidar: async () => {
     const url = new URL('./', location.href).href, txt = 'Conheça o Meu Dia: presença, hábitos, finanças e mais num app só. É grátis: entre com a sua conta Google.';
     try { if (navigator.share) return await navigator.share({ title: 'Meu Dia', text: txt, url }); } catch (e) { if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(txt + ' ' + url); toast('Link copiado ✓ Cole no WhatsApp.'); } catch (e) { toast(url); }
+    try { await navigator.clipboard.writeText(txt + ' ' + url); toast('Link copiado ✓ Cole no WhatsApp.'); } catch { toast(url); }
   },
   destravar: () => destravar(), destravarChave: () => destravarComChave(), travaLiga: () => alternarTrava(),
   conectar: () => conectar(), desconectar: () => desconectar(), sincronizarAgora: () => { ultimaSync = 0; toast('Sincronizando…'); sincronizar().then(() => toast(ultimaSync ? 'Tudo em dia ✓' : 'Sem conexão agora', !ultimaSync)); },
@@ -7012,7 +6980,7 @@ document.addEventListener('change', e => {
     E.fLanc = Object.assign({}, E.fLanc, { cat: $('fLancCat').value, pag: $('fLancPag').value, cartao: $('fLancCartao') ? $('fLancCartao').value : '', todos: $('fLancTodos') ? $('fLancTodos').checked : false });
     render(); const el = $('fin-lanc'); if (el) el.scrollIntoView({ block: 'start' });
   }
-  if (e.target.id === 'ntPasta' && E.nota) { if (e.target.value === '__nova') { const n = E.nota; gravarNota(true); E.nota = null; abrirPasta(null); return; } E.nota.Pasta = e.target.value; gravarNota(true); const m = $('ntMeta'); if (m) m.textContent = metaNota(E.nota); }
+  if (e.target.id === 'ntPasta' && E.nota) { if (e.target.value === '__nova') {  gravarNota(true); E.nota = null; abrirPasta(null); return; } E.nota.Pasta = e.target.value; gravarNota(true); const m = $('ntMeta'); if (m) m.textContent = metaNota(E.nota); }
   if (e.target.id === 'anoPres') { E.mesPres = e.target.value + E.mesPres.slice(4); render(); }
   if (e.target.id === 'mesPresSel') { E.mesPres = E.mesPres.slice(0, 5) + e.target.value; render(); }
 });
@@ -7100,7 +7068,7 @@ const CONTAS_LS = 'mdd_contas';
 function lembrarConta(u) { if (!u || u.isAnonymous || !u.email) return; const l = (ls.get(CONTAS_LS) || []).filter(c => c.email !== u.email); l.unshift({ email: u.email, nome: u.displayName || '', foto: u.photoURL || '' }); ls.set(CONTAS_LS, l.slice(0, 4)); }
 const G_SVG = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 function telaEntrar(erro) {
-  try { if (sessionStorage.getItem('mdd_excluida')) { sessionStorage.removeItem('mdd_excluida'); setTimeout(() => toast('Sua conta foi excluída. Obrigado por ter usado o Meu Dia 💛'), 400); } } catch (e) { /* ok */ }
+  try { if (sessionStorage.getItem('mdd_excluida')) { sessionStorage.removeItem('mdd_excluida'); setTimeout(() => toast('Sua conta foi excluída. Obrigado por ter usado o Meu Dia 💛'), 400); } } catch { /* ok */ }
   if (ls.get('mdd_excluir') && !erro) erro = 'Entre na conta que você quer excluir.';
   else if (ls.get('mdd_suporte') && !erro) erro = 'Entre com a sua conta Google para falar com o Adm.';
   if (E.receber && FB && FB.lerEnvio) FB.lerEnvio(E.receber).then(d => { const el = $('recPrev'); if (el && d) el.innerHTML = cartaoEnvio(d, 'vira'); }).catch(() => {});
@@ -7136,7 +7104,7 @@ async function virarConta(b) {
       for (const [docId, d] of Object.entries(r.dados.docs)) { const tem = (ja.docs[docId] || {}).r || {}, mud = {}; Object.entries(d.r || {}).forEach(([k, v]) => { if (!(k in tem)) mud[k] = v; }); if (docId === 'Codigos' || docId === 'Config') Object.keys(mud).forEach(k => { if (Object.keys(tem).length) delete mud[k]; }); if (Object.keys(mud).length) await FB.gravar(nu, docId, mud); }
       for (const [k, v] of Object.entries(r.dados.imagens || {})) if (!(k in (ja.imagens || {}))) await FB.gravarImagem(nu, k, v);
     }
-    lembrarConta(r.user); [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); ls.set(UID, r.user.uid);
+    lembrarConta(r.user); [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch {} }); ls.set(UID, r.user.uid);
     toast('Conta pronta ✓'); setTimeout(() => location.reload(), 700);
   } catch (e) { if (b) { b.disabled = false; b.innerHTML = t; } if (!/popup-closed|cancelled-popup/.test(e.code || '')) toast('Não deu para criar a conta: ' + (/network/.test(e.code || '') ? 'sem internet' : e.message || e), true); }
 }
@@ -7179,7 +7147,7 @@ function desconectar() {
   const n = (ls.get(FILA) || []).length;
   if (n && !confirm(`Há ${plural(n, 'alteração', 'alterações')} ainda não enviadas. Desconectar mesmo assim? Elas serão perdidas.`)) return;
   if (!n && !confirm('Desconectar este aparelho da planilha? Os dados continuam na planilha.')) return;
-  [CONEXAO, CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } });
+  [CONEXAO, CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } });
   location.reload();
 }
 
@@ -7188,7 +7156,7 @@ const TRAVA = 'mdd_trava';
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function travaDisponivel() {
-  try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; }
+  try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; }
 }
 async function alternarTrava() {
   if (ls.get(TRAVA)) { ls.set(TRAVA, null); toast('Bloqueio desligado'); return render(); }
@@ -7210,7 +7178,7 @@ async function destravar() {
   try {
     await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: deB64(t.id) }], userVerification: 'required', timeout: 60000 } });
     document.body.classList.remove('travado'); vibrar();
-  } catch (e) { $('travaMsg').textContent = 'Não reconheceu. Tente de novo ou use a chave do app.'; }
+  } catch { $('travaMsg').textContent = 'Não reconheceu. Tente de novo ou use a chave do app.'; }
 }
 function destravarComChave() {
   const c = ls.get(CONEXAO);
@@ -7236,10 +7204,9 @@ async function sincronizar() {
     carregar(d);
     if (!$('veu').classList.contains('aberto') && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) render();
     salvarCache();
-  } catch (e) { /* sem conexão: tenta na próxima */ } finally { sincronizando = false; }
+  } catch { /* sem conexão: tenta na próxima */ } finally { sincronizando = false; }
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - ultimaSync > 60000) sincronizar(); });
-let puxar = null; // o puxar para atualizar foi removido (o app atualiza sozinho ao voltar para ele)
 // Calendários dentro dos painéis: arrastar para os lados troca o mês
 let deslMes = null;
 addEventListener('touchstart', e => { const c = e.touches.length === 1 && e.target.closest && e.target.closest('[data-desliza]'); deslMes = c ? { c, a: c.dataset.desliza, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
@@ -7327,7 +7294,7 @@ addEventListener('touchmove', e => {
   if (!arrasto.ativo) {
     if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { arrasto = null; return; }
     if (Math.abs(dx) < 12) return;
-    arrasto.ativo = true; puxar = null; arrasto.sw.classList.add('arrastando');
+    arrasto.ativo = true; arrasto.sw.classList.add('arrastando');
   }
   arrasto.dx = dx;
   arrasto.sw.classList.toggle('dir', dx > 0); arrasto.sw.classList.toggle('esq', dx < 0);
@@ -7366,7 +7333,7 @@ addEventListener('touchstart', e => {
 addEventListener('touchmove', e => {
   if (!arrastoCal) return;
   arrastoCal.dx = e.touches[0].clientX - arrastoCal.x; arrastoCal.dy = e.touches[0].clientY - arrastoCal.y;
-  if (Math.abs(arrastoCal.dx) > 12 && Math.abs(arrastoCal.dx) > Math.abs(arrastoCal.dy)) { puxar = null; arrastoCal.el.style.transform = `translateX(${arrastoCal.dx * 0.4}px)`; }
+  if (Math.abs(arrastoCal.dx) > 12 && Math.abs(arrastoCal.dx) > Math.abs(arrastoCal.dy)) { arrastoCal.el.style.transform = `translateX(${arrastoCal.dx * 0.4}px)`; }
 }, { passive: true });
 addEventListener('touchend', () => {
   if (!arrastoCal) return;
@@ -7380,9 +7347,8 @@ addEventListener('touchend', () => {
 });
 addEventListener('touchcancel', soltarArrasto);
 
-const TELA_INICIAL = { 'Início': 'inicio', 'Agenda': 'presenca', 'Hábitos': 'habitos', 'Financeiro': 'financeiro', 'Diário': 'diario', 'Treinos': 'treinos' };
-const ONDE = 'mdd_onde', ondeSalvo = (() => { try { const o = JSON.parse(sessionStorage.getItem(ONDE) || 'null'); return o && Date.now() - o.t < 6 * 3600e3 ? o : null; } catch (e) { return null; } })();
-function lembrarOnde() { try { sessionStorage.setItem(ONDE, JSON.stringify({ tela: E.tela, y: Math.round(scrollY), t: Date.now() })); } catch (e) {} }
+const ONDE = 'mdd_onde', ondeSalvo = (() => { try { const o = JSON.parse(sessionStorage.getItem(ONDE) || 'null'); return o && Date.now() - o.t < 6 * 3600e3 ? o : null; } catch { return null; } })();
+function lembrarOnde() { try { sessionStorage.setItem(ONDE, JSON.stringify({ tela: E.tela, y: Math.round(scrollY), t: Date.now() })); } catch {} }
 let tOnde = null; addEventListener('scroll', () => { clearTimeout(tOnde); tOnde = setTimeout(lembrarOnde, 250); }, { passive: true });
 const telaAoAbrir = () => ondeSalvo && TELAS[ondeSalvo.tela] ? ondeSalvo.tela : telaInicial();
 const voltarRolagem = () => { if (ondeSalvo && ondeSalvo.tela === E.tela && ondeSalvo.y) requestAnimationFrame(() => setTimeout(() => window.scrollTo(0, ondeSalvo.y), 60)); };
@@ -7408,7 +7374,7 @@ async function iniciar() {
       const u = FB && FB.usuario();
       if (!u && !(temCache && !FB)) { telaEntrar(); return false; }
       lembrarConta(u);
-      if (u && ls.get(UID) !== u.uid) { [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } }); ls.set(UID, u.uid); if (temCache) { location.reload(); return false; } }
+      if (u && ls.get(UID) !== u.uid) { [CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } }); ls.set(UID, u.uid); if (temCache) { location.reload(); return false; } }
       return true;
     };
     if (temCache) checaConta = confere(); else if (!(await confere())) return;
@@ -7427,8 +7393,8 @@ async function iniciar() {
     render(); voltarRolagem();
     abrirAtalho();
   }
-  if (ls.get('mdd_suporte') && modoFirebase()) setTimeout(async () => { if (checaConta && !(await checaConta)) return; if (FB && FB.usuario()) { try { localStorage.removeItem('mdd_suporte'); } catch (e) { /* ok */ } abrirSuporte(); } }, 900);
-  if (ls.get('mdd_excluir') && modoFirebase()) setTimeout(async () => { if (checaConta && !(await checaConta)) return; if (FB && FB.usuario()) { try { localStorage.removeItem('mdd_excluir'); } catch (e) { /* ok */ } E.tela = 'ajustes'; render(); abrirExcluirConta(); } }, 600);
+  if (ls.get('mdd_suporte') && modoFirebase()) setTimeout(async () => { if (checaConta && !(await checaConta)) return; if (FB && FB.usuario()) { try { localStorage.removeItem('mdd_suporte'); } catch { /* ok */ } abrirSuporte(); } }, 900);
+  if (ls.get('mdd_excluir') && modoFirebase()) setTimeout(async () => { if (checaConta && !(await checaConta)) return; if (FB && FB.usuario()) { try { localStorage.removeItem('mdd_excluir'); } catch { /* ok */ } E.tela = 'ajustes'; render(); abrirExcluirConta(); } }, 600);
   try {
     if (checaConta && !(await checaConta)) return;
     await enviarFila();
@@ -7521,13 +7487,13 @@ async function criarLinkEnvio() {
 }
 async function storyEnvio(d) {
   const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d'), o = d.item, t = TIPOS_ENVIO[d.tipo];
-  const pri = getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#c2410c';
+  
   const gr = g.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#3b2416'); gr.addColorStop(1, '#120b07'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
   const cp = capaEnvio(d.tipo, o), W = d.tipo === 'lugar' ? 820 : 560, H = d.tipo === 'lugar' ? 620 : 840, x = (1080 - W) / 2, y = 380;
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   if (cp) { try { const im = await new Promise((ok, er) => { const i = new Image(); if (!/^data:/.test(cp)) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = er; i.src = cp; });
       g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 80; g.shadowOffsetY = 40; rr(x, y, W, H, 36); g.fillStyle = '#000'; g.fill(); g.restore();
-      g.save(); rr(x, y, W, H, 36); g.clip(); const k = Math.max(W / im.width, H / im.height); g.drawImage(im, x + (W - im.width * k) / 2, y + (H - im.height * k) / 2, im.width * k, im.height * k); g.restore(); } catch (e) { cv.__semCapa = 1; } }
+      g.save(); rr(x, y, W, H, 36); g.clip(); const k = Math.max(W / im.width, H / im.height); g.drawImage(im, x + (W - im.width * k) / 2, y + (H - im.height * k) / 2, im.width * k, im.height * k); g.restore(); } catch { cv.__semCapa = 1; } }
   g.textAlign = 'center'; g.fillStyle = '#f5c9a8'; g.font = '800 34px Urbanist, sans-serif'; g.fillText((d.tipo === 'lugar' ? 'QUERO TE LEVAR' : 'ASSISTI E RECOMENDO').replace('ASSISTI', d.tipo === 'livro' ? 'LI' : 'ASSISTI'), 540, 290);
   g.fillStyle = '#fff'; g.font = '800 74px Urbanist, sans-serif'; const tit = t.nome(o); g.fillText(tit.length > 24 ? tit.slice(0, 23) + '…' : tit, 540, y + H + 130);
   const n = num(d.nota); if (n) { g.font = '64px sans-serif'; g.fillStyle = '#ffd36a'; g.fillText('★'.repeat(n) + '☆'.repeat(5 - n), 540, y + H + 230); }
@@ -7557,6 +7523,7 @@ const QRGEN = (() => {
 //
 
 
+// biome-ignore-start lint/suspicious/noRedeclare: biblioteca de terceiros, usa var repetido em laços
 var qrcode = function() {
 
   // qrcode
@@ -9760,6 +9727,7 @@ var qrcode = function() {
 
   return qrcode;
 }();
+// biome-ignore-end lint/suspicious/noRedeclare: fim da biblioteca
 
 // multibyte support
 !function() {
@@ -9813,7 +9781,7 @@ async function mostrarQR(link, nome) {
 // Receber
 async function abrirRecebido(id) {
   abrirVeu(`<div class="env-carr"><i></i><i></i><i></i></div>`, 'medio env-painel');
-  let d; try { d = await FB.lerEnvio(id); } catch (e) { d = null; }
+  let d; try { d = await FB.lerEnvio(id); } catch { d = null; }
   if (!d) { abrirVeu(`<h2>Link não encontrado</h2><p class="nota">Esse compartilhamento não existe mais ou o link está incompleto.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`); return; }
   E.recebido = Object.assign({ id, onde: 0 }, d); const t = TIPOS_ENVIO[d.tipo], ja = d.tipo !== 'nota' ? jaTenho(t.tab, d.item) : null;
   abrirVeu(`${avisoJaTem(t.tab, ja)}<div class="env-de"><span class="av">${esc((d.de || 'A')[0].toUpperCase())}</span><div><b>${esc(d.de || 'Alguém')} te mandou ${t.rot(d.item)}</b><small>pelo Meu Dia</small></div></div>
@@ -9886,7 +9854,7 @@ function linhaChegando(a) {
 }
 function telaEstudos() {
   if (!E.est) entrarEstudos();
-  const f = facCfg(), v = E.est.v, tr = trilhaObj(), dv = DIVS[tr.div] || DIVS.semestre;
+  const f = facCfg(), v = E.est.v, tr = trilhaObj();
   if (v === 'disc' && E.est.disc) return telaDisciplina(E.est.disc, E.est.sem || f.atual);
   const cursos = v === 'cursos', s = Math.min(E.est.sem || f.atual, Math.max(...semsEst())), sems = semsEst();
   const trl = `<div class="trl">${trilhas().map(t => `<button class="${!cursos && t.id === tr.id ? 'on' : ''}" data-a="estTrilha" data-v="${esc(t.id)}">${ic((TIPOS_TRILHA[t.tipo] || ['book'])[0])}<em>${esc(t.nome || t.tipo)}</em></button>`).join('')}
@@ -10012,7 +9980,7 @@ function docNota(n) {
 }
 function desenharNota(focar) {
   const velho = $('veu').querySelector('.nota-painel'), rolou = velho ? velho.scrollTop : 0;
-  const n = E.nota, [bg, tx] = corNota(n.Cor), ps = pastasNotas(), salva = T('Notas').some(x => x.ID === n.ID), cam = caminhoNota(n), fs = salva ? filhasDe(n.ID) : [];
+  const n = E.nota, [bg, tx] = corNota(n.Cor), ps = pastasNotas(), salva = T('Notas').some(x => x.ID === n.ID), cam = caminhoNota(n);
   const fotos = (String(n.Html || '').match(/data-f="([^"]+)"/g) || []).map(x => x.slice(8, -1)); if (fotos.length) carregarFotos(fotos);
   const vazio = !String(n.Texto || '').trim() && !n.Html && !itensNota(n).length;
   abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed" style="--nb:${bg};--nt:${tx}">
@@ -10083,7 +10051,7 @@ function abrirMenuNb(filtro) {
   E.nbSel = Math.min(E.nbSel || 0, lista.length - 1);
   m.innerHTML = lista.map(([k, n, d, e], i) => `<button class="${i === E.nbSel ? 'on' : ''}" data-a="nbBloco" data-v="${k}"><span>${glNb(e)}</span><div><b>${n}</b><small>${d}</small></div></button>`).join('');
   m.hidden = false; const s = getSelection(); let y = innerHeight / 2;
-  try { const r = s.getRangeAt(0).getBoundingClientRect(); if (r.bottom) y = r.bottom; } catch (e) {}
+  try { const r = s.getRangeAt(0).getBoundingClientRect(); if (r.bottom) y = r.bottom; } catch {}
   const alto = Math.min(320, lista.length * 52 + 12); m.style.top = (y + alto + 12 > innerHeight - 70 ? Math.max(10, y - alto - 30) : y + 8) + 'px';
 }
 function fecharMenuNb() { const m = $('nbMenu'); if (m) { m.hidden = true; m.dataset.p = ''; } E.nbSel = 0; marcarBarraNb(''); }
@@ -10153,7 +10121,7 @@ async function nbArquivo(b) {
   caretEm(p); salvarDoc(); toast('Arquivo anexado ✓');
 }
 async function abrirArquivoNota(id, el) {
-  let d = E.fotos[id] || await FotoLocal.ler(id); if (!d) { toast('Abrindo o arquivo…'); try { d = await FB.lerFoto(PonteFB.uid(), id); if (d) { E.fotos[id] = d; FotoLocal.gravar(id, d); } } catch (e) {} }
+  let d = E.fotos[id] || await FotoLocal.ler(id); if (!d) { toast('Abrindo o arquivo…'); try { d = await FB.lerFoto(PonteFB.uid(), id); if (d) { E.fotos[id] = d; FotoLocal.gravar(id, d); } } catch {} }
   if (!d) return toast('Não deu para abrir esse arquivo agora. Confira a internet.', true);
   const nome = (el && el.textContent || 'arquivo').replace(/^\S+\s/, '').replace(/\s·\s[\d.,]+\s[KM]B$/, '').trim() || 'arquivo';
   const b = await (await fetch(d)).blob(), url = URL.createObjectURL(b), a = document.createElement('a');
@@ -10161,7 +10129,7 @@ async function abrirArquivoNota(id, el) {
 }
 async function nbImagem(b) {
   const arq = await escolherFoto(); if (!arq) return; const d = $('ntDoc'); if (!d) return;
-  let src; try { src = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir essa imagem.', true); }
+  let src; try { src = await reduzirGaleria(arq); } catch { return toast('Não deu para abrir essa imagem.', true); }
   const fig = document.createElement('figure'); fig.className = 'nb-img'; fig.setAttribute('contenteditable', 'false'); const img = document.createElement('img');
   if (modoFirebase()) { const fid = 'n' + uid(); gravarFotoNuvem(fid, src); img.setAttribute('data-f', fid); } img.src = src; fig.appendChild(img);
   const p = document.createElement('p'); p.innerHTML = '<br>';
@@ -10191,7 +10159,7 @@ function nbMenciona(a, id, t) {
   fecharMenuNb(); const d = $('ntDoc'); if (!d) return; d.focus();
   const s = getSelection(); if (E.nbRange) { s.removeAllRanges(); s.addRange(E.nbRange); }
   const el = document.createElement('a'); el.className = 'nb-men'; el.setAttribute('contenteditable', 'false'); el.dataset.a = a; el.dataset.id = id; el.textContent = t;
-  const sp = document.createTextNode(' '); try { const r = s.getRangeAt(0); if (!d.contains(r.startContainer)) throw 0; r.insertNode(sp); r.insertNode(el); } catch (e) { const p = document.createElement('p'); p.append(el, sp); d.append(p); }
+  const sp = document.createTextNode(' '); try { const r = s.getRangeAt(0); if (!d.contains(r.startContainer)) throw 0; r.insertNode(sp); r.insertNode(el); } catch { const p = document.createElement('p'); p.append(el, sp); d.append(p); }
   const r2 = document.createRange(); r2.setStartAfter(sp); r2.collapse(true); s.removeAllRanges(); s.addRange(r2); salvarDoc();
 }
 // ---------- Tabelas com fórmulas (como planilha): =SOMA(B2:B5), =MÉDIA(...), =B2*C2 ----------
@@ -10308,7 +10276,7 @@ function calcFormula(fx, tb, eu) {
     if (t[0] === 'r') { if (t[3] === null) return val(cel(t[1], t[2])); const out = [], grade = [];
       for (let l = Math.min(t[2], t[4]); l <= Math.max(t[2], t[4]); l++) { const lin = []; for (let c = Math.min(t[1], t[3]); c <= Math.max(t[1], t[3]); c++) { const x = cel(c, l); lin.push(x && x !== eu ? val(x) : ''); if (x && x !== eu && !(t[5] && x.dataset.fx)) out.push(val(x)); } grade.push(lin); } out.grade = grade; return out; }
     if (t[0] === 'f' && (t[1] === 'SEERRO' || t[1] === 'IFERROR')) { if (!op('(')) throw '#ERRO'; let a, erro = false; const q0 = q;
-      try { a = cmp(); if (!(ve(';') || ve(',') || ve(')'))) throw '#ERRO'; } catch (e) { erro = true; q = q0; let prof = 0;
+      try { a = cmp(); if (!(ve(';') || ve(',') || ve(')'))) throw '#ERRO'; } catch { erro = true; q = q0; let prof = 0;
         while (q < T.length) { const x = T[q]; if (x[0] === 'o' && x[1] === '(') prof++; else if (x[0] === 'o' && x[1] === ')') { if (!prof) break; prof--; } else if (x[0] === 'o' && (x[1] === ';' || x[1] === ',') && !prof) break; q++; } }
       let b = ''; if (op(';') || op(',')) b = cmp(); if (!op(')')) throw '#ERRO'; return erro ? b : a; }
     if (t[0] === 'f') { if (!op('(')) throw '#ERRO'; const args = [];
@@ -10324,7 +10292,7 @@ function calcTabelas(raiz) {
   const ed = tdAtual();
   (raiz || document).querySelectorAll('table.nb-tb td:not([data-fx])').forEach(td => { const t = td.textContent.trim(); if (td === ed || td.dataset.tipo) return;
     if (/^=./.test(t)) { td.dataset.fx = t; td.classList.add('fx'); return; }
-    const m = t.match(/^([^=]*\S)\s+(=\S.*)$/); if (m) { try { calcFormula(m[2], td.closest('table'), td); td.dataset.fx = t; td.classList.add('fx', 'fx-rot'); } catch (e) {} } }); // gambiarra: "Valor =SOMA(B:B)" 
+    const m = t.match(/^([^=]*\S)\s+(=\S.*)$/); if (m) { try { calcFormula(m[2], td.closest('table'), td); td.dataset.fx = t; td.classList.add('fx', 'fx-rot'); } catch {} } }); // gambiarra: "Valor =SOMA(B:B)" 
   (raiz || document).querySelectorAll('table.nb-tb').forEach(tb => { for (let k = 0; k < 3; k++) tb.querySelectorAll('td[data-fx]').forEach(td => {
     const rot = td.dataset.fx.match(/^([^=]*\S)\s+(=\S.*)$/), fxs = rot && !td.dataset.fx.startsWith('=') ? rot[2] : td.dataset.fx, pre = rot && !td.dataset.fx.startsWith('=') ? rot[1] + ' ' : '';
     let v, erro = ''; try { v = calcFormula(fxs, tb, td); } catch (e) { erro = typeof e === 'string' ? e : '#ERRO'; }
@@ -10413,7 +10381,7 @@ function nbOcorre(d, q) { const out = [], re = new RegExp(q.replace(/[.*+?^${}()
 function nbImprimir() {
   const d = $('ntDoc'), tit = (E.nota && E.nota.Titulo) || 'Anotação', fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.append(fr);
   const w = fr.contentWindow; w.document.open(); w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(tit)}</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#222}table{border-collapse:collapse;width:100%}td{border:1px solid #ccc;padding:6px}img{max-width:100%}.nb-code{background:#f4f4f5;padding:10px;border-radius:8px;white-space:pre-wrap}.nb-call{background:#f5f5f4;border-radius:10px;padding:10px;display:flex;gap:8px}.nb-ck{display:flex;gap:8px}.nb-cb{width:14px;height:14px;border:1.5px solid #888;border-radius:4px;display:inline-block;margin-top:5px}.nb-ck.ok .nb-ct{text-decoration:line-through;color:#888}</style></head><body><h1>${esc(tit)}</h1>${d.innerHTML}</body></html>`); w.document.close();
-  setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} setTimeout(() => fr.remove(), 2000); }, 300);
+  setTimeout(() => { try { w.focus(); w.print(); } catch {} setTimeout(() => fr.remove(), 2000); }, 300);
 }
 function nbF(k) {
   if (k === 'fxAjuda') return ajudaFx(); if (k === 'busca') return nbBusca(); if (k === 'tabNova') { fecharMenuNb(); return inserirBloco('tab'); }
@@ -10497,7 +10465,7 @@ Object.assign(IC, {
   cal2: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>', txtT: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', hash: '<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
 });
 const TB_COR = [['Azul', '#dbeafe', '#1e40af'], ['Verde', '#dcfce7', '#166534'], ['Amarelo', '#fef3c7', '#92400e'], ['Vermelho', '#fee2e2', '#991b1b'], ['Rosa', '#fce7f3', '#9d174d'], ['Laranja', '#ffedd5', '#9a3412'], ['Roxo', '#ede9fe', '#5b21b6'], ['Cinza', '#f1f5f9', '#334155']];
-const tbJson = (s, pad) => { try { const v = JSON.parse(s || ''); return v == null ? pad : v; } catch (e) { return pad; } };
+const tbJson = (s, pad) => { try { const v = JSON.parse(s || ''); return v == null ? pad : v; } catch { return pad; } };
 const opsCel = td => { const a = tbJson(td.dataset.op, []); return Array.isArray(a) ? a.map(x => String(x)).filter(Boolean).slice(0, 40) : []; };
 const corOp = (td, v) => { const k = opsCel(td).indexOf(v); return k < 0 ? null : TB_COR[k % TB_COR.length]; };
 /** Linhas de dados (sem cabeçalho e sem a linha de total). */
@@ -10526,7 +10494,7 @@ const TB_CF = [['>', 'Maior que'], ['<', 'Menor que'], ['>=', 'Maior ou igual a'
 function tbCondicao(r, v) {
   if (r.op === 'vazio') return v === ''; if (r.op === 'cheio') return v !== ''; if (r.op === 'sim') return v === true || semAcento(fxTxt(v)) === 'verdadeiro'; if (r.op === 'nao') return v === false || semAcento(fxTxt(v)) === 'falso';
   if (r.op === 'tem') return !!String(r.v || '') && semAcento(fxTxt(v)).includes(semAcento(String(r.v))); if (v === '') return false;
-  try { return fxCrit(r.op + (r.v == null ? '' : r.v))(typeof v === 'boolean' ? fxTxt(v) : v); } catch (e) { return false; }
+  try { return fxCrit(r.op + (r.v == null ? '' : r.v))(typeof v === 'boolean' ? fxTxt(v) : v); } catch { return false; }
 }
 function tbRegras(tb) {
   tb.querySelectorAll('td[class*="cf"], td[class*="es"]').forEach(td => td.classList.remove(...[...td.classList].filter(c => /^(cf|es)\d$/.test(c))));
@@ -10557,13 +10525,13 @@ function tbTipoColuna(tb, i, tipo, op) {
 function tbOpcoesDe(tb, i) { const vs = []; tbCorpo(tb).forEach(r => { const t = r.cells[i] && r.cells[i].textContent.trim(); if (t && !vs.includes(t) && vs.length < 12) vs.push(t); }); return vs; }
 /** Clique numa célula com tipo. Devolve true se tratou. */
 function tbClique(td, e) {
-  const t = td.dataset.tipo; if (!t) return false; E.nbTd = td; const tb = td.closest('table');
+  const t = td.dataset.tipo; if (!t) return false; E.nbTd = td; 
   if (t === 'ck') { td.classList.toggle('ck-ok'); vibrar(8); if (td.classList.contains('ck-ok')) som('ok'); }
   else if (t === 'estrela') { const i = e.target.closest('.tb-st i'); if (!i) { painelNb('tab'); return true; } const n = +i.dataset.n, atual = num(td.textContent); tbPinta(td, n === atual ? 0 : n); vibrar(6); }
   else if (t === 'lista') { tbMenuLista(td); return true; }
   else if (t === 'data') { const inp = document.createElement('input'); inp.type = 'date'; inp.value = dataBr(td.textContent.trim()) || hojeIso(); inp.style.cssText = 'position:fixed;opacity:0;pointer-events:none;left:50%;top:50%';
     document.body.append(inp); const sai = () => setTimeout(() => inp.remove(), 300); inp.onchange = () => { tbPinta(td, inp.value); calcTabelas($('ntDoc')); salvarDoc(); sai(); }; inp.onblur = sai;
-    try { inp.showPicker(); } catch (er) { inp.focus(); inp.click(); } return true; }
+    try { inp.showPicker(); } catch { inp.focus(); inp.click(); } return true; }
   calcTabelas($('ntDoc')); salvarDoc(); return true;
 }
 function tbMenuLista(td) {
@@ -10725,7 +10693,7 @@ IC.mic = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0
 IC.send = '<path d="M4 12 20 4l-4 16-4-7-8-1z"/><path d="M12 13l8-9"/>';
 IC.play = '<path d="M7 4v16l13-8z"/>'; IC.pause = '<path d="M7 4v16M17 4v16"/>';
 const SESSAO_LS = 'mdd_sessao';
-function rotinasTreino() { try { const r = JSON.parse(cfg('RotinasTreino', '[]')); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+function rotinasTreino() { try { const r = JSON.parse(cfg('RotinasTreino', '[]')); return Array.isArray(r) ? r : []; } catch { return []; } }
 const diasDeTreino = () => [...new Set(T('Checkins').map(c => c.Data).concat(T('Treinos').map(t => t.Data)))].filter(Boolean).sort();
 /** Sequência: dias de treino seguidos, com até 2 dias de descanso no meio sem quebrar. */
 function sequenciaTreino() {
@@ -10783,7 +10751,7 @@ function abrirCheckin() {
     <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyCkSalvar">${ic('pin')} Fazer check-in</button></div>`, 'medio');
 }
 async function ckFoto() {
-  const arq = await escolherFoto(); if (!arq) return; try { E.ckFoto = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); }
+  const arq = await escolherFoto(); if (!arq) return; try { E.ckFoto = await reduzirGaleria(arq); } catch { return toast('Não deu para abrir a foto.', true); }
   const b = $('ckFoto'); if (b) { b.style.backgroundImage = `url('${urlCss(E.ckFoto)}')`; b.classList.add('com'); }
 }
 function salvarCheckin() {
@@ -10978,7 +10946,7 @@ function abrirEntrarDsf(cod) {
 async function buscarDsf() {
   const cod = String(($('dsfCod') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (cod.length !== 6) return toast('O código tem 6 letras.', true);
   const p = $('dsfPrev'); p.innerHTML = '<div class="card vazio">Procurando…</div>';
-  let d; try { d = await FB.acharDesafio(cod); } catch (e) { d = null; } if (!$('dsfPrev')) return;
+  let d; try { d = await FB.acharDesafio(cod); } catch { d = null; } if (!$('dsfPrev')) return;
   if (!d) { p.innerHTML = '<div class="card vazio">Não achei nenhum desafio com esse código.</div>'; return; }
   E.dsfAchado = d; const ja = (d.membros || []).includes(meuUid()), por = (d.nomes || {})[d.por] || 'Alguém';
   p.innerHTML = `<div class="dsf-conv"><div class="dsf-ico" style="${capaDsf(d)}">🏋️</div><h2>${esc(d.nome)}</h2><p>${esc(por)} te chamou para o desafio</p>
@@ -10988,7 +10956,7 @@ async function buscarDsf() {
 }
 async function entrarDsf() {
   const d = E.dsfAchado, eu = meuUid(); if (!d || !eu) return;
-  try { await FB.entrarDesafio(d.id, eu, String(cfg('Nome', '')).trim() || meuNome(), E.fotoMini || ''); } catch (e) { return toast('Não deu para entrar no desafio.', true); }
+  try { await FB.entrarDesafio(d.id, eu, String(cfg('Nome', '')).trim() || meuNome(), E.fotoMini || ''); } catch { return toast('Não deu para entrar no desafio.', true); }
   E.dsf.sel = d.id; E.trAba = 'desafios'; fecharVeu(); E.tela = 'treinos'; render(); celebrar(); toast(`Você entrou no “${d.nome}” 💪`);
   const ck = T('Checkins').find(c => c.Data === hojeIso()); if (ck) setTimeout(() => postarNosDesafios({}, [d.id]), 800);
 }
@@ -10999,7 +10967,7 @@ async function postarNosDesafios(extra, so) {
   const base = Object.assign({ de: eu, dia: h, tit: r ? `Treino ${r.n}${r.nome ? ' · ' + r.nome : ''}` : 'Treino', local: ck.Local || '', min: num(ck.Min) || 0 }, extra || {});
   for (const d of E.dsf.lista.filter(x => dsfAtivo(x, h) && (!so || so.includes(x.id)))) {
     const ja = (E.dsf.cks[d.id] || []).find(c => c.de === eu && c.dia === h);
-    try { if (ja) await FB.mudarCheckin(d.id, ja.id, Object.assign({}, base, { em: ja.em, foto: base.foto || ja.foto || '' })); else await FB.postarCheckin(d.id, Object.assign({ em: Date.now(), reac: {}, coms: [] }, base)); } catch (e) {}
+    try { if (ja) await FB.mudarCheckin(d.id, ja.id, Object.assign({}, base, { em: ja.em, foto: base.foto || ja.foto || '' })); else await FB.postarCheckin(d.id, Object.assign({ em: Date.now(), reac: {}, coms: [] }, base)); } catch {}
   }
 }
 // ----------
@@ -11034,7 +11002,7 @@ function salvarRotinas() {
 // v75 · Conversas: mensagens entre quem usa o Meu Dia (texto, foto, áudio e coisas do app). Sem ligações.
 // =====================================================================
 E.chats = []; E.chatMsgs = []; E.chatAberto = null; E.perfisChat = {};
-const meuUid = () => { try { return PonteFB.uid(); } catch (e) { return ''; } };
+const meuUid = () => { try { return PonteFB.uid(); } catch { return ''; } };
 const meuCodigo = () => (meuUid().replace(/[^a-z0-9]/gi, '').slice(0, 6) || '').toUpperCase();
 const CORES_AV = ['#db2777', '#0891b2', '#7c3aed', '#16a34a', '#ea580c', '#475569', '#ca8a04', '#dc2626'];
 const corAv = s => CORES_AV[[...String(s || 'x')].reduce((a, c) => a + c.charCodeAt(0), 0) % CORES_AV.length];
@@ -11050,7 +11018,7 @@ const naoLida = c => c.ultima && c.ultima.de !== meuUid() && num(c.ultima.em) > 
 const fmtDur = s => Math.floor(num(s) / 60) + ':' + pad2(Math.round(num(s) % 60));
 function horaMsg(t) { const d = new Date(num(t)), k = iso(d.getFullYear(), d.getMonth() + 1, d.getDate()), df = difDias(k, hojeIso()); return df === 0 ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : df === 1 ? 'Ontem' : df < 7 ? SEM3[d.getDay()][0] + SEM3[d.getDay()].slice(1).toLowerCase() : fmtCurto(k); }
 // v215 · retrato leve do jardim (ilhas, posições, cores e a planta) para outras pessoas verem no perfil
-function jdPublico() { try { const o = jdOpcoes(), dc = jdDeco(), il = jdIlhas(); return JSON.stringify({ i: o.ilhas.map((x, n) => ({ b: x.bioma, m: x.mapa.filter(e => e.x != null).map(e => [e.k, e.x, e.z, e.r || 0]), d: Object.fromEntries(Object.entries(dc[il[n]] || {}).map(([k, v]) => [k, Array.isArray(v) ? v : 1])) })), c: o.cores || {}, p: o.planta || null }); } catch (e) { return ''; } }
+function jdPublico() { try { const o = jdOpcoes(), dc = jdDeco(), il = jdIlhas(); return JSON.stringify({ i: o.ilhas.map((x, n) => ({ b: x.bioma, m: x.mapa.filter(e => e.x != null).map(e => [e.k, e.x, e.z, e.r || 0]), d: Object.fromEntries(Object.entries(dc[il[n]] || {}).map(([k, v]) => [k, Array.isArray(v) ? v : 1])) })), c: o.cores || {}, p: o.planta || null }); } catch { return ''; } }
 /** Conversa a dois com essa pessoa (para mandar a rega e a doação). */
 const chatCom = uid => (E.chats || []).find(c => !c.grupo && !c.suporte && (c.membros || []).includes(uid));
 function jdSocial(uid, msg) { const c = chatCom(uid); if (!c) { toast('Converse com essa pessoa primeiro nas Conversas', true); return false; } enviarMsg(msg, c.id); return true; }
@@ -11062,14 +11030,14 @@ const hab7 = () => { const d = somaDias(hojeIso(), -6); return T('HabitosLog').f
 function diasSeguidosHab() { const tem = new Set(T('HabitosLog').filter(feitoLog).map(l => String(l.Data))); let n = 0, k = tem.has(hojeIso()) ? hojeIso() : somaDias(hojeIso(), -1); while (tem.has(k)) { n++; k = somaDias(k, -1); } return n; }
 /** Cartão de perfil de outra pessoa: capa, foto, números e botões. */
 async function verPerfilDe(uid, nome, o = {}) {
-  let p = Object.assign({}, E.perfisChat[uid]); try { if (FB && FB.lerPerfil) p = Object.assign(p, await FB.lerPerfil(uid)); } catch (e) {} let j = null; try { j = JSON.parse(p.jardim || 'null'); } catch (e) {}
+  let p = Object.assign({}, E.perfisChat[uid]); try { if (FB && FB.lerPerfil) p = Object.assign(p, await FB.lerPerfil(uid)); } catch {} let j = null; try { j = JSON.parse(p.jardim || 'null'); } catch {}
   const nm = String(nome || p.nomeCompleto || p.nome || 'Alguém'), il = j && j.i ? j.i.length : 0, jd = il && !p.jardimOff;
   abrirVeu(`<div class="pf2"><div class="pf2-capa ${p.capa ? 'tem' : ''}" style="${p.capa ? `background-image:url('${urlCss(p.capa)}')` : `--c:${corAv(uid)}`}">${jd ? `<button class="pf2-jd" data-a="pfJardim" data-u="${esc(uid)}" data-n="${esc(nm)}" data-v="${esc(o.volta || '')}" aria-label="Ver jardim">${ic('leaf')}</button>` : ''}</div>
     <div class="pf2-c"><div class="pf2-av">${avatarChat(nm, p.foto || '', uid)}</div><div class="pf2-n"><b>${esc(nm)}</b><small>${p.codigo ? '#' + esc(p.codigo) : 'No Meu Dia'}</small></div>
     <div class="pf2-st"><div><b>${num(p.seq)}</b><small>dias seguidos</small></div><div><b>${num(p.hab7)}</b><small>hábitos na semana</small></div><div><b>${il}</b><small>${il === 1 ? 'ilha' : 'ilhas'}</small></div></div>
     <div class="pf2-bts">${jd ? `<button class="pf2-b2" data-a="pfJardim" data-u="${esc(uid)}" data-n="${esc(nm)}" data-v="${esc(o.volta || '')}">${ic('leaf')} Jardim</button>` : ''}${o.volta ? `<button class="pf2-b1" data-a="chAbrir" data-id="${esc(o.volta)}">${ic('chat')} Conversar</button>` : ''}</div></div></div>`, 'medio pf2-p');
 }
-async function verJardimDe(uid, nome, o = {}) { const eu = uid === meuUid(); let p = Object.assign({}, E.perfisChat[uid]); if (eu) p = Object.assign(p, { jardim: jdPublico(), foto: cfg('FotoPerfil', '') }); else try { p = Object.assign(p, await FB.lerPerfil(uid)); } catch (e) {} let j = null; try { j = JSON.parse((p || {}).jardim || 'null'); } catch (e) {}
+async function verJardimDe(uid, nome, o = {}) { const eu = uid === meuUid(); let p = Object.assign({}, E.perfisChat[uid]); if (eu) p = Object.assign(p, { jardim: jdPublico(), foto: cfg('FotoPerfil', '') }); else try { p = Object.assign(p, await FB.lerPerfil(uid)); } catch {} let j = null; try { j = JSON.parse((p || {}).jardim || 'null'); } catch {}
   if (!eu && p.jardimOff) return toast('Essa pessoa deixou o jardim só para ela');
   if (!j || !j.i || !j.i.length) return toast(eu ? 'Seu jardim ainda está vazio' : 'Essa pessoa ainda não tem jardim para mostrar');
   const ilhas = j.i.map(x => ({ bioma: x.b, mapa: (x.m || []).map(([k, x2, z, r]) => ({ k, x: x2, z, r })), deco: x.d || {} }));
@@ -11077,7 +11045,7 @@ async function verJardimDe(uid, nome, o = {}) { const eu = uid === meuUid(); let
   abrirVeu(`<div class="jd-vis-cab">${o.volta ? `<button class="ibtn" data-a="chAbrir" data-id="${esc(o.volta)}" aria-label="Voltar para a conversa">${ic('chevl')}</button>` : ''}${avatarChat(nm, p.foto || '', uid)}<div><b>${esc(nm)}</b><small>${eu ? 'Assim as pessoas veem o seu jardim' : `${plural(j.i.length, 'ilha', 'ilhas')} no jardim`}</small></div></div>${eu ? '' : `<div class="jd-soc"><button data-a="jdRegar" data-u="${esc(uid)}" class="${ls.get('mdd_rega_' + uid) === hojeIso() ? 'feito' : ''}">${ic('drop')}<span>${ls.get('mdd_rega_' + uid) === hojeIso() ? 'Regado hoje' : 'Regar'}</span></button><button data-a="jdDoar">${MOEDA}<span>Doar moedas</span></button></div><div class="jd-doa" id="jdDoa" hidden>${[10, 25, 50, 100].map(v => `<button data-a="jdDoaV" data-u="${esc(uid)}" data-v="${v}" ${moedas() < v ? 'disabled' : ''}>${MOEDA}${v}</button>`).join('')}<small>Você tem ${moedas().toLocaleString('pt-BR')}</small></div>`}<div class="jd-palco jd-visita" id="jdVisW"><div class="jd-host" id="jdVis"></div>${ilhas.length > 1 ? `<div class="jd-nav"><button data-a="jdVisIr" data-v="-1" aria-label="Ilha anterior">${ic('chevl')}</button><span><b id="jdVisNome">${esc(ambDe(ilhas[0].bioma).n)}</b><small id="jdVisNum">1 de ${ilhas.length}</small></span><button data-a="jdVisIr" data-v="1" aria-label="Próxima ilha">${ic('chev')}</button></div>` : ''}</div>`, 'medio');
   await carregar3D(); const h = $('jdVis'); if (!h) return; const cv = document.createElement('canvas'); cv.className = 'jd-cv'; h.appendChild(cv);
   const api = Lote3D.criarMundo(cv, { ilhas, cores: j.c || {}, planta: j.p, semTex: true, atual: 0, noite: jdNoite(), onIlha: i => { const n = $('jdVisNome'), c = $('jdVisNum'); if (n) n.textContent = ambDe(ilhas[i].bioma).n; if (c) c.textContent = `${i + 1} de ${ilhas.length}`; } });
-  E.jdVis = api; const vigia = setInterval(() => { if (!cv.isConnected) { clearInterval(vigia); try { api.parar(); } catch (e) {} if (E.jdVis === api) E.jdVis = null; } }, 800); }
+  E.jdVis = api; const vigia = setInterval(() => { if (!cv.isConnected) { clearInterval(vigia); try { api.parar(); } catch {} if (E.jdVis === api) E.jdVis = null; } }, 800); }
 function perfilPublico() {
   const nome = String(cfg('Nome', '')).trim() || meuNome() || 'Eu', ws = semAcento(nome).toLowerCase().split(/\s+/).filter(Boolean), pre = new Set();
   ws.forEach(w => { for (let i = 2; i <= Math.min(w.length, 15); i++) pre.add(w.slice(0, i)); });
@@ -11086,17 +11054,17 @@ function perfilPublico() {
 }
 function capaMini() { const f = String(cfg('CapaPerfil', '')); if (!f) return Promise.resolve('');
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = 480; c.height = 220; const g = c.getContext('2d'), k = Math.max(480 / im.width, 220 / im.height);
-    g.drawImage(im, (480 - im.width * k) / 2, (220 - im.height * k) / 2, im.width * k, im.height * k); ok(c.toDataURL('image/jpeg', .7)); } catch (e) { ok(''); } }; im.onerror = () => ok(''); im.src = f; }); }
+    g.drawImage(im, (480 - im.width * k) / 2, (220 - im.height * k) / 2, im.width * k, im.height * k); ok(c.toDataURL('image/jpeg', .7)); } catch { ok(''); } }; im.onerror = () => ok(''); im.src = f; }); }
 function fotoMini() { const f = String(cfg('FotoPerfil', '')); if (!f) return Promise.resolve('');
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), k = Math.min(im.width, im.height);
-    g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch (e) { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(/^https:/.test(f) && f.length < 2000 ? f : ''); im.src = f; }); }
+    g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(/^https:/.test(f) && f.length < 2000 ? f : ''); im.src = f; }); }
 async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E.chats.flatMap(c => c.membros || []))].filter(u => u !== eu && (!E.perfisChat[u] || Date.now() - (E.perfisChat[u]._lido || 0) > 5 * 60e3));
-  for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch (e) {} }
+  for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch {} }
   if (falta.length && E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); } }
 /** Manda o perfil (nome e foto pequena) quando a foto ou o nome mudam, e de vez em quando para garantir. */
 async function sincronizarPerfil() { const eu = meuUid(); if (!eu || !FB || !FB.salvarPerfil || convidado()) return; const f = String(cfg('FotoPerfil', '')), marca = f.length + ':' + f.slice(-40) + ':' + cfg('Nome', '') + ':' + cfg('ChatVisivel', 'sim') + ':' + cfg('Moldura', '') + ':' + cfg('JardimPublico', 'sim') + ':' + jdPublico().length + ':' + jdPublico().slice(-60) + ':' + String(cfg('CapaPerfil', '')).length + ':' + hab7();
   if (sincronizarPerfil.ocupado || (sincronizarPerfil.marca === marca && Date.now() - (sincronizarPerfil.em || 0) < 6 * 3600e3)) return; sincronizarPerfil.ocupado = true;
-  try { E.fotoMini = await fotoMini(); E.capaMini = await capaMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch (e) {} sincronizarPerfil.ocupado = false; }
+  try { E.fotoMini = await fotoMini(); E.capaMini = await capaMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch {} sincronizarPerfil.ocupado = false; }
 // ---------- Nota compartilhada: a mesma nota para duas ou mais pessoas, editada juntas ----------
 // Cada pessoa guarda a sua cópia em Anotações (com Comp = id) e a nuvem (notas/{id}) mantém todas iguais.
 // Pasta, favorito e fixar continuam de cada um; o conteúdo é de todos.
@@ -11190,7 +11158,7 @@ async function ligarConversas() {
 }
 const textoDe = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return d.textContent; };
 async function avisarMsg(id, nome, txt) { try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
-  if (r) r.showNotification(nome, op); else { const n = new Notification(nome, op); n.onclick = () => { focus(); abrirChatDe(id); }; } } catch (e) {} }
+  if (r) r.showNotification(nome, op); else { const n = new Notification(nome, op); n.onclick = () => { focus(); abrirChatDe(id); }; } } catch {} }
 function abrirChatDe(id) { if (!id) return; if ($('veu').classList.contains('aberto')) fecharVeu(); E.tela = 'conversas'; render(); setTimeout(() => abrirChat(id), 120); }
 function atualizarBadgeChat() { const n = E.chats.filter(naoLida).length; document.querySelectorAll('[data-v="conversas"]').forEach(b => { let i = b.querySelector('.ch-bd'); if (!n) { if (i) i.remove(); return; } if (!i) { i = document.createElement('em'); i.className = 'ch-bd'; b.appendChild(i); } i.textContent = n; }); }
 function abrirMeuCodigo() {
@@ -11198,7 +11166,7 @@ function abrirMeuCodigo() {
     <div class="ch-qr">${qrSvg('meudia:' + c)}<b>${esc(c)}</b></div>
     <button class="env-opt" data-a="chVisivel"><span>${ic('search')}</span>Aparecer quando procurarem meu nome<i class="tg ${cfg('ChatVisivel', 'sim') !== 'não' ? 'on' : ''}"></i></button><div class="acoes"><button class="btn sec2" data-a="chCopiar" data-v="${esc(c)}">Copiar código</button><button class="btn pri" data-a="chNova">Adicionar alguém</button></div>`, 'medio');
 }
-function qrSvg(t) { try { const q = QRGEN(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { return ''; } }
+function qrSvg(t) { try { const q = QRGEN(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch { return ''; } }
 function abrirNovaConversa() {
   abrirVeu(`<h2>Nova conversa</h2><label class="lg-busca">${ic('search')}<input id="chPessoa" type="search" placeholder="Procurar pessoa pelo nome" autocomplete="off"></label>
     <div id="chPesRes" class="ch-pes"><p class="nota">Digite pelo menos 2 letras do nome de quem usa o Meu Dia.</p></div>
@@ -11213,7 +11181,7 @@ async function buscarPessoas(txt) {
   el.innerHTML = '<div class="ch-car"><i></i><i></i><i></i></div>';
   if (!navigator.onLine) { el.innerHTML = '<p class="nota">Sem internet agora. A busca de pessoas volta quando conectar.</p>'; return; }
   if (!funcao('buscaPessoas')) { el.innerHTML = '<p class="nota">A busca por nome está desligada. Use o código da pessoa.</p>'; return; }
-  let r = []; try { r = await FB.buscarPerfis(ws[0].slice(0, 15)); } catch (e) { el.innerHTML = '<p class="nota">Não deu para procurar agora. Confira a internet.</p>'; return; }
+  let r = []; try { r = await FB.buscarPerfis(ws[0].slice(0, 15)); } catch { el.innerHTML = '<p class="nota">Não deu para procurar agora. Confira a internet.</p>'; return; }
   if (!$('chPesRes')) return; const eu = meuUid();
   r = r.filter(p => p.uid !== eu && p.visivel !== false && !p.oculto && ws.every(w => (p.prefixos || []).some(x => x === w.slice(0, 15)) || semAcento(p.nomeCompleto || p.nome || '').toLowerCase().includes(w)));
   E.pessoas = r;
@@ -11226,7 +11194,7 @@ async function abrirSuporte() {
   if (!modoFirebase()) return toast('Falar com o Adm funciona com a conta Google.', true);
   if (convidado()) return toast('Crie sua conta (Ajustes → Sua conta) para falar com o Adm.', true);
   const eu = meuUid(); if (!eu) return toast('Entre na sua conta para falar com o Adm.', true);
-  let sup = (E.funcoes || {}).suporte; if (!sup && FB.lerFuncoes) { try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); sup = f.suporte; } } catch (e) { /* sem internet */ } }
+  let sup = (E.funcoes || {}).suporte; if (!sup && FB.lerFuncoes) { try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); sup = f.suporte; } } catch { /* sem internet */ } }
   if (!sup) return toast(navigator.onLine ? 'O contato com o Adm ainda não está disponível.' : 'Sem internet agora. Tente quando conectar.', true);
   if (sup === eu) return toast('Você é o Adm 😄 As mensagens chegam nas suas Conversas.');
   const id = 'sup_' + eu;
@@ -11243,11 +11211,11 @@ async function acharCodigo() {
   const c = String(($('chCod') || {}).value || '').trim().toUpperCase().replace(/^MEUDIA:/, ''); if (c.length < 4) return toast('Digite o código completo.', true);
   if (c === meuCodigo()) return toast('Esse é o seu código 😄', true);
   if (!navigator.onLine) return toast('Sem internet agora. Tente quando conectar.');
-  let p; try { p = await FB.acharCodigo(c); } catch (e) { return toast('Não deu para procurar agora. Confira a internet.', true); }
+  let p; try { p = await FB.acharCodigo(c); } catch { return toast('Não deu para procurar agora. Confira a internet.', true); }
   if (!p) return toast('Ninguém com esse código. Confira as letras.', true);
   iniciarChatCom(p);
 }
-function contatosChat() { const eu = meuUid(), m = {}; E.chats.filter(c => !c.grupo && !c.suporte).forEach(c => { const i = infoChat(c); m[i.id] = i; }); return Object.values(m); }
+function contatosChat() { const m = {}; E.chats.filter(c => !c.grupo && !c.suporte).forEach(c => { const i = infoChat(c); m[i.id] = i; }); return Object.values(m); }
 function abrirNovoGrupo() {
   const cs = contatosChat(); if (!cs.length) return toast('Primeiro comece uma conversa com alguém pelo código.', true);
   E.grpSel = {}; abrirVeu(`<h2>Novo grupo</h2><div class="campo">Nome do grupo<input id="grpNome" placeholder="Ex.: Família" autocomplete="off"></div><div class="campo">Quem participa</div>
@@ -11257,7 +11225,7 @@ function abrirNovoGrupo() {
 async function criarGrupo() {
   const nome = String(($('grpNome') || {}).value || '').trim(), ids = Object.keys(E.grpSel || {}).filter(k => E.grpSel[k]); if (!nome) return toast('Dê um nome ao grupo.', true); if (!ids.length) return toast('Escolha pelo menos uma pessoa.', true);
   const eu = meuUid(), cs = contatosChat(), id = 'g' + uid(), nomes = { [eu]: meuNome() || 'Eu' }, fotos = {}; ids.forEach(i => { const c = cs.find(x => x.id === i); nomes[i] = c.nome; fotos[i] = c.foto; });
-  try { await FB.criarChat(id, { grupo: true, nome, membros: [eu].concat(ids), nomes, fotos, criado: Date.now() }); } catch (e) { return toast('Não deu para criar o grupo.', true); }
+  try { await FB.criarChat(id, { grupo: true, nome, membros: [eu].concat(ids), nomes, fotos, criado: Date.now() }); } catch { return toast('Não deu para criar o grupo.', true); }
   fecharVeu(); setTimeout(() => abrirChat(id), 50);
 }
 // ---------- Dentro da conversa ----------
@@ -11327,7 +11295,7 @@ function abrirFundosChat() {
 async function usarFundoChat(nome) {
   const id = E.chatAberto; if (!id) return; const antes = E.chFundoAtual; aplicarFundoChat(nome);
   const c = E.chats.find(x => x.id === id); if (c) c.fundo = nome;
-  try { await FB.criarChat(id, { fundo: nome }); toast('Fundo trocado para os dois ✓'); } catch (e) { aplicarFundoChat(antes); if (c) c.fundo = antes; toast('Não deu para trocar o fundo agora.', true); }
+  try { await FB.criarChat(id, { fundo: nome }); toast('Fundo trocado para os dois ✓'); } catch { aplicarFundoChat(antes); if (c) c.fundo = antes; toast('Não deu para trocar o fundo agora.', true); }
 }
 function abrirChat(id) {
   const c = E.chats.find(x => x.id === id) || { id, membros: [] }, i = infoChat(c); E.chatAberto = id; E.chatMsgs = []; E.chatLimite = 0; E.chResp = null; E.chEdit = null; E.chBq = ''; E.chatRolou = false;
@@ -11445,7 +11413,7 @@ function itemChat(m) {
 async function anexoChat(v) {
   $('chAnx').hidden = true;
   if (v === 'enq') return novaEnquete();
-  if (v === 'foto') { const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch (e) { return toast('Não deu para abrir a foto.', true); } return enviarMsg({ tipo: 'foto', d }); }
+  if (v === 'foto') { const arq = await escolherFoto(); if (!arq) return; let d; try { d = await reduzirGaleria(arq); } catch { return toast('Não deu para abrir a foto.', true); } return enviarMsg({ tipo: 'foto', d }); }
   const tab = { livro: 'Livros', filme: 'Filmes', lugar: 'Lugares', nota: 'Notas' }[v], its = T(tab).slice().sort((a, b) => String(a.Titulo || a.Nome).localeCompare(String(b.Titulo || b.Nome)));
   if (!its.length) return toast('Nada salvo aí ainda.', true);
   const tit = x => x.Titulo || x.Nome || tituloNota(x);
@@ -11458,7 +11426,7 @@ async function anexoChat(v) {
 async function gravarAudio() {
   if (E.grav) return pararAudio(true);
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Este aparelho não grava áudio pelo navegador.', true);
-  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast('Libere o microfone para gravar áudio.', true); }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('Libere o microfone para gravar áudio.', true); }
   const tipo = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
   const rec = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 24000 }, tipo ? { mimeType: tipo } : {})), partes = [];
   E.grav = { rec, st, ini: Date.now(), partes, enviar: true }; rec.ondataavailable = e => e.data.size && partes.push(e.data);
@@ -11510,17 +11478,17 @@ window.addEventListener('error', e => { const m = String(e.message || '').slice(
 window.addEventListener('unhandledrejection', e => { const m = String((e.reason && e.reason.message) || e.reason || '').slice(0, 160); if (m && !/permission|network|offline|Failed to fetch/i.test(m) && USO.erros.length < 5 && !USO.erros.some(x => x.m === m)) USO.erros.push(Object.assign({ m, v: APP_VERSAO, em: Date.now(), f: pilhaErro(e.reason) }, ondeErro())); });
 function nomeUso() {
   const n = String(cfg('Nome', '')).trim(); if (n) return n;
-  let u = null; try { u = FB && FB.usuario && FB.usuario(); } catch (e) {}
+  let u = null; try { u = FB && FB.usuario && FB.usuario(); } catch {}
   return (u && (u.displayName || (u.email || '').split('@')[0])) || (u && u.isAnonymous ? 'Sem conta' : 'Sem nome');
 }
 async function enviarUso(forcar) {
-  if (!modoFirebase() || !FB || !FB.registrarUso || !navigator.onLine) return; let uid; try { uid = PonteFB.uid(); } catch (e) { return; }
+  if (!modoFirebase() || !FB || !FB.registrarUso || !navigator.onLine) return; let uid; try { uid = PonteFB.uid(); } catch { return; }
   if (!forcar && Date.now() - USO.envio < 120000 && !USO.erros.length) return; USO.envio = Date.now();
   const p = plataformaApp(), hoje = hojeIso(), itens = TABELAS_APP.filter(t => t !== 'Config').reduce((a, t) => a + T(t).length, 0);
-  let uE = null; try { uE = FB && FB.usuario && FB.usuario(); } catch (e) {}
+  let uE = null; try { uE = FB && FB.usuario && FB.usuario(); } catch {}
   const base = { nome: nomeUso(), email: uE && !uE.isAnonymous ? String(uE.email || '') : '', versao: APP_VERSAO, ultimo: Date.now(), dia: hoje, so: p.so, nav: p.nav, instalado: p.inst, itens, tema: cfg('Tema', 'Claro') };
   const telas = USO.telas, erros = USO.erros; USO.telas = {}; USO.erros = [];
-  try { await FB.registrarUso(uid, base, telas, erros, hoje); } catch (e) { Object.entries(telas).forEach(([k, v]) => { USO.telas[k] = (USO.telas[k] || 0) + v; }); }
+  try { await FB.registrarUso(uid, base, telas, erros, hoje); } catch { Object.entries(telas).forEach(([k, v]) => { USO.telas[k] = (USO.telas[k] || 0) + v; }); }
 }
 setInterval(() => enviarUso(false), 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarUso(true); });
@@ -11529,24 +11497,24 @@ setTimeout(() => enviarUso(true), 8000);
 const NOMES_TELA = { inicio: 'Início', presenca: 'Agenda', financeiro: 'Finanças', habitos: 'Hábitos', estudos: 'Estudos', leitura: 'Leitura', filmes: 'Filmes', notas: 'Anotações', treinos: 'Treinos', lugares: 'Lugares', diario: 'Diário', conversas: 'Conversas', farmacia: 'Farmácia', datas: 'Datas', metas: 'Metas', conquistas: 'Conquistas', ajustes: 'Ajustes', manual: 'Manual', mais: 'Apps', foco: 'Foco' };
 async function abrirPainelDono() {
   abrirVeu(`<h2>Painel do dono</h2><div class="ch-car"><i></i><i></i><i></i></div>`, 'largo dn-painel');
-  let us; try { await enviarUso(true); us = await FB.lerUso(); } catch (e) {
-    let uid = ''; try { uid = PonteFB.uid(); } catch (x) {}
+  let us; try { await enviarUso(true); us = await FB.lerUso(); } catch {
+    let uid = ''; try { uid = PonteFB.uid(); } catch {}
     return abrirVeu(`<h2>Painel do dono</h2><p class="nota">Só a conta do dono do app vê este painel. Se o dono é você, falta liberar o seu ID nas regras do Firebase.</p>
       <div class="dn-id"><small>Seu ID</small><b>${esc(uid || '—')}</b><button class="btns" data-a="chCopiar" data-v="${esc(uid)}">Copiar</button></div>
       <p class="nota">No Firebase: Firestore Database → Regras. Troque <b>SEU_ID_AQUI</b> pelo ID acima no bloco <code>match /uso/{uid}</code> e publique.</p>
       <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
   }
-  try { const ps = await FB.listarPerfis(), nm = {}; ps.forEach(p => { nm[p.uid] = p.nomeCompleto || p.nome; }); us.forEach(u => { if ((!u.nome || ['Alguém', 'Sem nome', 'Eu'].includes(u.nome)) && nm[u.uid]) u.nome = nm[u.uid]; }); } catch (e) {}
+  try { const ps = await FB.listarPerfis(), nm = {}; ps.forEach(p => { nm[p.uid] = p.nomeCompleto || p.nome; }); us.forEach(u => { if ((!u.nome || ['Alguém', 'Sem nome', 'Eu'].includes(u.nome)) && nm[u.uid]) u.nome = nm[u.uid]; }); } catch {}
   const excl = us.filter(u => u.excluida).sort((a, b) => num(b.excluida) - num(a.excluida)); us = us.filter(u => !u.excluida);
   us.forEach(u => { if (!u.nome || u.nome === 'Alguém') u.nome = 'Sem nome · ' + String(u.uid || '').slice(0, 5); });
-  const agora = Date.now(), dia = 86400000, ativos = n => us.filter(u => agora - num(u.ultimo) < n * dia).length;
-  const soma = k => { const o = {}; us.forEach(u => { const v = u[k]; if (v != null && v !== '') o[v] = (o[v] || 0) + 1; }); return o; };
+  
+  k => { const o = {}; us.forEach(u => { const v = u[k]; if (v != null && v !== '') o[v] = (o[v] || 0) + 1; }); return o; };
   const telas = {}; us.forEach(u => Object.entries(u.telas || {}).forEach(([k, v]) => { const n = NOMES_TELA[k] || k; telas[n] = (telas[n] || 0) + num(v); }));
-  const totTelas = Math.max(...Object.values(telas), 1), erros = us.flatMap(u => (u.erros || []).map(e => Object.assign({ quem: u.nome }, e))).sort((a, b) => b.em - a.em).slice(0, 12);
-  const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
+  
+  
   E.dnUs = us; E.dnExclTodas = excl; E.dnAba = E.dnAba || 'geral'; pintarPainelDono();
 }
-function pintarPainelDono() { let ocultas = []; try { ocultas = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const us = E.dnUs || [], excl = (E.dnExclTodas || []).filter(u => !ocultas.includes(u.uid)), agora = Date.now(), dia = 864e5, hoje = hojeIso(), a = E.dnAba || 'geral';
+function pintarPainelDono() { let ocultas = []; try { ocultas = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch {} const us = E.dnUs || [], excl = (E.dnExclTodas || []).filter(u => !ocultas.includes(u.uid)), agora = Date.now(), dia = 864e5, hoje = hojeIso(), a = E.dnAba || 'geral';
   const quando = t => { const m = Math.round((agora - num(t)) / 60000); return m < 2 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} d`; };
   const diasDe = u => Object.keys(u.dias || {}).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort(), ini = u => diasDe(u)[0] || String(u.dia || '').slice(0, 10) || hoje;
   const ativosEm = d => us.filter(u => (u.dias || {})[d] || (d === hoje && agora - num(u.ultimo) < dia)).length, ativos = n => us.filter(u => agora - num(u.ultimo) < n * dia).length;
@@ -11613,9 +11581,9 @@ async function excluirConta() {
     const falhas = await FB.excluirConta(passo);
     if (falhas.length) console.warn('Excluir: não deu para apagar', falhas);
     const outras = (ls.get(CONTAS_LS) || []).filter(c => c.email !== u0.email);
-    try { Object.keys(localStorage).filter(k => /^mdd/.test(k)).forEach(k => localStorage.removeItem(k)); if (outras.length) localStorage.setItem(CONTAS_LS, JSON.stringify(outras)); } catch (e) { /* sem armazenamento */ }
-    try { indexedDB.databases && (await indexedDB.databases()).filter(d => /firestore|mdd-fotos/i.test(d.name || '')).forEach(d => indexedDB.deleteDatabase(d.name)); } catch (e) { /* ok */ }
-    try { sessionStorage.setItem('mdd_excluida', '1'); } catch (e) { /* ok */ }
+    try { Object.keys(localStorage).filter(k => /^mdd/.test(k)).forEach(k => localStorage.removeItem(k)); if (outras.length) localStorage.setItem(CONTAS_LS, JSON.stringify(outras)); } catch { /* sem armazenamento */ }
+    try { indexedDB.databases && (await indexedDB.databases()).filter(d => /firestore|mdd-fotos/i.test(d.name || '')).forEach(d => indexedDB.deleteDatabase(d.name)); } catch { /* ok */ }
+    try { sessionStorage.setItem('mdd_excluida', '1'); } catch { /* ok */ }
     location.replace(location.pathname);
   } catch (e) {
     Object.assign(FB, guarda); ls.set = lsSet; E.excluindo = false;
@@ -11642,15 +11610,15 @@ E.funcoes = ls.get('mdd_funcoes') || {}; E.dono = ls.get('mdd_dono') === true;
 const funcao = k => E.funcoes[k] !== false;
 function aplicarFuncoes() { FUNCOES_APP.forEach(([k]) => document.body.classList.toggle('sem-' + k, !funcao(k))); }
 async function verificarDono() {
-  if (!modoFirebase() || !FB || !FB.souDono) return; try { PonteFB.uid(); } catch (e) { return; }
-  try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); aplicarFuncoes(); } } catch (e) {}
+  if (!modoFirebase() || !FB || !FB.souDono) return; try { PonteFB.uid(); } catch { return; }
+  try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); aplicarFuncoes(); } } catch {}
   let d = false; try { d = await FB.souDono(); } catch (e) { if (!navigator.onLine || !/permission/i.test(String(e.code || e.message))) return; }
   if (d !== E.dono) { E.dono = d; ls.set('mdd_dono', d); if (E.tela === 'ajustes') render(); }
   if (d) { const eu = PonteFB.uid(); if (E.funcoes.suporte !== eu) { const novo = Object.assign({}, E.funcoes, { suporte: eu }); FB.salvarFuncoes(novo).then(() => { E.funcoes = novo; ls.set('mdd_funcoes', novo); }).catch(() => {}); } }
 }
 setTimeout(() => { aplicarFuncoes(); verificarDono(); }, 3000);
 function cardDono() {
-  if (!modoFirebase()) return ''; let uid = ''; try { uid = PonteFB.uid(); } catch (e) { return ''; }
+  if (!modoFirebase()) return ''; let uid = ''; try { uid = PonteFB.uid(); } catch { return ''; }
   return `<div class="card aj-id"><div class="sec">Seu ID</div><div class="dn-id"><b>${esc(uid)}</b><button class="btns" data-a="chCopiar" data-v="${esc(uid)}">${ic('copy')} Copiar</button></div>
     <p class="nota">É o número da sua conta. Serve para suporte e para configurar quem é dono do app.</p></div>`;
 }
@@ -11673,7 +11641,7 @@ async function trocarFuncao(k) {
 }
 async function abrirModerar() {
   abrirVeu(`<h2>Moderar Conversas</h2><div class="ch-car"><i></i><i></i><i></i></div>`, 'medio');
-  let ps; try { ps = await FB.listarPerfis(); } catch (e) { return abrirVeu(`<h2>Moderar Conversas</h2><p class="nota">Não deu para carregar agora.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
+  let ps; try { ps = await FB.listarPerfis(); } catch { return abrirVeu(`<h2>Moderar Conversas</h2><p class="nota">Não deu para carregar agora.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio'); }
   E.perfisMod = ps; const eu = meuUid();
   abrirVeu(`<h2>Moderar Conversas</h2><p class="nota">${plural(ps.length, 'perfil', 'perfis')}. Tirar da busca esconde a pessoa da busca por nome. Quem já conversa com ela continua conversando, e ainda dá para achar pelo código.</p>
     <div class="dn-mod">${ps.sort((a, b) => num(b.em) - num(a.em)).map(p => `<div class="${p.oculto ? 'oc' : ''}">${avatarChat(p.nome, p.foto, p.uid)}<div class="t"><b>${esc(p.nomeCompleto || p.nome || '—')}${p.uid === eu ? ' (você)' : ''}</b><small>código ${esc(p.codigo || '—')} · ${p.oculto ? 'fora da busca (moderado)' : p.visivel === false ? 'escolheu não aparecer' : 'aparece na busca'}</small></div>
@@ -11726,7 +11694,7 @@ const XPST = {
   K: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20] };
 const XGLIFO = { K: '♚\uFE0E', Q: '♛\uFE0E', R: '♜\uFE0E', B: '♝\uFE0E', N: '♞\uFE0E', P: '♟\uFE0E' }, XLETRA = { K: 'R', Q: 'D', R: 'T', B: 'B', N: 'C', P: '' };
 function xNovo() { const L = 'RNBQKBNR', b = Array(64).fill(null); for (let c = 0; c < 8; c++) { b[c] = 'b' + L[c]; b[8 + c] = 'bP'; b[48 + c] = 'wP'; b[56 + c] = 'w' + L[c]; } return { b, vez: 'w', roque: { wK: 1, wQ: 1, bK: 1, bQ: 1 }, ep: -1, meio: 0 }; }
-const xTipo = p => p && p[1], xOutra = c => c === 'w' ? 'b' : 'w';
+const xOutra = c => c === 'w' ? 'b' : 'w';
 function xAtacada(b, i, por) {
   const r = i >> 3, c = i & 7, em = (rr, cc) => rr >= 0 && rr < 8 && cc >= 0 && cc < 8 ? b[rr * 8 + cc] : undefined;
   const pd = por === 'w' ? 1 : -1; for (const dc of [-1, 1]) if (em(r + pd, c + dc) === por + 'P') return true;
@@ -11798,8 +11766,7 @@ function xFim(st) {
 // =====================================================================
 const JG_LS = 'mdd_jogos', XZ_LS = 'mdd_xadrez';
 /** Onde cada jogo guarda a partida em andamento (para poder encerrar pela lista). */
-const JG_SALVO = { jogoXadrez: 'mdd_xadrez', jogoLudo: 'mdd_ludo', jogoTri: 'mdd_tri', jogoUltima: 'mdd_ultima', jogoReinos: 'mdd_reinos3', jogoPaciencia: 'mdd_paciencia', jogoSudoku: 'mdd_sudoku' };
-const jgRec = () => ls.get(JG_LS) || {}, jgSalvar = (k, v) => { const r = jgRec(); r[k] = v; ls.set(JG_LS, r); if (k !== 'cqVisto') { clearTimeout(jgSalvar.t); jgSalvar.t = setTimeout(() => { try { jgConqCheck(); } catch (e) {} }, 2200); } };
+const jgRec = () => ls.get(JG_LS) || {}, jgSalvar = (k, v) => { const r = jgRec(); r[k] = v; ls.set(JG_LS, r); if (k !== 'cqVisto') { clearTimeout(jgSalvar.t); jgSalvar.t = setTimeout(() => { try { jgConqCheck(); } catch {} }, 2200); } };
 const jgMarca = k => { const r = jgRec(), cq = Object.assign({}, r.cq); if (cq[k]) return; cq[k] = 1; jgSalvar('cq', cq); };
 function telaJogos() {
   const r = jgRec(), xz = ls.get(XZ_LS), xr = r.xadrez || {};
@@ -11980,7 +11947,7 @@ Object.assign(TBJ, {
       if (s.comeca !== undefined) n.comeca = s.comeca;
       if (!damasMovs(n.b, DM_P[n.vez]).length) n.fim = { g: s.vez }; else if (n.sc >= 40) n.fim = { g: '=' };
       return n; },
-    ia: s => 0,
+    ia: () => 0,
     pts: s => [0, 1].map(i => s.b.flat().filter(x => x && x.p === DM_P[i]).length),
     aviso: s => damasMovs(s.b, DM_P[s.vez]).some(m => m.comidos.length) ? 'captura obrigatória' : '',
     anim: am => animarDamas(am),
@@ -12000,7 +11967,7 @@ Object.assign(TBJ, {
       const n = Object.assign({}, s, { st: xAplicar(s.st, m), ult: [m.de, m.para], am, n: (s.n || 0) + 1 }); n.vez = xzVezDe(n); delete n.fim;
       const f = xFim(n.st); if (f) n.fim = { g: f === 'brancas' ? (s.inv ? 1 : 0) : f === 'pretas' ? (s.inv ? 0 : 1) : '=', por: f };
       return n; },
-    ia: s => 0,
+    ia: () => 0,
     aviso: s => xXeque(s.st, s.st.vez) ? 'xeque!' : '',
     anim: am => animarXadrez(am),
     tela(s, pode) { const T0 = E.tb, st = s.st, legais = pode ? xLegais(st) : [], sel = E.tbSel == null ? -1 : E.tbSel, alvos = sel >= 0 ? legais.filter(m => m.de === sel) : [];
@@ -12022,7 +11989,7 @@ TBC_COR.dm = ['#dc2626', '#292524']; TBC_COR.xz = ['#f8fafc', '#1f2937'];
 const tbProprio = j => j === 'ul' ? (E.ulEsc = Object.assign(E.ulEsc || { n: 2 }, { modo: E.ulEsc && E.ulEsc.modo !== 'on' ? E.ulEsc.modo : 'ia' }), ulEscolha()) : j === 'dm' ? jogoDamas() : j === 'ld' ? (E.ldEsc = Object.assign(E.ldEsc || {}, { modo: E.ldEsc && E.ldEsc.modo !== 'on' ? E.ldEsc.modo : 'ia' }), ldEscolha()) : jogoXadrez();
 const TB_LS = 'mdd_tab';
 const TB_ACAO = { velha: 'jogoVelha', q4: 'jogoQ4', rv: 'jogoRv', pt: 'jogoPt', ad: 'jogoAd', ds: 'jogoDs', dm: 'jogoDamas' }, TB_MANK = { velha: 'jv', dm: 'dm', rv: 'rv', pt: 'pt', ad: 'ad', ds: 'ds', q4: 'q4' };
-function tbCapa(j) { try { const d = new DOMParser().parseFromString(telaJogos(), 'text/html'), b = d.querySelector(`.jgc[data-a="${TB_ACAO[j]}"]`); if (!b) return ''; const ir = b.querySelector('.jgc-ir'); if (ir) ir.remove(); return `<div class="${b.className} tbm-capa">${b.innerHTML}</div>`; } catch (e) { return ''; } }
+function tbCapa(j) { try { const d = new DOMParser().parseFromString(telaJogos(), 'text/html'), b = d.querySelector(`.jgc[data-a="${TB_ACAO[j]}"]`); if (!b) return ''; const ir = b.querySelector('.jgc-ir'); if (ir) ir.remove(); return `<div class="${b.className} tbm-capa">${b.innerHTML}</div>`; } catch { return ''; } }
 /* Menu do jogo: escolhe o modo antes de começar; durante a partida não aparecem esses botões. */
 function tbMenu(j) { setTimeout(() => jgArtes($('veu')), 0); const J = TBJ[j]; if (!J) return; const ant = ls.get(TB_LS + '_' + j) || {}, multi = TB_MULTI.includes(j); tbSelLimpa(); E.tb = null;
   if (!E.tbEsc || E.tbEsc.j !== j) E.tbEsc = { j, modo: J.semIA ? '2p' : ant.modo === '2p' ? '2p' : 'cel', nivel: ant.nivel || 'dificil', np: ant.np || 2, op: Object.assign({}, ant.op) }; const o = E.tbEsc, opT = (k, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="tbmOp" data-k="${k}" data-v="${v}"><b>${b}</b></button>`;
@@ -12086,9 +12053,9 @@ function tbPlacarLinha() { const T0 = E.tb; if (!T0) return; if (T0.modo !== 'on
   const sq = textoSeq(p.seq, eu, nome); return `<p class="tb-plac">Placar: <b>Você ${num(p.placar[eu])} × ${num(p.placar[o])} ${esc(nome.split(' ')[0])}</b>${p.placar.empates ? ` · ${plural(p.placar.empates, 'empate', 'empates')}` : ''}${sq ? ` · ${sq}` : ''}</p>`; }
 function tbDesenhar() {
   const T0 = E.tb; if (!T0) return; const J = TBJ[T0.jogo], s = T0.s, cor = J.cores ? J.cores(s) : TBC_COR[T0.jogo];
-  const multi = TB_MULTI.includes(T0.jogo), np = tbNp(s);
-  const pessoas = multi && T0.modo !== 'cel' && !(T0.modo === 'on' && T0.pid) ? `<div class="tb-np"><span>${ic('users')}Jogadores</span>${(T0.jogo === 'ul' ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : [2, 3, 4]).map(k => `<button class="${(T0.np || 2) === k ? 'on' : ''}" data-a="tbPessoas" data-v="${k}">${k}</button>`).join('')}</div>` : '';
-  const modos = `<div class="tb-modos">${[['cel', 'cpu', 'Sistema'], ['2p', 'users', multi ? 'Juntos' : 'A dois'], ['on', 'globe', 'Online']].filter(([k]) => !(J.semIA && k === 'cel')).map(([k, e, n]) => `<button class="${T0.modo === k ? 'on' : ''}" data-a="tbModo" data-v="${k}">${ic(e)}${n}</button>`).join('')}</div>`;
+  const np = tbNp(s);
+  
+  
   if (T0.modo === 'on' && !T0.pid) return abrirVeu(`${jgTopo(J.nome, '', 'tbSair')}<div class="tbx tb-${T0.jogo}">${tbLobby()}</div>`, 'medio jgx');
   const nomes = tbNomes(), pts = J.pts ? J.pts(s) : null, f = s.fim, minha = tbMinhaVez();
   const rec = T0.modo === 'cel' ? (T0.jogo === 'velha' ? jgRec().velha : (jgRec().tb || {})[T0.jogo]) || {} : null;
@@ -12109,11 +12076,11 @@ function tbDesenhar() {
     <div class="tb-tab ${minha ? 'pode' : ''}">${J.tela(s, minha)}</div>
     <p class="jg-msg">${msg}</p><div class="jg-op">${ops}</div>
     ${T0.modo === '2p' ? `<p class="nota tb-dica">Passe o celular para ${np > 2 ? 'a próxima pessoa' : 'a outra pessoa'} a cada jogada.</p>` : ''}</div>`, 'medio jgx');
-  if (J.depois) { try { J.depois(s, minha); } catch (e) {} }
+  if (J.depois) { try { J.depois(s, minha); } catch {} }
   if (T0.jogo === 'xz' && xz3dOn()) { const st = s.st, eu = T0.modo === 'on' ? xzCorDe(s, T0.eu) : (st.vez || 'w'), pode = minha, legais = pode ? xLegais(st) : [], sel = E.tbSel == null ? -1 : E.tbSel, am = s.am && T0.amVisto !== s.n ? s.am : null; if (am) T0.amVisto = s.n;
     xz3DMonta(document.querySelector('#veu .tb-tab .xz-tab'), T0.modo === 'on' ? eu : 'w', i => ACOES.tbCasa({ i }), { b: st.b, sel, alvos: legais.filter(m => m.de === sel).map(m => [m.para, !!(st.b[m.para] || m.ep)]), ult: s.ult || [], xeque: xXeque(st, st.vez) ? xReiEm(st.b, st.vez) : -1 }, am, () => tbDesenhar()); }
-  else if (J.anim && s.am && T0.amVisto !== s.n) { T0.amVisto = s.n; try { J.anim(s.am); } catch (e) {} }
-  try { tbFx(T0); } catch (e) {}
+  else if (J.anim && s.am && T0.amVisto !== s.n) { T0.amVisto = s.n; try { J.anim(s.am); } catch {} }
+  try { tbFx(T0); } catch {}
 }
 // ---------- Online (Firestore: partidas) ----------
 const convidado = () => modoFirebase() && !!FB && !!FB.anonimo && FB.anonimo();
@@ -12125,12 +12092,12 @@ function ligarPartidas() { if (!modoFirebase() || !FB || !FB.ouvirPartidas || co
     if (ldAb) { const p = l.find(x => x.id === E.ldOn.pid); if (p) ldRemoto(p); }
     if (E.bcOn) { const p = l.find(x => x.id === E.bcOn.pid); if (p) bcRemoto(p); }
     if (ulAb) { const p = l.find(x => x.id === E.ulOn.pid); if (p) { if (p.re && num(p.re.t) > num(E.ulReT) && p.re.i !== ulEu(E.ul)) { E.ulReT = num(p.re.t); if (Date.now() - num(p.re.t) < 15000) ulReMostra(+p.re.i, String(p.re.k)); } ulRemoto(p); } }
-    if (aberta) { const p = l.find(x => x.id === T0.pid); if (p) { let n; try { n = JSON.parse(p.est); } catch (e) {} if (n && JSON.stringify(n) !== JSON.stringify(T0.s)) { const veio = !T0.s.fim && n.fim; T0.s = n; tbSelLimpa(); if (!n.fim) T0.contou = false; if (veio) tbFim(); else if (n.vez === T0.eu) { vibrar([20, 30, 20]); som('gota'); } tbDesenhar(); } } else if (!T0.s.fim) { toast('A partida foi apagada.'); T0.pid = ''; tbDesenhar(); } }
+    if (aberta) { const p = l.find(x => x.id === T0.pid); if (p) { let n; try { n = JSON.parse(p.est); } catch {} if (n && JSON.stringify(n) !== JSON.stringify(T0.s)) { const veio = !T0.s.fim && n.fim; T0.s = n; tbSelLimpa(); if (!n.fim) T0.contou = false; if (veio) tbFim(); else if (n.vez === T0.eu) { vibrar([20, 30, 20]); som('gota'); } tbDesenhar(); } } else if (!T0.s.fim) { toast('A partida foi apagada.'); T0.pid = ''; tbDesenhar(); } }
     else if (T0 && T0.modo === 'on' && !T0.pid && document.querySelector('#veu.aberto .tb-lobby')) tbDesenhar();
     if (vistas) l.filter(p => p.vez === eu && num(p.em) > (vistas[p.id] || 0) && !(aberta && p.id === T0.pid) && !(ldAb && p.id === E.ldOn.pid) && !(ulAb && p.id === E.ulOn.pid)).slice(0, 1).forEach(p => {
       const o = tbOutros(p), nj = TBJ[p.jogo] ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo'; som('gota');
       toast(`Sua vez em ${nj} com ${o}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) }); avisoVez(p.id, nj, o); });
-    try { cutucadasRecebidas(l, eu); cutucarBotao(); emotesRecebidos(l, eu); } catch (e) {}
+    try { cutucadasRecebidas(l, eu); cutucarBotao(); emotesRecebidos(l, eu); } catch {}
     if (E.tela === 'jogos' && !$('veu').classList.contains('aberto')) render();
   });
 }
@@ -12158,7 +12125,7 @@ function cartaoPlacar() { const l = placarAmigos(); if (!l.length) return ''; co
 const tbOutros = p => { const eu = meuUid(), os = p.membros.filter(u => u !== eu).map(u => String((p.nomes || {})[u] || 'Alguém').split(' ')[0]); return os.length > 2 ? os.slice(0, -1).join(', ') + ' e ' + os.slice(-1) : os.join(' e '); };
 function tbLobby() {
   const eu = meuUid(), J = E.tb.jogo, ps = (E.partidas || []).filter(p => p.jogo === J && !p.fim), cs = contatosChat(), multi = TB_MULTI.includes(J), quer = (E.tb.np || 2) - 1, sel = (E.tbSelCv || []).filter(id => cs.some(c => c.id === id)).slice(0, quer);
-  const linha = p => { const o = p.membros.find(u => u !== eu), nome = p.membros.length > 2 ? tbOutros(p) : String((p.nomes || {})[o] || 'Alguém'), minha = p.vez === eu; let fim = ''; try { const s = JSON.parse(p.est); if (s.fim) fim = s.fim.enc ? 'Encerrada' : s.fim.g === '=' ? 'Empate' : p.membros[s.fim.g] === eu ? 'Você venceu' : 'Você perdeu'; } catch (e) {}
+  const linha = p => { const o = p.membros.find(u => u !== eu), nome = p.membros.length > 2 ? tbOutros(p) : String((p.nomes || {})[o] || 'Alguém'), minha = p.vez === eu; let fim = ''; try { const s = JSON.parse(p.est); if (s.fim) fim = s.fim.enc ? 'Encerrada' : s.fim.g === '=' ? 'Empate' : p.membros[s.fim.g] === eu ? 'Você venceu' : 'Você perdeu'; } catch {}
     return `<button class="tb-pr ${minha ? 'minha' : ''}" data-a="tbPartida" data-id="${esc(p.id)}">${avatarChat(nome, (E.perfisChat[o] || {}).foto, o)}<span><b>${esc(p.membros.length > 2 ? nome : nome.split(' ')[0])} · ${TBJ[p.jogo].nome}</b><small>${p.placar && p.membros.length === 2 ? `${num(p.placar[eu])} × ${num(p.placar[o])} · ` : ''}${fim || (minha ? 'Sua vez!' : p.membros.length > 2 ? 'Vez de ' + esc(String((p.nomes || {})[p.vez] || 'alguém').split(' ')[0]) : 'Vez dela(e)')} · ${horaMsg(p.em)}</small></span>${minha && !fim ? '<em>Jogar</em>' : ic('chev')}</button>`; };
   return `<div class="tb-lobby">${ps.length ? `<h3>Em andamento</h3><div class="tb-pts">${ps.slice(0, 12).map(linha).join('')}</div>` : ''}
     <h3>Convidar para ${TBJ[J].nome}${multi && quer > 1 ? ` <small>escolha ${quer} pessoas</small>` : ''}</h3>
@@ -12181,7 +12148,7 @@ async function tbCriarPartida(ids) {
 function tbAbrirPartida(id) {
   if (!podeOnline('jogar online')) return; ligarPartidas();
   const p = (E.partidas || []).find(x => x.id === id); if (!p) { if (!tbAbrirPartida.tentou) { tbAbrirPartida.tentou = true; toast('Carregando a partida…'); setTimeout(() => { tbAbrirPartida(id); tbAbrirPartida.tentou = false; }, 1200); } else toast('Essa partida não existe mais.', true); return; }
-  let s; try { s = JSON.parse(p.est); } catch (e) { s = TBJ[p.jogo].ini(); }
+  let s; try { s = JSON.parse(p.est); } catch { s = TBJ[p.jogo].ini(); }
   if (p.jogo === 'ld') return ldAbrirOnline(p, s);
   if (p.jogo === 'ul') return ulAbrirOnline(p, s);
   if (['tc', 'bu', 'pf', 'ch', 'dc'].includes(p.jogo)) return bcAbrirOnline(p, s);
@@ -12336,7 +12303,7 @@ const DS_NIV = [
   ['bicicleta', 'avião', 'guarda-chuva', 'chapéu', 'cachorro', 'pizza', 'livro', 'relógio', 'montanha', 'borboleta', 'foguete', 'telefone', 'violão', 'sapato', 'camisa', 'janela', 'ponte', 'trem', 'coroa', 'lâmpada', 'cadeira', 'garrafa', 'tesoura', 'abacaxi', 'tartaruga', 'aranha', 'pássaro', 'baleia', 'girafa', 'robô', 'fantasma', 'presente', 'arco-íris', 'pipa', 'castelo', 'praia'],
   ['boneco de neve', 'dinossauro', 'farol', 'vulcão', 'astronauta', 'sereia', 'dragão', 'helicóptero', 'pirata', 'ilha', 'semáforo', 'mágico', 'tempestade', 'cachoeira', 'roda-gigante', 'escorregador', 'aniversário', 'piquenique', 'circo', 'zoológico', 'submarino', 'polvo', 'espantalho', 'canguru', 'esqueleto', 'tobogã'],
 ];
-const DS_PAL = DS_NIV.flat(), DS_PTS = [[10, 5], [15, 8], [20, 10]], DS_NN = ['Fácil', 'Médio', 'Difícil'];
+const DS_PTS = [[10, 5], [15, 8], [20, 10]], DS_NN = ['Fácil', 'Médio', 'Difícil'];
 const dsNiv = p => Math.max(0, DS_NIV.findIndex(l => l.includes(p)));
 const DS_CORES = ['#1f2937', '#dc2626', '#f97316', '#facc15', '#16a34a', '#2563eb', '#a855f7', '#92400e'], DS_ESP = [5, 11, 22];
 const dsOps = () => DS_NIV.map(l => l[Math.floor(Math.random() * l.length)]);
@@ -12416,7 +12383,7 @@ function bcPoe(el, html, calmo) { if (!el) return; const old = {}, okA = new Set
   el.querySelectorAll('.pc-slot.ok').forEach(x => { if (!okA.has(x.dataset.v)) { x.classList.add('virou'); virou = true; } }); if (virou) { vibrar([12, 40, 18]); bcSom('vira'); } }
 const bcCostas = (n, cls = '') => `<span class="bc-cos ${cls}">${[...Array(Math.min(n, 6))].map((_, k) => `<i style="--k:${k}"></i>`).join('')}<b>${n}</b></span>`;
 async function bcVoa(de, para, c, o = {}) { if (!de || !para) return ctPausa(o.ms || 260); return ctVoa(de, para, `<span class="bc-voa">${bcCarta(c)}</span>`, Object.assign({ ms: 320, s0: .9, s1: 1, rot: Math.round(Math.random() * 16 - 8) }, o)); }
-const bcSom = t => { try { ctSom({ carta: 'bcCarta', embaralha: 'bcRiffle', compra: 'bcDist', dist: 'bcDist', mesa: 'bcMesa' }[t] || t); } catch (e) {} };
+const bcSom = t => { try { ctSom({ carta: 'bcCarta', embaralha: 'bcRiffle', compra: 'bcDist', dist: 'bcDist', mesa: 'bcMesa' }[t] || t); } catch {} };
 const bcOp = (a, v, on, b, sm = '') => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</button>`;
 const BC_ARTE = (cs) => `<span class="bc-arte">${cs.map((c, k) => bcCarta(c, '', `style="--k:${k - (cs.length - 1) / 2}"`)).join('')}</span>`;
 /* Mesa e verso das cartas: os comprados na Loja aparecem para escolher no Baralho. */
@@ -12427,7 +12394,7 @@ const BX_FRENTES = { classica: ['Clássica', 0], noite: ['Noite colorida', 160],
 const bxFrentePv = k => `<span class="bx-fpv" data-bxp="${k}">${bcCarta({ r: 1, s: 1 })}${bcCarta({ r: 7, s: 3 })}</span>`;
 const bxMesaCss = k => { const m = BX_MESAS[k] || BX_MESAS.verde; return `radial-gradient(ellipse at 50% 40%, ${m[2]}, ${m[3]} 70%, ${m[4]})`; };
 const bxTem = (tipo, k) => !(tipo === 'mesa' ? BX_MESAS : tipo === 'frente' ? BX_FRENTES : BX_VERSOS)[k][1] || lojaTem(tipo + ':' + k);
-function bxAplica() { try { if (cfg('BxFrente', 'classica') === 'faixa' && cfg('BxVerso', 'azul') !== 'faixa' && !ls.get('mdd_vfaixa')) { ls.set('mdd_vfaixa', 1); salvarConfig({ BxVerso: 'faixa' }, ''); } } catch (e) {} const st = document.documentElement.style; document.documentElement.dataset.bxv = cfg('BxVerso', 'azul'); document.documentElement.dataset.bxm = cfg('BxMesa', 'verde'); st.setProperty('--bx-mesa', bxMesaCss(cfg('BxMesa', 'verde'))); st.setProperty('--bx-verso', (BX_VERSOS[cfg('BxVerso', 'azul')] || BX_VERSOS.azul)[2]); const f = cfg('BxFrente', 'classica'); if (f !== 'classica' && BX_FRENTES[f]) document.documentElement.dataset.bxf = f; else delete document.documentElement.dataset.bxf; }
+function bxAplica() { try { if (cfg('BxFrente', 'classica') === 'faixa' && cfg('BxVerso', 'azul') !== 'faixa' && !ls.get('mdd_vfaixa')) { ls.set('mdd_vfaixa', 1); salvarConfig({ BxVerso: 'faixa' }, ''); } } catch {} const st = document.documentElement.style; document.documentElement.dataset.bxv = cfg('BxVerso', 'azul'); document.documentElement.dataset.bxm = cfg('BxMesa', 'verde'); st.setProperty('--bx-mesa', bxMesaCss(cfg('BxMesa', 'verde'))); st.setProperty('--bx-verso', (BX_VERSOS[cfg('BxVerso', 'azul')] || BX_VERSOS.azul)[2]); const f = cfg('BxFrente', 'classica'); if (f !== 'classica' && BX_FRENTES[f]) document.documentElement.dataset.bxf = f; else delete document.documentElement.dataset.bxf; }
 function bxVisual() { bxAplica(); const m = cfg('BxMesa', 'verde'), v = cfg('BxVerso', 'azul');
   abrirVeu(`${jgTopo('Mesa e cartas', '', 'jogoBaralho')}<div class="bx-vis"><h4>Mesa</h4><div class="bx-g">${Object.entries(BX_MESAS).filter(([k]) => bxTem('mesa', k)).map(([k, x]) => `<button class="${k === m ? 'on' : ''}" data-a="bxUsa" data-v="mesa:${k}"><i class="bx-m" style="background:${bxMesaCss(k)}"></i>${esc(x[0])}</button>`).join('')}<button class="bx-loja" data-a="lojaAba" data-v="baralho">${ic('plus')}Loja</button></div>
     <h4>Modelos completos</h4><div class="bx-g bx-gk">${BX_CONJ.filter(([f, v]) => bxTem('frente', f) && bxTem('verso', v)).map(([f, v, n, ms]) => `<button class="${cfg('BxFrente', 'classica') === f && v === cfg('BxVerso', 'azul') && (!ms || ms === m) ? 'on' : ''}" data-a="bxConj" data-v="${f}:${v}${ms ? ':' + ms : ''}"><span class="bx-par" ${ms ? `style="background:${bxMesaCss(ms)}"` : ''}><span class="bx-fpv" data-bxp="${f}">${bcCarta({ r: 1, s: 1 })}</span><i class="bx-v" style="background:${BX_VERSOS[v][2]}"></i></span>${esc(n)}</button>`).join('') || '<p class="nota">Compre frente e verso do mesmo modelo na Loja.</p>'}</div>
@@ -12453,7 +12420,7 @@ const skCfg = j => j === 'dc' && E.dcCinco ? 'SkDc5' : SKINS[j].cfg;
 function skAplica() { const d = document.documentElement.dataset; Object.entries(SKINS).forEach(([j, S]) => { const v = cfg(skCfg(j), ''); if (v && skTem(j, v)) d['sk' + j] = v; else delete d['sk' + j]; }); }
 const skPrevia = (j, k) => j === 'xz' && SKINS.xz.l[k] && SKINS.xz.l[k][2] ? x3Img(k) : `<i class="sk-pv sk-${j}" data-sk="${k}">${j === 'xz' ? '<b class="cl"><em class="w" data-t="N">♞</em></b><b class="e"><em class="b" data-t="Q">♛</em></b>' : j === 'dm' ? '<b class="cl"><em class="v"></em></b><b class="e"><em class="c"></em></b>' : j === 'q4' || j === 'rv' ? '<b><em class="p0"></em><em class="p1"></em></b>' : dcPeca({ a: 5, b: 3 }, 'v')}</i>`;
 /* Fotos dos estilos 3D (geradas uma vez e guardadas). */
-const X3FOTO = {}; function x3Fotos(raiz) { const els = [...(raiz || document).querySelectorAll('img[data-x3f]')]; if (!els.length) return; carregarX3D().then(() => { els.forEach(el => { const k = el.dataset.x3f; try { X3FOTO[k] = X3FOTO[k] || Xadrez3D.foto(k, 180, 132); el.src = X3FOTO[k]; el.classList.add('ok'); } catch (e) {} }); }).catch(() => {}); }
+const X3FOTO = {}; function x3Fotos(raiz) { const els = [...(raiz || document).querySelectorAll('img[data-x3f]')]; if (!els.length) return; carregarX3D().then(() => { els.forEach(el => { const k = el.dataset.x3f; try { X3FOTO[k] = X3FOTO[k] || Xadrez3D.foto(k, 180, 132); el.src = X3FOTO[k]; el.classList.add('ok'); } catch {} }); }).catch(() => {}); }
 const x3Img = k => `<img class="sk-3d ${X3FOTO[k] ? 'ok' : ''}" data-x3f="${k}" ${X3FOTO[k] ? `src="${X3FOTO[k]}"` : ''} alt="">`;
 function xzVisual() { const on3 = xz3dOn(), sk = cfg('SkXz', ''), e3 = xz3dEstilo(), L = [['', 'Clássico', 0]].concat(Object.entries(SKINS.xz.l).filter(([k, x]) => !x[2] && skTem('xz', k)).map(([k, x]) => [k, x[0], 0])).concat([['3d:classico', '3D', 1]]).concat(skTem('xz', 'jardim') ? [['3d:jardim', 'Jardim 3D', 1]] : []);
   return `<div class="sk-op sk-xzop">${L.map(([k, n, d3]) => { const on = d3 ? on3 && k === '3d:' + e3 : !on3 && sk === k; return `<button class="${on ? 'on' : ''}" data-a="${d3 ? 'xz3dUsa' : 'skUsa'}" data-v="${d3 ? k.slice(3) : 'xz:' + k}">${d3 ? x3Img(k.slice(3)) : skPrevia('xz', k)}<b>${n}</b></button>`; }).join('')}</div>`; }
@@ -12483,7 +12450,7 @@ function bcSync(j) { const G = bcG(j); if (!G || !E.bcOn || E.bcOn.j !== j) retu
 function bcEstadoOn(j, np) { return { dc: () => dcEstado(np, 'on'), tc: () => tcEstado(np, 'on'), bu: () => buEstado('on'), pf: () => pfEstado(np, 'on'), ch: () => chEstado(np, 'on') }[j](); }
 function bcAbrirOnline(p, s) { const j = p.jogo; E.bcOn = { pid: p.id, eu: p.membros.indexOf(meuUid()), j }; s.js.forEach((x, i) => { const u = p.membros[i]; if (u) x.n = String((p.nomes || {})[u] || x.n).split(' ')[0]; });
   ({ dc: () => { E.dc = s; dcDesenhar(); }, tc: () => { E.tc = s; tcDesenhar(); tcAtualiza(); }, bu: () => { E.bu = s; buDesenhar(); }, pf: () => { E.pf = s; pfDesenhar(); }, ch: () => { E.ch = s; chDesenhar(); } })[j](); }
-function bcRemoto(p) { if (!E.bcOn || p.id !== E.bcOn.pid) return; let n; try { n = JSON.parse(p.est); } catch (e) { return; } const j = E.bcOn.j, V = bcG(j); if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
+function bcRemoto(p) { if (!E.bcOn || p.id !== E.bcOn.pid) return; let n; try { n = JSON.parse(p.est); } catch { return; } const j = E.bcOn.j, V = bcG(j); if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
   if (V.fase === 'anim') return setTimeout(() => bcRemoto(p), 400);
   n.js.forEach((x, i) => { const u = p.membros[i]; if (u) x.n = String((p.nomes || {})[u] || x.n).split(' ')[0]; }); const eu = bcEu();
   if (n.js[eu] && V.js[eu]) { const ord = V.js[eu].mao.map(c => c.id + ':' + c.s + ':' + c.r); const gk = {}; V.js[eu].mao.forEach(c => { if (c.g != null) gk[c.id + ':' + c.s + ':' + c.r] = c.g; }); n.js[eu].mao.forEach(c => { const g = gk[c.id + ':' + c.s + ':' + c.r]; if (g != null) c.g = g; else delete c.g; }); n.js[eu].mao.sort((a, b) => { const ia = ord.indexOf(a.id + ':' + a.s + ':' + a.r), ib = ord.indexOf(b.id + ':' + b.s + ':' + b.r); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); }); }
@@ -12525,7 +12492,7 @@ const bcBotOrdem = at => `<button class="tr-b bc-ord" data-a="bcOrdem" data-v="$
 // ---------- Pife e Cacheta: formar jogos (trincas e sequências do mesmo naipe) ----------
 /* Separa as cartas em jogos de 3 ou mais. w = coringas disponíveis. Devolve os grupos ou null. */
 function bcPart(nat, w, max3 = false) { if (!nat.length) return [];
-  const a = nat[0], resto = nat.slice(1), out = [];
+  const a = nat[0], resto = nat.slice(1);
   // trinca (mesmo número, naipes diferentes)
   const mesmo = resto.filter(c => c.r === a.r && c.s !== a.s), naipes = [...new Set(mesmo.map(c => c.s))];
   const subs = [[]]; naipes.forEach(s => { const c = mesmo.find(x => x.s === s); subs.slice().forEach(x => subs.push(x.concat([c]))); });
@@ -12575,7 +12542,7 @@ function pcAtualiza(t) { const C = pcCfg(t), P = C.G(); if (!P || !$(t + 'Mao'))
   const compra = minha && P.fase === 'comprar'; pM.disabled = !compra; pL.disabled = !(compra && tp); pM.classList.toggle('chama', compra); pL.classList.toggle('chama', compra);
   const serve = compra && tp && (tp.r === P.cg || eu.mao.some((a, i) => eu.mao.some((b, q) => q > i && bcJogos([a, b, tp], P.cg, C.max3)))); pL.classList.toggle('serve', !!serve);
   if (P.fim && P.jogos) { let d = 0; $(t + 'Mao').innerHTML = `<div class="pf-bat">${P.jogos.map(g => `<span>${g.map(c => bcCarta(Object.assign({}, c, { cg: c.r === P.cg }), '', `style="--d:${d++}"`)).join('')}</span>`).join('')}</div>`;
-    const ck = t + ':' + (P.rodada || 1) + ':' + (P.n || 0); if (E.bcCar !== ck) { E.bcCar = ck; const eu1 = P.ganhou === ei; setTimeout(() => { bcCarimbo(eu1 ? 'Bati!' : esc(P.js[P.ganhou].n) + ' bateu', eu1 ? 'ok' : '', P.fimPartida ? (P.fichas[ei] === Math.max(...P.fichas) ? 'Você venceu a partida!' : 'Fim da partida') : ''); bcSom('mesa'); if (eu1) try { jgFx.faisca($(t + 'Mao'), ['#4ade80', '#fde047', '#fff'], 30, 280); } catch (e) {} }, 80); } }
+    const ck = t + ':' + (P.rodada || 1) + ':' + (P.n || 0); if (E.bcCar !== ck) { E.bcCar = ck; const eu1 = P.ganhou === ei; setTimeout(() => { bcCarimbo(eu1 ? 'Bati!' : esc(P.js[P.ganhou].n) + ' bateu', eu1 ? 'ok' : '', P.fimPartida ? (P.fichas[ei] === Math.max(...P.fichas) ? 'Você venceu a partida!' : 'Fim da partida') : ''); bcSom('mesa'); if (eu1) try { jgFx.faisca($(t + 'Mao'), ['#4ade80', '#fde047', '#fff'], 30, 280); } catch {} }, 80); } }
   else bcPoe($(t + 'Mao'), pcMao(t, P, ei, minha && P.fase === 'descartar'));
   const bate = minha && P.fase === 'descartar' && bcBate(eu.mao, P.cg, C.max3);
   $(t + 'Msg').innerHTML = P.fim ? (P.ganhou === ei ? '<b>Você bateu!</b>' : `<b>${esc(P.js[P.ganhou].n)}</b> bateu`) : P.fase === 'dist' ? 'Distribuindo as cartas…' : P.msg ? esc(P.msg) : minha ? (P.fase === 'comprar' ? 'Compre do monte ou pegue o descarte' : 'Escolha uma carta para descartar') : `<span class="tr-pensa">${esc(bcNomeDe(P, P.vez))} está jogando<i></i><i></i><i></i></span>`;
@@ -12677,9 +12644,9 @@ async function tcJoga(k, i, enc) { const T = E.tc; if (!T) return; if (T.fase !=
   if (T.mesa.length < T.js.length) { T.vez = (k + 1) % T.js.length; T.fase = 'jogar'; tcAtualiza(); bcSync('tc'); return tcSegue(); }
   tcAtualiza(); await tcFechaVaza(); }
 function tcOuroFx() { const m = document.querySelector('.bcx.tc .tc-mesa'); if (!m) return; m.classList.remove('ouro'); void m.offsetWidth; m.classList.add('ouro'); const b = document.createElement('i'); b.className = 'tc-brilho'; m.appendChild(b); setTimeout(() => b.remove(), 1200);
-  const q = m.getBoundingClientRect(); for (let k = 0; k < 16; k++) { const c = document.createElement('i'), a = Math.random() * 6.28, d = 60 + Math.random() * 110; c.className = 'tc-moeda'; c.style.cssText = `left:${q.left + q.width / 2 - 9}px;top:${q.top + q.height / 2 - 9}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;animation-delay:${k * 25}ms`; document.body.appendChild(c); setTimeout(() => c.remove(), 1300); } try { jgSom('caixa'); vibrar([15, 30, 15]); } catch (e) {} }
+  const q = m.getBoundingClientRect(); for (let k = 0; k < 16; k++) { const c = document.createElement('i'), a = Math.random() * 6.28, d = 60 + Math.random() * 110; c.className = 'tc-moeda'; c.style.cssText = `left:${q.left + q.width / 2 - 9}px;top:${q.top + q.height / 2 - 9}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;animation-delay:${k * 25}ms`; document.body.appendChild(c); setTimeout(() => c.remove(), 1300); } try { jgSom('caixa'); vibrar([15, 30, 15]); } catch {} }
 async function tcFechaVaza() { const T = E.tc; if (!T) return; await ctPausa(500); const mx = Math.max(...T.mesa.map(x => tcF(T, x))), top = T.mesa.filter(x => tcF(T, x) === mx), tms = new Set(top.map(x => tcTime(T, x.k)));
-  const vz = tms.size > 1 || mx < 0 ? -1 : tcTime(T, top[0].k); T.vazas.push(vz); if (T.cassino && vz >= 0 && !top[0].enc && top[0].c.r === T.man && !(T.ouro || []).includes(vz)) { (T.ouro = T.ouro || []).push(vz); setTimeout(() => bcCarimbo('Truco dourado', vz === tcTime(T, bcEu()) ? 'ok' : '', 'Manilha vale dobrado'), 80); tcOuroFx(); } top.forEach(x => { x.ven = vz >= 0; }); tcAtualiza(); bcSom(vz < 0 ? 'pula' : 'ult'); if (vz >= 0) try { jgFx.faisca(document.querySelector('#tcPano .ven'), vz === tcTime(T, bcEu()) ? ['#4ade80', '#fde047', '#fff'] : ['#f87171', '#fff'], 16, 180); } catch (e) {}
+  const vz = tms.size > 1 || mx < 0 ? -1 : tcTime(T, top[0].k); T.vazas.push(vz); if (T.cassino && vz >= 0 && !top[0].enc && top[0].c.r === T.man && !(T.ouro || []).includes(vz)) { (T.ouro = T.ouro || []).push(vz); setTimeout(() => bcCarimbo('Truco dourado', vz === tcTime(T, bcEu()) ? 'ok' : '', 'Manilha vale dobrado'), 80); tcOuroFx(); } top.forEach(x => { x.ven = vz >= 0; }); tcAtualiza(); bcSom(vz < 0 ? 'pula' : 'ult'); if (vz >= 0) try { jgFx.faisca(document.querySelector('#tcPano .ven'), vz === tcTime(T, bcEu()) ? ['#4ade80', '#fde047', '#fff'] : ['#f87171', '#fff'], 16, 180); } catch {}
   await ctPausa(900); const g = tcGanhador(T); if (g != null) return tcFimMao(g);
   T.vez = vz >= 0 ? top[0].k : T.mesa[0].k; T.mesa = []; T.fase = 'jogar'; tcAtualiza(); bcSync('tc'); tcSegue(); }
 async function tcFimMao(g, corrida) { const T = E.tc; if (!T) return; const v = (corrida ? corrida : T.valor) * (T.cassino && !corrida && (T.ouro || []).includes(g) ? 2 : 1), meuT = tcTime(T, bcEu()), dois = T.js.length === 2; T.pts[g] += v; T.fase = 'fimMao'; T.mesa = []; T.pede = null;
@@ -12733,7 +12700,7 @@ function buAtualiza() { const B = E.bu; if (!B || !$('buMao')) return; const ei 
   $('buIA').innerHTML = `<div class="bc-j ${B.vez === oi && !B.fim ? 'vez' : ''}"><i>${esc(ot.n[0])}</i><span><b>${esc(ot.n)}</b>${bcCostas(ot.mao.length, 'mini')}</span></div>`;
   const novaCan = []; E.buCanV = E.buCanV || {}; const jg = (j, outro) => j.jogos.map((g, gi) => { const ck = (outro ? 'o' : 'e') + gi + ':' + B.rodada, can = buCan(g), fecha = can && !E.buCanV[ck]; if (fecha) { E.buCanV[ck] = 1; novaCan.push((outro ? 'buJIA' : 'buJEu') + ':' + gi); } return `<button class="bu-g ${can ? (buLimpa(g) ? 'limpa' : 'suja') : ''} ${fecha ? 'fecha' : ''}" ${outro ? '' : `data-a="buJogo" data-v="${gi}"`}>${g.map(c => bcCarta(Object.assign({}, c, { cg: c.r === 2 }))).join('')}${buCan(g) ? `<em>${buLimpa(g) ? 'Limpa' : 'Suja'}</em>` : ''}</button>`; }).join('') || `<small class="bu-vz">${outro ? 'Sem jogos na mesa' : 'Seus jogos aparecem aqui'}</small>`;
   $('buJIA').innerHTML = jg(ot, 1); $('buJEu').innerHTML = jg(eu, 0);
-  novaCan.forEach(q => { const [id, gi] = q.split(':'), el = $(id) && $(id).children[+gi]; if (el) setTimeout(() => { try { jgFx.faisca(el, el.classList.contains('limpa') ? ['#fde047', '#fff', '#f59e0b'] : ['#e2e8f0', '#fff', '#94a3b8'], 22, 220); } catch (e) {} }, 120); });
+  novaCan.forEach(q => { const [id, gi] = q.split(':'), el = $(id) && $(id).children[+gi]; if (el) setTimeout(() => { try { jgFx.faisca(el, el.classList.contains('limpa') ? ['#fde047', '#fff', '#f59e0b'] : ['#e2e8f0', '#fff', '#94a3b8'], 22, 220); } catch {} }, 120); });
   const compra = minha && B.fase === 'comprar'; $('buMonte').innerHTML = bcCostas(B.monte.length); $('buMonte').disabled = !compra; $('buMonte').classList.toggle('chama', compra);
   $('buMortos').innerHTML = B.mortos.map(() => `<span class="bu-mt"><i></i><i></i><i></i><small>Morto</small></span>`).join('') + B.js.map((j, k) => j.morto ? `<span class="bu-mt foi"><small>${k === ei ? 'Você pegou' : esc(j.n) + ' pegou'}</small></span>` : '').join('');
   const t = B.lixo[B.lixo.length - 1]; $('buLixo').innerHTML = t ? `${bcCarta(t)}${B.lixo.length > 1 ? `<b>${B.lixo.length}</b>` : ''}` : '<span class="bc vazio"></span>'; $('buLixo').disabled = !(compra && t);
@@ -12828,7 +12795,7 @@ const dcPode = (D, k) => D.js[k].mao.some(t => dcLados(D, t).length);
 function dcLayout(D, W = 6) { const out = []; if (!D.centro) return { out, x0: 0, x1: 0, y0: 0, y1: 0 }; const c = D.centro, dup = c.a === c.b;
   out.push({ t: c, x: 0, y: 0, v: dup, inv: false });
   [['dir', 1, 1], ['esq', -1, -1]].forEach(([k, dx0, dy]) => { let vira = false, dx = dx0, x = dup ? .5 * dx : 1 * dx, y = 0;
-    D[k].forEach(p => { const d2 = p.a === p.b, len = d2 ? 1 : 2;
+    D[k].forEach(p => { const d2 = p.a === p.b;
       /* curva: peça em pé encostada no fim da fila; a fila de volta começa do mesmo lado, uma linha abaixo, sem sobrepor */
       if ((dx > 0 && x + 1 > W) || (dx < 0 && x - 1 < -W) || (!d2 && ((dx > 0 && x + 2 > W) || (dx < 0 && x - 2 < -W)))) { out.push({ t: p, x: x + dx * .5, y: y + dy * .5, v: true, inv: dy < 0 }); x = x + dx; dx = -dx; y = y + dy * 2; vira = true; return; } /* curva alinhada: metade da peça na fila, a outra metade encosta na fila de volta */
       const deitada = d2 && !vira, l2 = deitada ? 1 : 2, cx = x + dx * l2 / 2; out.push({ t: p, x: cx, y, v: deitada, inv: dx < 0 }); x += dx * l2; vira = false; }); });
@@ -12837,7 +12804,7 @@ function dcMesaHtml(D, alvos) { const el = $('dcMesa'); if (!el) return ''; cons
   /* fila reta enquanto der: só dobra quando as peças ficariam pequenas demais */
   /* conta sempre uma vaga em cada ponta: a vaga amarela nunca sai da mesa e nada pula quando ela aparece */
   const gD = { a: 7, b: 8, id: 'gd' }, gE = { a: 7, b: 8, id: 'ge' }, D2 = D.centro ? Object.assign({}, D, { dir: D.dir.concat([gD]), esq: D.esq.concat([gE]) }) : D;
-  let L = dcLayout(D2, 99), u = tam(L), lim0 = 99; if (u < 26) for (const lim of [9, 8, 7, 6, 5, 4.2, 3.4]) { const L2 = dcLayout(D2, lim), u2 = tam(L2); if (u2 > u) { L = L2; u = u2; lim0 = lim; } if (u >= 26) break; }
+  let L = dcLayout(D2, 99), u = tam(L); if (u < 26) for (const lim of [9, 8, 7, 6, 5, 4.2, 3.4]) { const L2 = dcLayout(D2, lim), u2 = tam(L2); if (u2 > u) { L = L2; u = u2; } if (u >= 26) break; }
   const cx = W / 2 - (L.x0 + L.x1) / 2 * u, cy = H / 2 - (L.y0 + L.y1) / 2 * u, vaga = { d: L.out.find(o => o.t === gD), e: L.out.find(o => o.t === gE) }; L = { out: L.out.filter(o => o.t !== gD && o.t !== gE) };
   const pecas = L.out.map((o, i) => { const w = (o.v ? 1 : 2) * u, h = (o.v ? 2 : 1) * u, t = o.inv ? { a: o.t.b, b: o.t.a } : o.t; return `<span class="dc-pos ${o.v ? 'v' : 'h'} ${i === D.ultIdx ? 'nova' : ''} ${o.t.a === o.t.b ? 'dup' : ''}" data-k="m${o.t.id}" style="left:${cx + o.x * u - w / 2}px;top:${cy + o.y * u - h / 2}px;width:${w}px;height:${h}px;--u:${u}px">${dcPeca(t, o.v ? 'v' : '')}</span>`; }).join('');
   /* alvo: a vaga exata onde a próxima peça entraria (segue a curva da fila) */
@@ -12869,7 +12836,7 @@ async function dcJoga(k, i, lado, deFora) { const D = E.dc; if (!D) return; if (
     const soma = !D.dir.length && !D.esq.length ? c.a + c.b : (e != null ? e : (c.a === c.b ? c.a * 2 : c.a)) + (d != null ? d : (c.a === c.b ? c.b * 2 : c.b));
     if (soma > 0 && soma % 5 === 0) { D.pts[D.js.length === 4 ? dcTime(D, k) : k] += soma; setTimeout(() => bcCarimbo('+' + soma, dcTime(D, k) === dcTime(D, ei) ? 'ok' : '', k === ei ? 'Você marcou' : esc(D.js[k].n) + ' marcou'), 60); jgSom('caixa'); } }
   if (!j.mao.length) return dcFim(k, true);
-  const extra = D.lua && t.a === t.b; if (extra) { D.msg = k === ei ? 'Lua cheia: jogue de novo' : esc(j.n) + ' joga de novo'; setTimeout(() => bcCarimbo('Lua cheia', k === ei ? 'ok' : '', k === ei ? 'Jogue de novo' : esc(j.n) + ' joga de novo'), 80); jgSom('caixa'); setTimeout(() => { const m = $('dcMesa'); if (!m) return; const f = document.createElement('i'); f.className = 'dc-feixe'; m.appendChild(f); setTimeout(() => f.remove(), 1300); try { jgFx.faisca(m.querySelector('.dc-pos.nova') || m, ['#fef3c7', '#bfdbfe', '#fff'], 26, 220); } catch (e) {} }, 60); }
+  const extra = D.lua && t.a === t.b; if (extra) { D.msg = k === ei ? 'Lua cheia: jogue de novo' : esc(j.n) + ' joga de novo'; setTimeout(() => bcCarimbo('Lua cheia', k === ei ? 'ok' : '', k === ei ? 'Jogue de novo' : esc(j.n) + ' joga de novo'), 80); jgSom('caixa'); setTimeout(() => { const m = $('dcMesa'); if (!m) return; const f = document.createElement('i'); f.className = 'dc-feixe'; m.appendChild(f); setTimeout(() => f.remove(), 1300); try { jgFx.faisca(m.querySelector('.dc-pos.nova') || m, ['#fef3c7', '#bfdbfe', '#fff'], 26, 220); } catch {} }, 60); }
   D.vez = extra ? k : (k + 1) % D.js.length; D.comprou = false; D.fase = 'jogar'; dcAtualiza(); bcSync('dc'); dcSegue(); }
 async function dcCompra(k) { const D = E.dc; if (!D || D.vez !== k || D.fase !== 'jogar' || D.fim || D.comprou || !D.monte.length || D.js.length === 4) return; D.fase = 'anim'; D.comprou = true; /* uma peça por vez */ const t = D.monte.pop(), ei = bcEu(); await dcVoa($('dcMesa'), k === ei ? $('dcMao') : $('dcj' + k), null, { ms: 260 }); bcSom('dist');
   D.js[k].mao.push(t); if (k === ei) D.js[k].mao.sort((x, y) => x.a - y.a || x.b - y.b); D.fase = 'jogar'; dcAtualiza(); bcSync('dc'); }
@@ -13054,7 +13021,7 @@ const rnLivre = (S, k) => Math.max(0, Math.min(S.tr[k] - 1, S.tr[k] - (S.chegou 
 function rnPodeTocar(S, k) { if (S.mover) return false; const G = rnGeo(); if (S.fase === 'ref') return S.dono[k] === 0 && rnPodeRef(S, k);
   if (S.fase === 'atk') return S.dono[k] === 0 ? S.tr[k] > 1 && G.viz[k].some(v => S.dono[v] !== 0) : rnAlvos(S).includes(k);
   if (S.fase === 'mov') return S.dono[k] === 0 && (S.sel < 0 ? rnLivre(S, k) > 0 && G.viz[k].some(v => S.dono[v] === 0) : G.viz[S.sel].includes(k) || k === S.sel); return false; }
-function desenharReinos() { const S = E.rn, r = jgRec().reinos || {};
+function desenharReinos() { const S = E.rn;
   if (!S) return abrirVeu(`${jgTopo('Reinos', '')}<div class="rnx">${rnTelaIni()}</div>`, 'medio jgx rn-painel');
   const pls = Array.from({ length: S.np }, (_, j) => { const ms = rnMeus(S, j), tt = ms.reduce((a, i) => a + S.tr[i], 0), nc = S.cartas[j].length;
     return `<div class="rn-pl ${S.vez === j && !S.fim ? 'vez' : ''} ${ms.length ? '' : 'fora'} ${j === 0 ? 'eu' : ''}" style="--c:${RN_COR[j]}" title="${esc(rnQuem(j))}: ${ms.length} territórios, ${tt} tropas" ${j === 0 ? 'data-a="rnCartas"' : ''}><i></i><span><b><svg viewBox="0 0 16 16" class="rn-ich"><path d="M8 1.5l5.6 3.2v6.6L8 14.5l-5.6-3.2V4.7z"/></svg>${ms.length}</b><small><svg viewBox="0 0 16 16" class="rn-ich"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>${tt}</small></span>${nc ? `<em title="Cartas">${nc}</em>` : ''}</div>`; }).join('');
@@ -13222,7 +13189,7 @@ function pcBolhas(el) { if (!el) return; const q = el.getBoundingClientRect(); f
 function pcAquario() { const f = jgFase; return `<i class="pc-aqf" style="animation-delay:${f(9000)}" aria-hidden="true"></i><i class="pc-alga" style="left:4%;animation-delay:${f(4000)}"></i><i class="pc-alga" style="left:12%;height:64px;animation-delay:${f(5200)}"></i><i class="pc-alga" style="right:6%;height:78px;animation-delay:${f(4600)}"></i>`
   + [[18, 16000, 'p1'], [62, 21000, 'p2'], [40, 18000, 'p3']].map(([t, d, c]) => `<i class="pc-peixe ${c}" style="top:${t}%;animation-delay:${f(d)}"></i>`).join('')
   + [9, 52, 88].map((x, k) => `<span class="pc-coluna" style="left:${x}%">${[0, 1, 2, 3].map(i => `<i style="--s:${5 + (i % 3) * 3}px;animation-delay:${f(5000 + k * 700 + i * 1250)}"></i>`).join('')}</span>`).join(''); }
-function desenharPac() { bxAplica(); const P = E.pc, nFun = P.fun.reduce((a, f) => a + f.length, 0), subiu = ls.get('mdd_pc_aq') === true && E.pcFun0 != null && nFun > E.pcFun0 ? P.fun.findIndex((f, k) => f.length > (E.pcFunK || [])[k]) : -1; E.pcFun0 = nFun; E.pcFunK = P.fun.map(f => f.length); r = jgRec().paciencia || 0, pm = jgRec().pcMelhor, auto = !P.fim && !P.est.length && !P.des.length && P.col.every(c => c.every(x => x.up));
+function desenharPac() { bxAplica(); const P = E.pc, nFun = P.fun.reduce((a, f) => a + f.length, 0), subiu = ls.get('mdd_pc_aq') === true && E.pcFun0 != null && nFun > E.pcFun0 ? P.fun.findIndex((f, k) => f.length > (E.pcFunK || [])[k]) : -1; E.pcFun0 = nFun; E.pcFunK = P.fun.map(f => f.length); const r = jgRec().paciencia || 0, pm = jgRec().pcMelhor, auto = !P.fim && !P.est.length && !P.des.length && P.col.every(c => c.every(x => x.up));
   /* posições antes de redesenhar, para as cartas deslizarem até o lugar novo */
   const antes = {}; document.querySelectorAll('#pcX .pc-c[data-id]').forEach(e => { antes[e.dataset.id] = e.getBoundingClientRect(); });
   const viradas = new Set(); document.querySelectorAll('#pcX .pc-c.costas[data-id]').forEach(e => viradas.add(e.dataset.id));
@@ -13267,7 +13234,7 @@ function pcLigaArrasto() { const X = $('pcX'); if (!X || X.dataset.arr) return; 
     const els = src.c != null ? [...X.querySelectorAll(`.pc-col[data-c="${src.c}"] .pc-k`)].slice(src.i) : [el]; const r0 = els[0].getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY; let fant = null;
     const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!fant) { if (Math.hypot(dx, dy) < 7) return; fant = document.createElement('div'); fant.className = 'pc-fant';
         els.forEach(k => { const b = k.getBoundingClientRect(), cl = (k.querySelector('.pc-c') || k).cloneNode(true); cl.style.cssText = `position:absolute;left:${b.left - r0.left}px;top:${b.top - r0.top}px;width:${b.width}px`; fant.append(cl); k.style.visibility = 'hidden'; });
-        fant.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px`; document.body.append(fant); try { X.setPointerCapture(ev.pointerId); } catch (er) {} vibrar(5); }
+        fant.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px`; document.body.append(fant); try { X.setPointerCapture(ev.pointerId); } catch {} vibrar(5); }
       ev.preventDefault(); fant.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 25))}deg)`;
       X.querySelectorAll('.pc-alvo').forEach(a => a.classList.remove('pc-alvo')); const al = pcAlvo(ev.clientX, ev.clientY + r0.height * .25, cs, src); if (al) al.el.classList.add('pc-alvo'); };
     const up = ev => { X.removeEventListener('pointermove', mv); X.removeEventListener('pointerup', up); X.removeEventListener('pointercancel', up); if (!fant) return;
@@ -13322,7 +13289,7 @@ const pnCor = (c, uid) => PN_CORES[Math.max(0, (c.membros || []).indexOf(uid)) %
 function pnFundir(a, b) { Object.keys(b).forEach(k => { a[k] = b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object' ? pnFundir(a[k], b[k]) : b[k]; }); return a; }
 async function pnGravar(d, msgErro) {
   const c = pnChat(); if (!c) return; pnFundir(c, JSON.parse(JSON.stringify(d))); pnDesenhar();
-  try { await FB.criarChat(c.id, d); } catch (e) { toast(msgErro || 'Não deu para salvar agora.', true); }
+  try { await FB.criarChat(c.id, d); } catch { toast(msgErro || 'Não deu para salvar agora.', true); }
 }
 function pnAbrir(qual) {
   $('chMenu')?.remove(); $('chFds')?.remove(); const p = document.querySelector('#veu .ch-p'); if (!p) return;
@@ -13389,7 +13356,7 @@ Object.assign(ACOES, {
 const PJ_TIT = { agenda: '📅 Compromissos juntos', habs: '🔁 Hábito em dupla', casa: '🏠 Gastos da casa', vers: '🍿 Queremos ver' };
 const pjVivos = (c, q) => Object.entries((c && c[q]) || {}).filter(([, o]) => o && !o.x).map(([k, o]) => Object.assign({ k }, o));
 async function pjGravar(c, d) { if (!c) return; pnFundir(c, JSON.parse(JSON.stringify(d))); if (c.id === E.chatAberto) pnDesenhar(); if (E.tela === 'habitos') render();
-  try { await FB.criarChat(c.id, d); } catch (e) { toast('Não deu para salvar agora.', true); } }
+  try { await FB.criarChat(c.id, d); } catch { toast('Não deu para salvar agora.', true); } }
 const pjDataTxt = d => { if (!d) return ''; const [a, m, dd] = d.split('-'); const h = hojeIso(); if (d === h) return 'Hoje'; const am = new Date(h + 'T12:00'); am.setDate(am.getDate() + 1);
   if (d === dataLocal(am)) return 'Amanhã'; return `${dd}/${m}${a !== h.slice(0, 4) ? '/' + a.slice(2) : ''}`; };
 function pjAgenda(c) {
@@ -13604,13 +13571,13 @@ const ambTem = id => E.dono || jdIlhas().some(x => jdBio(x) === (BIO_ALIAS[id] |
 const LOJA_ABAS = [['ambientes', 'Ambientes'], ['animais', 'Animais'], ['jardim', 'Enfeites'], ['sementes', 'Sementes'], ['temas', 'Temas'], ['molduras', 'Molduras'], ['baralho', 'Baralho'], ['pecas', 'Peças']];
 const IL_ON = true; // Ilhas no céu
 const MOEDA_REGRAS = [['Cada hábito marcado', 5], ['Cada planta que floresce', 30], ['Cada conquista desbloqueada', 50], ['Cada vitória nos jogos', '1 a 40']].concat(IL_ON ? [['Cada moeda nas Ilhas no céu', 1]] : []);
-const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch (e) { return { t: [], g: 0 }; } };
+const lojaDados = () => { try { return Object.assign({ t: [], g: 0 }, JSON.parse(cfg('Loja', '') || '{}')); } catch { return { t: [], g: 0 }; } };
 const lojaTem = id => id.startsWith('amb:') ? false : E.dono || lojaDados().t.includes(id);
 function moedasGanhas() {
   const k = T('HabitosLog').length + ':' + cfg('JardimColecao', '').length + ':' + JSON.stringify(jgRec()).length;
   if (moedasGanhas.k === k && Date.now() - moedasGanhas.em < 60e3) return moedasGanhas.v;
   const hab = T('HabitosLog').filter(feitoLog).length, flores = jardimColecao().length;
-  let conq = 0; try { conq = conquistas().filter(c => c.atual >= c.alvo).length; } catch (e) {}
+  let conq = 0; try { conq = conquistas().filter(c => c.atual >= c.alvo).length; } catch {}
   const vit = Object.values(jgRec()).reduce((a, r) => a + (r && typeof r === 'object' ? num(r.v) : 0), 0);
   if (jgRec().vit0 == null) jgSalvar('vit0', vit); const vit0 = Math.min(vit, num(jgRec().vit0)), moeJ = num(jgRec().moeJ);
   const ilm = num((jgRec().ilhas || {}).moe), v = { hab, flores, conq, vit, ilm, moeJ, total: hab * 5 + flores * 30 + conq * 50 + vit0 * 3 + moeJ + ilm };
@@ -13625,7 +13592,7 @@ function lojaComprar(id, preco) {
 }
 /* ----- 3D: carregado só quando precisa (three.min.js + jardim3d.js ficam guardados no aparelho) ----- */
 let _tem3D = null;
-const tem3D = () => { if (_tem3D === null) { try { const c = document.createElement('canvas'); _tem3D = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { _tem3D = false; } } return _tem3D; };
+const tem3D = () => { if (_tem3D === null) { try { const c = document.createElement('canvas'); _tem3D = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch { _tem3D = false; } } return _tem3D; };
 let _p3D = null;
 function carregar3D() {
   if (window.Lote3D) return Promise.resolve(); if (_p3D) return _p3D;
@@ -13637,7 +13604,7 @@ const img3d = k => `<span class="m3d ${M3D[k] ? 'pronto' : ''}"><img data-m3d="$
 // miniaturas 3D: ficam guardadas no aparelho; as que faltam são desenhadas uma por vez, só quando o celular está livre
 let _m3dC = null;
 const m3dCache = () => _m3dC || (_m3dC = 'caches' in window && location.protocol.startsWith('http') ? caches.open('m3d-1').catch(() => null) : Promise.resolve(null));
-async function m3dLer(k) { try { const c = await m3dCache(), r = c && await c.match('m3d/' + encodeURIComponent(k)); return r ? URL.createObjectURL(await r.blob()) : ''; } catch (e) { return ''; } }
+async function m3dLer(k) { try { const c = await m3dCache(), r = c && await c.match('m3d/' + encodeURIComponent(k)); return r ? URL.createObjectURL(await r.blob()) : ''; } catch { return ''; } }
 function m3dGuardar(k, url) { m3dCache().then(c => c && fetch(url).then(r => r.blob()).then(b => c.put('m3d/' + encodeURIComponent(k), new Response(b, { headers: { 'Content-Type': b.type || 'image/png' } })))).catch(() => {}); }
 const m3dPoe = (el, u) => { el.src = u; el.classList.add('ok'); if (el.parentNode) el.parentNode.classList.add('pronto'); };
 const ocioso = () => new Promise(ok => { const vai = () => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 700 }) : setTimeout(ok, 40); const espera = () => E.jd3Pronto === false ? setTimeout(espera, 150) : vai(); espera(); });
@@ -13647,7 +13614,7 @@ function pintar3D(raiz) {
     for (const el of els) { const k = el.dataset.m3d; if (M3D[k]) { m3dPoe(el, M3D[k]); continue; } const u = await m3dLer(k); if (u) { M3D[k] = u; m3dPoe(el, u); } else falta.push(el); }
     if (!falta.length) return; await carregar3D();
     for (const el of falta) { if (!el.isConnected || el.classList.contains('ok')) continue; const k = el.dataset.m3d; if (!M3D[k]) { await (el.closest('#veu') ? new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0))) : ocioso()); if (!el.isConnected) continue; }
-      try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.jd-pl') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch (e) {} } catch (e) {} }
+      try { if (!M3D[k]) { M3D[k] = Lote3D.miniatura(k, 220, 176); m3dGuardar(k, M3D[k]); } m3dPoe(el, M3D[k]); if (el.closest('.jd-pl') && M3D[k].startsWith('data:')) try { localStorage.setItem('mdd_jdIni', JSON.stringify({ k, src: M3D[k] })); } catch {} } catch {} }
   })().catch(() => {});
 }
 const LJ_OK = '<svg class="lj-ok" viewBox="0 0 24 24" aria-label="Desbloqueado"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -13691,7 +13658,7 @@ function lojaItem(id, preco) {
   if (!tem) {
     if (moedas() < preco) return toast(`Faltam ${preco - moedas()} moedas`, true);
     if (E.ljConf !== id) { E.ljConf = id; vibrar(8); return telaLoja(); } E.ljConf = ''; if (!lojaComprar(id, preco)) return; toast('Comprado'); }
-  if (id.startsWith('tema:')) { salvarConfig({ TemaPronto: id.slice(5) }, ''); try { aplicarCor(); } catch (e) {} toast('Tema aplicado'); }
+  if (id.startsWith('tema:')) { salvarConfig({ TemaPronto: id.slice(5) }, ''); try { aplicarCor(); } catch {} toast('Tema aplicado'); }
   if (id.startsWith('skin:')) { const [, j, k] = id.split(':'); if (SKINS[j].l[k] && SKINS[j].l[k][2]) { salvarConfig({ Xz3d: k }, ''); ls.set('mdd_x3d', true); } else { salvarConfig({ [SKINS[j].cfg]: k }, ''); if (j === 'xz') ls.set('mdd_x3d', false); } skAplica(); toast('Visual trocado'); }
   if (id.startsWith('mesa:')) { salvarConfig({ BxMesa: id.slice(5) }, ''); bxAplica(); toast('Mesa trocada'); }
   if (id.startsWith('verso:')) { salvarConfig({ BxVerso: id.slice(6) }, ''); bxAplica(); toast('Verso trocado'); }
@@ -13708,19 +13675,19 @@ Object.assign(ACOES, {
 const moldDe = id => id && id === meuUid() ? cfg('Moldura', '') : ((E.perfisChat || {})[id] || {}).mold || '';
 
 /* ===== Tela do jardim (3D): ilhas ligadas por caminho; cada coisa tem lugar e giro escolhidos pela pessoa ===== */
-const jdOff0 = () => { try { return JSON.parse(cfg('JardimOff', '') || '[]'); } catch (e) { return []; } };
+const jdOff0 = () => { try { return JSON.parse(cfg('JardimOff', '') || '[]'); } catch { return []; } };
 // conta do dono: tudo liberado; o que ele ainda não colocou fica em Guardados
 const donoExtras = () => E.dono ? [].concat(LOJA.animais.map(x => 'ani:' + x[0]), LOJA.jardim.map(x => 'jd:' + x[0])).filter(k => !lojaDados().t.includes(k)) : [];
 const donoPega = k => { if (!E.dono || !/^(jd|ani):/.test(k)) return; const d = lojaDados(); if (!d.t.includes(k)) { d.t.push(k); salvarConfig({ Loja: JSON.stringify(d) }, ''); } };
 const jdOff = () => { const o = jdOff0(); donoExtras().forEach(k => { if (!o.includes(k)) o.push(k); }); return o; };
-const jdMapa = () => { try { return JSON.parse(cfg('JardimMapa', '') || '{}'); } catch (e) { return {}; } };
-const jdDeco = () => { try { return JSON.parse(cfg('JardimDeco', '') || '{}'); } catch (e) { return {}; } };
+const jdMapa = () => { try { return JSON.parse(cfg('JardimMapa', '') || '{}'); } catch { return {}; } };
+const jdDeco = () => { try { return JSON.parse(cfg('JardimDeco', '') || '{}'); } catch { return {}; } };
 const jdNoite = () => E.jdNoite ?? (h => h >= 19 || h < 6)(new Date().getHours());
-const jdExtras = () => { try { return JSON.parse(cfg('JardimIlhasExtra', '') || '[]'); } catch (e) { return []; } };
+const jdExtras = () => { try { return JSON.parse(cfg('JardimIlhasExtra', '') || '[]'); } catch { return []; } };
 const jdBio = id => { const b = String(id || 'campo').split('#')[0]; return BIO_ALIAS[b] || b; };
 // v211 · as ilhas são compradas na loja: começa só com o Campo; dá para ter vários do mesmo e vender
 const jdNovaId = (bio, l) => { if (!l.includes(bio)) return bio; let n = 2; while (l.includes(bio + '#' + n)) n++; return bio + '#' + n; };
-function jdIlhas() { let l = null; try { l = JSON.parse(cfg('JardimIlhas', '') || 'null'); } catch (e) {} if (Array.isArray(l) && l.length) return l;
+function jdIlhas() { let l = null; try { l = JSON.parse(cfg('JardimIlhas', '') || 'null'); } catch {} if (Array.isArray(l) && l.length) return l;
   // migração: Campo + ambientes que a pessoa comprou + repetidos; especiais viram enfeites
   l = ['campo']; const d = lojaDados(), mapa = jdMapa(), novos = [], antes = [];
   if (!E.dono) { d.t.filter(x => x.startsWith('amb:')).map(x => x.slice(4)).concat(jdExtras()).forEach(id => { const b = String(id).split('#')[0];
@@ -13735,8 +13702,8 @@ function jdValorIlha(id) { const d = lojaDados(), lista = (jdMapa()[id] || []).m
   const itens = lista.filter(k => /^(jd|ani):[^:]+$/.test(k) && d.t.includes(k)), copias = lista.filter(k => /^ani:[^:]+:c\d+$/.test(k));
   const total = E.dono ? 0 : Math.round((jdIlhaPreco(id) + itens.reduce((a, k) => a + preco(k), 0)) / 2); return { itens, copias, total }; }
 const jdIlhaNome = id => ambDe(jdBio(id)).n + (String(id).includes('#') ? ' ' + id.split('#')[1] : '');
-const jdCopias = () => { try { return JSON.parse(cfg('JardimCopias', '') || '[]'); } catch (e) { return []; } };
-const JD_ILHA_P = 200, JD_MAX_ANI = 5;
+const jdCopias = () => { try { return JSON.parse(cfg('JardimCopias', '') || '[]'); } catch { return []; } };
+const JD_MAX_ANI = 5;
 // agrupa guardados iguais (mesma imagem e nome): mostra um só com a quantidade; tocar coloca o primeiro
 const jdImgK = k => k.startsWith('pl:') ? 'sem:' + k.split(':')[1] : k === 'atual' ? 'atual' : k.startsWith('ani:') ? 'ani:' + aniId(k) + (jdCores()[k] ? ':' + jdCores()[k] : '') : k;
 const jdAgrupa = l => { const m = new Map(); l.forEach(k => { const g = jdImgK(k); if (m.has(g)) m.get(g)[1]++; else m.set(g, [k, 1]); }); return [...m.values()]; };
@@ -13750,7 +13717,7 @@ const ANI_HAB = { pinguim: FRIO, urso: FRIO, rena: FRIO, caranguejo: ['praia', '
 const aniId = k => String(k).split(':')[1];
 const aniPode = (id, bio) => !ANI_HAB[id] || ANI_HAB[id].includes(bio);
 const aniOnde = id => { const l = (ANI_HAB[id] || []).map(b => ambDe(b).n); return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l.join(''); };
-const jdCores = () => { try { return JSON.parse(cfg('JardimCores', '') || '{}'); } catch (e) { return {}; } };
+const jdCores = () => { try { return JSON.parse(cfg('JardimCores', '') || '{}'); } catch { return {}; } };
 const nCoresAni = id => (window.Lote3D && Lote3D.coresBicho && Lote3D.coresBicho[id]) || 1;
 // plantas de clima quente não vão para a neve, e as de frio não vão para o deserto e a praia
 const PL_QUENTE = ['Cacto', 'Suculenta', 'Babosa', 'Cacto-bola', 'Coqueiro', 'Bananeira', 'Costela-de-adão', 'Hibisco', 'Ave-do-paraíso', 'Ipê-amarelo', 'Ipê-roxo', 'Jabuticabeira', 'Laranjeira', 'Limoeiro', 'Lótus', 'Vitória-régia', 'Girassol'];
@@ -13844,7 +13811,7 @@ function telaJardim() {
   let info = '';
   if (!j) info = `<div class="card jd-card"><b>Seu jardim começa com um hábito</b><p class="nota">Crie um hábito e cada dia que você marcar faz sua planta crescer.</p><button class="btnp" data-a="ir" data-v="habitos">Ir para Hábitos</button></div>`;
   else if (j.vazio) info = `<div class="card jd-card"><b>Plante sua primeira semente</b><p class="nota">Ela cresce com os seus hábitos e, quando florir, fica no jardim para sempre.</p><button class="btnp" data-a="jardimSementes">Escolher semente</button></div>`;
-  else { const esp = j.p.s && j.st < 2 ? '' : j.p.e, pct = j.st === 5 ? 100 : Math.round(Math.min(j.n, j.prox) / j.prox * 100);
+  else { const esp = j.p.s && j.st < 2 ? '' : j.p.e;
     info = cartaoPlanta(j, img3d('card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0)), 'data-a="jardimSementes"'); jardimGuardaFlor(j); }
   const ambs = il.map((x, i) => `<button class="${i === cur ? 'on' : ''}" data-a="jdVaiIlha" data-i="${i}">${img3d('amb:' + jdBio(x))}<b>${esc(jdIlhaNome(x))}</b></button>`).join('')
     + `<button class="jd-rept" data-a="lojaAba" data-v="ambientes"><span>${ic('plus')}</span><b>Comprar</b></button>`;
@@ -13875,7 +13842,7 @@ Object.assign(ACOES, {
   jdPorDeco: ({ v, onde }) => { const b = jdIlhas()[JD3 ? JD3.api.ilha() : (E.jdIlha || 0)], all = jdDeco(), d = Object.assign({}, all[b] || {}); if (onde) d[v] = [onde.x, onde.z, 0]; else delete d[v]; if (Object.keys(d).length) all[b] = d; else delete all[b]; salvarConfig({ JardimDeco: JSON.stringify(all) }, ''); vibrar(10); render(); },
   jdGuardar: () => { if (!JD3) return; const k = JD3.api.guardarSel(); if (!k) return toast('Toque em algo no jardim primeiro'); if (k.startsWith('deco:')) { vibrar(10); return render(); } const off = jdOff0(); if (!off.includes(k)) off.push(k); salvarConfig({ JardimOff: JSON.stringify(off) }, ''); JD3.chave = jdChave(); vibrar(10); render(); },
   jdPor: ({ v }) => { if (!JD3) return; if (v.startsWith('ani:')) { const erro = jdPodeAni(aniId(v), JD3.api.ilha()); if (erro) return toast(erro, true); } { const erro = jdPodePl(plEsp(v), JD3.api.ilha()); if (erro) return toast(erro, true); } donoPega(v); salvarConfig({ JardimOff: JSON.stringify(jdOff0().filter(x => x !== v)) }, ''); JD3.api.adicionar(v); JD3.chave = jdChave(); vibrar(10); render(); jdTopoCel(); },
-  jdFoto: () => { if (!JD3 || !JD3.api.ativo()) return; try { const a = document.createElement('a'); a.href = JD3.api.foto(); a.download = 'meu-jardim.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Foto do jardim salva'); } catch (e) { toast('Não deu para salvar a foto', true); } },
+  jdFoto: () => { if (!JD3 || !JD3.api.ativo()) return; try { const a = document.createElement('a'); a.href = JD3.api.foto(); a.download = 'meu-jardim.png'; document.body.appendChild(a); a.click(); a.remove(); toast('Foto do jardim salva'); } catch { toast('Não deu para salvar a foto', true); } },
   jdBicho: ({ v, c }) => { if (!JD3) return; const erro = jdPodeAni(v, JD3.api.ilha()); if (erro) return toast(erro, true); donoPega('ani:' + v); const cp = jdCopias(), k = 'ani:' + v + ':c' + (10000 + cp.length), co = jdCores(); c = num(c);
     cp.push(k); if (c) co[k] = c; salvarConfig({ JardimCopias: JSON.stringify(cp), JardimCores: JSON.stringify(co) }, ''); if ($('veu') && $('veu').classList.contains('aberto')) fecharVeu(); JD3.api.adicionar(k, c); JD3.chave = jdChave(); vibrar(10); som('gota'); render(); jdTopoCel(); },
   jdCopia: ({ v }) => { if (!JD3 || !JARDIM_ESP[v]) return; { const erro = jdPodePl(v, JD3.api.ilha()); if (erro) return toast(erro, true); } const c = jdCopias(), k = 'pl:' + v + ':' + (10000 + c.length); c.push(k); salvarConfig({ JardimCopias: JSON.stringify(c) }, ''); JD3.api.adicionar(k); JD3.chave = jdChave(); vibrar(10); som('gota'); render(); jdTopoCel(); },
@@ -13892,9 +13859,9 @@ const GX3D = { flor: ['.gx-flor', d => 'planta:' + d.e] };
 function gx3D(el, tipo, d) {
   const m = GX3D[tipo]; if (!m || !window.Lote3D || semMovimento()) return; const alvo = el.querySelector(m[0]); if (!alvo) return;
   const cv = document.createElement('canvas'); cv.className = 'gx-3d gx3-' + tipo; alvo.replaceWith(cv); el.classList.add('com3d');
-  try { Lote3D.objeto(cv, typeof m[1] === 'function' ? m[1](d) : m[1]); } catch (e) { cv.remove(); }
+  try { Lote3D.objeto(cv, typeof m[1] === 'function' ? m[1](d) : m[1]); } catch { cv.remove(); }
 }
-setTimeout(() => { try { if (tem3D() && navigator.onLine !== false && !semMovimento()) carregar3D().catch(() => {}); } catch (e) {} }, 7000);
+setTimeout(() => { try { if (tem3D() && navigator.onLine !== false && !semMovimento()) carregar3D().catch(() => {}); } catch {} }, 7000);
 
 Object.assign(ACOES, {
   jogoVelha: () => tbAbrir('velha'), jogoQ4: () => tbAbrir('q4'), jogoRv: () => tbAbrir('rv'), jogoPt: () => tbAbrir('pt'),
@@ -13969,7 +13936,7 @@ function trEstrelas(g) { const svg = document.querySelector('#trTab svg'); if (!
   g.hv.forEach(([x, y], n) => { const [sx, sy] = trXY([x, y]), pt = svg.createSVGPoint(); pt.x = sx; pt.y = sy; const q = pt.matrixTransform(M), d = document.createElement('div');
     d.className = 'tr-estrela'; d.style.left = q.x + 'px'; d.style.top = q.y + 'px'; d.style.animationDelay = n * 120 + 'ms';
     d.innerHTML = '<svg viewBox="-12 -12 24 24"><path d="M0-11 3.2-3.6 11-3.4 4.9 1.6 7 9.4 0 5 -7 9.4 -4.9 1.6 -11-3.4 -3.2-3.6Z" fill="#fde047" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/></svg>'; document.body.appendChild(d); setTimeout(() => d.remove(), 1800 + n * 120);
-    setTimeout(() => { try { jgFx.faisca([q.x, q.y], ['#fde047', '#f59e0b', '#fff'], 22, 200); } catch (e) {} jgSom('caixa'); }, 250 + n * 120);
+    setTimeout(() => { try { jgFx.faisca([q.x, q.y], ['#fde047', '#f59e0b', '#fff'], 22, 200); } catch {} jgSom('caixa'); }, 250 + n * 120);
     trSeis(x, y).forEach(([a, b]) => { const el = svg.querySelector(`[data-k="${trK(a, b)}"]`); if (el) { el.classList.remove('hexb'); void el.getBBox(); el.classList.add('hexb'); } }); }); }
 function trTabSvg(L) {
   const ks = Object.keys(L.tab), vz = trVazias(L), eu = trPodeJogar(L) ? trMinha(L) : null, sel = eu && E.trSel != null ? eu.mao[E.trSel] : null, cabe = new Set();
@@ -13995,7 +13962,7 @@ function trAtualiza() { const L = E.tr; if (!L || !$('trTab')) return; const eu 
     : pode ? `${temJ ? `<button class="tr-b tr-dicab" data-a="trDica">${ic('wand')} Dica${L.dicas ? ` · ${3 - L.dicas}` : ''}</button>` : ''}${L.compras < 3 && L.monte.length ? `<button class="tr-b ${temJ ? '' : 'ok'}" data-a="trComprar">Comprar · −5</button>` : ''}<button class="tr-b ${!temJ && !(L.compras < 3 && L.monte.length) ? 'ok' : ''}" data-a="trPassar">Passar · −10</button>` : '';
   if (L.fim) trPlacar(L);
   const g = L.ganho; if (g && !g.vis) { g.vis = 1; const el = document.querySelector(`#trTab [data-k="${g.k}"]`); if (el) { const r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'tr-pop' + (g.hex ? ' hex' : ''); d.textContent = '+' + g.n + (g.hex ? ' hexágono!' : ''); d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1400);
-    if (g.hex) { som('festa'); vibrar([20, 40, 20]); try { confete(el, 40); } catch (e) {} trEstrelas(g); } else { som('ok'); vibrar(10); } } trSalva(); }
+    if (g.hex) { som('festa'); vibrar([20, 40, 20]); try { confete(el, 40); } catch {} trEstrelas(g); } else { som('ok'); vibrar(10); } } trSalva(); }
 }
 /* Arrastar a peça da mão até o tabuleiro: os espaços onde ela encaixa acendem e o mais perto fica marcado. */
 document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#trMao .tr-m'); if (!b || e.button > 0) return; const L = E.tr; if (!L || !trPodeJogar(L)) return;
@@ -14010,7 +13977,7 @@ document.addEventListener('pointerdown', e => { const b = e.target.closest && e.
 function trPlacar(L) { const o = L.js.map((j, n) => [j, n]).sort((a, b) => b[0].pts - a[0].pts), eu = L.modo === 'ia' && L.ven === 0;
   if ($('trFimC')) return; const d = document.createElement('div'); d.id = 'trFimC'; d.className = 'tr-fimc';
   d.innerHTML = `<b>${L.modo === 'ia' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b>${L.bonus ? `<small>+${L.bonus} por acabar as peças</small>` : '<small>Ninguém tinha mais jogada</small>'}<ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.pts}</span></li>`).join('')}</ol>`;
-  $('trTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 80); } catch (e) {} } }
+  $('trTab').appendChild(d); if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 80); } catch {} } }
 function jogoTri() { E.capaVista = null; const s = ls.get(TR_LS); if (s && !s.fim) { if (s.modo === 'ia') s.js.forEach(j => { j.n = { 'Sistema': 'Bia', 'Sistema 2': 'Leo', 'Sistema 3': 'Nina' }[j.n] || j.n; }); E.tr = s; return desenharTri(); } trEscolha(); }
 function trEscolha() { const s = ls.get(TR_LS) || {}; E.trEsc = E.trEsc || { modo: s.modo || 'ia', n: s.js ? s.js.length : 2 }; const o = E.trEsc;
   const op = (a, v, on, b) => `<button class="${on ? 'on' : ''}" data-a="${a}" data-v="${v}"><b>${b}</b></button>`;
@@ -14086,7 +14053,7 @@ function ctSom(t) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (windo
     bcCarta: () => { ruido(.05, 2600, .22); ruido(.09, 380, .3); }, bcMesa: () => { ruido(.16, 220, 1); nota(90, 0, .2, .12); },
     bcDist: () => { const b = a.createBuffer(1, Math.floor(a.sampleRate * .16), a.sampleRate), dd = b.getChannelData(0); for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / dd.length); const src = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); fl.type = 'bandpass'; fl.Q.value = 1.2; fl.frequency.setValueAtTime(900, t0); fl.frequency.exponentialRampToValueAtTime(4200, t0 + .15); g.gain.value = .3; src.buffer = b; src.connect(fl); fl.connect(g); g.connect(a.destination); src.start(t0); },
     bcRiffle: () => { for (let k = 0; k < 28; k++) setTimeout(() => ctSom('tic'), 20 + k * (36 - k * .7) + Math.random() * 6); setTimeout(() => ctSom('bcDist'), 760); setTimeout(() => ctSom('bcMesa'), 980); },
-    bate: () => { ruido(.2, 300, .9); nota(110, 0, .25, .14); }, vence: () => { [523, 659, 784].forEach((f, k) => nota(f, k * .08, .25)); } })[t](); } catch (e) {} }
+    bate: () => { ruido(.2, 300, .9); nota(110, 0, .25, .14); }, vence: () => { [523, 659, 784].forEach((f, k) => nota(f, k * .08, .25)); } })[t](); } catch {} }
 function ctMaoHtml(mao, ok, pref, sel, novo, pode) { const n = mao.length;
   const fila = idx => { const m = idx.length, av = Math.max(230, Math.min(window.innerWidth || 390, 600) - 74), sob = m > 1 && m * 62 - 6 * (m - 1) > av ? -Math.min(46, Math.ceil((m * 62 - av) / (m - 1))) : -6;
     return `<div class="ct-mao" style="--sob:${sob}px">${idx.map((i, q) => { const c = mao[i], a = q - (m - 1) / 2, k = ok(c, i);
@@ -14112,7 +14079,7 @@ const ulNx = (L, k = 1) => { const n = L.js.length; let v = L.vez, g = 0; while 
 /* Limite de 25 cartas: quem chega lá sai da partida e as cartas voltam embaralhadas para o monte de compra. */
 const UL_LIM = 25;
 function ulLimite(L) { if (!L || L.fim) return; L.js.forEach((p, k) => { if (p.fora || p.mao.length < UL_LIM) return; p.fora = 1; const v = p.mao.splice(0); L.monte = trEmb(L.monte.concat(v)); L.msg = `${k === ulEu(L) && L.modo !== 'cel' ? 'Você chegou' : p.n + ' chegou'} a ${UL_LIM} cartas e saiu`;
-    try { ctSom('pula'); vibrar([30, 40, 30]); bcCarimbo(k === ulEu(L) && L.modo !== 'cel' ? 'Você saiu' : esc(p.n) + ' saiu', k === ulEu(L) ? 'no' : '', `${UL_LIM} cartas · voltaram ao monte`); } catch (e) {}
+    try { ctSom('pula'); vibrar([30, 40, 30]); bcCarimbo(k === ulEu(L) && L.modo !== 'cel' ? 'Você saiu' : esc(p.n) + ' saiu', k === ulEu(L) ? 'no' : '', `${UL_LIM} cartas · voltaram ao monte`); } catch {}
     if (L.pega === k) L.pega = null; });
   const vivos = L.js.map((p, k) => [p, k]).filter(([p]) => !p.fora); if (vivos.length === 1) { ulFim(L, vivos[0][1]); return; } if (L.js[L.vez] && L.js[L.vez].fora) { L.vez = ulNx(L); L.comprou = 0; } }
 /** Pode jogar essa carta agora? (na Guerra, com + acumulado, qualquer +; numa sequência, só cartas iguais) */
@@ -14132,7 +14099,7 @@ function ulNovoEstado(modo, js, guerra) { const m = ulBaralho(guerra); js.forEac
 function ulEstadoOn(np, guerra) { if (guerra == null) guerra = !!(ls.get(TB_LS + '_ul') || {}).g; return ulNovoEstado('on', [...Array(np)].map((_, i) => ({ n: 'Jogador ' + (i + 1), t: 'on' })), guerra); }
 function ulAbrirOnline(p, s) { E.ulOn = { pid: p.id, eu: p.membros.indexOf(meuUid()) }; E.ulReT = Math.max(num(E.ulReT), num((p.re || {}).t)); E.ulRe = {}; s.js.forEach((j, i) => { const u = p.membros[i]; if (u) j.n = String((p.nomes || {})[u] || j.n).split(' ')[0]; });
   E.ul = s; E.ulUltK = ulChave(s); E.ulVisto = E.ulOn.eu; ulDesenhar(); }
-async function ulRemoto(p) { const V = E.ul; if (!V) return; let n; try { n = JSON.parse(p.est); } catch (e) { return; } if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
+async function ulRemoto(p) { const V = E.ul; if (!V) return; let n; try { n = JSON.parse(p.est); } catch { return; } if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
   if (E.ulOcup) { clearTimeout(ulRemoto.t); ulRemoto.t = setTimeout(() => ulRemoto(p), 400); return; }
   n.js.forEach((j, i) => { if (V.js[i]) j.n = V.js[i].n; }); E.ulUltK = ulChave(n);
   if (!!V.fim && !n.fim) { E.ul = n; return ulDesenhar(); }
@@ -14142,7 +14109,7 @@ async function ulRemoto(p) { const V = E.ul; if (!V) return; let n; try { n = JS
   E.ul = n; ulAtualiza(); if (tn && tv && tn.id !== tv.id && typeof tn.v !== 'number') ctSplash(tn, $('ulMesa'), n.cor);
   if (n.grito >= 0 && n.grito !== V.grito) { ctSom('ult'); const g = n.grito; setTimeout(() => { if (E.ul === n && n.grito === g) { n.grito = -1; ulAtualiza(); } }, 2600); }
   if ((n.acum || 0) > (V.acum || 0) || (n.msg !== V.msg && /compra \d/.test(n.msg || ''))) { ctSom('mais'); ctTreme($('ulMesa')); }
-  if (n.fim) { if (n.ven === ulEu(n)) { som('festa'); try { confete(null, 90); } catch (e) {} } return; }
+  if (n.fim) { if (n.ven === ulEu(n)) { som('festa'); try { confete(null, 90); } catch {} } return; }
   if (n.vez === ulEu(n) && V.vez !== n.vez) { vibrar([20, 30, 20]); som('gota'); } }
 /** Nova partida com as mesmas escolhas (modo, jogadores, Normal ou Guerra), sem voltar ao menu. */
 function ulDeNovo() { const L = E.ul; if (!L || L.modo === 'on') return ulEscolha(); E.ulEsc = Object.assign(E.ulEsc || {}, { modo: 'ia', n: L.js.length, g: L.guerra ? 1 : 0 }); ulComecar(); }
@@ -14322,7 +14289,7 @@ function ulFim(L, k) { L.fim = L.modo === 'on' ? { g: k } : 1; L.ven = k; if (k 
 function ulPlacar(L) { if ($('ulFimC')) return; const eu = (L.modo === 'ia' || L.modo === 'on') && L.ven === ulEu(L), d = document.createElement('div'), chave = ulAssin(L) + ':' + L.ven + ':' + L.pilha.length, ja = E.ulPlacarK === chave; E.ulPlacarK = chave; d.id = 'ulFimC'; d.className = 'tr-fimc' + (ja ? ' ja' : '');
   const o = L.js.map((j, n) => [j, n]).sort((a, b) => a[0].mao.length - b[0].mao.length);
   d.innerHTML = `<b>${L.ven < 0 ? 'Partida encerrada' : L.modo !== 'cel' ? (eu ? 'Você venceu!' : `${esc(L.js[L.ven].n)} venceu`) : `${esc(L.js[L.ven].n)} venceu!`}</b><small>${L.fim && L.fim.desistiu != null ? `${esc(L.js[L.fim.desistiu].n)} saiu da partida` : 'Acabou as cartas primeiro'}</small><ol>${o.map(([j, n], k) => `<li class="${n === L.ven ? 'v' : ''}"><em>${k + 1}</em>${esc(j.n)}<span>${j.mao.length} ${j.mao.length === 1 ? 'carta' : 'cartas'}</span></li>`).join('')}</ol>`;
-  $('ulMesa').appendChild(d); if (ja) return; if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch (e) {} } else ctSom('mais'); }
+  $('ulMesa').appendChild(d); if (ja) return; if (eu || L.modo === 'cel') { som('festa'); try { confete(null, 90); } catch {} } else ctSom('mais'); }
 
 // ---------- Desenhos do manual: tabuleirinhos, peças, setas e marcas ----------
 /** Tabuleiro n×m. o.pc: [[i, tipo, cor]] (tipo: texto/símbolo ou 'o' = disco), o.pt: casas com ponto, o.hl: casas destacadas, o.x: casas com x, o.set: [[de, para]] setas, o.xadrez: casas alternadas. */
@@ -14603,7 +14570,7 @@ function ldCena(tema, pre, mini) { let s = '', sd = 7; const rnd = () => ((sd = 
   return s; }
 /* Tabuleiro estelar: estrela de 4 pontas, bases com astros, constelações e moldura dourada. */
 const ldAstro4 = (cx, cy, R, r, rot = 0) => { let d = ''; for (let i = 0; i < 8; i++) { const a = rot - Math.PI / 2 + i * Math.PI / 4, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
-const ldAstro8 = (cx, cy, R, r) => { let d = ''; for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, rr = i % 2 ? r : (i % 4 ? R * .72 : R); d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+(cx, cy, R, r) => { let d = ''; for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + i * Math.PI / 8, rr = i % 2 ? r : (i % 4 ? R * .72 : R); d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
 function ldBaseAstral(c, C, x, y, pre, mini, ponto) { const X = x + 3, Y = y + 3, W = 54, cx = x + 30, cy = y + 30, id = pre + 'B' + c;
   let s = `<radialGradient id="${id}" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="${C.c}" stop-opacity=".3"/><stop offset=".5" stop-color="${C.e}" stop-opacity=".6"/><stop offset="1" stop-color="#04050f" stop-opacity=".94"/></radialGradient><filter id="${id}g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="${id}s" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="${'ygrb'.indexOf(c) * 7 + 3}"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.45  1.6 0 0 0 -.45  1.6 0 0 0 -.45  0 0 0 0 1"/><feGaussianBlur stdDeviation="1.3"/></filter><mask id="${id}m" maskUnits="userSpaceOnUse" x="${X}" y="${Y}" width="${W}" height="${W}"><rect x="${X}" y="${Y}" width="${W}" height="${W}" fill="#fff" filter="url(#${id}n)"/></mask><radialGradient id="${id}d" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="${C.l}"/><stop offset=".45" stop-color="${C.c}"/><stop offset="1" stop-color="${C.e}"/></radialGradient><linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.l}" stop-opacity=".9"/><stop offset=".5" stop-color="${C.c}" stop-opacity=".5"/><stop offset="1" stop-color="${C.e}" stop-opacity=".9"/></linearGradient><filter id="${id}h" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter><clipPath id="${id}c"><rect x="${X}" y="${Y}" width="${W}" height="${W}" rx="7"/></clipPath>`;
   s += `<rect x="${X}" y="${Y}" width="${W}" height="${W}" rx="7" fill="none" stroke="${C.c}" stroke-width="2.6" opacity=".55" filter="url(#${id}g)"/><rect x="${X}" y="${Y}" width="${W}" height="${W}" rx="7" fill="url(#${id})" stroke="${C.l}" stroke-width="1"/>`;
@@ -14761,13 +14728,13 @@ function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.co
   const fim = () => { E.ldVis = null; E.ldMostra = null; ldAtualiza(); depois(); };
   const passo = () => { if (E.ld !== L || !$('ldTab')) { E.ldVis = null; E.ldMostra = null; return; }
     if (i < passos.length) { const pulo = am.salto != null && i === passos.length - 1;
-      if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 18, 160); } catch (e) {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 22, 200); } catch (e) {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
+      if (pulo && el) { el.classList.remove('pula', 'tp'); void el.offsetWidth; el.classList.add('tp'); jgSom('espada', .6); vibrar(15); try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 18, 160); } catch {} setTimeout(() => { E.ldVis[id] = passos[i++]; ldAtualiza(); setTimeout(() => { try { jgFx.faisca(el, (LD_TEMAS[ldTema(L)] || LD_TEMAS.noite).fx, 22, 200); } catch {} jgSom('pop'); }, 40); }, 380); return setTimeout(() => { if (el) el.classList.remove('tp'); passo(); }, 900); }
       E.ldVis[id] = passos[i++]; ldAtualiza(); if (el) { el.classList.remove('pula'); void el.offsetWidth; el.classList.add('pula'); } if (i === passos.length || i % 2) vibrar(5); return setTimeout(passo, dt); }
-    if (am.queima != null) { if (el) { el.classList.add('queima'); try { jgFx.faisca(el, ['#fde047', '#f97316', '#dc2626', '#44403c'], 26, 220); } catch (e) {} } jgSom('captura'); vibrar([40, 30, 60]);
+    if (am.queima != null) { if (el) { el.classList.add('queima'); try { jgFx.faisca(el, ['#fde047', '#f97316', '#dc2626', '#44403c'], 26, 220); } catch {} } jgSom('captura'); vibrar([40, 30, 60]);
       let q = am.queima; const atras = () => { if (E.ld !== L || !$('ldTab')) return fim(); if (q > am.para) { q--; E.ldVis[id] = q; ldAtualiza(); const e2 = $('ldp' + id); if (e2) { e2.classList.remove('pula'); void e2.offsetWidth; e2.classList.add('pula'); } jgSom('toc', .3); return setTimeout(atras, semMovimento() ? 30 : 190); } setTimeout(fim, 250); };
       return setTimeout(() => { if (el) el.classList.remove('queima'); atras(); }, 750); }
-    if (am.estr && el) { jgSom('caixa'); try { jgFx.faisca(el, ['#fde047', '#f59e0b', '#fff'], 18, 180); } catch (e) {} }
-    if (comidos.length) { vibrar([30, 40, 30]); jgSom('captura'); if (el) try { jgFx.faisca(el, ['#fff', LD_C[comidos[0][0]].l], 16, 200); } catch (e) {}
+    if (am.estr && el) { jgSom('caixa'); try { jgFx.faisca(el, ['#fde047', '#f59e0b', '#fff'], 18, 180); } catch {} }
+    if (comidos.length) { vibrar([30, 40, 30]); jgSom('captura'); if (el) try { jgFx.faisca(el, ['#fff', LD_C[comidos[0][0]].l], 16, 200); } catch {}
       // o peão comido volta andando pela pista até a base
       const volta = comidos.map(([c2, k, q]) => ({ id: c2 + k, q })), anda = () => { if (E.ld !== L || !$('ldTab')) return fim(); let vivo = false;
         volta.forEach(v => { if (v.q > 0) { v.q = Math.max(0, v.q - 2); E.ldVis[v.id] = v.q; vivo = true; } else if (v.q === 0) { v.q = -1; E.ldVis[v.id] = -1; vivo = true; const e2 = $('ldp' + v.id); if (e2) { e2.classList.add('volta'); setTimeout(() => e2.classList.remove('volta'), 700); } } });
@@ -14777,7 +14744,7 @@ function ldAnima(L, am, depois) { const c = am.c, id = c + am.k, comidos = am.co
     fim(); };
   passo(); }
 // jogada que chegou de outro celular
-function ldRemoto(p) { const V = E.ld; if (!V) return; let n; try { n = JSON.parse(p.est); } catch (e) { return; } if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
+function ldRemoto(p) { const V = E.ld; if (!V) return; let n; try { n = JSON.parse(p.est); } catch { return; } if (!n || !V || (n.n || 0) <= (V.n || 0)) return;
   const rolou = n.rx !== V.rx || n.ry !== V.ry, novaAm = n.am && n.am.n === n.n && !(V.am && V.am.n === n.am.n), novaPartida = !!V.fim && !n.fim;
   E.ld = n; if (novaPartida) return desenharLudo();
   const fim = () => { if (E.ld !== n) return; if (n.fim) return ldFim(); if (ldMeu(n, n.js[n.vez]) && n.fase === 'rolar') { vibrar([20, 30, 20]); som('gota'); } ldSegue(); setTimeout(() => { if (E.ld === n && n.msg && !n.fim) { n.msg = ''; ldAtualiza(); } }, 2600); };
@@ -14826,7 +14793,7 @@ function jogoIlhas() {
     <div class="il-bio" id="ilBio"></div><div class="il-lados" id="ilLados"><i>${ic('chevl')}</i><i>${ic('chev')}</i></div>
     <div class="il-cx" id="ilCx"><div class="il-carrega">${IL_ARTE}</div></div></div>`, 'jgx il-painel');
   carregarIlhas().then(() => { const host = $('ilHost'); if (!host) return;
-    if (IL) { try { IL.destruir(); } catch (e) {} }
+    if (IL) { try { IL.destruir(); } catch {} }
     IL = Ilhas3D.criar(host, { bicho: ilLivre(Ilhas3D.BICHOS.find(b => b.id === ilRec().bicho) || {}) ? ilRec().bicho : 'pinto', podeJogar: () => E.ilFase === 'jogo',
       aoComecar: () => { const l = $('ilLados'); if (l) l.classList.remove('on'); },
       aoPonto: (p, m) => { const e = $('ilPts'); if (e) { e.textContent = p; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } },
@@ -14851,7 +14818,7 @@ function ilFim(res) { E.ilFase = 'fim'; ilFaseX(); const r = ilRec(), antes = r.
     ${libera.length ? `<p class="il-novo">${ic('star')} ${libera.map(b => b.n).join(' e ')} liberado${libera.length > 1 ? 's' : ''}!</p>` : ganha < res.moedas ? `<p class="il-dia">Limite de hoje atingido (${IL_MAX_DIA})</p>` : ''}
     <div class="il-bts"><button class="il-sec" data-a="ilEscolher">Trocar bicho</button><button class="il-jogar" data-a="ilDeNovo">De novo</button></div></div>`; }
 const ilFaseX = () => { const x = $('ilX'); if (x) x.dataset.f = E.ilFase; };
-const ilFotos = () => ilFotos.c || (ilFotos.c = (() => { try { return Ilhas3D.retratos(); } catch (e) { return {}; } })());
+const ilFotos = () => ilFotos.c || (ilFotos.c = (() => { try { return Ilhas3D.retratos(); } catch { return {}; } })());
 function ilFotoTopo() { const bt = $('ilPers'); if (!bt || !window.Ilhas3D) return; const id = E.ilBicho || ilRec().bicho, f = ilFotos()[id]; bt.innerHTML = f ? `<img src="${f}" alt="">` : ic('user'); }
 function ilFecharEsc() { const e = $('ilEsc'); if (e) e.remove(); }
 /** Cards com todos os bichos: toque num liberado para jogar com ele. */
@@ -14912,7 +14879,7 @@ function desenharXadrez() { skAplica();
     <div class="xz-acs"><button data-a="xzDica" ${minhaVez && (X.dicas || 0) < 3 ? '' : 'disabled'}>${ic('wand')} Dica${X.dicas ? ` ${3 - X.dicas}` : ''}</button><button data-a="xzDesfazer" ${X.hist.length && !quemPensa ? '' : 'disabled'}>${ic('repeat')} Desfazer</button><button data-a="xzNovo">${ic('plus')} Nova</button><button data-a="xzDesistir" ${X.fim ? 'disabled' : ''}>${ic('flag')} Desistir</button></div>
     ${X.lances.length ? `<ol class="xz-lances" id="xzLances">${lances}</ol>` : ''}</div>`, 'medio jgx');
   const l = $('xzLances'); if (l) l.scrollLeft = l.scrollWidth; xzRelogio();
-  if (X.temp && X.raio >= 0 && X.raioV !== X.lances.length) { X.raioV = X.lances.length; setTimeout(() => { jgSom('captura'); vibrar([40, 30, 60]); const el = document.querySelector(`.xz-c[data-i="${X.raio}"]`), tb = $('veu').querySelector('.xz-tab'); if (el && tb) { const q = el.getBoundingClientRect(), t0 = tb.getBoundingClientRect(), x1 = q.left + q.width / 2, y1 = q.top + q.height / 2, y0 = t0.top - 30, n = 6; let d = `M${x1 + (Math.random() - .5) * 60} ${y0}`; for (let k = 1; k < n; k++) d += ` L${x1 + (Math.random() - .5) * 46 * (1 - k / n)} ${y0 + (y1 - y0) * k / n}`; d += ` L${x1} ${y1}`; const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'xz-bolt'); sv.style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px`; sv.innerHTML = `<path d="${d}"/>`; document.body.appendChild(sv); setTimeout(() => sv.remove(), 1100); tb.querySelector('.xz-flash') && tb.querySelector('.xz-flash').animate([{ opacity: .95 }, { opacity: 0 }], { duration: 600 }); } try { jgFx.faisca(el, ['#e0f2fe', '#fde047', '#93c5fd'], 30, 260); jgFx.treme($('veu').querySelector('.xz-tab'), 5); } catch (e) {} }, (X.tAnim || 0) + 120); }
+  if (X.temp && X.raio >= 0 && X.raioV !== X.lances.length) { X.raioV = X.lances.length; setTimeout(() => { jgSom('captura'); vibrar([40, 30, 60]); const el = document.querySelector(`.xz-c[data-i="${X.raio}"]`), tb = $('veu').querySelector('.xz-tab'); if (el && tb) { const q = el.getBoundingClientRect(), t0 = tb.getBoundingClientRect(), x1 = q.left + q.width / 2, y1 = q.top + q.height / 2, y0 = t0.top - 30, n = 6; let d = `M${x1 + (Math.random() - .5) * 60} ${y0}`; for (let k = 1; k < n; k++) d += ` L${x1 + (Math.random() - .5) * 46 * (1 - k / n)} ${y0 + (y1 - y0) * k / n}`; d += ` L${x1} ${y1}`; const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'xz-bolt'); sv.style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px`; sv.innerHTML = `<path d="${d}"/>`; document.body.appendChild(sv); setTimeout(() => sv.remove(), 1100); tb.querySelector('.xz-flash') && tb.querySelector('.xz-flash').animate([{ opacity: .95 }, { opacity: 0 }], { duration: 600 }); } try { jgFx.faisca(el, ['#e0f2fe', '#fde047', '#93c5fd'], 30, 260); jgFx.treme($('veu').querySelector('.xz-tab'), 5); } catch {} }, (X.tAnim || 0) + 120); }
   if (xz3dOn() && !X.temp) { const A = X.anim; X.anim = null; xz3D(X, st, alvos, xeque, A); if (X.fim && (X.fim === 'brancas' || X.fim === 'pretas') && !X.porTempo) { const k = xReiEm(st.b, X.fim === 'brancas' ? 'b' : 'w'); setTimeout(() => { if (window.Xadrez3D && E.xz === X) { Xadrez3D.tomba(k); if (X.tombou !== X.lances.length) { X.tombou = X.lances.length; jgSom('captura'); vibrar([30, 50, 80]); } } }, (X.tAnim || 0) + 450); } return; }
   if (X.fim && (X.fim === 'brancas' || X.fim === 'pretas') && !X.porTempo) { const perdeu = X.fim === 'brancas' ? 'b' : 'w', k = xReiEm(st.b, perdeu), el = document.querySelector(`.xz-c[data-i="${k}"] .xz-pz`); if (el) setTimeout(() => { if (!el.isConnected) return; el.classList.add('tomba'); if (X.tombou !== X.lances.length) { X.tombou = X.lances.length; jgSom('captura'); vibrar([30, 50, 80]); } }, (X.tAnim || 0) + 450); }
   if (X.anim) { const A = X.anim; X.anim = null; X.tAnim = animarXadrez(A); X.ateAnim = Date.now() + X.tAnim; } else X.tAnim = 0;
@@ -14926,7 +14893,7 @@ const xz3dEstilo = () => { const k = cfg('Xz3d', 'classico'); return k === 'jard
 /* Monta o 3D dentro do tabuleiro (partida local ou online); o botão do canto troca entre inclinado e de cima. */
 function xz3DMonta(tab, eu, onCasa, estado, A, falhou) { if (!tab) return 0; tab.classList.add('x3d');
   if (!tab.querySelector('.x3d-vista')) tab.insertAdjacentHTML('beforeend', `<button class="x3d-vista" data-a="xzVista" aria-label="Trocar a vista">${ic('refresh')}</button>`);
-  const vai = () => { if (!tab.isConnected) return 0; try { tab.classList.remove('x3d-carrega'); Xadrez3D.estilo(xz3dEstilo()); if (!xz3DMonta.v) { xz3DMonta.v = 1; Xadrez3D.vista(ls.get('mdd_x3d_vista') || 'incl'); } Xadrez3D.monta(tab, eu, onCasa); return Xadrez3D.atualiza(estado, A); } catch (e) { ls.set('mdd_x3d', false); if (falhou) falhou(); return 0; } };
+  const vai = () => { if (!tab.isConnected) return 0; try { tab.classList.remove('x3d-carrega'); Xadrez3D.estilo(xz3dEstilo()); if (!xz3DMonta.v) { xz3DMonta.v = 1; Xadrez3D.vista(ls.get('mdd_x3d_vista') || 'incl'); } Xadrez3D.monta(tab, eu, onCasa); return Xadrez3D.atualiza(estado, A); } catch { ls.set('mdd_x3d', false); if (falhou) falhou(); return 0; } };
   if (window.Xadrez3D) return vai(); tab.classList.add('x3d-carrega'); carregarX3D().then(vai).catch(() => { ls.set('mdd_x3d', false); if (falhou) falhou(); }); return A ? 700 : 0; }
 function xz3D(X, st, alvos, xeque, A) { const tab = $('veu').querySelector('.xz-tab');
   X.tAnim = xz3DMonta(tab, X.eu, i => ACOES.xzCasa({ i }), { b: st.b, sel: X.sel, alvos: alvos.map(m => [m.para, !!(st.b[m.para] || m.ep)]), ult: X.ult || [], xeque, dica: X.dica }, A, () => desenharXadrez()) || 0; X.ateAnim = Date.now() + X.tAnim; }
@@ -14982,7 +14949,7 @@ function jgSom(tipo, vol = 1) { if (!liga('Sons')) return; try { AUDIO = AUDIO |
     empate: () => { tom(523, 0, .25, .08, 'triangle'); tom(659, .18, .4, .07, 'triangle'); },
     erro: () => { tom(180, 0, .14, .12, 'square', 130); },
     pop: () => { tom(620, 0, .09, .12, 'sine', 1150); },
-  }; if (S[tipo]) S[tipo](); } catch (e) {} }
+  }; if (S[tipo]) S[tipo](); } catch {} }
 const jgFx = { cv: null, ps: [], raf: 0,
   liga() { if (this.cv && this.cv.isConnected) return; const c = this.cv = document.createElement('canvas'); c.className = 'jg-fx'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); this.tam(); if (!this.ouve) { this.ouve = 1; addEventListener('resize', () => this.tam()); } },
   tam() { const c = this.cv; if (!c) return; const d = Math.min(2, devicePixelRatio || 1); c.width = innerWidth * d; c.height = innerHeight * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); },
@@ -15011,7 +14978,7 @@ const JG_MOE_DIA = 300;
 function jgGanha(v, atraso = 900) { v = Math.round(num(v)); if (v <= 0) return; const r = jgRec(), d = hojeIso(), dia = r.moeD && r.moeD.d === d ? r.moeD : { d, v: 0 }, ganho = Math.max(0, Math.min(v, JG_MOE_DIA - dia.v)); if (!ganho) return; E.jgUltGanho = { n: ganho, t: Date.now() };
   dia.v += ganho; jgSalvar('moeD', dia); jgSalvar('moeJ', num(jgRec().moeJ) + ganho); setTimeout(() => jgMoePill(ganho), atraso); }
 function jgMoePill(n) { if (!document.body) return; const d = document.createElement('div'); d.className = 'jg-moe'; d.innerHTML = `${MOEDA}<b>+${n}</b><small>moedas</small>`; document.body.appendChild(d);
-  jgSom('caixa'); vibrar([10, 30, 10]); setTimeout(() => { try { jgFx.faisca(d, ['#fde047', '#f59e0b', '#fff7cc'], 22, 220); } catch (e) {} }, 260); setTimeout(() => d.classList.add('sai'), 2300); setTimeout(() => d.remove(), 2800); }
+  jgSom('caixa'); vibrar([10, 30, 10]); setTimeout(() => { try { jgFx.faisca(d, ['#fde047', '#f59e0b', '#fff7cc'], 22, 220); } catch {} }, 260); setTimeout(() => d.classList.add('sai'), 2300); setTimeout(() => d.remove(), 2800); }
 /* Conquistas dos jogos: aparecem com medalha quando você chega lá. */
 const JG_CONQ = [
   ['prim', 'Primeira vitória', 'Ganhe qualquer jogo', r => moedasGanhas().vit > 0 || num(r.moeJ) > 0, '#f59e0b'],
@@ -15042,10 +15009,10 @@ const JG_CONQ = [
   ['torneio', 'Campeão da semana', 'Termine o torneio da semana em 1º', r => !!(r.cq || {}).torneio, '#ca8a04']
 ];
 const jgN = (r, n) => Object.assign({ v: 0, e: 0, d: 0, s: 0, m: 0 }, (r.num || {})[n]);
-const jgConqs = () => { const r = jgRec(); return JG_CONQ.map(([id, n, d, t, c]) => { let ok = false; try { ok = !!t(r); } catch (e) {} return { id, n, d, ok, c }; }); };
+const jgConqs = () => { const r = jgRec(); return JG_CONQ.map(([id, n, d, t, c]) => { let ok = false; try { ok = !!t(r); } catch {} return { id, n, d, ok, c }; }); };
 const jgMedalha = (c, ok) => `<svg viewBox="0 0 48 56" class="jg-med ${ok ? 'ok' : ''}"><path d="M14 2h8l4 14h-8zM34 2h-8l-4 14h8z" fill="${ok ? c : '#475569'}" opacity=".85"/><circle cx="24" cy="34" r="17" fill="${ok ? c : '#334155'}"/><circle cx="24" cy="34" r="12.5" fill="none" stroke="#fff" stroke-opacity="${ok ? .55 : .15}" stroke-width="1.6"/>${ok ? '<path d="M24 25.5 26.6 31l6 .6-4.5 4 1.3 5.9L24 38.5l-5.4 3 1.3-5.9-4.5-4 6-.6z" fill="#fff"/>' : '<path d="M19.5 33v-2.5a4.5 4.5 0 0 1 9 0V33M18 33h12v8H18z" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>'}</svg>`;
 function jgConqCheck() { const r = jgRec(), ok = jgConqs().filter(c => c.ok).map(c => c.id); if (!Array.isArray(r.cqVisto)) return jgSalvar('cqVisto', ok); const novos = ok.filter(id => !r.cqVisto.includes(id)); if (!novos.length) return;
-  jgSalvar('cqVisto', r.cqVisto.concat(novos)); novos.forEach((id, k) => setTimeout(() => { const c = jgConqs().find(x => x.id === id); if (!c) return; const d = document.createElement('div'); d.className = 'jg-cq'; d.innerHTML = `${jgMedalha(c.c, 1)}<span><small>Conquista</small><b>${esc(c.n)}</b></span>`; document.body.appendChild(d); jgSom('vitoria', .6); vibrar([20, 40, 20]); setTimeout(() => { try { jgFx.faisca(d.querySelector('svg'), [c.c, '#fff', '#fde047'], 24, 220); } catch (e) {} }, 350); setTimeout(() => d.classList.add('sai'), 3200); setTimeout(() => d.remove(), 3800); }, k * 3900)); }
+  jgSalvar('cqVisto', r.cqVisto.concat(novos)); novos.forEach((id, k) => setTimeout(() => { const c = jgConqs().find(x => x.id === id); if (!c) return; const d = document.createElement('div'); d.className = 'jg-cq'; d.innerHTML = `${jgMedalha(c.c, 1)}<span><small>Conquista</small><b>${esc(c.n)}</b></span>`; document.body.appendChild(d); jgSom('vitoria', .6); vibrar([20, 40, 20]); setTimeout(() => { try { jgFx.faisca(d.querySelector('svg'), [c.c, '#fff', '#fde047'], 24, 220); } catch {} }, 350); setTimeout(() => d.classList.add('sai'), 3200); setTimeout(() => d.remove(), 3800); }, k * 3900)); }
 function jgConquistas() { const l = jgConqs(); abrirVeu(`${jgTopo('Conquistas', `<span>${l.filter(c => c.ok).length}/${l.length}</span>`)}<div class="jg-cqs">${l.map((c, k) => `<div class="jg-cqi ${c.ok ? 'ok' : ''}" style="--k:${k}">${jgMedalha(c.c, c.ok)}<b>${esc(c.n)}</b><small>${esc(c.d)}</small></div>`).join('')}</div>`, 'medio jgx'); }
 /* Deixa os desenhos das capas dos jogos com tamanho parecido: mede cada um e ajusta a escala. */
 function jgArtes() { /* tamanhos fixos por jogo no CSS */ }
@@ -15101,7 +15068,7 @@ const DM_LAVA = (r, c) => (c === 0 || c === 7) && r >= 2 && r <= 5;
 function damasLava(D, quem) { if (!D.lava) return []; const fora = []; D.b = D.b.map(l => l.map(p => p ? Object.assign({}, p) : p));
   D.b.forEach((l, r) => l.forEach((p, c) => { if (!p || p.p !== quem) return; if (DM_LAVA(r, c)) { p.q = (p.q || 0) + 1; if (p.q >= 3) { fora.push([r, c, p]); l[c] = null; } } else p.q = 0; }));
   return fora; }
-function damasDerrete(fora) { if (!fora.length) return; const tab = $('veu').querySelector('.dm-t'); fora.forEach(([r, c, p]) => { const el = tab && tab.querySelector(`[data-r="${r}"][data-c="${c}"]`); if (el) { const q = el.getBoundingClientRect(), g = document.createElement('div'); g.className = 'dm-derrete'; g.style.cssText = `left:${q.left + q.width * .1}px;top:${q.top + q.height * .1}px;width:${q.width * .8}px;height:${q.height * .8}px`; g.innerHTML = `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}" style="width:100%;height:100%"><span>${p.d ? '♛' : ''}</span></i>`; document.body.appendChild(g); setTimeout(() => g.remove(), 1200); for (let k = 0; k < 4; k++) { const f = document.createElement('i'); f.className = 'dm-fumaca'; f.style.cssText = `left:${q.left + q.width * (.2 + k * .2)}px;top:${q.top + q.height * .2}px;--x:${(k - 1.5) * 10}px;animation-delay:${300 + k * 90}ms`; document.body.appendChild(f); setTimeout(() => f.remove(), 1900); } } if (el) try { jgFx.faisca(el, ['#f97316', '#facc15', '#ef4444'], 26, 240); jgFx.treme(tab, 4); } catch (e) {} }); jgSom('captura'); vibrar([20, 30, 20]); }
+function damasDerrete(fora) { if (!fora.length) return; const tab = $('veu').querySelector('.dm-t'); fora.forEach(([r, c, p]) => { const el = tab && tab.querySelector(`[data-r="${r}"][data-c="${c}"]`); if (el) { const q = el.getBoundingClientRect(), g = document.createElement('div'); g.className = 'dm-derrete'; g.style.cssText = `left:${q.left + q.width * .1}px;top:${q.top + q.height * .1}px;width:${q.width * .8}px;height:${q.height * .8}px`; g.innerHTML = `<i class="dm-p ${p.p} ${p.d ? 'dama' : ''}" style="width:100%;height:100%"><span>${p.d ? '♛' : ''}</span></i>`; document.body.appendChild(g); setTimeout(() => g.remove(), 1200); for (let k = 0; k < 4; k++) { const f = document.createElement('i'); f.className = 'dm-fumaca'; f.style.cssText = `left:${q.left + q.width * (.2 + k * .2)}px;top:${q.top + q.height * .2}px;--x:${(k - 1.5) * 10}px;animation-delay:${300 + k * 90}ms`; document.body.appendChild(f); setTimeout(() => f.remove(), 1900); } } if (el) try { jgFx.faisca(el, ['#f97316', '#facc15', '#ef4444'], 26, 240); jgFx.treme(tab, 4); } catch {} }); jgSom('captura'); vibrar([20, 30, 20]); }
 function desenharDamas() {
   const D = E.damas; if (!D) return; const ms = D.vez === 'v' && !D.fim ? damasMovs(D.b, 'v') : [], origens = new Set(ms.map(m => m.de.join())), alvos = D.sel ? ms.filter(m => m.de.join() === D.sel.join()) : [];
   const nV = D.b.flat().filter(p => p && p.p === 'v').length, nC = D.b.flat().filter(p => p && p.p === 'c').length, obrig = ms.some(m => m.comidos.length);
@@ -15172,16 +15139,16 @@ function jogoTaro() { const s = taroDia(), t = E.taro3, c = TARO[s.c], dias = ['
     <small class="tt-l">Tiragem</small>
     ${t ? `<div class="tt-tres">${slots}</div>${leque}${t.v.every(Boolean) && t.c.length === 3 ? `<p class="tt-leit">${taroLeitura(t)}</p>` : ''}` : `<div class="tt-pilha" aria-hidden="true">${[0, 1, 2, 3].map(k => `<span style="--k:${k}">${taroCarta(0)}</span>`).join('')}</div>`}
     ${!t || t.fase !== 'leque' ? `<button class="jg-nova tt-emb" data-a="taroTres">${t ? 'Nova tiragem' : 'Embaralhar e escolher'}</button>` : ''}</div>`, 'medio jgx'); }
-async function taroTres() { try { bcSom('embaralha'); } catch (e) {} vibrar([10, 30, 10]);
+async function taroTres() { try { bcSom('embaralha'); } catch {} vibrar([10, 30, 10]);
   const pilha = document.querySelector('.tt-pilha') || document.querySelector('.tt-tres'); if (pilha) { const cs = [...document.querySelectorAll('.tt-pilha > span, .tt-tres .tt-c')]; cs.forEach((el, k) => el.animate([{ transform: 'none' }, { transform: `translateX(${k % 2 ? 60 : -60}px) rotate(${k % 2 ? 14 : -14}deg)` }, { transform: 'none' }, { transform: `translateX(${k % 2 ? -40 : 40}px) rotate(${k % 2 ? -8 : 8}deg)` }, { transform: 'none' }], { duration: 760, easing: 'ease-in-out' })); await ctPausa(760); }
   E.taro3 = { b: taroEmb(), c: [], v: [false, false, false], fase: 'leque' }; jogoTaro(); setTimeout(() => { const l = document.querySelector('.tt-leque'); if (l) l.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, 80); }
 function taroVoa(de, para, html) { if (!de || !para) return ctPausa(200); const a = de.getBoundingClientRect(), b = para.getBoundingClientRect(), f = document.createElement('div'); f.className = 'tt-voa'; f.innerHTML = html; f.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`; document.body.appendChild(f);
   const an = f.animate([{ transform: `rotate(${getComputedStyle(de).rotate || 0})` }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})` }], { duration: 460, easing: 'cubic-bezier(.3,1.2,.4,1)', fill: 'forwards' }); return new Promise(ok => { an.onfinish = () => { f.remove(); ok(); }; }); }
-async function taroPega(k) { const t = E.taro3; if (!t || t.fase !== 'leque' || t.ocup || t.c.length >= 3) return; const ci = t.b[+k]; if (t.c.includes(ci)) return; t.ocup = 1; vibrar(8); try { jgSom('pop', .6); } catch (e) {}
+async function taroPega(k) { const t = E.taro3; if (!t || t.fase !== 'leque' || t.ocup || t.c.length >= 3) return; const ci = t.b[+k]; if (t.c.includes(ci)) return; t.ocup = 1; vibrar(8); try { jgSom('pop', .6); } catch {}
   const de = document.querySelector(`.tt-lq[data-v="${k}"]`), slot = document.querySelectorAll('.tt-slot')[t.c.length] || document.querySelector('.tt-tres'); if (de) de.style.visibility = 'hidden';
   await taroVoa(de && de.querySelector('.tt-c'), slot && slot.querySelector('.tt-c'), taroCarta(ci)); t.c.push(ci); if (t.c.length === 3) t.fase = 'virar'; t.ocup = 0; const sc = document.querySelector('.tt').parentElement.scrollTop; jogoTaro(); const pn = document.querySelector('.tt'); if (pn) pn.parentElement.scrollTop = sc; }
-function taroVira(el, fim) { const c = el && el.querySelector('.tt-c'); if (!c || c.classList.contains('vira')) return false; c.classList.add('vira'); try { jgSom('caixa', .5); } catch (e) {} vibrar(12);
-  setTimeout(() => { try { jgFx.faisca(c, ['#fde68a', '#d4a72c', '#fff', '#c4b5fd'], 28, 220); } catch (e) {} fim(); }, 520); return true; }
+function taroVira(el, fim) { const c = el && el.querySelector('.tt-c'); if (!c || c.classList.contains('vira')) return false; c.classList.add('vira'); try { jgSom('caixa', .5); } catch {} vibrar(12);
+  setTimeout(() => { try { jgFx.faisca(c, ['#fde68a', '#d4a72c', '#fff', '#c4b5fd'], 28, 220); } catch {} fim(); }, 520); return true; }
 function taroVer(i) { i = +i; const c = TARO[i], d = document.createElement('div'); d.className = 'tt-zoom'; d.innerHTML = `<div>${taroCarta(i, 'vira')}<b>${c[0]}</b><small>${c[1]}</small><p>${c[2]}</p></div>`; d.onclick = () => { d.classList.add('sai'); setTimeout(() => d.remove(), 260); }; document.body.appendChild(d); vibrar(6); }
 // ---------- Xadrez para 3: tabuleiro hexagonal (6 quadrantes de 4×4) ----------
 const X3 = (() => { const C = [], E = [], cells = [], vtx = {}, edg = {}, key = (x, y) => x.toFixed(4) + ',' + y.toFixed(4);
@@ -15326,7 +15293,7 @@ function jaTenho(tab, it) { const k = chaveTit(it.Titulo || it.Nome); if (!k) re
 function corDaCapa(src, cb) { if (!src) return; const im = new Image(); im.crossOrigin = 'anonymous';
   im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 12; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 12, 12); const d = g.getImageData(0, 0, 12, 12).data; let r = 0, gg = 0, b = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx < 30 || mn > 235) continue; const w = 1 + (mx - mn) / 40; r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; n += w; }
-    if (n) cb(`rgb(${Math.round(r / n)}, ${Math.round(gg / n)}, ${Math.round(b / n)})`); } catch (e) {} }; im.src = src; }
+    if (n) cb(`rgb(${Math.round(r / n)}, ${Math.round(gg / n)}, ${Math.round(b / n)})`); } catch {} }; im.src = src; }
 function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado, empilha, kpiMini, fim }) {
   const abasOk = abas.filter(a => a[2]), texto = t => `<p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}`;
   abrirVeu(`<div class="fx" style="--c:${cor}">
@@ -15360,14 +15327,14 @@ function aparaCapa(src, via) {
       while (t < H * mx && linha(t)) t++; while (b > H * (1 - mx) && linha(b)) b--; while (l < W * mx && coluna(l)) l++; while (r > W * (1 - mx) && coluna(r)) r--;
       if (t + l + (H - 1 - b) + (W - 1 - r) < 1) return ok(''); const fol = Math.max(2, Math.round(Math.min(W, H) * .01)); if (t) t += fol; if (l) l += fol; if (b < H - 1) b -= fol; if (r < W - 1) r -= fol;
       const o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(cv, l, t, o.width, o.height, 0, 0, o.width, o.height); ok(o.toDataURL('image/jpeg', .86));
-    } catch (e) { deNovo().then(ok); } }; im.onerror = () => deNovo().then(ok); im.src = url; });
+    } catch { deNovo().then(ok); } }; im.onerror = () => deNovo().then(ok); im.src = url; });
 }
 /** Uma vez por capa: confere filmes e livros em segundo plano e corta bordas brancas. */
 async function conferirCapas(tb) {
   if (conferirCapas.ocupado) return; conferirCapas.ocupado = true; let vistos = {}; vistos = ls.get('mdd_capas_ok2') || {};
   try { for (const x of T(tb).slice()) { const c = String(x.Capa || ''); if (!c || vistos[x.ID] === c.length) continue;
     const d = await aparaCapa(c); if (d && x.Capa === c) { x.Capa = d; await salvarItem(tb, x, ''); document.querySelectorAll(`[style*="${c.slice(-60).replace(/"/g, '')}"]`).forEach(e => { e.style.backgroundImage = `url('${urlCss(d)}')`; }); }
-    vistos[x.ID] = String(x.Capa || '').length; ls.set('mdd_capas_ok2', vistos); } } catch (e) {}
+    vistos[x.ID] = String(x.Capa || '').length; ls.set('mdd_capas_ok2', vistos); } } catch {}
   conferirCapas.ocupado = false; }
 const fxDet = linhas => { const ls = linhas.filter(([, v]) => v !== '' && v != null && v !== false); return ls.length ? `<div class="fx-det">${ls.map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''; };
 function abrirFichaFilme(id) {
@@ -15452,11 +15419,11 @@ function termometroMes(ym) {
   const hoje = hojeIso(), dias = diasNoMes(+ym.slice(0, 4), +ym.slice(5)), dia = +hoje.slice(8), pm = dia / dias;
   const gasto = saidasMes(ym).reduce((a, l) => a + num(l.Valor), 0);
   const orc = T('Orcamentos').filter(o => num(o.Limite));
-  let plano = orc.reduce((a, o) => a + num(o.Limite), 0), origem = 'seus limites';
-  if (!plano) { const ant = [1, 2, 3].map(n => saidasMes(somaMes(ym, -n)).reduce((a, l) => a + num(l.Valor), 0)).filter(Boolean); plano = ant.length ? ant.reduce((a, b) => a + b, 0) / ant.length : 0; origem = 'a média dos últimos meses'; }
+  let plano = orc.reduce((a, o) => a + num(o.Limite), 0);
+  if (!plano) { const ant = [1, 2, 3].map(n => saidasMes(somaMes(ym, -n)).reduce((a, l) => a + num(l.Valor), 0)).filter(Boolean); plano = ant.length ? ant.reduce((a, b) => a + b, 0) / ant.length : 0; }
   if (!plano) return '';
   const pg = gasto / plano, r = pg - pm, est = r > .15 ? ['Ritmo acelerado', 'r'] : r > .03 ? ['Atenção ao ritmo', 'o'] : ['Ritmo tranquilo', 'g'];
-  const tags = orc.map(o => { const g = gastoCategoria(ym, o.Categoria), p = g / num(o.Limite); return [o.Categoria, p > 1 ? 'r' : p > .8 ? 'o' : 'g', p > 1 ? 'passou' : p > .8 ? 'quase no limite' : 'ok']; }).sort((a, b) => 'rog'.indexOf(a[1]) - 'rog'.indexOf(b[1])).slice(0, 4);
+  
   return `<div class="card term dest-term"><b class="term-e ${est[1]}">${est[0]}</b>
     <div class="term-b"><i style="width:${Math.min(100, pg * 100)}%"></i><span class="hj" style="left:${pm * 100}%"><em>hoje</em></span></div>
     <div class="term-l"><span>Gastou <b>${brlCurto(gasto)}</b></span><span>${orc.length ? 'Planejado' : 'Média dos meses'} <b>${brlCurto(plano)}</b></span></div>
@@ -15571,7 +15538,7 @@ function carregarLeaflet() { if (LEAF) return LEAF; LEAF = new Promise((ok, er) 
 async function geoLugar(l) { if (l.Lat && l.Lng) return [num(l.Lat), num(l.Lng)];
   const q = [l.Nome, l.Cidade].filter(Boolean).join(', '); try { const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=pt-BR&q=' + encodeURIComponent(q)); const j = await r.json();
     if (j[0]) { const o = Object.assign({}, l, { Lat: +j[0].lat, Lng: +j[0].lon }); salvarItem('Lugares', o, ''); return [o.Lat, o.Lng]; }
-    if (l.Cidade) { const r2 = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(l.Cidade)); const j2 = await r2.json(); if (j2[0]) { salvarItem('Lugares', Object.assign({}, l, { Lat: +j2[0].lat, Lng: +j2[0].lon }), ''); return [+j2[0].lat, +j2[0].lon]; } } } catch (e) {} return null; }
+    if (l.Cidade) { const r2 = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(l.Cidade)); const j2 = await r2.json(); if (j2[0]) { salvarItem('Lugares', Object.assign({}, l, { Lat: +j2[0].lat, Lng: +j2[0].lon }), ''); return [+j2[0].lat, +j2[0].lon]; } } } catch {} return null; }
 async function abrirMapa() {
   abrirVeu(`<h2>Seus lugares</h2><div class="mp-leg"><span><i class="v"></i>Já fui</span><span><i class="q"></i>Quero ir</span><em id="mpSt"></em></div><div id="mapa" class="mp"></div>`, 'medio mapa-painel');
   let L; try { L = await carregarLeaflet(); } catch (e) { $('mapa').innerHTML = `<p class="nota">${esc(e.message)}</p>`; return; }
@@ -15593,7 +15560,7 @@ function carregarTesseract() { if (TESS) return TESS; TESS = new Promise((ok, er
 function escolherFotos() { return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = () => ok([...(i.files || [])]); i.click(); }); }
 async function notaFotoRef(ref) {
   const arqs = await escolherFotos(); if (!arqs.length) return;
-  const imgs = []; for (const a of arqs.slice(0, 12)) { try { const src = await reduzirGaleria(a); if (modoFirebase()) { const fid = 'n' + uid(); gravarFotoNuvem(fid, src); imgs.push(`<figure class="nb-img" contenteditable="false"><img data-f="${fid}" src=""></figure>`); } else imgs.push(`<figure class="nb-img" contenteditable="false"><img src="${src}"></figure>`); } catch (e) { /* imagem que não abriu */ } }
+  const imgs = []; for (const a of arqs.slice(0, 12)) { try { const src = await reduzirGaleria(a); if (modoFirebase()) { const fid = 'n' + uid(); gravarFotoNuvem(fid, src); imgs.push(`<figure class="nb-img" contenteditable="false"><img data-f="${fid}" src=""></figure>`); } else imgs.push(`<figure class="nb-img" contenteditable="false"><img src="${src}"></figure>`); } catch { /* imagem que não abriu */ } }
   if (!imgs.length) return toast('Não deu para abrir essa imagem.', true);
   const n = { ID: uid(), Titulo: '', Texto: '', Html: imgs.join('') + '<p><br></p>', Itens: [], Cor: 'Padrão', Pasta: '', Ref: ref, Pai: '', Fixa: '', Data: hojeIso(), Atualizado: agoraIso() };
   salvarItem('Notas', n, imgs.length > 1 ? imgs.length + ' fotos guardadas ✓' : 'Foto guardada ✓');
@@ -15660,23 +15627,23 @@ window.somBicho = id => { if (!liga('Sons') || Date.now() - _vozT < 2500 || docu
     coruja: () => { nota(390, 360, 0, .28, 'sine', .05); nota(400, 350, .4, .4, 'sine', .05); },
     passaros: () => { [0, .1, .19].forEach((t, i) => nota(2400 + i * 300, 3300, t, .07, 'sine', .03)); },
   }; v.cabra = v.ovelha; v.passarinho = v.passaros;
-  (v[id] || (() => { nota(820, 1300, 0, .1, 'sine', .04); nota(1100, 1500, .12, .08, 'sine', .03); }))(); } catch (e) {} };
+  (v[id] || (() => { nota(820, 1300, 0, .1, 'sine', .04); nota(1100, 1500, .12, .08, 'sine', .03); }))(); } catch {} };
 function som(tipo) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); const a = AUDIO, t0 = a.currentTime;
   const nota = (f, ini, dur, vol = .12, onda = 'sine') => { const o = a.createOscillator(), g = a.createGain(); o.type = onda; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
-  ({ ok: () => { nota(880, 0, .18); nota(1320, .08, .22); }, gota: () => { nota(1100, 0, .12, .1); nota(720, .05, .16, .08); }, aviso: () => { nota(660, 0, .25); nota(990, .18, .35); }, festa: () => { [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .3, .1)); } }[tipo] || (() => {}))(); } catch (e) {} }
-['touchend', 'click'].forEach(ev => document.addEventListener(ev, function libera() { try { if (liga('Sons')) { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } } catch (e) {} document.removeEventListener(ev, libera, true); }, true));
-async function avisar(t, b) { som('aviso'); try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(t, { body: b, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [80, 40, 80] }); else new Notification(t, { body: b, icon: 'icone-192.png' }); } catch (e) {} }
+  ({ ok: () => { nota(880, 0, .18); nota(1320, .08, .22); }, gota: () => { nota(1100, 0, .12, .1); nota(720, .05, .16, .08); }, aviso: () => { nota(660, 0, .25); nota(990, .18, .35); }, festa: () => { [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .3, .1)); } }[tipo] || (() => {}))(); } catch {} }
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, function libera() { try { if (liga('Sons')) { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } } catch {} document.removeEventListener(ev, libera, true); }, true));
+async function avisar(t, b) { som('aviso'); try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(t, { body: b, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [80, 40, 80] }); else new Notification(t, { body: b, icon: 'icone-192.png' }); } catch {} }
 const AVISADOS = new Set();
 function agendarAvisos() {
   if (!liga('AvisosCel') || !('Notification' in window) || Notification.permission !== 'granted') return;
   const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
   /* 63 · lembrete das notas */
-  try { const agoraIso = hoje + 'T' + pad(agora.getHours()) + ':' + pad(agora.getMinutes()), mem = ls.get('mdd_notalem') || []; T('Notas').filter(n => n.Lembrete && String(n.Lembrete) <= agoraIso && String(n.Lembrete) >= somaDias(hoje, -1) && !mem.includes(n.ID + n.Lembrete)).forEach(n => { mem.push(n.ID + n.Lembrete); ls.set('mdd_notalem', mem.slice(-60)); avisar('Lembrete: ' + tituloNota(n), String(n.Texto || '').slice(0, 80)); }); } catch (e) {}
+  try { const agoraIso = hoje + 'T' + pad(agora.getHours()) + ':' + pad(agora.getMinutes()), mem = ls.get('mdd_notalem') || []; T('Notas').filter(n => n.Lembrete && String(n.Lembrete) <= agoraIso && String(n.Lembrete) >= somaDias(hoje, -1) && !mem.includes(n.ID + n.Lembrete)).forEach(n => { mem.push(n.ID + n.Lembrete); ls.set('mdd_notalem', mem.slice(-60)); avisar('Lembrete: ' + tituloNota(n), String(n.Texto || '').slice(0, 80)); }); } catch {}
   /* 50 · estreia esperada: aviso no dia */
-  try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch (e) {}
+  try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch {}
   /* 20 · férias perto do prazo: aviso com 60, 30 e 7 dias (uma vez cada) */
   try { const fi = feriasInfo(), mem = ls.get('mdd_fer_av') || []; if (fi && agora.getHours() >= 9) fi.ps.filter(p => p.st === 'disponivel' && p.saldo > 0).forEach(p => { const n = difDias(hoje, p.limite), marco = [60, 30, 7].find(m => n <= m && n > (m === 60 ? 30 : m === 30 ? 7 : 0)), k = p.limite + ':' + marco;
-    if (marco && !mem.includes(k)) { mem.push(k); ls.set('mdd_fer_av', mem.slice(-30)); avisar(`Férias: faltam ${n} dias para o prazo`, `${p.saldo} dias para tirar até ${fmt(p.limite)}`); } }); } catch (e) {}
+    if (marco && !mem.includes(k)) { mem.push(k); ls.set('mdd_fer_av', mem.slice(-30)); avisar(`Férias: faltam ${n} dias para o prazo`, `${p.saldo} dias para tirar até ${fmt(p.limite)}`); } }); } catch {}
   itensDoDia(hoje).forEach(i => { if (!i.h) return; const [h, m] = i.h.split(':').map(Number), t = h * 60 + m, antes = i.rem ? 0 : 30 + (i.ida || 0), chave = hoje + i.t + i.h;
     if (t - antes <= min && t >= min && !AVISADOS.has(chave)) { AVISADOS.add(chave); avisar(i.rem ? 'Hora do remédio' : i.ida && t - min > 2 ? `Hora de sair para ${i.t}` : `${i.t} ${t - min <= 1 ? 'agora' : 'em ' + (t - min) + ' min'}`, i.rem ? `${i.t} · ${i.s || ''}` : [i.h, i.s].filter(Boolean).join(' · ')); } });
   T('Cartoes').filter(temCredito).forEach(c => { const s = situacaoCartao(c), chave = 'fat' + c.ID + s.vence; if (s.vence && difDias(hoje, s.vence) === 1 && agora.getHours() >= 9 && !AVISADOS.has(chave) && s.fatura > 0) { AVISADOS.add(chave); avisar(`Fatura do ${c.Nome} vence amanhã`, brl(s.fatura)); } });
@@ -15731,20 +15698,20 @@ const ocupado = () => $('veu').classList.contains('aberto') || E.sujo || (docume
 function tentarAtualizar() {
   if (!E.temNova) return;
   /* só troca com o app em segundo plano e sem nada aberto; se não der, a versão nova entra na próxima vez que abrir */
-  if (document.hidden && !ocupado()) { try { sessionStorage.setItem('mdd_atualizou', APP_VERSAO); } catch (e) {} location.reload(); }
+  if (document.hidden && !ocupado()) { try { sessionStorage.setItem('mdd_atualizou', APP_VERSAO); } catch {} location.reload(); }
 }
 async function checarVersao() {
   if (!/^https:|^http:\/\/localhost/.test(location.href) || !navigator.onLine || document.hidden) return;
   try { const r = await fetch('index.html?checar=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const txt = await r.text(), m = txt.match(/APP_VERSAO = '(\d+)'/);
     if (!m || +m[1] <= +APP_VERSAO) return;
     const nomes = (await caches.keys()).filter(n => /^mdd-v/.test(n)); for (const n of nomes) { const c = await caches.open(n); const resp = () => new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); await c.put('index.html', resp()); await c.put('./', resp()); }
-    try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) reg.update(); } catch (e) {}
-    avisarVersaoNova(); } catch (e) {}
+    try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) reg.update(); } catch {}
+    avisarVersaoNova(); } catch {}
 }
 setInterval(checarVersao, 15 * 60 * 1000); setTimeout(checarVersao, 20000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) tentarAtualizar(); else checarVersao(); });
 setInterval(() => { if (!document.hidden) tentarAtualizar(); }, 5000);
-try { const v = sessionStorage.getItem('mdd_atualizou'); if (v) { sessionStorage.removeItem('mdd_atualizou'); setTimeout(() => toast('App atualizado ✓'), 1500); } } catch (e) {}
+try { const v = sessionStorage.getItem('mdd_atualizou'); if (v) { sessionStorage.removeItem('mdd_atualizou'); setTimeout(() => toast('App atualizado ✓'), 1500); } } catch {}
 // ---------- Instalar como aplicativo: pergunta no primeiro acesso ----------
 let pedidoInstalar = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; document.body.classList.add('pode-instalar'); if ($('veu').querySelector('.inst')) perguntarInstalar(true); });
@@ -15772,7 +15739,7 @@ setTimeout(() => { if (E.codigos && E.codigos.length !== undefined) perguntarIns
     if (cel && (cel.disabled || !cel.querySelector(PZ) || cel.closest('.x3d'))) return; A = { cel, ld, x: e.clientX, y: e.clientY, id: e.pointerId, ok: false }; }, true);
   document.addEventListener('pointermove', e => { if (!A || e.pointerId !== A.id) return; const dx = e.clientX - A.x, dy = e.clientY - A.y;
     if (!A.ok) { if (Math.hypot(dx, dy) < 12) return; A.ok = true; const el = A.ld || A.cel.querySelector(PZ), r = el.getBoundingClientRect(), cs = getComputedStyle(el), g = el.cloneNode(true);
-      ['fontSize', 'fontFamily', 'lineHeight', 'color', 'background', 'borderRadius', 'boxShadow', 'textShadow', 'webkitTextStroke', 'filter', 'display', 'placeItems', 'alignItems', 'justifyContent'].forEach(k => { try { g.style[k] = cs[k]; } catch (er) {} });
+      ['fontSize', 'fontFamily', 'lineHeight', 'color', 'background', 'borderRadius', 'boxShadow', 'textShadow', 'webkitTextStroke', 'filter', 'display', 'placeItems', 'alignItems', 'justifyContent'].forEach(k => { try { g.style[k] = cs[k]; } catch {} });
       Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, zIndex: 80, pointerEvents: 'none', transition: 'none', animation: 'none' }); g.classList.add('arr-fant'); A.g = g; document.body.appendChild(g);
       if (A.cel) { A.idx = [...A.cel.parentNode.children].indexOf(A.cel); A.cel.click(); } vibrar(6); }
     A.g.style.transform = `translate(${dx}px, ${dy - 14}px) scale(1.18)`; const t = sob(e.clientX, e.clientY); document.querySelectorAll('.arr-sobre').forEach(x => x !== t && x.classList.remove('arr-sobre')); if (t) t.classList.add('arr-sobre');
@@ -15785,12 +15752,12 @@ setTimeout(() => { if (E.codigos && E.codigos.length !== undefined) perguntarIns
 /* Online mais firme: aviso no celular quando é a sua vez (com o app fechado) e aviso de internet caída durante a partida online. */
 const JG_NOMES_ON = { ld: 'Ludo', ul: 'Última!', tc: 'Truco', pf: 'Pife', ch: 'Cacheta', dc: 'Dominó', bu: 'Buraco', xz: 'Xadrez', dm: 'Damas' };
 async function avisoVez(id, nj, o) { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${o} jogou. Toque para jogar.`, tag: 'vez-' + id, renotify: true, icon: 'icone-192.png', badge: 'icone-192.png', data: { partida: id } };
-  if (r) r.showNotification(`Sua vez em ${nj}`, op); else new Notification(`Sua vez em ${nj}`, op); } catch (e) {} }
+  if (r) r.showNotification(`Sua vez em ${nj}`, op); else new Notification(`Sua vez em ${nj}`, op); } catch {} }
 const jogoOnAberto = () => { const v = $('veu'); if (!v || !v.classList.contains('aberto')) return false; return !!((E.tb && E.tb.modo === 'on' && E.tb.pid && v.querySelector('.tbx')) || (E.ldOn && v.querySelector('#ldTab')) || (E.ulOn && E.ul && E.ul.modo === 'on' && v.querySelector('#ulMesa')) || (E.bcOn && v.querySelector('.bcx'))); };
 function redeAviso() { const sem = !navigator.onLine && jogoOnAberto(); let el = document.querySelector('.rede-pill'); if (sem && !el) { el = document.createElement('div'); el.className = 'rede-pill'; el.innerHTML = `${ic('wifi')}<span>Sem internet: as jogadas vão quando a conexão voltar</span>`; document.body.appendChild(el); } else if (!sem && el) { el.classList.add('sai'); setTimeout(() => el.remove(), 300); } }
 addEventListener('offline', redeAviso);
 addEventListener('online', () => { const tinha = !!document.querySelector('.rede-pill'); redeAviso(); if (!tinha) return; toast('Conexão de volta ✓');
-  try { const T0 = E.tb; if (T0 && T0.modo === 'on' && T0.pid) { const p = (E.partidas || []).find(x => x.id === T0.pid); if (p) { const n = JSON.parse(p.est); if (n) { T0.s = n; tbDesenhar(); } } } } catch (e) {} });
+  try { const T0 = E.tb; if (T0 && T0.modo === 'on' && T0.pid) { const p = (E.partidas || []).find(x => x.id === T0.pid); if (p) { const n = JSON.parse(p.est); if (n) { T0.s = n; tbDesenhar(); } } } } catch {} });
 setInterval(() => { if (!document.hidden && !navigator.onLine) redeAviso(); }, 4000);
 
 /* Cutucar: quando o amigo demora para jogar numa partida online, um toque manda um lembrete para ele (no máximo um a cada 10 minutos). */
@@ -15801,36 +15768,36 @@ function cutucarBotao() { const p = partidaAberta(), eu = meuUid(); let el = doc
   if (!pode) { if (el) el.remove(); return; } const nome = String((p.nomes || {})[p.vez] || 'seu amigo').split(' ')[0];
   if (!el) { el = document.createElement('button'); el.className = 'cut-bt'; el.addEventListener('click', e => { e.stopPropagation(); cutucar(); }); document.body.appendChild(el); }
   el.innerHTML = `${ic('bell')}<span>Cutucar ${esc(nome)}</span>`; }
-async function cutucar() { const p = partidaAberta(); if (!p) return; const m = ls.get('mdd_cut') || {}; m[p.id] = Date.now(); ls.set('mdd_cut', m); const el = document.querySelector('.cut-bt'); if (el) { el.classList.add('sai'); setTimeout(() => el.remove(), 300); } vibrar([10, 30, 10]); try { jgSom('toc'); } catch (e) {}
-  try { await FB.mudarPartida(p.id, { cut: { de: meuUid(), t: Date.now() } }); toast('Cutucada enviada'); } catch (e) { toast('Não deu para cutucar agora.', true); } }
+async function cutucar() { const p = partidaAberta(); if (!p) return; const m = ls.get('mdd_cut') || {}; m[p.id] = Date.now(); ls.set('mdd_cut', m); const el = document.querySelector('.cut-bt'); if (el) { el.classList.add('sai'); setTimeout(() => el.remove(), 300); } vibrar([10, 30, 10]); try { jgSom('toc'); } catch {}
+  try { await FB.mudarPartida(p.id, { cut: { de: meuUid(), t: Date.now() } }); toast('Cutucada enviada'); } catch { toast('Não deu para cutucar agora.', true); } }
 function cutucadasRecebidas(l, eu) { const vis = ls.get('mdd_cut_visto') || {}; let mudou = false;
   l.forEach(p => { const c = p.cut; if (!c || c.de === eu || p.vez !== eu || p.fim || num(c.t) <= num(vis[p.id]) || Date.now() - num(c.t) > 30 * 60e3) return; vis[p.id] = num(c.t); mudou = true;
     const nome = String((p.nomes || {})[c.de] || 'Seu amigo').split(' ')[0], nj = (typeof TBJ !== 'undefined' && TBJ[p.jogo]) ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo';
-    try { som('gota'); } catch (e) {} vibrar([30, 40, 30]); toast(`${nome} está esperando você em ${nj}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) });
-    (async () => { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch (e) {} })(); });
+    try { som('gota'); } catch {} vibrar([30, 40, 30]); toast(`${nome} está esperando você em ${nj}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) });
+    (async () => { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch {} })(); });
   if (mudou) ls.set('mdd_cut_visto', vis); }
-setInterval(() => { if (document.hidden) return; try { cutucarBotao(); } catch (e) {} }, 15000);
+setInterval(() => { if (document.hidden) return; try { cutucarBotao(); } catch {} }, 15000);
 
 /* 1 · Cartão "Seu dia" com fundo ilustrado: muda com a hora (manhã, tarde, pôr do sol, noite) e com o tempo de verdade, se ligado no Jardim. */
-function cenaDoDia() { if (!liga('Ceu')) { try { delete document.body.dataset.sd; } catch (e) {} return ''; } const f = ceuAtivo() ? faseDoCeu() : 'noite', cl = cfg('ClimaReal', 'não') === 'sim' ? ((ls.get('mdd_clima') || {}).k || '') : '', noite = f === 'noite' || f === 'madrugada';
+function cenaDoDia() { if (!liga('Ceu')) { try { delete document.body.dataset.sd; } catch {} return ''; } const f = ceuAtivo() ? faseDoCeu() : 'noite', cl = cfg('ClimaReal', 'não') === 'sim' ? ((ls.get('mdd_clima') || {}).k || '') : '', noite = f === 'noite' || f === 'madrugada';
   const k = cl === 'chuva' || cl === 'tempestade' ? 'chuva' : cl === 'neve' ? 'neve' : cl === 'nublado' || cl === 'neblina' ? 'nublado' : f;
   const gotas = k === 'chuva' ? [...Array(26)].map((_, i) => `<i style="left:${(i * 37) % 100}%;--d:-${(i * 0.13) % 1.1}s;--t:${0.7 + (i % 5) * 0.08}s"></i>`).join('') : '';
   const flocos = k === 'neve' ? [...Array(22)].map((_, i) => `<i style="left:${(i * 41) % 100}%;--d:-${(i * 0.7) % 6}s;--t:${5 + (i % 4)}s;--s:${3 + i % 3}px"></i>`).join('') : '';
   const estrelas = noite ? [...Array(14)].map((_, i) => `<i style="left:${(i * 47 + 9) % 100}%;top:${(i * 31 + 5) % 55}%;--d:-${i * .4}s"></i>`).join('') : '';
   const cd = ls.get('mdd_clima') || {}, CL = { limpo: noite ? 'Céu limpo' : 'Ensolarado', nublado: 'Nublado', neblina: 'Neblina', chuva: 'Chuva', tempestade: 'Tempestade', neve: 'Neve' }, temp = cl && cd.tp != null ? `<span class="sd-temp"><b>${cd.tp}°</b>${CL[cl] || ''}</span>` : '';
-  try { document.body.dataset.sd = k; } catch (e) {}
+  try { document.body.dataset.sd = k; } catch {}
   return `${temp}<div class="sd-cena ${k} ${noite ? 'noite' : ''}" aria-hidden="true"><div class="sd-astro"></div>${estrelas ? `<div class="sd-est">${estrelas}</div>` : ''}${k === 'nublado' || k === 'chuva' ? '<div class="sd-nuv"><b></b><b></b></div>' : ''}${gotas ? `<div class="sd-chuva">${gotas}</div>` : ''}${flocos ? `<div class="sd-neve">${flocos}</div>` : ''}${cl === 'tempestade' ? '<div class="sd-raio"></div>' : ''}
     <svg class="sd-mor" viewBox="0 0 400 120" preserveAspectRatio="none"><path class="m1" d="M0 70 C70 40 130 55 200 62 C270 69 330 38 400 50 V120 H0Z"/><path class="m2" d="M0 92 C90 72 160 86 240 88 C310 90 360 74 400 80 V120 H0Z"/></svg></div>`; }
 
 
 /* 8 · Atalhos discretos na Início: as 4 ações mais usadas no botão +, só ícones pequenos */
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#veu [data-atalho]'); if (!b) return; try { const o = JSON.parse(b.dataset.atalho), m = ls.get('mdd_atalhos') || {}; const k = o[3] + (o[4] || ''); m[k] = { o, n: ((m[k] || {}).n || 0) + 1, t: Date.now() }; ls.set('mdd_atalhos', m); } catch (er) {} }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#veu [data-atalho]'); if (!b) return; try { const o = JSON.parse(b.dataset.atalho), m = ls.get('mdd_atalhos') || {}; const k = o[3] + (o[4] || ''); m[k] = { o, n: ((m[k] || {}).n || 0) + 1, t: Date.now() }; ls.set('mdd_atalhos', m); } catch {} }, true);
 function atalhosInicio() { const m = ls.get('mdd_atalhos') || {}, l = Object.values(m).filter(x => x.n >= 2).sort((a, b) => b.n - a.n || b.t - a.t).slice(0, 4); if (!l.length) return '';
   return `<div class="atalhos-ini">${l.map(({ o: [i, c, n, a, x] }) => `<button data-a="${a}" ${x} aria-label="${esc(n)}" title="${esc(n)}" style="--c:${c}">${ic(i)}</button>`).join('')}</div>`; }
 
 /* 4 · Personalizar o Início: arrastar o cartão pela alça para mudar a ordem */
 (function () { let A = null;
-  document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('#veu .pc-alca'); if (!h || !E.pers) return; const c = h.closest('.pcard'); A = { c, i: +c.dataset.i, y0: e.clientY, id: e.pointerId, cs: [...document.querySelectorAll('#veu .pcard')] }; c.classList.add('arrastando'); try { h.setPointerCapture(e.pointerId); } catch (er) {} e.preventDefault(); });
+  document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('#veu .pc-alca'); if (!h || !E.pers) return; const c = h.closest('.pcard'); A = { c, i: +c.dataset.i, y0: e.clientY, id: e.pointerId, cs: [...document.querySelectorAll('#veu .pcard')] }; c.classList.add('arrastando'); try { h.setPointerCapture(e.pointerId); } catch {} e.preventDefault(); });
   document.addEventListener('pointermove', e => { if (!A || e.pointerId !== A.id) return; const dy = e.clientY - A.y0; A.c.style.transform = `translateY(${dy}px)`; const meio = A.c.getBoundingClientRect(); let alvo = A.i;
     A.cs.forEach((x, j) => { if (x === A.c) return; const r = x.getBoundingClientRect(), m = r.top + r.height / 2; if (j > A.i && meio.top + meio.height / 2 > m) alvo = Math.max(alvo, j); if (j < A.i && meio.top + meio.height / 2 < m) alvo = Math.min(alvo, j); });
     A.alvo = alvo; A.cs.forEach((x, j) => { if (x === A.c) return; const h = A.c.offsetHeight + 8; x.style.transform = j > A.i && j <= alvo ? `translateY(${-h}px)` : j < A.i && j >= alvo ? `translateY(${h}px)` : ''; }); });
@@ -15839,14 +15806,14 @@ function atalhosInicio() { const m = ls.get('mdd_atalhos') || {}, l = Object.val
 /* 12 · Agenda (semana): segure um compromisso e arraste para outro dia ou horário */
 (function () { let A = null, timer = 0, bloq = 0; const PX = 52;
   document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#agSemG .sg-b[data-a="editarComp"]'); if (b) e.preventDefault(); if (!b || e.button > 0) return; const c = T('Compromissos').find(x => x.ID === b.dataset.id); if (!c || (c.Repetir && c.Repetir !== 'Não')) return;
-    const st = { b, c, x: e.clientX, y: e.clientY, id: e.pointerId }; clearTimeout(timer); timer = setTimeout(() => { st.t0 = b.getBoundingClientRect().top; A = st; b.classList.add('arrastando'); vibrar(12); try { b.setPointerCapture(e.pointerId); } catch (er) {} }, 320); A = null; st.pend = true; document.addEventListener('pointerup', () => clearTimeout(timer), { once: true }); }, true);
+    const st = { b, c, x: e.clientX, y: e.clientY, id: e.pointerId }; clearTimeout(timer); timer = setTimeout(() => { st.t0 = b.getBoundingClientRect().top; A = st; b.classList.add('arrastando'); vibrar(12); try { b.setPointerCapture(e.pointerId); } catch {} }, 320); A = null; st.pend = true; document.addEventListener('pointerup', () => clearTimeout(timer), { once: true }); }, true);
   document.addEventListener('pointermove', e => { if (!A) { if (timer && Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) > 6) clearTimeout(timer); return; } if (e.pointerId !== A.id) return; e.preventDefault(); A.b.style.translate = `${e.clientX - A.x}px ${e.clientY - A.y}px`; A.b.style.zIndex = 9;
     document.querySelectorAll('#agSemG .sg-corpo.alvo').forEach(x => x.classList.remove('alvo')); const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('sg-corpo')); if (el) el.classList.add('alvo'); }, { passive: false });
   const fim = e => { clearTimeout(timer); if (!A || e.pointerId !== A.id) return; const a = A; A = null; bloq = Date.now(); a.b.classList.remove('arrastando');
     const el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('sg-corpo')); document.querySelectorAll('#agSemG .sg-corpo.alvo').forEach(x => x.classList.remove('alvo'));
     if (!el) { a.b.style.translate = ''; return; } const r = el.getBoundingClientRect(), topo = a.t0 + (e.clientY - a.y) - r.top, h0 = +el.dataset.h0, m = Math.max(0, Math.round(((topo / PX) + h0) * 4) * 15), hora = pad(Math.min(23, Math.floor(m / 60))) + ':' + pad(m % 60);
     const novo = Object.assign({}, a.c, { Data: el.dataset.d, Hora: hora }); E.diaAgenda = el.dataset.d; salvarItem('Compromissos', novo, `${a.c.Titulo || 'Compromisso'} → ${fmtCurto(el.dataset.d)} às ${hora}`); };
-  document.addEventListener('pointerup', fim); document.addEventListener('pointercancel', e => { clearTimeout(timer); if (A) { A.b.style.translate = ''; A.b.classList.remove('arrastando'); A = null; } });
+  document.addEventListener('pointerup', fim); document.addEventListener('pointercancel', () => { clearTimeout(timer); if (A) { A.b.style.translate = ''; A.b.classList.remove('arrastando'); A = null; } });
   document.addEventListener('click', e => { if (Date.now() - bloq < 400 && e.target.closest && e.target.closest('#agSemG')) { e.stopPropagation(); e.preventDefault(); } }, true); })();
 
 /* 19 · presença do mês em PDF (usa a impressão do celular: "Salvar como PDF") */
@@ -15910,7 +15877,7 @@ function citacoes() { const out = []; T('Livros').forEach(l => String(l.Favorito
 function cartaoCitacao() { const cs = citacoes(); if (!cs.length) return ''; const i = (E.citI == null ? Math.floor(Date.now() / 864e5) : E.citI) % cs.length, c = cs[i];
   return `<div class="card cit-card" data-a="citOutra"><span class="cit-q">“</span><p>${esc(c.t.replace(/^["“]|["”]$/g, ''))}</p><small>${esc(c.l.Titulo)}${c.l.Autor ? ' · ' + esc(c.l.Autor) : ''}</small>${cs.length > 1 ? `<em>${i + 1}/${cs.length} · toque para outra</em>` : ''}</div>`; }
 /* 45 · flashcards por matéria */
-const flashTodos = () => { try { return JSON.parse(cfg('Flash', '{}')) || {}; } catch (e) { return {}; } };
+const flashTodos = () => { try { return JSON.parse(cfg('Flash', '{}')) || {}; } catch { return {}; } };
 const flashDe = d => flashTodos()[d] || [];
 function flashSalva(d, lista) { const t = flashTodos(); t[d] = lista; salvarConfig({ Flash: JSON.stringify(t) }, ''); }
 function cartaoFlash(nome) { const fs = flashDe(nome), sabe = fs.filter(f => f.ok >= 2).length;
@@ -15941,7 +15908,7 @@ Object.assign(ACOES, {
 
 /* busca nos históricos de folgas e férias sem perder o foco */
 document.addEventListener('input', e => { const id = e.target && e.target.id; if (id !== 'fgBusca' && id !== 'ferBusca') return; const v = e.target.value, pos = e.target.selectionStart;
-  if (id === 'fgBusca') E.fgQ = v; else E.ferQ = v; clearTimeout(window._hbT); window._hbT = setTimeout(() => { const y = scrollY; render(); scrollTo(0, y); const el = $(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) {} } }, 180); });
+  if (id === 'fgBusca') E.fgQ = v; else E.ferQ = v; clearTimeout(window._hbT); window._hbT = setTimeout(() => { const y = scrollY; render(); scrollTo(0, y); const el = $(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }, 180); });
 
 /* ===== Saúde v322 ===== */
 /* 54 · sono */
@@ -15962,7 +15929,7 @@ function cartaoPadroes() { const ds = T('Diario').filter(d => num(d.Humor)), out
 function estoqueRem(r) { const q = num(String(r.Quantidade || '').replace(',', '.').match(/\d+([.,]\d+)?/) ? String(r.Quantidade).replace(',', '.').match(/\d+(\.\d+)?/)[0] : 0), n = horasDe(r.Horarios).length;
   if (!q || !n || !(r.EmUso === true || r.EmUso === 'true')) return null; const usado = Math.max(0, difDias(String(r.QtdData || hojeIso()).slice(0, 10), hojeIso())) * n; return { resta: q - usado, dias: Math.floor((q - usado) / n) }; }
 /* 57 · peso e medidas */
-const medidas = () => { try { return (JSON.parse(cfg('Medidas', '[]')) || []).sort((a, b) => String(a.d).localeCompare(b.d)); } catch (e) { return []; } };
+const medidas = () => { try { return (JSON.parse(cfg('Medidas', '[]')) || []).sort((a, b) => String(a.d).localeCompare(b.d)); } catch { return []; } };
 function cartaoMedidas() { const ms = medidas(), ps = ms.filter(m => num(m.peso));
   if (!ms.length) return `<div class="card med-card" data-a="novaMedida"><div class="sec">Peso e medidas</div><p class="nota">Toque para registrar seu peso e medidas.</p></div>`;
   const ult = ms[ms.length - 1], pri = ps[0], u = ps[ps.length - 1], dif = pri && u ? num(u.peso) - num(pri.peso) : 0, W = 300, H = 70;
@@ -15981,7 +15948,7 @@ Object.assign(ACOES, {
     salvar: o => { E.nota.Lembrete = o.d ? `${o.d}T${o.h || '09:00'}` : ''; gravarNota(true); toast(E.nota.Lembrete ? 'Vou te lembrar ✓' : 'Lembrete tirado'); desenharNota(); }, excluir: n.Lembrete && (() => { E.nota.Lembrete = ''; gravarNota(true); desenharNota(); }) }); },
   notaDitar: () => { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return toast('Este celular não deixa ditar aqui.', true); desenharNota(); const rec = new R(); rec.lang = 'pt-BR'; rec.interimResults = false; rec.continuous = false;
     toast('Pode falar…'); rec.onresult = ev => { const t = [...ev.results].map(x => x[0].transcript).join(' ').trim(); if (!t) return; const ed = document.querySelector('#veu .nb-body, #veu [contenteditable="true"]'); if (ed) { ed.insertAdjacentHTML('beforeend', `<p>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</p>`); ed.dispatchEvent(new Event('input', { bubbles: true })); } toast('Texto colocado na nota ✓'); };
-    rec.onerror = () => toast('Não deu para ouvir. Tente de novo.', true); try { rec.start(); } catch (e) {} },
+    rec.onerror = () => toast('Não deu para ouvir. Tente de novo.', true); try { rec.start(); } catch {} },
   notaPdf: () => { gravarNota(true); const n = E.nota, corpo = n.Html || esc(n.Texto || '').replace(/\n/g, '<br>');
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(tituloNota(n))}</title><style>body{font:15px/1.6 system-ui,sans-serif;color:#222;margin:32px;max-width:720px}h1{font-size:26px;margin:0 0 4px}small{color:#888}.nb-ck{display:flex;gap:8px}.nb-ck.sub{margin-left:26px}.nb-cb{width:14px;height:14px;border:1.5px solid #888;border-radius:4px;flex:none;margin-top:5px}.nb-ck.ok .nb-ct{text-decoration:line-through;color:#888}table{border-collapse:collapse}td{border:1px solid #ddd;padding:4px 8px}img{max-width:100%}.nb-call{background:#f4f1ea;border-radius:10px;padding:8px 12px;display:flex;gap:8px}</style></head><body><h1>${n.Icone ? n.Icone + ' ' : ''}${esc(tituloNota(n))}</h1><small>${fmt(n.Data || hojeIso())}</small><div>${corpo}</div><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
     const w = window.open('', '_blank'); if (!w) return toast('Libere as janelas para baixar o PDF.', true); w.document.open(); w.document.write(html); w.document.close(); },
@@ -16004,19 +15971,19 @@ async function conqImagem(id) { const c = (typeof conquistas === 'function' ? co
   const pal = String(c.desc).split(' '); let ln = '', y = 1000; pal.forEach(w => { if (g.measureText(ln + w).width > 880) { g.fillText(ln, W / 2, y); ln = ''; y += 56; } ln += w + ' '; }); g.fillText(ln, W / 2, y);
   g.fillStyle = 'rgba(255,255,255,.45)'; g.font = '600 34px system-ui'; g.fillText('Meu dia a dia', W / 2, H - 70);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')), arq = new File([blob], 'conquista.png', { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq], title: c.nome }); } catch (e) {} return; }
+  if (navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq], title: c.nome }); } catch {} return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'conquista.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Imagem salva ✓'); }
 Object.assign(ACOES, { conqImg: ({ id }) => conqImagem(id), rkPer: ({ v }) => { E.rkTodo = !!v; verPlacar(); } });
 
 /* ===== Jogos v327 ===== */
 /* 76 · números por jogo, gravados no fim de cada partida */
 const _jgResultado = jgResultado;
-jgResultado = function (tipo) { try { jgRegistra(tipo); } catch (e) {} return _jgResultado(tipo); };
+jgResultado = function (tipo) { try { jgRegistra(tipo); } catch {} return _jgResultado(tipo); };
 function jgRegistra(tipo) { const v = $('veu'), t = v && v.querySelector('.painel.jgx .jgx-h b'), n = t && t.textContent.trim(); if (!n || /^(Como jogar|Conquistas|Personalizar|Meus números)$/.test(n)) return;
   const k = n + tipo; if (jgRegistra.u === k && Date.now() - jgRegistra.t < 4000) return; jgRegistra.u = k; jgRegistra.t = Date.now();
   const r = jgRec(), num_ = Object.assign({}, r.num), x = jgN(r, n); x[tipo] = num(x[tipo]) + 1; x.s = tipo === 'v' ? num(x.s) + 1 : 0; x.m = Math.max(num(x.m), x.s); x.u = hojeIso(); num_[n] = x; jgSalvar('num', num_); if (tipo === 'v') { const sv = jgRec().semV || {}; jgSalvar('semV', { i: semanaIni(), n: (sv.i === semanaIni() ? num(sv.n) : 0) + 1 }); }
   const ds = jgDesafio(); if (tipo === 'v' && n === ds.n && jgRec().des !== hojeIso()) { jgSalvar('des', hojeIso()); jgSalvar('desN', num(jgRec().desN) + 1); jgGanha(30, 1600); setTimeout(() => toast('Desafio do dia cumprido! +30 moedas'), 1800); }
-  try { torneioCheca(); jgConqCheck(); } catch (e) {} }
+  try { torneioCheca(); jgConqCheck(); } catch {} }
 function jgNumeros() { const r = jgRec(), l = Object.entries(r.num || {}).map(([n, x]) => [n, jgN(r, n)]).sort((a, b) => (b[1].v + b[1].e + b[1].d) - (a[1].v + a[1].e + a[1].d));
   const tot = l.reduce((a, [, x]) => [a[0] + x.v, a[1] + x.v + x.e + x.d], [0, 0]);
   abrirVeu(`${jgTopo('Meus números')}<div class="jn">
@@ -16041,7 +16008,7 @@ function torneioCheca() { const t = torneioDe(1); if (t.l.length > 1 && t.l[0].u
 /* 80 · dicas para iniciantes (desligáveis) */
 const JG_DICAS = { Xadrez: ['Comece levando os cavalos e os bispos para o centro.', 'Faça o roque cedo para proteger o rei.', 'Antes de mexer, veja o que o outro está ameaçando.'], Damas: ['Peças na beirada são mais difíceis de capturar.', 'Capturar é obrigatório: use isso para armar trocas.'], 'Quatro em linha': ['A coluna do meio é a mais forte.', 'Bloqueie quando o outro tiver três em linha.'], Reversi: ['Os cantos nunca podem ser virados: guarde-os.', 'Evite as casas vizinhas dos cantos no começo.'], 'Jogo da velha': ['Começando, jogue no centro ou num canto.'], Ludo: ['Saia com mais de uma peça para ter opções.', 'Casas com estrela são seguras.'], 'Última!': ['Guarde as cartas especiais para o final.', 'Troque a cor quando o próximo tiver poucas cartas.'], Paciência: ['Libere primeiro as colunas com mais cartas viradas.', 'Ases vão direto para cima.'], Truco: ['Peça truco quando tiver uma manilha.', 'Às vezes vale blefar com a mão fraca.'], Buraco: ['Junte cartas do mesmo naipe para fazer canastra.', 'Cuidado ao descartar: o outro pode pegar o lixo.'], Pife: ['Guarde cartas que formam sequência ou trinca.'], Pontinhos: ['Não feche o terceiro lado de uma caixinha: o outro fecha o quarto.'], Sudoku: ['Comece pelas linhas com mais números.'], Memória: ['Vire primeiro cartas que você ainda não viu.'], Reinos: ['Defenda as fronteiras do seu reino antes de atacar.'], Cobrinha: ['Ande pelas bordas no começo para ter espaço.'] };
 const _abrirVeuJg = abrirVeu;
-abrirVeu = function (...a) { const r = _abrirVeuJg.apply(this, a); try { jgDica(); } catch (e) {} return r; };
+abrirVeu = function (...a) { const r = _abrirVeuJg.apply(this, a); try { jgDica(); } catch {} return r; };
 function jgDica() { if (ls.get('mdd_dicas_off')) return; const t = $('veu').querySelector('.painel.jgx .jgx-h b'), n = t && t.textContent.trim(), l = n && JG_DICAS[n]; if (!l || E.jgDicaUlt === n) { if (!n) E.jgDicaUlt = ''; return; } E.jgDicaUlt = n;
   const m = ls.get('mdd_dica_dia') || {}; if (m[n] === hojeIso()) return; m[n] = hojeIso(); ls.set('mdd_dica_dia', m);
   setTimeout(() => toast('Dica: ' + l[Math.floor(paraDate(hojeIso()).getTime() / 864e5) % l.length], false, { txt: 'Desligar', fn: () => { ls.set('mdd_dicas_off', 1); toast('Dicas desligadas. Dá para religar em Meus números.'); } }), 700); }
@@ -16052,11 +16019,11 @@ function emoteBotao() { const p = partidaAberta(); let el = document.querySelect
 function emoteFolha() { let f = document.querySelector('.emo-f'); if (f) return f.remove(); f = document.createElement('div'); f.className = 'emo-f'; f.innerHTML = JG_EMO.map(e => `<button>${e}</button>`).join('');
   f.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); f.remove(); emoteManda(b.textContent); }); document.body.appendChild(f); }
 async function emoteManda(e) { const p = partidaAberta(); if (!p) return; if (Date.now() - num(emoteManda.t) < 2500) return; emoteManda.t = Date.now(); emoteMostra(e, 'Você'); vibrar(8);
-  try { await FB.mudarPartida(p.id, { emo: { de: meuUid(), t: Date.now(), e } }); } catch (x) { toast('Não deu para mandar agora.', true); } }
+  try { await FB.mudarPartida(p.id, { emo: { de: meuUid(), t: Date.now(), e } }); } catch { toast('Não deu para mandar agora.', true); } }
 function emoteMostra(e, quem) { const d = document.createElement('div'); d.className = 'emo-bolha'; d.innerHTML = `<b>${esc(e)}</b><small>${esc(quem)}</small>`; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function emotesRecebidos(l, eu) { const ab = partidaAberta(); l.forEach(p => { const m = p.emo; if (!m || m.de === eu || !JG_EMO.includes(m.e) || Date.now() - num(m.t) > 20000) return; const vis = emotesRecebidos.v = emotesRecebidos.v || {}; if (num(vis[p.id]) >= num(m.t)) return; vis[p.id] = num(m.t);
-  if (ab && ab.id === p.id) { emoteMostra(m.e, String((p.nomes || {})[m.de] || 'Amigo').split(' ')[0]); try { jgSom('toc'); } catch (x) {} } }); }
-setInterval(() => { if (document.hidden) return; try { emoteBotao(); } catch (e) {} }, 2000);
+  if (ab && ab.id === p.id) { emoteMostra(m.e, String((p.nomes || {})[m.de] || 'Amigo').split(' ')[0]); try { jgSom('toc'); } catch {} } }); }
+setInterval(() => { if (document.hidden) return; try { emoteBotao(); } catch {} }, 2000);
 Object.assign(ACOES, { jgNumeros: () => jgNumeros() });
 
 /* ===== Jardim v329 ===== */
@@ -16069,7 +16036,7 @@ const JD_MIS = [
   ['nota', 'Crie 2 anotações', 2, () => T('Notas').filter(n => String(n.Data).slice(0, 10) >= semanaIni()).length]
 ];
 function jdMissoes() { const k = Math.floor(paraDate(semanaIni()).getTime() / (7 * 864e5)), l = JD_MIS.slice(); for (let i = 0; i < 2; i++) l.splice((k + i * 3) % l.length, 1);
-  const pegas = (lojaDados().r || []); return l.map(([id, t, alvo, f]) => { let v = 0; try { v = f(); } catch (e) {} return { id, t, alvo, v: Math.min(v, alvo), ok: v >= alvo, pegou: pegas.includes('mis:' + semanaIni() + ':' + id) }; }); }
+  const pegas = (lojaDados().r || []); return l.map(([id, t, alvo, f]) => { let v = 0; try { v = f(); } catch {} return { id, t, alvo, v: Math.min(v, alvo), ok: v >= alvo, pegou: pegas.includes('mis:' + semanaIni() + ':' + id) }; }); }
 function jdMissoesCard() { if (!jardimEstado()) return ''; const ms = jdMissoes(), falta = 6 - ((paraDate(hojeIso()).getDay() + 6) % 7);
   return `<div class="card jd-mis"><div class="tsec"><b>Missões da semana</b><small>${falta ? `faltam ${plural(falta + 1, 'dia', 'dias')}` : 'último dia'}</small></div>${ms.map(m => `<div class="jm ${m.pegou ? 'pegou' : m.ok ? 'ok' : ''}"><div class="jm-t"><b>${esc(m.t)}</b><div class="jm-bar"><i style="width:${m.v / m.alvo * 100}%"></i></div></div>${m.pegou ? `<em>${ic('check')}</em>` : m.ok ? `<button class="jm-pega" data-a="jdMissao" data-v="${m.id}">+40</button>` : `<small>${m.v}/${m.alvo}</small>`}</div>`).join('')}</div>`; }
 /* 89 · raridade dos bichos e ovo surpresa */
@@ -16081,7 +16048,7 @@ function ovoHtml() { const falta = LOJA.animais.filter(x => !lojaTem('ani:' + x[
 function lojaOvo() { const l = LOJA.animais.filter(x => !lojaTem('ani:' + x[0])); if (!l.length) return; if (moedas() < OVO_PRECO) return toast(`Faltam ${OVO_PRECO - moedas()} moedas`, true);
   if (E.ljConf !== 'ovo') { E.ljConf = 'ovo'; vibrar(8); return telaLoja(); } E.ljConf = '';
   const pesos = l.map(x => ({ r1: 6, r2: 3, r3: 1 })[rarDe(x[3])[1]]), tot = pesos.reduce((a, b) => a + b, 0); let s = Math.random() * tot, k = 0; while (s > pesos[k]) { s -= pesos[k]; k++; }
-  const x = l[Math.min(k, l.length - 1)]; if (!lojaComprar('ani:' + x[0], OVO_PRECO)) return; telaLoja(); setTimeout(() => toast(`Saiu: ${x[2]} · ${rarDe(x[3])[0]}!`), 200); try { jgFx.confete(); } catch (e) {} }
+  const x = l[Math.min(k, l.length - 1)]; if (!lojaComprar('ani:' + x[0], OVO_PRECO)) return; telaLoja(); setTimeout(() => toast(`Saiu: ${x[2]} · ${rarDe(x[3])[0]}!`), 200); try { jgFx.confete(); } catch {} }
 /* 90 · ofertas da semana (30% off) */
 function ofertasLoja(item) { const k = Math.floor(paraDate(semanaIni()).getTime() / (7 * 864e5)), l = [].concat(LOJA.animais.map(x => ['ani:' + x[0], x[2], x[3]]), LOJA.jardim.filter(x => !EPOCA_ENF[x[0]]).map(x => ['jd:' + x[0], x[2], x[3]]));
   const of = []; for (let i = 0; of.length < 3 && i < 40; i++) { const x = l[(k * 13 + i * 17) % l.length]; if (!of.includes(x)) of.push(x); }
@@ -16101,13 +16068,13 @@ function travaTelaHtml() { const n = { financeiro: 'Finanças', diario: 'Diário
   return `<div class="trv"><div class="trv-i">${ic('lock')}</div><h2>${n} protegida</h2><p>Use a digital ou o rosto para abrir.</p><button class="btnp" data-a="travaTela">Desbloquear</button></div>`; }
 async function travaTela() { const t = ls.get(TRAVA); if (!t) return render();
   try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: deB64(t.id) }], userVerification: 'required', timeout: 60000 } });
-    E.destr = Object.assign({}, E.destr, { [E.tela]: 1 }); vibrar(); render(); } catch (e) { toast('Não reconheceu. Tente de novo.', true); } }
+    E.destr = Object.assign({}, E.destr, { [E.tela]: 1 }); vibrar(); render(); } catch { toast('Não reconheceu. Tente de novo.', true); } }
 /* 96 · tutorial curto na primeira vez de cada tela */
 const TUT = { presenca: 'Toque num dia para ver e marcar compromissos. O + cria um novo.', financeiro: 'Toque no + para lançar um gasto. Dá até para falar.', habitos: 'Toque no círculo para marcar o hábito de hoje.', estudos: 'Cada matéria guarda notas, provas e trabalhos.', leitura: 'Adicione um livro e atualize a página onde parou.', filmes: 'Marque o que quer ver e dê nota no que já viu.', diario: 'Escolha como foi o dia e escreva o que quiser.', treinos: 'Faça check-in e acompanhe o peso e as cargas.', notas: 'Digite / dentro de uma nota para ver os blocos.', conversas: 'Converse com amigos e mande itens do app.', jogos: 'O desafio do dia vale moedas extras.', farmacia: 'Cadastre os remédios para receber os lembretes.', datas: 'Aniversários e datas especiais avisam antes.', lugares: 'Guarde lugares que quer conhecer ou já foi.', metas: 'Divida a meta em passos e marque o progresso.', jardim: 'Os hábitos fazem a planta crescer. A loja usa as moedas.', foco: 'Escolha o tempo e foque sem distração.' };
 function tutTela() { const t = E.tela, tx = TUT[t]; if (!tx || cfg('Tutorial', 'sim') === 'não' || telaTravada(t)) return; const v = ls.get('mdd_tut') || []; if (v.includes(t)) return;
   const m = $('main'), h = m && m.querySelector('.cabeca'); if (!h || m.querySelector('.tut')) return;
   h.insertAdjacentHTML('afterend', `<div class="tut">${ic('info')}<p>${tx}</p><button data-a="tutOk" data-v="${t}">Entendi</button></div>`); }
-setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch (e) {} }, 60000);
+setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch {} }, 60000);
 Object.assign(ACOES, {
   travaTela: () => travaTela(),
   travaOnde: () => { const ks = Object.keys(TRAVA_OP), n = ks[(ks.indexOf(travaOnde()) + 1) % ks.length]; ls.set('mdd_trava_onde', n); E.destr = {}; document.body.classList.remove('travado'); toast('Digital: ' + TRAVA_OP[n][0]); render(); },
@@ -16115,17 +16082,17 @@ Object.assign(ACOES, {
 });
 
 /* ===== App Android: widget de humor ===== */
-function noApp() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+function noApp() { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch { return false; } }
 function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W) return;
   const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h), ds = new Set(T('Diario').filter(x => num(x.Humor) || x.Texto).map(x => String(x.Data).slice(0, 10)));
   let seq = 0, k = ds.has(h) ? h : somaDias(h, -1); while (ds.has(k)) { seq++; k = somaDias(k, -1); }
   const o = { humor: num(d && d.Humor), dia: h, seq }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
 window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
-  if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch (e) { return false; } };
-if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch (e) {} }, 4000); }
+  if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch { return false; } };
+if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch {} }, 4000); }
 
 /* Painel: contas de teste excluídas deixam de contar (o registro fica, só não entra na conta) */
-Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch (e) {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
+Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
   toast(`Não contar ${novas.length === 1 ? 'esta conta excluída' : novas.length + ' contas excluídas'}?`, false, { txt: 'Não contar', fn: () => { salvarConfig({ DnOcultas: JSON.stringify(o.concat(novas)) }, ''); pintarPainelDono(); toast('Pronto'); } }); } });
 
 /* Sem conta: convite compacto flutuando no topo, uma vez por abertura ("x" = 5 dias sem mostrar) */
@@ -16141,7 +16108,7 @@ function telaAjustesFb() {
   const sw = on => `<span class="aj2-sw ${on ? 'on' : ''}"></span>`, ln = (a, x, ico, t, dir = '') => `<button class="aj2-l" data-a="${a}" ${x}>${ico}<b>${t}</b>${dir}${dir && /aj2-sw/.test(dir) ? '' : ic('chev')}</button>`;
   const sub = t => `<small>${esc(t)}</small>`, notif = liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted';
   const g = (tit, l) => `<div class="aj2-t">${tit}</div><div class="aj2-g">${l.filter(Boolean).join('')}</div>`;
-  let uid = ''; try { uid = PonteFB.uid(); } catch (e) {}
+  let uid = ''; try { uid = PonteFB.uid(); } catch {}
   return `${cab('', 'Ajustes')}
   <button class="aj2-eu" data-a="editarCfg" data-g="perfil"><span class="av" style="${av.st}">${/url\(/.test(av.st) ? '' : av.html || esc((nome[0] || 'V').toUpperCase())}</span><span class="t"><b>${esc(nome || 'Seu perfil')}</b><small>${conv ? 'Sem conta' : esc((u && u.email) || '')}</small></span>${ic('chev')}</button>
   ${conv ? `<button class="aj2-conv" data-a="virarConta">${G_SVG}<span>Conecte-se com sua conta</span>${ic('chev')}</button>` : ''}
@@ -16173,10 +16140,10 @@ function caberLinha() {
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);
   document.querySelectorAll('#main .stk-n, #main .stk-s').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
-(() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch (e) {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
+(() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
 
 /* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */
-(() => { const p0 = ACOES.pickOp; ACOES.pickOp = function (x) { const r = p0.apply(this, arguments); try { if (x && x.campo === 'f_Tema') { const h = $('f_EscuroHoras'); const c = h && h.closest('.campo'); if (c) c.hidden = x.v !== 'Pelo horário'; } } catch (e) {} return r; }; })();
+(() => { const p0 = ACOES.pickOp; ACOES.pickOp = function (x) { const r = p0.apply(this, arguments); try { if (x && x.campo === 'f_Tema') { const h = $('f_EscuroHoras'); const c = h && h.closest('.campo'); if (c) c.hidden = x.v !== 'Pelo horário'; } } catch {} return r; }; })();
 
 /* Nomes das opções (temas, cores, fundos) cabem numa linha */
 function caberNomesVeu() { document.querySelectorAll('#veu .visuais:not(.fechado), #veu .paletas:not(.fechado)').forEach(g => { const bs = [...g.querySelectorAll(':scope > button > b')]; if (!bs.length) return; bs.forEach(b => b.style.fontSize = ''); let f = parseFloat(getComputedStyle(bs[0]).fontSize), n = 0; while (bs.some(b => b.scrollWidth > b.clientWidth) && f > 8 && n++ < 20) { f -= .5; bs.forEach(b => b.style.fontSize = f + 'px'); } }); }
@@ -16224,7 +16191,7 @@ const CFX_ALVOS = [['.bcx.tc.cassino .tc-mesa', 'cassino'], ['html[data-bxm="cas
 function poeCenasFx() { if (!document.getElementById('veu')) return; CFX_ALVOS.forEach(([sel, t]) => document.querySelectorAll(sel.startsWith('html') ? sel : '#veu ' + sel).forEach(el => { if (!el.querySelector(':scope > .cfx')) { el.insertAdjacentHTML('afterbegin', cenaFx(t)); cfxSincroniza(el.querySelector(':scope > .cfx')); } }));
   document.querySelectorAll('#veu .xz-tab:not(.temp) > .cfx, #veu .pcx:not(.aq) > .cfx').forEach(x => x.remove());
   if (document.documentElement.dataset.bxm !== 'cassino') document.querySelectorAll('#veu .bc-mesa > .cfx').forEach(x => { if (!x.parentElement.closest('.bcx.tc.cassino')) x.remove(); }); }
-(() => { let ag = 0; const obs = new MutationObserver(ms => { if (ag || !ms.some(m => m.addedNodes.length && !(m.target.closest && m.target.closest('[contenteditable], .chat, .ch-msgs')))) return; ag = requestAnimationFrame(() => { ag = 0; try { poeCenasFx(); } catch (e) {} }); }); const ini = () => { const v = document.getElementById('veu'); if (v) obs.observe(v, { childList: true, subtree: true }); else setTimeout(ini, 500); }; ini(); })();
+(() => { let ag = 0; const obs = new MutationObserver(ms => { if (ag || !ms.some(m => m.addedNodes.length && !(m.target.closest && m.target.closest('[contenteditable], .chat, .ch-msgs')))) return; ag = requestAnimationFrame(() => { ag = 0; try { poeCenasFx(); } catch {} }); }); const ini = () => { const v = document.getElementById('veu'); if (v) obs.observe(v, { childList: true, subtree: true }); else setTimeout(ini, 500); }; ini(); })();
 
 // ========== Rouba-Monte ==========
 const RM_LS = 'mdd_rm';
@@ -16286,7 +16253,7 @@ Object.assign(ACOES, { jogoRouba: () => jogoRouba(), rmN: ({ v }) => { E.rmEsc.n
    ===================================================================== */
 IC.ntLado = '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>'; IC.ntExp = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'; IC.ntRed = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
 const NT_DOC_GRANDE = 60000, NT_DOC_VOLTA = 40000, NT_DOC_MAX = 950000;
-const ntTam = o => { try { return JSON.stringify(o).length; } catch (e) { return 0; } };
+const ntTam = o => { try { return JSON.stringify(o).length; } catch { return 0; } };
 /** Documento do Firestore de uma nota: pequeno → um de 16 grupos pelo ID; grande → documento só dela (com folga para não ficar trocando). */
 function ntDocFb(o, atual) {
   const id = String((o && o.ID) || '').replace(/[^\w-]/g, '') || 'x', t = ntTam(o), proprio = 'Notas_p' + id;
@@ -16318,8 +16285,8 @@ function ntDock() {
   const id = E.nota && E.nota.ID; if (id) document.querySelectorAll('#ntSide .pg2-t[data-id]').forEach(t => { if (t.dataset.id === id) t.closest('.pg2').classList.add('on'); });
   const acs = pn.querySelector('.nb-acs'); if (acs && !acs.querySelector('[data-a="ntFoco"]')) acs.insertAdjacentHTML('afterbegin', `<button class="ibtn nt-foco-b" data-a="ntFoco" aria-label="Foco total" title="Foco total (${ntK()}+Shift+F)">${ic(E.ntFoco ? 'ntRed' : 'ntExp')}</button>`);
 }
-{ const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(ntDock); } catch (e) {} return x; }; }
-{ const d0 = desenharNota; desenharNota = function () { const x = d0.apply(this, arguments); try { ntDock(); ntAlcaLiga(); } catch (e) {} return x; }; }
+{ const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(ntDock); } catch {} return x; }; }
+{ const d0 = desenharNota; desenharNota = function () { const x = d0.apply(this, arguments); try { ntDock(); ntAlcaLiga(); } catch {} return x; }; }
 addEventListener('resize', () => { clearTimeout(ntDock.t); ntDock.t = setTimeout(ntDock, 60); });
 new MutationObserver(() => { if (!$('veu').classList.contains('aberto')) { document.body.classList.remove('nt-dock', 'nt-foco'); ntAlcaEsconde(); } }).observe($('veu'), { attributes: true, attributeFilter: ['class'] });
 
@@ -16358,7 +16325,7 @@ function ntAlcaEventos(a) {
     const rd = d.getBoundingClientRect(), x = rd.left + 40, sob = document.elementsFromPoint(x, e.clientY).find(el => d.contains(el) && el !== d), alvo = (sob && ntBloco(d, sob)) || [...d.children].reduce((m, c) => { const rc = c.getBoundingClientRect(), dist = Math.abs(e.clientY - (rc.top + rc.height / 2)); return !m || dist < m[1] ? [c, dist] : m; }, null)?.[0];
     if (!alvo) return; const r = alvo.getBoundingClientRect(), antes = e.clientY < r.top + r.height / 2; ntArr.alvo = alvo; ntArr.antes = antes;
     l.hidden = false; l.style.left = rd.left + 'px'; l.style.width = rd.width + 'px'; l.style.top = Math.round(antes ? r.top - 2 : r.bottom) + 'px'; a.style.top = Math.round(e.clientY - 12) + 'px'; });
-  const fim = e => { if (!ntArr) return; const { b, move, alvo, antes } = ntArr; ntArr = null; b.classList.remove('nb-arrasta'); const l = $('nbDrop'); if (l) l.hidden = true;
+  const fim = () => { if (!ntArr) return; const { b, move, alvo, antes } = ntArr; ntArr = null; b.classList.remove('nb-arrasta'); const l = $('nbDrop'); if (l) l.hidden = true;
     if (move) { if (alvo && alvo !== b) { if (antes) alvo.before(b); else alvo.after(b); salvarDoc(); b.classList.add('nb-movido'); setTimeout(() => b.classList.remove('nb-movido'), 600); } a.hidden = true; return; }
     ntAlcaMenu(b); };
   a.addEventListener('pointerup', fim); a.addEventListener('pointercancel', () => { if (ntArr) { ntArr.b.classList.remove('nb-arrasta'); ntArr = null; } const l = $('nbDrop'); if (l) l.hidden = true; });
@@ -16489,7 +16456,7 @@ function ntVerCarregar() { return ntVerPronto || (ntVerPronto = FotoLocal.ler('n
   const base = d && typeof d === 'object' ? d : {}, velho = ls.get(NT_VER) || {}, mem = ntVerMem || {};
   new Set([...Object.keys(velho), ...Object.keys(mem)]).forEach(id => { const l = [...(mem[id] || []), ...(base[id] || []), ...(velho[id] || [])], vistos = new Set();
     base[id] = l.filter(v => v && !vistos.has(v.em + v.h.length) && vistos.add(v.em + v.h.length)).sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, NT_VER_MAX); });
-  ntVerMem = base; if (Object.keys(velho).length) return FotoLocal.gravar('ntver', base).then(() => { try { localStorage.removeItem(NT_VER); } catch (e) {} }); }).catch(() => {})); }
+  ntVerMem = base; if (Object.keys(velho).length) return FotoLocal.gravar('ntver', base).then(() => { try { localStorage.removeItem(NT_VER); } catch {} }); }).catch(() => {})); }
 const ntVerSalvar = () => { clearTimeout(ntVerT); ntVerT = setTimeout(() => FotoLocal.gravar('ntver', ntVerMem || {}), 800); };
 function ntVerGuardar(n, motivo) {
   if (!n || !n.ID || (!n.Html && !n.Texto && !n.Titulo)) return; const tudo = ntVerLer(), l = tudo[n.ID] = tudo[n.ID] || [], h = n.Html || textoParaHtml(n.Texto || '');
@@ -16573,7 +16540,7 @@ function ntCaretPor(d, off) { if (off == null) return; const w = document.create
 { const d0 = desenharNota; desenharNota = function () {
     const d = $('ntDoc'), mesma = d && E.nota && E.ntUlt === E.nota.ID, off = mesma ? ntCaretOff(d) : null, foco = mesma && document.activeElement === d;
     if (E.nota && E.ntUlt !== E.nota.ID) { const salva = T('Notas').find(x => x.ID === E.nota.ID); if (salva) ntVerGuardar(salva, 'abertura'); E.ntUlt = E.nota.ID; }
-    const x = d0.apply(this, arguments); try { ntEditorExtras(); if (foco && $('ntDoc')) { $('ntDoc').focus({ preventScroll: true }); ntCaretPor($('ntDoc'), off); } } catch (e) {} return x; }; }
+    const x = d0.apply(this, arguments); try { ntEditorExtras(); if (foco && $('ntDoc')) { $('ntDoc').focus({ preventScroll: true }); ntCaretPor($('ntDoc'), off); } } catch {} return x; }; }
 function ntEditorExtras() {
   const d = $('ntDoc'), pn = d && d.closest('.painel'); if (!d || !pn) return;
   const acs = pn.querySelector('.nb-acs'); if (acs && !acs.querySelector('.nt-st')) acs.insertAdjacentHTML('afterbegin', `<span class="nt-st ${E.ntSt || ''}" aria-live="polite"></span><button class="ibtn nt-cmd-b" data-a="ntPaleta" aria-label="Comandos" title="Comandos (${ntK()}+K)">${ic('ntCmd')}</button>`);
@@ -16600,7 +16567,7 @@ const NtMidia = { // camada de mídia: hoje grava na galeria (base64, 1 document
 function ntFigura(m) { const fig = document.createElement('figure'); fig.className = 'nb-img'; fig.setAttribute('contenteditable', 'false'); const img = document.createElement('img'); if (m.fid) img.setAttribute('data-f', m.fid); img.src = m.src; fig.appendChild(img); return fig; }
 async function ntInserirImagens(arqs, onde) {
   const d = $('ntDoc'); if (!d) return; const imgs = [...arqs].filter(f => /^image\//.test(f.type)).slice(0, 10); if (!imgs.length) return false; ntStatus('salvando');
-  let ref = onde && d.contains(onde) ? ntBloco(d, onde) : blocoAtual(); for (const f of imgs) { let src; try { src = await NtMidia.comprimir(f); } catch (e) { toast('Não deu para abrir essa imagem.', true); continue; }
+  let ref = onde && d.contains(onde) ? ntBloco(d, onde) : blocoAtual(); for (const f of imgs) { let src; try { src = await NtMidia.comprimir(f); } catch { toast('Não deu para abrir essa imagem.', true); continue; }
     const fig = ntFigura(NtMidia.guardar(src)); if (ref && ref.parentNode === d) { if (!ref.textContent.trim() && !ref.querySelector('img,table,hr')) { ref.replaceWith(fig); } else ref.after(fig); } else d.append(fig); ref = fig; }
   if (ref) { const p = document.createElement('p'); p.innerHTML = '<br>'; ref.after(p); caretEm(p); } salvarDoc(); return true;
 }
@@ -16708,7 +16675,7 @@ document.addEventListener('selectionchange', () => { cancelAnimationFrame(ntCode
 
 /* ----- Alça no toque: aparece ao lado do bloco onde está o cursor (sem precisar de hover) ----- */
 document.addEventListener('selectionchange', () => { if (ntFino() || ntArr) return; const s = getSelection(), d = $('ntDoc'), a = $('nbAlca'); if (!d || !a || !s.rangeCount || !d.contains(s.anchorNode)) return;
-  const b = ntBloco(d, s.anchorNode); if (!b) return; a.bloco = b; const rb = b.getBoundingClientRect(), rd = d.getBoundingClientRect(); a.hidden = false; a.classList.add('toque');
+  const b = ntBloco(d, s.anchorNode); if (!b) return; a.bloco = b; const rb = b.getBoundingClientRect(); a.hidden = false; a.classList.add('toque');
   a.style.left = '0px'; a.style.top = Math.round(rb.top + Math.min(rb.height, 30) / 2 - 16) + 'px'; });
 
 /* ----- Atalhos dentro do editor (PC) ----- */

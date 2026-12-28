@@ -3,7 +3,7 @@
 'use strict';
 let T = null;
 const GC = {}, MC = {};
-const FRACO = (() => { try { return (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch (e) { return false; } })();
+const FRACO = (() => { try { return (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4; } catch { return false; } })();
 function rnd(seed) { let s = (seed >>> 0) || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
 const mat = (c, o) => { const k = c + (o ? JSON.stringify(o) : ''); return MC[k] || (MC[k] = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .8, metalness: 0 }, o || {}))); };
 // caixa de cantos redondos (o "quadradinho" fofo)
@@ -124,7 +124,7 @@ function criar(host, o = {}) {
   function tamanho() { const w = host.clientWidth || 1, h = host.clientHeight || 1, a = w / h, v = a < .8 ? 11 : 8.6; ren.setSize(w, h, false); cam.left = -v * a / 2; cam.right = v * a / 2; cam.top = v / 2; cam.bottom = -v / 2; cam.updateProjectionMatrix(); }
   const ro = 'ResizeObserver' in window ? new ResizeObserver(tamanho) : null; if (ro) ro.observe(host); else addEventListener('resize', tamanho); tamanho();
   function pos(i) { const c = S.cel[i]; return new T.Vector3(c[0] * PASSO, 0, c[1] * PASSO); }
-  function poeIlha(i) { const c = S.cel[i], b = Math.floor(i / POR_BIOMA) % BIOMAS.length, r = rnd(S.seed + i * 977), m = ilha(b, r, i > 0);
+  function poeIlha(i) { const b = Math.floor(i / POR_BIOMA) % BIOMAS.length, r = rnd(S.seed + i * 977), m = ilha(b, r, i > 0);
     m.position.copy(pos(i)); m.userData = { i, vy: 0, t: 0 }; mundo.add(m); S.ilhas[i] = m;
     if (i > 2 && r() < .3) { const md = moeda(); md.position.set(0, .55, 0); m.add(md); m.userData.moeda = md; }
     if (i > 0) { m.position.y = -6; m.userData.sobe = 1; } }
