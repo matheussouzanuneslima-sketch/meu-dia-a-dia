@@ -6976,3 +6976,7 @@
   @media (pointer: coarse) { .nb-alca-m button { min-height: 44px; font-size: 15px; } .nb-alca-m { width: min(260px, calc(100vw - 24px)); } }
   @media (max-width: 699px) { .nb-imgbar { flex-wrap: wrap; justify-content: center; overflow: visible; width: max-content; max-width: calc(100vw - 16px); } .nb-imgbar .nb-fs { display: none; } }
   .toast { width: max-content; max-width: min(92vw, 520px); box-sizing: border-box; text-align: center; } .toast.acao { text-align: left; }
+  /* Manual: textos detalhados dentro de cada guia */
+  .mg-det { margin-top: 22px; display: grid; gap: 8px; } .mg-det h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 2px 2px; } .mg-det h3 svg.i { width: 17px; height: 17px; color: var(--sub); }
+  .mg-det details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; } .mg-det details summary { font-weight: 800; cursor: pointer; }
+  .mg-det details[open] summary { margin-bottom: 8px; } .mg-det .corpo { line-height: 1.55; font-size: 14.5px; }
