@@ -6792,3 +6792,4 @@
   .faixa-blocos small, .saldo2 .comp, .term-l > span, .dt2-bts > *, .dt2-st small, .dt2-hero b { white-space: nowrap !important; hyphens: none !important; overflow: hidden; }
   .saldo2 .comp { display: block; max-width: 100%; } .term-l > span { display: block; }
   .mos-g { grid-template-columns: 12px repeat(31, minmax(0, 1fr)); min-width: 0; } .mos { min-width: 0; overflow: hidden; }
+  .conq > b, .conq > small, .cfg .t > small, .cfg .t > b, .aj2-l > b { white-space: nowrap !important; overflow: hidden; text-overflow: clip !important; max-width: 100%; display: block; }
