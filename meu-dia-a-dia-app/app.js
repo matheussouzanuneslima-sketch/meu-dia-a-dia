@@ -4186,6 +4186,7 @@ function abrirFichaLugar(id) {
     ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
     ${fs.length > 1 ? '' : `<div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
       <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}</div>
+    ${l.Status !== 'Visitado' ? (viagem() && viagem().id === l.ID ? `<button class="vg-b on" data-a="vgFim">${ic('plane')}<span><b>Em viagem</b><small>Toque para encerrar</small></span></button>` : `<button class="vg-b" data-a="vgComecar" data-id="${esc(l.ID)}">${ic('plane')}<span><b>Estou em viagem</b><small>Roteiro, gastos e fotos na Início</small></span></button>`) : ''}
     <div class="acoes lg-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
       <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
 }
@@ -4831,7 +4832,7 @@ function telaInicio() {
   const nome = String(cfg('Nome', '')).trim().split(/\s+/)[0];
   const ola = FASES_CEU[faseDoCeu(hora)].ola;
   const ocultos = ocultosInicio();
-  const cartoes = ordemInicio().filter(k => !ocultos.includes(k)).map(k => [k, CARTAO[k]()]).filter(c => c[1]);
+  const cartoes = extrasInicio().concat(ordemInicio().filter(k => !ocultos.includes(k)).map(k => [k, CARTAO[k]()]).filter(c => c[1]));
   const passos = !nome && cfg('PrimeirosPassos', '') !== 'ok' && !T('Config').length && ultimaSync ? `<div class="card mb boas"><div class="sec">Primeiros passos <button class="lk" data-a="pularPassos">Pular</button></div>
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
@@ -5035,7 +5036,7 @@ function abrirRapidas() {
     ['money', '#0284c7', 'Gasto / entrada', 'novoLanc', ''], ['piggy', '#7c3aed', 'Guardar numa meta', 'irFin', 'data-v="metas"'],
     ['sun', '#ea580c', 'Folga', 'novaFolga', ''], ['cap', '#0d9488', 'Entrega / atividade', 'novaAtividade', ''], ['list', '#64748b', 'Tarefa da semana', 'novaTarefa', 'data-escopo="semana"'],
     ['pen', '#a16207', 'Diário de hoje', 'escreverDiario', `data-d="${hojeIso()}"`], ['dumb', '#16a34a', 'Treino', 'novoTreino', ''], ['gift', '#db2777', 'Data importante', 'novaData', ''],
-    ['habits', '#16a34a', 'Hábito', 'novoHabito', ''], ['pill', '#dc2626', 'Remédio', 'novoRemedio', ''], ['book', '#3f7d1c', 'Livro', 'novoLivro', ''], ['pin', '#0d9488', 'Lugar', 'novoLugar', ''], ['note', '#a16207', 'Anotação', 'novaNota', ''], ['target', '#7c3aed', 'Nova meta', 'novaMetaGeral', '']];
+    ['habits', '#16a34a', 'Hábito', 'novoHabito', ''], ['pill', '#dc2626', 'Remédio', 'novoRemedio', ''], ['book', '#3f7d1c', 'Livro', 'novoLivro', ''], ['pin', '#0d9488', 'Lugar', 'novoLugar', ''], ['note', '#a16207', 'Anotação', 'novaNota', ''], ['cart', '#16a34a', 'Lista de compras', 'abrirCompras', ''], ['sparkle', '#f59e0b', 'Ideia', 'novaIdeia', ''], ['target', '#7c3aed', 'Nova meta', 'novaMetaGeral', '']];
   // O que faz sentido na aba aberta vem primeiro ("Nesta tela"); o resto fica em "Outros"
   const extra = { novaFerias: ['sun', '#0e7c86', 'Férias'], novoFixo: ['repeat', '#0284c7', 'Gasto fixo'], novoCurso: ['laptop', '#0d9488', 'Curso'], fotosViagem: ['camera', '#7c3aed', 'Fotos da viagem'], novoDesejoF: ['target', '#7c3aed', 'Meta de dinheiro'], novoFilme: ['film', '#be185d', 'Filme ou série'], estMais: ['cap', '#2563eb', 'Matéria ou prova'] };
   const DA_TELA = { presenca: ['novoComp', 'abrirDia', 'novaFolga', 'novaFerias'], financeiro: ['novoLanc', 'irFin', 'novoFixo', 'novoDesejoF'], habitos: ['novoHabito', 'novaTarefa'],
@@ -16766,3 +16767,83 @@ document.addEventListener('keydown', e => {
 })();
 /* Atalhos de seção: atualiza ao trocar de tela */
 (() => { const ini = () => { const m = document.getElementById('main'); if (!m) return setTimeout(ini, 300); new MutationObserver(() => requestAnimationFrame(secAtalAtualiza)).observe(m, { childList: true }); }; ini(); })();
+/* ===================== Modo viagem ===================== */
+const viagem = () => { try { const v = JSON.parse(cfg('Viagem', '') || 'null'); return v && v.id && T('Lugares').some(l => l.ID === v.id) ? v : null; } catch { return null; } };
+const salvarViagem = (v, msg) => salvarConfig({ Viagem: v ? JSON.stringify(v) : '' }, msg || '');
+const gastosViagem = v => T('Lancamentos').filter(l => l.Tipo !== 'Entrada' && String(l.Data) >= v.ini && String(l.Data) <= hojeIso()).reduce((a, l) => a + num(l.Valor), 0);
+function cartaoViagem() {
+  const v = viagem(); if (!v) return ''; const l = T('Lugares').find(x => x.ID === v.id), fs = fotosLugar(l), dia = difDias(v.ini, hojeIso()) + 1, h = hojeIso(), rot = (v.r || {})[h] || [];
+  return `<div class="card vg"><div class="vg-hero" style="${fundoLugar(l, fs[0])}"><div class="vg-tx"><small>${ic('plane')} Em viagem · dia ${dia}</small><b>${esc(l.Nome)}</b>${l.Cidade ? `<span>${esc(l.Cidade)}</span>` : ''}</div>
+      <button class="vg-ver vidro" data-a="verLugar" data-id="${esc(l.ID)}" aria-label="Abrir o lugar">${ic('chev')}</button></div>
+    <div class="vg-sec"><b>${ic('list')} Roteiro de hoje</b>${rot.length ? `<span>${rot.filter(x => x.ok).length}/${rot.length}</span>` : ''}</div>
+    <div class="vg-rot">${rot.map((x, i) => `<button class="vg-it ${x.ok ? 'ok' : ''}" data-a="vgRotOk" data-i="${i}"><i>${x.ok ? ic('check') : ''}</i><span>${esc(x.t)}</span></button>`).join('')}
+      <form class="vg-add" data-f="vgRotAdd"><input id="vgRotIn" placeholder="Ex.: museu às 10h" maxlength="60" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr no roteiro">${ic('plus')}</button></form></div>
+    <div class="vg-lin"><div><small>Gastos da viagem</small><b>${E.ocultar ? 'R$ ••••' : brl(gastosViagem(v))}</b></div><button class="btn sec2" data-a="vgGasto">${ic('plus')}Gasto</button></div>
+    <div class="vg-sec"><b>${ic('camera')} Fotos</b><span>${fs.length}</span></div>
+    <div class="vg-fotos">${fs.slice(0, 8).map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}<button class="vg-fmais" data-a="fotosDoLugar" data-id="${esc(l.ID)}" aria-label="Adicionar foto">${ic('plus')}</button></div>
+    <button class="lk vg-fim" data-a="vgFim">Encerrar viagem</button></div>`;
+}
+/* ===================== Lista de compras ===================== */
+const SECOES_COMPRA = [['Hortifrúti', '🥬', /banana|maç|maca|laranja|limão|limao|tomate|alface|cebola|alho|batata|cenoura|fruta|verdura|legume|abacate|mamão|mamao|uva|morango|pimentão|pimentao|cheiro|couve|brócolis|brocolis|abobrinha|pepino|melancia|abacaxi/i],
+  ['Padaria', '🥖', /pão|pao|pães|bisnaga|bolo|torrada|croissant|rosca/i], ['Carnes', '🥩', /carne|frango|peixe|linguiça|linguica|bife|patinho|alcatra|picanha|salsicha|hambúrguer|hamburguer|carne moída|peito|coxa|filé|file|ovo|ovos/i],
+  ['Frios e laticínios', '🧀', /leite|queijo|iogurte|manteiga|requeijão|requeijao|presunto|mussarela|muçarela|creme de leite|nata|margarina/i],
+  ['Mercearia', '🥫', /arroz|feijão|feijao|macarrão|macarrao|açúcar|acucar|café|cafe|óleo|oleo|sal\b|farinha|molho|biscoito|bolacha|aveia|cereal|azeite|tempero|milho|ervilha|atum|sardinha|chocolate|granola|achocolatado/i],
+  ['Bebidas', '🧃', /suco|refrigerante|refri|água|agua|cerveja|vinho|chá\b|cha\b|energético|energetico/i], ['Limpeza', '🧽', /detergente|sabão|sabao|amaciante|desinfetante|água sanitária|esponja|papel toalha|saco de lixo|lixo|multiuso|limpador|alvejante|vassoura/i],
+  ['Higiene', '🧴', /shampoo|xampu|condicionador|sabonete|pasta de dente|creme dental|escova|desodorante|papel higiênico|papel higienico|absorvente|fio dental|algodão|algodao|cotonete|protetor/i], ['Pets', '🐾', /ração|racao|areia|petisco/i]];
+const secCompra = t => (SECOES_COMPRA.find(s => s[2].test(t)) || ['Outros', '🛒'])[0];
+const compras = () => { try { const v = JSON.parse(cfg('Compras', '') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+const salvarCompras = (l, msg) => salvarConfig({ Compras: JSON.stringify(l.slice(0, 300)) }, msg || '');
+/* os que você sempre compra voltam sozinhos quando chega o intervalo de costume */
+function comprasVoltam() { const l = compras(), h = hojeIso(); let mud = 0;
+  l.forEach(x => { if (!x.a && num(x.n) >= 2 && x.u && difDias(x.u, h) >= Math.max(3, Math.round(num(x.m) || 7))) { x.a = 1; x.ok = 0; x.v = 1; mud = 1; } }); if (mud) salvarCompras(l); return l; }
+function abrirCompras() {
+  const l = comprasVoltam(), at = l.filter(x => x.a), falta = at.filter(x => !x.ok).length, grupos = {};
+  at.forEach(x => (grupos[secCompra(x.t)] = grupos[secCompra(x.t)] || []).push(x));
+  const ordem = SECOES_COMPRA.map(s => s[0]).concat('Outros').filter(s => grupos[s]), emo = s => (SECOES_COMPRA.find(x => x[0] === s) || [0, '🛒'])[1];
+  const sug = l.filter(x => !x.a && num(x.n) >= 2).sort((a, b) => num(b.n) - num(a.n)).slice(0, 8);
+  abrirVeu(`<h2>Lista de compras</h2><p class="nota">${at.length ? (falta ? `Faltam ${plural(falta, 'item', 'itens')}` : 'Tudo no carrinho 🎉') : 'Escreva o que precisa. Pode separar por vírgula.'}</p>
+    <form class="pn-add cp-add" data-f="cpAdd"><input id="cpIn" placeholder="Ex.: pão, leite, detergente" autocomplete="off" maxlength="120" enterkeyhint="done"><button class="btn pri" type="submit">Pôr</button></form>
+    ${ordem.map(s => `<div class="cp-sec"><span>${emo(s)}</span>${s}</div><div class="cp-ls">${grupos[s].sort((a, b) => !!a.ok - !!b.ok).map(x => `<button class="pn-it ${x.ok ? 'ok' : ''}" data-a="cpOk" data-v="${esc(x.t)}"><i>${x.ok ? '✓' : ''}</i><span><b>${esc(x.t)}</b>${x.v && !x.ok ? '<small class="cp-volta">voltou para a lista</small>' : ''}</span></button>`).join('')}</div>`).join('')}
+    ${sug.length ? `<div class="cp-sec cp-sg"><span>🔁</span>Você sempre compra</div><div class="chips cp-sug">${sug.map(x => `<button class="chip" data-a="cpPoe" data-v="${esc(x.t)}">+ ${esc(x.t)}</button>`).join('')}</div>` : ''}
+    <div class="acoes">${at.some(x => x.ok) ? '<button class="btn sec2" data-a="cpFim">Terminei a compra</button>' : '<button class="btn sec2" data-a="fechar">Fechar</button>'}</div>`);
+}
+/* ===================== Caixa de ideias ===================== */
+const ideias = () => T('Notas').filter(n => n.Pasta === NT_INBOX && !n.Excluida).sort((a, b) => String(a.Criado || a.Atualizado || '').localeCompare(String(b.Criado || b.Atualizado || '')));
+const semanaIdeias = () => inicioSemana(hojeIso());
+function guardarIdeia(v) { const [l1, ...resto] = String(v).trim().split('\n'), ps = pastasNotas(); if (!l1) return;
+  if (!ps.some(p => p.n === NT_INBOX)) salvarConfig({ PastasNotas: JSON.stringify([{ n: NT_INBOX, c: 'Amarelo', p: '' }].concat(ps)) }, '');
+  salvarItem('Notas', { ID: uid(), Titulo: l1.slice(0, 80), Texto: resto.join('\n'), Html: resto.length ? textoParaHtml(resto.join('\n')) : '', Itens: [], Cor: 'Padrão', Pasta: NT_INBOX, Ref: '', Criado: agoraIso(), Atualizado: agoraIso() }, 'Ideia guardada ✓'); }
+function cartaoIdeias() { const l = ideias(); if (!l.length || ls.get('mdd_ideias_ok') === semanaIdeias()) return '';
+  const velha = l.some(n => difDias(String(n.Criado || n.Atualizado || hojeIso()).slice(0, 10), hojeIso()) >= 7); if (!velha && new Date().getDay() !== 0) return '';
+  return `<button class="card id-c" data-a="ideiasOrganizar"><i>${ic('sparkle')}</i><span><b>${plural(l.length, 'ideia solta', 'ideias soltas')}</b><small>Organize em 1 minuto</small></span>${ic('chev')}</button>`; }
+function ideiaTriagem() { const l = ideias(), n = l[0];
+  if (!n) { ls.set('mdd_ideias_ok', semanaIdeias()); return abrirVeu(`<div class="id-fim">${ic('check')}<h2>Tudo organizado</h2><p class="nota">A caixa de ideias está vazia.</p></div><div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`); }
+  const tx = String(n.Texto || htmlParaTexto(n.Html || '')).trim();
+  abrirVeu(`<h2>Organizar ideias</h2><p class="nota">${l.length === 1 ? 'Última' : `Faltam ${l.length}`}</p>
+    <div class="id-card"><b>${esc(tituloNota(n))}</b>${tx ? `<p>${esc(tx.slice(0, 280))}</p>` : ''}<small>${ic('clock')} ${esc(fmtCurto(String(n.Criado || n.Atualizado || hojeIso()).slice(0, 10)))}</small></div>
+    <div class="id-ops"><button data-a="ideiaTarefa" data-id="${esc(n.ID)}">${ic('list')}<b>Tarefa</b><small>da semana</small></button><button data-a="ideiaNota" data-id="${esc(n.ID)}">${ic('note')}<b>Nota</b><small>fica nas Anotações</small></button><button class="del" data-a="ideiaApagar" data-id="${esc(n.ID)}">${ic('trash')}<b>Apagar</b><small>não preciso</small></button></div>
+    <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
+}
+function extrasInicio() { return [['viagem', cartaoViagem()], ['ideias', cartaoIdeias()], ['compras', (() => { const f = compras().filter(x => x.a && !x.ok); return f.length ? `<button class="card cp-c" data-a="abrirCompras"><i>🛒</i><span><b>Lista de compras</b><small>${f.length === 1 ? esc(f[0].t) : `${esc(f[0].t)} e mais ${f.length - 1}`}</small></span>${ic('chev')}</button>` : ''; })()]].filter(c => c[1]); }
+Object.assign(ACOES, {
+  vgComecar: ({ id }) => { salvarViagem({ id, ini: hojeIso(), r: {} }, 'Boa viagem ✈️'); fecharVeu(); irPara('inicio'); render(); scrollTo(0, 0); },
+  vgRotOk: ({ i }) => { const v = viagem(), h = hojeIso(); if (!v) return; const r = (v.r = v.r || {})[h] = (v.r[h] || []); if (r[+i]) r[+i].ok = !r[+i].ok; salvarViagem(v); vibrar(8); },
+  vgGasto: () => abrirLanc(null, { Categoria: 'Viagens', Tipo: 'Saída' }),
+  vgFim: () => { const v = viagem(); if (!v || !confirm('Encerrar a viagem? O lugar fica como visitado.')) return; const l = T('Lugares').find(x => x.ID === v.id), g = gastosViagem(v);
+    if (l) salvarItem('Lugares', Object.assign({}, l, { Status: 'Visitado', Data: l.Data || v.ini, Gasto: g || l.Gasto || '' }), ''); salvarViagem(null, 'Viagem encerrada ✓'); },
+  abrirCompras: () => abrirCompras(),
+  cpOk: ({ v }) => { const l = compras(), x = l.find(o => o.a && o.t === v); if (!x) return; x.ok = !x.ok; if (x.ok) { const h = hojeIso(); if (x.u && x.u !== h) x.m = num(x.n) >= 2 ? Math.round((num(x.m) * (num(x.n) - 1) + difDias(x.u, h)) / num(x.n)) : difDias(x.u, h); x.n = num(x.n) + 1; x.u = h; } vibrar(8); salvarCompras(l); abrirCompras(); },
+  cpPoe: ({ v }) => { const l = compras(), x = l.find(o => o.t === v); if (x) { x.a = 1; x.ok = 0; x.v = 0; } salvarCompras(l); abrirCompras(); },
+  cpFim: () => { const l = compras(); l.forEach(x => { if (x.a && x.ok) { x.a = 0; x.ok = 0; x.v = 0; } }); salvarCompras(l, 'Compra feita ✓'); fecharVeu(); },
+  novaIdeia: () => abrirVeu(`<h2>Ideia</h2><textarea id="idTxt" rows="4" placeholder="Escreva e pronto. Depois você organiza." maxlength="2000"></textarea><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="ideiaOk">Guardar</button></div>`),
+  ideiaOk: () => { const t = $('idTxt'); if (!t || !t.value.trim()) return; const v = t.value; fecharVeu(); guardarIdeia(v); },
+  ideiasOrganizar: () => ideiaTriagem(), ideiasDepois: () => { ls.set('mdd_ideias_ok', semanaIdeias()); fecharVeu(); render(); },
+  ideiaTarefa: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Tarefas', { ID: uid(), Titulo: tituloNota(n), Escopo: 'semana', Periodo: periodo('semana'), Feito: false }, ''); excluirItem('Notas', id, ''); toast('Virou tarefa ✓'); setTimeout(ideiaTriagem, 60); },
+  ideiaNota: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Notas', Object.assign({}, n, { Pasta: '' }), ''); toast('Ficou nas Anotações ✓'); setTimeout(ideiaTriagem, 60); },
+  ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
+});
+document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-f]'); if (!f) return;
+  if (f.dataset.f === 'vgRotAdd') { e.preventDefault(); const i = $('vgRotIn'), t = i && i.value.trim(); if (!t) return; const v = viagem(), h = hojeIso(); if (!v) return; (v.r = v.r || {})[h] = (v.r[h] || []).concat({ t: t.slice(0, 60), ok: 0 }); salvarViagem(v); setTimeout(() => $('vgRotIn')?.focus({ preventScroll: true }), 60); }
+  if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
+    v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
+    salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
