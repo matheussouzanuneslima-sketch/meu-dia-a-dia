@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '420', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '421', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2094,9 +2094,12 @@ const JD_VIS = {
 };
 function jardimVisitante(p, grande) { const v = JARDIM_ESP[p.e].vis || ["borboleta", "abelha"], n = Math.floor(Date.parse(hojeIso()) / 864e5), q = v[n % v.length]; return `<i class="jd-vis vis-${q} ${grande ? 'g' : ''}" aria-hidden="true">${JD_VIS[q]}</i>`; }
 function jardimGuardaFlor(j) { // ao florir: entra na coleção e não volta mais a crescer
-  if (j.p && j.p.f && j.p.f < hojeIso()) { const f = jdFila(); if (f.length && !jardimGuardaFlor.ia) { jardimGuardaFlor.ia = 1; const x = f.shift(), nomes = Object.keys(JARDIM_ESP).filter(semLiberada), e = x.s || !JARDIM_ESP[x.e] ? nomes[Math.floor(Math.random() * nomes.length)] : x.e;
-    setTimeout(() => { salvarConfig({ Jardim: JSON.stringify({ e, s: x.s ? 1 : 0, d: hojeIso() }), JardimFila: JSON.stringify(f) }, ''); jardimGuardaFlor.ia = 0; ls.set('mdd_jardim2', null); }, 0); } return; }
-  if (j.st !== 5 || j.p.f) return; const p = Object.assign({}, j.p, { f: hojeIso() }), col = jardimColecao(); col.push({ e: p.e, d: p.f });
+  /* a próxima da fila entra assim que a atual floresce (começa a contar no dia seguinte, para o dia de hoje não valer para as duas) */
+  const proxima = (f, d, extra) => { const x = f.shift(), nomes = Object.keys(JARDIM_ESP).filter(semLiberada), e = x.s || !JARDIM_ESP[x.e] ? nomes[Math.floor(Math.random() * nomes.length)] : x.e;
+    jardimGuardaFlor.ia = 1; setTimeout(() => { salvarConfig(Object.assign({ Jardim: JSON.stringify({ e, s: x.s ? 1 : 0, d }), JardimFila: JSON.stringify(f) }, extra || {}), ''); jardimGuardaFlor.ia = 0; ls.set('mdd_jardim2', null); }, 0); };
+  if (j.p && j.p.f) { const f = jdFila(); if (f.length && !jardimGuardaFlor.ia) proxima(f, j.p.f < hojeIso() ? hojeIso() : somaDias(hojeIso(), 1)); return; }
+  if (j.st !== 5) return; const p = Object.assign({}, j.p, { f: hojeIso() }), col = jardimColecao(); col.push({ e: p.e, d: p.f });
+  const f = jdFila(); if (f.length && !jardimGuardaFlor.ia) return proxima(f, somaDias(hojeIso(), 1), { JardimColecao: JSON.stringify(col.slice(-60)) });
   setTimeout(() => salvarConfig({ Jardim: JSON.stringify(p), JardimColecao: JSON.stringify(col.slice(-60)) }, ''), 0);
 }
 function cartaoJardim() {
@@ -2138,7 +2141,7 @@ function jdFilaHtml(edita) { const f = jdFila(); return `<div class="jd-fila">${
 function jardimSementes() {
   const j = jardimEstado(), atual = j && j.p ? j.p : null, grupos = {}; E.semConf = '';
   Object.keys(JARDIM_ESP).forEach(e => (grupos[JARDIM_ESP[e].g] = grupos[JARDIM_ESP[e].g] || []).push(e));
-  const fila = jdCrescendo();
+  const fila = jdCrescendo() || jdFila().length > 0;
   abrirVeu(`<h2>${fila ? 'Seus vasos' : 'Escolha uma semente'}</h2>${fila ? `<div class="lj-gt">Próximas a cuidar</div>${jdFilaHtml(true)}<div class="lj-gt">Catálogo</div>` : ''}
     <div class="jd-sem"><button class="surp" data-a="jardimPlantar" data-v="Surpresa"><span class="jd-q">?</span><small>Surpresa</small><em>Sortida</em></button></div>
     ${Object.entries(grupos).map(([g, es]) => `<div class="lj-gt">${esc(g)}</div><div class="jd-sem">${es.map(e => semLiberada(e) ? `<button data-a="jardimPlantar" data-v="${e}">${img3d('sem:' + e)}<small>${e}</small></button>`
@@ -4705,7 +4708,7 @@ const CARTAO = {
   },
   rotina: () => rotinaDeHoje(),
   jardim() {
-    const j = jardimEstado(); if (!j || j.vazio) return '';
+    const j = jardimEstado(); if (!j || j.vazio) return ''; jardimGuardaFlor(j); // floresceu: a próxima da fila já entra
     const esp = j.p.s && j.st < 2 ? '' : j.p.e, k = 'card:' + esp + ':' + j.st + ':' + (j.sede ? 1 : 0);
     let c = null; try { c = JSON.parse(localStorage.getItem('mdd_jdIni') || 'null'); } catch {}
     const img = c && c.k === k ? `<span class="m3d pronto"><img class="ok" src="${c.src}" alt=""></span>` : img3d(k);
