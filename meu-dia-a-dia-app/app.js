@@ -4115,7 +4115,7 @@ const fundoLugar = (l, u) => u ? `background:${CORES_LUGAR[l.Categoria] || '#e2e
 function cardLugar(l, i) {
   const fs = fotosLugar(l), f = fs[0], nota = num(l.Avaliacao);
   return `<div class="lg-c lg-m ${f ? '' : 'sem-foto'}" data-a="verLugar" data-id="${esc(l.ID)}" style="--i:${i};--cor:${CORES_LUGAR[l.Categoria] || '#cbd5e1'}"><div class="ft" style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}
-    ${viagem() && viagem().id === l.ID ? `<span class="st vg-st">${ic('plane')}Em viagem</span>` : l.Status !== 'Quero ir' ? `<span class="st">${esc(l.Status)}</span>` : ''}<button class="hb ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button>
+    ${l.Status !== 'Quero ir' ? `<span class="st">${esc(l.Status)}</span>` : ''}<button class="hb ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button>
     <div class="ov">${fs.length > 1 ? `<div class="pts">${fs.slice(0, 5).map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}<b>${esc(l.Nome)}</b>
       <div class="chs">${l.Cidade || l.Categoria ? `<span>${ic('pin')}${esc(l.Cidade || l.Categoria)}</span>` : ''}${nota ? `<span>${ic('star')}${nota}</span>` : ''}${l.Data && l.Status !== 'Visitado' ? `<span>${fmtCurto(l.Data)}</span>` : ''}</div></div></div></div>`;
 }
@@ -4179,13 +4179,14 @@ function abrirFichaLugar(id) {
     <div class="lg-cab"><h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
       <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div>
     <div class="lg-fb">
-    ${cartaoViagem(l)}${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
+    ${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
       ${linha(l.Status === 'Visitado' ? 'check' : 'pin', esc(l.Status || 'Quero ir'), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
       ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
     ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
+    ${blocoRoteiro(l)}
     ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
     ${fs.length > 1 ? '' : `<div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
-      <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}${l.Status !== 'Visitado' && !(viagem() && viagem().id === l.ID) ? `<button class="vg-b" data-a="vgComecar" data-id="${esc(l.ID)}">${ic('plane')}<span><b>Estou em viagem</b><small>Roteiro, gastos e fotos aqui no lugar</small></span></button>` : ''}</div>
+      <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}</div>
     <div class="acoes lg-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
       <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
 }
@@ -16766,23 +16767,15 @@ document.addEventListener('keydown', e => {
 })();
 /* Atalhos de seção: atualiza ao trocar de tela */
 (() => { const ini = () => { const m = document.getElementById('main'); if (!m) return setTimeout(ini, 300); new MutationObserver(() => requestAnimationFrame(secAtalAtualiza)).observe(m, { childList: true }); }; ini(); })();
-/* ===================== Modo viagem ===================== */
-const viagem = () => { try { const v = JSON.parse(cfg('Viagem', '') || 'null'); return v && v.id && T('Lugares').some(l => l.ID === v.id) ? v : null; } catch { return null; } };
-const salvarViagem = (v, msg) => salvarConfig({ Viagem: v ? JSON.stringify(v) : '' }, msg || '');
-const gastosViagem = v => T('Lancamentos').filter(l => l.Tipo !== 'Entrada' && String(l.Data) >= v.ini && String(l.Data) <= hojeIso()).reduce((a, l) => a + num(l.Valor), 0);
-function cartaoViagem(l) {
-  const v = viagem(); if (!v || !l || v.id !== l.ID) return ''; const fs = fotosLugar(l), dia = difDias(v.ini, hojeIso()) + 1, h = hojeIso(), rot = (v.r || {})[h] || [];
-  return `<div class="vg vg-in"><div class="vg-topo">${ic('plane')}<b>Em viagem · dia ${dia}</b><small>desde ${esc(fmtCurto(v.ini))}</small></div>
-    <div class="vg-sec"><b>${ic('list')} Roteiro de hoje</b>${rot.length ? `<span>${rot.filter(x => x.ok).length}/${rot.length}</span>` : ''}</div>
-    <div class="vg-rot">${rot.map((x, i) => `<button class="vg-it ${x.ok ? 'ok' : ''}" data-a="vgRotOk" data-i="${i}"><i>${x.ok ? ic('check') : ''}</i><span>${esc(x.t)}</span></button>`).join('')}
-      <form class="vg-add" data-f="vgRotAdd"><input id="vgRotIn" placeholder="Ex.: museu às 10h" maxlength="60" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr no roteiro">${ic('plus')}</button></form></div>
-    <div class="vg-lin"><div><small>Gastos da viagem</small><b>${E.ocultar ? 'R$ ••••' : brl(gastosViagem(v))}</b></div><button class="btn sec2" data-a="vgGasto">${ic('plus')}Gasto</button></div>
-    <div class="vg-sec"><b>${ic('camera')} Fotos</b><span>${fs.length}</span></div>
-    <div class="vg-fotos">${fs.slice(0, 8).map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}<button class="vg-fmais" data-a="fotosDoLugar" data-id="${esc(l.ID)}" aria-label="Adicionar foto">${ic('plus')}</button></div>
-    <button class="lk vg-fim" data-a="vgFim">Encerrar viagem</button></div>`;
-}
+/* ===================== Roteiro do lugar (planeje antes, marque durante) ===================== */
+const roteiros = () => { try { const v = JSON.parse(cfg('Roteiros', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
+const salvarRoteiros = (v, msg) => salvarConfig({ Roteiros: JSON.stringify(v) }, msg || '');
+function blocoRoteiro(l) { const its = (roteiros()[l.ID] || []).map((x, i) => Object.assign({ i }, x)), dias = [...new Set(its.map(x => x.d || ''))].sort((a, b) => (!a) - (!b) || a.localeCompare(b));
+  return `<div class="bn rt"><div class="bn-h"><b>${ic('list')}Roteiro</b>${its.length ? `<span class="rt-n">${its.filter(x => x.ok).length}/${its.length}</span>` : ''}</div>
+    ${dias.map(d => `<div class="rt-dia">${d ? `${esc(maiuscula(semCurta(d)))}, ${esc(fmtCurto(d))}${d === hojeIso() ? ' · hoje' : ''}` : 'Sem dia'}</div><div class="vg-rot">${its.filter(x => (x.d || '') === d).map(x => `<div class="rt-l"><button class="vg-it ${x.ok ? 'ok' : ''}" data-a="rtOk" data-id="${esc(l.ID)}" data-i="${x.i}"><i>${x.ok ? ic('check') : ''}</i><span>${esc(x.t)}</span></button><button class="rt-x" data-a="rtDel" data-id="${esc(l.ID)}" data-i="${x.i}" aria-label="Tirar do roteiro">${ic('x')}</button></div>`).join('')}</div>`).join('')}
+    <form class="vg-add rt-add" data-f="rtAdd" data-id="${esc(l.ID)}"><input id="rtIn" placeholder="Ex.: museu às 10h" maxlength="60" autocomplete="off" enterkeyhint="done"><input id="rtDia" type="date" value="${esc(E.rtDia || l.Data || '')}" aria-label="Dia"><button class="ibtn" type="submit" aria-label="Pôr no roteiro">${ic('plus')}</button></form></div>`; }
 /* redesenha a ficha aberta sem perder onde você estava rolando */
-function vgRedesenha() { const v = viagem(), pn = $('veu') && $('veu').querySelector('.painel'); if (!v || !pn || !pn.querySelector('.vg-in')) return; const st = pn.scrollTop; abrirFichaLugar(v.id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
+function fichaRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel'); if (!pn || !pn.querySelector('.rt')) return; const st = pn.scrollTop; abrirFichaLugar(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
 /* ===================== Lista de compras ===================== */
 const SECOES_COMPRA = [['Hortifrúti', '🥬', /banana|maç|maca|laranja|limão|limao|tomate|alface|cebola|alho|batata|cenoura|fruta|verdura|legume|abacate|mamão|mamao|uva|morango|pimentão|pimentao|cheiro|couve|brócolis|brocolis|abobrinha|pepino|melancia|abacaxi/i],
   ['Padaria', '🥖', /pão|pao|pães|bisnaga|bolo|torrada|croissant|rosca/i], ['Carnes', '🥩', /carne|frango|peixe|linguiça|linguica|bife|patinho|alcatra|picanha|salsicha|hambúrguer|hamburguer|carne moída|peito|coxa|filé|file|ovo|ovos/i],
@@ -16823,11 +16816,8 @@ function ideiaTriagem() { const l = ideias(), n = l[0];
     <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
 }
 Object.assign(ACOES, {
-  vgComecar: ({ id }) => { salvarViagem({ id, ini: hojeIso(), r: {} }, 'Boa viagem ✈️'); setTimeout(() => abrirFichaLugar(id), 30); },
-  vgRotOk: ({ i }) => { const v = viagem(), h = hojeIso(); if (!v) return; const r = (v.r = v.r || {})[h] = (v.r[h] || []); if (r[+i]) r[+i].ok = !r[+i].ok; salvarViagem(v); vibrar(8); setTimeout(vgRedesenha, 30); },
-  vgGasto: () => abrirLanc(null, { Categoria: 'Viagens', Tipo: 'Saída' }),
-  vgFim: () => { const v = viagem(); if (!v || !confirm('Encerrar a viagem? O lugar fica como visitado.')) return; const l = T('Lugares').find(x => x.ID === v.id), g = gastosViagem(v);
-    if (l) salvarItem('Lugares', Object.assign({}, l, { Status: 'Visitado', Data: l.Data || v.ini, Gasto: g || l.Gasto || '' }), ''); salvarViagem(null, 'Viagem encerrada ✓'); setTimeout(() => l && abrirFichaLugar(l.ID), 40); },
+  rtOk: ({ id, i }) => { const v = roteiros(), l = v[id] || []; if (l[+i]) l[+i].ok = !l[+i].ok; salvarRoteiros(v); vibrar(8); setTimeout(() => fichaRedesenha(id), 30); },
+  rtDel: ({ id, i }) => { const v = roteiros(); (v[id] || []).splice(+i, 1); if (v[id] && !v[id].length) delete v[id]; salvarRoteiros(v); setTimeout(() => fichaRedesenha(id), 30); },
   abrirCompras: () => abrirCompras(),
   cpOk: ({ v }) => { const l = compras(), x = l.find(o => o.a && o.t === v); if (!x) return; x.ok = !x.ok; if (x.ok) { const h = hojeIso(); if (x.u && x.u !== h) x.m = num(x.n) >= 2 ? Math.round((num(x.m) * (num(x.n) - 1) + difDias(x.u, h)) / num(x.n)) : difDias(x.u, h); x.n = num(x.n) + 1; x.u = h; } vibrar(8); salvarCompras(l); abrirCompras(); },
   cpPoe: ({ v }) => { const l = compras(), x = l.find(o => o.t === v); if (x) { x.a = 1; x.ok = 0; x.v = 0; } salvarCompras(l); abrirCompras(); },
@@ -16840,7 +16830,7 @@ Object.assign(ACOES, {
   ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
 });
 document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-f]'); if (!f) return;
-  if (f.dataset.f === 'vgRotAdd') { e.preventDefault(); const i = $('vgRotIn'), t = i && i.value.trim(); if (!t) return; const v = viagem(), h = hojeIso(); if (!v) return; (v.r = v.r || {})[h] = (v.r[h] || []).concat({ t: t.slice(0, 60), ok: 0 }); salvarViagem(v); setTimeout(() => { vgRedesenha(); $('vgRotIn')?.focus({ preventScroll: true }); }, 40); }
+  if (f.dataset.f === 'rtAdd') { e.preventDefault(); const i = $('rtIn'), t = i && i.value.trim(), id = f.dataset.id; if (!t || !id) return; const d = ($('rtDia') || {}).value || ''; E.rtDia = d; const v = roteiros(); (v[id] = v[id] || []).push({ t: t.slice(0, 60), d, ok: 0 }); salvarRoteiros(v); setTimeout(() => { fichaRedesenha(id); $('rtIn')?.focus({ preventScroll: true }); }, 40); }
   if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
     v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
     salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
