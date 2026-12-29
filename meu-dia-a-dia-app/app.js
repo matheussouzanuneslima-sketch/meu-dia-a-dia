@@ -817,6 +817,7 @@ function toast(msg, erro, acao) {
     b.onclick = () => { t.className = 'toast'; acao.fn(); };
     t.appendChild(b);
   }
+  if (acao) { const bar = document.createElement('i'); bar.className = 'tbar'; t.appendChild(bar); }
   clearTimeout(toast.t);
   toast.t = setTimeout(() => t.className = 'toast', acao ? 5000 : erro ? 5000 : 1800);
 }
@@ -1086,7 +1087,7 @@ function empilharVeu(cls) {
 function voltarUmVeu(doHistorico) {
   const s = pilhaVeu.pop(); if (!s) return false; const v = $('veu');
   painelSaindo(); jgParar(); v.querySelectorAll(':scope > .painel').forEach(x => x.remove());
-  v.appendChild(s.pn); s.pn.classList.remove('sobe'); s.pn.scrollTop = s.rol || 0; E.form = s.form; E.diaAberto = s.dia;
+  v.appendChild(s.pn); s.pn.classList.remove('sobe'); s.pn.scrollTop = s.rol || 0; if (!semMovimento()) s.pn.animate([{ transform: 'translateX(-28px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.9,.3,1)' }); E.form = s.form; E.diaAberto = s.dia;
   if (!doHistorico) { ignorarPop = true; history.back(); }
   setTimeout(() => { // salvou algo lá em cima? a janela de baixo reabre com os dados novos
     if ((E.dadosVer || 0) === s.ver || !s.acao || !ACOES[s.acao.a] || v.querySelector(':scope > .painel') !== s.pn) return;
@@ -3490,6 +3491,8 @@ const FICHA_ED = {
   Metas: { ver: id => abrirMetaDetalhe(id), abrir: id => abrirMetaP(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Area']], ['Alvo', ['Alvo', 'Unidade', 'Atual']], ['Contar sozinha', ['HabitoID']], ['Datas', ['Inicio', 'Prazo']], ['Observação', ['Obs']]] },
 };
 const fichaEd = id => !!(E.fichaEd || {})[id];
+/** Ao ligar ou desligar a edição, os botões novos entram de leve (só nessa hora, não a cada redesenho). */
+const edEntra = () => { if (semMovimento()) return; requestAnimationFrame(() => document.querySelectorAll('#veu > .painel, #main').forEach(el => { el.classList.add('ed-entra'); setTimeout(() => el.classList.remove('ed-entra'), 700); })); };
 /** Remove algo guardado nos ajustes e oferece "Desfazer" (volta o valor de antes). */
 function tirarComDesfazer(chave, msg, fazer, depois) { const antes = cfg(chave, ''); fazer(); if (depois) setTimeout(depois, 40);
   setTimeout(() => toast(msg, false, { txt: 'Desfazer', fn: () => { salvarConfig({ [chave]: antes }, 'Restaurado ✓'); if (depois) setTimeout(depois, 80); } }), 30); }
@@ -5763,7 +5766,8 @@ function brilhos(cx, cy) {
   const x0 = cx ?? innerWidth / 2, y0 = cy ?? innerHeight * .42, cam = document.createElement('div'); cam.className = 'brilhos';
   let h = '';
   for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2 + (i % 2) * .09, r = 90 + (i % 5) * 34, t = 4 + (i % 3) * 3;
-    h += `<i style="left:${x0}px;top:${y0}px;width:${t}px;height:${t}px;background:${cores[i % cores.length]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--d:${(i % 6) * 25}ms"></i>`; }
+    h += `<i class="${['', 'es', 'lo'][i % 3]}" style="left:${x0}px;top:${y0}px;width:${t + (i % 3 ? 4 : 0)}px;height:${t + (i % 3 ? 4 : 0)}px;background:${cores[i % cores.length]};color:${cores[i % cores.length]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px;--d:${(i % 6) * 25}ms;--g:${(i % 4) * 12}deg"></i>`; }
+  h += `<b class="br-flash" style="left:${x0}px;top:${y0}px"></b>`;
   for (let i = 0; i < 16; i++) h += `<i class="sobe" style="left:${(i * 61) % 100}vw;top:${100 + (i % 3) * 4}vh;background:${cores[i % cores.length]};--d:${300 + (i % 8) * 120}ms;--t:${2.2 + (i % 4) * .4}s"></i>`;
   cam.innerHTML = h; document.body.appendChild(cam); setTimeout(() => cam.remove(), 4200);
 }
@@ -6687,7 +6691,7 @@ const ACOES = {
     fecharVeu(); if (!novos.length) return toast('Você já tem esses hábitos'); salvarLista('Habitos', novos, plural(novos.length, 'hábito criado', 'hábitos criados') + ' ✓'); },
   editarHabito: ({ id }) => abrirHabito(id),
   verRemedio: ({ id }) => abrirRemedioDetalhe(id), verData: ({ id }) => abrirDataDetalhe(id),
-  fichaModo: ({ tb, id }) => { E.fichaEd = E.fichaEd || {}; E.fichaEd[id] = !E.fichaEd[id]; vibrar(8); FICHA_ED[tb].ver(id); },
+  fichaModo: ({ tb, id }) => { E.fichaEd = E.fichaEd || {}; E.fichaEd[id] = !E.fichaEd[id]; vibrar(8); FICHA_ED[tb].ver(id); edEntra(); },
   fichaCampo: ({ tb, id, g }) => { const f = FICHA_ED[tb], x = f && f.g[+g]; if (!x) return; if (f.foco) return f.foco(id, x[2]); E.formSo = { t: x[0], k: x[1] }; f.abrir(id); E.formSo = null; },
   fichaExcluir: ({ tb, id }) => { const f = FICHA_ED[tb], x = T(tb).find(y => y.ID === id); if (!f || !x || !confirm(`Excluir "${x.Nome}"?`)) return; fecharVeu(true); if (f.tira) f.tira(id); else excluirItem(tb, id); },
   verMetaP: ({ id }) => abrirMetaDetalhe(id),
@@ -6827,7 +6831,7 @@ const ACOES = {
   gyFinalizar: () => finalizarSessao(),
   gyCancelar: () => { if (!E.gyConf) { E.gyConf = 1; setTimeout(() => { E.gyConf = 0; }, 2500); return toast('Toque de novo na lixeira para descartar o treino.'); } ls.set(SESSAO_LS, null); clearInterval(abrirSessao.t); fecharVeu(); toast('Treino descartado'); },
   gyRotinas: () => abrirRotinas(),
-  gyModo: () => { E.gyEd = !E.gyEd; vibrar(8); render(); },
+  gyModo: () => { E.gyEd = !E.gyEd; vibrar(8); render(); edEntra(); },
   gyRotUma: ({ v }) => abrirRotinas(v),
   gyRotNova: () => { abrirRotinas('x'); const id = uid(); E.rotEd.push({ id, n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); E.rotSo = id; desenharRotinas(); },
   gyRotApaga: ({ v }) => tirarComDesfazer('RotinasTreino', 'Rotina apagada', () => salvarConfig({ RotinasTreino: JSON.stringify(rotinasTreino().filter(x => x.id !== v)) }, '')), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
@@ -6973,7 +6977,7 @@ const ACOES = {
     const primeira = !T('Notas').length; el.value = ''; salvarItem('Notas', n, 'Anotado ✓'); if (primeira) grande('primeiraNota', n); },
   temaRapido: ({ v }) => { document.body.classList.add('troca-tema'); salvarConfig({ Tema: v }, v === 'Escuro' ? 'Modo escuro' : 'Modo claro'); aplicarTema(v); document.body.classList.add('troca-tema'); setTimeout(() => document.body.classList.remove('troca-tema'), 700); },
   verLivro: ({ id }) => abrirFichaLivro(id),
-  fxModo: ({ id }) => { E.fxEd = E.fxEd || {}; E.fxEd[id] = !E.fxEd[id]; vibrar(8); if (T('Livros').some(x => x.ID === id)) abrirFichaLivro(id); else abrirFichaFilme(id); },
+  fxModo: ({ id }) => { E.fxEd = E.fxEd || {}; E.fxEd[id] = !E.fxEd[id]; vibrar(8); if (T('Livros').some(x => x.ID === id)) abrirFichaLivro(id); else abrirFichaFilme(id); edEntra(); },
   fxCampo: ({ t, id, v }) => { const L = t === 'livro', G = L ? { nome: ['Nome e autor', ['Titulo', 'Autor']], capa: ['Capa', ['Capa']], det: ['Detalhes', ['Genero', 'Ano', 'Editora', 'Paginas', 'Formato', 'Status', 'Inicio', 'Fim']], Sintese: ['Sobre', ['Sintese']], Resenha: ['Minha resenha', ['Resenha']], Favoritos: ['Trechos favoritos', ['Favoritos']] }
       : { nome: ['Nome e direção', ['Titulo', 'Diretor']], capa: ['Pôster', ['Capa']], det: ['Detalhes', ['Tipo', 'Ano', 'Genero', 'Duracao', 'Status', 'Estreia', 'Onde', 'Data']], Sinopse: ['Sinopse', ['Sinopse']], Resenha: ['Minha opinião', ['Resenha']], Favoritos: ['Favoritas', ['Favoritos']] };
     const g = G[v]; if (!g) return; (L ? abrirLivro : abrirFilme)(id, null, { t: g[0], k: g[1] }); },
@@ -7110,7 +7114,7 @@ const ACOES = {
   estNovaAv: ({ d, s }) => abrirAtividade(null, Object.assign({ Semestre: +s || facCfg().atual }, d ? { Disciplina: d } : {})),
   estNovaDisc: ({ s }) => abrirDisc('', +s || facCfg().atual),
   estEditarDisc: ({ d, s }) => abrirDisc(d, +s),
-  estModo: ({ d }) => { E.estEd = E.estEd || {}; E.estEd[d] = !E.estEd[d]; vibrar(8); render(); },
+  estModo: ({ d }) => { E.estEd = E.estEd || {}; E.estEd[d] = !E.estEd[d]; vibrar(8); render(); edEntra(); },
   estCampo: ({ d, s, v }) => { const G = { nome: ['Nome e professor', ['Nome', 'Prof', 'Hor']], capa: ['Capa', ['Capa']], visual: ['Ícone e cor', ['Emoji', 'Cor']], sem: ['Semestre', ['Semestre']], anot: ['Anotações rápidas', ['Anot']] }[v]; if (!G) return;
     abrirDisc(d, +s, { t: G[0], k: G[1] }); },
   estAvTira: ({ id }) => { const a = T('Atividades').find(x => x.ID === id); if (!a || !confirm(`Apagar "${a.Titulo}"?`)) return; excluirItem('Atividades', id); },
@@ -13728,13 +13732,14 @@ const agoraHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + p
 const rotLista = () => ls.get('mdd_rotModo') !== 'grade';
 function confete(onde, n = 40) {
   const cs = ['#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#facc15'], box = document.createElement('div'); box.className = 'cft';
-  box.innerHTML = [...Array(n)].map((_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 46}vw;--y:${-30 - Math.random() * 50}vh;--r:${Math.random() * 720 - 360}deg;--d:${(.9 + Math.random() * .9).toFixed(2)}s;--c:${cs[i % cs.length]};--w:${5 + Math.random() * 6}px;left:${40 + Math.random() * 20}%"></i>`).join('');
+  box.innerHTML = [...Array(n)].map((_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 46}vw;--y:${-30 - Math.random() * 50}vh;--r:${Math.random() * 720 - 360}deg;--d:${(1.4 + Math.random() * .9).toFixed(2)}s;--b:${(Math.random() * 40 - 20).toFixed(0)}px;--f:${(.25 + Math.random() * .3).toFixed(2)}s;--c:${cs[i % cs.length]};--w:${5 + Math.random() * 6}px;left:${40 + Math.random() * 20}%"></i>`).join('');
   (onde || document.body).appendChild(box); setTimeout(() => box.remove(), 2200);
 }
 function faiscas(el, cor) {
   if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'fsc';
   b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${cor}`;
-  b.innerHTML = [...Array(9)].map((_, i) => `<i style="--a:${i * 40 + Math.random() * 20}deg;--l:${20 + Math.random() * 16}px"></i>`).join('') + '<u></u>';
+  b.innerHTML = [...Array(12)].map((_, i) => `<i style="--a:${i * 30 + Math.random() * 16}deg;--l:${18 + Math.random() * 20}px;--s:${(.6 + (i % 3) * .3).toFixed(1)}"></i>`).join('') + '<u></u><u class="u2"></u>';
+  el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.28)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' });
   document.body.appendChild(b); setTimeout(() => b.remove(), 800);
 }
 /** Período em que o hábito costuma ser feito (pela hora marcada nos dias anteriores). */
@@ -17032,7 +17037,7 @@ Object.assign(ACOES, {
   lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
   lfTodasFotos: ({ id }) => abrirTodasFotos(id),
   lfRotTira: ({ id, i }) => tirarComDesfazer('Viagens', 'Tirado do roteiro', () => { const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, ''); }, () => fichaLugarRedesenha(id)),
-  lfModo: ({ id }) => { E.lfEd = E.lfEd || {}; E.lfEd[id] = !E.lfEd[id]; fichaLugarRedesenha(id); vibrar(8); },
+  lfModo: ({ id }) => { E.lfEd = E.lfEd || {}; E.lfEd[id] = !E.lfEd[id]; fichaLugarRedesenha(id); vibrar(8); edEntra(); },
   lfCampo: ({ id, v }) => { const l = T('Lugares').find(x => x.ID === id); if (!l) return;
     const campos = v === 'nome' ? [{ k: 'Nome', l: 'Lugar', obr: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado' }]
       : v === 'cat' ? [{ k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: catsLugar().concat(l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) }]
@@ -17086,9 +17091,10 @@ const ORDENAR = {
       const outros = itensDe(box).filter(c => c !== it); let alvo = null, md = 1e9;
       it.style.transform = '';
       outros.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - ev.clientX, r.top + r.height / 2 - ev.clientY); if (d < md) { md = d; alvo = c; } });
-      if (alvo && md < Math.max(alvo.offsetWidth, alvo.offsetHeight) * .6) { const antes = itensDe(box).indexOf(it) > itensDe(box).indexOf(alvo); box.insertBefore(it, antes ? alvo : alvo.nextSibling); }
+      if (alvo && md < Math.max(alvo.offsetWidth, alvo.offsetHeight) * .6) { const antes = itensDe(box).indexOf(it) > itensDe(box).indexOf(alvo), pos = new Map(outros.map(c => [c, c.getBoundingClientRect()])); box.insertBefore(it, antes ? alvo : alvo.nextSibling);
+        outros.forEach(c => { const a = pos.get(c), b2 = c.getBoundingClientRect(), dx = a.left - b2.left, dy = a.top - b2.top; if (dx || dy) c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' }); }); }
       const nb = it.getBoundingClientRect(); it.style.transform = `translate(${ev.clientX - arr.dx - nb.left}px, ${ev.clientY - arr.dy - nb.top}px)`; };
-    const solta = () => { const a = arr; acaba(); if (!a) return; fimEm = Date.now(); a.it.style.transform = ''; a.it.classList.remove('arrastando'); a.box.classList.remove('ordenando');
+    const solta = () => { const a = arr; acaba(); if (!a) return; fimEm = Date.now(); const tr = a.it.style.transform; a.it.style.transform = ''; if (tr) a.it.animate([{ transform: tr + ' scale(1.03)' }, { transform: 'scale(.98)', offset: .7 }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' }); a.it.classList.remove('arrastando'); a.box.classList.remove('ordenando');
       const [k, id] = String(a.box.dataset.ordem).split(':'), ids = itensDe(a.box).map(c => c.dataset.oid); if (ORDENAR[k]) ORDENAR[k](ids, id); };
     const acaba = () => { clearTimeout(t); removeEventListener('pointermove', mexe); removeEventListener('pointerup', solta); removeEventListener('pointercancel', solta); removeEventListener('touchmove', trava); arr = null; };
     addEventListener('pointermove', mexe, { passive: false }); addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
