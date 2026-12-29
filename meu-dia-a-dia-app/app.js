@@ -3485,21 +3485,49 @@ const FICHA_ED = {
   Desejos: { ver: id => abrirDesejoDetalhe(id), abrir: id => abrirDesejo(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Tipo']], ['Valor', ['Preco', 'Guardado']], ['Prioridade e status', ['Prioridade', 'Status']], ['Link da loja', ['Link']]],
     tira: id => { const movs = T('Movimentos').filter(m => m.DesejoID === id).map(m => m.ID); excluirItem('Desejos', id); if (movs.length) excluirLista('Movimentos', movs, ''); } },
   Cartoes: { ver: id => abrirDetalheCartao(id), abrir: id => abrirCartao(id), nome: 'cartão', g: [['Nome e tipo', ['Nome', 'Tipo', 'Final']], ['Limite e datas', ['Limite', 'Fechamento', 'Vencimento', 'Recarga', 'DiaRecarga']], ['Cor', ['Cor']]] },
-  Metas: { ver: id => abrirMetaDetalhe(id), abrir: id => abrirMetaP(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Area']], ['Alvo', ['Alvo', 'Unidade', 'Atual']], ['Contar por hábito', ['HabitoID']], ['Datas', ['Inicio', 'Prazo']], ['Observação', ['Obs']]] },
+  Remedios: { ver: id => abrirRemedioDetalhe(id), foco: (id, f) => abrirRemedio(id, f), nome: 'remédio', g: [['Nome e uso', 0, 'rmNome'], ['Quantidade e validade', 0, 'rmQtd'], ['Doses e horários', 0, 'rmDose'], ['Observações', 0, 'rmObs']] },
+  Datas: { ver: id => abrirDataDetalhe(id), foco: (id, f) => abrirData(id, f), nome: 'data', g: [['Nome e data', 0, 'dtNome'], ['Aviso', 0, 'dtAvisar'], ['WhatsApp', 0, 'dtTel'], ['Presente', 0, 'dtPres'], ['Observação', 0, 'dtObs']] },
+  Metas: { ver: id => abrirMetaDetalhe(id), abrir: id => abrirMetaP(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Area']], ['Alvo', ['Alvo', 'Unidade', 'Atual']], ['Contar sozinha', ['HabitoID']], ['Datas', ['Inicio', 'Prazo']], ['Observação', ['Obs']]] },
 };
 const fichaEd = id => !!(E.fichaEd || {})[id];
+/** Remove algo guardado nos ajustes e oferece "Desfazer" (volta o valor de antes). */
+function tirarComDesfazer(chave, msg, fazer, depois) { const antes = cfg(chave, ''); fazer(); if (depois) setTimeout(depois, 40);
+  setTimeout(() => toast(msg, false, { txt: 'Desfazer', fn: () => { salvarConfig({ [chave]: antes }, 'Restaurado ✓'); if (depois) setTimeout(depois, 80); } }), 30); }
 const lapisFicha = (tb, id) => `<button class="ibtn ${fichaEd(id) ? 'on' : ''}" data-a="fichaModo" data-tb="${tb}" data-id="${esc(id)}" aria-label="${fichaEd(id) ? 'Pronto' : 'Editar'}">${ic(fichaEd(id) ? 'check' : 'pen')}</button>`;
 const blocoEdFicha = (tb, id) => fichaEd(id) ? `<div class="fe-bloco">${FICHA_ED[tb].g.map(([t], k) => `<button class="fx-eddet" data-a="fichaCampo" data-tb="${tb}" data-id="${esc(id)}" data-g="${k}">${ic('pen')}${t}</button>`).join('')}</div>` : '';
-const excluirFicha = (tb, id) => fichaEd(id) ? `<button class="lf-exc" data-a="fichaExcluir" data-tb="${tb}" data-id="${esc(id)}">${ic('trash')}Excluir ${FICHA_ED[tb].nome}</button>` : '';
+const excluirFicha = (tb, id) => fichaEd(id) ? `<button class="fe-dup" data-a="fichaDuplicar" data-tb="${tb}" data-id="${esc(id)}">${ic('copy')}Duplicar</button><button class="lf-exc" data-a="fichaExcluir" data-tb="${tb}" data-id="${esc(id)}">${ic('trash')}Excluir ${FICHA_ED[tb].nome}</button>` : '';
 const metaFichaDeNovo = id => setTimeout(() => { const pn = $('veu').querySelector(':scope > .painel'); if ($('veu').classList.contains('aberto') && pn && pn.dataset.cls === 'mt-ficha') abrirMetaDetalhe(id); }, 60);
+function abrirRemedioDetalhe(id) {
+  const r = T('Remedios').find(x => x.ID === id); if (!r) return fecharVeu();
+  const s = estadoRemedio(r), uso = r.EmUso === true || r.EmUso === 'true', c = s.alerta ? '#dc2626' : '#7c3aed';
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b>${lapisFicha('Remedios', id)}</div>
+    <div class="mtd" style="--c:${c}"><div class="mtd-h">${tile('pill', c)}<div><small>${esc(uso ? 'Tomando agora' : s.t)}</small><h2>${esc(r.Nome)}</h2></div></div>
+      ${r.Indicacao ? `<p class="mtd-o">Para ${esc(r.Indicacao)}</p>` : ''}
+      <div class="mtd-i">${r.Quantidade ? `<span>${ic('box')}${esc(r.Quantidade)}</span>` : ''}<span>${ic('calendar')}${r.Validade ? 'Validade ' + fmtValidade(r.Validade) : 'Sem validade'}</span>${uso && r.Dose ? `<span>${ic('pill')}${esc(r.Dose)}</span>` : ''}${uso ? String(r.Horarios || '').split(/[,;]\s*/).filter(Boolean).map(h => `<span>${ic('clock2')}${esc(h)}</span>`).join('') : ''}</div>
+      ${r.Obs ? `<p class="mtd-o">${esc(r.Obs).replace(/\n/g, '<br>')}</p>` : ''}</div>
+    ${blocoEdFicha('Remedios', id)}${excluirFicha('Remedios', id)}`, 'rm-ficha');
+}
+function abrirDataDetalhe(id) {
+  const x = T('Datas').find(d => d.ID === id); if (!x) return fecharVeu();
+  const [, icT, c] = TIPOS_DATA.find(t => t[0] === x.Tipo) || TIPOS_DATA[3], prox = proximaOcorrencia(x.Data), n = prox ? difDias(hojeIso(), prox) : null, idade = idadeEm(x, prox), pessoa = x.Tipo === 'Aniversário' || x.Tipo === 'Casamento';
+  const av = num(x.Avisar), avTxt = x.Avisar === '' ? '' : av === 0 ? 'Aviso no dia' : av === 7 ? 'Aviso 1 semana antes' : `Aviso ${plural(av, 'dia', 'dias')} antes`;
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b>${lapisFicha('Datas', id)}</div>
+    <div class="mtd" style="--c:${c}"><div class="mtd-h">${tile(icT, c)}<div><small>${esc(x.Tipo || 'Data')}</small><h2>${esc(x.Nome)}</h2></div></div>
+      ${n != null ? `<div class="mtd-n"><b>${n === 0 ? 'Hoje' : n}</b><span>${n === 0 ? '' : n === 1 ? 'dia' : 'dias'}</span><em>${esc(fmt(prox))}</em></div>` : ''}
+      <div class="mtd-i">${idade ? `<span>${ic(icT)}${x.Tipo === 'Casamento' ? plural(idade, 'ano', 'anos') + ' de casados' : 'Faz ' + plural(idade, 'ano', 'anos')}</span>` : ''}${avTxt ? `<span>${ic('bell')}${avTxt}</span>` : ''}${x.Telefone ? `<span>${ic('mail')}${esc(x.Telefone)}</span>` : ''}</div>
+      ${x.Presente ? `<p class="mtd-o"><b>Presente:</b> ${esc(x.Presente)}</p>` : ''}${x.Obs ? `<p class="mtd-o">${esc(x.Obs)}</p>` : ''}</div>
+    ${blocoEdFicha('Datas', id)}
+    ${pessoa && !fichaEd(id) ? `<div class="acoes"><a class="btn pri" href="${linkParabens(x)}" target="_blank" rel="noopener">${ic('mail')} Mandar parabéns</a></div>` : ''}
+    ${excluirFicha('Datas', id)}`, 'dt-ficha');
+}
 function abrirMetaDetalhe(id) {
   const m = T('Metas').find(x => x.ID === id); if (!m) return fecharVeu();
   const a = atualMeta(m), alvo = num(m.Alvo), feita = metaFeita(m), p = alvo ? Math.min(100, Math.round(a / alvo * 100)) : feita ? 100 : 0, [i, c] = AREAS_META[m.Area] || AREAS_META.Pessoal;
-  const hab = m.HabitoID && habPorId(m.HabitoID), falta = m.Prazo && !feita ? difDias(hojeIso(), String(m.Prazo).slice(0, 10)) : null;
+  const hab = m.HabitoID && !AUTO_META[m.HabitoID] && habPorId(m.HabitoID), auto = AUTO_META[m.HabitoID], falta = m.Prazo && !feita ? difDias(hojeIso(), String(m.Prazo).slice(0, 10)) : null;
   abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b>${lapisFicha('Metas', id)}</div>
     <div class="mtd" style="--c:${c}"><div class="mtd-h">${tile(i, c)}<div><small>${esc(m.Area || 'Pessoal')}</small><h2>${esc(m.Nome)}</h2></div></div>
       <div class="mtd-n"><b>${alvo ? fmtQtd(a) : feita ? ic('check') : '—'}</b>${alvo ? `<span>de ${fmtQtd(alvo)} ${esc(m.Unidade || '')}</span>` : `<span>${feita ? 'feita' : 'para marcar como feita'}</span>`}<em>${p}%</em></div>${bar(p, c)}
-      <div class="mtd-i">${hab ? `<span>${ic('repeat')}Conta pelo hábito ${esc(hab.Nome)}</span>` : ''}${m.Prazo ? `<span>${ic('calendar')}${feita ? 'Prazo ' + fmt(m.Prazo) : falta < 0 ? 'Prazo passou' : falta === 0 ? 'Prazo é hoje' : 'Faltam ' + plural(falta, 'dia', 'dias')}</span>` : ''}</div>
+      <div class="mtd-i">${hab ? `<span>${ic('repeat')}Conta pelo hábito ${esc(hab.Nome)}</span>` : ''}${auto ? `<span>${ic('repeat')}Conta sozinha: ${esc(auto[0].toLowerCase())}</span>` : ''}${m.Prazo ? `<span>${ic('calendar')}${feita ? 'Prazo ' + fmt(m.Prazo) : falta < 0 ? 'Prazo passou' : falta === 0 ? 'Prazo é hoje' : 'Faltam ' + plural(falta, 'dia', 'dias')}</span>` : ''}</div>
       ${m.Obs ? `<p class="mtd-o">${esc(m.Obs).replace(/\n/g, '<br>')}</p>` : ''}</div>
     ${blocoEdFicha('Metas', id)}
     ${feita ? '' : `<div class="acoes">${!m.HabitoID && alvo ? `<button class="btn sec2" data-a="metaMenos" data-id="${esc(id)}">− 1</button><button class="btn pri" data-a="metaMais" data-id="${esc(id)}">+ 1</button>` : !m.HabitoID ? `<button class="btn pri" data-a="metaMais" data-id="${esc(id)}">${ic('check')} Marcar como feita</button>` : ''}</div>`}
@@ -4151,7 +4179,16 @@ const CORES_LUGAR = { 'Passeio': '#bbf7d0', 'Viagem': '#bfdbfe', 'Cidade': '#c7d
 // =====================================================================
 const AREAS_META = { 'Financeira': ['piggy', '#16a34a'], 'Academia': ['dumb', '#c2410c'], 'Alimentação': ['apple', '#65a30d'], 'Estudos': ['cap', '#0284c7'], 'Saúde': ['steth', '#7c3aed'], 'Trabalho': ['brief', '#a16207'], 'Pessoal': ['user', '#db2777'] };
 /** Quanto a meta já tem: do hábito ligado (dias feitos desde o início) ou o número que você atualiza. */
+/** Metas que contam sozinhas pelo que você já registra no app. */
+const AUTO_META = {
+  '@livros': ['Livros lidos', (ini, fim) => T('Livros').filter(l => l.Status === 'Lido' && dentroDe(l.Fim, ini, fim)).length],
+  '@treinos': ['Dias de treino', (ini, fim) => new Set(T('Checkins').map(c => String(c.Data).slice(0, 10)).filter(d => dentroDe(d, ini, fim))).size],
+  '@filmes': ['Filmes e séries vistos', (ini, fim) => T('Filmes').filter(f => f.Status === 'Visto' && dentroDe(f.Data, ini, fim)).length],
+  '@lugares': ['Lugares visitados', (ini, fim) => T('Lugares').filter(l => l.Status === 'Visitado' && (!l.Data || dentroDe(l.Data, ini, fim))).length],
+};
+const dentroDe = (d, ini, fim) => { d = String(d || '').slice(0, 10); return !!d && d >= ini && d <= fim; };
 function atualMeta(m) {
+  if (AUTO_META[m.HabitoID]) return AUTO_META[m.HabitoID][1](String(m.Inicio || '0000').slice(0, 10), String(m.Prazo || '9999').slice(0, 10));
   if (m.HabitoID) { const ini = String(m.Inicio || '0000').slice(0, 10), fim = String(m.Prazo || '9999').slice(0, 10); return T('HabitosLog').filter(l => l.HabitoID === m.HabitoID && feitoLog(l) && l.Data >= ini && l.Data <= fim).length; }
   return num(m.Atual);
 }
@@ -4162,6 +4199,7 @@ function telaMetas() {
       return { id: d.ID, a: 'verDesejo', area: 'Financeira', nome: d.Nome, p, feita: d.Status === 'Comprado', val: `${brlCurto(g)} de ${brlCurto(d.Preco)}`, ic: dt ? 'gift' : '' }; })
     .concat(pes.map(m => { const a = atualMeta(m), alvo = num(m.Alvo), feita = metaFeita(m), p = alvo ? Math.min(100, Math.round(a / alvo * 100)) : feita ? 100 : 0;
       return { id: m.ID, a: 'verMetaP', area: m.Area || 'Pessoal', nome: m.Nome, p, feita, val: alvo ? `${fmtQtd(a)} de ${fmtQtd(alvo)} ${esc(m.Unidade || '')}` : feita ? 'feita' : '', mais: !m.HabitoID && !feita }; }));
+  { const om = (() => { try { return JSON.parse(cfg('OrdemMetas', '') || '[]'); } catch { return []; } })(), pos = x => { const k = om.indexOf(x.a + ':' + x.id); return k < 0 ? 1e6 : k; }; lista.sort((a, b) => pos(a) - pos(b)); }
   const ativas = lista.filter(x => !x.feita), conc = lista.filter(x => x.feita), quase = ativas.filter(x => x.p >= 60).length;
   const vis = f === 'Concluídas' ? conc : ativas.filter(x => f === 'Todas' || x.area === f), foco = f === 'Concluídas' ? null : vis.slice().sort((a, b) => b.p - a.p)[0], resto = vis.filter(x => x !== foco);
   const ar = x => { const [i, c] = AREAS_META[x.area] || AREAS_META.Pessoal; return [x.ic || i, c]; };
@@ -4170,7 +4208,7 @@ function telaMetas() {
   <div class="chips">${['Todas'].concat(Object.keys(AREAS_META)).concat(['Concluídas']).map(x => `<button class="chip ${f === x ? 'on' : ''}" data-a="fMetas" data-v="${x}">${x}</button>`).join('')}</div>
   ${foco ? (() => { const [i, c] = ar(foco); return `<div class="tsec"><b>Em foco</b></div><div class="card mt4-foco" data-a="${foco.a}" data-id="${esc(foco.id)}" style="--c:${c}">${foco.a === 'verDesejo' ? cofrinho(foco.p, c) : tile(i, c)}<div class="t"><small>${esc(foco.area)}</small><b>${esc(foco.nome)}</b><div class="mt4-v"><strong>${foco.p}%</strong><span>${foco.val}</span></div>${bar(foco.p, c)}</div></div>`; })() : ''}
   ${resto.length ? `<div class="tsec"><b>${f === 'Concluídas' ? 'Concluídas' : 'Outras metas'}</b></div>` : ''}
-  <div class="mt4-g">${resto.map(x => { const [i, c] = ar(x); return `<div class="card mt4-c" data-a="${x.a}" data-id="${esc(x.id)}">
+  <div class="mt4-g" data-ordem="metas">${resto.map(x => { const [i, c] = ar(x); return `<div class="card mt4-c" data-oid="${x.a}:${esc(x.id)}" data-a="${x.a}" data-id="${esc(x.id)}">
     <div class="mt4-top">${x.a === 'verDesejo' ? cofrinho(x.p, c) : tile(i, c)}${x.mais ? `<button class="maisq" data-a="metaMais" data-id="${esc(x.id)}" aria-label="Somar 1">+1</button>` : x.feita ? `<span class="pct">${ic('check')}</span>` : ''}</div>
     <b>${esc(x.nome)}</b><small>${x.val}</small>${bar(x.p, c)}<span class="mt4-p">${x.p}%</span></div>`; }).join('')}
     ${f === 'Concluídas' ? '' : `<button class="mt4-nova" data-a="novaMetaGeral">${ic('plus')}<b>Nova meta</b></button>`}</div>
@@ -4188,7 +4226,7 @@ function abrirMetaP(id, area) {
     campos: [{ k: 'Nome', l: 'Meta', obr: 1, ph: area === 'Academia' ? 'Ex.: Treinar 150 vezes no ano' : area === 'Alimentação' ? 'Ex.: 30 dias sem refrigerante' : area === 'Estudos' ? 'Ex.: Terminar 3 cursos' : 'Ex.: Correr 5 km' },
       { k: 'Area', l: 'Tipo', t: 'sel', op: Object.keys(AREAS_META).filter(a => a !== 'Financeira') },
       { k: 'Alvo', l: 'Quanto quer chegar (opcional)', t: 'num', ph: 'Ex.: 150', ajuda: 'Vazio = meta de marcar como feita.' }, { k: 'Unidade', l: 'Unidade', ph: 'vezes, dias, kg, km, livros…' },
-      { k: 'HabitoID', l: 'Contar sozinha por um hábito', t: 'sel', op: [''].concat(hab.map(h => h.ID)), nomes: Object.assign({ '': 'Nenhum' }, ...hab.map(h => ({ [h.ID]: h.Nome }))), ajuda: 'Cada dia que você marcar o hábito (a partir do início da meta) soma 1.' },
+      { k: 'HabitoID', l: 'Contar sozinha', t: 'sel', op: [''].concat(Object.keys(AUTO_META), hab.map(h => h.ID)), nomes: Object.assign({ '': 'Não, eu marco' }, ...Object.entries(AUTO_META).map(([k, v]) => ({ [k]: v[0] })), ...hab.map(h => ({ [h.ID]: 'Hábito: ' + h.Nome }))), ajuda: 'Soma sozinha a partir do início da meta: livros lidos, treinos, filmes vistos, lugares visitados ou dias de um hábito.' },
       { k: 'Atual', l: 'Quanto já tem (se não contar por hábito)', t: 'num' },
       { k: 'Inicio', l: 'Começou em', t: 'date' }, { k: 'Prazo', l: 'Prazo', t: 'date' }, { k: 'Feita', l: 'Concluída', t: 'bool' }, { k: 'Obs', l: 'Observação', t: 'area' }],
     valores: m || { Area: area || 'Pessoal', Inicio: hojeIso(), Atual: 0, Feita: false },
@@ -4283,7 +4321,7 @@ function abrirFichaLugar(id) {
       ${(() => { const gal = fotosGaleriaLugar(l), cheia = gal.length > 5, mostra = gal.slice(0, 5);
         return `<div class="lf-gal">${mostra.map((x, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(x.u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}${cheia ? `<button class="lf-gmais lf-gver" data-a="lfTodasFotos" data-id="${esc(id)}">${ic('img')}<span>Ver mais (+${gal.length - 5})</span></button>` : `<label class="lf-gmais">${ic('camera')}<span>Adicionar foto</span><input type="file" accept="image/*" multiple hidden data-lfarq="${esc(id)}"></label>`}</div>`; })()}</section>
     <section class="lf-box" id="lf-ck"><div class="lf-h"><b>${ic('box')}Check-list</b><small>${ckFeitos} / ${ckLista.length}</small></div><div class="lf-bar"><i style="width:${ckLista.length ? Math.round(ckFeitos / ckLista.length * 100) : 0}%"></i></div>
-      <div class="lf-cks">${ckLista.map(n => `<div class="lf-ckr"><button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button>${ed ? `<button class="lf-ckb" data-a="lfCkEdit" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Renomear">${ic('pen')}</button><button class="lf-ckb" data-a="lfCkTira" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Remover">${ic('x')}</button>` : ''}</div>`).join('')}</div>
+      <div class="lf-cks" data-ordem="ck:${esc(id)}">${ckLista.map(n => `<div class="lf-ckr" data-oid="${esc(n)}"><button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button>${ed ? `<button class="lf-ckb" data-a="lfCkEdit" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Renomear">${ic('pen')}</button><button class="lf-ckb" data-a="lfCkTira" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Remover">${ic('x')}</button>` : ''}</div>`).join('')}</div>
       <button class="lf-add lf-add-p" data-a="lfCkNovo" data-id="${esc(id)}">${ic('plus')}Item</button></section>
     <section class="lf-box" id="lf-orc"><div class="lf-h"><b>${ic('wallet')}Orçamento da viagem</b><span class="lf-hb"><button class="lk" data-a="lfGasto" data-id="${esc(id)}">+ gasto</button></span></div>
       <p class="lf-g">Gasto: <b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b>${orc ? ` / ${brl(orc)}` : ''}</p>
@@ -4291,7 +4329,7 @@ function abrirFichaLugar(id) {
       ${porTipo.length ? `<div class="lf-leg">${porTipo.map(([t, c, v]) => `<span><i style="background:${c}"></i>${t}${E.ocultar ? '' : ' ' + brlCurto(v)}</span>`).join('')}</div>` : ''}
       ${(g.gs || []).length ? `<div class="lf-gs">${g.gs.map((x, k) => `<div class="lf-gsr"><i style="background:${(TIPOS_GASTO_VG.find(t => t[0] === x.c) || [0, '#94a3b8'])[1]}"></i><span><b>${esc(x.t)}</b><small>${esc(x.c || 'Outros')}</small></span><em>${E.ocultar ? 'R$ ••••' : brl(num(x.v))}</em>${ed ? `<button class="lf-ckb" data-a="lfGastoEd" data-id="${esc(id)}" data-i="${k}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="lfGastoTira" data-id="${esc(id)}" data-i="${k}" aria-label="Apagar">${ic('x')}</button>` : ''}</div>`).join('')}</div>` : ''}
       ${orc ? `<p class="lf-sobra">${gasto > orc ? 'Passou ' + brl(gasto - orc) + ' do limite' : 'Sobram ' + brl(orc - gasto)}</p>` : `<button class="lk lf-lim" data-a="lfViagem" data-id="${esc(id)}">Definir um limite</button>`}</section>
-    <section id="lf-notas">${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}</section>${ed ? `<button class="lf-exc" data-a="lfExcluir" data-id="${esc(id)}">${ic('trash')}Excluir lugar</button>` : ''}
+    <section id="lf-notas">${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}</section>${ed ? `<button class="fe-dup" data-a="fichaDuplicar" data-tb="Lugares" data-id="${esc(id)}">${ic('copy')}Duplicar</button><button class="lf-exc" data-a="lfExcluir" data-id="${esc(id)}">${ic('trash')}Excluir lugar</button>` : ''}
     <div class="lf-ac"><a class="lf-prim" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')}Abrir no mapa</a><button class="lf-fav ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(id)}" aria-label="Favorito">${ic('heart')}</button><button class="lf-fav" data-a="compartilhar" data-t="lugar" data-id="${esc(id)}" aria-label="Compartilhar">${ic('share')}</button></div>`, 'ficha ficha-lugar');
 }
 
@@ -4575,19 +4613,19 @@ function telaFarmacia() {
   const venc = rs.filter(x => x.s.ord === 0).length, breve = rs.filter(x => x.s.ord === 1).length;
   const lista = E.fFarm === 'Atenção' ? rs.filter(x => x.s.alerta) : rs;
   
-  const item = ({ r, s }) => `<button class="fm2-l" data-a="editarRemedio" data-id="${esc(r.ID)}"><i class="fm2-ic fm2-${s.ord}">${ic('pill')}</i><span class="t"><b>${esc(r.Nome)}</b><small>${[r.Indicacao, r.Quantidade ? r.Quantidade + ' un' : '', r.Validade ? fmtValidade(r.Validade) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>${s.ord === 3 ? '' : `<em class="fm2-st fm2-${s.ord}">${s.t}</em>`}</button>`;
+  const item = ({ r, s }) => `<button class="fm2-l" data-a="verRemedio" data-id="${esc(r.ID)}"><i class="fm2-ic fm2-${s.ord}">${ic('pill')}</i><span class="t"><b>${esc(r.Nome)}</b><small>${[r.Indicacao, r.Quantidade ? r.Quantidade + ' un' : '', r.Validade ? fmtValidade(r.Validade) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>${s.ord === 3 ? '' : `<em class="fm2-st fm2-${s.ord}">${s.t}</em>`}</button>`;
   const texto = rs.filter(x => x.s.ord !== 0).map(x => (x.r.Nome + ' ' + x.r.Indicacao).toLowerCase()).join(' | ');
   const kit = [['Analgésico/antitérmico', /dor|febre|analg/], ['Antiácido', /azia|antiácido|antiacido|sal de fruta/], ['Antialérgico', /alergi/], ['Curativos', /curativo|band/]];
   const emUso = T('Remedios').filter(r => r.EmUso === true || r.EmUso === 'true');
   return `${cabeca('Farmácia', '', ``)}
-    ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="editarRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${(e => e ? `<b class="rm-est ${e.dias <= 5 ? 'pouco' : ''}">${e.dias <= 0 ? 'Acabou · compre mais' : e.dias <= 5 ? `Acaba em ${plural(e.dias, 'dia', 'dias')} · compre mais` : `Dá para ${plural(e.dias, 'dia', 'dias')}`}</b> · ` : '')(estoqueRem(r))}${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
+    ${emUso.length ? `<div class="card mb"><div class="sec">Em uso agora</div>${emUso.map(r => `<div class="row" data-a="verRemedio" data-id="${esc(r.ID)}"><div class="ic" style="background:var(--b2)">${ic('clock2')}</div><div class="t"><b>${esc(r.Nome)}${r.Dose ? ' · ' + esc(r.Dose) : ''}</b><small>${(e => e ? `<b class="rm-est ${e.dias <= 5 ? 'pouco' : ''}">${e.dias <= 0 ? 'Acabou · compre mais' : e.dias <= 5 ? `Acaba em ${plural(e.dias, 'dia', 'dias')} · compre mais` : `Dá para ${plural(e.dias, 'dia', 'dias')}`}</b> · ` : '')(estoqueRem(r))}${horasDe(r.Horarios).length ? horasDe(r.Horarios).map(h => pad(h) + 'h').join(' · ') : 'Sem horário definido'}</small></div></div>`).join('')}
     <p class="dica-t nota" style="margin-top:6px">Com as automações ligadas, chega um e-mail na hora de cada dose.</p></div>` : ''}
   <div class="chips">${[['Todos', rs.length], ['Atenção', venc + breve]].map(([s, n]) => `<button class="chip ${E.fFarm === s ? 'on' : ''}" data-a="fFarm" data-v="${s}">${s} ${n}</button>`).join('')}</div>
   ${lista.length ? `<div class="fm2-g">${lista.map(item).join('')}</div>` : '<div class="card vazio">Nada por aqui.</div>'}
   <div class="aj2-t" style="margin-top:18px">Kit de emergência</div><div class="fm2-kit">${kit.map(([n, re]) => `<span class="${re.test(texto) ? 'tem' : ''}">${ic(re.test(texto) ? 'check' : 'plus')} ${n.replace('Analgésico/antitérmico', 'Dor e febre')}</span>`).join('')}</div>`;
 }
 const HORAS_RAPIDAS = [['08:00', 'Manhã'], ['12:00', 'Almoço'], ['20:00', 'Noite'], ['de 8 em 8h', '8 em 8h'], ['de 12 em 12h', '12 em 12h']];
-function abrirRemedio(id) {
+function abrirRemedio(id, foco) {
   const r = T('Remedios').find(x => x.ID === id);
   E.rm = Object.assign({ Nome: '', Indicacao: '', Quantidade: '', Validade: '', Obs: '', Dose: '', Horarios: '' }, r || {});
   E.rm.EmUso = E.rm.EmUso === true || E.rm.EmUso === 'true';
@@ -4606,6 +4644,7 @@ function abrirRemedio(id) {
     <label class="cp-l" for="rmObs">Observações</label><textarea class="cp-in rm-obs" id="rmObs" placeholder="Ex.: tomar depois de comer">${esc(E.rm.Obs || '')}</textarea>
     <button class="cp-salvar" data-a="rmSalvar">Salvar remédio</button>
     ${r ? '<button class="cp-excluir" data-a="rmExcluir">Excluir remédio</button>' : ''}`, 'rm');
+  if (foco) setTimeout(() => { let el = $(foco); if (el && !el.offsetParent) el = $('rmTgl'); if (el) { el.scrollIntoView({ block: 'center' }); if (el.focus && el.tagName !== 'SPAN') el.focus(); } }, 60);
 }
 function salvarRemedio() {
   const v = id => $(id).value.trim();
@@ -5593,7 +5632,7 @@ function telaDatas() {
       <div class="dt2-bts"><a class="dt2-b1" href="${wa}" target="_blank" rel="noopener">${ic('mail')} Mandar parabéns</a><button class="dt2-b2" data-a="presenteData" data-id="${esc(x.ID)}">${(() => { const m = x.MetaID && T('Desejos').find(d => d.ID === x.MetaID); if (!m) return `${ic('gift')} ${x.Presente ? 'Presente' : 'Anotar presente'}`; const g = guardadoDesejo(m), p = num(m.Preco) ? Math.min(100, Math.round(g / num(m.Preco) * 100)) : 0; return `<i class="dt2-rgp" style="--p:${p}%"></i>${brlCurto(g)} de ${brlCurto(m.Preco)}`; })()}</button></div></div>`;
     const prx = todas.slice(1, 9);
     if (prx.length) breve = `<div class="dt2-sec"><b>Em breve</b></div><div class="dt2-breve">${prx.map(({ x: y, p }) => { const d = difDias(hoje, p), [, icY] = tipoData(y.Tipo), py = y.Tipo === 'Aniversário' || y.Tipo === 'Casamento';
-      return `<button data-a="editarData" data-id="${esc(y.ID)}" style="--c:${corNome(y.Nome)};--p:${Math.max(6, Math.round((1 - Math.min(d, 90) / 90) * 100))}%"><span class="dt2-rg"><span>${py ? esc(iniciais(y.Nome)) : ic(icY)}</span></span><b>${esc(String(y.Nome).split(' ')[0])}</b><small>${d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : d + ' dias'}</small></button>`; }).join('')}</div>`;
+      return `<button data-a="verData" data-id="${esc(y.ID)}" style="--c:${corNome(y.Nome)};--p:${Math.max(6, Math.round((1 - Math.min(d, 90) / 90) * 100))}%"><span class="dt2-rg"><span>${py ? esc(iniciais(y.Nome)) : ic(icY)}</span></span><b>${esc(String(y.Nome).split(' ')[0])}</b><small>${d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : d + ' dias'}</small></button>`; }).join('')}</div>`;
   }
   const nMes = todas.filter(o => o.p.slice(0, 7) === hoje.slice(0, 7)).length, nAniv = todas.filter(o => o.x.Tipo === 'Aniversário').length;
   return `${cabeca('Datas', '', ``)}
@@ -5604,7 +5643,7 @@ function telaDatas() {
   <div class="dt2-meses">${Object.keys(porMes).map(m => `<section class="dt2-mes" id="dmes-${+m.slice(5)}"><div class="dt2-mh"><b>${MESES[+m.slice(5) - 1]}</b><small>${m.slice(0, 4)}</small><span>${porMes[m].length}</span></div>
     ${porMes[m].map(({ x, p }) => { const n = difDias(hoje, p), idade = textoIdade(x, p), [, icT, corT] = tipoData(x.Tipo);
       const meta = x.MetaID && T('Desejos').find(d => d.ID === x.MetaID), sub = [idade || x.Tipo, x.Presente ? 'presente: ' + esc(x.Presente) : '', meta ? 'guardado ' + brlCurto(guardadoDesejo(meta)) : ''].filter(Boolean).join(' · ');
-      return `<button class="dt2-it" data-a="editarData" data-id="${esc(x.ID)}" style="--c:${corT}"><span class="dt2-dia"><b>${+p.slice(8, 10)}</b><small>${semCurta(p)}</small></span>
+      return `<button class="dt2-it" data-a="verData" data-id="${esc(x.ID)}" style="--c:${corT}"><span class="dt2-dia"><b>${+p.slice(8, 10)}</b><small>${semCurta(p)}</small></span>
       <span class="t"><b>${esc(x.Nome)}</b><small>${icT ? ic(icT) : ''}${sub}</small></span>
       <span class="dt2-em ${n === 0 ? 'hj' : n <= 7 ? 'perto' : ''}">${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n + ' d'}</span></button>`; }).join('')}</section>`).join('') || vazioAcao('gift', 'Nenhuma data ainda', 'novaData', 'Adicionar data', 1)}</div>
   ${todas.length ? `<div class="dt2-ano-c"><div class="dt2-sec"><b>O ano todo</b></div><div class="dt2-ano">${contMes.map((c, i) => `<button data-a="mesDatas" data-v="${i + 1}" class="${i === +hoje.slice(5, 7) - 1 ? 'hj' : ''} ${c ? 'tem' : ''}" aria-label="${MESES[i]}: ${c}"><span><i style="height:${c ? Math.max(18, c / maxM * 100) : 0}%"></i></span><small>${MESES[i].slice(0, 3)}</small></button>`).join('')}</div></div>` : ''}`;
@@ -5795,8 +5834,8 @@ function buscar(q) {
   g('Livros', T('Livros').filter(l => tem(l.Titulo, l.Autor, l.Sintese, l.Genero, l.Resenha, l.Favoritos, (l.Citacoes || []).map(c => c.t).join(' '))).map(l => item(ic('book'), l.Titulo, [l.Autor, l.Genero, l.Status].filter(Boolean).join(' · '), `data-a="verLivro" data-id="${esc(l.ID)}"`)));
   g('Lugares', T('Lugares').filter(l => tem(l.Nome, l.Obs, l.Categoria, l.Cidade)).map(l => item(ic('pin'), l.Nome, [l.Cidade, l.Categoria, l.Status].filter(Boolean).join(' · '), `data-a="verLugar" data-id="${esc(l.ID)}"`)));
   g('Diário', T('Diario').filter(d => tem(d.Texto, fmt(d.Data))).sort(porData('Data')).map(d => item(ic(num(d.Humor) ? 'f' + num(d.Humor) : 'pen'), d.Texto || 'Dia ' + fmt(d.Data), fmt(d.Data), `data-a="escreverDiario" data-d="${d.Data}"`)));
-  g('Remédios', T('Remedios').filter(r => tem(r.Nome, r.Indicacao, r.Obs, r.Dose)).map(r => item(ic('pill'), r.Nome, r.Indicacao || r.Dose, `data-a="editarRemedio" data-id="${esc(r.ID)}"`)));
-  g('Datas', T('Datas').filter(x => tem(x.Nome, x.Obs, x.Tipo)).map(x => item(ic('gift'), x.Nome, fmt(proximaOcorrencia(x.Data)), `data-a="editarData" data-id="${esc(x.ID)}"`)));
+  g('Remédios', T('Remedios').filter(r => tem(r.Nome, r.Indicacao, r.Obs, r.Dose)).map(r => item(ic('pill'), r.Nome, r.Indicacao || r.Dose, `data-a="verRemedio" data-id="${esc(r.ID)}"`)));
+  g('Datas', T('Datas').filter(x => tem(x.Nome, x.Obs, x.Tipo)).map(x => item(ic('gift'), x.Nome, fmt(proximaOcorrencia(x.Data)), `data-a="verData" data-id="${esc(x.ID)}"`)));
   g('Treinos', [...new Set(T('Treinos').filter(x => tem(x.Exercicio, x.Obs, x.Grupo)).map(x => x.Exercicio))].map(e => item(ic('dumb'), e, 'Repetir este exercício', `data-a="novoTreino" data-ex="${esc(e)}"`)));
   g('Tarefas', T('Tarefas').filter(x => tem(x.Titulo)).map(x => item(ic(x.Feito ? 'check' : 'list'), x.Titulo, x.Escopo === 'semana' ? 'Semana' : x.Escopo === 'mes' ? 'Mês' : 'Ano', `data-a="editarTarefa" data-id="${esc(x.ID)}"`)));
   g('Jogos', JG_BUSCA.filter(([n, ac, k]) => ACOES[ac] && tem(n, k)).map(([n, ac]) => item(ic('dice'), n, 'Jogar', `data-a="${ac}"`)));
@@ -6647,10 +6686,17 @@ const ACOES = {
     const novos = pk[2].filter(([nm]) => !tem.has(semAcento(nm).toLowerCase())).map(([Nome, Icone, MetaSemana, MetaDia], i) => ({ Nome, Icone, MetaSemana: MetaSemana || '', MetaDia: MetaDia || '', Ativo: true, Ordem: base + i + 1, Inicio: hojeIso() }));
     fecharVeu(); if (!novos.length) return toast('Você já tem esses hábitos'); salvarLista('Habitos', novos, plural(novos.length, 'hábito criado', 'hábitos criados') + ' ✓'); },
   editarHabito: ({ id }) => abrirHabito(id),
+  verRemedio: ({ id }) => abrirRemedioDetalhe(id), verData: ({ id }) => abrirDataDetalhe(id),
   fichaModo: ({ tb, id }) => { E.fichaEd = E.fichaEd || {}; E.fichaEd[id] = !E.fichaEd[id]; vibrar(8); FICHA_ED[tb].ver(id); },
-  fichaCampo: ({ tb, id, g }) => { const f = FICHA_ED[tb], x = f && f.g[+g]; if (!x) return; E.formSo = { t: x[0], k: x[1] }; f.abrir(id); E.formSo = null; },
+  fichaCampo: ({ tb, id, g }) => { const f = FICHA_ED[tb], x = f && f.g[+g]; if (!x) return; if (f.foco) return f.foco(id, x[2]); E.formSo = { t: x[0], k: x[1] }; f.abrir(id); E.formSo = null; },
   fichaExcluir: ({ tb, id }) => { const f = FICHA_ED[tb], x = T(tb).find(y => y.ID === id); if (!f || !x || !confirm(`Excluir "${x.Nome}"?`)) return; fecharVeu(true); if (f.tira) f.tira(id); else excluirItem(tb, id); },
   verMetaP: ({ id }) => abrirMetaDetalhe(id),
+  fichaDuplicar: ({ tb, id }) => { const x = T(tb).find(y => y.ID === id); if (!x) return; const o = JSON.parse(JSON.stringify(x)); o.ID = uid(); o.Nome = x.Nome + ' (cópia)';
+    if (tb === 'Lugares') { delete o.Fotos; salvarVg(o.ID, JSON.parse(JSON.stringify(vgDe(id))), ''); }
+    if (tb === 'Metas') { o.Atual = 0; o.Feita = false; } if (tb === 'Desejos') { o.Guardado = 0; o.Status = 'Pendente'; } if (tb === 'Habitos') o.Ordem = Math.max(0, ...T('Habitos').map(h => num(h.Ordem))) + 1;
+    salvarItem(tb, o, 'Cópia criada ✓'); E.fichaEd = E.fichaEd || {}; E.fichaEd[o.ID] = true; E.lfEd = E.lfEd || {}; E.lfEd[o.ID] = true;
+    setTimeout(() => { if (tb === 'Lugares') abrirFichaLugar(o.ID); else FICHA_ED[tb].ver(o.ID); }, 60); },
+  gyRotDup: () => { lerRotinasEd(); const r0 = E.rotEd.find(x => x.id === E.rotSo); if (!r0) return; const id = uid(); E.rotEd.push(Object.assign(JSON.parse(JSON.stringify(r0)), { id, n: String.fromCharCode(65 + E.rotEd.length), nome: (r0.nome || '') + ' (cópia)' })); E.rotSo = id; salvarRotinas(); toast('Cópia criada ✓'); },
   metaMenos: ({ id }) => { const m = T('Metas').find(x => x.ID === id); if (!m || num(m.Atual) <= 0) return; vibrar(); salvarItem('Metas', Object.assign({}, m, { Atual: num(m.Atual) - 1 }), ''); metaFichaDeNovo(id); },
   tarefa: ({ id }) => { const t = T('Tarefas').find(x => x.ID === id); salvarItem('Tarefas', Object.assign({}, t, { Feito: !t.Feito }), ''); },
   novaTarefa: ({ escopo }) => abrirTarefa(null, escopo || 'semana'),
@@ -6784,7 +6830,7 @@ const ACOES = {
   gyModo: () => { E.gyEd = !E.gyEd; vibrar(8); render(); },
   gyRotUma: ({ v }) => abrirRotinas(v),
   gyRotNova: () => { abrirRotinas('x'); const id = uid(); E.rotEd.push({ id, n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); E.rotSo = id; desenharRotinas(); },
-  gyRotApaga: ({ v }) => { const r = rotinasTreino().find(x => x.id === v); if (!r || !confirm(`Apagar a rotina ${r.n}${r.nome ? ' · ' + r.nome : ''}?`)) return; salvarConfig({ RotinasTreino: JSON.stringify(rotinasTreino().filter(x => x.id !== v)) }, 'Rotina apagada'); }, gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
+  gyRotApaga: ({ v }) => tirarComDesfazer('RotinasTreino', 'Rotina apagada', () => salvarConfig({ RotinasTreino: JSON.stringify(rotinasTreino().filter(x => x.id !== v)) }, '')), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
   gyExMais: ({ i }) => { lerRotinasEd(); E.rotEd[i].ex.push({}); desenharRotinas(); const l = document.querySelectorAll(`[data-rx^="${i}."][data-rx$=".e"]`); const u = l[l.length - 1]; if (u) { u.focus(); u.scrollIntoView({ block: 'center', behavior: 'smooth' }); } },
   gyExTirar: ({ i, j }) => { lerRotinasEd(); E.rotEd[i].ex.splice(j, 1); desenharRotinas(); },
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); if (E.rotSo) { salvarRotinas(); return; } desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
@@ -7068,7 +7114,7 @@ const ACOES = {
   estCampo: ({ d, s, v }) => { const G = { nome: ['Nome e professor', ['Nome', 'Prof', 'Hor']], capa: ['Capa', ['Capa']], visual: ['Ícone e cor', ['Emoji', 'Cor']], sem: ['Semestre', ['Semestre']], anot: ['Anotações rápidas', ['Anot']] }[v]; if (!G) return;
     abrirDisc(d, +s, { t: G[0], k: G[1] }); },
   estAvTira: ({ id }) => { const a = T('Atividades').find(x => x.ID === id); if (!a || !confirm(`Apagar "${a.Titulo}"?`)) return; excluirItem('Atividades', id); },
-  estExcluir: ({ d, s }) => { if (!confirm(`Excluir a matéria "${d}"? As avaliações continuam salvas.`)) return; const info = discInfo(); delete info[d]; E.est = { v: 'sem', sem: +s || facCfg().atual }; lembrarEst(); salvarConfig({ Disciplinas: JSON.stringify(info) }, 'Matéria removida'); },
+  estExcluir: ({ d, s }) => { if (!confirm(`Excluir a matéria "${d}"? As avaliações continuam salvas.`)) return; tirarComDesfazer('Disciplinas', 'Matéria removida', () => { const info = discInfo(); delete info[d]; E.est = { v: 'sem', sem: +s || facCfg().atual }; lembrarEst(); salvarConfig({ Disciplinas: JSON.stringify(info) }, ''); }); },
   estFalta: ({ d, n }) => { vibrar(); const i = discInfo()[d] || {}; salvarDisc(d, { faltas: Math.max(0, (num(i.faltas) || 0) + +n) }); },
   estFixar: ({ d }) => { const i = discInfo()[d] || {}; salvarDisc(d, { fix: !i.fix, semestre: i.semestre || E.est.sem }, i.fix ? 'Tirada dos atalhos' : 'Fixada nos atalhos ✓'); },
   estRapido: ({ d, s }) => estRapido(d, +s),
@@ -7436,8 +7482,8 @@ const REGRAS_DESL = [
     dir: [el => el.querySelector('.pn') ? 'Desafixar' : 'Fixar', 'pinf', '#2563eb', id => { const n = T('Notas').find(x => x.ID === id); if (n) salvarItem('Notas', Object.assign({}, n, { Fixa: n.Fixa ? '' : 'sim' }), n.Fixa ? 'Desafixada' : 'Fixada 📌'); }],
     esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Notas', 'Anotação')] }],
   ['.ch-r', el => el.dataset.id, { dir: ['Marcar lida', 'check', '#16a34a', id => { const c = E.chats.find(x => x.id === id); if (c && c.ultima) FB.marcarLido(id, meuUid(), num(c.ultima.em)).catch(() => {}); }] }],
-  ['.row[data-a="editarRemedio"], .med[data-a="editarRemedio"]', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Remedios', 'Remédio')] }],
-  ['.row[data-a="editarData"]', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Datas', 'Data')] }],
+  ['.row[data-a="verRemedio"], .med[data-a="verRemedio"]', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Remedios', 'Remédio')] }],
+  ['.row[data-a="verData"]', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Datas', 'Data')] }],
   ['.tr-serie', el => el.dataset.id, { dir: ['+ série', 'plus', '#2563eb', id => { const t = T('Treinos').find(x => x.ID === id); if (t) abrirTreino(null, t.Exercicio); }], esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Treinos', 'Série')] }],
   ['.est-curso', el => el.dataset.id, { esq: ['Apagar', 'trash', '#dc2626', apagarDesl('Cursos', 'Curso')] }],
 ];
@@ -10946,7 +10992,7 @@ function rotinasCard() {
   const rs = rotinasTreino(), prox = proximaRotina();
   const ed = !!E.gyEd && rs.length;
   return `<div class="tsec"><b>Minhas rotinas</b><button data-a="${rs.length ? 'gyModo' : 'gyRotinas'}">${!rs.length ? '+ criar' : ed ? 'Pronto' : 'Editar'}</button></div>
-    ${rs.length ? `<div class="gy-rot ${ed ? 'ed' : ''}">${rs.map(r => ed ? `<div class="gy-rc"><button class="gy-rcb" data-a="gyRotUma" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button><span class="gy-rce"><button class="lf-ckb" data-a="gyRotUma" data-v="${esc(r.id)}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="gyRotApaga" data-v="${esc(r.id)}" aria-label="Apagar">${ic('x')}</button></span></div>` : `<button class="${prox && prox.id === r.id ? 'on' : ''}" data-a="gyIniciar" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button>`).join('')}${ed ? `<button class="nv" data-a="gyRotNova">${ic('plus')}<small>Nova rotina</small></button>` : `<button class="nv" data-a="gyIniciar" data-v="">${ic('plus')}<small>Treino livre</small></button>`}</div>`
+    ${rs.length ? `<div class="gy-rot ${ed ? 'ed' : ''}" data-ordem="rot">${rs.map(r => ed ? `<div class="gy-rc" data-oid="${esc(r.id)}"><button class="gy-rcb" data-a="gyRotUma" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button><span class="gy-rce" data-arr-no><button class="lf-ckb" data-a="gyRotUma" data-v="${esc(r.id)}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="gyRotApaga" data-v="${esc(r.id)}" aria-label="Apagar">${ic('x')}</button></span></div>` : `<button class="${prox && prox.id === r.id ? 'on' : ''}" data-oid="${esc(r.id)}" data-a="gyIniciar" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button>`).join('')}${ed ? `<button class="nv" data-a="gyRotNova">${ic('plus')}<small>Nova rotina</small></button>` : `<button class="nv" data-a="gyIniciar" data-v="">${ic('plus')}<small>Treino livre</small></button>`}</div>`
       : `<button class="card vazio" data-a="gyRotinas" style="width:100%">${ic('plus')} Criar rotinas: Treino A, B, C…</button>`}`;
 }
 function mesTreino() {
@@ -11199,7 +11245,7 @@ function desenharRotinas() {
       ${r.ex.map((x, j) => `<div class="gy-exl"><input data-rx="${i}.${j}.e" value="${esc(x.e || '')}" list="rotExs" placeholder="Exercício" autocomplete="off">${campo(i, j, 's', x.s, '3', 'numeric')}<i>×</i>${campo(i, j, 'r', x.r, '10', 'numeric')}${campo(i, j, 'c', x.c, '–', 'decimal')}
         <button class="gy-exx" data-a="gyExTirar" data-i="${i}" data-j="${j}" aria-label="Tirar exercício">${ic('x')}</button></div>`).join('')}
       <button class="gy-exmais" data-a="gyExMais" data-i="${i}">${ic('plus')} Exercício</button></div>`).join('')}
-    ${so ? '' : `<button class="gy-rotmais" data-a="gyRotMais">${ic('plus')} Nova rotina ${esc(String.fromCharCode(65 + E.rotEd.length))}</button>`}
+    ${so ? `<button class="gy-rotmais" data-a="gyRotDup">${ic('copy')} Duplicar esta rotina</button>` : ''}${so ? '' : `<button class="gy-rotmais" data-a="gyRotMais">${ic('plus')} Nova rotina ${esc(String.fromCharCode(65 + E.rotEd.length))}</button>`}
     <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyRotSalvar">${so ? 'Salvar' : 'Salvar rotinas'}</button></div>`, 'medio rot-ed');
 }
 function lerRotinasEd() {
@@ -13697,13 +13743,13 @@ function linhaHab(h, i, hoje, ini = inicioSemana(hoje)) {
   const bolas = [...Array(7)].map((_, j) => { const d = somaDias(ini, j), pre = d < inicioHab(h), fut = d > hoje, f = !pre && !fut && feito(d, h.ID), q = m && !f && !fut ? qtdDe(d, h.ID) : 0;
     const k = m ? Math.min(1, qtdDe(d, h.ID) / m) : f ? 1 : 0;
     return `<button type="button" class="${f ? 'y' : ''} ${pre ? 'pre' : fut ? 'fut' : ''} ${d === hoje ? 'hj' : ''}" style="--k:${Math.round(k * 100)}" ${pre || fut ? 'disabled' : `data-a="hab" data-d="${d}" data-h="${esc(h.ID)}"`} aria-label="${esc(h.Nome)}, ${fmtCurto(d)}${f ? ', feito' : ''}">${f ? ic('check') : q ? `<em>${fmtQtd(q)}</em>` : ''}</button>`; }).join('');
-  return `<div class="hl ${feito(hoje, h.ID) ? 'ok' : ''}" style="--cor:${cor};--i:${i}"><button type="button" class="hl-n" data-a="habCal" data-id="${esc(h.ID)}"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></button><div class="hl-s">${bolas}</div></div>`;
+  return `<div class="hl ${feito(hoje, h.ID) ? 'ok' : ''}" data-oid="${esc(h.ID)}" style="--cor:${cor};--i:${i}"><button type="button" class="hl-n" data-a="habCal" data-id="${esc(h.ID)}"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></button><div class="hl-s" data-arr-no>${bolas}</div></div>`;
 }
 function linhasHab(hab, hoje) { // uma lista só, na ordem que a pessoa escolheu; as setas mostram as semanas anteriores
   const off = Math.max(0, num(E.habSem)), ini = somaDias(inicioSemana(hoje), -7 * off), fim = somaDias(ini, 6);
   const nav = `<span class="hl-nav"><button type="button" data-a="habSem" data-n="1" aria-label="Semana anterior">${ic('chevl')}</button><b>${off ? `${fmtCurto(ini)} a ${fmtCurto(fim)}` : 'Esta semana'}</b><button type="button" data-a="habSem" data-n="-1" aria-label="Próxima semana" ${off ? '' : 'disabled'}>${ic('chev')}</button></span>`;
   const dias = `<div class="hl-cab">${nav}<div class="hl-s">${[...Array(7)].map((_, j) => { const d = somaDias(ini, j); return `<i class="${d === hoje ? 'hj' : ''}">${'DSTQQSS'[paraDate(d).getDay()]}</i>`; }).join('')}</div></div>`;
-  return `<div class="hl-box">${dias}${hab.map((h, i) => linhaHab(h, i, hoje, ini)).join('')}</div>`;
+  return `<div class="hl-box">${dias}<div data-ordem="hab">${hab.map((h, i) => linhaHab(h, i, hoje, ini)).join('')}</div></div>`;
 }
 /** Calendário do mês de um hábito. */
 function abrirCalHab(id, ym) {
@@ -16981,11 +17027,11 @@ Object.assign(ACOES, {
   lfDia: ({ id, v }) => { (E.lfDia = E.lfDia || {})[id] = v || ''; fichaLugarRedesenha(id); },
   lfNova: ({ id, d }) => lfAtividade(id, null, d || ''), lfEdit: ({ id, i }) => lfAtividade(id, i),
   lfOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
-  lfCkTira: ({ id, v }) => { const g = vgDe(id); g.ck = (g.ck || CK_VG.slice()).filter(n => n !== v); delete g.mala[v]; salvarVg(id, g, 'Removido'); setTimeout(() => fichaLugarRedesenha(id), 30); },
+  lfCkTira: ({ id, v }) => tirarComDesfazer('Viagens', 'Item removido', () => { const g = vgDe(id); g.ck = (g.ck || CK_VG.slice()).filter(n => n !== v); delete g.mala[v]; salvarVg(id, g, ''); }, () => fichaLugarRedesenha(id)),
   lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
   lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
   lfTodasFotos: ({ id }) => abrirTodasFotos(id),
-  lfRotTira: ({ id, i }) => { if (!confirm('Tirar esta atividade do roteiro?')) return; const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, 'Tirado do roteiro'); setTimeout(() => fichaLugarRedesenha(id), 40); },
+  lfRotTira: ({ id, i }) => tirarComDesfazer('Viagens', 'Tirado do roteiro', () => { const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, ''); }, () => fichaLugarRedesenha(id)),
   lfModo: ({ id }) => { E.lfEd = E.lfEd || {}; E.lfEd[id] = !E.lfEd[id]; fichaLugarRedesenha(id); vibrar(8); },
   lfCampo: ({ id, v }) => { const l = T('Lugares').find(x => x.ID === id); if (!l) return;
     const campos = v === 'nome' ? [{ k: 'Nome', l: 'Lugar', obr: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado' }]
@@ -16993,7 +17039,7 @@ Object.assign(ACOES, {
       : [{ k: 'Foto', l: 'Capa do lugar', t: 'capa', busca: 'lugar', ic: 'pin' }, { k: 'Foco', t: 'foco' }];
     abrirForm({ titulo: v === 'nome' ? 'Nome e cidade' : v === 'cat' ? 'Categoria' : 'Capa', campos, valores: l, salvar: o => { const l2 = T('Lugares').find(x => x.ID === id) || l; fecharVeu(); salvarItem('Lugares', Object.assign({}, l2, o)); } }); },
   lfExcluir: ({ id }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm(`Excluir "${l.Nome}"?`)) return; fecharVeu(true); excluirItem('Lugares', id); setTimeout(() => { if (!T('Lugares').some(x => x.ID === id)) (l.Fotos || []).forEach(fid => gravarFotoNuvem(fid, null)); }, 8000); },
-  lfGastoTira: ({ id, i }) => { if (!confirm('Apagar este gasto?')) return; const g = vgDe(id), l = T('Lugares').find(y => y.ID === id); (g.gs || []).splice(+i, 1); salvarVg(id, g, 'Gasto apagado'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); setTimeout(() => fichaLugarRedesenha(id), 40); },
+  lfGastoTira: ({ id, i }) => tirarComDesfazer('Viagens', 'Gasto apagado', () => { const g = vgDe(id); (g.gs || []).splice(+i, 1); salvarVg(id, g, ''); }, () => { const l = T('Lugares').find(y => y.ID === id); if (l) { const t = vgGasto(l, vgDe(id)); if (num(l.Gasto) !== num(t)) salvarItem('Lugares', Object.assign({}, l, { Gasto: t }), ''); } fichaLugarRedesenha(id); }),
   lfGastoEd: ({ id, i }) => { const g0 = vgDe(id), x = (g0.gs || [])[+i]; if (!x) return; const grava = g => { const l = T('Lugares').find(y => y.ID === id); salvarVg(id, g, 'Salvo ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); };
     abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1 }, { k: 'v', l: 'Valor (R$)', t: 'num', obr: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(t => t[0]) }], valores: { t: x.t, v: x.v, c: x.c || 'Outros' },
       salvar: o => { const g = vgDe(id); g.gs[+i] = { t: String(o.t || '').trim().slice(0, 60), v: num(o.v), c: o.c || 'Outros' }; grava(g); fecharVeu(); },
@@ -17020,3 +17066,33 @@ document.addEventListener('submit', e => { const f = e.target.closest && e.targe
   if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
     v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
     salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
+
+// ---------- Segurar e arrastar para mudar a ordem (hábitos, rotinas, metas, check-list da viagem) ----------
+const ORDENAR = {
+  hab: ids => { const hs = T('Habitos'); salvarLista('Habitos', ids.map((id, i) => Object.assign({}, hs.find(h => h.ID === id), { Ordem: i })).filter(h => h.ID), ''); },
+  rot: ids => { const rs = rotinasTreino(); salvarConfig({ RotinasTreino: JSON.stringify(ids.map(id => rs.find(r => r.id === id)).filter(Boolean).concat(rs.filter(r => !ids.includes(r.id)))) }, ''); },
+  metas: ids => { let om = []; try { om = JSON.parse(cfg('OrdemMetas', '') || '[]'); } catch {} salvarConfig({ OrdemMetas: JSON.stringify(ids.concat(om.filter(x => !ids.includes(x)))) }, ''); },
+  ck: (ids, id) => { const g = vgDe(id); g.ck = ids; salvarVg(id, g, ''); setTimeout(() => fichaLugarRedesenha(id), 30); },
+};
+(() => {
+  let arr = null, fimEm = 0; const trava = e => { if (arr) e.preventDefault(); };
+  const itensDe = box => [...box.children].filter(c => c.dataset.oid != null);
+  document.addEventListener('pointerdown', e => {
+    if (e.button > 0 || arr) return; const it = e.target.closest('[data-ordem] > [data-oid]'); if (!it || e.target.closest('[data-arr-no], input, textarea, select')) return;
+    const box = it.parentElement; if (itensDe(box).length < 2) return;
+    const x0 = e.clientX, y0 = e.clientY;
+    const t = setTimeout(() => { const r = it.getBoundingClientRect(); arr = { box, it, dx: x0 - r.left, dy: y0 - r.top, x: x0, y: y0 }; addEventListener('touchmove', trava, { passive: false }); it.classList.add('arrastando'); box.classList.add('ordenando'); vibrar(15); }, 380);
+    const mexe = ev => { if (!arr) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) acaba(); return; } ev.preventDefault(); arr.x = ev.clientX; arr.y = ev.clientY;
+      const outros = itensDe(box).filter(c => c !== it); let alvo = null, md = 1e9;
+      it.style.transform = '';
+      outros.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - ev.clientX, r.top + r.height / 2 - ev.clientY); if (d < md) { md = d; alvo = c; } });
+      if (alvo && md < Math.max(alvo.offsetWidth, alvo.offsetHeight) * .6) { const antes = itensDe(box).indexOf(it) > itensDe(box).indexOf(alvo); box.insertBefore(it, antes ? alvo : alvo.nextSibling); }
+      const nb = it.getBoundingClientRect(); it.style.transform = `translate(${ev.clientX - arr.dx - nb.left}px, ${ev.clientY - arr.dy - nb.top}px)`; };
+    const solta = () => { const a = arr; acaba(); if (!a) return; fimEm = Date.now(); a.it.style.transform = ''; a.it.classList.remove('arrastando'); a.box.classList.remove('ordenando');
+      const [k, id] = String(a.box.dataset.ordem).split(':'), ids = itensDe(a.box).map(c => c.dataset.oid); if (ORDENAR[k]) ORDENAR[k](ids, id); };
+    const acaba = () => { clearTimeout(t); removeEventListener('pointermove', mexe); removeEventListener('pointerup', solta); removeEventListener('pointercancel', solta); removeEventListener('touchmove', trava); arr = null; };
+    addEventListener('pointermove', mexe, { passive: false }); addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+  });
+  document.addEventListener('click', e => { if (Date.now() - fimEm < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest('[data-ordem] > [data-oid]')) e.preventDefault(); });
+})();

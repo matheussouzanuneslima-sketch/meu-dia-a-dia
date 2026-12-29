@@ -7308,3 +7308,11 @@
   .mtd-n { display: flex; align-items: baseline; gap: 6px; } .mtd-n b { font-size: 34px; font-weight: 900; line-height: 1; } .mtd-n b svg { width: 30px; height: 30px; color: var(--c); } .mtd-n span { color: var(--sub); font-weight: 700; } .mtd-n em { margin-left: auto; font-style: normal; font-weight: 900; color: var(--c); }
   .mtd-i { display: flex; flex-wrap: wrap; gap: 6px; } .mtd-i:empty { display: none; } .mtd-i span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--c) 10%, transparent); font-size: 12.5px; font-weight: 700; } .mtd-i svg { width: 14px; height: 14px; }
   .mtd-o { margin: 0; color: var(--tx2, var(--sub)); font-size: 14px; }
+  /* Segurar e arrastar; duplicar; fichas novas */
+  [data-ordem] > [data-oid] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .arrastando { position: relative; z-index: 30; transition: none !important; box-shadow: 0 18px 40px -12px rgba(0,0,0,.35) !important; scale: 1.03; opacity: .96; }
+  .ordenando > [data-oid]:not(.arrastando) { transition: transform .18s; }
+  .fe-dup { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 18px 0 0; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--line); background: none; font: inherit; font-weight: 800; font-size: 14px; color: var(--tx); } .fe-dup svg { width: 17px; height: 17px; }
+  .fe-dup + .lf-exc { margin-top: 10px; }
+  .mtd-o b { font-weight: 800; }
+  a.btn { text-decoration: none; }
