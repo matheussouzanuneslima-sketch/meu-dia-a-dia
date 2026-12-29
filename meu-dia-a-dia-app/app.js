@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '430', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '429', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1358,7 +1358,6 @@ function telaPresenca() {
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   return `${cabeca('Agenda', '', `<button class="ibtn" data-a="buscarDia" aria-label="Ir para uma data">${ic('search')}</button><button class="ibtn" data-a="editarCfg" data-g="presenca" aria-label="Ajustes da agenda">${ic('gear')}</button>`)}
   ${atalhosSec(SEC_AG)}
-    ${cardVistasAg(sel, ym)}
   ${usaPresenca() ? '' : '<!--'}<div class="card ag-um"><div class="ag-res"><div><small>Presença</small><b>${r.presenca}/${r.previstos}</b></div><div><small>Folgas</small><b>${r.folga}</b></div><div><small>Com extra</small><b>${r.extra}</b></div><div><small>Faltas</small><b>${r.falta}</b></div></div>
   <div class="ag-prog"><b>${maiuscula(MESES[+ym.slice(5) - 1])}</b><div class="bar3"><i style="width:${r.previstos ? Math.min(100, Math.round(r.presenca / r.previstos * 100)) : 0}%"></i></div><b>${pct(r.presenca, r.previstos)}</b></div>
   <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>${usaPresenca() ? '' : '-->'}
@@ -1370,7 +1369,8 @@ function telaPresenca() {
         <p class="dica"><span class="so-cel"> · arraste para os lados para trocar de mês</span></p>
         ${anotacoesMes(ym)}</div>
     ${daquiAPouco()}
-
+    <div class="card ag-uni" id="diaSel"><div class="nt-vis ag-vis">${[['dia', 'Dia'], ['semana', 'Semana']].map(([k, n]) => `<button class="${(E.agVista || 'dia') === k ? 'on' : ''}" data-a="agVista" data-v="${k}">${n}</button>`).join('')}</div>
+      ${E.agVista === 'semana' ? semanaGrade(sel) : detalheDia(sel)}<div class="ag-sep"></div>${proximosLista(E.agVista === 'semana' ? null : sel)}</div>
     ${cardProximos(true)}
     ${cardFerias()}
     ${cardFolgas(ano)}
@@ -1460,22 +1460,6 @@ function daquiAPouco() {
 }
 /** Próximos compromissos, em cartões com borda colorida. */
 /* Lista dos próximos (vai dentro do cartão único da Agenda, na aba Próximos) */
-/** Card do topo da Agenda: Mês · Semana · Dia · Lista. */
-function cardVistasAg(sel, ym) {
-  const v = E.agVista || 'dia';
-  const corpo = v === 'semana' ? semanaGrade(sel) + '<div class="ag-sep"></div>' + proximosLista(null)
-    : v === 'mes' ? listaPorDia(diasDoMesAg(ym), `Nada marcado em ${MESES[+ym.slice(5) - 1]}.`, `${maiuscula(MESES[+ym.slice(5) - 1])} de ${ym.slice(0, 4)}`)
-    : v === 'lista' ? listaPorDia(proximosAgenda(60, 40), 'Nenhum compromisso nos próximos dias.', 'Próximos compromissos')
-    : detalheDia(sel) + '<div class="ag-sep"></div>' + proximosLista(sel);
-  return `<div class="card ag-uni" id="diaSel"><div class="nt-vis ag-vis ag-vis4">${[['mes', 'Mês'], ['semana', 'Semana'], ['dia', 'Dia'], ['lista', 'Lista']].map(([k, n]) => `<button class="${v === k ? 'on' : ''}" data-a="agVista" data-v="${k}">${n}</button>`).join('')}</div>${corpo}</div>`;
-}
-/** Compromissos do mês inteiro, dia a dia. */
-function diasDoMesAg(ym) { const out = [], fim = new Date(+ym.slice(0, 4), +ym.slice(5), 0).getDate();
-  for (let d = 1; d <= fim; d++) { const k = ym + '-' + pad(d); itensDoDia(k).filter(i => !i.rem).forEach(i => out.push({ k, i })); } return out; }
-/** Lista agrupada por dia (Mês e Lista). */
-function listaPorDia(pares, vazio, titulo) { const hoje = hojeIso(), dias = [...new Set(pares.map(p => p.k))];
-  return `<div class="sec">${titulo}</div>${dias.length ? dias.map(k => { const d = paraDate(k), n = difDias(hoje, k);
-    return `<div class="ag-ld ${n < 0 ? 'pass' : ''}"><b>${SEMANA[d.getDay()].slice(0, 3)}, ${pad(d.getDate())}</b>${n === 0 ? '<em>hoje</em>' : n === 1 ? '<em>amanhã</em>' : ''}</div>${pares.filter(p => p.k === k).map(({ i }) => `<div class="ag-evr ag-lr" ${attrsItem(i, k)}><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div></div>`).join('')}`; }).join('') : `<p class="vazio">${vazio}</p>`}`; }
 function proximosLista(tirar) { const its = proximosAgenda(30, 8).filter(p => p.k !== tirar), hoje = hojeIso(), st = n => n === 0 ? ['Hoje', 'po'] : n === 1 ? ['Amanhã', 'pp'] : n <= 7 ? ['Esta semana', 'pt'] : ['Em breve', 'pn'];
   return `<div class="sec">Próximos eventos</div>${its.length ? its.map(({ k, i }) => { const n = difDias(hoje, k), d = paraDate(k), [sl, sc] = st(n);
     return `<div class="ag-evr" ${attrsItem(i, k)}><div class="ag-dt"><b>${d.getDate()}</b><small>${SEMANA[d.getDay()].slice(0, 3).toUpperCase()}</small></div><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div><span class="pill ${sc}">${sl}</span><div hidden></div></div>`; }).join('') : '<p class="nota" style="margin-top:10px">Nada marcado nos próximos 30 dias.</p>'}`; }

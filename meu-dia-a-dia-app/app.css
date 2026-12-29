@@ -7186,10 +7186,3 @@
   .lf-tabs { scroll-behavior: smooth; }
   .lf-acs a.btn { text-decoration: none !important; color: var(--tx) !important; }
   .lf-ac a.lf-prim { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 15px; font-weight: 800; font-size: 15px; text-decoration: none; background: var(--pri); color: #fff; box-shadow: 0 10px 22px -10px var(--pri); } .lf-ac a.lf-prim svg { width: 19px; height: 19px; }
-  /* Agenda: card do topo com Mês · Semana · Dia · Lista */
-  .ag-vis.ag-vis4 { display: grid !important; grid-template-columns: repeat(4, 1fr); } .ag-vis.ag-vis4 button { min-width: 0; padding-left: 4px; padding-right: 4px; }
-  .ag-ld { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 2px 6px; font-size: 13px; color: var(--mut); } .ag-ld b { font-weight: 800; color: var(--tx); text-transform: capitalize; } .ag-ld em { font-style: normal; font-weight: 800; color: var(--pri); font-size: 12px; }
-  .ag-ld.pass { opacity: .55; } .ag-ld.pass + .ag-lr, .ag-ld.pass ~ .ag-lr { } .ag-lr { padding-left: 12px; border-left: 3px solid var(--pri); border-radius: 4px 12px 12px 4px; margin-bottom: 6px; }
-  .ag-vis.ag-vis4 button { white-space: nowrap; font-size: 13px !important; padding: 9px 2px !important; }
-  #diaSel .ag-evr.ag-lr { display: block; padding: 10px 12px !important; margin: 0 0 6px !important; border: 0 !important; border-left: 3px solid var(--pri) !important; border-radius: 6px 14px 14px 6px !important; background: color-mix(in srgb, var(--tx) 5%, transparent) !important; }
-  #diaSel .ag-lr .t b { font-size: 14.5px; } #diaSel .ag-lr .ag-meta { margin-top: 2px; }
