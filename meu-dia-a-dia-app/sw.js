@@ -1,8 +1,8 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v449';
+const VERSAO = 'mdd-v450';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
-const APP = '454'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
+const APP = '455'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
 const LIBS = 'mdd-libs'; // fontes, Firebase e o motor 3D: não mudam a cada versão, então ficam guardados entre versões
 const EXTRAS = ['jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
 const ARQUIVOS = ['./', 'index.html', 'app.js?v=' + APP, 'app.css?v=' + APP, 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
@@ -53,7 +53,7 @@ self.addEventListener('fetch', e => {
         await cache.put(chave, r.clone());
       }
       return r;
-    }).catch(() => guardado);
+    }).catch(() => guardado || new Response('', { status: 503, statusText: 'Sem internet' }));
     if (guardado) { e.waitUntil(daRede); return guardado; }
     return daRede;
   }));

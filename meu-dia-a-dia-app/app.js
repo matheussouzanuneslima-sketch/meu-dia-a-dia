@@ -121,7 +121,7 @@ const TEMAS_PRONTOS = {
   'Terracota': { d: 'Barro, pimenta e areia', c: ['#AE431E', '#D06224', '#EAC891', '#F7EEE4'] },
   'Deserto': { d: 'Laranja de cacto e verde escuro', c: ['#233A2A', '#EE7326', '#F7A35E', '#F5EDE3'] },
   'Natal': { d: 'Verde e vermelho, com neve caindo', c: ['#14532D', '#B91C1C', '#F5D08A', '#F7F3EC'] },
-  'Carnaval': { d: 'Roxo, pink e dourado, com confete caindo', c: ['#4C1D95', '#C026D3', '#FACC15', '#FAF5FF'] },
+  'Carnaval': { d: 'Roxo, pink e dourado, com luzes piscando', c: ['#4C1D95', '#C026D3', '#FACC15', '#FAF5FF'] },
   'Páscoa': { d: 'Chocolate e tons pastel, com ovinhos', c: ['#5B3A29', '#8B5CF6', '#FBCFE8', '#FDF8F3'] },
   'São João': { d: 'Fogueira, palha e faíscas subindo', c: ['#7C2D12', '#EA580C', '#FACC15', '#FBF4E6'] },
   'Ano Novo': { d: 'Sempre escuro, dourado e brilhos', c: ['#0B0B14', '#D4AF37', '#F5E6A8', '#15151F'], escuro: 1 },
@@ -183,9 +183,9 @@ function aplicarLogo() {
   let ln = document.querySelector('link[rel="icon"]'); if (ln) ln.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
 // ---------- Efeito de fundo (Aparência): partículas atrás dos cartões ----------
-const PARTICULAS_TEMA = { 'Oceano': 'ondas', 'Floresta': 'vagalumes', 'Galáxia': 'estrelas', 'Neon': 'luzes', 'Natal': 'neve', 'Carnaval': 'confete', 'Páscoa': 'ovo', 'São João': 'faisca', 'Ano Novo': 'brilho' };
+const PARTICULAS_TEMA = { 'Oceano': 'ondas', 'Floresta': 'vagalumes', 'Galáxia': 'estrelas', 'Neon': 'luzes', 'Natal': 'neve', 'Carnaval': 'luzes', 'Páscoa': 'ovo', 'São João': 'faisca', 'Ano Novo': 'brilho' };
 const FUNDOS = {
-  'Do tema': { d: 'Segue o tema: neve no Natal, confete no Carnaval…' },
+  'Do tema': { d: 'Segue o tema: neve no Natal, luzes no Carnaval…' },
   'Nenhum': { d: 'Fundo limpo' },
   'Pétalas': { k: 'petalas', d: 'Cerejeira ao vento' },
   'Corações': { k: 'coracoes', d: 'Subindo e pulsando' },
@@ -196,7 +196,6 @@ const FUNDOS = {
   'Luzes': { k: 'luzes', d: 'Luzes desfocadas de festa' },
   'Aurora': { k: 'aurora', d: 'Faixas de cor no céu' },
   'Neve': { k: 'neve', d: 'Flocos caindo devagar' },
-  'Confete': { k: 'confete', d: 'Papel picado girando' },
   'Faíscas': { k: 'faisca', d: 'Fogueira subindo' },
   'Ovinhos': { k: 'ovo', d: 'Ovos de Páscoa pintados' },
   'Brilho dourado': { k: 'brilho', d: 'Dourado de Ano Novo' },
@@ -236,7 +235,6 @@ function fundoHtml(k, mini) {
     case 'folhas': return rep(22, () => { const s = r(18, 40); return p('fdCai', r(10, 18), `--s:${s};--h:${pega([0, -14, 10, -28, 18, -40])}deg;--sw:${r(30, 80)};animation-duration:${r(3, 6)}s;opacity:${s < 24 ? .6 : 1};${s < 24 ? 'filter:blur(.8px) hue-rotate(var(--h))' : ''}`, `--dx:${r(-80, 130)}`, pega(['', '', 'f2', 'f3'])); }) +
       (mini ? '' : rep(10, () => `<i class="fdpo" style="--an:fdVaga;--d:${r(14, 26)}s;--dl:-${r(0, 20)}s;--fx:${r(0, 1)};--fy:${r(0, 1)};--a:${r(-60, 60)}px;--b:${r(-60, 60)}px;--c:${r(-60, 60)}px;--e:${r(-60, 60)}px"><b style="--s:${r(3, 7)}"></b></i>`));
     case 'bolhas': return rep(18, () => p('fdSobe', r(10, 18), `--s:${r(14, 44)};--h:${r(0, 360)}deg;animation-duration:${r(1.8, 3)}s`, `--dx:${r(-60, 60)}`));
-    case 'confete': return rep(48, () => { const s = r(7, 13); return p('fdCai', r(6, 11), `--s:${s};--c:${pega(['#a855f7', '#ec4899', '#facc15', '#22c55e', '#3b82f6', '#f97316', '#14b8a6'])};--ry:${r(-1, 1)};--f:${pega(['30% / 50%', '2px', '50%'])};animation-duration:${r(.9, 1.8)}s`, `--dx:${r(-70, 70)}`); });
     case 'luzes': return rep(14, () => p('fdVaga', r(24, 40), `--s:${r(50, 130)};--c:${pega(['#f472b6', '#a78bfa', '#60a5fa', '#fbbf24', '#34d399', '#fb7185'])};animation-duration:${r(4, 8)}s;animation-delay:-${r(0, 8)}s`, `--fy:${r(0, .95)};--a:${r(-120, 120)}px;--b:${r(-120, 120)}px;--c:${r(-120, 120)}px;--e:${r(-120, 120)}px`));
     case 'malha': return [['#f472b6', .0, .05, 26], ['#818cf8', .55, .0, 32], ['#22d3ee', .1, .55, 29], ['#fbbf24', .6, .6, 35], ['#a78bfa', .3, .3, 23]].map(([c, x, y, d], i) => `<i class="fdml" style="--fx:${x - .15};--fy:${y - .1};--d:${d}s;--dl:-${i * 4}s"><b style="--c:${c}"></b></i>`).join('');
     case 'ondas': return [0, 1, 2].map(i => `<i class="fdon" style="--d:${14 + i * 5}s;--dl:-${i * 3}s;--o:${.5 - i * .12};--y:${i * 7}"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 ${20 + i * 8} 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q150 ${20 + i * 8} 300 60 T600 60 T900 60 T1200 60 V120 H0Z"/></svg></i>`).join('');
@@ -277,7 +275,7 @@ function fundoFx(tipo) {
   document.body.classList.toggle('tp-part', !!tipo); if (!tipo || n || semMovimento()) return;
   n = document.createElement('div'); n.id = 'fundoFx'; n.className = 'fxc fx-' + tipo + (esc_ ? ' esc' : ''); n.dataset.t = chave; n.setAttribute('aria-hidden', 'true'); n.innerHTML = fundoHtml(tipo); document.body.prepend(n);
 }
-const FUNDO_TILE = { petalas: 'linear-gradient(160deg,#fff1f5,#fbd5e3)', coracoes: 'linear-gradient(160deg,#fff1f2,#fecdd3)', chuva: 'linear-gradient(170deg,#2f3338,#6b7078)', estrelas: 'linear-gradient(170deg,#0b1026,#1e2a5a)', vagalumes: 'linear-gradient(170deg,#0c1a14,#1d3b2c)', folhas: 'linear-gradient(160deg,#fff7ed,#fed7aa)', bolhas: 'linear-gradient(170deg,#7dd3fc,#c4b5fd)', luzes: 'linear-gradient(170deg,#1e1033,#3b1d4f)', aurora: 'linear-gradient(180deg,#05111f,#0b2a3a)', neve: 'linear-gradient(170deg,#1e3a5f,#4b77a8)', confete: 'linear-gradient(160deg,#faf5ff,#e9d5ff)', faisca: 'linear-gradient(0deg,#7c2d12,#1c0d06 70%)', ovo: 'linear-gradient(160deg,#fdf8f3,#fde7f0)', brilho: 'linear-gradient(170deg,#0b0b14,#2a2210)' };
+const FUNDO_TILE = { petalas: 'linear-gradient(160deg,#fff1f5,#fbd5e3)', coracoes: 'linear-gradient(160deg,#fff1f2,#fecdd3)', chuva: 'linear-gradient(170deg,#2f3338,#6b7078)', estrelas: 'linear-gradient(170deg,#0b1026,#1e2a5a)', vagalumes: 'linear-gradient(170deg,#0c1a14,#1d3b2c)', folhas: 'linear-gradient(160deg,#fff7ed,#fed7aa)', bolhas: 'linear-gradient(170deg,#7dd3fc,#c4b5fd)', luzes: 'linear-gradient(170deg,#1e1033,#3b1d4f)', aurora: 'linear-gradient(180deg,#05111f,#0b2a3a)', neve: 'linear-gradient(170deg,#1e3a5f,#4b77a8)', faisca: 'linear-gradient(0deg,#7c2d12,#1c0d06 70%)', ovo: 'linear-gradient(160deg,#fdf8f3,#fde7f0)', brilho: 'linear-gradient(170deg,#0b0b14,#2a2210)' };
 const FUNDO_ESCURO = ['chuva', 'estrelas', 'vagalumes', 'luzes', 'aurora', 'neve', 'faisca', 'brilho', 'nebulosa', 'grade'];
 Object.assign(FUNDO_TILE, { malha: 'linear-gradient(160deg,#fdf2f8,#e0e7ff)', ondas: 'linear-gradient(180deg,#e0f2fe,#bae6fd)', nebulosa: 'linear-gradient(170deg,#0b0820,#1c1240)', holo: 'linear-gradient(135deg,#f5f3ff,#ecfeff)', grade: 'linear-gradient(180deg,#120424,#2a0a4a)' });
 function fundoPreview(o) {
@@ -336,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '454', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '455', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -814,7 +812,7 @@ function toast(msg, erro, acao) {
   if (acao) {
     const b = document.createElement('button');
     b.className = 'tbtn'; b.textContent = acao.txt;
-    b.onclick = () => { t.className = 'toast'; acao.fn(); };
+    b.onclick = () => { clearTimeout(toast.t); t.className = 'toast'; acao.fn(); };
     t.appendChild(b);
   }
   if (acao) { const bar = document.createElement('i'); bar.className = 'tbar'; t.appendChild(bar); }
@@ -933,18 +931,24 @@ async function excluirItem(tab, chave, msg = 'Excluído') { E.dadosVer = (E.dado
   return excluirLista(tab, [chave], msg);
 }
 
+/** Meta financeira sai junto com o histórico do que foi guardado; "Desfazer" devolve os dois. */
+async function excluirDesejoTudo(id, msg = 'Meta excluída') {
+  const d = T('Desejos').find(x => x.ID === id), movs = T('Movimentos').filter(m => m.DesejoID === id);
+  await excluirLista('Desejos', [id], ''); if (movs.length) await excluirLista('Movimentos', movs.map(m => m.ID), '');
+  if (d) toast(msg, false, { txt: 'Desfazer', fn: async () => { await salvarLista('Desejos', [d], ''); if (movs.length) await salvarLista('Movimentos', movs, ''); toast('Restaurado ✓'); } });
+}
 async function excluirLista(tab, chaves, msg = 'Excluído') { E.dadosVer = (E.dadosVer || 0) + 1;
-  const k = CHAVE[tab] || 'ID';
+  const k = CHAVE[tab] || 'ID', tira = new Set(chaves);
   const copia = T(tab).slice();
-  E.t[tab] = copia.filter(x => !chaves.includes(x[k]));
+  E.t[tab] = copia.filter(x => !tira.has(x[k]));
   render();
-  const removidos = copia.filter(x => chaves.includes(x[k]));
+  const removidos = copia.filter(x => tira.has(x[k]));
   try {
     await gravar('excluirVarios', tab, chaves);
     toast(msg, false, msg ? { txt: 'Desfazer', fn: () => salvarLista(tab, removidos, 'Restaurado ✓') } : null);
     salvarCache();
-  } catch (e) {
-    E.t[tab] = copia;
+  } catch (e) { // devolve só o que foi tirado, sem desfazer o que mudou enquanto isso
+    const agora = T(tab), tem = new Set(agora.map(x => x[k])); E.t[tab] = agora.concat(removidos.filter(x => !tem.has(x[k])));
     render();
     toast('Erro ao excluir: ' + e.message, true);
   }
@@ -2232,7 +2236,7 @@ function festaDe(hoje) {
   if (!liga('Festas')) return null;
   const a = +hoje.slice(0, 4), md = hoje.slice(5), dp = difDias(pascoaDe(a), hoje), nome = String(cfg('Nome', '')).trim().split(/\s+/)[0], meuDt = T('Datas').find(d => d.Meu === 'sim'), aniv = String((meuDt && meuDt.Data) || cfg('Aniversario', '')).slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(aniv) && aniv.slice(5) === md) { const id = +aniv.slice(0, 4) > 1900 ? a - +aniv.slice(0, 4) : 0; return { k: 'aniv', e: '🎂', t: `Feliz aniversário${nome ? ', ' + nome : ''}!`, s: id > 0 ? `${id} anos hoje 🎈` : 'Hoje o dia é seu 🎈' }; }
-  if (dp >= -50 && dp <= -47) return { k: 'carnaval', e: '🎭', t: 'Bom Carnaval!', s: 'Toque para jogar confete' };
+  if (dp >= -50 && dp <= -47) return { k: 'carnaval', e: '🎭', t: 'Bom Carnaval!', s: 'Toque para comemorar' };
   if (dp >= -2 && dp <= 0) return { k: 'pascoa', e: '🐣', t: 'Feliz Páscoa!', s: dp === 0 ? 'Domingo de Páscoa' : 'Semana Santa' };
   if (md >= '06-01' && md <= '06-30') return { k: 'junina', e: '🌽', t: 'Arraiá do Meu Dia!', s: md >= '06-23' && md <= '06-24' ? 'Dia de São João 🔥' : 'Mês de festa junina' };
   if (md === '12-31' || md === '01-01') return { k: 'ano', e: '🎆', t: md === '12-31' ? 'Último dia do ano!' : `Feliz ${a}!`, s: md === '12-31' ? 'Bora fechar com chave de ouro' : 'Ano novo, metas novas' };
@@ -3484,7 +3488,7 @@ function camposPorTipoCartao() {
 const FICHA_ED = {
   Habitos: { ver: id => abrirCalHab(id), abrir: id => abrirHabito(id), nome: 'hábito', g: [['Nome e símbolo', ['Nome', 'Icone']], ['Frequência', ['Freq', 'MetaDia']]] },
   Desejos: { ver: id => abrirDesejoDetalhe(id), abrir: id => abrirDesejo(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Tipo']], ['Valor', ['Preco', 'Guardado']], ['Prioridade e status', ['Prioridade', 'Status']], ['Link da loja', ['Link']]],
-    tira: id => { const movs = T('Movimentos').filter(m => m.DesejoID === id).map(m => m.ID); excluirItem('Desejos', id); if (movs.length) excluirLista('Movimentos', movs, ''); } },
+    tira: id => excluirDesejoTudo(id) },
   Cartoes: { ver: id => abrirDetalheCartao(id), abrir: id => abrirCartao(id), nome: 'cartão', g: [['Nome e tipo', ['Nome', 'Tipo', 'Final']], ['Limite e datas', ['Limite', 'Fechamento', 'Vencimento', 'Recarga', 'DiaRecarga']], ['Cor', ['Cor']]] },
   Remedios: { ver: id => abrirRemedioDetalhe(id), foco: (id, f) => abrirRemedio(id, f), nome: 'remédio', g: [['Nome e uso', 0, 'rmNome'], ['Quantidade e validade', 0, 'rmQtd'], ['Doses e horários', 0, 'rmDose'], ['Observações', 0, 'rmObs']] },
   Datas: { ver: id => abrirDataDetalhe(id), foco: (id, f) => abrirData(id, f), nome: 'data', g: [['Nome e data', 0, 'dtNome'], ['Aviso', 0, 'dtAvisar'], ['WhatsApp', 0, 'dtTel'], ['Presente', 0, 'dtPres'], ['Observação', 0, 'dtObs']] },
@@ -3589,7 +3593,7 @@ function abrirDesejo(id) {
       { k: 'Guardado', l: 'Já tinha guardado antes do app (R$)', t: 'num', ajuda: 'Daqui pra frente, use “＋ Guardar” na meta para ter o histórico.' }],
     valores: d || { Tipo: 'Desejo', Prioridade: 'Média', Status: 'Pendente' },
     salvar: o => { salvarItem('Desejos', o); abrirDesejoDetalhe(o.ID); },
-    excluir: d && (() => { const movs = T('Movimentos').filter(m => m.DesejoID === d.ID).map(m => m.ID); fecharVeu(); excluirItem('Desejos', d.ID); if (movs.length) excluirLista('Movimentos', movs, ''); }),
+    excluir: d && (() => { fecharVeu(); excluirDesejoTudo(d.ID); }),
   });
 }
 
@@ -6067,7 +6071,7 @@ const MAN_CURTO = {
     ['', 'Treinos'],
     ['dumb', 'Registrar', 'Exercício, séries e repetições. Já vem com o da última vez.'],
     ['repeat', 'Repetir treino', 'Copia o último treino inteiro para hoje em 1 toque.'],
-    ['trophy', 'Recorde', 'Bateu seu máximo? Cai confete.'],
+    ['trophy', 'Recorde', 'Bateu seu máximo? Ganha brilhos.'],
     ['', 'Farmácia'],
     ['pill', 'Remédios de casa', 'Nome, quantidade e validade. Os vencidos aparecem no Início.'],
     ['clock', 'Em uso', 'Ligue "Estou tomando agora" e coloque os horários das doses.'],
@@ -6724,8 +6728,7 @@ const ACOES = {
   fDesejos: ({ v }) => { E.fDesejos = v; render(); },
   excluirDesejo: ({ id }) => {
     const d = T('Desejos').find(x => x.ID === id); if (!d || !confirm(`Excluir a meta “${d.Nome}”${guardadoDesejo(d) ? ' e o histórico do que foi guardado' : ''}?`)) return;
-    const movs = T('Movimentos').filter(m => m.DesejoID === id).map(m => m.ID);
-    fecharVeu(); excluirItem('Desejos', id, 'Meta excluída'); if (movs.length) excluirLista('Movimentos', movs, '');
+    fecharVeu(); excluirDesejoTudo(id);
   },
   novoDesejo: () => abrirDesejo(null), verDesejo: ({ id }) => abrirDesejoDetalhe(id),
   novoMov: ({ id, tipo }) => abrirMov(null, id, tipo), editarMov: ({ id }) => abrirMov(id),
@@ -15921,7 +15924,7 @@ function estacaoDe(hoje) {
 }
 const ESTACOES = {
   'Natal': ['Dezembro chegou 🎄', 'Um tema verde e vermelho, com neve caindo.', '❄', 'linear-gradient(150deg, #14532d, #991b1b)', '#14532d'],
-  'Carnaval': ['O Carnaval está chegando 🎭', 'Roxo, pink e dourado, com confete caindo.', '✦', 'linear-gradient(150deg, #4c1d95, #c026d3)', '#4c1d95'],
+  'Carnaval': ['O Carnaval está chegando 🎭', 'Roxo, pink e dourado, com luzes piscando.', '✦', 'linear-gradient(150deg, #4c1d95, #c026d3)', '#4c1d95'],
   'Páscoa': ['Clima de Páscoa 🐣', 'Chocolate e tons pastel, com ovinhos caindo.', '●', 'linear-gradient(150deg, #5b3a29, #8b5cf6)', '#5b3a29'],
   'São João': ['Chegou o mês do arraiá 🌽', 'Laranja de fogueira, com faíscas subindo.', '✦', 'linear-gradient(150deg, #7c2d12, #ea580c)', '#7c2d12'],
   'Ano Novo': ['O ano está virando 🎆', 'Noite escura com dourado e brilhos.', '✦', 'linear-gradient(150deg, #0b0b14, #6b5413)', '#0b0b14'],
@@ -16720,7 +16723,8 @@ const ntVerLer = () => { if (!ntVerMem) { ntVerMem = ls.get(NT_VER) || {}; ntVer
 function ntVerCarregar() { return ntVerPronto || (ntVerPronto = FotoLocal.ler('ntver').then(d => {
   const base = d && typeof d === 'object' ? d : {}, velho = ls.get(NT_VER) || {}, mem = ntVerMem || {};
   new Set([...Object.keys(velho), ...Object.keys(mem)]).forEach(id => { const l = [...(mem[id] || []), ...(base[id] || []), ...(velho[id] || [])], vistos = new Set();
-    base[id] = l.filter(v => v && !vistos.has(v.em + v.h.length) && vistos.add(v.em + v.h.length)).sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, NT_VER_MAX); });
+    const chaveV = v => v.em + ':' + v.h.length + ':' + (v.t || '');
+    base[id] = l.filter(v => v && typeof v.h === 'string' && !vistos.has(chaveV(v)) && vistos.add(chaveV(v))).sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, NT_VER_MAX); });
   ntVerMem = base; if (Object.keys(velho).length) return FotoLocal.gravar('ntver', base).then(() => { try { localStorage.removeItem(NT_VER); } catch {} }); }).catch(() => {})); }
 const ntVerSalvar = () => { clearTimeout(ntVerT); ntVerT = setTimeout(() => FotoLocal.gravar('ntver', ntVerMem || {}), 800); };
 function ntVerGuardar(n, motivo) {
@@ -17098,3 +17102,8 @@ const ORDENAR = {
   document.addEventListener('click', e => { if (Date.now() - fimEm < 450) { e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('contextmenu', e => { if (e.target.closest('[data-ordem] > [data-oid]')) e.preventDefault(); });
 })();
+
+// Tela 3D perdida (trocou de app, bloqueou a tela): o motor 3D se recupera sozinho; aqui só redesenha para as miniaturas voltarem
+document.addEventListener('webglcontextrestored', () => setTimeout(() => { if (!$('veu').classList.contains('aberto')) render(); }, 300), true);
+// Fundo "Confete" foi aposentado: quem tinha escolhido volta para o fundo do tema
+setTimeout(() => { try { if (cfg('Fundo', '') === 'Confete') salvarConfig({ Fundo: 'Do tema' }, ''); } catch {} }, 4000);
