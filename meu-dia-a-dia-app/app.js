@@ -4396,7 +4396,7 @@ function abrirLugar(id, valoresTemp) {
     titulo: l ? 'Editar lugar' : 'Novo lugar',
     largo: true,
     campos: [{ k: 'Nome', l: 'Lugar', obr: 1, meia: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado', meia: 1 },
-      { k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: catsLugar().concat(l && l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) },
+      { k: 'Categoria', l: 'Categoria', t: 'visual', cw: 'lgcat-campo', cls: 'lg-cat-pick', recolhe: 1, op: catsLugar().concat(l && l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) },
       { k: 'Status', l: 'Status', t: 'visual', cls: 'lg-st-pick', recolhe: 0, op: ['Quero ir', 'Planejado', 'Visitado'], prev: () => '' },
       { k: 'Data', l: 'Data (planejada ou visita)', t: 'date', meia: 1 }, { k: 'Gasto', l: 'Quanto gastou (R$)', t: 'num', meia: 1, ajuda: 'O valor fica escondido. Toque no olho para ver.' },
       { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas' },

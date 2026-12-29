@@ -7167,3 +7167,12 @@
   .lgc-nova #lgcEmo { flex: none; width: 54px; text-align: center; font-size: 18px; padding: 8px 4px; } .lgc-nova #lgcNome { flex: 1; } .lgc-nova .btn { flex: none; }
   .lgc-lista { display: grid; margin-top: 10px; } .lgc-i { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
   .lgc-i span { font-size: 20px; width: 28px; text-align: center; } .lgc-i b { flex: 1; font-size: 15px; } .lgc-i small { color: var(--mut); font-size: 12px; }
+  /* Categoria do lugar: uma linha (nome à esquerda, escolhida à direita); toca para abrir a lista */
+  .campo.lgcat-campo { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 4px 4px 4px 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--tx) 4%, transparent); }
+  .campo.lgcat-campo:has(.visuais:not(.fechado)) { padding: 12px 12px 14px 14px; row-gap: 10px; }
+  .campo.lgcat-campo:has(.visuais:not(.fechado)) .visuais, .campo.lgcat-campo .lgc-nova { grid-column: 1 / -1; }
+  .lgcat-campo .visuais.recolhe.fechado { display: flex !important; justify-content: flex-end; }
+  .lgcat-campo .visuais.recolhe.fechado button.on { width: auto !important; padding: 10px 34px 10px 12px !important; border: 0 !important; background: none !important; color: var(--tx) !important; box-shadow: none !important; gap: 7px !important; }
+  .lgcat-campo .visuais.recolhe.fechado button.on::after { content: '›'; right: 12px; font-size: 22px; font-weight: 400; color: var(--mut); }
+  .lgcat-campo .visuais.recolhe.fechado button.on b { font-size: 14.5px; }
+  .lgcat-campo .visuais.recolhe.fechado button:not(.on) { display: none !important; }
