@@ -7248,3 +7248,12 @@
   html[data-theme="light"] body .bnav { background: #fff !important; box-shadow: 0 8px 24px -10px rgba(27,24,22,.3) !important; }
   html[data-theme="light"] body::before { display: none !important; }
   #main .card.tr-carga { margin-top: 18px !important; } #main [data-a="gyRotinas"].card.vazio { margin-bottom: 6px !important; }
+  /* Ficha do lugar: editar itens, fotos e gastos */
+  .lf-gi { position: relative; display: block; } .lf-gi > button:first-child { width: 100%; height: 100%; }
+  .lf-gx { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(20,18,16,.62); color: #fff; } .lf-gx svg { width: 14px; height: 14px; }
+  label.lf-gmais { cursor: pointer; }
+  .lf-ckr { display: flex; align-items: center; gap: 4px; } .lf-ckr > button:first-child { flex: 1; min-width: 0; }
+  .lf-ckb { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 0; background: none; color: var(--sub); display: grid; place-items: center; } .lf-ckb svg { width: 16px; height: 16px; }
+  .lf-gs { display: grid; gap: 6px; margin-top: 12px; } .lf-gs button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--tx); font: inherit; text-align: left; }
+  .lf-gs i { flex: none; width: 10px; height: 10px; border-radius: 50%; } .lf-gs span { flex: 1; min-width: 0; display: grid; } .lf-gs b { font-size: 14px; font-weight: 800; } .lf-gs small { font-size: 12px; color: var(--sub); } .lf-gs em { font-style: normal; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .lf-gal .lf-gx { aspect-ratio: auto; border-radius: 50%; } .lf-gal .lf-gi > button:first-child { display: block; }

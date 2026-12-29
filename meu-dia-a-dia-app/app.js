@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '442', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '443', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3980,6 +3980,15 @@ function reduzirGaleria(arq) { // foto da viagem: maior que a capa, mas leve (at
     img.src = url;
   });
 }
+// Foto nova direto da ficha do lugar (sem abrir o editar)
+document.addEventListener('change', async e => {
+  const lid = e.target.dataset && e.target.dataset.lfarq; if (!lid || !e.target.files.length) return;
+  if (!modoFirebase()) { toast('As fotos da viagem funcionam entrando com a conta Google.'); e.target.value = ''; return; }
+  const arqs = [...e.target.files]; e.target.value = ''; toast(arqs.length > 1 ? `Preparando ${arqs.length} fotos…` : 'Preparando a foto…'); const novas = [];
+  for (const a of arqs) { try { const d = await reduzirGaleria(a), f = uid(); gravarFotoNuvem(f, d); novas.push(f); } catch (err) { toast(err.message, true); } }
+  const l = T('Lugares').find(x => x.ID === lid); if (!l || !novas.length) return; salvarItem('Lugares', Object.assign({}, l, { Fotos: (l.Fotos || []).concat(novas) }), plural(novas.length, 'foto adicionada', 'fotos adicionadas'));
+  setTimeout(() => fichaLugarRedesenha(lid), 60);
+});
 document.addEventListener('change', async e => {
   if (e.target.id !== 'galArq' || !e.target.files.length || !E.gal) return;
   const arqs = [...e.target.files]; toast(arqs.length > 1 ? `Preparando ${arqs.length} fotos…` : 'Preparando a foto…');
@@ -4238,15 +4247,16 @@ function abrirFichaLugar(id) {
       ${temDias ? `<div class="lf-dias">${ds.map((d, k) => `<button class="${d === diaSel ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="${d}">${d === diaSel ? ic('check') : ''}Dia ${k + 1} <small>${esc(semCurta(d))}, ${esc(fmtCurto(d))}</small></button>`).join('')}${its.some(x => !x.d) ? `<button class="${diaSel === '' ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="">Sem dia</button>` : ''}</div>` : ''}
       <div class="lf-tl">${doDia.map(x => `<div class="lf-it ${x.ok ? 'ok' : ''}"><span class="lf-hr">${x.h ? esc(x.h) : ''}</span><button class="lf-ck" data-a="lfOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><button class="lf-tx" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}"><b>${esc(x.t)}</b>${x.o ? `<small>${esc(x.o)}</small>` : ''}</button></div>`).join('')}</div>
       <button class="lf-add" data-a="lfNova" data-id="${esc(id)}" data-d="${diaSel}">${ic('plus')}Adicionar atividade</button></section>
-    <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem${fs.length ? ` (${plural(fs.length, 'foto', 'fotos')})` : ''}</b>${fs.length > 5 ? `<button class="lk" data-a="lgFotos" data-id="${esc(id)}" data-v="0">Ver todas</button>` : ''}</div>
-      <div class="lf-gal">${fs.slice(0, 5).map((u, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}<button class="lf-gmais" data-a="fotosDoLugar" data-id="${esc(id)}">${ic('camera')}<small>Adicionar foto</small></button></div></section>
+    <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem</b>${fs.length > 5 ? `<button class="lk" data-a="lgFotos" data-id="${esc(id)}" data-v="0">Ver todas</button>` : ''}</div>
+      <div class="lf-gal">${[l.Foto ? { u: l.Foto, capa: 1 } : null].concat((l.Fotos || []).map(f => ({ u: E.fotos[f] || '', f }))).filter(x => x && x.u).slice(0, 5).map((x, k) => `<span class="lf-gi"><button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(x.u)}')" aria-label="Foto ${k + 1}"></button><button class="lf-gx" data-a="lfFotoTira" data-id="${esc(id)}" data-f="${esc(x.f || '')}" data-capa="${x.capa ? 1 : ''}" aria-label="Apagar foto">${ic('x')}</button></span>`).join('')}<label class="lf-gmais">${ic('camera')}<span>Adicionar foto</span><input type="file" accept="image/*" multiple hidden data-lfarq="${esc(id)}"></label></div></section>
     <section class="lf-box" id="lf-ck"><div class="lf-h"><b>${ic('box')}Mala e documentos</b><small>${ckFeitos} / ${plural(ckLista.length, 'item', 'itens')}</small></div><div class="lf-bar"><i style="width:${ckLista.length ? Math.round(ckFeitos / ckLista.length * 100) : 0}%"></i></div>
-      <div class="lf-cks">${ckLista.map(n => `<button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button>`).join('')}</div>
+      <div class="lf-cks">${ckLista.map(n => `<div class="lf-ckr"><button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button><button class="lf-ckb" data-a="lfCkEdit" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Renomear">${ic('pen')}</button><button class="lf-ckb" data-a="lfCkTira" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Remover">${ic('x')}</button></div>`).join('')}</div>
       <button class="lf-add lf-add-p" data-a="lfCkNovo" data-id="${esc(id)}">${ic('plus')}Item</button></section>
     <section class="lf-box" id="lf-orc"><div class="lf-h"><b>${ic('wallet')}Orçamento da viagem</b><button class="lk" data-a="lfGasto" data-id="${esc(id)}">+ gasto</button></div>
       <p class="lf-g">Gasto: <b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b>${orc ? ` / ${brl(orc)}` : ''}</p>
       <div class="lf-sbar">${porTipo.length ? porTipo.map(([t, c, v]) => `<i style="flex:${v};background:${c}" title="${t}"></i>`).join('') + (orc > gasto ? `<i class="resto" style="flex:${orc - gasto}"></i>` : '') : `<i style="flex:${gasto};background:var(--pri)"></i><i class="resto" style="flex:${Math.max(orc - gasto, gasto ? 0 : 1)}"></i>`}</div>
       ${porTipo.length ? `<div class="lf-leg">${porTipo.map(([t, c, v]) => `<span><i style="background:${c}"></i>${t}${E.ocultar ? '' : ' ' + brlCurto(v)}</span>`).join('')}</div>` : ''}
+      ${(g.gs || []).length ? `<div class="lf-gs">${g.gs.map((x, k) => `<button data-a="lfGastoEd" data-id="${esc(id)}" data-i="${k}"><i style="background:${(TIPOS_GASTO_VG.find(t => t[0] === x.c) || [0, '#94a3b8'])[1]}"></i><span><b>${esc(x.t)}</b><small>${esc(x.c || 'Outros')}</small></span><em>${E.ocultar ? 'R$ ••••' : brl(num(x.v))}</em></button>`).join('')}</div>` : ''}
       ${orc ? `<p class="lf-sobra">${gasto > orc ? 'Passou ' + brl(gasto - orc) + ' do limite' : 'Sobram ' + brl(orc - gasto)}</p>` : `<button class="lk lf-lim" data-a="lfViagem" data-id="${esc(id)}">Definir um limite</button>`}</section>
     <section id="lf-notas">${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}</section>
     <div class="lf-ac"><a class="lf-prim" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')}Abrir no mapa</a><button class="lf-fav ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(id)}" aria-label="Favorito">${ic('heart')}</button><button class="lf-fav" data-a="compartilhar" data-t="lugar" data-id="${esc(id)}" aria-label="Compartilhar">${ic('share')}</button></div>`, 'ficha ficha-lugar');
@@ -16909,6 +16919,13 @@ Object.assign(ACOES, {
   lfDia: ({ id, v }) => { (E.lfDia = E.lfDia || {})[id] = v || ''; fichaLugarRedesenha(id); },
   lfNova: ({ id, d }) => lfAtividade(id, null, d || ''), lfEdit: ({ id, i }) => lfAtividade(id, i),
   lfOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
+  lfCkTira: ({ id, v }) => { const g = vgDe(id); g.ck = (g.ck || CK_VG.slice()).filter(n => n !== v); delete g.mala[v]; salvarVg(id, g, 'Removido'); setTimeout(() => fichaLugarRedesenha(id), 30); },
+  lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
+  lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => fichaLugarRedesenha(id), 60); },
+  lfGastoEd: ({ id, i }) => { const g0 = vgDe(id), x = (g0.gs || [])[+i]; if (!x) return; const grava = g => { const l = T('Lugares').find(y => y.ID === id); salvarVg(id, g, 'Salvo ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); };
+    abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1 }, { k: 'v', l: 'Valor (R$)', t: 'num', obr: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(t => t[0]) }], valores: { t: x.t, v: x.v, c: x.c || 'Outros' },
+      salvar: o => { const g = vgDe(id); g.gs[+i] = { t: String(o.t || '').trim().slice(0, 60), v: num(o.v), c: o.c || 'Outros' }; grava(g); fecharVeu(); },
+      excluir: () => { const g = vgDe(id); g.gs.splice(+i, 1); grava(g); fecharVeu(); } }); },
   lfCk: ({ id, v }) => { const g = vgDe(id); g.mala[v] = !g.mala[v]; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
   lfCkNovo: ({ id }) => abrirForm({ titulo: 'Novo item', campos: [{ k: 'n', l: 'Item', obr: 1, ph: 'Ex.: óculos de sol' }], valores: {}, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = g.ck || CK_VG.slice(); if (!g.ck.includes(n)) g.ck.push(n); salvarVg(id, g, 'Na lista ✓'); setTimeout(() => abrirFichaLugar(id), 40); } }),
   lfViagem: ({ id }) => { const g = vgDe(id); abrirForm({ titulo: 'Viagem', campos: [{ k: 'n', l: 'Nome da viagem', ph: 'Ex.: Fim de semana na praia' }, { k: 'ini', l: 'Ida', t: 'date', meia: 1 }, { k: 'fim', l: 'Volta', t: 'date', meia: 1 }, { k: 'orc', l: 'Limite de gastos (opcional)', t: 'num', ph: 'Ex.: 500' }], valores: { n: g.n, ini: g.ini, fim: g.fim, orc: g.orc },
