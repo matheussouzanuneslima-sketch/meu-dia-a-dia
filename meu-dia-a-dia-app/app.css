@@ -7233,3 +7233,21 @@
   /* Claro: o brilho do canto dos cards coloridos é sempre claro (com paletas escuras ele virava uma mancha preta) */
   html:root[data-theme="light"] body .dest-esc::after { background: radial-gradient(circle, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 70%) !important; }
   html:root[data-theme="light"] body .seudia::before { background: radial-gradient(circle, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 70%) !important; }
+  /* Claro + Sem paleta: tudo em preto, branco e cinza. Os cards de destaque ficam grafite (texto branco legível)
+     e a Início usa o preto da paleta em vez do laranja do céu, para combinar com as outras telas. */
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] { --sd-cor: #262626; --sd-gr: linear-gradient(135deg, #3b3734, #1d1b19); --sd-sombra: rgba(29, 27, 25, .45); }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] #main :is(.seudia.com-cena, .seudia, .suaagenda.com-cena, .ag-hero[class*="ceu-"], .ag-hero, .saldo2.escuro, .gy-hero, .card.dest-esc, .dest-esc) {
+    --sd-bg: linear-gradient(140deg, #3b3734, #26231f 55%, #1d1b19); --h1: #2f2b28; --h2: #1d1b19;
+    background: linear-gradient(140deg, #3b3734, #26231f 55%, #1d1b19) !important; color: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 36px -22px rgba(29,27,25,.6) !important; border: 0 !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] :is(.sd-mor, .agh-mor) { opacity: .35; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] :is(.sd-astro, .agh-astro) { opacity: .5; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] .ag-hero .cd .go, html:root[data-theme="light"] body[data-cor="Sem paleta"] .gy-bts .gy-pri { color: #1d1b19 !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] .gy-hero::before, html:root[data-theme="light"] body[data-cor="Sem paleta"] .gy-hero::after, html:root[data-theme="light"] body[data-cor="Sem paleta"] .saldo2.escuro::before, html:root[data-theme="light"] body[data-cor="Sem paleta"] .saldo2.escuro::after { opacity: .25; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] .ops-ag .dest-vidro:first-child { color: #1d1b19 !important; }
+  /* textos fracos: dias futuros dos hábitos e detalhes dentro dos cards */
+  html:root[data-theme="light"] .stk-d.fut { color: #8b847e !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] .bnav button.on { background: #e2dfda !important; background-image: none !important; color: #1d1b19 !important; box-shadow: none !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] .bnav button.on :is(.ico, .ico svg.i, span) { color: #1d1b19 !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] #main .gy-hero::before { background: radial-gradient(rgba(255,255,255,.18), rgba(255,255,255,0) 68%) !important; }
+  html:root[data-theme="light"] body[data-cor="Sem paleta"] #main .gy-bts .gy-pri, html:root[data-theme="light"] body[data-cor="Sem paleta"] #main .gy-bts .gy-pri svg.i { color: #1d1b19 !important; }
+  html:root[data-theme="light"] #main .stk-d.fut, html:root[data-theme="light"] #main .stk-d.fut * { color: #7d756f !important; opacity: 1 !important; }
