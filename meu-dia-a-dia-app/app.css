@@ -7203,3 +7203,5 @@
   .ag-li { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); } .ag-li svg { width: 16px; height: 16px; }
   .ag-lr:active { transform: scale(.98); }
   .ag-lh:not(:has(+ .t)) { } .ag-lr .ag-lh { white-space: nowrap; }
+  /* Menu dentro do card (calendário ou vista) */
+  .ag-junto > .ag-topo { margin: 0 0 14px; box-shadow: none; background: color-mix(in srgb, var(--tx) 6%, transparent); border: 0; }
