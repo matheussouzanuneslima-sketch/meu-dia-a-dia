@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '425', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '426', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4191,7 +4191,7 @@ function abrirFichaLugar(id) {
   abrirVeu(`<div class="lf-hero ${fs[0] ? '' : 'sem'}" style="${fs[0] ? fundoLugar(l, fs[0]) : ''}">${fs.length > 1 ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : fs[0] ? '' : ic('pin')}
       <i class="cp-top" hidden></i><button class="lf-cam vidro" data-a="fechar" aria-label="Voltar">${ic('chevl')}</button><button class="lf-cam lf-ed vidro" data-a="editarLugar" data-id="${esc(id)}" aria-label="Editar">${ic('pen')}</button></div>
     <div class="lf-card"><div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(id)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>
-      <h2>${esc(l.Nome)}</h2><div class="lf-acs"><a class="btn sec2" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')}Ver no mapa</a><button class="btn sec2" data-a="compartilhar" data-t="lugar" data-id="${esc(id)}">${ic('share')}Compartilhar</button></div><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${emojiLugar(l.Categoria)} ${esc(l.Categoria)}</span>` : ''}</div>
+      <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${emojiLugar(l.Categoria)} ${esc(l.Categoria)}</span>` : ''}</div>
       <button class="lf-trip" data-a="lfViagem" data-id="${esc(id)}"><span><b>${esc(tit)}</b><small>${resumo}</small></span>${ic('pen')}</button>
       ${its.length || ckFeitos || gasto ? `<div class="lf-pr"><small>Progresso: ${pc}% concluído</small><div class="lf-bar"><i style="width:${pc}%"></i></div></div>` : ''}</div>
     <div class="lf-seg"><button class="${vis ? '' : 'on'}" data-a="lgQuero" data-id="${esc(id)}">${ic('pin')}Quero ir</button><button class="${vis ? 'on' : ''}" data-a="lgFui" data-id="${esc(id)}">${ic('check')}Já fui</button></div>
@@ -4212,7 +4212,7 @@ function abrirFichaLugar(id) {
       ${porTipo.length ? `<div class="lf-leg">${porTipo.map(([t, c, v]) => `<span><i style="background:${c}"></i>${t}${E.ocultar ? '' : ' ' + brlCurto(v)}</span>`).join('')}</div>` : ''}
       ${orc ? `<p class="lf-sobra">${gasto > orc ? 'Passou ' + brl(gasto - orc) + ' do limite' : 'Sobram ' + brl(orc - gasto)}</p>` : `<button class="lk lf-lim" data-a="lfViagem" data-id="${esc(id)}">Definir um limite</button>`}</section>
     <section id="lf-notas">${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}</section>
-    <div class="lf-ac"><button class="lf-fav ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(id)}" aria-label="Favorito">${ic('heart')}</button><button class="lf-prim" data-a="lfNova" data-id="${esc(id)}" data-d="${diaSel}">${ic('plus')}Atividade</button><button class="lf-sec" data-a="lfGasto" data-id="${esc(id)}">${ic('wallet')}Gasto</button></div>`, 'ficha ficha-lugar');
+    <div class="lf-ac"><a class="lf-prim" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')}Abrir no mapa</a><button class="lf-fav ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(id)}" aria-label="Favorito">${ic('heart')}</button><button class="lf-fav" data-a="compartilhar" data-t="lugar" data-id="${esc(id)}" aria-label="Compartilhar">${ic('share')}</button></div>`, 'ficha ficha-lugar');
 }
 
 // ---------- Anotações (v59): pastas coloridas, notas em mural, listas de tarefas e cor por nota ----------

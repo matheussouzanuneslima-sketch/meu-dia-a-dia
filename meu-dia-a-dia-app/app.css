@@ -7185,3 +7185,4 @@
   .lf-ac .lf-prim { flex: 1.4; background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: 0 10px 22px -10px var(--pri); } .lf-ac .lf-sec { flex: 1; }
   .lf-tabs { scroll-behavior: smooth; }
   .lf-acs a.btn { text-decoration: none !important; color: var(--tx) !important; }
+  .lf-ac a.lf-prim { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 15px; font-weight: 800; font-size: 15px; text-decoration: none; background: var(--pri); color: #fff; box-shadow: 0 10px 22px -10px var(--pri); } .lf-ac a.lf-prim svg { width: 19px; height: 19px; }
