@@ -7346,12 +7346,9 @@
   /* Apps: mais usados no topo e bolinha de novidade */
   .appi { position: relative; }
   .ap-pt { position: absolute; top: 6px; right: calc(50% - 26px); width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px var(--card); }
-<<<<<<< HEAD
   /* Seu dia: anel dos hábitos colorido (não branco); verde quando fecha o dia */
   #main .seudia .dc-anel { background: conic-gradient(#fbbf24 0 var(--p), rgba(255,255,255,.18) 0) !important; }
   #main .seudia .dc-anel.cheio { background: #4ade80 !important; }
   #main .seudia .dc-anel span { background: #18214a !important; color: #fff !important; }
-=======
   /* Agenda: o ano no mesmo estilo do mês (texto, sem caixinha) */
   body.t-presenca #cardCal .mhead .messel.anoselp, .anosel.messel.anoselp { color: var(--sub) !important; font-weight: 700; margin-right: 0; background-image: none !important; }
->>>>>>> previa-ano
