@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '438', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '439', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -898,11 +898,11 @@ function salvarCache(agora) {
 addEventListener('pagehide', () => { if (cachePendente) gravarCache(); });
 const avisoOffline = r => r && r.__offline;
 
-async function salvarItem(tab, obj, msg = 'Salvo ✓') {
+async function salvarItem(tab, obj, msg = 'Salvo ✓') { E.dadosVer = (E.dadosVer || 0) + 1;
   return salvarLista(tab, [obj], msg);
 }
 
-async function salvarLista(tab, objs, msg = 'Salvo ✓') {
+async function salvarLista(tab, objs, msg = 'Salvo ✓') { E.dadosVer = (E.dadosVer || 0) + 1;
   idxVer++;
   const k = CHAVE[tab] || 'ID';
   const lista = T(tab);
@@ -927,12 +927,12 @@ async function salvarLista(tab, objs, msg = 'Salvo ✓') {
   }
 }
 
-async function excluirItem(tab, chave, msg = 'Excluído') {
+async function excluirItem(tab, chave, msg = 'Excluído') { E.dadosVer = (E.dadosVer || 0) + 1;
   idxVer++;
   return excluirLista(tab, [chave], msg);
 }
 
-async function excluirLista(tab, chaves, msg = 'Excluído') {
+async function excluirLista(tab, chaves, msg = 'Excluído') { E.dadosVer = (E.dadosVer || 0) + 1;
   const k = CHAVE[tab] || 'ID';
   const copia = T(tab).slice();
   E.t[tab] = copia.filter(x => !chaves.includes(x[k]));
@@ -980,12 +980,14 @@ function abrirVeu(html, cls = '') {
   { const ae = document.activeElement, v0 = $('veu'); if (ae && ae.blur && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !ae.closest('#veu')) ae.blur(); if (v0) v0.style.top = v0.style.height = v0.style.bottom = ''; }
   if (/data-m3d=/.test(html)) setTimeout(() => { try { pintar3D($('veu')); } catch {} }, 60); // miniaturas 3D dentro do painel também aparecem
   E.sujo = false; // vira true quando você digita algo no painel
+  empilharVeu(cls);
   if (!veuNoHistorico) { if (ignorarPop) E.pushDepois = 1; else history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; } // se um "voltar" ainda está a caminho, marca o painel novo só depois dele
   const x = /class="cp-top"/.test(html) ? '' : `<button class="ibtn x-veu" data-a="fechar" aria-label="Fechar">${ic('x')}</button>`; // todo painel tem como fechar (tocar fora não fecha)
   const jaAberto = $('veu').classList.contains('aberto');
   const cheiaJa = innerWidth < 900 && /ficha|nota-painel|jgx/.test(cls) ? 'cheia' : '';
   const org = E.origemCartao && Date.now() - E.origemCartao.t < 700 && !matchMedia('(prefers-reduced-motion: reduce)').matches ? E.origemCartao.r : null; E.origemCartao = null;
   $('veu').innerHTML = `<div class="painel ${cls} ${cheiaJa} ${x ? 'com-x' : ''} ${jaAberto || org ? '' : 'sobe'}"><div class="faixa-topo"></div>${x}${html}</div>`;
+  { const np = $('veu').querySelector('.painel'); np.dataset.cls = String(cls).trim(); np._ver = E.dadosVer || 0; np._acao = E.ultAcao && Date.now() - E.ultAcao.t < 1500 && !/salvar|excluir|fechar|descartar|apagar|enviar|confirm|^form|^pick|^ok/i.test(E.ultAcao.a) ? E.ultAcao : null; }
   if (org) abrirDoCartao($('veu').querySelector('.painel'), org);
   const pnl = $('veu').firstChild; if (/ficha/.test(cls) && E.origemFicha && Date.now() - E.origemFicha.t < 700 && !jaAberto) crescerFicha(pnl, E.origemFicha.r); E.origemFicha = null; pnl.addEventListener('scroll', () => { pnl.classList.toggle('rolou', pnl.scrollTop > 8);  }, { passive: true });
   if (!jaAberto) $('veu').classList.add('entrando'), setTimeout(() => $('veu').classList.remove('entrando'), 450);
@@ -1058,7 +1060,9 @@ function fecharVeu(trocandoTela) {
   if (E.temNova) setTimeout(tentarAtualizar, 600);
   if (E.chatAberto && E.chatParar) { E.chatParar(); E.chatParar = null; E.chatAberto = null; E.chatRolou = false; if (E.grav) pararAudio(false); if (audioChat) { audioChat.a.pause(); audioChat = null; } if (E.tela === 'conversas') setTimeout(render, 0); }
   if (E.corPrevia) { E.corPrevia = false; setTimeout(aplicarCor, 0); }
-  if (E.nota) { gravarNota(true); E.nota = null; const v = E.notaVolta; E.notaVolta = null; if (v && trocandoTela !== true) setTimeout(v, 380); }
+  if (E.nota) { gravarNota(true); E.nota = null; const v = E.notaVolta; E.notaVolta = null; if (v && trocandoTela !== true && !pilhaVeu.length) setTimeout(v, 380); }
+  if (!trocandoTela && pilhaVeu.length) { E.sujo = false; voltarUmVeu(false); return; }
+  if (trocandoTela) pilhaVeu.length = 0;
   if (!trocandoTela) painelSaindo();
   E.sujo = false;
   $('veu').classList.remove('aberto');
@@ -1068,6 +1072,28 @@ function fecharVeu(trocandoTela) {
 }
 // O painel aberto ocupa uma entrada no histórico: o "voltar" do Android fecha o painel em vez de sair do app
 let ignorarPop = false, veuNoHistorico = false;
+/* Pilha de janelas: abrir uma janela por cima de outra guarda a de baixo; voltar (X, seta ou botão do celular) desfaz só um passo. */
+const pilhaVeu = [];
+function empilharVeu(cls) {
+  const v = $('veu'), atual = v && v.classList.contains('aberto') && v.querySelector(':scope > .painel'); if (!atual || E.semPilha) return;
+  const nova = String(cls).trim(); if (atual.dataset.cls === nova) return; // a mesma janela se redesenhando
+  const k = pilhaVeu.findIndex(x => x.cls === nova && nova); if (k >= 0) { pilhaVeu.splice(k); atual.remove(); return; } // voltou para uma janela que já estava embaixo
+  if (pilhaVeu.length >= 8) pilhaVeu.shift();
+  pilhaVeu.push({ pn: atual, cls: atual.dataset.cls || '', form: E.form, dia: E.diaAberto, acao: atual._acao, ver: atual._ver || 0, rol: atual.scrollTop });
+  atual.remove(); history.pushState({ veu: 1, tela: E.tela, n: pilhaVeu.length }, '');
+}
+function voltarUmVeu(doHistorico) {
+  const s = pilhaVeu.pop(); if (!s) return false; const v = $('veu');
+  painelSaindo(); jgParar(); v.querySelectorAll(':scope > .painel').forEach(x => x.remove());
+  v.appendChild(s.pn); s.pn.classList.remove('sobe'); s.pn.scrollTop = s.rol || 0; E.form = s.form; E.diaAberto = s.dia;
+  if (!doHistorico) { ignorarPop = true; history.back(); }
+  setTimeout(() => { // salvou algo lá em cima? a janela de baixo reabre com os dados novos
+    if ((E.dadosVer || 0) === s.ver || !s.acao || !ACOES[s.acao.a] || v.querySelector(':scope > .painel') !== s.pn) return;
+    const rol = s.pn.scrollTop; E.semPilha = true; try { ACOES[s.acao.a](s.acao.ds, null); } catch { } E.semPilha = false;
+    const np = v.querySelector(':scope > .painel'); if (!np || !v.classList.contains('aberto')) { pilhaVeu.length = 0; return; } np.classList.remove('sobe'); np.scrollTop = rol; np._acao = s.acao;
+  }, 450);
+  return true;
+}
 function voltarDoVeu() { if (veuNoHistorico) { veuNoHistorico = false; ignorarPop = true; history.back(); } }
 // Tocar fora do painel (ou no "voltar") não joga fora o que você digitou
 const marcaSujo = e => { if (e.target.closest && e.target.closest('#veu') && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.id !== 'busca' && !e.target.closest('.nt-ed, .gy-ao, .ch-p, .nb-menu') && !/^(chItBusca|nbMenBusca|chCod|chPessoa)$/.test(e.target.id)) E.sujo = true; };
@@ -1079,6 +1105,8 @@ window.addEventListener('popstate', ev => {
   if (!ignorarPop && document.querySelector('.mn-sobre')) { mnSobreX(true); return; }
   if (ignorarPop) { ignorarPop = false; if (E.pushDepois) { E.pushDepois = 0; if ($('veu').classList.contains('aberto')) history.pushState({ veu: 1, tela: E.tela }, ''); else veuNoHistorico = false; } return; }
   if (E.sujo && $('veu').classList.contains('aberto')) { history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; pedirFechar(); return; } // com algo digitado, o voltar não fecha
+  if (pilhaVeu.length && $('veu').classList.contains('aberto')) { if (E.nota) { gravarNota(true); E.nota = null; } E.sujo = false; voltarUmVeu(true); return; }
+  if (!$('veu').classList.contains('aberto') && ev.state && ev.state.veu && !veuNoHistorico) { history.back(); return; } // entrada velha de janela: pula
   /* voltar do celular volta só uma tela: usa a seta de voltar do topo do painel, se ela levar para outra tela */
   if ($('veu').classList.contains('aberto') && !E.nota) { const vb = [...document.querySelectorAll('#veu .painel [aria-label="Voltar"]')].find(b => b.dataset.a && b.dataset.a !== 'fechar' && b.offsetParent !== null); if (vb) { history.pushState({ veu: 1, tela: E.tela }, ''); veuNoHistorico = true; vb.click(); return; } }
   if (E.nota) { gravarNota(true); E.nota = null; }
@@ -4965,7 +4993,7 @@ function telaAjustesBase() {
     </div>
   </div>`;
 }
-function salvarConfig(pares, msg) {
+function salvarConfig(pares, msg) { E.dadosVer = (E.dadosVer || 0) + 1;
   if (('FotoPerfil' in pares || 'Nome' in pares) && typeof sincronizarPerfil === 'function') setTimeout(sincronizarPerfil, 1500);
   salvarLista('Config', Object.entries(pares).map(([Chave, Valor]) => ({ Chave, Valor: String(Valor) })), msg);
   if ('TemaPronto' in pares || 'Fundo' in pares || 'Cor' in pares || 'Fonte' in pares || 'Logo' in pares || 'Vidro' in pares || 'VidroCartoes' in pares) aplicarCor();
@@ -7072,7 +7100,7 @@ document.addEventListener('click', e => {
   if (!el) return;
   const fn = ACOES[el.dataset.a];
   if (/^ver(Livro|Filme)$/.test(el.dataset.a)) E.origemFicha = { r: (el.querySelector('.cover, .fm-po') || el).getBoundingClientRect(), t: Date.now() };
-  if (fn) { e.preventDefault(); fn(el.dataset, el); }
+  if (fn) { e.preventDefault(); E.ultAcao = { a: el.dataset.a, ds: Object.assign({}, el.dataset), t: Date.now() }; fn(el.dataset, el); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'cxUrl' || e.target.id === 'cxChave')) { e.preventDefault(); conectar(); }
@@ -7495,7 +7523,7 @@ async function iniciar() {
   if (cache && cache.codigos) { // abre na hora com o que está no aparelho
     carregar(cache);
     E.tela = telaAoAbrir();
-    history.replaceState({ tela: E.tela }, '');
+    if (E.tela !== 'inicio') { history.replaceState({ tela: 'inicio' }, ''); history.pushState({ tela: E.tela }, ''); } else history.replaceState({ tela: E.tela }, '');
     render(); voltarRolagem();
     abrirAtalho();
   }
@@ -7509,7 +7537,7 @@ async function iniciar() {
     ultimaSync = Date.now();
     const primeira = !cache || !cache.codigos;
     carregar(d);
-    if (primeira) { E.tela = telaAoAbrir(); history.replaceState({ tela: E.tela }, ''); }
+    if (primeira) { E.tela = telaAoAbrir(); if (E.tela !== 'inicio') { history.replaceState({ tela: 'inicio' }, ''); history.pushState({ tela: E.tela }, ''); } else history.replaceState({ tela: E.tela }, ''); }
     if (!$('veu').classList.contains('aberto')) { const y = scrollY; render(); if (primeira) voltarRolagem(); else window.scrollTo(0, y); }
     if (primeira) abrirAtalho();
     salvarCache();

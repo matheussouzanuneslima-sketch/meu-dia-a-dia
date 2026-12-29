@@ -7238,3 +7238,6 @@
   #main :is(.seudia, .suaagenda) .t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #main .lendo-g { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important; }
   #main .dc-faces { min-width: 0; } #main .dc-faces button { flex: 1 1 0 !important; min-width: 0 !important; }
+  /* Card da planta (Início e Jardim): fundo escuro de verdade no claro (estava branco com texto branco) */
+  :root[data-theme="light"] #main .card.jd-pl:not(.sede) { background: radial-gradient(circle at calc(100% + 30px) -40px, transparent 109px, rgba(255,255,255,.08) 110px, transparent 111px), linear-gradient(140deg, #34302d, #25221f 55%, #1d1b19) !important; color: #fff !important; }
+  :root[data-theme="light"] #main .card.jd-pl.sede { background: linear-gradient(135deg, #8a6a3c, #5e4524) !important; color: #fff !important; }
