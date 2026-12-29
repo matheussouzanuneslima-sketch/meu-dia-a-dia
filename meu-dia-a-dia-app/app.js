@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '455', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '456', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16397,7 +16397,9 @@ Object.assign(ACOES, {
 
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
 function caberLinha() {
-  const fit = (e, i, l, min = 5) => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > min && n++ < 60) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
+  const fit = (e, i, l, min = 5) => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0;
+    if (e.scrollWidth > e.clientWidth && e.clientWidth > 0) { f = Math.max(min, Math.floor(f * e.clientWidth / e.scrollWidth * 2) / 2); alvo.style.setProperty('font-size', f + 'px', 'important'); } // um palpite pela proporção, depois poucos ajustes
+    while (e.scrollWidth > e.clientWidth && f > min && n++ < 8) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
   ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
     const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', min + 'px', 'important')); });
   /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
@@ -16408,7 +16410,7 @@ function caberLinha() {
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);
   document.querySelectorAll('#main .stk-n, #main .stk-s').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
-(() => { const r0 = render; render = function () { const x = r0.apply(this, arguments); try { requestAnimationFrame(caberLinha); } catch {} return x; }; addEventListener('resize', () => requestAnimationFrame(caberLinha)); })();
+(() => { let q = 0; const agenda = () => { cancelAnimationFrame(q); q = requestAnimationFrame(caberLinha); }; const r0 = render; render = function () { const x = r0.apply(this, arguments); try { agenda(); } catch {} return x; }; addEventListener('resize', agenda); })();
 
 /* Aparência: mostra o horário do escuro só quando o tema é "Pelo horário" */
 (() => { const p0 = ACOES.pickOp; ACOES.pickOp = function (x) { const r = p0.apply(this, arguments); try { if (x && x.campo === 'f_Tema') { const h = $('f_EscuroHoras'); const c = h && h.closest('.campo'); if (c) c.hidden = x.v !== 'Pelo horário'; } } catch {} return r; }; })();
@@ -16891,7 +16893,7 @@ function ntColar(e) {
   if (td) return; // dentro da célula: o padrão já cola texto
   if (e.target.closest && e.target.closest('pre')) { e.preventDefault(); document.execCommand('insertText', false, txt); return; }
   if (html && !/data-ntx-int/.test(html)) { e.preventDefault(); let h = limpaHtml(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(meta|style|script|title)[^>]*>[\s\S]*?<\/\1>/gi, ''));
-    const t = document.createElement('template'); t.innerHTML = h; t.content.querySelectorAll('*').forEach(el => { if (!['IMG'].includes(el.tagName)) { el.removeAttribute('style'); if (!/^(nb-|fx)/.test(el.className || '')) el.removeAttribute('class'); } if (el.tagName === 'IMG' && !/^data:image\//.test(el.getAttribute('src') || '')) el.remove(); if (el.tagName === 'SPAN' && !el.attributes.length) el.replaceWith(...el.childNodes); });
+    const t = document.createElement('template'); t.innerHTML = h; t.content.querySelectorAll('*').forEach(el => { if (!['IMG'].includes(el.tagName)) { el.removeAttribute('style'); if (!/^(nb-|fx)/.test(el.className || '')) el.removeAttribute('class'); } if (el.tagName === 'IMG' && (!/^data:image\//.test(el.getAttribute('src') || '') || /^data:image\/svg/i.test(el.getAttribute('src') || ''))) el.remove(); if (el.tagName === 'SPAN' && !el.attributes.length) el.replaceWith(...el.childNodes); });
     document.execCommand('insertHTML', false, t.innerHTML || esc(txt)); salvarDoc(); return; }
   if (txt && pareceMd(txt) && txt.includes('\n')) { e.preventDefault(); document.execCommand('insertHTML', false, limpaHtml(mdParaHtml(txt))); salvarDoc(); toast('Markdown convertido ✓', false, { txt: 'Colar como texto', fn: () => { document.execCommand('undo'); document.execCommand('insertText', false, txt); salvarDoc(); } }); }
 }

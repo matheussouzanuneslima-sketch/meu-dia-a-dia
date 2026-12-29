@@ -317,7 +317,6 @@
   .badge.off .ic { background: var(--soft); filter: grayscale(1); opacity: .5; }
   .badge b { display: block; font-size: 13.5px; }
   .badge small { color: var(--sub); font-size: 11.5px; display: block; }
-  .confete { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 80; border-radius: 2px; pointer-events: none; animation: cair 1.8s ease-in forwards; }
   @keyframes cair { to { transform: translateY(105vh) rotate(720deg); opacity: .6; } }
   /* diário */
   .hum { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; font-size: 17px; position: relative; background: var(--soft); }
@@ -344,7 +343,6 @@
   .pcard:first-child { border-top: 0; }
   .pcard .t { flex: 1; font-weight: 600; }
   .pcard button { width: 34px; height: 34px; border-radius: 10px; background: var(--soft); font-weight: 800; }
-  @media (prefers-reduced-motion: reduce) { .confete { display: none; } }
   /* Celular (inclusive com letra grande no Android): nada de texto cortado com "…" */
   @media (max-width: 699px) {
     .row { align-items: flex-start; }
@@ -4288,10 +4286,6 @@
   .fx-bolhas b::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from var(--h), rgba(255,0,170,.38), rgba(0,200,255,.38), rgba(255,235,0,.32), rgba(120,255,160,.32), rgba(255,0,170,.38)); -webkit-mask: radial-gradient(circle, transparent 60%, #000 76%); mask: radial-gradient(circle, transparent 60%, #000 76%); animation: fdGiraCor 5s linear infinite; }
   @keyframes fdBolha { from { transform: translateX(calc(-12px * var(--k))) scale(1.05, .95); } to { transform: translateX(calc(12px * var(--k))) scale(.95, 1.05); } }
   @keyframes fdGiraCor { to { rotate: 360deg; } }
-  /* confete */
-  .fx-confete i { perspective: 220px; }
-  .fx-confete b { width: calc(var(--s) * var(--k) * .55px); background: var(--c); border-radius: var(--f); animation-name: fdFlip; animation-timing-function: linear; }
-  @keyframes fdFlip { from { transform: rotate3d(1, var(--ry), .3, 0deg); filter: brightness(1); } 50% { filter: brightness(.7); } to { transform: rotate3d(1, var(--ry), .3, 360deg); filter: brightness(1); } }
   /* luzes */
   .fx-luzes i { animation-timing-function: ease-in-out; }
   .fx-luzes b { border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 80%, transparent) 0 42%, transparent 70%); filter: blur(calc(4px * var(--k))); opacity: .5; animation-name: fdLuz; animation-direction: alternate; }
@@ -7324,7 +7318,6 @@
   /* faíscas: tamanhos diferentes e dois anéis */
   .fsc i { width: calc(6px * var(--s, 1)); height: calc(6px * var(--s, 1)); animation-duration: .7s; }
   .fsc u.u2 { animation-delay: .08s; border-width: 1.5px; opacity: 0; animation-duration: .65s; }
-  /* confete: sobe, balança e cai girando de leve */
   /* aviso com Desfazer: barrinha do tempo e saída suave */
   .toast { overflow: hidden; } .toast .tbar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #7dd3fc; transform-origin: left; opacity: .8; }
   .toast.on .tbar { animation: tBar 5s linear forwards; } @keyframes tBar { to { transform: scaleX(0); } }
