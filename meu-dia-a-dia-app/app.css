@@ -7221,3 +7221,9 @@
   :root[data-theme="light"] .bnav button.on { background-image: none !important; }
   :root[data-theme="light"] .abas button.on { background: var(--tx) !important; background-image: none !important; color: #fff !important; box-shadow: none !important; }
   :root[data-theme="light"] .fin-atal button svg { background: #f1efec; color: var(--tx); }
+  /* Claro: cards com mais relevo (fundo um tom mais escuro, sombra e borda visíveis) */
+  :root[data-theme="light"] { --bg: #e9e7e3; --soft: #efedea; --tab: #e4e1dd; }
+  :root[data-theme="light"] body { background: linear-gradient(180deg, #ecebe7 0%, #e5e3de 100%) fixed var(--bg) !important; }
+  :root[data-theme="light"] body.fosco { --fv: #ffffff; --fb: rgba(27, 24, 22, .07); --fsh: 0 1px 2px rgba(27, 24, 22, .06), 0 6px 16px -6px rgba(27, 24, 22, .12), 0 18px 36px -22px rgba(27, 24, 22, .35); }
+  :root[data-theme="light"] body.fosco .card:not([class*="dest-"]):not(.escuro), :root[data-theme="light"] .card { box-shadow: var(--fsh, 0 1px 2px rgba(27,24,22,.06), 0 6px 16px -6px rgba(27,24,22,.12), 0 18px 36px -22px rgba(27,24,22,.35)) !important; border: 1px solid rgba(27, 24, 22, .07) !important; }
+  :root[data-theme="light"] .sec-atal, :root[data-theme="light"] .ag-topo { background: #dedbd6 !important; }
