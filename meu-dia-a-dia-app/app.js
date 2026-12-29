@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '422', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '423', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3052,10 +3052,15 @@ function lerExtrato(texto, nomeArq) {
   });
   return { itens, cartao };
 }
+/* Extratos já importados: cada importação vira um lote que dá para apagar de uma vez */
+function lotesImportados() { const g = {};
+  T('Lancamentos').filter(l => String(l.Origem || '').startsWith('imp:')).forEach(l => { const k = l.Lote || 'antigos'; (g[k] = g[k] || { k, ids: [], tot: 0, ini: l.Data, fim: l.Data, em: l.Lote ? l.Lote.slice(3, 13) : '' }); const x = g[k]; x.ids.push(l.ID); x.tot += (l.Tipo === 'Entrada' ? 1 : -1) * num(l.Valor); if (l.Data < x.ini) x.ini = l.Data; if (l.Data > x.fim) x.fim = l.Data; });
+  return Object.values(g).sort((a, b) => (b.k === 'antigos' ? -1 : 0) - (a.k === 'antigos' ? -1 : 0) || String(b.k).localeCompare(String(a.k))); }
+const htmlLotes = () => { const ls = lotesImportados(); return ls.length ? `<div class="sec" style="margin-top:16px">Extratos importados</div><div class="imp-lotes">${ls.map(x => `<div class="imp-lote"><div><b>${x.k === 'antigos' ? 'Importados antes' : 'Importado em ' + esc(fmtCurto(x.em))}</b><small>${plural(x.ids.length, 'lançamento', 'lançamentos')} · ${esc(fmtCurto(x.ini))} a ${esc(fmtCurto(x.fim))}</small></div><button class="btn sec2" data-a="apagarLote" data-v="${esc(x.k)}">${ic('trash')}Apagar</button></div>`).join('')}</div>` : ''; };
 function abrirImportar() {
   abrirVeu(`<h2>Importar extrato</h2><div class="sub">Baixe o extrato no app ou site do banco (CSV ou OFX) e escolha o arquivo. Você confere tudo antes de importar.</div>
     <label class="campo">Arquivo do extrato<input type="file" id="arqExtrato" accept=".csv,.ofx,.txt,text/csv"></label>
-    <div id="impConf"></div><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button></div>`);
+    <div id="impConf"></div><div id="impLotes">${htmlLotes()}</div><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button></div>`);
   $('arqExtrato').addEventListener('change', async e => {
     const arq = e.target.files[0]; if (!arq) return;
     let texto = await arq.text();
@@ -3083,6 +3088,7 @@ function desenharImportar() {
   $('impConf').innerHTML = `<div class="lin" style="margin-top:6px"><span>${plural(its.length, 'lançamento encontrado', 'lançamentos encontrados')}${its.some(x => x.dup) ? ` · ${its.filter(x => x.dup).length} já no app` : ''}</span></div>
     <div class="filtros" style="margin-top:8px"><label class="campo" style="margin:0">Pagamento<select id="impPag">${pags.map(p => `<option>${p}</option>`).join('')}</select></label>
       <label class="campo" style="margin:0">Cartão<select id="impCartao"><option value="">—</option>${T('Cartoes').map(c => `<option>${esc(c.Nome)}</option>`).join('')}</select></label></div>
+    <div class="imp-todos"><span>${sel.length} de ${its.length} marcados</span><button class="lk" data-a="impTodos">${sel.length === its.length ? 'Desmarcar tudo' : 'Selecionar tudo'}</button></div>
     <div class="imp-lista">${its.map(x => `<label class="imp-item ${x.dup ? 'dup' : ''}"><input type="checkbox" data-imp="${x.i}" ${x.sel ? 'checked' : ''}>
       <div><b>${esc(x.l.Descricao || '(sem descrição)')}</b><small>${fmtCurto(x.l.Data)} · ${esc(x.l.Tipo === 'Entrada' ? 'Entrada' : x.l.Categoria)}${x.dup ? ' · já lançado?' : ''}</small></div>
       <span class="val ${x.l.Tipo === 'Entrada' ? 'pos' : 'neg'}">${x.l.Tipo === 'Entrada' ? '+' : '−'} ${brl(x.l.Valor)}</span></label>`).join('')}</div>
@@ -3090,9 +3096,9 @@ function desenharImportar() {
     <button class="btnp" style="width:100%;margin-top:10px" data-a="confirmarImportar">Importar ${plural(sel.length, 'lançamento', 'lançamentos')}</button>`;
 }
 function confirmarImportar() {
-  const pag = $('impPag').value, cartao = $('impCartao').value;
+  const pag = $('impPag').value, cartao = $('impCartao').value, lote = 'imp' + agoraIso();
   const lista = E.importar.filter(x => x.sel).map(x => { const p = pag === 'Crédito' ? (x.l.Tipo === 'Entrada' ? 'Pix' : 'Crédito') : x.pag || pag;
-    return Object.assign({ ID: uid(), Pagamento: p, Cartao: p === 'Crédito' ? cartao : '' }, x.l); });
+    return Object.assign({ ID: uid(), Pagamento: p, Cartao: p === 'Crédito' ? cartao : '', Lote: lote }, x.l); });
   if (!lista.length) return toast('Nenhum lançamento marcado.', true);
   fecharVeu(); E.importar = null;
   salvarLista('Lancamentos', lista, plural(lista.length, 'lançamento importado', 'lançamentos importados') + ' ✓');
@@ -6348,6 +6354,8 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
 }
 
 const ACOES = {
+  impTodos: () => { const todos = E.importar.every(x => x.sel); E.importar.forEach(x => { x.sel = !todos; }); desenharImportar(); },
+  apagarLote: ({ v }) => { const x = lotesImportados().find(l => l.k === v); if (!x || !confirm(`Apagar ${plural(x.ids.length, 'lançamento', 'lançamentos')} deste extrato?`)) return; excluirLista('Lancamentos', x.ids, 'Extrato apagado'); setTimeout(() => { const b = $('impLotes'); if (b) b.innerHTML = htmlLotes(); }, 80); },
   ntModelos: () => { const card = ([k, [e, c, h], meu]) => `<div class="nt-mc"><button data-a="notaNovaModelo" data-v="${esc(k)}"><div class="nt-mpv" aria-hidden="true"><i style="background:${CAPAS_NOTA[c] || 'var(--line)'}"></i><div class="nt-mpv-d"><h2>${e} ${esc(k)}</h2>${limpaHtml(h)}</div></div><div class="nt-mn"><span>${e}</span><b>${esc(k)}</b></div></button>${meu ? `<button class="nt-mx" data-a="ntModeloApagar" data-v="${esc(k)}" aria-label="Apagar modelo">${ic('x')}</button>` : ''}</div>`, ms = todosModelos(), meus = ms.filter(m => m[2]);
     abrirVeu(`<h2>Modelos</h2>${meus.length ? `<div class="lj-gt">Seus modelos</div><div class="nt-mods">${meus.map(card).join('')}</div><div class="lj-gt">Prontos</div>` : ''}<div class="nt-mods">${ms.filter(m => !m[2]).map(card).join('')}</div><p class="nota nt-mdica">${ic('info')} Para criar o seu: abra uma página e toque em ${ic('dots')} → Salvar como modelo.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`); },
   ntSalvarModelo: () => { const n = E.nota; if (!n) return; salvarDoc && salvarDoc(); const t = document.createElement('template'); t.innerHTML = limpaHtml(n.Html || textoParaHtml(n.Texto || ''));

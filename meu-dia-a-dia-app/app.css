@@ -7047,3 +7047,8 @@
   .vazio.vz2 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13.5px; } .vazio.vz2 .btn svg { width: 15px; height: 15px; }
   /* Reduzir movimento: vale para o app todo */
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  .imp-todos { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; color: var(--sub); } .imp-todos .lk { font-size: 13.5px; }
+  .imp-lotes { display: grid; gap: 8px; margin-top: 8px; }
+  .imp-lote { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }
+  .imp-lote div { display: grid; min-width: 0; } .imp-lote b { font-size: 14px; } .imp-lote small { color: var(--sub); font-size: 12px; }
+  .imp-lote .btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; font-size: 13px; } .imp-lote .btn svg { width: 15px; height: 15px; }
