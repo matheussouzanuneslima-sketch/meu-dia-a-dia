@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '446', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '447', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4243,9 +4243,9 @@ function abrirFichaLugar(id) {
     <div class="lf-seg"><button class="${vis ? '' : 'on'}" data-a="lgQuero" data-id="${esc(id)}">${ic('pin')}Quero ir</button><button class="${vis ? 'on' : ''}" data-a="lgFui" data-id="${esc(id)}">${ic('check')}Já fui</button></div>
     ${linhaRecomendado(l)}
     <div class="lf-tabs">${[['rot', 'Roteiro'], ['fotos', 'Fotos'], ['ck', 'Checklist'], ['orc', 'Gastos'], ['notas', 'Anotações']].map(([k, t]) => `<button data-a="lfIr" data-v="lf-${k}">${t}</button>`).join('')}</div>
-    <section class="lf-box" id="lf-rot"><div class="lf-h"><b>${ic('calendar')}Roteiro</b></div>
+    <section class="lf-box" id="lf-rot"><div class="lf-h"><b>${ic('calendar')}Roteiro</b>${its.length ? `<button class="lk" data-a="lfRotModo" data-id="${esc(id)}">${(E.lfRotEd || {})[id] ? 'Pronto' : 'Editar'}</button>` : ''}</div>
       ${temDias ? `<div class="lf-dias">${ds.map((d, k) => `<button class="${d === diaSel ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="${d}">${d === diaSel ? ic('check') : ''}Dia ${k + 1} <small>${esc(semCurta(d))}, ${esc(fmtCurto(d))}</small></button>`).join('')}${its.some(x => !x.d) ? `<button class="${diaSel === '' ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="">Sem dia</button>` : ''}</div>` : ''}
-      <div class="lf-tl">${doDia.map(x => `<div class="lf-it ${x.ok ? 'ok' : ''}"><span class="lf-hr">${x.h ? esc(x.h) : ''}</span><button class="lf-ck" data-a="lfOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><button class="lf-tx" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}"><b>${esc(x.t)}</b>${x.o ? `<small>${esc(x.o)}</small>` : ''}</button></div>`).join('')}</div>
+      <div class="lf-tl">${doDia.map(x => `<div class="lf-it ${x.ok ? 'ok' : ''}"><span class="lf-hr">${x.h ? esc(x.h) : ''}</span><button class="lf-ck" data-a="lfOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><button class="lf-tx" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}"><b>${esc(x.t)}</b>${x.o ? `<small>${esc(x.o)}</small>` : ''}</button>${(E.lfRotEd || {})[id] ? `<button class="lf-ckb" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="lfRotTira" data-id="${esc(id)}" data-i="${x.i}" aria-label="Apagar">${ic('x')}</button>` : ''}</div>`).join('')}</div>
       <button class="lf-add" data-a="lfNova" data-id="${esc(id)}" data-d="${diaSel}">${ic('plus')}Adicionar atividade</button></section>
     <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem</b></div>
       ${(() => { const gal = fotosGaleriaLugar(l), cheia = gal.length > 5, mostra = gal.slice(0, 5);
@@ -16929,6 +16929,8 @@ Object.assign(ACOES, {
   lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
   lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
   lfTodasFotos: ({ id }) => abrirTodasFotos(id),
+  lfRotModo: ({ id }) => { E.lfRotEd = E.lfRotEd || {}; E.lfRotEd[id] = !E.lfRotEd[id]; fichaLugarRedesenha(id); },
+  lfRotTira: ({ id, i }) => { if (!confirm('Tirar esta atividade do roteiro?')) return; const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, 'Tirado do roteiro'); setTimeout(() => fichaLugarRedesenha(id), 40); },
   lfGsModo: ({ id }) => { E.lfGsEd = E.lfGsEd || {}; E.lfGsEd[id] = !E.lfGsEd[id]; fichaLugarRedesenha(id); },
   lfGastoTira: ({ id, i }) => { if (!confirm('Apagar este gasto?')) return; const g = vgDe(id), l = T('Lugares').find(y => y.ID === id); (g.gs || []).splice(+i, 1); salvarVg(id, g, 'Gasto apagado'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); setTimeout(() => fichaLugarRedesenha(id), 40); },
   lfCkModo: ({ id }) => { E.lfCkEd = E.lfCkEd || {}; E.lfCkEd[id] = !E.lfCkEd[id]; fichaLugarRedesenha(id); },

@@ -7263,3 +7263,4 @@
   .lf-gsr { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
   .lf-gsr i { flex: none; width: 10px; height: 10px; border-radius: 50%; } .lf-gsr span { flex: 1; min-width: 0; display: grid; } .lf-gsr b { font-size: 14px; font-weight: 800; } .lf-gsr small { font-size: 12px; color: var(--sub); } .lf-gsr em { font-style: normal; font-weight: 800; font-size: 14px; white-space: nowrap; }
   .lf-gs .lf-gsr .lf-ckb { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: none; display: grid; place-items: center; color: var(--sub); }
+  .lf-it:has(.lf-ckb) { grid-template-columns: 44px 22px 1fr 34px 34px; gap: 6px 8px; } .lf-it .lf-ckb { align-self: center; }
