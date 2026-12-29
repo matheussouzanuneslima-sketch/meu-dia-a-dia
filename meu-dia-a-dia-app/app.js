@@ -3819,20 +3819,20 @@ function telaFilmes() {
   ${lista.length ? `<div class="fm-grid">${lista.map(f => `<div class="fm-it" data-a="verFilme" data-id="${esc(f.ID)}">${poster(f)}${num(f.Avaliacao) ? `<span class="nota-f">★ ${num(f.Avaliacao)}</span>` : ''}${f.Status === 'Assistindo' ? '<span class="tag-f">assistindo</span>' : ''}<b>${esc(f.Titulo)}</b><small>${esc([f.Ano, tipoFilme(f)].filter(Boolean).join(' · '))}</small></div>`).join('')}</div>`
     : `<div class="card vazio">${fs.length ? 'Nada com esse filtro.' : 'Nenhum filme ainda. Toque em "+ adicionar" e procure pelo nome: o app traz o pôster, o ano e a sinopse.'}</div>`}`;
 }
-function abrirFilme(id, valoresTemp) {
+function abrirFilme(id, valoresTemp, so) {
   const f = T('Filmes').find(x => x.ID === id);
   abrirForm({
-    titulo: f ? 'Editar' : 'Novo filme ou série', largo: true,
+    titulo: so ? so.t : f ? 'Editar' : 'Novo filme ou série', largo: !so,
     campos: [{ k: 'Titulo', l: 'Nome', obr: 1 }, { k: 'Tipo', l: 'É', t: 'sel', op: ['Filme', 'Série'] }, { k: 'Ano', l: 'Ano', t: 'num', meia: 1 }, { k: 'Diretor', l: 'Direção', meia: 1 },
       { k: 'Genero', l: 'Gênero', meia: 1 }, { k: 'Duracao', l: 'Duração', ph: 'Ex.: 2h10 ou 3 temporadas', meia: 1 },
       { k: 'Status', l: 'Status', t: 'sel', op: ST_FILME }, { k: 'Estreia', l: 'Estreia (te aviso no dia)', t: 'date', meia: 1 }, { k: 'Onde', l: 'Onde assistir', t: 'sel', op: [''].concat(ONDE_FILME), menu: 1, meia: 1 }, { k: 'Data', l: 'Quando viu', t: 'date', meia: 1 },
       { k: 'Avaliacao', l: 'Sua nota', t: 'estrelas' },
       { k: 'Capa', l: 'Pôster', t: 'capa', busca: 'filme', ic: 'film', col: 2, ajuda: 'Procure na internet pelo nome, ou use uma foto ou link.' },
-      { k: 'Sinopse', l: 'Sinopse', t: 'area', col: 2 }, { k: 'Resenha', l: 'Minha opinião', t: 'area', col: 2 }, { k: 'Favoritos', l: 'Cenas e frases favoritas', t: 'area', col: 2 }],
+      { k: 'Sinopse', l: 'Sinopse', t: 'area', col: 2 }, { k: 'Resenha', l: 'Minha opinião', t: 'area', col: 2 }, { k: 'Favoritos', l: 'Cenas e frases favoritas', t: 'area', col: 2 }].filter(c => !so || so.k.includes(c.k)).map(c => so ? Object.assign({}, c, { col: 0, meia: so.k.length > 2 ? c.meia : 0 }) : c),
     valores: valoresTemp || f || { Tipo: 'Filme', Status: 'Quero ver' },
-    extras: [{ txt: `${ic('search')} Procurar pelo nome`, fn: () => buscarFilmeUI(f && f.ID) }],
-    salvar: o => { if (!f && avisoDuplicado('Filmes', o)) return; if (o.Status === 'Visto' && !o.Data) o.Data = hojeIso(); if (o.Tipo !== 'Série' && o.Status === 'Assistindo') o.Status = 'Quero ver'; delete o.Temporada; delete o.Episodio; fecharVeu(); salvarItem('Filmes', o, o.Status === 'Visto' && (!f || f.Status !== 'Visto') ? 'Marcado como visto ✓' : 'Salvo ✓'); },
-    excluir: f && (() => { fecharVeu(); excluirItem('Filmes', f.ID); }),
+    extras: so ? [] : [{ txt: `${ic('search')} Procurar pelo nome`, fn: () => buscarFilmeUI(f && f.ID) }],
+    salvar: o => { if (so && f) o = Object.assign({}, T('Filmes').find(x => x.ID === id) || f, o); if (!f && avisoDuplicado('Filmes', o)) return; if (o.Status === 'Visto' && !o.Data) o.Data = hojeIso(); if (o.Tipo !== 'Série' && o.Status === 'Assistindo') o.Status = 'Quero ver'; delete o.Temporada; delete o.Episodio; fecharVeu(); salvarItem('Filmes', o, o.Status === 'Visto' && (!f || f.Status !== 'Visto') ? 'Marcado como visto ✓' : 'Salvo ✓'); },
+    excluir: !so && f && (() => { fecharVeu(); excluirItem('Filmes', f.ID); }),
   });
   setTimeout(statusPorTipo, 0);
 }
@@ -3911,27 +3911,28 @@ async function buscarFilmeUI(id, mais) {
       <p class="nota" style="margin-top:4px">Não está aqui? <a class="lk" href="https://www.google.com/search?q=${encodeURIComponent(q + ' filme')}" target="_blank" rel="noopener">Veja no Google</a> e escreva o nome do jeito que aparece lá.</p>`);
   } catch (e) { toast(semRede(e) ? 'Sem internet agora.' : 'A busca não respondeu agora.', true); abrirFilme(E.filmeId, atual); }
 }
-function abrirLivro(id, valoresTemp) {
+function abrirLivro(id, valoresTemp, so) {
   const l = T('Livros').find(x => x.ID === id);
   abrirForm({
-    titulo: l ? 'Editar livro' : 'Novo livro',
+    titulo: so ? so.t : l ? 'Editar livro' : 'Novo livro',
     campos: [{ k: 'Titulo', l: 'Nome', obr: 1 }, { k: 'Autor', l: 'Autor', meia: 1 }, { k: 'Genero', l: 'Gênero', meia: 1 },
       { k: 'Ano', l: 'Ano', t: 'num', meia: 1 }, { k: 'Editora', l: 'Editora', meia: 1 }, { k: 'Paginas', l: 'Páginas', t: 'num', meia: 1 },
       { k: 'Status', l: 'Status', t: 'sel', op: ['Quero ler', 'Lendo', 'Lido'], meia: 1 }, 
       { k: 'Inicio', l: 'Início', t: 'date', meia: 1 }, { k: 'Fim', l: 'Fim', t: 'date', meia: 1 },
       { k: 'Formato', l: 'Como leu', t: 'sel', op: ['', 'Físico', 'E-book', 'Audiobook'], meia: 1 }, { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas', meia: 1 },
       { k: 'Capa', l: 'Capa', t: 'capa', col: 2, ajuda: 'Foto do livro, uma capa achada na internet ou o link de uma imagem (pode ser um pin do Pinterest). Fica salva na sua planilha.' },
-      { k: 'Favoritos', l: 'Favoritos (trechos, frases, momentos)', t: 'area', col: 2 }, { k: 'Resenha', l: 'Resenha', t: 'area', col: 2 }, { k: 'Sintese', l: 'Sinopse', t: 'area', col: 2 }],
-    largo: true,
+      { k: 'Favoritos', l: 'Favoritos (trechos, frases, momentos)', t: 'area', col: 2 }, { k: 'Resenha', l: 'Resenha', t: 'area', col: 2 }, { k: 'Sintese', l: 'Sinopse', t: 'area', col: 2 }].filter(c => !so || so.k.includes(c.k)).map(c => so ? Object.assign({}, c, { col: 0, meia: so.k.length > 2 ? c.meia : 0 }) : c),
+    largo: !so,
     valores: valoresTemp || l || { Status: 'Quero ler' },
-    extras: [{ txt: 'Preencher pelo nome', fn: () => buscarLivroUI(id, lerForm(false)) }],
+    extras: so ? [] : [{ txt: 'Preencher pelo nome', fn: () => buscarLivroUI(id, lerForm(false)) }],
     salvar: o => {
+      if (so && l) o = Object.assign({}, T('Livros').find(x => x.ID === id) || l, o);
       if (!l && avisoDuplicado('Livros', o)) return;
       if (o.Status === 'Lendo' && !o.Inicio) o.Inicio = hojeIso();
       if (o.Status === 'Lido' && !o.Fim) o.Fim = hojeIso();
       fecharVeu(); salvarItem('Livros', o);
     },
-    excluir: l && (() => { fecharVeu(); excluirItem('Livros', l.ID); }),
+    excluir: !so && l && (() => { fecharVeu(); excluirItem('Livros', l.ID); }),
   });
 }
 // ---------- Galeria de fotos dos lugares (Firebase: cada foto num documento, baixada só quando aparece) ----------
@@ -6887,6 +6888,11 @@ const ACOES = {
     const primeira = !T('Notas').length; el.value = ''; salvarItem('Notas', n, 'Anotado ✓'); if (primeira) grande('primeiraNota', n); },
   temaRapido: ({ v }) => { document.body.classList.add('troca-tema'); salvarConfig({ Tema: v }, v === 'Escuro' ? 'Modo escuro' : 'Modo claro'); aplicarTema(v); document.body.classList.add('troca-tema'); setTimeout(() => document.body.classList.remove('troca-tema'), 700); },
   verLivro: ({ id }) => abrirFichaLivro(id),
+  fxModo: ({ id }) => { E.fxEd = E.fxEd || {}; E.fxEd[id] = !E.fxEd[id]; vibrar(8); if (T('Livros').some(x => x.ID === id)) abrirFichaLivro(id); else abrirFichaFilme(id); },
+  fxCampo: ({ t, id, v }) => { const L = t === 'livro', G = L ? { nome: ['Nome e autor', ['Titulo', 'Autor']], capa: ['Capa', ['Capa']], det: ['Detalhes', ['Genero', 'Ano', 'Editora', 'Paginas', 'Formato', 'Status', 'Inicio', 'Fim']], Sintese: ['Sobre', ['Sintese']], Resenha: ['Minha resenha', ['Resenha']], Favoritos: ['Trechos favoritos', ['Favoritos']] }
+      : { nome: ['Nome e direção', ['Titulo', 'Diretor']], capa: ['Pôster', ['Capa']], det: ['Detalhes', ['Tipo', 'Ano', 'Genero', 'Duracao', 'Status', 'Estreia', 'Onde', 'Data']], Sinopse: ['Sinopse', ['Sinopse']], Resenha: ['Minha opinião', ['Resenha']], Favoritos: ['Favoritas', ['Favoritos']] };
+    const g = G[v]; if (!g) return; (L ? abrirLivro : abrirFilme)(id, null, { t: g[0], k: g[1] }); },
+  fxExcluir: ({ t, id }) => { const tb = t === 'livro' ? 'Livros' : 'Filmes', x = T(tb).find(y => y.ID === id); if (!x || !confirm(`Excluir "${x.Titulo}"?`)) return; fecharVeu(true); excluirItem(tb, id); },
   notaAba: ({ v }) => { E.nAba = v; render(); }, notaPasta: ({ v }) => { E.nPasta = E.nPasta === v ? '' : v; render(); },
   notaBuscar: () => { E.nBusca = !E.nBusca; if (!E.nBusca) E.qNota = ''; render(); if (E.nBusca && $('ntBusca')) $('ntBusca').focus(); },
   novaPasta: () => abrirPasta(null), editarPasta: ({ v }) => abrirPasta(v),
@@ -15456,20 +15462,22 @@ function corDaCapa(src, cb) { if (!src) return; const im = new Image(); im.cross
   im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 12; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 12, 12); const d = g.getImageData(0, 0, 12, 12).data; let r = 0, gg = 0, b = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx < 30 || mn > 235) continue; const w = 1 + (mx - mn) / 40; r += d[i] * w; gg += d[i + 1] * w; b += d[i + 2] * w; n += w; }
     if (n) cb(`rgb(${Math.round(r / n)}, ${Math.round(gg / n)}, ${Math.round(b / n)})`); } catch {} }; im.src = src; }
-function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado, empilha, kpiMini, fim }) {
-  const abasOk = abas.filter(a => a[2]), texto = t => `<p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}`;
+function montarFicha({ cor, capaHtml, capaSrc, chips, titulo, sub, estrelas, status, acoes, kpis, abas, extra, lado, empilha, kpiMini, fim, edt }) {
+  const ed = !!(edt && (E.fxEd || {})[edt.id]), ea = edt ? `data-t="${edt.t}" data-id="${esc(edt.id)}"` : '';
+  if (ed) empilha = 1;
+  const abasOk = abas.filter(a => a[2] || ed), texto = t => `<p class="fl-txt ${String(t).length > 420 ? 'corta' : ''}">${esc(t).replace(/\n/g, '<br>')}</p>${String(t).length > 420 ? '<button class="lk fl-mais" data-a="flMais">Ler tudo</button>' : ''}`;
   abrirVeu(`<div class="fx" style="--c:${cor}">
     <div class="fx-hero ${capaSrc ? '' : 'sem-capa'}">${capaSrc ? `<div class="fx-bg" style="background-image:url('${urlCss(capaSrc)}')"></div>` : ''}
       ${capaSrc ? `<div class="fx-capa">${capaHtml}</div>` : ''}
       <div class="fx-info">
-        <h2 class="fx-tit" lang="pt-BR">${esc(titulo)}</h2>${sub ? `<div class="fx-sub">${sub}</div>` : ''}
+        ${ed ? `<button class="fx-edn" data-a="fxCampo" ${ea} data-v="nome"><h2 class="fx-tit" lang="pt-BR">${esc(titulo)}</h2><div class="fx-sub">${sub || (edt.t === 'livro' ? '+ autor' : '+ direção')} ${ic('pen')}</div></button><button class="fx-edc" data-a="fxCampo" ${ea} data-v="capa">${ic('camera')}${capaSrc ? 'Trocar capa' : 'Pôr capa'}</button>` : `<h2 class="fx-tit" lang="pt-BR">${esc(titulo)}</h2>${sub ? `<div class="fx-sub">${sub}</div>` : ''}`}
         <div class="fl-est fx-est">${estrelas}</div>${status ? `<p class="fx-st">${status}</p>` : ''}
         <div class="fx-acoes">${acoes}</div></div></div>
     ${kpis.length ? `<div class="fx-kpis ${kpiMini ? 'mini' : ''}">${kpis.map(([i, v, l]) => `<div><i>${ic(i)}</i><b>${v}</b><small>${l}</small></div>`).join('')}</div>` : ''}
     <div class="fx-corpo"><div class="fx-main">${extra || ''}
-      ${empilha ? abasOk.map(([id, n, t]) => `<div class="fx-tab fx-pilha" id="${id}"><b class="fx-h">${n}</b>${texto(t)}</div>`).join('') : abasOk.length ? `${abasOk.length > 1 ? `<div class="fx-abas">${abasOk.map(([id, n], k) => `<button class="${k ? '' : 'on'}" data-a="fxAba" data-v="${id}">${n}</button>`).join('')}</div>` : `<b class="fx-h">${abasOk[0][1]}</b>`}
+      ${empilha ? abasOk.map(([id, n, t, k]) => `<div class="fx-tab fx-pilha" id="${id}"><b class="fx-h">${n}${ed ? `<button class="lk" data-a="fxCampo" ${ea} data-v="${k}">${t ? 'Editar' : '+ Adicionar'}</button>` : ''}</b>${t ? texto(t) : ''}</div>`).join('') : abasOk.length ? `${abasOk.length > 1 ? `<div class="fx-abas">${abasOk.map(([id, n], k) => `<button class="${k ? '' : 'on'}" data-a="fxAba" data-v="${id}">${n}</button>`).join('')}</div>` : `<b class="fx-h">${abasOk[0][1]}</b>`}
         ${abasOk.map(([id, , t], k) => `<div class="fx-tab" id="${id}" ${k ? 'hidden' : ''}>${texto(t)}</div>`).join('')}` : ''}${fim || ''}
-      </div><div class="fx-lado">${lado}</div></div></div>`, 'medio ficha fx-painel');
+      </div><div class="fx-lado">${ed ? `<button class="fx-eddet" data-a="fxCampo" ${ea} data-v="det">${ic('pen')}Editar detalhes</button>` : ''}${lado}</div></div>${ed ? `<button class="lf-exc fx-exc" data-a="fxExcluir" ${ea}>${ic('trash')}Excluir</button>` : ''}</div>`, 'medio ficha fx-painel');
   if (capaSrc) corDaCapa(capaSrc, c => { const el = $('veu').querySelector('.fx'); if (el) el.style.setProperty('--c', c); });
   if (capaSrc) aparaCapa(capaSrc).then(d => { if (!d) return; const el = $('veu').querySelector('.fx-capa .fm-po, .fx-capa .cover');
     if (el) { if (el.tagName === 'IMG') el.src = d; else el.style.backgroundImage = `url('${urlCss(d)}')`; }
@@ -15509,9 +15517,9 @@ function abrirFichaFilme(id) {
   const kpiOnde = !!f.Onde;
   montarFicha({ cor: corLivro(f), capaHtml: poster(f, 'g'), capaSrc: f.Capa, chips: [tipoFilme(f), f.Ano, f.Duracao].filter(Boolean), titulo: f.Titulo, sub: f.Diretor ? `Direção: ${esc(f.Diretor)}` : '',
     estrelas: [1, 2, 3, 4, 5].map(n => `<button data-a="estrelaFilme" data-id="${esc(f.ID)}" data-v="${n}" class="${n <= num(f.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join(''), status,
-    acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="filme" data-id="${esc(f.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3" data-a="editarFilme" data-id="${esc(f.ID)}" aria-label="Editar">${ic('pen')}</button>`,
+    acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="filme" data-id="${esc(f.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3 ${(E.fxEd || {})[f.ID] ? 'on' : ''}" data-a="fxModo" data-id="${esc(f.ID)}" aria-label="Editar">${ic((E.fxEd || {})[f.ID] ? 'check' : 'pen')}</button>`, edt: { t: 'filme', id: f.ID },
     kpis: [f.Duracao ? ['clock', esc(String(f.Duracao).replace(/min$/, 'm')), 'duração'] : serie && f.Temporadas ? ['tv', esc(f.Temporadas), 'temporadas'] : null, ['repeat', num(f.Vezes) || (f.Status === 'Visto' ? 1 : 0), 'vezes visto'], f.Onde ? ['tv', esc(f.Onde), 'onde'] : null].filter(Boolean),
-    extra: linhaRecomendado(f), abas: [['fxSin', 'Sinopse', f.Sinopse], ['fxRes', 'Minha opinião', f.Resenha], ['fxFav', 'Favoritas', f.Favoritos]],
+    extra: linhaRecomendado(f), abas: [['fxSin', 'Sinopse', f.Sinopse, 'Sinopse'], ['fxRes', 'Minha opinião', f.Resenha, 'Resenha'], ['fxFav', 'Favoritas', f.Favoritos, 'Favoritos']],
     lado: fxDet([['Tipo', tipoFilme(f)], ['Gênero', f.Genero], ['Ano', f.Ano], ['Duração', f.Duracao], ['Direção', f.Diretor], ['Onde', f.Onde && !kpiOnde ? f.Onde : ''], ['Visto em', f.Data && f.Status === 'Visto' ? fmt(f.Data) : '']]) + blocoNotas('filme:' + f.ID, 'Anotações') });
 }
 function abrirFichaLivro(id) {
@@ -15522,9 +15530,9 @@ function abrirFichaLivro(id) {
   const cits = (l.Citacoes || []);
   montarFicha({ cor: corLivro(l), capaHtml: capa(l), capaSrc: l.Capa, chips: [l.Formato, l.Ano].filter(Boolean), titulo: l.Titulo, sub: l.Autor ? esc(l.Autor) : '',
     estrelas: [1, 2, 3, 4, 5].map(n => `<button data-a="estrelaLivro" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join(''), status: ritmo, kpiMini: 1,
-    acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="livro" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3" data-a="editarLivro" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button>`,
+    acoes: `${acao}<button class="fx-b3" data-a="compartilhar" data-t="livro" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="fx-b3 ${(E.fxEd || {})[l.ID] ? 'on' : ''}" data-a="fxModo" data-id="${esc(l.ID)}" aria-label="Editar">${ic((E.fxEd || {})[l.ID] ? 'check' : 'pen')}</button>`, edt: { t: 'livro', id: l.ID },
     kpis: [tot ? ['book', tot, 'páginas'] : null, dias ? ['calendar', dias, dias === 1 ? 'dia de leitura' : 'dias de leitura'] : null, ['quote', cits.length, cits.length === 1 ? 'citação' : 'citações']].filter(Boolean),
-    extra: linhaRecomendado(l), empilha: 1, abas: [['fxSin', 'Sobre', l.Sintese], ['fxRes', 'Minha resenha', l.Resenha], ['fxFav', 'Trechos favoritos', l.Favoritos]],
+    extra: linhaRecomendado(l), empilha: 1, abas: [['fxSin', 'Sobre', l.Sintese, 'Sintese'], ['fxRes', 'Minha resenha', l.Resenha, 'Resenha'], ['fxFav', 'Trechos favoritos', l.Favoritos, 'Favoritos']],
     lado: fxDet([['Gênero', l.Genero], ['Formato', l.Formato], ['Começou', l.Inicio ? fmt(l.Inicio) : ''], ['Terminou', l.Fim ? fmt(l.Fim) : '']])
       + `<div class="bn cit-b"><div class="bn-h"><b>${ic('quote')}Citações</b><span><button class="lk" data-a="citFoto" data-id="${esc(l.ID)}">${ic('camera')} foto</button> <button class="lk" data-a="citNova" data-id="${esc(l.ID)}">+ escrever</button></span></div>${cits.length ? cits.map((c, k) => `<div class="cit" role="button" data-a="citVer" data-id="${esc(l.ID)}" data-k="${k}"><p>“${esc(c.t)}”</p>${c.p ? `<small>p. ${esc(c.p)}</small>` : ''}</div>`).join('') : '<p class="nota">Nenhuma citação ainda.</p>'}</div>`
       , fim: blocoNotas('livro:' + l.ID, 'Notas do livro') });

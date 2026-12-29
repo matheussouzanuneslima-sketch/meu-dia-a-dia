@@ -7271,3 +7271,13 @@
   .lf-edn h2 { margin: 0; } .lf-edn small { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--sub); } .lf-edn svg, .lf-edc svg { width: 13px; height: 13px; }
   .lf-edc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1.5px dashed var(--line); background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--tx); }
   .lf-exc { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 18px 0 8px; padding: 13px; border-radius: 14px; border: 1px solid #fecaca; background: #fef2f2; color: #dc2626; font: inherit; font-weight: 800; font-size: 14px; } .lf-exc svg { width: 17px; height: 17px; }
+  /* Fichas de livro e filme: modo de edição pelo lápis */
+  .fx-b3.on { background: var(--pri) !important; color: #fff !important; border-color: transparent !important; }
+  .fx-edn { display: grid; gap: 4px; width: 100%; border: 1.5px dashed rgba(255,255,255,.45); border-radius: 14px; background: none; padding: 6px 8px; font: inherit; color: inherit; text-align: inherit; }
+  .fx-edn .fx-sub { display: inline-flex; align-items: center; gap: 6px; } .fx-edn svg, .fx-edc svg, .fx-eddet svg { width: 14px; height: 14px; }
+  .fx-edc { display: inline-flex; align-items: center; gap: 7px; margin: 8px 0 2px; padding: 7px 12px; border-radius: 99px; border: 1.5px dashed rgba(255,255,255,.5); background: rgba(0,0,0,.18); color: #fff; font: inherit; font-weight: 800; font-size: 13px; }
+  .fx-pilha .fx-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .fx-eddet { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-bottom: 10px; padding: 11px; border-radius: 14px; border: 1.5px dashed var(--line); background: none; font: inherit; font-weight: 800; color: var(--tx); }
+  .fx-hero.sem-capa .fx-edc { background: none; color: var(--tx); border-color: var(--line); } .fx-hero.sem-capa .fx-edn { border-color: var(--line); }
+  .fx-exc { width: auto; margin: 6px 16px 24px; }
+  .fx-exc { width: calc(100% - 32px) !important; box-sizing: border-box; }
