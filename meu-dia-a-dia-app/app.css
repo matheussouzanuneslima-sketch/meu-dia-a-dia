@@ -7101,59 +7101,46 @@
   .vgp-entra span { flex: 1; display: grid; min-width: 0; } .vgp-entra b { font-size: 15px; } .vgp-entra small { color: var(--mut); font-size: 12.5px; }
   .vgp-entra em { font-style: normal; font-weight: 800; font-size: 13px; color: var(--pri); } .vgp-entra > svg { flex: none; width: 18px; height: 18px; color: var(--mut); }
   .painel.vgp { padding-top: 0 !important; }
-  .vgp-capa { position: relative; min-height: 210px; margin: 0 -18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px; background-size: cover !important; background-position: center !important; }
-  .vgp-capa.sem { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pri) 70%, #fff) 0%, transparent 55%), linear-gradient(150deg, var(--pri), color-mix(in srgb, var(--pri) 45%, #0b1220)) !important; }
-  .vgp-capa::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.6)); }
-  .vgp-ct { position: relative; color: #fff; min-width: 0; display: grid; gap: 2px; } .vgp-ct small { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; opacity: .9; } .vgp-ct small svg { width: 13px; height: 13px; }
-  .vgp-ct h2 { margin: 0; font-size: 28px; line-height: 1.1; color: #fff; } .vgp-ct span { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; opacity: .9; } .vgp-ct span svg { width: 14px; height: 14px; }
-  .vgp-pc { position: relative; flex: none; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.28); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .vgp-anel { position: absolute; inset: 4px; width: 50px; height: 50px; transform: rotate(-90deg); } .vgp-anel circle { fill: none; stroke-width: 3.2; stroke: rgba(255,255,255,.25); } .vgp-anel circle + circle { stroke: #fff; stroke-linecap: round; transition: stroke-dasharray .5s; }
-  .vgp-pc b { position: relative; color: #fff; font-size: 13px; }
-  .vgp-ov { display: grid; grid-template-columns: 1fr 1fr 64px; gap: 8px; margin: -22px 0 0; position: relative; z-index: 1; }
-  .vgp-ov > * { display: grid; gap: 2px; padding: 10px 10px 9px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 24px -16px rgba(0,0,0,.6); min-width: 0; }
-  .vgp-ov small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); } .vgp-ov b { font-size: 20px; line-height: 1.1; }
-  .vgp-ov input { width: 100%; min-width: 0; border: 0; padding: 0; background: none; color: var(--tx); font: inherit; font-size: 13.5px; font-weight: 800; color-scheme: dark; } html:not([data-theme="dark"]) .vgp-ov input { color-scheme: light; }
-  .vgp-nav { position: sticky; top: 6px; z-index: 5; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 14px 0 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--card) 85%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); }
-  .vgp-nav::-webkit-scrollbar { display: none; } .vgp-nav button { flex: 1 0 auto; border: 0; background: none; color: var(--mut); font: inherit; font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; } .vgp-nav button.on { background: var(--tx); color: var(--card); }
-  .vgp-sec { margin-top: 14px; padding: 14px; border-radius: 20px; background: color-mix(in srgb, var(--tx) 3.5%, var(--card)); border: 1px solid var(--line); scroll-margin-top: 70px; }
-  .vgp-sec h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; padding: 0; border: 0; font-size: 16.5px; }
-  .vgp-sec h3 > i { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--pri) 18%, transparent); color: var(--pri); } .vgp-sec h3 > i svg { width: 16px; height: 16px; }
-  .vgp-sec h3 small { margin-left: auto; font-size: 12.5px; color: var(--mut); font-weight: 800; }
-  .vgp-dia { margin-bottom: 10px; padding: 10px 12px 6px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); } .vgp-dia:last-child { margin-bottom: 0; }
-  .vgp-dh { display: flex; align-items: center; gap: 12px; }
-  .vgp-dn { flex: none; width: 46px; height: 50px; border-radius: 14px; background: var(--pri); color: #fff; display: grid; place-items: center; align-content: center; line-height: 1; }
-  .vgp-dn small { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; opacity: .85; } .vgp-dn b { font-size: 22px; } .vgp-dn b svg { width: 20px; height: 20px; }
-  .vgp-dt { flex: 1; min-width: 0; display: grid; } .vgp-dt b { font-size: 15.5px; } .vgp-dt small { font-size: 12.5px; color: var(--mut); font-weight: 600; }
-  .vgp-mais { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx); display: grid; place-items: center; } .vgp-mais svg { width: 16px; height: 16px; }
-  .vgp-tl { position: relative; margin: 8px 0 0 22px; padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--pri) 30%, transparent); }
-  .vgp-per { position: relative; margin: 8px 0 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--pri); }
-  .vgp-per::before { content: ''; position: absolute; left: -22px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--pri); }
-  .vgp-tr { display: grid; grid-template-columns: 44px 1fr 26px; align-items: center; border-bottom: 1px dashed color-mix(in srgb, var(--tx) 12%, transparent); } .vgp-tr:last-child { border-bottom: 0; }
-  .vgp-h { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--mut); }
-  .vgp-at { text-align: left; border: 0; background: none; color: var(--tx); font: inherit; font-size: 14px; font-weight: 700; padding: 9px 6px 9px 0; }
-  .vgp-ok { width: 22px; height: 22px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--tx) 30%, transparent); background: none; display: grid; place-items: center; color: #fff; padding: 0; } .vgp-ok svg { width: 13px; height: 13px; }
-  .vgp-tr.ok .vgp-ok { background: #16a34a; border-color: #16a34a; } .vgp-tr.ok .vgp-at, .vgp-tr.ok .vgp-h { opacity: .5; } .vgp-tr.ok .vgp-at { text-decoration: line-through; }
-  .vgp-vz { display: block; width: 100%; margin: 8px 0 6px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--line); background: none; color: var(--mut); font: inherit; font-size: 13px; text-align: center; }
-  .vgp-gr { margin-top: 10px; padding: 10px 12px 6px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); } .vgp-gr > b { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
-  .vgp-cks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-  .vgp-ck { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--tx); font: inherit; font-size: 14px; font-weight: 600; text-align: left; padding: 7px 0; min-width: 0; }
-  .vgp-ck i { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 2px solid color-mix(in srgb, var(--tx) 32%, transparent); display: grid; place-items: center; color: #fff; } .vgp-ck i svg { width: 13px; height: 13px; }
+  .vgp-capa { height: 170px; margin: 0 -18px; background-size: cover !important; background-position: center !important; }
+  .vgp-capa.sem { background: radial-gradient(90% 120% at 85% 0%, color-mix(in srgb, var(--pri) 55%, #fff) 0%, transparent 60%), linear-gradient(160deg, var(--pri), color-mix(in srgb, var(--pri) 40%, #0b1220)) !important; }
+  .vgp-tit { margin: 18px 0 10px; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+  .vgp-props > div { display: grid; grid-template-columns: 112px 1fr; align-items: center; min-height: 38px; }
+  .vgp-props span { display: inline-flex; align-items: center; gap: 8px; color: var(--mut); font-size: 14px; font-weight: 600; } .vgp-props span svg { width: 16px; height: 16px; opacity: .8; }
+  .vgp-props b { font-size: 14.5px; font-weight: 700; }
+  .vgp-props input { justify-self: start; border: 0; padding: 4px 0; background: none; color: var(--tx); font: inherit; font-size: 14.5px; font-weight: 700; color-scheme: dark; } html:not([data-theme="dark"]) .vgp-props input { color-scheme: light; }
+  .vgp-nav { position: sticky; top: 50px; z-index: 5; display: flex; gap: 0; margin: 14px -18px 0; padding: 0 18px; background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .vgp-nav button { flex: 1; border: 0; background: none; color: var(--mut); font: inherit; font-weight: 800; font-size: 13.5px; padding: 12px 0 10px; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .vgp-nav button.on { color: var(--tx); border-bottom-color: var(--pri); }
+  .vgp-sec { margin-top: 26px; scroll-margin-top: 104px; }
+  .vgp-sec h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; font-size: 21px; letter-spacing: -.01em; } .vgp-sec h3 small { font-size: 13px; font-weight: 700; color: var(--mut); }
+  .vgp-dia { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); } .vgp-dia:first-of-type { border-top: 0; }
+  .vgp-dl { display: grid; align-content: start; gap: 2px; } .vgp-dl b { font-size: 22px; line-height: 1.05; letter-spacing: -.01em; } .vgp-dl small { font-size: 12.5px; color: var(--mut); font-weight: 600; }
+  .vgp-mais { justify-self: start; margin-top: 8px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--mut); display: grid; place-items: center; padding: 0; } .vgp-mais svg { width: 15px; height: 15px; }
+  .vgp-tl { position: relative; min-width: 0; padding-left: 16px; border-left: 1.5px solid color-mix(in srgb, var(--tx) 14%, transparent); }
+  .vgp-per { position: relative; margin: 2px 0 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); }
+  .vgp-per:not(:first-child) { margin-top: 10px; } .vgp-per::before { content: ''; position: absolute; left: -21.5px; top: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--pri); }
+  .vgp-tr { display: grid; grid-template-columns: 42px 1fr 24px; align-items: center; }
+  .vgp-h { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--mut); }
+  .vgp-at { text-align: left; border: 0; background: none; color: var(--tx); font: inherit; font-size: 14.5px; font-weight: 600; padding: 7px 6px 7px 0; }
+  .vgp-ok { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tx) 30%, transparent); background: none; display: grid; place-items: center; color: #fff; padding: 0; } .vgp-ok svg { width: 12px; height: 12px; }
+  .vgp-tr.ok .vgp-ok { background: var(--pri); border-color: var(--pri); } .vgp-tr.ok .vgp-at, .vgp-tr.ok .vgp-h { opacity: .45; } .vgp-tr.ok .vgp-at { text-decoration: line-through; }
+  .vgp-vz { display: block; width: 100%; margin: 4px 0; padding: 10px 0; border: 0; background: none; color: var(--mut); font: inherit; font-size: 13.5px; text-align: left; }
+  .vgp-gr { margin: 14px 0 2px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); }
+  .vgp-cks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .vgp-ck { display: flex; align-items: center; gap: 9px; border: 0; background: none; color: var(--tx); font: inherit; font-size: 14.5px; font-weight: 500; text-align: left; padding: 6px 0; min-width: 0; }
+  .vgp-ck i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid color-mix(in srgb, var(--tx) 35%, transparent); display: grid; place-items: center; color: #fff; } .vgp-ck i svg { width: 12px; height: 12px; }
   .vgp-ck.on i { background: var(--pri); border-color: var(--pri); } .vgp-ck.on span { color: var(--mut); text-decoration: line-through; }
   .vgp-add { margin-top: 10px; }
-  .vgp-docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .vgp-docs button { display: grid; justify-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--tx); font: inherit; }
-  .vgp-docs i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--pri) 15%, transparent); color: var(--pri); } .vgp-docs i svg { width: 19px; height: 19px; }
-  .vgp-docs b { font-size: 12.5px; } .vgp-docs button.on { border-color: color-mix(in srgb, #16a34a 60%, transparent); background: color-mix(in srgb, #16a34a 10%, var(--card)); } .vgp-docs button.on i { background: #16a34a; color: #fff; }
-  .vgp-orc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .vgp-orc > * { display: grid; gap: 4px; padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
-  .vgp-orc small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); } .vgp-orc b { font-size: 19px; }
-  .vgp-orc input { width: 100%; border: 0; padding: 0; background: none; color: var(--tx); font: inherit; font-size: 19px; font-weight: 800; }
-  .vgp-bar { height: 7px; border-radius: 9px; margin: 10px 0 0; background: color-mix(in srgb, var(--tx) 10%, transparent); overflow: hidden; } .vgp-bar i { display: block; height: 100%; background: var(--pri); border-radius: 9px; transition: width .4s; }
-  #vgp-orc .vgp-bar i { background: #16a34a; } #vgp-orc .vgp-bar.passou i { background: #ef4444; } .vgp-sobra { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--mut); }
-  #vgp-mala .vgp-bar { margin: 0 0 4px; }
+  .vgp-docs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .vgp-docs button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--tx); font: inherit; font-size: 13.5px; font-weight: 700; }
+  .vgp-docs button svg { width: 15px; height: 15px; color: var(--mut); } .vgp-docs button.on { background: color-mix(in srgb, var(--pri) 16%, transparent); border-color: color-mix(in srgb, var(--pri) 50%, transparent); } .vgp-docs button.on svg { color: var(--pri); }
+  .vgp-orc { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; } .vgp-orc b { font-size: 26px; letter-spacing: -.01em; } .vgp-orc span { color: var(--mut); font-weight: 600; }
+  .vgp-orc input { width: 130px; border: 0; border-bottom: 1.5px dashed var(--line); padding: 2px 0; background: none; color: var(--mut); font: inherit; font-size: 18px; font-weight: 700; }
+  .vgp-bar { height: 6px; border-radius: 9px; margin: 12px 0 0; background: color-mix(in srgb, var(--tx) 10%, transparent); overflow: hidden; } .vgp-bar i { display: block; height: 100%; background: var(--pri); border-radius: 9px; transition: width .4s; } .vgp-bar.passou i { background: #ef4444; }
+  .vgp-sobra { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--mut); }
   .imp-todos { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; color: var(--sub); } .imp-todos .lk { font-size: 13.5px; }
   .imp-lotes { display: grid; gap: 8px; margin-top: 8px; }
   .imp-lote { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }
   .imp-lote div { display: grid; min-width: 0; } .imp-lote b { font-size: 14px; } .imp-lote small { color: var(--sub); font-size: 12px; }
   .imp-lote .btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; font-size: 13px; } .imp-lote .btn svg { width: 15px; height: 15px; }
   .painel.vgp > * { flex-shrink: 0; }
-  .vgp-nav { top: 54px; gap: 2px; } .vgp-nav button { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 12.5px; }
