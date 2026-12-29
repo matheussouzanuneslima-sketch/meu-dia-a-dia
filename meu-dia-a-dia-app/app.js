@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '453', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '454', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16395,11 +16395,12 @@ Object.assign(ACOES, {
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
 function caberLinha() {
   const fit = (e, i, l, min = 5) => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0; while (e.scrollWidth > e.clientWidth && f > min && n++ < 60) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
-  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .t b', '#main .cat-r .t small', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
+  ['#main .di-dist + .leg', '#main .kpis.k3 .kpi .l', '#main .mos > .sec', '#fin-fixos .row .t > small', '#fin-fixos .row .t > b', '#main .cat-r .v .delta', '#main .apps .appi', '#main .cabeca .mesano', '#main .stk-f small', '#main .hl-nav b', '#main .est-res .t > b', '#main .jgc-tx > b', '#main .jg-at button b', '#main .jd-il span > b', '#main .jd-il span > small', '#main .fc-st small', '#main .faixa-blocos small', '#main .gy-fogo > span', '#main .dt2-it .t > b', '#main .ag-evr .t > b', '#main .fin-atal button span', '#main .saldo2 .comp', '#main .term-l > span', '#main .dt2-bts > *', '#main .sz-b .btn', '#main .hello small', '#main .top .btnp'].forEach(sel => {
     const r = [...document.querySelectorAll(sel)].map(fit); if (!r.length) return; const min = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', min + 'px', 'important')); });
   /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
-  document.querySelectorAll('#main .cabeca h1:not(:has(.ola)), #main .suaagenda .ag .t > span, #main .hl-n b, #main .tsec > b, #main .jd-ambs b, #main .fm2-l .t > b, #main .mt2-vazio > span, #main .h-mes').forEach(e => fit(e, 0, 0, 11));
-  document.querySelectorAll('#main .ext .t > small').forEach(e => fit(e, 0, 0, 10));
+  document.querySelectorAll('#main .cabeca h1:not(:has(.ola)), #main .suaagenda .ag .t > span, #main .jd-nav b, #main .hl-n b, #main .tsec > b, #main .jd-ambs b, #main .fm2-l .t > b, #main .mt2-vazio > span, #main .h-mes').forEach(e => fit(e, 0, 0, 11));
+  document.querySelectorAll('#main .ext .t > small, #main .cat-r .t b, #main .cat-r .t small').forEach(e => fit(e, 0, 0, 10));
+  document.querySelectorAll('.bnav button.on .lb').forEach(e => { e.style.display = ''; if (getComputedStyle(e).display === 'none') return; fit(e, 0, 0, 9); if (e.scrollWidth > e.clientWidth + 1) e.style.display = 'none'; }); // nome da aba: diminui, e se ainda não couber fica só o ícone
   document.querySelectorAll('#main .lg-vis b, #main .lg-vis small').forEach(e => fit(e, 0, 0, 9));
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);

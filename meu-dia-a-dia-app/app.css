@@ -7346,3 +7346,14 @@
   .painel.sobe .bar i, .painel.sobe .lf-bar i { animation: barCresce .9s .2s cubic-bezier(.2,.8,.3,1) both; } @keyframes barCresce { from { width: 0; } }
   @media (prefers-reduced-motion: reduce) { .ed-entra *, .painel.sobe .bar i, .toast .tbar { animation: none !important; } }
   .arrastando { background: var(--card); border-radius: 14px; }
+  /* Checkup: nada cortado com letra grande */
+  .suaagenda .ag .t > span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: normal; line-height: 1.2; }
+  .suaagenda { container-type: inline-size; } @container (max-width: 300px) { .suaagenda .ag .tile { display: none; } }
+  #main .ci-resolver .abas { flex-wrap: wrap !important; overflow: visible !important; }
+  .card.rev { container-type: inline-size; } @container (max-width: 320px) { .cat-r .mini { display: none !important; } }
+  .jd-nav { max-width: calc(100% - 154px) !important; } .jd-nav button { width: 28px !important; }
+  .est-linha .sem2 { flex-wrap: wrap; flex: 1 1 100%; }
+  /* Checkup: texto branco sobre o degradê claro (Férias, Datas…) com mais leitura */
+  #main .dest-esc { text-shadow: 0 1px 2px rgba(90, 30, 10, .28); }
+  #main .dest-esc .vazio, #main .dest-esc .nota, #main .dest-esc small { color: #fff !important; opacity: 1 !important; }
+  #main .dest-esc :is(input, button, .chip) { text-shadow: none; }
