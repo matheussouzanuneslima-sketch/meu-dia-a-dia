@@ -14,13 +14,26 @@ const BLOCOS = {
   tocha: { x: 1, h: 0.05, luz: 14 }, capim: { x: 1, h: 0.05, d: 'fibra', sub: 1 }, flor: { x: 1, h: 0.05 }, cogumelo: { x: 1, h: 0.05, luz: 3 },
   bancada: { t: ['bancadaT', 'bancada', 'tabuas'], h: 1.2, f: 'mac' }, fornalha: { t: ['pedregulho', 'fornalha', 'pedregulho'], h: 1.8, f: 'pic', luz: 9 }, cama: { t: ['camaT', 'cama', 'tabuas'], h: 0.8, alt: 9 }, caixa: { t: ['caixaT', 'caixa', 'tabuas'], h: 1.2, f: 'mac' },
   lampada: { h: 0.6, luz: 15 }, telha: { h: 1.2, f: 'pic' }, telhaazul: { h: 1.2, f: 'pic' }, caminho: { t: ['caminho', 'terra', 'terra'], h: 0.6, f: 'pa', d: 'terra', alt: 15 }, cristal: { h: 2, f: 'pic', n: 2, d: 'ametista', luz: 9, vaza: 1 }, coracao: { h: 4, f: 'pic', n: 4, luz: 15 }, palha: { h: 0.5 }, muda: { x: 1, h: 0.05 },
+  // daqui para baixo: blocos com forma própria (cx = caixas em 1/16). Novos blocos entram sempre no fim, para não trocar os números de mundos salvos.
+  laje: { tx: 'tabuas', h: 1, f: 'mac', cx: [[0, 0, 0, 16, 8, 16]] }, lajep: { tx: 'pedregulho', h: 1.4, f: 'pic', cx: [[0, 0, 0, 16, 8, 16]] },
+  ...Object.fromEntries([['escada', 'tabuas', 'mac'], ['escadap', 'pedregulho', 'pic']].flatMap(([n, tx, f]) => [[8, 0, 16, 16], [0, 0, 8, 16], [0, 8, 16, 16], [0, 0, 16, 8]].map(([a, b, c, d], i) => [n + i, { tx, h: 1.2, f, d: n, cx: [[0, 0, 0, 16, 8, 16], [a, 8, b, c, 16, d]] }]))),
+  cerca: { tx: 'tabuas', h: 1, f: 'mac', cx: [[6, 0, 6, 10, 16, 10]] }, portaX: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 7, 16, 16, 10]] }, portaXa: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 0, 3, 16, 16]] }, portaZ: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[7, 0, 0, 10, 16, 16]] }, portaZa: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 0, 16, 16, 3]] },
+  mesa: { tx: 'tabuas', h: 0.8, f: 'mac', cx: [[0, 12, 0, 16, 15, 16], [1, 0, 1, 3, 12, 3], [13, 0, 1, 15, 12, 3], [1, 0, 13, 3, 12, 15], [13, 0, 13, 15, 12, 15]] }, cadeira: { tx: 'tabuas', h: 0.6, f: 'mac', cx: [[3, 6, 3, 13, 8, 13], [3, 8, 11, 13, 16, 13], [3, 0, 3, 5, 6, 5], [11, 0, 3, 13, 6, 5], [3, 0, 11, 5, 6, 13], [11, 0, 11, 13, 6, 13]] },
+  estante: { t: ['tabuas', 'estante', 'tabuas'], h: 1, f: 'mac' }, tapete: { tx: 'laverm', h: 0.2, cx: [[0, 0, 0, 16, 1, 16]] }, la: { h: 0.5 }, laverm: { h: 0.5 }, laazul: { h: 0.5 }, vaso: { tx: 'tijolo', h: 0.2, cx: [[5, 0, 5, 11, 6, 11]] },
 };
 const NOMEB = Object.keys(BLOCOS), ID = Object.fromEntries(NOMEB.map((k, i) => [k, i]));
 const BI = NOMEB.map(k => BLOCOS[k]);
-const OPACO = Uint8Array.from(BI, (b, i) => i && !b.liq && !b.vaza && !b.x && !b.alt ? 1 : 0);
+const OPACO = Uint8Array.from(BI, (b, i) => i && !b.liq && !b.vaza && !b.x && !b.alt && !b.cx ? 1 : 0);
 const SOLIDO = Uint8Array.from(BI, (b, i) => i && !b.liq && !b.x ? 1 : 0);
 const CRUZ = Uint8Array.from(BI, b => b.x ? 1 : 0), LUZB = Uint8Array.from(BI, b => b.luz || 0);
 const FILTRA = Uint8Array.from(BI, (b, i) => OPACO[i] ? 15 : b.liq ? 2 : i === ID.folhas ? 2 : 1);
+
+const CUBO1 = [[0, 0, 0, 16, 16, 16]], CXB = BI.map(b => b.cx || (b.alt ? [[0, 0, 0, 16, b.alt, 16]] : CUBO1));
+const ehPorta = id => id >= ID.portaX && id <= ID.portaZa;
+function caixas(id, x, y, z) { // a cerca se liga aos vizinhos
+  if (id !== ID.cerca) return CXB[id]; const l = [CXB[id][0]];
+  for (const [a, c, p, q, r, s] of [[-1, 0, 0, 7, 6, 9], [1, 0, 10, 7, 16, 9], [0, -1, 7, 0, 9, 6], [0, 1, 7, 10, 9, 16]]) { const o = pega(x + a, y, z + c); if (o === ID.cerca || OPACO[o]) l.push([p, 6, q, r, 9, s], [p, 12, q, r, 15, s]); } return l;
+}
 
 // ---------- Texturas: cada uma vira uma camada de 32×32 ----------
 const CAM = {}, camadas = [];
@@ -46,6 +59,9 @@ function texturasFixas() {
   regBloco('tijolo', r => { r('#d8c8bc', 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) for (let x = y % 8 ? -4 : 0; x < 16; x += 8) { r('#c4604a', x, y, 7, 3); r('#dc7c60', x, y, 7, 1); } });
   regBloco('vidro', (r, d, g) => { g.clearRect(0, 0, 16, 16); r('#d4f0f8', 0, 0, 16, 1); r('#d4f0f8', 0, 0, 1, 16); r('#a4d0e0', 0, 15, 16, 1); r('#a4d0e0', 15, 0, 1, 16); for (let i = 0; i < 5; i++) { r('#ffffff', 3 + i, 8 - i); r('#ffffff', 9 + i, 13 - i); } });
   regBloco('neve', r => granula(r, ['#f4f8ff', '#e2ebf8', '#ffffff'], 6, 30)); regBloco('neveL', r => { pedraBase(r, 7); r('#f4f8ff', 0, 0, 16, 4); for (let x = 0; x < 16; x += 2) r('#e2ebf8', x, 4, 2, Math.floor(ruido(x, 1) * 3)); });
+  regBloco('porta', (r, d, g) => { r('#a8703c', 0, 0, 16, 16); r('#c48c50', 1, 1, 14, 14); for (const y of [2, 9]) { r('#8a5428', 2, y, 5, 5); r('#8a5428', 9, y, 5, 5); r('#b47c44', 3, y + 1, 4, 4); r('#b47c44', 10, y + 1, 4, 4); } r('#ffd040', 13, 7, 2, 2); });
+  regBloco('estante', r => { tab(r); for (const y of [2, 9]) { r('#6a4428', 1, y, 14, 5); let x = 1; for (const [c, l] of [['#d04c5c', 2], ['#4a8ae0', 3], ['#ffd040', 1], ['#4c9a34', 2], ['#8a5ac0', 2], ['#e8e4f0', 2], ['#e8902c', 2]]) { r(c, x, y + (x % 3 ? 0 : 1), l, x % 3 ? 5 : 4); x += l; } } });
+  for (const [n, a, b, c] of [['la', '#f0ecf4', '#dcd4e4', '#ffffff'], ['laverm', '#d0405a', '#b02c46', '#ea6478'], ['laazul', '#4468c8', '#3450a4', '#6c90ec']]) regBloco(n, r => granula(r, [a, b, c, a], 9, 50));
   for (const m of ['carvao', 'cobre', 'ferro', 'ouro', 'ametista', 'esmeralda', 'diamante']) minerio(m);
   for (const [n, a, b, c] of [['arada', '#94603e', '#7a4a30', '#a8744c'], ['aradam', '#5c3a2c', '#46281e', '#704838']]) regBloco(n, r => { r(a, 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) { r(c, 0, y, 16, 1); r(b, 0, y + 2, 16, 2); } });
   regBloco('caminho', r => granula(r, ['#cfa470', '#bc905c', '#e0b988', '#a87e50'], 11, 40));
@@ -69,7 +85,7 @@ function texturasDaEstacao(est) {
   regBloco('folhas', (r, d, g) => { r(p.folha[1], 0, 0, 16, 16); for (let i = 0; i < 80; i++) r(p.folha[i % 3], Math.floor(ruido(i, 21) * 16), Math.floor(ruido(21, i) * 16), 2, 1); if (est === 0) for (let i = 0; i < 6; i++) r('#ffc4de', Math.floor(ruido(i, 31) * 15), Math.floor(ruido(31, i) * 15), 2, 2); for (let i = 0; i < 26; i++) g.clearRect(Math.floor(ruido(i, 41) * 16), Math.floor(ruido(41, i) * 16), 1, 1); });
   regSprite('capim', mk(16, 16, r => { for (let i = 0; i < 9; i++) { const a = 5 + Math.floor(ruido(i, 3) * 8); r(cap[i % 2], 1 + Math.floor(i * 1.6), 16 - a, 1, a); if (i % 2) r(cap[1], 2 + Math.floor(i * 1.6), 16 - a + 2, 1, 2); } })); regSprite('flor', mk(16, 16, r => { const c = p.flor[0]; r(p.folha[1], 7, 7, 1, 9); r(p.folha[2], 8, 11, 3, 1); r(c, 5, 2, 5, 5); r(c, 4, 3, 7, 3); r('#ffd040', 6, 3, 3, 3); }));
 }
-const texDe = (id, face) => { const b = BI[id], n = NOMEB[id]; return CAM[b.t ? b.t[face] : n]; };
+const texDe = (id, face) => { const b = BI[id], n = NOMEB[id]; return CAM[b.t ? b.t[face] : b.tx || n]; };
 
 // ---------- Terreno ----------
 let SEM = 1;
@@ -134,12 +150,12 @@ function vila() {
   const Y = VILA.y; for (let z = VILA.z - 16; z <= VILA.z + 16; z++) for (let x = VILA.x - 24; x <= VILA.x + 24; x++) if (Math.abs(topo(x, z) - Y) < 1) for (let y = Y + 1; y < Y + 12; y++) poe(x, y, z, 0);
   const casa = (x, z, l, p, parede, telha, chao = ID.tabuas) => {
     for (let k = 0; k < p; k++) for (let i = 0; i < l; i++) { for (let y = Y - 3; y < Y; y++) if (!SOLIDO[pega(x + i, y, z + k)]) poe(x + i, y, z + k, ID.pedregulho); poe(x + i, Y, z + k, chao); const b = !i || !k || i === l - 1 || k === p - 1, q = (!i || i === l - 1) && (!k || k === p - 1); for (let y = 1; y < 4; y++) poe(x + i, Y + y, z + k, q ? ID.tronco : b ? (y === 1 ? ID.pedregulho : parede) : 0); }
-    const m = Math.floor(l / 2); poe(x + m, Y + 1, z + p - 1, 0); poe(x + m, Y + 2, z + p - 1, 0); poe(x + 1, Y + 2, z + p - 1, ID.vidro); poe(x + l - 2, Y + 2, z + p - 1, ID.vidro); poe(x, Y + 2, z + 2, ID.vidro); poe(x + l - 1, Y + 2, z + 2, ID.vidro); poe(x + m, Y + 2, z, ID.vidro);
+    const m = Math.floor(l / 2); poe(x + m, Y + 1, z + p - 1, ID.portaX); poe(x + m, Y + 2, z + p - 1, ID.portaX); poe(x + 1, Y + 2, z + p - 1, ID.vidro); poe(x + l - 2, Y + 2, z + p - 1, ID.vidro); poe(x, Y + 2, z + 2, ID.vidro); poe(x + l - 1, Y + 2, z + 2, ID.vidro); poe(x + m, Y + 2, z, ID.vidro);
     for (let r = 0; r < 5; r++) for (let i = -1 + r; i <= l - r; i++) for (let k = -1 + r; k <= p - r; k++) poe(x + i, Y + 4 + r, z + k, telha); // telhado em degraus
     poe(x + m, Y + 3, z + 1, ID.lampada); poe(x + 1, Y + 4, z + 1, telha);
   };
   casa(58, 58, 7, 6, ID.tabuas, ID.telha); casa(70, 57, 9, 7, ID.palha, ID.telha); casa(83, 58, 7, 6, ID.tijolo, ID.telhaazul); casa(84, 73, 9, 7, ID.pedregulho, ID.telhaazul);
-  poe(59, Y + 1, 59, ID.cama); poe(61, Y + 1, 59, ID.bancada); poe(63, Y + 1, 60, ID.fornalha); poe(66, Y + 1, 64, ID.caixa); poe(84, Y + 1, 60, ID.fornalha); poe(88, Y + 1, 60, ID.bancada);
+  poe(59, Y + 1, 59, ID.cama); poe(59, Y + 1, 61, ID.mesa); poe(60, Y + 1, 61, ID.cadeira); poe(62, Y + 1, 59, ID.estante); poe(61, Y + 1, 61, ID.tapete); poe(62, Y + 1, 61, ID.tapete); for (const x of [87, 88, 89]) poe(x, Y + 1, 74, ID.estante); for (let x = 68; x < 80; x++) for (const z of [71, 82]) if (x !== 74) poe(x, Y + 1, z, ID.cerca); for (let z = 72; z < 82; z++) for (const x of [68, 79]) if (z !== 76) poe(x, Y + 1, z, ID.cerca); poe(61, Y + 1, 59, ID.bancada); poe(63, Y + 1, 60, ID.fornalha); poe(66, Y + 1, 64, ID.caixa); poe(84, Y + 1, 60, ID.fornalha); poe(88, Y + 1, 60, ID.bancada);
   for (const [x, z] of [[86, 75], [90, 75], [90, 77]]) poe(x, Y + 1, z, ID.cristal); for (const [x, z] of [[71, 58], [72, 58], [77, 58]]) poe(x, Y + 1, z, ID.caixa);
   for (let x = 58; x <= 92; x++) for (let z = 67; z < 69; z++) poe(x, Y, z, ID.caminho); for (const [x, a, b] of [[61, 64, 67], [74, 64, 67], [86, 64, 67], [61, 69, 74], [81, 69, 82], [88, 80, 82]]) for (let z = a; z < b; z++) poe(x, Y, z, ID.caminho); for (let x = 81; x < 89; x++) poe(x, Y, 81, ID.caminho);
   for (const [x, z] of [[67, 70], [79, 66], [92, 66], [56, 66], [82, 71]]) { for (let y = 1; y < 4; y++) poe(x, Y + y, z, ID.tronco); poe(x, Y + 4, z, ID.lampada); }
@@ -180,7 +196,7 @@ let vb = new ArrayBuffer(1 << 21), i16 = new Int16Array(vb), u8 = new Uint8Array
 function malha(cx, cz, plantaEm) {
   let n = 0; const X0 = cx * CH, Z0 = cz * CH, agua = [], lv = [0, 0, 0, 0], ao = [0, 0, 0, 0], ls = [0, 0, 0, 0], lb = [0, 0, 0, 0];
   const cabe = q => { if ((n + q) * 16 > vb.byteLength) { const v = new ArrayBuffer(vb.byteLength * 2), a = new Uint8Array(v); a.set(u8); vb = v; u8 = a; i16 = new Int16Array(v); } };
-  const vert = (x, y, z, u, v, c, s, l1, l2) => { const a = n * 8, b = n * 16; i16[a] = x; i16[a + 1] = y; i16[a + 2] = z; u8[b + 8] = u; u8[b + 9] = v; u8[b + 10] = c; u8[b + 11] = s; u8[b + 12] = l1; u8[b + 13] = l2; n++; };
+  const vert = (x, y, z, u, v, c, s, l1, l2) => { const a = n * 8, b = n * 16; i16[a] = x; i16[a + 1] = y; i16[a + 2] = z; u8[b + 8] = u; u8[b + 9] = v; u8[b + 10] = c; u8[b + 11] = s; u8[b + 12] = l1; u8[b + 13] = l2; u8[b + 14] = mexe; n++; }; let mexe = 0;
   const face = (x, y, z, id, F, alt, liq) => {
     const [dx, dy, dz] = F.n, bx = x + dx, by = y + dy, bz = z + dz, cam = texDe(id, F.t), [e1, e2] = F.e;
     for (let k = 0; k < 4; k++) {
@@ -189,8 +205,8 @@ function malha(cx, cz, plantaEm) {
       let s = 0, l = 0, q = 0; const soma = (X, Y, Z) => { if (X < 0 || Z < 0 || Y < 0 || X >= N || Z >= N) return; if (Y >= ALT) { s += 15; q++; return; } const i = ix(X, Y, Z); if (OPACO[W[i]]) return; s += CEU[i]; l += BRI[i]; q++; };
       if (alt < 16 && dy === 1) soma(x, y + 1, z); soma(bx, by, bz); soma(...A); soma(...B); if (!(a && b)) soma(...D); ls[k] = q ? s / q * 17 : 0; lb[k] = q ? l / q * 17 : 0;
     }
-    cabe(4); const gira = ao[0] + ao[2] < ao[1] + ao[3] ? 1 : 0;
-    for (let j = 0; j < 4; j++) { const k = (j + gira) % 4, c = F.c[k]; vert((x - X0 + c[0]) * 16, y * 16 + (c[1] ? alt : 0), (z - Z0 + c[2]) * 16, c[3], c[1] || F.t !== 1 ? (F.t === 1 ? 32 - alt * 2 : c[4]) : c[4], cam, 255 * F.s * (liq ? 1 : [0.5, 0.68, 0.85, 1][ao[k]]), ls[k], lb[k]); }
+    cabe(4); const ml = id === ID.folhas ? 60 : 0; const gira = ao[0] + ao[2] < ao[1] + ao[3] ? 1 : 0;
+    for (let j = 0; j < 4; j++) { const k = (j + gira) % 4, c = F.c[k]; mexe = liq ? (c[1] && alt < 16 ? 120 : 0) : ml; vert((x - X0 + c[0]) * 16, y * 16 + (c[1] ? alt : 0), (z - Z0 + c[2]) * 16, c[3], c[1] || F.t !== 1 ? (F.t === 1 ? 32 - alt * 2 : c[4]) : c[4], cam, 255 * F.s * (liq ? 1 : [0.5, 0.68, 0.85, 1][ao[k]]), ls[k], lb[k]); }
   };
   for (let y = 0; y < ALT; y++) for (let z = Z0; z < Z0 + CH; z++) for (let x = X0; x < X0 + CH; x++) {
     const i = ix(x, y, z), id = W[i]; if (!id) continue;
@@ -198,12 +214,18 @@ function malha(cx, cz, plantaEm) {
     if (CRUZ[id]) {
       let cam = CAM[NOMEB[id]], w = 16, h = 16; if (id === ID.planta) { const p = plantaEm(i); if (p) { cam = CAM[p]; [w, h] = MEDIDA[p]; } } else [w, h] = MEDIDA[NOMEB[id]];
       const X = (x - X0) * 16, Z = (z - Z0) * 16, y0 = y * 16 - (id === ID.planta ? 2 : 0), a = CEU[i] * 17, b = Math.max(BRI[i], LUZB[id]) * 17, m = w * 0.36; cabe(16);
-      for (const [p, q, r, s] of [[8 - m, 8 - m, 8 + m, 8 + m], [8 + m, 8 + m, 8 - m, 8 - m], [8 - m, 8 + m, 8 + m, 8 - m], [8 + m, 8 - m, 8 - m, 8 + m]]) { vert(X + p, y0, Z + q, 0, 32, cam, 250, a, b); vert(X + r, y0, Z + s, w, 32, cam, 250, a, b); vert(X + r, y0 + h, Z + s, w, 32 - h, cam, 250, a, b); vert(X + p, y0 + h, Z + q, 0, 32 - h, cam, 250, a, b); }
+      for (const [p, q, r, s] of [[8 - m, 8 - m, 8 + m, 8 + m], [8 + m, 8 + m, 8 - m, 8 - m], [8 - m, 8 + m, 8 + m, 8 - m], [8 + m, 8 - m, 8 - m, 8 + m]]) { mexe = 0; vert(X + p, y0, Z + q, 0, 32, cam, 250, a, b); vert(X + r, y0, Z + s, w, 32, cam, 250, a, b); mexe = id === ID.tocha ? 0 : 255; vert(X + r, y0 + h, Z + s, w, 32 - h, cam, 250, a, b); vert(X + p, y0 + h, Z + q, 0, 32 - h, cam, 250, a, b); }
+      mexe = 0; continue;
+    }
+    if (BI[id].cx) {
+      const cam = texDe(id, 1), X = (x - X0) * 16, Y = y * 16, Z = (z - Z0) * 16, a = CEU[i] * 17, b = BRI[i] * 17; mexe = 0;
+      for (const B of caixas(id, x, y, z)) for (const F of FACES) { const e = F.n[0] ? 0 : F.n[1] ? 1 : 2, m = F.n[e] > 0 ? B[e + 3] : B[e]; if (m === (F.n[e] > 0 ? 16 : 0) && OPACO[pega(x + F.n[0], y + F.n[1], z + F.n[2])]) continue; cabe(4); for (const c of F.c) { const p = c[0] ? B[3] : B[0], q = c[1] ? B[4] : B[1], r = c[2] ? B[5] : B[2]; vert(X + p, Y + q, Z + r, (F.n[0] ? r : p) * 2, (F.t === 1 ? 16 - q : r) * 2, cam, 245 * F.s, a, b); } }
+      if (id === ID.vaso) { const f = CAM.flor; cabe(16); for (const [p, q, r, s] of [[3, 3, 13, 13], [13, 13, 3, 3], [3, 13, 13, 3], [13, 3, 3, 13]]) { vert(X + p, Y + 4, Z + q, 0, 32, f, 250, a, b); vert(X + r, Y + 4, Z + s, 16, 32, f, 250, a, b); vert(X + r, Y + 20, Z + s, 16, 16, f, 250, a, b); vert(X + p, Y + 20, Z + q, 0, 16, f, 250, a, b); } }
       continue;
     }
     const alt = BI[id].alt || 16;
     for (const F of FACES) { const o = pega(x + F.n[0], y + F.n[1], z + F.n[2]); if ((OPACO[o] && !(alt < 16 && F.t === 0)) || (o === id && !OPACO[id])) continue; if (y === 0 && F.t === 2) continue; face(x, y, z, id, F, alt, false); }
   }
-  const op = n; for (let k = 0; k < agua.length; k += 3) { const x = agua[k], y = agua[k + 1], z = agua[k + 2], a = pega(x, y + 1, z) === ID.agua ? 16 : 14; for (const F of FACES) { const o = pega(x + F.n[0], y + F.n[1], z + F.n[2]); if (o === ID.agua || (OPACO[o] && F.t !== 0)) continue; face(x, y, z, ID.agua, F, a, true); } }
+  mexe = 0; const op = n; for (let k = 0; k < agua.length; k += 3) { const x = agua[k], y = agua[k + 1], z = agua[k + 2], a = pega(x, y + 1, z) === ID.agua ? 16 : 14; for (const F of FACES) { const o = pega(x + F.n[0], y + F.n[1], z + F.n[2]); if (o === ID.agua || (OPACO[o] && F.t !== 0)) continue; face(x, y, z, ID.agua, F, a, true); } }
   return { dados: new Uint8Array(vb, 0, n * 16), op: op / 4, ag: (n - op) / 4 };
 }

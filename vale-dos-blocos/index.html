@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vale dos Blocos</title>
-<meta name="claude:search" content="Jogo 3D em blocos com fazenda, em português e pixel art. A pessoa explora uma ilha, quebra e coloca blocos, constrói, cria ferramentas, mina cavernas, planta e rega em quatro estações, vende na vila e enfrenta monstros à noite. Teclado e mouse ou toque. Mistura de Minecraft com Stardew Valley; voxel sandbox, survival, farming sim.">
+<meta name="claude:search" content="Jogo 3D em blocos com fazenda, em português e pixel art. A pessoa explora uma ilha, quebra e coloca blocos, constrói, cria ferramentas, mina cavernas, planta e rega em quatro estações, pesca, monta a cavalo, vende na vila e enfrenta monstros à noite. Teclado e mouse ou toque, em pé ou com a tela deitada. Mistura de Minecraft com Stardew Valley; voxel sandbox, survival, farming sim.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2e2c38">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Nunito:wght@600;800&family=Pixelify+Sans:wght@700&display=swap">
@@ -17,13 +17,16 @@
   <div id="relogio"><span id="hora"></span><span id="data"></span><span id="grana"></span></div>
   <div id="guia"></div>
   <div id="botoes"><button data-a="abre:mochila">Mochila</button><button data-a="abre:diario">Diário</button><button data-a="abre:ajustes">Menu</button></div>
+  <canvas id="mapa" width="72" height="72" aria-label="Minimapa"></canvas>
+  <div id="chefe" hidden><i></i>Guardião do Coração</div>
+  <div id="pesca" hidden><i></i><img alt=""><b></b><u></u></div>
   <div id="dica"></div>
   <div id="rodape">
     <div id="vitais"><span id="vida"></span><span id="fome"></span></div>
     <div id="atalhos" role="toolbar" aria-label="Itens na mão"></div>
   </div>
   <div id="manche" aria-hidden="true"><i></i></div>
-  <div id="toques"><button id="tpula">Pular</button><button id="tusa">Usar</button><button id="tquebra">Quebrar</button></div>
+  <div id="toques"><button id="descer" data-a="desce" hidden>Descer</button><button id="tpula">Pular</button><button id="tusa">Usar</button><button id="tquebra">Quebrar</button></div>
 </div>
 <div id="dano"></div>
 <div id="avisos" aria-live="polite"></div>
@@ -31,6 +34,7 @@
   <h1>Vale dos Blocos</h1>
   <p id="chamada">Montando a ilha...</p>
   <div><button id="continuar" data-a="continuar" hidden>Continuar</button><button id="novo" data-a="novo" hidden>Novo mundo</button></div>
+  <button id="deitar" data-a="deita" hidden>Jogar em pé</button>
 </main>
 <div id="fundo" hidden><section id="painel" role="dialog" aria-modal="true" aria-labelledby="ptitulo">
   <header><h2 id="ptitulo"></h2><button data-a="fecha">Fechar</button></header>

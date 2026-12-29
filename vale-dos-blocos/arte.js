@@ -368,3 +368,6 @@ const SOLO = [false, true].map(mol => mk(T, T, r => { const [e, m, c] = mol ? ['
 const LUZ = mk(128, 128, (r, d, g) => { const q = g.createRadialGradient(64, 64, 6, 64, 64, 64); q.addColorStop(0, 'rgba(0,0,0,1)'); q.addColorStop(0.5, 'rgba(0,0,0,.65)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
 
 const _arteFer = (nome, cores) => FERR[nome](cores);
+
+BICHINHO.cavalo = [0, 1].map(f => mk(28, 24, r => { const C = '#a8623a', E = '#7e4426', L = '#c88050'; r(C, 5, 9, 16, 7); r(L, 5, 9, 16, 1); r(E, 5, 15, 16, 1); r(C, 18, 3, 5, 9); r(C, 21, 3, 7, 5); r('#e8c8a8', 25, 5, 3, 3); r(CONTORNO, 23, 4); r('#3c2424', 17, 1, 3, 9); r(C, 21, 0, 2, 3); r('#3c2424', 2, 8, 3, 8); r('#c83c50', 10, 8, 6, 4); r('#ffd040', 10, 11, 6, 1); for (const x of [6 + f, 9 - f, 16 + f, 19 - f]) { r(x % 2 ? C : E, x, 16, 2, 6); r('#3c2424', x, 22, 2, 2); } }, true));
+BICHINHO.ovelha = [0, 1].map(f => mk(20, 16, (r, d) => { for (const [x, y] of [[4, 5], [8, 4], [12, 5], [4, 9], [8, 9], [12, 9]]) d('#dcd4e4', x, y + 1, 3); for (const [x, y] of [[4, 4], [8, 3], [12, 4], [8, 7]]) d('#faf6fc', x, y, 3); r('#4a3c4c', 14, 4, 5, 6); r('#fff', 16, 5); r(CONTORNO, 17, 5); r('#faf6fc', 13, 2, 4, 3); for (const x of [4 + f, 6 - f, 11 + f, 13 - f]) r('#4a3c4c', x, 12, 1, 4); }, true));

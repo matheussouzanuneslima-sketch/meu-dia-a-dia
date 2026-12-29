@@ -1,11 +1,18 @@
 'use strict';
 // Desenho em 3D com WebGL2: céu, pedaços do mundo, criaturas (figuras viradas para a câmera) e contornos.
+// Tela deitada: com o celular em pé, o jogo inteiro gira 90°. TELA guarda o tamanho visto por quem joga.
+const TELA = { quer: false, v: false, w: innerWidth, h: innerHeight };
+function medeTela() {
+  TELA.v = TELA.quer && innerHeight > innerWidth && document.body.classList.contains('toque'); TELA.w = TELA.v ? innerHeight : innerWidth; TELA.h = TELA.v ? innerWidth : innerHeight;
+  document.documentElement.classList.toggle('deitado', TELA.v); const s = document.body.style; s.width = TELA.w + 'px'; s.height = TELA.h + 'px'; s.transform = TELA.v ? `translateX(${innerWidth}px) rotate(90deg)` : '';
+}
+const local = (dx, dy) => TELA.v ? [dy, -dx] : [dx, dy];
 const Motor = (() => {
   const cv = document.getElementById('tela'), gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
   const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, '#version 300 es\nprecision highp float;precision highp sampler2DArray;\n' + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } ['p', 'a', 'l'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
-  const bloco = prog(`in vec3 p;in vec4 a;in vec2 l;uniform mat4 VP;uniform vec3 O,C;uniform float E;out vec3 uv;out float s,d;out vec2 lz;
-    void main(){vec3 w=O+p*E;uv=vec3(a.xy/32.,a.z);s=a.w/255.;lz=l/255.;d=distance(w,C);gl_Position=VP*vec4(w,1.);}`,
+  const bloco = prog(`in vec3 p;in vec4 a;in vec3 l;uniform mat4 VP;uniform vec3 O,C;uniform float E,t;out vec3 uv;out float s,d;out vec2 lz;
+    void main(){vec3 w=O+p*E;uv=vec3(a.xy/32.,a.z);s=a.w/255.;lz=l.xy/255.;float m=l.z/255.;if(m>.4&&m<.5)w.y+=(sin(t*1.6+w.x*.8)+sin(t*1.1+w.z*.9))*.035-.03;else if(m>0.)w+=vec3(sin(t*1.9+w.x*.6+w.z*.4),0.,cos(t*1.5+w.z*.7+w.x*.3))*.075*m;d=distance(w,C);gl_Position=VP*vec4(w,1.);}`,
   `in vec3 uv;in float s,d;in vec2 lz;uniform sampler2DArray T;uniform float dia,alfa,t,neb,lant;uniform vec3 fog;out vec4 o;
     void main(){vec3 q=uv;if(alfa<1.)q.xy=fract(q.xy+vec2(floor(t*3.)/16.*.5,floor(t*2.)/16.));vec4 c=texture(T,vec3(q.xy,floor(uv.z+.5)));if(c.a<.42)discard;c.rgb/=c.a;
     float ce=pow(lz.x,1.5),b=pow(lz.y,1.35);vec3 L=mix(vec3(.16,.21,.42),vec3(1.03,1.,.96),dia)*ce;L=max(L,vec3(1.08,.84,.56)*b)+vec3(.06,.06,.08);float k=max(0.,1.-d/11.);L=max(L,vec3(.8,.72,.58)*k*k*lant);
@@ -27,7 +34,7 @@ const Motor = (() => {
   const MAXQ = 65536, ib = gl.createBuffer(), ii = new Uint32Array(MAXQ * 6); for (let i = 0; i < MAXQ; i++) ii.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6);
   gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ii, gl.STATIC_DRAW);
   const pedacos = new Array(NC * NC);
-  const vao = (b, est, tipo, off) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, tipo, false, est, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, false, est, off); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.UNSIGNED_BYTE, false, est, off + 4); gl.bindVertexArray(null); return v; };
+  const vao = (b, est, tipo, off) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, tipo, false, est, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, false, est, off); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.UNSIGNED_BYTE, false, est, off + 4); gl.bindVertexArray(null); return v; };
   function poePedaco(cx, cz, m) { const i = cx + cz * NC; let q = pedacos[i]; if (!q) { const b = gl.createBuffer(); q = pedacos[i] = { b, v: vao(b, 16, gl.SHORT, 8), cx, cz }; } gl.bindBuffer(gl.ARRAY_BUFFER, q.b); gl.bufferData(gl.ARRAY_BUFFER, m.dados, gl.STATIC_DRAW); q.op = m.op; q.ag = m.ag; }
   // figuras do quadro atual
   const MAXF = 4000, fbuf = new ArrayBuffer(MAXF * 80), ff = new Float32Array(fbuf), fu = new Uint8Array(fbuf), fb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fb); gl.bufferData(gl.ARRAY_BUFFER, fbuf.byteLength, gl.DYNAMIC_DRAW); const fv = vao(fb, 20, gl.FLOAT, 12); let nf = 0;
@@ -37,7 +44,7 @@ const Motor = (() => {
   function figura(x, y, z, w, h, c, uv, s, a, b) { if (nf > MAXF * 4 - 8) return; const [rx, , rz] = cam.r, m = w / 2, [u0, v0, u1, v1] = uv; vt(x - rx * m, y, z - rz * m, u0, v1, c, s, a, b); vt(x + rx * m, y, z + rz * m, u1, v1, c, s, a, b); vt(x + rx * m, y + h, z + rz * m, u1, v0, c, s, a, b); vt(x - rx * m, y + h, z - rz * m, u0, v0, c, s, a, b); }
   function deitado(x, y, z, m, c, s, a, b) { vt(x - m, y, z + m, 0, 32, c, s, a, b); vt(x + m, y, z + m, 32, 32, c, s, a, b); vt(x + m, y, z - m, 32, 0, c, s, a, b); vt(x - m, y, z - m, 0, 0, c, s, a, b); }
   function cubo(x, y, z, c, e, alt = 1) { for (const F of FACES) for (const k of F.c) vt(x + (k[0] - 0.5) * (1 + e) + 0.5, y + (k[1] ? alt + e / 2 : -e / 2), z + (k[2] - 0.5) * (1 + e) + 0.5, k[3], k[4], c, 255, 255, 0); }
-  function aresta(x, y, z, alt, c) { const g = 0.012, L = 0.004; for (let i = 0; i < 12; i++) { const e = i >> 2, a = i & 1, b = (i >> 1) & 1, p = [0, 0, 0], q = [0, 0, 0], o1 = (e + 1) % 3, o2 = (e + 2) % 3; p[e] = -g; q[e] = 1 + g; p[o1] = q[o1] = a ? 1 + L : -L; p[o2] = q[o2] = b ? 1 + L : -L; for (const o of [o1, o2]) { const d = [0, 0, 0]; d[o] = g; const V = (P, s) => vt(x + P[0] + d[0] * s, y + (P[1]) * alt + d[1] * s, z + P[2] + d[2] * s, 16, 16, c, 255, 255, 255); V(p, -1); V(q, -1); V(q, 1); V(p, 1); } } }
+  function aresta(x, y, z, B, c) { const S = [0, 1, 2].map(i => (B[i + 3] - B[i]) / 16), O = [0, 1, 2].map(i => B[i] / 16); const g = 0.012, L = 0.004; for (let i = 0; i < 12; i++) { const e = i >> 2, a = i & 1, b = (i >> 1) & 1, p = [0, 0, 0], q = [0, 0, 0], o1 = (e + 1) % 3, o2 = (e + 2) % 3; p[e] = -g; q[e] = 1 + g; p[o1] = q[o1] = a ? 1 + L : -L; p[o2] = q[o2] = b ? 1 + L : -L; for (const o of [o1, o2]) { const d = [0, 0, 0]; d[o] = g; const V = (P, s) => vt(x + O[0] + P[0] * S[0] + d[0] * s, y + O[1] + P[1] * S[1] + d[1] * s, z + O[2] + P[2] * S[2] + d[2] * s, 16, 16, c, 255, 255, 255); V(p, -1); V(q, -1); V(q, 1); V(p, 1); } } }
   const tex = gl.createTexture(); let nTex = 0;
   function texturas() {
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex); const n = camadas.length, d = new Uint8Array(32 * 32 * 4 * n);
@@ -45,7 +52,7 @@ const Motor = (() => {
     if (n !== nTex) { nTex = n; gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA, 32, 32, n, 0, gl.RGBA, gl.UNSIGNED_BYTE, d); } else gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, 0, 32, 32, n, gl.RGBA, gl.UNSIGNED_BYTE, d);
     gl.generateMipmap(gl.TEXTURE_2D_ARRAY); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MAX_LEVEL, 3]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v);
   }
-  let asp = 1; function mede() { const w = innerWidth, h = innerHeight, e = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(w * e); cv.height = Math.round(h * e); cv.style.width = w + 'px'; cv.style.height = h + 'px'; gl.viewport(0, 0, cv.width, cv.height); asp = w / h; } addEventListener('resize', mede); mede();
+  let asp = 1, nivel = 0; function mede() { medeTela(); const w = TELA.w, h = TELA.h, e = Math.min(devicePixelRatio || 1, [1.5, 1, 0.7][nivel]); cv.width = Math.round(w * e); cv.height = Math.round(h * e); cv.style.width = w + 'px'; cv.style.height = h + 'px'; gl.viewport(0, 0, cv.width, cv.height); asp = w / h; } addEventListener('resize', mede); mede();
   let F, U, tx, ty;
   function camera(x, y, z, yaw, pit, fov) {
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pit), cp = Math.cos(pit); F = [-sy * cp, sp, -cy * cp]; const R = [cy, 0, -sy]; U = [sy * sp, cp, cy * sp]; ty = Math.tan(fov / 2 * (asp < 0.8 ? 1.25 : 1)); tx = ty * asp; cam = { x, y, z, r: R, f: F }; nf = 0;
@@ -61,5 +68,5 @@ const Motor = (() => {
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.alfa, 0.74); for (const q of vis.reverse()) if (q.ag) { gl.uniform3f(u.O, q.cx * CH, 0, q.cz * CH); gl.bindVertexArray(q.v); gl.drawElements(gl.TRIANGLES, q.ag * 6, gl.UNSIGNED_INT, q.op * 24); }
     gl.bindVertexArray(null);
   }
-  return { cv, poePedaco, texturas, camera, desenha, figura, deitado, cubo, aresta, get cam() { return cam; } };
+  return { cv, mede, get nivel() { return nivel; }, set nivel(v) { nivel = v; mede(); }, poePedaco, texturas, camera, desenha, figura, deitado, cubo, aresta, get cam() { return cam; } };
 })();
