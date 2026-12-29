@@ -7209,7 +7209,15 @@
   :root[data-theme="light"] .card { background: #fff; border-color: #ebe8e4; box-shadow: 0 1px 2px rgba(27, 24, 22, .04), 0 12px 30px -18px rgba(27, 24, 22, .22); }
   :root[data-theme="light"] body.fosco { --fv: rgba(255, 255, 255, .94); --fb: rgba(27, 24, 22, .06); --fsh: 0 1px 2px rgba(27, 24, 22, .04), 0 14px 32px -20px rgba(27, 24, 22, .28);
     --fg1: color-mix(in srgb, var(--pri) 9%, transparent); --fg2: rgba(120, 140, 200, .10); --fg3: rgba(200, 190, 180, .14); }
-  /* Claro: o selecionado usa a cor do tema (antes ficava preto em umas telas e laranja em outras) */
-  :root[data-theme="light"] .bnav button.on { background: var(--pri) !important; color: #fff !important; box-shadow: 0 8px 18px -10px var(--pri); }
-  :root[data-theme="light"] .bnav button.on .ico, :root[data-theme="light"] .bnav button.on .ico svg.i { color: #fff !important; }
-  :root[data-theme="light"] .sec-atal button.on, :root[data-theme="light"] .sec-atal button[aria-current] { background: var(--pri) !important; color: #fff !important; }
+  /* Claro: laranja só nos detalhes. Selecionado dos menus = branco com sombra (como nos apps grandes); barra de baixo com fundo suave */
+  :root[data-theme="light"] .bnav button.on { background: color-mix(in srgb, var(--pri) 11%, #fff) !important; color: var(--pri) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .bnav button.on .ico, :root[data-theme="light"] .bnav button.on .ico svg.i { color: var(--pri) !important; }
+  :root[data-theme="light"] .sec-atal { background: #e9e7e4 !important; border-color: transparent !important; }
+  :root[data-theme="light"] .sec-atal button.on, :root[data-theme="light"] .sec-atal button[aria-current] { background: #fff !important; color: var(--tx) !important; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -6px rgba(0,0,0,.18) !important; }
+  :root[data-theme="light"] .ag-topo { background: #e9e7e4; border-color: transparent; box-shadow: none; }
+  :root[data-theme="light"] .ag-topo-ind { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -6px rgba(0,0,0,.18); }
+  :root[data-theme="light"] .ag-topo button.on { color: var(--tx); }
+  :root[data-theme="light"] .chip.on, :root[data-theme="light"] .chips button.on { background: var(--tx) !important; color: #fff !important; border-color: var(--tx) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .bnav button.on { background-image: none !important; }
+  :root[data-theme="light"] .abas button.on { background: var(--tx) !important; background-image: none !important; color: #fff !important; box-shadow: none !important; }
+  :root[data-theme="light"] .fin-atal button svg { background: #f1efec; color: var(--tx); }
