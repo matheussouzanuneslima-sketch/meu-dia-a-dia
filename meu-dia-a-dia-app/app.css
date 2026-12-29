@@ -7102,3 +7102,8 @@
   .lgr-x { flex: none; width: 36px; border: 0; background: none; color: var(--mut); display: grid; place-items: center; } .lgr-x svg { width: 15px; height: 15px; }
   .lgr-add { margin-top: 10px; } .lgr-add #rtDia { flex: none; width: 136px; padding: 9px 8px !important; background: transparent; border: 1px solid var(--line); color: var(--tx); border-radius: 12px; font: inherit; font-size: 13px; color-scheme: dark; }
   html:not([data-theme="dark"]) .lgr-add #rtDia { color-scheme: light; }
+  .imp-todos { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; color: var(--sub); } .imp-todos .lk { font-size: 13.5px; }
+  .imp-lotes { display: grid; gap: 8px; margin-top: 8px; }
+  .imp-lote { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }
+  .imp-lote div { display: grid; min-width: 0; } .imp-lote b { font-size: 14px; } .imp-lote small { color: var(--sub); font-size: 12px; }
+  .imp-lote .btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; font-size: 13px; } .imp-lote .btn svg { width: 15px; height: 15px; }
