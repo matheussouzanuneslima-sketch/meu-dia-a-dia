@@ -7176,3 +7176,12 @@
   .lgcat-campo .visuais.recolhe.fechado button.on::after { content: '›'; right: 12px; font-size: 22px; font-weight: 400; color: var(--mut); }
   .lgcat-campo .visuais.recolhe.fechado button.on b { font-size: 14.5px; }
   .lgcat-campo .visuais.recolhe.fechado button:not(.on) { display: none !important; }
+  /* Ficha do lugar: voltar e editar na capa, mapa e compartilhar no título, barra de baixo flutuante */
+  .lf-cam svg { width: 20px; height: 20px; } .lf-ed { left: auto !important; right: 14px; }
+  .lf-acs { display: flex; justify-content: center; gap: 8px; margin: 0 0 10px; } .lf-acs .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13.5px; } .lf-acs .btn svg { width: 16px; height: 16px; }
+  .lf-ac { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; display: flex; align-items: center; gap: 8px; margin: 18px 0 12px; padding: 8px; border-radius: 22px; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid color-mix(in srgb, var(--pri) 35%, var(--line)); box-shadow: 0 16px 34px -14px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.03) inset; }
+  .lf-ac button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 48px; border-radius: 15px; font: inherit; font-weight: 800; font-size: 15px; border: 1px solid var(--line); background: color-mix(in srgb, var(--tx) 6%, transparent); color: var(--tx); } .lf-ac button svg { width: 19px; height: 19px; }
+  .lf-ac .lf-fav { flex: none; width: 48px; } .lf-ac .lf-fav.on { color: #ef4444; } .lf-ac .lf-fav.on svg { fill: #ef4444; }
+  .lf-ac .lf-prim { flex: 1.4; background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: 0 10px 22px -10px var(--pri); } .lf-ac .lf-sec { flex: 1; }
+  .lf-tabs { scroll-behavior: smooth; }
+  .lf-acs a.btn { text-decoration: none !important; color: var(--tx) !important; }
