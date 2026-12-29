@@ -1357,20 +1357,19 @@ function telaPresenca() {
   const sel = diaSel(), ym = E.mesPres, ano = +ym.slice(0, 4), r = resumoMes(ym), ra = resumoAno(ano);
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   return `${cabeca('Agenda', '', `<button class="ibtn" data-a="buscarDia" aria-label="Ir para uma data">${ic('search')}</button><button class="ibtn" data-a="editarCfg" data-g="presenca" aria-label="Ajustes da agenda">${ic('gear')}</button>`)}
-  ${atalhosSec(SEC_AG)}
+  ${menuVistasAg()}
   ${usaPresenca() ? '' : '<!--'}<div class="card ag-um"><div class="ag-res"><div><small>Presença</small><b>${r.presenca}/${r.previstos}</b></div><div><small>Folgas</small><b>${r.folga}</b></div><div><small>Com extra</small><b>${r.extra}</b></div><div><small>Faltas</small><b>${r.falta}</b></div></div>
   <div class="ag-prog"><b>${maiuscula(MESES[+ym.slice(5) - 1])}</b><div class="bar3"><i style="width:${r.previstos ? Math.min(100, Math.round(r.presenca / r.previstos * 100)) : 0}%"></i></div><b>${pct(r.presenca, r.previstos)}</b></div>
   <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>${usaPresenca() ? '' : '-->'}
   <div class="calwrap">
-      <div class="card" id="cardCal">
+      ${(E.agV2 || 'mes') === 'mes' ? `      <div class="card" id="cardCal">
         <div class="mhead"><b><select class="anosel messel" id="mesPresSel" aria-label="Mês">${MESES.map((m, i) => `<option value="${pad(i + 1)}" ${i === +ym.slice(5) - 1 ? 'selected' : ''}>${maiuscula(m)}</option>`).join('')}</select><select class="anosel" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
           <div class="navcal">${sel !== hojeIso() || !hojeIso().startsWith(ym) ? '<button class="hojeb" data-a="hojePres">Hoje</button>' : ''}<div class="arrows so-pc"><button data-a="mesPres" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="mesPres" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div></div>
         <div id="calArrasto" class="${E.animCal || ''}">${calendarioMes(ym, sel)}</div>
         <p class="dica"><span class="so-cel"> · arraste para os lados para trocar de mês</span></p>
-        ${anotacoesMes(ym)}</div>
+        ${anotacoesMes(ym)}</div>` : ''}
+    ${corpoVistaAg(sel)}
     ${daquiAPouco()}
-    <div class="card ag-uni" id="diaSel"><div class="nt-vis ag-vis">${[['dia', 'Dia'], ['semana', 'Semana']].map(([k, n]) => `<button class="${(E.agVista || 'dia') === k ? 'on' : ''}" data-a="agVista" data-v="${k}">${n}</button>`).join('')}</div>
-      ${E.agVista === 'semana' ? semanaGrade(sel) : detalheDia(sel)}<div class="ag-sep"></div>${proximosLista(E.agVista === 'semana' ? null : sel)}</div>
     ${cardProximos(true)}
     ${cardFerias()}
     ${cardFolgas(ano)}
@@ -1460,6 +1459,21 @@ function daquiAPouco() {
 }
 /** Próximos compromissos, em cartões com borda colorida. */
 /* Lista dos próximos (vai dentro do cartão único da Agenda, na aba Próximos) */
+/** Topo da Agenda: Mês · Semana · Dia · Lista. */
+const menuVistasAg = () => { const v = E.agV2 || 'mes'; return `<div class="nt-vis ag-vis ag-vis4 ag-topo">${[['mes', 'Mês'], ['semana', 'Semana'], ['dia', 'Dia'], ['lista', 'Lista']].map(([k, n]) => `<button class="${v === k ? 'on' : ''}" data-a="agV2" data-v="${k}">${n}</button>`).join('')}</div>`; };
+/** Embaixo do menu: no Mês, o dia tocado no calendário; nas outras, a vista escolhida. */
+function corpoVistaAg(sel) {
+  const v = E.agV2 || 'mes';
+  const corpo = v === 'semana' ? semanaGrade(sel) + '<div class="ag-sep"></div>' + proximosLista(null)
+    : v === 'lista' ? listaPorDia(proximosAgenda(60, 40), 'Nenhum compromisso nos próximos dias.', 'Próximos compromissos')
+    : v === 'dia' ? detalheDia(sel) + '<div class="ag-sep"></div>' + proximosLista(sel)
+    : detalheDia(sel);
+  return `<div class="card ag-uni" id="diaSel">${corpo}</div>`;
+}
+/** Lista agrupada por dia. */
+function listaPorDia(pares, vazio, titulo) { const hoje = hojeIso(), dias = [...new Set(pares.map(p => p.k))];
+  return `<div class="sec">${titulo}</div>${dias.length ? dias.map(k => { const d = paraDate(k), n = difDias(hoje, k);
+    return `<div class="ag-ld"><b>${SEMANA[d.getDay()].slice(0, 3)}, ${pad(d.getDate())}</b>${n === 0 ? '<em>hoje</em>' : n === 1 ? '<em>amanhã</em>' : ''}</div>${pares.filter(p => p.k === k).map(({ i }) => `<div class="ag-evr ag-lr" ${attrsItem(i, k)}><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div></div>`).join('')}`; }).join('') : `<p class="vazio">${vazio}</p>`}`; }
 function proximosLista(tirar) { const its = proximosAgenda(30, 8).filter(p => p.k !== tirar), hoje = hojeIso(), st = n => n === 0 ? ['Hoje', 'po'] : n === 1 ? ['Amanhã', 'pp'] : n <= 7 ? ['Esta semana', 'pt'] : ['Em breve', 'pn'];
   return `<div class="sec">Próximos eventos</div>${its.length ? its.map(({ k, i }) => { const n = difDias(hoje, k), d = paraDate(k), [sl, sc] = st(n);
     return `<div class="ag-evr" ${attrsItem(i, k)}><div class="ag-dt"><b>${d.getDate()}</b><small>${SEMANA[d.getDay()].slice(0, 3).toUpperCase()}</small></div><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div><span class="pill ${sc}">${sl}</span><div hidden></div></div>`; }).join('') : '<p class="nota" style="margin-top:10px">Nada marcado nos próximos 30 dias.</p>'}`; }
@@ -2810,7 +2824,6 @@ function minilinha(vals, cor) {
 /* Atalhos no topo das páginas longas: levam direto para cada seção (os que não existem na tela somem) */
 const atalhosSec = l => `<nav class="sec-atal" aria-label="Ir para">${l.map(([id, t]) => `<button data-a="irSec" data-v="${id}">${t}</button>`).join('')}</nav>`;
 const SEC_FIN = [['fin-resumo', 'Resumo'], ['fin-lanc', 'Extrato'], ['fin-metas', 'Metas'], ['fin-fixos', 'Fixos'], ['fin-orc', 'Orçamento'], ['fin-cat', 'Categorias'], ['fin-guardado', 'Guardado'], ['fin-cartoes', 'Cartões']];
-const SEC_AG = [['cardCal', 'Calendário'], ['diaSel', 'Dia'], ['cal-ferias', 'Férias'], ['cal-folgas', 'Folgas']];
 const secAtalOffset = () => { const n = document.querySelector('.sec-atal'); return (n ? n.offsetHeight : 0) + 18; };
 function secAtalAtualiza() { const nav = document.querySelector('#main .sec-atal'); if (!nav) return; let on = null;
   nav.querySelectorAll('button').forEach(b => { const el = $(b.dataset.v); b.hidden = !el; if (el && el.getBoundingClientRect().top - secAtalOffset() <= 4) on = b; });
@@ -6643,7 +6656,7 @@ const ACOES = {
   ulGritar: () => { const L = E.ul; if (!L || L.fim) return; const ei = ulEu(L); if (L.pega === ei) { L.pega = -1; clearTimeout(E.ulPegaT); L.grito = ei; } else L.disse = L.vez; ctSom('ult'); vibrar([10, 30, 10]); ctFx($('ulMao'), 'Última!', 'ult'); ulSalva(); ulAtualiza(); },
   ulReAbre: () => { const pk = $('ulRePk'); if (pk) { pk.hidden = !pk.hidden; jgSom('pop', .4); } }, ulReage: ({ v }) => ulReage(v),
   ulPegar: async ({ v }) => { const L = E.ul, k = +v; if (!L || L.pega !== k) return; L.pega = -1; clearTimeout(E.ulPegaT); L.msg = `Pegou! ${L.js[k].n} compra 2`; ctSom('mais'); ctFx($('ulj' + k), '+2', 'mais'); ulAtualiza(); await ulDa(k, 2); ulSalva(); ulAtualiza(); },
-  agVista: ({ v }) => { E.agVista = v; render(); }, agSemana: ({ n }) => { n = +n; if (!n) { E.diaAgenda = hojeIso(); E.mesPres = hojeIso().slice(0, 7); } else { E.diaAgenda = somaDias(diaSel(), n * 7); E.mesPres = E.diaAgenda.slice(0, 7); } render(); },
+  agVista: ({ v }) => { E.agVista = v; render(); }, agV2: ({ v }) => { E.agV2 = v; render(); }, agSemana: ({ n }) => { n = +n; if (!n) { E.diaAgenda = hojeIso(); E.mesPres = hojeIso().slice(0, 7); } else { E.diaAgenda = somaDias(diaSel(), n * 7); E.mesPres = E.diaAgenda.slice(0, 7); } render(); },
   jdRegar: ({ u }) => { if (ls.get('mdd_rega_' + u) === hojeIso()) return toast('Você já regou hoje. Volte amanhã'); if (!jdSocial(u, { tipo: 'jd', jd: 'rega', x: 'Reguei seu jardim' })) return;
     ls.set('mdd_rega_' + u, hojeIso()); lojaReceber(5); som('ok'); vibrar([10, 30, 10]); const w = $('jdVisW'); if (w) { w.classList.remove('regando'); void w.offsetWidth; w.classList.add('regando'); }
     const b = document.querySelector('[data-a="jdRegar"]'); if (b) { b.classList.add('feito'); b.querySelector('span').textContent = 'Regado hoje'; } toast('Jardim regado · +5 moedas'); },
