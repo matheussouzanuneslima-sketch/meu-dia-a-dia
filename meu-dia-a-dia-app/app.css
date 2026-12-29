@@ -7259,3 +7259,7 @@
   .lf-gal .lf-gx { aspect-ratio: auto; border-radius: 50%; } .lf-gal .lf-gi > button:first-child { display: block; }
   .lf-galt { margin-top: 12px; } .lf-gver { color: var(--tx); font-weight: 800; }
   #lf-ck .lf-h { gap: 10px; } #lf-ck .lf-h small { margin-left: auto; } #lf-ck .lf-h .lk { flex: none; }
+  .lf-hb { display: flex; align-items: center; gap: 14px; flex: none; }
+  .lf-gsr { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  .lf-gsr i { flex: none; width: 10px; height: 10px; border-radius: 50%; } .lf-gsr span { flex: 1; min-width: 0; display: grid; } .lf-gsr b { font-size: 14px; font-weight: 800; } .lf-gsr small { font-size: 12px; color: var(--sub); } .lf-gsr em { font-style: normal; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .lf-gs .lf-gsr .lf-ckb { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: none; display: grid; place-items: center; color: var(--sub); }
