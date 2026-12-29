@@ -4163,6 +4163,7 @@ function resultadosLugares() {
 function telaLugares() {
   const ls = T('Lugares'), cats = Object.keys(CORES_LUGAR).filter(c => ls.some(l => l.Categoria === c));
   return `${cabeca('Lugares', ls.length ? `${ls.filter(l => l.Status !== 'Visitado').length} quero ir · ${ls.filter(l => l.Status === 'Visitado').length} visitados` : '', ls.length ? `<button class="ibtn" data-a="mapaLugares" aria-label="Ver no mapa" title="Ver no mapa">${ic('map')}</button>` : '')}
+  ${cartaoViagem()}
   ${ls.length ? `<label class="lg-busca">${ic('search')}<input id="lgBusca" type="search" placeholder="Procurar lugar ou cidade" value="${esc(E.qLug || '')}" autocomplete="off"></label>
   ${cats.length > 1 ? `<div class="chips lg-cats">${['Todos'].concat(cats).map(c => `<button class="chip ${(E.catLug || 'Todos') === c ? 'on' : ''}" data-a="lgCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}` : ''}
   <div id="lgRes">${resultadosLugares()}</div>`;
@@ -4832,7 +4833,7 @@ function telaInicio() {
   const nome = String(cfg('Nome', '')).trim().split(/\s+/)[0];
   const ola = FASES_CEU[faseDoCeu(hora)].ola;
   const ocultos = ocultosInicio();
-  const cartoes = extrasInicio().concat(ordemInicio().filter(k => !ocultos.includes(k)).map(k => [k, CARTAO[k]()]).filter(c => c[1]));
+  const cartoes = ordemInicio().filter(k => !ocultos.includes(k)).map(k => [k, CARTAO[k]()]).filter(c => c[1]);
   const passos = !nome && cfg('PrimeirosPassos', '') !== 'ok' && !T('Config').length && ultimaSync ? `<div class="card mb boas"><div class="sec">Primeiros passos <button class="lk" data-a="pularPassos">Pular</button></div>
     <p class="nota mb">Bem-vindo! Seus dados ficam só na sua planilha. Comece por aqui:</p>
     <div class="botoes" style="margin-top:0"><button class="btnp" data-a="editarCfg" data-g="perfil">${ic('user')} Seu nome</button><button class="btns" data-a="novoHabito">${ic('habits')} Um hábito</button>
@@ -5036,7 +5037,7 @@ function abrirRapidas() {
     ['money', '#0284c7', 'Gasto / entrada', 'novoLanc', ''], ['piggy', '#7c3aed', 'Guardar numa meta', 'irFin', 'data-v="metas"'],
     ['sun', '#ea580c', 'Folga', 'novaFolga', ''], ['cap', '#0d9488', 'Entrega / atividade', 'novaAtividade', ''], ['list', '#64748b', 'Tarefa da semana', 'novaTarefa', 'data-escopo="semana"'],
     ['pen', '#a16207', 'Diário de hoje', 'escreverDiario', `data-d="${hojeIso()}"`], ['dumb', '#16a34a', 'Treino', 'novoTreino', ''], ['gift', '#db2777', 'Data importante', 'novaData', ''],
-    ['habits', '#16a34a', 'Hábito', 'novoHabito', ''], ['pill', '#dc2626', 'Remédio', 'novoRemedio', ''], ['book', '#3f7d1c', 'Livro', 'novoLivro', ''], ['pin', '#0d9488', 'Lugar', 'novoLugar', ''], ['note', '#a16207', 'Anotação', 'novaNota', ''], ['cart', '#16a34a', 'Lista de compras', 'abrirCompras', ''], ['sparkle', '#f59e0b', 'Ideia', 'novaIdeia', ''], ['target', '#7c3aed', 'Nova meta', 'novaMetaGeral', '']];
+    ['habits', '#16a34a', 'Hábito', 'novoHabito', ''], ['pill', '#dc2626', 'Remédio', 'novoRemedio', ''], ['book', '#3f7d1c', 'Livro', 'novoLivro', ''], ['pin', '#0d9488', 'Lugar', 'novoLugar', ''], ['note', '#a16207', 'Anotação', 'novaNota', ''], ['cart', '#16a34a', (n => n ? `Compras · ${n}` : 'Compras')(compras().filter(x => x.a && !x.ok).length), 'abrirCompras', ''], ['sparkle', '#f59e0b', 'Ideia', 'novaIdeia', ''], ['target', '#7c3aed', 'Nova meta', 'novaMetaGeral', '']];
   // O que faz sentido na aba aberta vem primeiro ("Nesta tela"); o resto fica em "Outros"
   const extra = { novaFerias: ['sun', '#0e7c86', 'Férias'], novoFixo: ['repeat', '#0284c7', 'Gasto fixo'], novoCurso: ['laptop', '#0d9488', 'Curso'], fotosViagem: ['camera', '#7c3aed', 'Fotos da viagem'], novoDesejoF: ['target', '#7c3aed', 'Meta de dinheiro'], novoFilme: ['film', '#be185d', 'Filme ou série'], estMais: ['cap', '#2563eb', 'Matéria ou prova'] };
   const DA_TELA = { presenca: ['novoComp', 'abrirDia', 'novaFolga', 'novaFerias'], financeiro: ['novoLanc', 'irFin', 'novoFixo', 'novoDesejoF'], habitos: ['novoHabito', 'novaTarefa'],
@@ -10037,7 +10038,7 @@ function paginasNotas() {
   const ns = T('Notas'), arv = arvoreNotas();
   const recentes = ns.slice().sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))).slice(0, 4), favs = ns.filter(n => n.Fav);
   const rapido = `<div class="nt-novos"><button data-a="novaNota"><span>📄</span>Em branco</button><button data-a="ntModelos"><span>${ic('grid')}</span>Modelos<em>${todosModelos().length}</em></button></div>`;
-  return `${rapido}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc3">${recentes.map(cartaoNotaCor).join('')}</div>` : ''}
+  return `${rapido}${cartaoIdeias(1)}${recentes.length ? `<div class="sh2"><b>Recentes</b></div><div class="rc3">${recentes.map(cartaoNotaCor).join('')}</div>` : ''}
     <div class="pg2-sec">${favs.length ? `<div class="sh2"><b>Favoritos</b></div><div class="card pg2-l">${favs.map(n => linhaPagina(n, 0)).join('')}</div>` : ''}
     <div class="sh2"><b>Páginas</b><button class="lk" data-a="novaPasta">+ pasta</button></div>
     ${arv ? '' : '<p class="nota pg2-vz">Nenhuma página ainda. Comece por um modelo acima ou toque em + Adicionar.</p>'}<div class="card pg2-l" ${arv ? '' : 'hidden'}>${arv}
@@ -16809,24 +16810,21 @@ function abrirCompras() {
 }
 /* ===================== Caixa de ideias ===================== */
 const ideias = () => T('Notas').filter(n => n.Pasta === NT_INBOX && !n.Excluida).sort((a, b) => String(a.Criado || a.Atualizado || '').localeCompare(String(b.Criado || b.Atualizado || '')));
-const semanaIdeias = () => inicioSemana(hojeIso());
 function guardarIdeia(v) { const [l1, ...resto] = String(v).trim().split('\n'), ps = pastasNotas(); if (!l1) return;
   if (!ps.some(p => p.n === NT_INBOX)) salvarConfig({ PastasNotas: JSON.stringify([{ n: NT_INBOX, c: 'Amarelo', p: '' }].concat(ps)) }, '');
   salvarItem('Notas', { ID: uid(), Titulo: l1.slice(0, 80), Texto: resto.join('\n'), Html: resto.length ? textoParaHtml(resto.join('\n')) : '', Itens: [], Cor: 'Padrão', Pasta: NT_INBOX, Ref: '', Criado: agoraIso(), Atualizado: agoraIso() }, 'Ideia guardada ✓'); }
-function cartaoIdeias() { const l = ideias(); if (!l.length || ls.get('mdd_ideias_ok') === semanaIdeias()) return '';
-  const velha = l.some(n => difDias(String(n.Criado || n.Atualizado || hojeIso()).slice(0, 10), hojeIso()) >= 7); if (!velha && new Date().getDay() !== 0) return '';
-  return `<button class="card id-c" data-a="ideiasOrganizar"><i>${ic('sparkle')}</i><span><b>${plural(l.length, 'ideia solta', 'ideias soltas')}</b><small>Organize em 1 minuto</small></span>${ic('chev')}</button>`; }
+function cartaoIdeias() { const l = ideias(); if (!l.length) return '';
+  return `<button class="card id-c" data-a="ideiasOrganizar"><i>${ic('sparkle')}</i><span><b>${plural(l.length, 'ideia solta', 'ideias soltas')}</b><small>Tarefa, nota ou apagar</small></span>${ic('chev')}</button>`; }
 function ideiaTriagem() { const l = ideias(), n = l[0];
-  if (!n) { ls.set('mdd_ideias_ok', semanaIdeias()); return abrirVeu(`<div class="id-fim">${ic('check')}<h2>Tudo organizado</h2><p class="nota">A caixa de ideias está vazia.</p></div><div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`); }
+  if (!n) { return abrirVeu(`<div class="id-fim">${ic('check')}<h2>Tudo organizado</h2><p class="nota">A caixa de ideias está vazia.</p></div><div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`); }
   const tx = String(n.Texto || htmlParaTexto(n.Html || '')).trim();
   abrirVeu(`<h2>Organizar ideias</h2><p class="nota">${l.length === 1 ? 'Última' : `Faltam ${l.length}`}</p>
     <div class="id-card"><b>${esc(tituloNota(n))}</b>${tx ? `<p>${esc(tx.slice(0, 280))}</p>` : ''}<small>${ic('clock')} ${esc(fmtCurto(String(n.Criado || n.Atualizado || hojeIso()).slice(0, 10)))}</small></div>
     <div class="id-ops"><button data-a="ideiaTarefa" data-id="${esc(n.ID)}">${ic('list')}<b>Tarefa</b><small>da semana</small></button><button data-a="ideiaNota" data-id="${esc(n.ID)}">${ic('note')}<b>Nota</b><small>fica nas Anotações</small></button><button class="del" data-a="ideiaApagar" data-id="${esc(n.ID)}">${ic('trash')}<b>Apagar</b><small>não preciso</small></button></div>
     <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
 }
-function extrasInicio() { return [['viagem', cartaoViagem()], ['ideias', cartaoIdeias()], ['compras', (() => { const f = compras().filter(x => x.a && !x.ok); return f.length ? `<button class="card cp-c" data-a="abrirCompras"><i>🛒</i><span><b>Lista de compras</b><small>${f.length === 1 ? esc(f[0].t) : `${esc(f[0].t)} e mais ${f.length - 1}`}</small></span>${ic('chev')}</button>` : ''; })()]].filter(c => c[1]); }
 Object.assign(ACOES, {
-  vgComecar: ({ id }) => { salvarViagem({ id, ini: hojeIso(), r: {} }, 'Boa viagem ✈️'); fecharVeu(); irPara('inicio'); render(); scrollTo(0, 0); },
+  vgComecar: ({ id }) => { salvarViagem({ id, ini: hojeIso(), r: {} }, 'Boa viagem ✈️'); fecharVeu(); irPara('lugares'); render(); scrollTo(0, 0); },
   vgRotOk: ({ i }) => { const v = viagem(), h = hojeIso(); if (!v) return; const r = (v.r = v.r || {})[h] = (v.r[h] || []); if (r[+i]) r[+i].ok = !r[+i].ok; salvarViagem(v); vibrar(8); },
   vgGasto: () => abrirLanc(null, { Categoria: 'Viagens', Tipo: 'Saída' }),
   vgFim: () => { const v = viagem(); if (!v || !confirm('Encerrar a viagem? O lugar fica como visitado.')) return; const l = T('Lugares').find(x => x.ID === v.id), g = gastosViagem(v);
@@ -16837,7 +16835,7 @@ Object.assign(ACOES, {
   cpFim: () => { const l = compras(); l.forEach(x => { if (x.a && x.ok) { x.a = 0; x.ok = 0; x.v = 0; } }); salvarCompras(l, 'Compra feita ✓'); fecharVeu(); },
   novaIdeia: () => abrirVeu(`<h2>Ideia</h2><textarea id="idTxt" rows="4" placeholder="Escreva e pronto. Depois você organiza." maxlength="2000"></textarea><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="ideiaOk">Guardar</button></div>`),
   ideiaOk: () => { const t = $('idTxt'); if (!t || !t.value.trim()) return; const v = t.value; fecharVeu(); guardarIdeia(v); },
-  ideiasOrganizar: () => ideiaTriagem(), ideiasDepois: () => { ls.set('mdd_ideias_ok', semanaIdeias()); fecharVeu(); render(); },
+  ideiasOrganizar: () => ideiaTriagem(), ideiasDepois: () => { fecharVeu(); render(); },
   ideiaTarefa: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Tarefas', { ID: uid(), Titulo: tituloNota(n), Escopo: 'semana', Periodo: periodo('semana'), Feito: false }, ''); excluirItem('Notas', id, ''); toast('Virou tarefa ✓'); setTimeout(ideiaTriagem, 60); },
   ideiaNota: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Notas', Object.assign({}, n, { Pasta: '' }), ''); toast('Ficou nas Anotações ✓'); setTimeout(ideiaTriagem, 60); },
   ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
