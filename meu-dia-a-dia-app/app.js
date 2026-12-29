@@ -1460,7 +1460,7 @@ function daquiAPouco() {
 /** Próximos compromissos, em cartões com borda colorida. */
 /* Lista dos próximos (vai dentro do cartão único da Agenda, na aba Próximos) */
 /** Topo da Agenda: Mês · Semana · Dia · Lista. */
-const menuVistasAg = () => { const v = E.agV2 || 'mes'; return `<div class="nt-vis ag-vis ag-vis4 ag-topo">${[['mes', 'Mês'], ['semana', 'Semana'], ['dia', 'Dia'], ['lista', 'Lista']].map(([k, n]) => `<button class="${v === k ? 'on' : ''}" data-a="agV2" data-v="${k}">${n}</button>`).join('')}</div>`; };
+const menuVistasAg = () => { const v = E.agV2 || 'mes'; return `<div class="ag-topo" style="--n:${['mes', 'semana', 'dia', 'lista'].indexOf(v)}"><i class="ag-topo-ind"></i>${[['mes', 'Mês'], ['semana', 'Semana'], ['dia', 'Dia'], ['lista', 'Lista']].map(([k, n]) => `<button class="${v === k ? 'on' : ''}" data-a="agV2" data-v="${k}">${n}</button>`).join('')}</div>`; };
 /** Embaixo do menu: no Mês, o dia tocado no calendário; nas outras, a vista escolhida. */
 function corpoVistaAg(sel) {
   const v = E.agV2 || 'mes';
@@ -1473,7 +1473,8 @@ function corpoVistaAg(sel) {
 /** Lista agrupada por dia. */
 function listaPorDia(pares, vazio, titulo) { const hoje = hojeIso(), dias = [...new Set(pares.map(p => p.k))];
   return `<div class="sec">${titulo}</div>${dias.length ? dias.map(k => { const d = paraDate(k), n = difDias(hoje, k);
-    return `<div class="ag-ld"><b>${SEMANA[d.getDay()].slice(0, 3)}, ${pad(d.getDate())}</b>${n === 0 ? '<em>hoje</em>' : n === 1 ? '<em>amanhã</em>' : ''}</div>${pares.filter(p => p.k === k).map(({ i }) => `<div class="ag-evr ag-lr" ${attrsItem(i, k)}><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div></div>`).join('')}`; }).join('') : `<p class="vazio">${vazio}</p>`}`; }
+    return `<div class="ag-ld ${n === 0 ? 'hj' : ''}"><span class="ag-ldn">${d.getDate()}</span><div><b>${SEMANA[d.getDay()]}</b><small>${d.getDate()} de ${MESES[d.getMonth()]}</small></div>${n === 0 ? '<em>hoje</em>' : n === 1 ? '<em>amanhã</em>' : ''}</div>
+      <div class="ag-lg">${pares.filter(p => p.k === k).map(({ i }) => `<div class="ag-lr" style="--c:${i.cor || 'var(--pri)'}" ${attrsItem(i, k)}><span class="ag-lh">${i.h || 'o dia'}</span><div class="t"><b>${esc(i.t)}</b>${i.s ? `<small>${esc(i.s)}</small>` : ''}</div>${i.ic ? `<span class="ag-li">${ic(i.ic)}</span>` : ''}</div>`).join('')}</div>`; }).join('') : `<p class="vazio">${vazio}</p>`}`; }
 function proximosLista(tirar) { const its = proximosAgenda(30, 8).filter(p => p.k !== tirar), hoje = hojeIso(), st = n => n === 0 ? ['Hoje', 'po'] : n === 1 ? ['Amanhã', 'pp'] : n <= 7 ? ['Esta semana', 'pt'] : ['Em breve', 'pn'];
   return `<div class="sec">Próximos eventos</div>${its.length ? its.map(({ k, i }) => { const n = difDias(hoje, k), d = paraDate(k), [sl, sc] = st(n);
     return `<div class="ag-evr" ${attrsItem(i, k)}><div class="ag-dt"><b>${d.getDate()}</b><small>${SEMANA[d.getDay()].slice(0, 3).toUpperCase()}</small></div><div class="t"><b>${esc(i.t)}</b><div class="ag-meta"><span>${i.h || 'o dia todo'}</span>${i.s ? `<span>${esc(i.s)}</span>` : ''}</div></div><span class="pill ${sc}">${sl}</span><div hidden></div></div>`; }).join('') : '<p class="nota" style="margin-top:10px">Nada marcado nos próximos 30 dias.</p>'}`; }
