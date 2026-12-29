@@ -97,6 +97,7 @@ const FERR = {
   machado: ([e, m, c]) => mk(14, 14, r => { cabo(r); r(m, 6, 0, 5, 5); r(c, 5, 0, 2, 6); r(e, 9, 3, 3, 3); }, true),
   espada: ([e, m, c]) => mk(14, 14, r => { for (let i = 0; i < 9; i++) { r(m, 4 + i, 8 - i, 2, 2); r(c, 4 + i, 8 - i); r(e, 5 + i, 9 - i); } r('#c8860f', 2, 7, 2, 2); r('#c8860f', 5, 10, 2, 2); r('#ffd040', 3, 8, 3, 3); r('#8a5428', 1, 11, 2, 2); }, true),
 };
+FERR.vara = ([e, m, c]) => mk(14, 14, r => { for (let i = 0; i < 12; i++) r(i < 4 ? '#8a5428' : '#c98a4c', 1 + i, 12 - i, i < 4 ? 2 : 1, 2); r(m, 3, 8, 3, 3); r(c, 3, 8, 2, 1); r(e, 5, 10); r('#e8e4f0', 13, 1, 1, 8); r('#e62a55', 12, 9, 2, 2); }, true);
 const FICONE = {};
 for (const k in FERR) FICONE[k] = METAL.map(FERR[k]);
 const _url = new Map();
@@ -124,6 +125,7 @@ function pessoa(p) {
       r('#e09a18', 2, 3, 10, 2); r('#ffc83c', 3, 0, 8, 4); r('#ffeb98', 4, 0, 3, 2); r('#c87c10', dir === 'l' ? 3 : 2, 4, 10, 1);
       if (dir === 'b') { r('#fff', 6, 1, 2, 2); r('#8ff0ff', 5, 2, 1, 1); r('#8ff0ff', 8, 2, 1, 1); }
       if (dir === 'l') { r('#fff', 10, 1, 2, 2); }
+    } else if (p.palha) { r('#c99a3c', 0, 4, 14, 1); r('#f0cc6c', 0, 3, 14, 1); r('#f0cc6c', 3, 0, 8, 3); r('#ffe8a0', 4, 0, 4, 1); r('#c8502c', 3, 2, 8, 1); if (p.barba && dir === 'b') { r(p.cabelo, 4, 9, 6, 2); r('#a04848', 6, 9, 2, 1); }
     } else { r(p.cabelo, 2, 1, 10, 4); r(p.cabelo2, 4, 1, 5, 1); if (p.coque) r(p.cabelo, 5, -1, 4, 2); if (p.barba && dir === 'b') { r(p.cabelo, 3, 9, 8, 3); r('#a04848', 6, 10, 2, 1); } }
   }, true));
   return out;
@@ -132,6 +134,7 @@ const GENTE = {
   eu: pessoa({ capacete: 1, cabelo: '#7a3c28', pele: '#e8a878', pele2: '#e0866a', camisa: '#e8506a', camisa2: '#c23a56', calca: '#3f62b0', calca2: '#32508f' }),
   rosa: pessoa({ cabelo: '#8a2c50', cabelo2: '#c4527c', coque: 1, pele: '#c88458', pele2: '#d86a58', camisa: '#fff0d8', camisa2: '#e8cfa8', calca: '#d8508a', calca2: '#b83c70' }),
   bento: pessoa({ cabelo: '#d8d4e0', cabelo2: '#ffffff', barba: 1, pele: '#9a5c3c', pele2: '#b0603c', camisa: '#5a4458', camisa2: '#483448', calca: '#7a4a2c', calca2: '#5e3620' }),
+  tiao: pessoa({ palha: 1, barba: 1, cabelo: '#4a3a3c', pele: '#7a4a30', pele2: '#94583c', camisa: '#3f9ed8', camisa2: '#2f7cb0', calca: '#c8a468', calca2: '#a88448' }),
   iris: pessoa({ cabelo: '#1f2450', cabelo2: '#4c58a8', pele: '#f0c09a', pele2: '#f09a88', camisa: '#38b0a8', camisa2: '#2a8a88', calca: '#6a48a8', calca2: '#543888' }),
 };
 
@@ -252,6 +255,34 @@ const BICHO = {
   gosma: gosma('#2f8a5c', '#58d08a', '#c4ffd8'), gelo: gosma('#3a78b8', '#7cc4f0', '#e0faff'), magma: gosma('#a82818', '#ff7830', '#ffe080'),
   morcego: [0, 1].map(f => mk(18, 12, (r, d) => { d('#5a3c80', 9, 6, 3); r('#7a58a8', 7, 4, 3, 3); r('#5a3c80', 6, 1, 2, 3); r('#5a3c80', 11, 1, 2, 3); const y = f ? 6 : 1; r('#46306a', 1, y, 5, 3); r('#46306a', 13, y, 5, 3); r('#46306a', 4, 5, 3, 2); r('#46306a', 12, 5, 3, 2); r('#ffd040', 8, 6); r('#ffd040', 11, 6); }, true)),
 };
+
+// ---------- Peixes, criação e companhia ----------
+const peixe = (e, m, c, listra, gordo = 0) => mk(14, 14, (r, d) => {
+  d(e, 6, 8, 3 + gordo); d(m, 6, 7, 3 + gordo); r(m, 2, 6, 9, 3); r(e, 10, 5, 1, 5); r(m, 11, 4, 2, 3); r(e, 11, 8, 2, 3); r(c, 4, 9, 5, 1); r(e, 5, 3 - gordo, 4, 1);
+  r('#fff', 3, 6, 2, 2); r(CONTORNO, 3, 7); if (listra) for (const x of [6, 8, 10]) r(listra, x, 5, 1, 4);
+}, true);
+Object.assign(IC, {
+  lambari: peixe('#8a94a8', '#c8d4e4', '#fff', '#e8a83c'), tilapia: peixe('#6a6a78', '#a09cae', '#dcd8e4', null, 1), traira: peixe('#4a3c30', '#84705a', '#c4b090', '#4a3c30'), tucunare: peixe('#a87c10', '#f0c838', '#fff4b0', '#3c4a2c', 1),
+  dourado: peixe('#c86c08', '#ffb020', '#fff0a0', '#e88410', 1), pintado: peixe('#5c6070', '#aeb4c0', '#f4f4f8', '#2c2c3c'), pirarucu: peixe('#7a2430', '#5c8478', '#d8e0c8', '#d8384c', 1), peixe_cristal: peixe('#8a3cc8', '#7ae4f0', '#fff', '#ff8fc8', 1),
+  ovo: mk(14, 14, (r, d) => { d('#e0b88c', 7, 8, 4); r('#e0b88c', 5, 2, 5, 4); d('#fce4c4', 6, 7, 3); r('#fff', 5, 4, 2, 3); }, true),
+  leite: mk(14, 14, r => { r('#c8d4e8', 4, 4, 7, 9); r('#fff', 4, 5, 5, 8); r('#c8d4e8', 5, 1, 5, 3); r('#4a8ae0', 5, 0, 5, 2); r('#4a8ae0', 4, 8, 7, 3); }, true),
+  paodequeijo: mk(14, 14, (r, d) => { d('#c88a2c', 7, 8, 5); d('#f4c45c', 6, 7, 4); r('#fff0b0', 4, 5, 3, 2); r('#c88a2c', 8, 7); r('#c88a2c', 5, 9); r('#c88a2c', 9, 10); }, true),
+  moqueca: mk(14, 14, r => { r('#4a3438', 1, 6, 12, 5); r('#6a4c50', 1, 6, 4, 5); r('#4a3438', 3, 11, 8, 2); r('#f08428', 2, 4, 10, 3); r('#fff', 4, 4, 3, 2); r('#e02c34', 8, 5, 2, 1); r('#58b848', 7, 4); r('#58b848', 10, 5); r('#4a3438', 0, 6, 14, 1); r('#fff', 5, 0, 1, 3); r('#fff', 9, 0, 1, 2); }, true),
+  bolo: mk(14, 14, r => { r('#e8a830', 1, 6, 12, 6); r('#ffd868', 1, 4, 12, 3); r('#b87418', 1, 11, 12, 2); r('#fff4c0', 3, 4, 3, 1); r('#fff', 8, 5, 2, 1); r('#c88420', 6, 8, 1, 4); }, true),
+  coracaozinho: mk(9, 8, r => { r('#ff5a78', 0, 1, 9, 3); r('#ff5a78', 1, 0, 3, 5); r('#ff5a78', 5, 0, 3, 5); r('#ff5a78', 1, 4, 7, 1); r('#ff5a78', 2, 5, 5, 1); r('#ff5a78', 3, 6, 3, 1); r('#ff5a78', 4, 7); r('#ffc0cc', 1, 1, 2, 2); }, true),
+});
+// Bichos de lado, olhando para a direita; dois quadros de passo
+const BICHINHO = {
+  galinha: [0, 1].map(f => mk(14, 13, (r, d) => { d('#f4ecf0', 6, 7, 3); r('#d4c4d4', 3, 9, 7, 2); r('#f4ecf0', 1, 4, 3, 4); r('#f4ecf0', 8, 2, 4, 6); r('#e62a45', 9, 0, 3, 2); r('#e62a45', 11, 6, 1, 2); r('#ffb020', 12, 4, 2, 1); r(CONTORNO, 10, 3); r('#d4c4d4', 4, 6, 4, 2); r('#ffb020', 5 - f, 11, 1, 2); r('#ffb020', 7 + f, 11, 1, 2); }, true)),
+  vaca: [0, 1].map(f => mk(24, 18, r => { r('#f8f0ec', 2, 4, 15, 9); r('#d8c4c8', 2, 11, 15, 2); r('#4a3038', 4, 4, 5, 5); r('#4a3038', 12, 7, 4, 4); r('#f8f0ec', 16, 2, 6, 7); r('#4a3038', 16, 2, 2, 3); r('#f4a8b0', 19, 6, 4, 3); r(CONTORNO, 19, 4); r('#e8d8a0', 17, 0, 1, 2); r('#e8d8a0', 21, 0, 1, 2); r('#f4a8b0', 6, 13, 4, 1); for (const x of [3 + f, 7 - f, 12 + f, 15 - f]) { r('#f8f0ec', x, 13, 2, 4); r('#4a3038', x, 16, 2, 2); } r('#f8f0ec', 0, 5, 2, 5); r('#4a3038', 0, 9, 2, 2); }, true)),
+  tatu: [0, 1].map(f => mk(20, 13, (r, d) => { d('#7a5a78', 8, 7, 5); r('#7a5a78', 2, 7, 13, 4); d('#a884a4', 7, 6, 4); for (const x of [4, 7, 10]) { r('#5c4060', x, 2, 1, 8); } r('#e8c0a0', 14, 6, 4, 3); r('#e8c0a0', 18, 8, 2, 1); r('#7a5a78', 14, 4, 2, 2); r(CONTORNO, 16, 6); r('#e8c0a0', 4 + f, 11, 2, 2); r('#e8c0a0', 11 - f, 11, 2, 2); r('#7a5a78', 0, 9, 3, 1); for (const [x, y, k] of [[5, 0, 'ametista'], [8, 0, 'turmalina'], [11, 1, 'topazio']]) { r(COR[k][1], x, y, 2, 3); r(COR[k][2], x, y, 1, 2); } }, true)),
+  caramelo: [0, 1, 2].map(f => mk(18, 14, r => { const s = f === 2, C = '#dc9448', E = '#b06c2c', L = '#f8d4a0'; if (s) { r(C, 4, 5, 7, 8); r(E, 3, 10, 5, 3); r(L, 9, 7, 2, 5); r(C, 9, 10, 2, 4); r(C, 1, 10, 3, 2); } else { r(C, 3, 5, 10, 5); r(E, 3, 9, 9, 1); r(L, 10, 8, 3, 2); r(C, 0, 2 + f, 2, 4); r(C, 1, 5, 2, 2); for (const x of [3 + f, 5 - f, 9 + f, 12 - f]) r(x % 2 ? C : E, x, 10, 2, 4); } r(C, 10, 1, 5, 6); r(L, 13, 4, 4, 3); r('#2b1a33', 16, 4, 2, 1); r('#2b1a33', 13, 3); r(E, 9, 0, 2, 5); r('#e62a55', 9, 7, 4, 1); r('#ff7890', 14, 7, 2, s ? 2 : 1); }, true)),
+};
+OBJ.cerca = mk(16, 16, r => { r('#8a5630', 2, 0, 3, 16); r('#d08c4c', 2, 0, 1, 16); r('#8a5630', 11, 0, 3, 16); r('#d08c4c', 11, 0, 1, 16); r('#a86a36', 0, 4, 16, 3); r('#e8ac68', 0, 4, 16, 1); r('#a86a36', 0, 10, 16, 3); r('#e8ac68', 0, 10, 16, 1); });
+OBJ.cercaV = mk(16, 16, r => { r('#a86a36', 7, 0, 3, 16); r('#e8ac68', 7, 0, 1, 16); r('#8a5630', 6, 5, 5, 10); r('#d08c4c', 6, 5, 2, 10); r('#e8ac68', 6, 4, 5, 2); });
+OBJ.placa = mk(18, 20, r => { r('#6a3f20', 8, 10, 3, 10); r('#a86a36', 0, 1, 18, 11); r('#e8c48c', 1, 2, 16, 9); r('#8a5630', 4, 4, 10, 1); r('#8a5630', 4, 6, 8, 1); r('#8a5630', 4, 8, 6, 1); }, true);
+CASAS.curral = casa({ telhado: ['#1f6a78', '#34a0a8', '#64ccc8'], parede: ['#a8502c', '#cc6c3c'], placa: IC.ovo });
+const COROA = mk(14, 8, r => { r('#f5c02c', 0, 3, 14, 5); for (const x of [0, 6, 12]) r('#f5c02c', x, 0, 2, 4); r('#fff09a', 0, 3, 14, 1); r('#e62a55', 3, 5, 2, 2); r('#10c8e0', 9, 5, 2, 2); }, true);
 
 // ---------- Chão ----------
 const VW = 48, VH = 34; // vale
