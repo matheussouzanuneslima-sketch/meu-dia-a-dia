@@ -7206,3 +7206,27 @@
   /* Humor escolhido no "Seu dia": fundo branco com a carinha escura (antes ficava tudo branco) */
   .dest-esc .dc-faces button.on.dest-vidro, .seudia .dc-faces button.on { background: #fff !important; color: #1d2433 !important; }
   .dest-esc .dc-faces button.on.dest-vidro svg.i, .seudia .dc-faces button.on svg.i { color: #1d2433 !important; }
+  /* Tema claro repaginado: fundo neutro (menos amarelado), cards brancos que se destacam, textos com mais contraste */
+  :root[data-theme="light"] { --bg: #f1f0ee; --card: #ffffff; --line: #e8e5e1; --soft: #f1efec; --soft2: #f7f6f4; --tab: #ecebe8; --inp: #dedad5; --tx: #1b1816; --tx2: #4a4440; --sub: #6e6660; }
+  :root[data-theme="light"] body { background: radial-gradient(120% 50% at 100% 0%, color-mix(in srgb, var(--acc) 7%, transparent) 0%, transparent 60%), linear-gradient(180deg, #f6f5f3 0%, #efeeeb 100%) fixed var(--bg); }
+  :root[data-theme="light"] .card { background: #fff; border-color: #ebe8e4; box-shadow: 0 1px 2px rgba(27, 24, 22, .04), 0 12px 30px -18px rgba(27, 24, 22, .22); }
+  :root[data-theme="light"] body.fosco { --fv: rgba(255, 255, 255, .94); --fb: rgba(27, 24, 22, .06); --fsh: 0 1px 2px rgba(27, 24, 22, .04), 0 14px 32px -20px rgba(27, 24, 22, .28);
+    --fg1: color-mix(in srgb, var(--pri) 9%, transparent); --fg2: rgba(120, 140, 200, .10); --fg3: rgba(200, 190, 180, .14); }
+  /* Claro: laranja só nos detalhes. Selecionado dos menus = branco com sombra (como nos apps grandes); barra de baixo com fundo suave */
+  :root[data-theme="light"] .bnav button.on { background: color-mix(in srgb, var(--pri) 11%, #fff) !important; color: var(--pri) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .bnav button.on .ico, :root[data-theme="light"] .bnav button.on .ico svg.i { color: var(--pri) !important; }
+  :root[data-theme="light"] .sec-atal { background: #e9e7e4 !important; border-color: transparent !important; }
+  :root[data-theme="light"] .sec-atal button.on, :root[data-theme="light"] .sec-atal button[aria-current] { background: #fff !important; color: var(--tx) !important; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -6px rgba(0,0,0,.18) !important; }
+  :root[data-theme="light"] .ag-topo { background: #e9e7e4; border-color: transparent; box-shadow: none; }
+  :root[data-theme="light"] .ag-topo-ind { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -6px rgba(0,0,0,.18); }
+  :root[data-theme="light"] .ag-topo button.on { color: var(--tx); }
+  :root[data-theme="light"] .chip.on, :root[data-theme="light"] .chips button.on { background: var(--tx) !important; color: #fff !important; border-color: var(--tx) !important; box-shadow: none !important; }
+  :root[data-theme="light"] .bnav button.on { background-image: none !important; }
+  :root[data-theme="light"] .abas button.on { background: var(--tx) !important; background-image: none !important; color: #fff !important; box-shadow: none !important; }
+  :root[data-theme="light"] .fin-atal button svg { background: #f1efec; color: var(--tx); }
+  /* Claro: cards com mais relevo (fundo um tom mais escuro, sombra e borda visíveis) */
+  :root[data-theme="light"] { --bg: #e9e7e3; --soft: #efedea; --tab: #e4e1dd; }
+  :root[data-theme="light"] body { background: linear-gradient(180deg, #ecebe7 0%, #e5e3de 100%) fixed var(--bg) !important; }
+  :root[data-theme="light"] body.fosco { --fv: #ffffff; --fb: rgba(27, 24, 22, .07); --fsh: 0 1px 2px rgba(27, 24, 22, .06), 0 6px 16px -6px rgba(27, 24, 22, .12), 0 18px 36px -22px rgba(27, 24, 22, .35); }
+  :root[data-theme="light"] body.fosco .card:not([class*="dest-"]):not(.escuro), :root[data-theme="light"] .card { box-shadow: var(--fsh, 0 1px 2px rgba(27,24,22,.06), 0 6px 16px -6px rgba(27,24,22,.12), 0 18px 36px -22px rgba(27,24,22,.35)) !important; border: 1px solid rgba(27, 24, 22, .07) !important; }
+  :root[data-theme="light"] .sec-atal, :root[data-theme="light"] .ag-topo { background: #dedbd6 !important; }
