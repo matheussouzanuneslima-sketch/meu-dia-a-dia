@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '443', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '444', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3987,7 +3987,7 @@ document.addEventListener('change', async e => {
   const arqs = [...e.target.files]; e.target.value = ''; toast(arqs.length > 1 ? `Preparando ${arqs.length} fotos…` : 'Preparando a foto…'); const novas = [];
   for (const a of arqs) { try { const d = await reduzirGaleria(a), f = uid(); gravarFotoNuvem(f, d); novas.push(f); } catch (err) { toast(err.message, true); } }
   const l = T('Lugares').find(x => x.ID === lid); if (!l || !novas.length) return; salvarItem('Lugares', Object.assign({}, l, { Fotos: (l.Fotos || []).concat(novas) }), plural(novas.length, 'foto adicionada', 'fotos adicionadas'));
-  setTimeout(() => fichaLugarRedesenha(lid), 60);
+  setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(lid); else fichaLugarRedesenha(lid); }, 60);
 });
 document.addEventListener('change', async e => {
   if (e.target.id !== 'galArq' || !e.target.files.length || !E.gal) return;
@@ -4247,8 +4247,9 @@ function abrirFichaLugar(id) {
       ${temDias ? `<div class="lf-dias">${ds.map((d, k) => `<button class="${d === diaSel ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="${d}">${d === diaSel ? ic('check') : ''}Dia ${k + 1} <small>${esc(semCurta(d))}, ${esc(fmtCurto(d))}</small></button>`).join('')}${its.some(x => !x.d) ? `<button class="${diaSel === '' ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="">Sem dia</button>` : ''}</div>` : ''}
       <div class="lf-tl">${doDia.map(x => `<div class="lf-it ${x.ok ? 'ok' : ''}"><span class="lf-hr">${x.h ? esc(x.h) : ''}</span><button class="lf-ck" data-a="lfOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><button class="lf-tx" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}"><b>${esc(x.t)}</b>${x.o ? `<small>${esc(x.o)}</small>` : ''}</button></div>`).join('')}</div>
       <button class="lf-add" data-a="lfNova" data-id="${esc(id)}" data-d="${diaSel}">${ic('plus')}Adicionar atividade</button></section>
-    <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem</b>${fs.length > 5 ? `<button class="lk" data-a="lgFotos" data-id="${esc(id)}" data-v="0">Ver todas</button>` : ''}</div>
-      <div class="lf-gal">${[l.Foto ? { u: l.Foto, capa: 1 } : null].concat((l.Fotos || []).map(f => ({ u: E.fotos[f] || '', f }))).filter(x => x && x.u).slice(0, 5).map((x, k) => `<span class="lf-gi"><button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(x.u)}')" aria-label="Foto ${k + 1}"></button><button class="lf-gx" data-a="lfFotoTira" data-id="${esc(id)}" data-f="${esc(x.f || '')}" data-capa="${x.capa ? 1 : ''}" aria-label="Apagar foto">${ic('x')}</button></span>`).join('')}<label class="lf-gmais">${ic('camera')}<span>Adicionar foto</span><input type="file" accept="image/*" multiple hidden data-lfarq="${esc(id)}"></label></div></section>
+    <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem</b></div>
+      ${(() => { const gal = fotosGaleriaLugar(l), cheia = gal.length > 5, mostra = gal.slice(0, 5);
+        return `<div class="lf-gal">${mostra.map((x, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(x.u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}${cheia ? `<button class="lf-gmais lf-gver" data-a="lfTodasFotos" data-id="${esc(id)}">${ic('img')}<span>Ver mais (+${gal.length - 5})</span></button>` : `<label class="lf-gmais">${ic('camera')}<span>Adicionar foto</span><input type="file" accept="image/*" multiple hidden data-lfarq="${esc(id)}"></label>`}</div>`; })()}</section>
     <section class="lf-box" id="lf-ck"><div class="lf-h"><b>${ic('box')}Mala e documentos</b><small>${ckFeitos} / ${plural(ckLista.length, 'item', 'itens')}</small></div><div class="lf-bar"><i style="width:${ckLista.length ? Math.round(ckFeitos / ckLista.length * 100) : 0}%"></i></div>
       <div class="lf-cks">${ckLista.map(n => `<div class="lf-ckr"><button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button><button class="lf-ckb" data-a="lfCkEdit" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Renomear">${ic('pen')}</button><button class="lf-ckb" data-a="lfCkTira" data-id="${esc(id)}" data-v="${esc(n)}" aria-label="Remover">${ic('x')}</button></div>`).join('')}</div>
       <button class="lf-add lf-add-p" data-a="lfCkNovo" data-id="${esc(id)}">${ic('plus')}Item</button></section>
@@ -4461,6 +4462,11 @@ function esconderGasto() {
   inp.parentNode.classList.add('com-olho'); inp.after(b);
 }
 /** Só as fotos, em tela cheia, sem valores nem anotações. */
+/** Fotos do lugar (capa + galeria) na ordem em que aparecem. */
+const fotosGaleriaLugar = l => [l.Foto ? { u: l.Foto, capa: 1 } : null].concat((l.Fotos || []).map(f => ({ u: E.fotos[f] || '', f }))).filter(x => x && x.u);
+/** Todas as fotos: grade para ver, adicionar e apagar. */
+function abrirTodasFotos(id) { const l = T('Lugares').find(x => x.ID === id); if (!l) return; carregarFotos(l.Fotos || []); const gal = fotosGaleriaLugar(l);
+  abrirVeu(`<h2>Fotos da viagem</h2><div class="lf-gal lf-galt">${gal.map((x, k) => `<span class="lf-gi"><button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(x.u)}')" aria-label="Foto ${k + 1}"></button><button class="lf-gx" data-a="lfFotoTira" data-id="${esc(id)}" data-f="${esc(x.f || '')}" data-capa="${x.capa ? 1 : ''}" data-grade="1" aria-label="Apagar foto">${ic('x')}</button></span>`).join('')}<label class="lf-gmais">${ic('camera')}<span>Adicionar foto</span><input type="file" accept="image/*" multiple hidden data-lfarq="${esc(id)}" data-grade="1"></label></div>`, 'lf-todas'); }
 function mostrarFotos(id, ini) {
   const l = T('Lugares').find(x => x.ID === id); if (!l) return;
   const ids = Array.isArray(l.Fotos) ? l.Fotos : []; carregarFotos(ids);
@@ -16921,7 +16927,8 @@ Object.assign(ACOES, {
   lfOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
   lfCkTira: ({ id, v }) => { const g = vgDe(id); g.ck = (g.ck || CK_VG.slice()).filter(n => n !== v); delete g.mala[v]; salvarVg(id, g, 'Removido'); setTimeout(() => fichaLugarRedesenha(id), 30); },
   lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
-  lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => fichaLugarRedesenha(id), 60); },
+  lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
+  lfTodasFotos: ({ id }) => abrirTodasFotos(id),
   lfGastoEd: ({ id, i }) => { const g0 = vgDe(id), x = (g0.gs || [])[+i]; if (!x) return; const grava = g => { const l = T('Lugares').find(y => y.ID === id); salvarVg(id, g, 'Salvo ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); };
     abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1 }, { k: 'v', l: 'Valor (R$)', t: 'num', obr: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(t => t[0]) }], valores: { t: x.t, v: x.v, c: x.c || 'Outros' },
       salvar: o => { const g = vgDe(id); g.gs[+i] = { t: String(o.t || '').trim().slice(0, 60), v: num(o.v), c: o.c || 'Outros' }; grava(g); fecharVeu(); },
