@@ -7233,3 +7233,10 @@
   /* Claro: o brilho do canto dos cards coloridos é sempre claro (com paletas escuras ele virava uma mancha preta) */
   html:root[data-theme="light"] body .dest-esc::after { background: radial-gradient(circle, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 70%) !important; }
   html:root[data-theme="light"] body .seudia::before { background: radial-gradient(circle, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 70%) !important; }
+  /* Texto maior (fonte do celular + tamanho do app) sem cortes */
+  #main .fin-atal { grid-template-columns: repeat(2, minmax(0, 1fr)); } #main .fin-atal button { min-width: 0; } #main .fin-atal button { flex-direction: column; justify-content: center; gap: 8px; padding: 14px 8px; text-align: center; } #main .fin-atal button span { min-width: 0; max-width: 100%; white-space: nowrap !important; line-height: 1.2; font-size: var(--t-h3); }
+  #main .abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #main .abas::-webkit-scrollbar { display: none; } #main .abas > * { flex: none; }
+  #main :is(.seudia, .suaagenda) .t b, #main .hl-n b, #main .hl-n, #main .lk-t b, #main .lk-t, #main .ext .t small, #main .card > .sec { white-space: normal !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+  #main :is(.seudia, .suaagenda) .t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #main .lendo-g { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important; }
+  #main .dc-faces { min-width: 0; } #main .dc-faces button { flex: 1 1 0 !important; min-width: 0 !important; }

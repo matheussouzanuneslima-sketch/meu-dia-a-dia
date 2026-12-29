@@ -96,7 +96,6 @@ const noiteHor = () => { const [a, b] = String(cfg('EscuroHoras', '19h às 6h'))
 const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t === 'Pelo horário' ? noiteHor() : t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
 const CORES_APP = {
-  'Sem paleta': { acc: '#262626', accE: '#d4d4d4', g1: '#171717', g2: '#525252', tint: '#ececec', txt: '#262626', tintE: 'rgba(255,255,255,.10)', txtE: '#e5e5e5' },
   'Caramelo': { acc: '#c2410c', accE: '#c2410c', g1: '#1f1a17', g2: '#3a2f29', tint: '#ffe4cf', txt: '#c2410c', tintE: 'rgba(251,146,60,.16)', txtE: '#fdba74' },
   'Azul petróleo': { acc: '#0b4f6c', accE: '#1f7ea6', g1: '#0b4f6c', g2: '#1b86a8', tint: '#e0f2fe', txt: '#0b4f6c', tintE: 'rgba(56,189,248,.14)', txtE: '#7dd3fc' },
   'Verde': { acc: '#15803d', accE: '#16a34a', g1: '#14532d', g2: '#22a35a', tint: '#dcfce7', txt: '#166534', tintE: 'rgba(34,197,94,.16)', txtE: '#86efac' },
@@ -293,19 +292,15 @@ function aplicarTemaPronto(previa) {
   const noite = !!(TEMAS_PRONTOS[n] && TEMAS_PRONTOS[n].escuro); document.body.classList.toggle('tp-noite', noite);
   if (noite) document.documentElement.dataset.theme = 'dark'; else if (document.body.dataset.noiteAntes !== undefined) { const t = cfg('Tema', 'Claro'); if (t === 'Claro') document.documentElement.dataset.theme = 'light'; else if (t !== 'Escuro') delete document.documentElement.dataset.theme; }
   if (noite) document.body.dataset.noiteAntes = '1'; else delete document.body.dataset.noiteAntes;
-  const bs = document.body.style, livre = !!TEMAS_PRONTOS[n] && !previa && E.corTema && cfg('Cor', 'Caramelo') !== 'Sem paleta' && (E.corPrevia || cfg('CorLivre', 'não') === 'sim');
+  const bs = document.body.style, livre = !!TEMAS_PRONTOS[n] && !previa && E.corTema && (E.corPrevia || cfg('CorLivre', 'não') === 'sim');
   if (livre) { bs.setProperty('--t-pri', E.corTema); bs.setProperty('--t-esc', `color-mix(in srgb, ${E.corTema} 62%, #111)`); bs.setProperty('--t-esc2', `color-mix(in srgb, ${E.corTema} 72%, #222)`); }
   else ['--t-pri', '--t-esc', '--t-esc2'].forEach(v => bs.removeProperty(v));
   const m = $('corTema'); if (m && TEMAS_PRONTOS[n]) requestAnimationFrame(() => { m.content = getComputedStyle(document.body).getPropertyValue('--bg').trim(); });
 }
-// "Sem paleta" com um tema pronto: os botões seguem as cores do próprio tema (Natal fica vermelho, Carnaval roxo...)
-function corDoTema() {
-  const t = TEMAS_PRONTOS[cfg('TemaPronto', 'Nenhum')]; if (!t) return null; const [esc, pri] = t.c, mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
-  return { acc: pri, accE: mix(pri, 78, '#fff'), g1: esc, g2: pri, tint: mix(pri, 12, '#fff'), txt: pri, tintE: mix(pri, 22, 'transparent'), txtE: mix(pri, 70, '#fff'), base: pri };
-}
 const corClara = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ''); if (!m) return false; const n = parseInt(m[1], 16), l = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .4; };
 function aplicarCor(previa) {
-  const semPal = (previa || cfg('Cor', 'Caramelo')) === 'Sem paleta', ct = semPal && corDoTema();
+  if (!previa && cfg('Cor', 'Caramelo') === 'Sem paleta') { const lc = T('Config').find(x => x.Chave === 'Cor'); if (lc) lc.Valor = 'Caramelo'; setTimeout(() => salvarConfig({ Cor: 'Caramelo' }, ''), 0); } // "Sem paleta" saiu: volta ao padrão
+  const ct = null;
   const c = ct || CORES_APP[previa || cfg('Cor', 'Caramelo')] || CORES_APP['Caramelo'], e = escuro(), st = document.documentElement.style;
   const pal = c.pal || [c.g1, c.acc, c.g2, c.tint]; pal.forEach((h, i) => st.setProperty('--p' + (i + 1), h)); document.body.classList.toggle('paleta', !!c.pal); document.body.dataset.cor = previa || cfg('Cor', 'Caramelo');
   document.body.classList.toggle('esc-prof', cfg('EscuroProfundo', 'não') === 'sim');
@@ -341,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '436', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '437', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
