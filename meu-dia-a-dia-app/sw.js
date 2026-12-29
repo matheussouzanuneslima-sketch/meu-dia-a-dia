@@ -1,8 +1,8 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na planilha); só as telas, o ícone e a fonte.
-const VERSAO = 'mdd-v436';
+const VERSAO = 'mdd-v437';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
-const APP = '441'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
+const APP = '442'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
 const LIBS = 'mdd-libs'; // fontes, Firebase e o motor 3D: não mudam a cada versão, então ficam guardados entre versões
 const EXTRAS = ['jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
 const ARQUIVOS = ['./', 'index.html', 'app.js?v=' + APP, 'app.css?v=' + APP, 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png'];
@@ -39,7 +39,8 @@ self.addEventListener('fetch', e => {
   const chave = req.mode === 'navigate' ? 'index.html' : req;
   const fixo = fonte || /three\.min\.js$|baralho-claude[\w-]*\.webp$/.test(url.pathname); // baralho Claude: baixa só quando aparece e fica guardado entre versões
   e.respondWith(caches.open(fixo ? LIBS : VERSAO).then(async cache => {
-    const guardado = await cache.match(chave, { ignoreSearch: req.mode === 'navigate' });
+    // app.js/app.css de outra versão ainda não guardada: usa o que já está no aparelho em vez de abrir sem estilo
+    const guardado = await cache.match(chave, { ignoreSearch: req.mode === 'navigate' }) || (/\/(app\.(css|js)|jardim3d\.js|ilhas3d\.js|xadrez3d\.js)$/.test(url.pathname) ? await caches.match(url.pathname.split('/').pop(), { ignoreSearch: true }) : undefined);
     const paraComparar = guardado && req.mode === 'navigate' ? guardado.clone() : null; // a original vai para a página
     // no-cache: confere com o servidor (resposta curta "não mudou" quando está igual), sem usar a cópia do navegador
     const daRede = fetch(fonte ? req : new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(async r => {

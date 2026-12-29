@@ -7247,3 +7247,4 @@
   html[data-theme="light"] body .dest-vidro, html[data-theme="light"] body .dc-faces button, html[data-theme="light"] body :is(.seudia, .saldo2, .ag-hero, .gy-hero, .dest-esc) :is(button, .tg, .ag > *, .acoes-fin > *, .ic, .tile) { filter: none !important; }
   html[data-theme="light"] body .bnav { background: #fff !important; box-shadow: 0 8px 24px -10px rgba(27,24,22,.3) !important; }
   html[data-theme="light"] body::before { display: none !important; }
+  #main .card.tr-carga { margin-top: 18px !important; } #main [data-a="gyRotinas"].card.vazio { margin-bottom: 6px !important; }
