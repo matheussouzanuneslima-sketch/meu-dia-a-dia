@@ -7264,3 +7264,10 @@
   .lf-gsr i { flex: none; width: 10px; height: 10px; border-radius: 50%; } .lf-gsr span { flex: 1; min-width: 0; display: grid; } .lf-gsr b { font-size: 14px; font-weight: 800; } .lf-gsr small { font-size: 12px; color: var(--sub); } .lf-gsr em { font-style: normal; font-weight: 800; font-size: 14px; white-space: nowrap; }
   .lf-gs .lf-gsr .lf-ckb { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: none; display: grid; place-items: center; color: var(--sub); }
   .lf-it:has(.lf-ckb) { grid-template-columns: 44px 22px 1fr 34px 34px; gap: 6px 8px; } .lf-it .lf-ckb { align-self: center; }
+  /* Ficha do lugar: modo de edição pelo lápis do topo */
+  .lf-ed.on { background: var(--pri) !important; color: #fff !important; }
+  .lf-capa { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; z-index: 3; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 99px; border: 0; background: rgba(20,18,16,.62); color: #fff; font: inherit; font-weight: 800; font-size: 13px; } .lf-capa svg { width: 16px; height: 16px; }
+  .lf-edn { display: grid; justify-items: center; gap: 2px; width: 100%; border: 1.5px dashed var(--line); border-radius: 14px; background: none; padding: 6px 8px; font: inherit; color: var(--tx); }
+  .lf-edn h2 { margin: 0; } .lf-edn small { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--sub); } .lf-edn svg, .lf-edc svg { width: 13px; height: 13px; }
+  .lf-edc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1.5px dashed var(--line); background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--tx); }
+  .lf-exc { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 18px 0 8px; padding: 13px; border-radius: 14px; border: 1px solid #fecaca; background: #fef2f2; color: #dc2626; font: inherit; font-weight: 800; font-size: 14px; } .lf-exc svg { width: 17px; height: 17px; }
