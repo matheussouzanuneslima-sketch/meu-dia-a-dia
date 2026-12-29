@@ -7095,13 +7095,22 @@
   .vg-in { margin: 4px 0 14px; padding: 4px 0 2px; border-radius: 18px; border: 1px solid color-mix(in srgb, #0ea5e9 45%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, #0ea5e9 10%, var(--card)), var(--card) 60%); overflow: hidden; }
   .vg-topo { display: flex; align-items: center; gap: 8px; padding: 12px 16px 2px; } .vg-topo svg { width: 18px; height: 18px; color: #0ea5e9; } .vg-topo b { font-size: 15px; } .vg-topo small { margin-left: auto; color: var(--mut); font-size: 12px; font-weight: 700; }
   .vg-st { display: inline-flex; align-items: center; gap: 4px; background: #0ea5e9 !important; color: #fff !important; } .vg-st svg { width: 12px; height: 12px; }
-  /* Roteiro do lugar */
-  .lgr .bn-h { display: flex; align-items: center; justify-content: space-between; } .lgr-n { color: var(--mut); font-weight: 800; font-size: 12.5px; }
-  .lgr-dia { margin: 10px 2px 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
-  .lgr .vg-rot { padding: 0; } .lgr-l { display: flex; gap: 6px; } .lgr-l .vg-it { flex: 1; min-width: 0; }
-  .lgr-x { flex: none; width: 36px; border: 0; background: none; color: var(--mut); display: grid; place-items: center; } .lgr-x svg { width: 15px; height: 15px; }
-  .lgr-add { margin-top: 10px; } .lgr-add #rtDia { flex: none; width: 136px; padding: 9px 8px !important; background: transparent; border: 1px solid var(--line); color: var(--tx); border-radius: 12px; font: inherit; font-size: 13px; color-scheme: dark; }
-  html:not([data-theme="dark"]) .lgr-add #rtDia { color-scheme: light; }
+  /* Roteiro do lugar: um cartão por dia, linha do tempo por período */
+  .lgr .bn-h { display: flex; align-items: center; justify-content: space-between; }
+  .rtl-res { display: flex; justify-content: space-between; margin: 8px 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--mut); }
+  .rtl-bar { height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--tx) 10%, transparent); overflow: hidden; margin-bottom: 12px; } .rtl-bar i { display: block; height: 100%; border-radius: 9px; background: var(--pri); transition: width .4s; }
+  .rtl-dia { display: flex; margin-bottom: 10px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: color-mix(in srgb, var(--tx) 3%, var(--card)); }
+  .rtl-rail { flex: none; width: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 10px 2px; background: var(--pri); color: #fff; text-align: center; }
+  .rtl-rail small { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .85; } .rtl-rail b { font-size: 24px; line-height: 1.1; } .rtl-rail b svg { width: 20px; height: 20px; } .rtl-rail em { font-style: normal; font-size: 11px; font-weight: 700; opacity: .9; }
+  .rtl-c { flex: 1; min-width: 0; padding: 6px 10px 8px 14px; position: relative; }
+  .rtl-c::before { content: ''; position: absolute; left: 14px; top: 16px; bottom: 14px; width: 2px; background: color-mix(in srgb, var(--tx) 12%, transparent); }
+  .rtl-p { position: relative; padding: 6px 0 2px 16px; } .rtl-p::before { content: ''; position: absolute; left: -4px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--pri); }
+  .rtl-p b { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+  .rtl-i { display: flex; align-items: center; gap: 8px; padding: 4px 0 4px 16px; border-bottom: 1px dashed color-mix(in srgb, var(--tx) 10%, transparent); } .rtl-i:last-child { border-bottom: 0; }
+  .rtl-h { flex: none; width: 44px; font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--mut); }
+  .rtl-t { flex: 1; min-width: 0; text-align: left; border: 0; background: none; color: var(--tx); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 0; }
+  .rtl-ok { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--tx) 30%, transparent); background: none; display: grid; place-items: center; color: #fff; padding: 0; } .rtl-ok svg { width: 14px; height: 14px; }
+  .rtl-i.ok .rtl-ok { background: #16a34a; border-color: #16a34a; } .rtl-i.ok .rtl-t { text-decoration: line-through; opacity: .55; } .rtl-i.ok .rtl-h { opacity: .55; }
   .imp-todos { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; color: var(--sub); } .imp-todos .lk { font-size: 13.5px; }
   .imp-lotes { display: grid; gap: 8px; margin-top: 8px; }
   .imp-lote { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }

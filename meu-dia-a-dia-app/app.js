@@ -16778,10 +16778,25 @@ document.addEventListener('keydown', e => {
 /* ===================== Roteiro do lugar (planeje antes, marque durante) ===================== */
 const roteiros = () => { try { const v = JSON.parse(cfg('Roteiros', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const salvarRoteiros = (v, msg) => salvarConfig({ Roteiros: JSON.stringify(v) }, msg || '');
-function blocoRoteiro(l) { const its = (roteiros()[l.ID] || []).map((x, i) => Object.assign({ i }, x)), dias = [...new Set(its.map(x => x.d || ''))].sort((a, b) => (!a) - (!b) || a.localeCompare(b));
-  return `<div class="bn lgr"><div class="bn-h"><b>${ic('list')}Roteiro</b>${its.length ? `<span class="lgr-n">${its.filter(x => x.ok).length}/${its.length}</span>` : ''}</div>
-    ${dias.map(d => `<div class="lgr-dia">${d ? `${esc(maiuscula(semCurta(d)))}, ${esc(fmtCurto(d))}${d === hojeIso() ? ' · hoje' : ''}` : 'Sem dia'}</div><div class="vg-rot">${its.filter(x => (x.d || '') === d).map(x => `<div class="lgr-l"><button class="vg-it ${x.ok ? 'ok' : ''}" data-a="rtOk" data-id="${esc(l.ID)}" data-i="${x.i}"><i>${x.ok ? ic('check') : ''}</i><span>${esc(x.t)}</span></button><button class="lgr-x" data-a="rtDel" data-id="${esc(l.ID)}" data-i="${x.i}" aria-label="Tirar do roteiro">${ic('x')}</button></div>`).join('')}</div>`).join('')}
-    <form class="vg-add lgr-add" data-f="rtAdd" data-id="${esc(l.ID)}"><input id="rtIn" placeholder="O que fazer" maxlength="60" autocomplete="off" enterkeyhint="done"><input id="rtDia" type="date" value="${esc(E.rtDia || l.Data || '')}" aria-label="Dia"><button class="ibtn" type="submit" aria-label="Pôr no roteiro">${ic('plus')}</button></form></div>`; }
+const PERIODO_RT = h => !h ? '' : h < '12:00' ? 'Manhã' : h < '18:00' ? 'Tarde' : 'Noite';
+function blocoRoteiro(l) {
+  const its = (roteiros()[l.ID] || []).map((x, i) => Object.assign({ i }, x)), dias = [...new Set(its.filter(x => x.d).map(x => x.d))].sort(), feitos = its.filter(x => x.ok).length;
+  const linha = x => `<div class="rtl-i ${x.ok ? 'ok' : ''}"><span class="rtl-h">${x.h ? esc(x.h) : '—'}</span><button class="rtl-t" data-a="rtEditar" data-id="${esc(l.ID)}" data-i="${x.i}">${esc(x.t)}</button><button class="rtl-ok" data-a="rtOk" data-id="${esc(l.ID)}" data-i="${x.i}" aria-label="${x.ok ? 'Desmarcar' : 'Feito'}">${x.ok ? ic('check') : ''}</button></div>`;
+  const corpo = l2 => { const ord = l2.slice().sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h))), per = [...new Set(ord.map(x => PERIODO_RT(x.h)))];
+    return per.map(pp => `<div class="rtl-p"><b>${pp || 'Sem horário'}</b></div>${ord.filter(x => PERIODO_RT(x.h) === pp).map(linha).join('')}`).join(''); };
+  const cartao = (rail, l2) => `<div class="rtl-dia"><div class="rtl-rail">${rail}</div><div class="rtl-c">${corpo(l2)}</div></div>`;
+  const semDia = its.filter(x => !x.d);
+  return `<div class="bn lgr"><div class="bn-h"><b>${ic('list')}Roteiro</b><button class="lk" data-a="rtNovo" data-id="${esc(l.ID)}">+ Atividade</button></div>
+    ${its.length ? `<div class="rtl-res"><span>${dias.length ? `${plural(dias.length, 'dia', 'dias')} · ${esc(fmtCurto(dias[0]))}${dias.length > 1 ? ' a ' + esc(fmtCurto(dias[dias.length - 1])) : ''}` : plural(its.length, 'atividade', 'atividades')}</span><span>${feitos} de ${its.length}</span></div><div class="rtl-bar"><i style="width:${Math.round(feitos / its.length * 100)}%"></i></div>
+      ${dias.map((d, k) => cartao(`<small>Dia</small><b>${k + 1}</b><em>${esc(semCurta(d))}</em><em>${esc(fmtCurto(d))}</em>`, its.filter(x => x.d === d))).join('')}
+      ${semDia.length ? cartao(`<small>Sem</small><b>${ic('pin')}</b><em>dia</em>`, semDia) : ''}`
+    : `<button class="bn-vazio" data-a="rtNovo" data-id="${esc(l.ID)}">Planeje o que fazer em cada dia da viagem.</button>`}</div>`; }
+function rtForm(id, i) { const l = T('Lugares').find(x => x.ID === id), v = roteiros(), x = i != null ? (v[id] || [])[+i] : null;
+  abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'O que fazer', obr: 1, ph: 'Ex.: museu, praia, jantar' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
+    valores: x ? Object.assign({}, x) : { d: E.rtDia || (l && l.Data) || '' },
+    salvar: o => { const w = roteiros(), lista = w[id] = w[id] || [], item = { t: String(o.t || '').trim().slice(0, 80), d: o.d || '', h: o.h || '', ok: x ? x.ok : 0 }; if (!item.t) return; E.rtDia = item.d;
+      if (x) lista[+i] = item; else lista.push(item); salvarRoteiros(w, x ? 'Atividade salva ✓' : 'No roteiro ✓'); setTimeout(() => abrirFichaLugar(id), 40); },
+    excluir: x && (() => { const w = roteiros(); (w[id] || []).splice(+i, 1); if (w[id] && !w[id].length) delete w[id]; salvarRoteiros(w, 'Tirado do roteiro'); setTimeout(() => abrirFichaLugar(id), 40); }) }); }
 /* redesenha a ficha aberta sem perder onde você estava rolando */
 function fichaRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel'); if (!pn || !pn.querySelector('.lgr')) return; const st = pn.scrollTop; abrirFichaLugar(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
 /* ===================== Lista de compras ===================== */
@@ -16825,7 +16840,7 @@ function ideiaTriagem() { const l = ideias(), n = l[0];
 }
 Object.assign(ACOES, {
   rtOk: ({ id, i }) => { const v = roteiros(), l = v[id] || []; if (l[+i]) l[+i].ok = !l[+i].ok; salvarRoteiros(v); vibrar(8); setTimeout(() => fichaRedesenha(id), 30); },
-  rtDel: ({ id, i }) => { const v = roteiros(); (v[id] || []).splice(+i, 1); if (v[id] && !v[id].length) delete v[id]; salvarRoteiros(v); setTimeout(() => fichaRedesenha(id), 30); },
+  rtNovo: ({ id }) => rtForm(id), rtEditar: ({ id, i }) => rtForm(id, i),
   abrirCompras: () => abrirCompras(),
   cpOk: ({ v }) => { const l = compras(), x = l.find(o => o.a && o.t === v); if (!x) return; x.ok = !x.ok; if (x.ok) { const h = hojeIso(); if (x.u && x.u !== h) x.m = num(x.n) >= 2 ? Math.round((num(x.m) * (num(x.n) - 1) + difDias(x.u, h)) / num(x.n)) : difDias(x.u, h); x.n = num(x.n) + 1; x.u = h; } vibrar(8); salvarCompras(l); abrirCompras(); },
   cpPoe: ({ v }) => { const l = compras(), x = l.find(o => o.t === v); if (x) { x.a = 1; x.ok = 0; x.v = 0; } salvarCompras(l); abrirCompras(); },
@@ -16838,7 +16853,6 @@ Object.assign(ACOES, {
   ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
 });
 document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-f]'); if (!f) return;
-  if (f.dataset.f === 'rtAdd') { e.preventDefault(); const i = $('rtIn'), t = i && i.value.trim(), id = f.dataset.id; if (!t || !id) return; const d = ($('rtDia') || {}).value || ''; E.rtDia = d; const v = roteiros(); (v[id] = v[id] || []).push({ t: t.slice(0, 60), d, ok: 0 }); salvarRoteiros(v); setTimeout(() => { fichaRedesenha(id); $('rtIn')?.focus({ preventScroll: true }); }, 40); }
   if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
     v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
     salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
