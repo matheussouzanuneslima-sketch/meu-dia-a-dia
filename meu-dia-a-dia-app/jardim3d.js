@@ -1303,8 +1303,8 @@ function objeto(canvas, tipo, op = {}) {
   const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 50); cam.position.set(0, .5, 5.2); cam.lookAt(0, 0, 0);
   cena.add(new THREE.HemisphereLight(0xfff6ea, 0x8c8aa0, 1.3)); const k = new THREE.DirectionalLight(0xfff1dd, 2.4); k.position.set(-3, 4, 4); cena.add(k); const f = new THREE.DirectionalLight(0xcfe3ff, .7); f.position.set(3, 1, 2); cena.add(f);
   let obj; if (tipo.startsWith('planta:')) { const nm = tipo.slice(7), p = planta(nm, 5, rng(3)), e = escalaPlanta(nm) * 1.45; p.scale.setScalar(e); p.position.y = -.75; obj = G(p, em(cil(.5, .45, .16, 0x9fd27f, 40), 0, -.91, 0), em(cil(.5, .5, .08, 0x7a5238, 40), 0, -.99, 0)); obj.userData.tick = vento(G(), 0).userData.tick; } else obj = (OBJ[tipo] || OBJ.estrela)(); const pv = G(obj); cena.add(pv); pv.scale.setScalar(.01);
-  // confete de massinha
-  const n = op.confete === false ? 0 : 46, cores = [0x9fd3a8, 0xf2c66d, 0xa9c4ef, 0xf0b3c8, 0xc9b3ec, 0xf6a98e], conf = [], rc = rng(21);
+  // (confete aposentado)
+  const n = 0, cores = [0x9fd3a8, 0xf2c66d, 0xa9c4ef, 0xf0b3c8, 0xc9b3ec, 0xf6a98e], conf = [], rc = rng(21);
   for (let i = 0; i < n; i++) { const c = rc() > .5 ? caixaRedonda(.09, .03, .05, .015, cores[i % 6], .008) : esfera(.035, cores[i % 6], 1, 1, 1, 8); const a = rc() * 6.28, v = 2 + rc() * 2.5; c.userData.v = new THREE.Vector3(Math.cos(a) * v, 2.5 + rc() * 3, Math.sin(a) * v * .4); c.userData.w = new THREE.Vector3(rc() * 8, rc() * 8, 0); c.visible = false; cena.add(c); conf.push(c); }
   let raf, vivo = true; const t0 = performance.now(); let tA = t0;
   function q(t) { if (!vivo) return; if (!canvas.isConnected) return parar(); raf = requestAnimationFrame(q); const s = (t - t0) / 1000, dt = Math.min(.05, (t - tA) / 1000); tA = t;

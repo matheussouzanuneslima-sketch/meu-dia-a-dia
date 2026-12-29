@@ -13730,11 +13730,8 @@ Object.assign(ACOES, {
 /* ===== Hábitos em linhas finas: a semana em bolinhas para marcar direto ===== */
 const agoraHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 const rotLista = () => ls.get('mdd_rotModo') !== 'grade';
-function confete(onde, n = 40) {
-  const cs = ['#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#facc15'], box = document.createElement('div'); box.className = 'cft';
-  box.innerHTML = [...Array(n)].map((_, i) => `<i style="--x:${(Math.random() * 2 - 1) * 46}vw;--y:${-30 - Math.random() * 50}vh;--r:${Math.random() * 720 - 360}deg;--d:${(1.4 + Math.random() * .9).toFixed(2)}s;--b:${(Math.random() * 40 - 20).toFixed(0)}px;--f:${(.25 + Math.random() * .3).toFixed(2)}s;--c:${cs[i % cs.length]};--w:${5 + Math.random() * 6}px;left:${40 + Math.random() * 20}%"></i>`).join('');
-  (onde || document.body).appendChild(box); setTimeout(() => box.remove(), 2200);
-}
+/** Comemoração: brilhos saindo do elemento (ou do meio da tela). O confete foi aposentado. */
+function confete(onde) { const r = onde && onde.getBoundingClientRect ? onde.getBoundingClientRect() : null; brilhos(r ? r.left + r.width / 2 : undefined, r ? r.top + r.height / 2 : undefined); }
 function faiscas(el, cor) {
   if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'fsc';
   b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${cor}`;
@@ -15234,9 +15231,7 @@ const jgFx = { cv: null, ps: [], raf: 0,
   faisca(el, cores, n = 18, forca = 240) { if (!el) return; const [x, y] = el.nodeType ? this.centro(el) : el, ps = [];
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = forca * (.35 + Math.random() * .8); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, g: 480, s: 1.8 + Math.random() * 2.6, c: cores[i % cores.length], v: .45 + Math.random() * .4, v0: .85 }); }
     ps.push({ tipo: 'anel', x, y, vx: 0, vy: 0, g: 0, s: 44, c: cores[0], v: .42, v0: .42 }); this.add(ps); },
-  confete(cores = ['#f43f5e', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#fb923c']) { const ps = [];
-    for (let i = 0; i < 130; i++) ps.push({ tipo: 'conf', x: innerWidth * Math.random(), y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 120, vy: 60 + Math.random() * 170, g: 120, s: 7 + Math.random() * 6, r: Math.random() * 6, dr: (Math.random() - .5) * 10, c: cores[i % cores.length], v: 2.8 + Math.random() * 1.4, v0: 3.6 });
-    this.add(ps); },
+  confete() { brilhos(); },
   treme(el, f = 6) { if (!el || semMovimento()) return; el.animate([{ transform: 'none' }, { transform: `translate(${f}px,0)` }, { transform: `translate(${-f}px,${f / 2}px)` }, { transform: `translate(${f / 2}px,${-f / 2}px)` }, { transform: 'none' }], { duration: 320 }); },
 };
 /* Moedas do jardim por vitória: valem mais nos jogos mais difíceis. Até 300 por dia. */
