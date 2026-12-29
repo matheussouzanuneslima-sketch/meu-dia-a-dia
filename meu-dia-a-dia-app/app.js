@@ -4189,7 +4189,7 @@ function abrirFichaLugar(id) {
       ${linha(l.Status === 'Visitado' ? 'check' : 'pin', esc(l.Status || 'Quero ir'), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
       ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
     ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
-    ${blocoRoteiro(l)}
+    ${cartaoPlanner(l)}
     ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
     ${fs.length > 1 ? '' : `<div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
       <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}</div>
@@ -16775,30 +16775,48 @@ document.addEventListener('keydown', e => {
 })();
 /* Atalhos de seção: atualiza ao trocar de tela */
 (() => { const ini = () => { const m = document.getElementById('main'); if (!m) return setTimeout(ini, 300); new MutationObserver(() => requestAnimationFrame(secAtalAtualiza)).observe(m, { childList: true }); }; ini(); })();
-/* ===================== Roteiro do lugar (planeje antes, marque durante) ===================== */
+/* ===================== Planejador de viagem (dentro do lugar) ===================== */
 const roteiros = () => { try { const v = JSON.parse(cfg('Roteiros', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
-const salvarRoteiros = (v, msg) => salvarConfig({ Roteiros: JSON.stringify(v) }, msg || '');
-const PERIODO_RT = h => !h ? '' : h < '12:00' ? 'Manhã' : h < '18:00' ? 'Tarde' : 'Noite';
-function blocoRoteiro(l) {
-  const its = (roteiros()[l.ID] || []).map((x, i) => Object.assign({ i }, x)), dias = [...new Set(its.filter(x => x.d).map(x => x.d))].sort(), feitos = its.filter(x => x.ok).length;
-  const linha = x => `<div class="rtl-i ${x.ok ? 'ok' : ''}"><span class="rtl-h">${x.h ? esc(x.h) : '—'}</span><button class="rtl-t" data-a="rtEditar" data-id="${esc(l.ID)}" data-i="${x.i}">${esc(x.t)}</button><button class="rtl-ok" data-a="rtOk" data-id="${esc(l.ID)}" data-i="${x.i}" aria-label="${x.ok ? 'Desmarcar' : 'Feito'}">${x.ok ? ic('check') : ''}</button></div>`;
-  const corpo = l2 => { const ord = l2.slice().sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h))), per = [...new Set(ord.map(x => PERIODO_RT(x.h)))];
-    return per.map(pp => `<div class="rtl-p"><b>${pp || 'Sem horário'}</b></div>${ord.filter(x => PERIODO_RT(x.h) === pp).map(linha).join('')}`).join(''); };
-  const cartao = (rail, l2) => `<div class="rtl-dia"><div class="rtl-rail">${rail}</div><div class="rtl-c">${corpo(l2)}</div></div>`;
-  const semDia = its.filter(x => !x.d);
-  return `<div class="bn lgr"><div class="bn-h"><b>${ic('list')}Roteiro</b><button class="lk" data-a="rtNovo" data-id="${esc(l.ID)}">+ Atividade</button></div>
-    ${its.length ? `<div class="rtl-res"><span>${dias.length ? `${plural(dias.length, 'dia', 'dias')} · ${esc(fmtCurto(dias[0]))}${dias.length > 1 ? ' a ' + esc(fmtCurto(dias[dias.length - 1])) : ''}` : plural(its.length, 'atividade', 'atividades')}</span><span>${feitos} de ${its.length}</span></div><div class="rtl-bar"><i style="width:${Math.round(feitos / its.length * 100)}%"></i></div>
-      ${dias.map((d, k) => cartao(`<small>Dia</small><b>${k + 1}</b><em>${esc(semCurta(d))}</em><em>${esc(fmtCurto(d))}</em>`, its.filter(x => x.d === d))).join('')}
-      ${semDia.length ? cartao(`<small>Sem</small><b>${ic('pin')}</b><em>dia</em>`, semDia) : ''}`
-    : `<button class="bn-vazio" data-a="rtNovo" data-id="${esc(l.ID)}">Planeje o que fazer em cada dia da viagem.</button>`}</div>`; }
-function rtForm(id, i) { const l = T('Lugares').find(x => x.ID === id), v = roteiros(), x = i != null ? (v[id] || [])[+i] : null;
-  abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'O que fazer', obr: 1, ph: 'Ex.: museu, praia, jantar' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
-    valores: x ? Object.assign({}, x) : { d: E.rtDia || (l && l.Data) || '' },
-    salvar: o => { const w = roteiros(), lista = w[id] = w[id] || [], item = { t: String(o.t || '').trim().slice(0, 80), d: o.d || '', h: o.h || '', ok: x ? x.ok : 0 }; if (!item.t) return; E.rtDia = item.d;
-      if (x) lista[+i] = item; else lista.push(item); salvarRoteiros(w, x ? 'Atividade salva ✓' : 'No roteiro ✓'); setTimeout(() => abrirFichaLugar(id), 40); },
-    excluir: x && (() => { const w = roteiros(); (w[id] || []).splice(+i, 1); if (w[id] && !w[id].length) delete w[id]; salvarRoteiros(w, 'Tirado do roteiro'); setTimeout(() => abrirFichaLugar(id), 40); }) }); }
-/* redesenha a ficha aberta sem perder onde você estava rolando */
-function fichaRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel'); if (!pn || !pn.querySelector('.lgr')) return; const st = pn.scrollTop; abrirFichaLugar(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
+const viagens = () => { try { const v = JSON.parse(cfg('Viagens', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
+const salvarViagens = (v, msg) => salvarConfig({ Viagens: JSON.stringify(v) }, msg || '');
+const MALA_VG = [['Essenciais', ['Documento', 'Carteira', 'Carregador', 'Remédios']], ['Roupas', ['Roupas dos dias', 'Pijama', 'Casaco', 'Calçado extra']], ['Higiene', ['Escova e pasta', 'Desodorante', 'Protetor solar', 'Shampoo']], ['Eletrônicos', ['Fone', 'Bateria extra', 'Adaptador']]];
+const DOCS_VG = [['plane', 'Passagem'], ['home', 'Hospedagem'], ['card', 'Documento'], ['shield', 'Seguro'], ['bus', 'Transporte'], ['star', 'Passeios']];
+function vgDe(id) { const l = T('Lugares').find(x => x.ID === id) || {}, v = viagens()[id] || {}; return Object.assign({ ini: l.Data || '', fim: '', it: v.it || (roteiros()[id] || []), mala: {}, extra: [], docs: {}, orc: '' }, v, { it: v.it || (roteiros()[id] || []) }); }
+const salvarVg = (id, g, msg) => { const v = viagens(); v[id] = g; salvarViagens(v, msg); };
+const vgDias = g => { const ds = new Set(g.it.filter(x => x.d).map(x => x.d)); if (g.ini) { const fim = g.fim && g.fim >= g.ini ? g.fim : g.ini; for (let d = g.ini, n = 0; d <= fim && n < 60; d = somaDias(d, 1), n++) ds.add(d); } return [...ds].sort(); };
+const vgProgresso = g => { const tot = g.it.length + Object.keys(g.mala).length + DOCS_VG.length, ok = g.it.filter(x => x.ok).length + Object.values(g.mala).filter(Boolean).length + DOCS_VG.filter(([, n]) => g.docs[n]).length; return tot ? Math.round(ok / tot * 100) : 0; };
+function cartaoPlanner(l) { const g = vgDe(l.ID), ds = vgDias(g), pc = vgProgresso(g), tem = g.it.length || g.ini || Object.keys(g.docs).length;
+  return `<button class="vgp-entra" data-a="vgpAbrir" data-id="${esc(l.ID)}"><i>${ic('plane')}</i><span><b>Planejar viagem</b><small>${ds.length ? `${esc(fmtCurto(ds[0]))}${ds.length > 1 ? ' a ' + esc(fmtCurto(ds[ds.length - 1])) : ''} · ${plural(ds.length, 'dia', 'dias')}` : 'Itinerário, mala, documentos e orçamento'}</small></span>${tem ? `<em>${pc}%</em>` : ''}${ic('chev')}</button>`; }
+function abrirPlanner(id) {
+  const l = T('Lugares').find(x => x.ID === id); if (!l) return; const g = vgDe(id), fs = fotosLugar(l), ds = vgDias(g), its = g.it.map((x, i) => Object.assign({ i }, x));
+  const linha = x => `<div class="vgp-tr ${x.ok ? 'ok' : ''}"><span class="vgp-h">${x.h ? esc(x.h) : '—'}</span><button class="vgp-at" data-a="vgpEdit" data-id="${esc(id)}" data-i="${x.i}">${esc(x.t)}</button><button class="vgp-ok" data-a="vgpOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button></div>`;
+  const ord = l2 => l2.slice().sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h)));
+  const dia = (d, k) => { const l2 = ord(its.filter(x => (x.d || '') === d)); return `<div class="vgp-dia"><div class="vgp-band"><span>${d ? 'Dia ' + (k + 1) : 'Sem dia'}</span></div><div class="vgp-tab"><div class="vgp-th"><b>${d ? `${esc(semCurta(d))}, ${esc(fmtCurto(d))}` : 'A qualquer hora'}</b><button class="lk" data-a="vgpNova" data-id="${esc(id)}" data-d="${d}">+ atividade</button></div>
+    <div class="vgp-cab"><span>Hora</span><span>Atividade</span></div>${l2.length ? l2.map(linha).join('') : '<p class="vgp-vz">Nada planejado ainda.</p>'}</div></div>`; };
+  const semDia = its.some(x => !x.d), malaFeita = Object.values(g.mala).filter(Boolean).length, malaTot = MALA_VG.reduce((a, [, l2]) => a + l2.length, 0) + g.extra.length, gasto = num(l.Gasto), orc = num(g.orc);
+  const ck = (n, on) => `<button class="vgp-ck ${on ? 'on' : ''}" data-a="vgpMala" data-id="${esc(id)}" data-v="${esc(n)}"><i>${on ? ic('check') : ''}</i>${esc(n)}</button>`;
+  abrirVeu(`<div class="vgp-capa" style="${fundoLugar(l, fs[0])}"><div><small>Planner de viagem</small><h2>${esc(l.Nome)}</h2></div></div>
+    <div class="vgp-sec"><h3>Visão geral</h3><div class="vgp-ov">
+      <div><span>${ic('pin')}Destino</span><b>${esc(l.Cidade || l.Nome)}</b></div>
+      <div><span>${ic('calendar')}Ida</span><input type="date" data-vg="ini" data-id="${esc(id)}" value="${esc(g.ini)}"></div>
+      <div><span>${ic('calendar')}Volta</span><input type="date" data-vg="fim" data-id="${esc(id)}" value="${esc(g.fim)}"></div>
+      <div><span>${ic('clock')}Duração</span><b>${ds.length ? plural(ds.length, 'dia', 'dias') : '—'}</b></div></div></div>
+    <div class="vgp-sec"><h3>Itinerário</h3>${ds.length || semDia ? ds.map(dia).join('') + (semDia ? dia('', 0) : '') : `<button class="bn-vazio" data-a="vgpNova" data-id="${esc(id)}" data-d="">Escolha as datas de ida e volta acima, ou toque para pôr a primeira atividade.</button>`}</div>
+    <div class="vgp-sec"><h3>Checklist da mala<small>${malaFeita} de ${malaTot}</small></h3>
+      ${MALA_VG.map(([gr, l2]) => `<div class="vgp-gr">${gr}</div><div class="vgp-cks">${l2.map(n => ck(n, g.mala[n])).join('')}</div>`).join('')}
+      ${g.extra.length ? `<div class="vgp-gr">Seus itens</div><div class="vgp-cks">${g.extra.map(n => ck(n, g.mala[n])).join('')}</div>` : ''}
+      <form class="vg-add vgp-add" data-f="vgpMalaAdd" data-id="${esc(id)}"><input id="vgpMalaIn" placeholder="Outro item" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr na mala">${ic('plus')}</button></form></div>
+    <div class="vgp-sec"><h3>Documentos e reservas</h3><div class="vgp-docs">${DOCS_VG.map(([ico, n]) => `<button class="${g.docs[n] ? 'on' : ''}" data-a="vgpDoc" data-id="${esc(id)}" data-v="${n}"><i>${ic(g.docs[n] ? 'check' : ico)}</i><b>${n}</b><small>${g.docs[n] ? 'Resolvido' : 'Pendente'}</small></button>`).join('')}</div></div>
+    <div class="vgp-sec"><h3>Orçamento</h3><div class="vgp-orc"><label><span>Quero gastar até</span><input type="number" inputmode="decimal" data-vg="orc" data-id="${esc(id)}" value="${esc(g.orc)}" placeholder="R$ 0"></label><div><span>Já gastei</span><b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b></div></div>
+      ${orc ? `<div class="vgp-bar ${gasto > orc ? 'passou' : ''}"><i style="width:${Math.min(100, Math.round(gasto / orc * 100))}%"></i></div><p class="nota">${gasto > orc ? `Passou ${brl(gasto - orc)} do planejado` : `Sobram ${brl(orc - gasto)}`}</p>` : ''}</div>
+    <div class="acoes"><button class="btn sec2" data-a="vgpVoltar" data-id="${esc(id)}">Voltar ao lugar</button></div>`, 'ficha vgp');
+}
+function plannerRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel.vgp'); if (!pn) return; const st = pn.scrollTop; abrirPlanner(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
+function vgpForm(id, i, d0) { const g = vgDe(id), x = i != null ? g.it[+i] : null;
+  abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'Atividade', obr: 1, ph: 'Ex.: museu, praia, jantar' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
+    valores: x ? Object.assign({}, x) : { d: d0 != null ? d0 : g.ini || '' },
+    salvar: o => { const g2 = vgDe(id), item = { t: String(o.t || '').trim().slice(0, 80), d: o.d || '', h: o.h || '', ok: x ? x.ok : 0 }; if (!item.t) return; if (x) g2.it[+i] = item; else g2.it.push(item); salvarVg(id, g2, x ? 'Atividade salva ✓' : 'No itinerário ✓'); setTimeout(() => abrirPlanner(id), 40); },
+    excluir: x && (() => { const g2 = vgDe(id); g2.it.splice(+i, 1); salvarVg(id, g2, 'Tirado do itinerário'); setTimeout(() => abrirPlanner(id), 40); }) }); }
 /* ===================== Lista de compras ===================== */
 const SECOES_COMPRA = [['Hortifrúti', '🥬', /banana|maç|maca|laranja|limão|limao|tomate|alface|cebola|alho|batata|cenoura|fruta|verdura|legume|abacate|mamão|mamao|uva|morango|pimentão|pimentao|cheiro|couve|brócolis|brocolis|abobrinha|pepino|melancia|abacaxi/i],
   ['Padaria', '🥖', /pão|pao|pães|bisnaga|bolo|torrada|croissant|rosca/i], ['Carnes', '🥩', /carne|frango|peixe|linguiça|linguica|bife|patinho|alcatra|picanha|salsicha|hambúrguer|hamburguer|carne moída|peito|coxa|filé|file|ovo|ovos/i],
@@ -16839,8 +16857,11 @@ function ideiaTriagem() { const l = ideias(), n = l[0];
     <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
 }
 Object.assign(ACOES, {
-  rtOk: ({ id, i }) => { const v = roteiros(), l = v[id] || []; if (l[+i]) l[+i].ok = !l[+i].ok; salvarRoteiros(v); vibrar(8); setTimeout(() => fichaRedesenha(id), 30); },
-  rtNovo: ({ id }) => rtForm(id), rtEditar: ({ id, i }) => rtForm(id, i),
+  vgpAbrir: ({ id }) => abrirPlanner(id), vgpVoltar: ({ id }) => abrirFichaLugar(id),
+  vgpNova: ({ id, d }) => vgpForm(id, null, d || ''), vgpEdit: ({ id, i }) => vgpForm(id, i),
+  vgpOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
+  vgpMala: ({ id, v }) => { const g = vgDe(id); g.mala[v] = !g.mala[v]; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
+  vgpDoc: ({ id, v }) => { const g = vgDe(id); g.docs[v] = !g.docs[v]; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
   abrirCompras: () => abrirCompras(),
   cpOk: ({ v }) => { const l = compras(), x = l.find(o => o.a && o.t === v); if (!x) return; x.ok = !x.ok; if (x.ok) { const h = hojeIso(); if (x.u && x.u !== h) x.m = num(x.n) >= 2 ? Math.round((num(x.m) * (num(x.n) - 1) + difDias(x.u, h)) / num(x.n)) : difDias(x.u, h); x.n = num(x.n) + 1; x.u = h; } vibrar(8); salvarCompras(l); abrirCompras(); },
   cpPoe: ({ v }) => { const l = compras(), x = l.find(o => o.t === v); if (x) { x.a = 1; x.ok = 0; x.v = 0; } salvarCompras(l); abrirCompras(); },
@@ -16852,7 +16873,9 @@ Object.assign(ACOES, {
   ideiaNota: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Notas', Object.assign({}, n, { Pasta: '' }), ''); toast('Ficou nas Anotações ✓'); setTimeout(ideiaTriagem, 60); },
   ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
 });
+document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.vg) return; const id = el.dataset.id, g = vgDe(id); g[el.dataset.vg] = el.value; salvarVg(id, g); setTimeout(() => plannerRedesenha(id), 30); }, true);
 document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-f]'); if (!f) return;
+  if (f.dataset.f === 'vgpMalaAdd') { e.preventDefault(); const i = $('vgpMalaIn'), t = i && i.value.trim(), id = f.dataset.id; if (!t) return; const g = vgDe(id); if (!g.extra.includes(t)) g.extra.push(maiuscula(t.slice(0, 40))); salvarVg(id, g); setTimeout(() => { plannerRedesenha(id); $('vgpMalaIn')?.focus({ preventScroll: true }); }, 40); }
   if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
     v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
     salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
