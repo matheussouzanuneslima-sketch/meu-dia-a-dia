@@ -96,7 +96,7 @@ const noiteHor = () => { const [a, b] = String(cfg('EscuroHoras', '19h às 6h'))
 const escuro = () => { const t = cfg('Tema', 'Claro'); return t === 'Escuro' || (t === 'Pelo horário' ? noiteHor() : t !== 'Claro' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
 const CORES_APP = {
-  'Caramelo': { acc: '#c2410c', accE: '#c2410c', g1: '#1f1a17', g2: '#3a2f29', tint: '#ffe4cf', txt: '#c2410c', tintE: 'rgba(251,146,60,.16)', txtE: '#fdba74' },
+  'Caramelo': { acc: '#fa5f1a', accE: '#fa5f1a', g1: '#252525', g2: '#3a3634', tint: '#ffe6d9', txt: '#d9480f', tintE: 'rgba(250,95,26,.16)', txtE: '#fd9a6a' },
   'Azul petróleo': { acc: '#0b4f6c', accE: '#1f7ea6', g1: '#0b4f6c', g2: '#1b86a8', tint: '#e0f2fe', txt: '#0b4f6c', tintE: 'rgba(56,189,248,.14)', txtE: '#7dd3fc' },
   'Verde': { acc: '#15803d', accE: '#16a34a', g1: '#14532d', g2: '#22a35a', tint: '#dcfce7', txt: '#166534', tintE: 'rgba(34,197,94,.16)', txtE: '#86efac' },
   'Roxo': { acc: '#6d28d9', accE: '#7c3aed', g1: '#4c1d95', g2: '#8b5cf6', tint: '#ede9fe', txt: '#5b21b6', tintE: 'rgba(139,92,246,.18)', txtE: '#c4b5fd' },
@@ -310,7 +310,7 @@ function aplicarCor(previa) {
   st.setProperty('--grad2', c.g2);
   st.setProperty('--acc2', e ? c.tintE : c.tint);
   st.setProperty('--acct', e ? c.txtE : c.txt);
-  const nome = previa || cfg('Cor', 'Caramelo'), pr = ct ? c.base : nome === 'Caramelo' ? (e ? '#e0703c' : '#c2410c') : (e ? c.txtE : c.acc);
+  const nome = previa || cfg('Cor', 'Caramelo'), pr = ct ? c.base : nome === 'Caramelo' ? (e ? '#fb6a2c' : '#fa5f1a') : (e ? c.txtE : c.acc);
   st.setProperty('--sel', pr); st.setProperty('--pri', pr); st.setProperty('--sel-tx', ct ? (corClara(pr) ? '#1a1a1a' : '#fff') : e && nome !== 'Caramelo' ? '#111' : '#fff');
   E.corPrevia = previa || ''; E.corTema = pr;
   try { aplicarFonte(); aplicarLogo(); aplicarTemaPronto(); } catch {}

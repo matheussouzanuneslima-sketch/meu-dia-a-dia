@@ -7241,3 +7241,55 @@
   /* Card da planta (Início e Jardim): fundo escuro de verdade no claro (estava branco com texto branco) */
   :root[data-theme="light"] #main .card.jd-pl:not(.sede) { background: radial-gradient(circle at calc(100% + 30px) -40px, transparent 109px, rgba(255,255,255,.08) 110px, transparent 111px), linear-gradient(140deg, #34302d, #25221f 55%, #1d1b19) !important; color: #fff !important; }
   :root[data-theme="light"] #main .card.jd-pl.sede { background: linear-gradient(135deg, #8a6a3c, #5e4524) !important; color: #fff !important; }
+  /* Claro + Caramelo (paleta grafite, branco e laranja): tudo em preto, branco e cinza. Os cards de destaque ficam grafite (texto branco legível)
+     e a Início usa o preto da paleta em vez do laranja do céu, para combinar com as outras telas. */
+  html:root[data-theme="light"] body[data-cor="Caramelo"] { --sd-cor: #262626; --sd-gr: linear-gradient(135deg, #3b3734, #1d1b19); --sd-sombra: rgba(29, 27, 25, .45); }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.seudia.com-cena, .seudia, .suaagenda.com-cena, .ag-hero[class*="ceu-"], .ag-hero, .saldo2.escuro, .gy-hero, .card.dest-esc, .dest-esc) {
+    --sd-bg: linear-gradient(140deg, #3b3734, #26231f 55%, #1d1b19); --h1: #2f2b28; --h2: #1d1b19;
+    background: linear-gradient(140deg, #3b3734, #26231f 55%, #1d1b19) !important; color: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 36px -22px rgba(29,27,25,.6) !important; border: 0 !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] :is(.sd-mor, .agh-mor) { opacity: .35; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] :is(.sd-astro, .agh-astro) { opacity: .5; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .ag-hero .cd .go, html:root[data-theme="light"] body[data-cor="Caramelo"] .gy-bts .gy-pri { color: #1d1b19 !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .gy-hero::before, html:root[data-theme="light"] body[data-cor="Caramelo"] .gy-hero::after, html:root[data-theme="light"] body[data-cor="Caramelo"] .saldo2.escuro::before, html:root[data-theme="light"] body[data-cor="Caramelo"] .saldo2.escuro::after { opacity: .25; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .ops-ag .dest-vidro:first-child { color: #1d1b19 !important; }
+  /* textos fracos: dias futuros dos hábitos e detalhes dentro dos cards */
+  html:root[data-theme="light"] .stk-d.fut { color: #8b847e !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .bnav button.on { background: #e2dfda !important; background-image: none !important; color: #1d1b19 !important; box-shadow: none !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .bnav button.on :is(.ico, .ico svg.i, span) { color: #1d1b19 !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .gy-hero::before { background: radial-gradient(rgba(255,255,255,.18), rgba(255,255,255,0) 68%) !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .gy-bts .gy-pri, html:root[data-theme="light"] body[data-cor="Caramelo"] #main .gy-bts .gy-pri svg.i { color: #1d1b19 !important; }
+  html:root[data-theme="light"] #main .stk-d.fut, html:root[data-theme="light"] #main .stk-d.fut * { color: #7d756f !important; opacity: 1 !important; }
+  /* ===== Sistema visual (escala de textos, destaques, ícones, superfícies) ===== */
+  /* Escala de textos: h1 título da tela · h2 título de seção · h3 título de item · texto · legenda */
+  :root { --t-h1: 28px; --t-h2: 17px; --t-h3: 15px; --t-tx: 14px; --t-sm: 12.5px; --t-cap: 11px; }
+  #main .cabeca h1 { font-size: var(--t-h1) !important; letter-spacing: -.8px; line-height: 1.12; }
+  #main .card > .sec:not(.mini), #main .tsec > b, #main .sh2 > b, #main .lg-h { font-size: var(--t-h2) !important; font-weight: 800; letter-spacing: -.2px; text-transform: none; }
+  #main .t > b, #main .ext .t b, #main .tk .t b, #main .lg-vis b { font-size: var(--t-h3); }
+  #main .t > small, #main .ag-meta, #main .t > span:not([class]) { font-size: var(--t-sm); }
+
+  /* Claro + Caramelo (paleta grafite, branco e laranja): destaques com o anel fino no canto (o efeito do card "Guardado em metas") */
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.seudia.com-cena, .seudia, .ag-hero[class*="ceu-"], .ag-hero, .saldo2.escuro, .gy-hero, .card.dest-esc, .dest-esc, .metas-topo, .lk-c) {
+    background: radial-gradient(circle at calc(100% + 30px) -40px, transparent 109px, rgba(255,255,255,.08) 110px, transparent 111px), linear-gradient(140deg, #34302d, #25221f 55%, #1d1b19) !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .lk-c { color: #fff; }
+  /* ícones neutros (a cor fica só onde informa algo) */
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.tile, .hl-ic, .cfg-ic, .ic, .ilu) { background: #f1efec !important; color: #2a2623 !important; border-color: transparent !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.tile, .hl-ic, .cfg-ic, .ic, .ilu) svg.i { color: #2a2623 !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.seudia, .ag-hero, .saldo2, .gy-hero, .dest-esc) :is(.tile, .ic, .ilu) { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.seudia, .ag-hero, .saldo2, .gy-hero, .dest-esc) :is(.tile, .ic, .ilu) svg.i { color: #fff !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .sec::before, html:root[data-theme="light"] body[data-cor="Caramelo"] #main .tsec > b::before, html:root[data-theme="light"] body[data-cor="Caramelo"] #main .sh2 > b::before { background: #1d1b19 !important; }
+  /* menos cinza: trilhos de menus e superfícies internas mais claros */
+  html:root[data-theme="light"] body[data-cor="Caramelo"] { --soft: #f5f4f2; --tab: #ffffff; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.sec-atal, .ag-topo) { background: #fff !important; border: 1px solid rgba(27,24,22,.08) !important; box-shadow: 0 1px 2px rgba(27,24,22,.05) !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main :is(.sec-atal button.on, .ag-topo-ind) { background: #1d1b19 !important; color: #fff !important; box-shadow: none !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .ag-topo button.on { color: #fff !important; }
+
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .lk-c > :first-child:not(img) { filter: grayscale(.85) brightness(.9); }
+  /* Paleta padrão (Caramelo): fundo off-white #F7F0F0, cards brancos, grafite #252525, laranja #FA5F1A só nos detalhes */
+  html:root[data-theme="light"]:has(> body[data-cor="Caramelo"]) { --bg: #f7f0f0; --card: #ffffff; --line: #ece3e2; --soft: #f9f4f3; --soft2: #fbf8f8; --tab: #ffffff; --tx: #252525; --tx2: #4a4545; --sub: #77706e; --acct: #d9480f !important; --sel: #252525 !important; --sel-tx: #fff !important; }
+  html:root[data-theme="light"]:has(> body[data-cor="Caramelo"]) body { background: #f7f0f0 !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"].fosco { --fv: #ffffff; --fb: rgba(37,37,37,.06); --fg1: transparent; --fg2: transparent; --fg3: transparent; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .card { border-color: rgba(37,37,37,.06) !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .bnav button.on { background: #fff0e8 !important; color: #fa5f1a !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .bnav button.on :is(.ico, .ico svg.i, span) { color: #fa5f1a !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] .fab { background: #fa5f1a !important; box-shadow: 0 12px 26px -10px rgba(250,95,26,.7) !important; }
+  html:root[data-theme="light"] body[data-cor="Caramelo"] #main .lk, html:root[data-theme="light"] body[data-cor="Caramelo"] #main .sh2 .lk { color: #d9480f; }
