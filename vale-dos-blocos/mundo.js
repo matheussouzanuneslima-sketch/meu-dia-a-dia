@@ -20,6 +20,7 @@ const BLOCOS = {
   cerca: { tx: 'tabuas', h: 1, f: 'mac', cx: [[6, 0, 6, 10, 16, 10]] }, portaX: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 7, 16, 16, 10]] }, portaXa: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 0, 3, 16, 16]] }, portaZ: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[7, 0, 0, 10, 16, 16]] }, portaZa: { tx: 'porta', h: 1, f: 'mac', d: 'porta', cx: [[0, 0, 0, 16, 16, 3]] },
   mesa: { tx: 'tabuas', h: 0.8, f: 'mac', cx: [[0, 12, 0, 16, 15, 16], [1, 0, 1, 3, 12, 3], [13, 0, 1, 15, 12, 3], [1, 0, 13, 3, 12, 15], [13, 0, 13, 15, 12, 15]] }, cadeira: { tx: 'tabuas', h: 0.6, f: 'mac', cx: [[3, 6, 3, 13, 8, 13], [3, 8, 11, 13, 16, 13], [3, 0, 3, 5, 6, 5], [11, 0, 3, 13, 6, 5], [3, 0, 11, 5, 6, 13], [11, 0, 11, 13, 6, 13]] },
   estante: { t: ['tabuas', 'estante', 'tabuas'], h: 1, f: 'mac' }, tapete: { tx: 'laverm', h: 0.2, cx: [[0, 0, 0, 16, 1, 16]] }, la: { h: 0.5 }, laverm: { h: 0.5 }, laazul: { h: 0.5 }, vaso: { tx: 'tijolo', h: 0.2, cx: [[5, 0, 5, 11, 6, 11]] },
+  bau: { h: 0.6, f: 'mac', luz: 5, cx: [[1, 0, 1, 15, 13, 15]] }, musgo: { h: 1.6, f: 'pic', d: 'pedregulho' }, irrigador: { h: 0.4, cx: [[6, 0, 6, 10, 9, 10], [3, 9, 3, 13, 12, 13]] },
 };
 const NOMEB = Object.keys(BLOCOS), ID = Object.fromEntries(NOMEB.map((k, i) => [k, i]));
 const BI = NOMEB.map(k => BLOCOS[k]);
@@ -59,6 +60,9 @@ function texturasFixas() {
   regBloco('tijolo', r => { r('#d8c8bc', 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) for (let x = y % 8 ? -4 : 0; x < 16; x += 8) { r('#c4604a', x, y, 7, 3); r('#dc7c60', x, y, 7, 1); } });
   regBloco('vidro', (r, d, g) => { g.clearRect(0, 0, 16, 16); r('#d4f0f8', 0, 0, 16, 1); r('#d4f0f8', 0, 0, 1, 16); r('#a4d0e0', 0, 15, 16, 1); r('#a4d0e0', 15, 0, 1, 16); for (let i = 0; i < 5; i++) { r('#ffffff', 3 + i, 8 - i); r('#ffffff', 9 + i, 13 - i); } });
   regBloco('neve', r => granula(r, ['#f4f8ff', '#e2ebf8', '#ffffff'], 6, 30)); regBloco('neveL', r => { pedraBase(r, 7); r('#f4f8ff', 0, 0, 16, 4); for (let x = 0; x < 16; x += 2) r('#e2ebf8', x, 4, 2, Math.floor(ruido(x, 1) * 3)); });
+  regBloco('bau', r => { tab(r); r('#7a4a28', 0, 0, 16, 2); r('#7a4a28', 0, 14, 16, 2); r('#7a4a28', 0, 0, 2, 16); r('#7a4a28', 14, 0, 2, 16); r('#ffd040', 0, 7, 16, 2); r('#fff0a0', 6, 6, 4, 4); r('#6a3f20', 7, 7, 2, 2); });
+  regBloco('musgo', r => { pg(r); for (let i = 0; i < 26; i++) r(i % 2 ? '#5c8a4c' : '#7cac5c', Math.floor(ruido(i, 31) * 15), Math.floor(ruido(31, i) * 15), 2, 1); });
+  regBloco('irrigador', r => { r('#b8643c', 0, 0, 16, 16); r('#e08c5c', 0, 0, 16, 5); r('#ffc49c', 2, 1, 8, 1); r('#5cb0ec', 4, 5, 2, 2); r('#5cb0ec', 10, 5, 2, 2); r('#8a4424', 0, 14, 16, 2); });
   regBloco('porta', (r, d, g) => { r('#a8703c', 0, 0, 16, 16); r('#c48c50', 1, 1, 14, 14); for (const y of [2, 9]) { r('#8a5428', 2, y, 5, 5); r('#8a5428', 9, y, 5, 5); r('#b47c44', 3, y + 1, 4, 4); r('#b47c44', 10, y + 1, 4, 4); } r('#ffd040', 13, 7, 2, 2); });
   regBloco('estante', r => { tab(r); for (const y of [2, 9]) { r('#6a4428', 1, y, 14, 5); let x = 1; for (const [c, l] of [['#d04c5c', 2], ['#4a8ae0', 3], ['#ffd040', 1], ['#4c9a34', 2], ['#8a5ac0', 2], ['#e8e4f0', 2], ['#e8902c', 2]]) { r(c, x, y + (x % 3 ? 0 : 1), l, x % 3 ? 5 : 4); x += l; } } });
   for (const [n, a, b, c] of [['la', '#f0ecf4', '#dcd4e4', '#ffffff'], ['laverm', '#d0405a', '#b02c46', '#ea6478'], ['laazul', '#4468c8', '#3450a4', '#6c90ec']]) regBloco(n, r => granula(r, [a, b, c, a], 9, 50));
@@ -100,7 +104,22 @@ const poe = (x, y, z, id) => { if (x >= 0 && z >= 0 && y >= 0 && x < N && z < N 
 const VILA = { x: 74, z: 69, y: 33 }, CORACAO = { x: 72, y: 9, z: 30 };
 const topo = (x, z) => { for (let y = ALT - 1; y > 0; y--) { const b = W[ix(x, y, z)]; if (SOLIDO[b] && b !== ID.folhas) return y; } return 0; };
 
-function geraMundo(sem) {
+// Ruínas com baú: 4 na superfície e 8 salas enterradas. `pula(i, x, y, z)` deixa de fora as que cairiam em cima de algo já construído.
+let BAUS = [];
+function ruinas(alt, pula) {
+  BAUS = []; const usados = [];
+  for (let i = 0; i < 12; i++) { const fundo = i > 3; let o = null; for (let t = 0; t < 90 && !o; t++) {
+    const x = 14 + Math.floor(h2(i, 700 + t, 1) * (N - 28)), z = 14 + Math.floor(h2(i, 700 + t, 2) * (N - 28)), a = alt[x + z * N], y = fundo ? 7 + Math.floor(h2(i, 700 + t, 3) * 16) : a;
+    if (fundo ? a < y + 10 || Math.hypot(x - CORACAO.x, z - CORACAO.z) < 17 : a < MAR + 3 || a > 44 || (Math.abs(x - VILA.x) < 33 && Math.abs(z - VILA.z) < 23) || [[-3, -3], [3, 3], [-3, 3], [3, -3]].some(([p, q]) => Math.abs(alt[x + p + (z + q) * N] - a) > 2)) continue;
+    if (usados.some(u => Math.hypot(u.x - x, u.z - z) < 13)) continue; o = { x, y: y + 1, z, fundo };
+  }
+  if (o) usados.push(o); if (!o || pula(i, o)) { BAUS.push(null); continue; } BAUS.push(o); const { x, z } = o, Y = o.y - 1;
+  for (let p = -3; p <= 3; p++) for (let q = -3; q <= 3; q++) { const b = Math.abs(p) === 3 || Math.abs(q) === 3, m = () => h2(x + p, Y + 50, z + q) > 0.5 ? ID.musgo : ID.pedregulho; poe(x + p, Y, z + q, m());
+    if (fundo) { for (let y = 1; y < 5; y++) poe(x + p, Y + y, z + q, b && !(p === 0 && y < 3) ? m() : 0); poe(x + p, Y + 5, z + q, m()); }
+    else { const h = b ? Math.floor(h2(x + p, 7, z + q) * 4.6) : 0; for (let y = 1; y < 7; y++) poe(x + p, Y + y, z + q, y <= h && !(p === 0 && q === 3) ? (h2(x + p, y, z + q) > 0.5 ? ID.musgo : ID.pedregulho) : 0); for (let y = Y - 1; y > Y - 4; y--) if (!SOLIDO[pega(x + p, y, z + q)]) poe(x + p, y, z + q, ID.pedregulho); } }
+  poe(x, Y + 1, z, ID.bau); if (fundo) for (const [p, q] of [[-2, -2], [2, 2]]) poe(x + p, Y + 1, z + q, ID.cogumelo); }
+}
+function geraMundo(sem, pula = () => false) {
   SEM = sem | 0; W.fill(0); const alt = new Uint8Array(NN);
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
     const r = Math.hypot(x - 72, z - 72) / 72 + (n2(x / 14, z / 14, 60) - 0.5) * 0.18, ilha = sv(clamp((1 - r) / 0.24, 0, 1));
@@ -131,7 +150,7 @@ function geraMundo(sem) {
   const C = CORACAO; for (let y = -7; y <= 7; y++) for (let z = -9; z <= 9; z++) for (let x = -9; x <= 9; x++) { const d = Math.hypot(x, y * 1.35, z); if (d < 9 && C.y + y > 0) poe(C.x + x, C.y + y, C.z + z, d < 7 ? 0 : d < 7.9 ? ID.cristal : ID.pedra); }
   for (const [x, z, a] of [[-4, 2, 3], [3, -4, 4], [4, 3, 2], [-3, -4, 2]]) for (let y = -5; y < -5 + a; y++) poe(C.x + x, C.y + y, C.z + z, ID.cristal);
   for (let y = -6; y < 0; y++) poe(C.x, C.y + y, C.z, ID.cristal); poe(C.x, C.y, C.z, ID.coracao);
-  vila();
+  vila(); ruinas(alt, pula);
   // árvores e plantinhas
   const longe = (x, z) => Math.abs(x - VILA.x) > 21 || Math.abs(z - VILA.z) > 13;
   for (let z = 3; z < N - 3; z++) for (let x = 3; x < N - 3; x++) {
