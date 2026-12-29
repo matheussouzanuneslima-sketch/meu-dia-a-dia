@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '428', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '429', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4167,7 +4167,7 @@ function resultadosLugares() {
   const prox = ls.filter(l => l.Status !== 'Visitado' && l.Data && l.Data >= hojeIso()).sort((a, b) => a.Data.localeCompare(b.Data))[0];
   const pf = prox && fotosLugar(prox)[0];
   return `${prox ? `<div class="sh2"><b>Próximo passeio</b></div><div class="lg-foto" data-a="verLugar" data-id="${esc(prox.ID)}" style="${fundoLugar(prox, pf)}">${pf ? '' : ic('pin')}<span class="vidro tg">${quandoLugar(prox.Data)}</span>
-      <div class="tx"><div><small>${esc(semCurta(prox.Data))}, ${fmtCurto(prox.Data)}</small><b>${esc(prox.Nome)}</b><span>${esc([prox.Categoria, prox.Cidade].filter(Boolean).join(' · '))}</span></div><a class="vidro" href="${mapaLugar(prox)}" target="_blank" rel="noopener">${ic('map')}Mapa</a></div></div>` : ''}
+      <div class="tx"><div><small>${esc(semCurta(prox.Data))}, ${fmtCurto(prox.Data)}</small><b>${esc(prox.Nome)}</b><span>${esc([prox.Categoria, prox.Cidade].filter(Boolean).join(' · '))}</span></div></div></div>` : ''}
     ${quero.filter(l => l !== prox).length ? `<div class="sh2"><b>Quero ir</b><button class="lk" data-a="lgTodos" data-v="1">Ver todos · ${quero.length} →</button></div><div class="lg-grade">${quero.filter(l => l !== prox).map(cardLugar).join('')}</div>` : ''}
     ${vis.length ? `<div class="sh2"><b>Já fui</b><button class="lk" data-a="lgTodos" data-v="1">${plural(vis.length, 'lugar', 'lugares')}</button></div><div class="lg-vis">${vis.map(l => { const f = fotosLugar(l)[0];
       return `<button data-a="verLugar" data-id="${esc(l.ID)}"><i style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}</i><b>${esc(l.Nome)}</b><small>${esc(l.Cidade || l.Categoria || '')}</small></button>`; }).join('')}</div>` : ''}`;
