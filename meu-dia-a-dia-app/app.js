@@ -3647,12 +3647,13 @@ function cursosEst() {
     `<div class="est-curso" data-a="editarCurso" data-id="${esc(c.ID)}"><span class="cdot ${(ST_CURSO[c.Status] || 'pn')}"></span><div class="t"><b>${esc(c.Nome)}</b><small>${esc(c.Status || 'A fazer')}</small></div>${c.Link ? `<a class="lk2" href="${esc(urlSegura(c.Link))}" target="_blank" rel="noopener" aria-label="Abrir o curso" onclick="event.stopPropagation()">${ic('chev')}</a>` : ''}</div>`).join('')}`).join('') : '<div class="card vazio">Nenhum curso ainda. Toque em "+ curso".</div>'}`;
 }
 function telaDisciplina(nome, s) {
+  const ed = !!(E.estEd || {})[nome], ea = `data-d="${esc(nome)}" data-s="${s}"`;
   const f = facCfg(), r = resumoDisc(nome, s), info = discInfo()[nome] || {}, c = corDisc(nome), hoje = hojeIso();
   const linha = a => { const s2 = estadoAtividade(a), ent = a.Status === 'Entregue', atr = !ent && a.Data && a.Data < hoje, [te, tc] = tipoAv(a.Tipo);
     return `<div class="est-av av2 ${ent ? 'feito' : ''} ${atr ? 'atr' : ''}" style="--tc:${tc}"><span class="av2-ic">${te}</span>
       <div class="t" data-a="editarAtividade" data-id="${esc(a.ID)}"><b>${esc(a.Titulo)}</b><small><span class="av2-q">${a.Data ? (ent ? 'Entregue' : atr ? 'Atrasada' : s2.t) + ' · ' + fmtCurto(a.Data) : 'Sem data'}</span><span class="av2-v">${ic('trophy')} vale peso ${pesoDe(a)}</span></small></div>
       <button class="nt ${temNota(a) ? '' : 'sem'}" data-a="estNota" data-id="${esc(a.ID)}" aria-label="Lançar nota">${temNota(a) ? `<b>${fmtNota(num(a.Nota))}</b>` : '<span>+ nota</span>'}</button>
-      <button class="ck" data-a="estEntregar" data-id="${esc(a.ID)}" aria-label="${ent ? 'Desmarcar' : 'Marcar entregue'}">${ent ? ic('check') : ''}</button></div>`; };
+      ${ed ? `<button class="lf-ckb" data-a="editarAtividade" data-id="${esc(a.ID)}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="estAvTira" data-id="${esc(a.ID)}" aria-label="Apagar">${ic('x')}</button>` : `<button class="ck" data-a="estEntregar" data-id="${esc(a.ID)}" aria-label="${ent ? 'Desmarcar' : 'Marcar entregue'}">${ent ? ic('check') : ''}</button>`}</div>`; };
   const grupos = [['atr', 'Atrasadas', '#dc2626', r.at.filter(a => a.Status !== 'Entregue' && a.Data && a.Data < hoje)], ['fazer', 'A fazer', '#e0a326', r.at.filter(a => a.Status !== 'Entregue' && !(a.Data && a.Data < hoje))], ['ok', 'Entregues', '#16a34a', r.at.filter(a => a.Status === 'Entregue')]].filter(g => g[3].length);
   let calc = '';
   let calcE = '💡';
@@ -3661,16 +3662,16 @@ function telaDisciplina(nome, s) {
   if (r.precisa != null) calc = r.precisa <= 0 ? `Você já garantiu a média ${fmtNota(f.min)} nesta matéria.` : r.precisa > 10 ? `Nem com 10 no que falta dá para chegar a ${fmtNota(f.min)}. Vale conversar com o professor.` : `Para fechar com média ${fmtNota(f.min)}, você precisa de <b>${fmtNota(r.precisa)}</b> em média no que falta.`;
   else if (r.fechada && r.media != null) calc = r.media >= f.min ? `Matéria fechada com ${fmtNota(r.media)}. Aprovado!` : `Matéria fechada com ${fmtNota(r.media)}, abaixo de ${fmtNota(f.min)}.`;
   const cp = capaDisc(nome);
-  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${urlCss(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span></div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button><div><h1 style="color:#fff">${esc(nome)}</h1><small>${[rotPerH(s), esc(info.prof || ''), esc(info.hor || '')].filter(x => x && x !== '').join(' · ')}</small></div><button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}" aria-label="Editar disciplina">${ic('pen')}</button></div>
+  return `<div class="est-banner ${cp ? '' : 'mesh'}" style="${cp ? `background-image:url('${urlCss(cp)}')` : `background:${meshDe(c)}`}"><span class="est-emo">${emojiDisc(nome)}</span>${ed ? `<button class="lf-capa est-capa" data-a="estCampo" ${ea} data-v="capa">${ic('camera')}${cp ? 'Trocar capa' : 'Pôr capa'}</button>` : ''}</div><div class="est-topo sobre"><button class="ibtn" data-a="estVoltar" aria-label="Voltar">${ic('chevl')}</button>${ed ? `<button class="est-edn" data-a="estCampo" ${ea} data-v="nome"><h1 style="color:#fff">${esc(nome)}</h1><small>${[esc(info.prof || ''), esc(info.hor || '')].filter(Boolean).join(' · ') || '+ professor e horário'} ${ic('pen')}</small></button>` : `<div><h1 style="color:#fff">${esc(nome)}</h1><small>${[rotPerH(s), esc(info.prof || ''), esc(info.hor || '')].filter(x => x && x !== '').join(' · ')}</small></div>`}<button class="ibtn foco-mini" data-a="focoDe" data-d="${esc(nome)}" aria-label="Modo foco" title="Modo foco">${ic('timer')}</button><button class="ibtn ${ed ? 'on' : ''}" data-a="estModo" ${ea} aria-label="${ed ? 'Pronto' : 'Editar'}">${ic(ed ? 'check' : 'pen')}</button></div>${ed ? `<div class="est-edbar"><button class="fx-eddet" data-a="estCampo" ${ea} data-v="visual">${emojiDisc(nome)} Ícone e cor</button><button class="fx-eddet" data-a="estCampo" ${ea} data-v="sem">${ic('cap')} Semestre</button></div>` : ''}
   <div class="est-nums en2" style="--c:${c}"><div class="en2-m ${r.media != null && r.media < f.min ? 'baixo' : ''}" style="--pe:${r.media == null ? 0 : Math.min(100, r.media * 10)}"><small>MÉDIA</small><b>${fmtNota(r.media)}</b><i></i></div><div><small>ENTREGAS</small><b>${r.feitas}/${r.at.length}</b><span class="en2-b"><i style="width:${r.at.length ? Math.round(r.feitas / r.at.length * 100) : 0}%"></i></span></div><div class="faltas"><small>FALTAS</small><span><button data-a="estFalta" data-d="${esc(nome)}" data-n="-1" aria-label="Menos uma falta">−</button><b>${num(info.faltas) || 0}</b><button data-a="estFalta" data-d="${esc(nome)}" data-n="1" aria-label="Mais uma falta">+</button></span></div></div>
   ${calc ? `<div class="est-calc call2" style="--c:${c}"><span>${calcE}</span><div>${calc}</div></div>` : ''}
   <div class="card av2-card"><div class="sec">Avaliações <button class="lk" data-a="estNovaAv" data-d="${esc(nome)}" data-s="${s}">+ adicionar</button></div>
     ${grupos.length ? `<div class="av2-cols">${grupos.map(([k, n, cor, xs]) => `<div class="av2-g ${k}"><div class="av2-h" style="--g:${cor}"><i></i>${n}<em>${xs.length}</em></div>${xs.map(linha).join('')}</div>`).join('')}</div>` : '<p class="nota">Nenhuma avaliação ainda. Toque em "+ adicionar".</p>'}
     <div class="rapido" style="margin:12px 0 0"><input id="estRapido" placeholder="Rápido: prova 26/11 peso 5" autocomplete="off" enterkeyhint="go"><button class="btns" data-a="estRapido" data-d="${esc(nome)}" data-s="${s}">Lançar</button></div></div>
-  ${info.anot ? `<div class="card" data-a="estEditarDisc" data-d="${esc(nome)}" data-s="${s}"><div class="sec">Anotações rápidas <span class="lk">editar</span></div><p class="est-anot">${esc(info.anot).replace(/\n/g, '<br>')}</p></div>` : ''}
+  ${info.anot || ed ? `<div class="card" data-a="estCampo" ${ea} data-v="anot"><div class="sec">Anotações rápidas <span class="lk">${info.anot ? 'editar' : '+ adicionar'}</span></div>${info.anot ? `<p class="est-anot">${esc(info.anot).replace(/\n/g, '<br>')}</p>` : ''}</div>` : ''}
   ${cartaoFlash(nome)}
   ${paginasDisc(nome)}
-  <button class="est-fix" data-a="estFixar" data-d="${esc(nome)}">${info.fix ? '★ Fixada nos atalhos · tirar' : '☆ Fixar nos atalhos'}</button>`;
+  <button class="est-fix" data-a="estFixar" data-d="${esc(nome)}">${info.fix ? '★ Fixada nos atalhos · tirar' : '☆ Fixar nos atalhos'}</button>${ed ? `<button class="lf-exc" data-a="estExcluir" ${ea}>${ic('trash')}Excluir matéria</button>` : ''}`;
 }
 const capaDisc = nome => cfg('CapaDisc:' + nome, '');
 function paginasDisc(nome) {
@@ -3679,14 +3680,16 @@ function paginasDisc(nome) {
     ${ns.length ? ns.map(n => `<div class="pg2" style="--n:0"><span class="pg2-e">${iconeNota(n)}</span><span class="pg2-t" data-a="verNota" data-id="${esc(n.ID)}">${esc(tituloNota(n))} <small>${esc(quandoNota(n))}</small></span></div>`).join('') : `<button class="bn-vazio" data-a="discPagina" data-d="${esc(nome)}">Nenhuma página. Crie uma com o modelo de Aula.</button>`}</div>`;
 }
 function salvarDisc(nome, dados, msg) { const o = discInfo(); o[nome] = Object.assign({}, o[nome] || {}, dados); salvarConfig({ Disciplinas: JSON.stringify(o) }, msg || ''); }
-function abrirDisc(nome, s) {
+function abrirDisc(nome, s, so) {
   const d = nome ? discInfo()[nome] || {} : {};
+  const vals = { Nome: nome || '', Semestre: d.semestre || s || facCfg().atual, Prof: d.prof || '', Hor: d.hor || '', Capa: nome ? capaDisc(nome) : '', Cor: d.cor || '', Anot: d.anot || '', Emoji: d.emoji || (nome ? emojiDisc(nome) : '') };
   abrirForm({
-    titulo: nome ? 'Editar disciplina' : 'Nova disciplina',
+    titulo: so ? so.t : nome ? 'Editar disciplina' : 'Nova disciplina',
     campos: [{ k: 'Nome', l: 'Disciplina', obr: 1, ph: 'Ex.: Banco de Dados' }, { k: 'Semestre', l: 'Semestre', t: 'num', meia: 1 }, { k: 'Prof', l: 'Professor', meia: 1 },
-      { k: 'Hor', l: 'Dias e horário', ph: 'Ex.: seg e qua, 19h' }, { k: 'Capa', l: 'Capa da matéria', t: 'capa', busca: 'lugar', ic: 'cap', ajuda: 'Uma foto, imagem da internet ou link. Aparece nos atalhos e no topo da matéria.' }, { k: 'Emoji', l: 'Ícone', t: 'visual', op: EMOJIS_DISC, prev: e => `<span style="font-size:24px">${e}</span>`, cls: 'emo-pick', recolhe: 0 }, { k: 'Cor', l: 'Cor', t: 'cor' }, { k: 'Anot', l: 'Anotações rápidas', t: 'area', ph: 'Conteúdo da prova, links, combinados…' }],
-    valores: { Nome: nome || '', Semestre: d.semestre || s || facCfg().atual, Prof: d.prof || '', Hor: d.hor || '', Capa: nome ? capaDisc(nome) : '', Cor: d.cor || '', Anot: d.anot || '', Emoji: d.emoji || (nome ? emojiDisc(nome) : '') },
+      { k: 'Hor', l: 'Dias e horário', ph: 'Ex.: seg e qua, 19h' }, { k: 'Capa', l: 'Capa da matéria', t: 'capa', busca: 'lugar', ic: 'cap', ajuda: 'Uma foto, imagem da internet ou link. Aparece nos atalhos e no topo da matéria.' }, { k: 'Emoji', l: 'Ícone', t: 'visual', op: EMOJIS_DISC, prev: e => `<span style="font-size:24px">${e}</span>`, cls: 'emo-pick', recolhe: 0 }, { k: 'Cor', l: 'Cor', t: 'cor' }, { k: 'Anot', l: 'Anotações rápidas', t: 'area', ph: 'Conteúdo da prova, links, combinados…' }].filter(c => !so || so.k.includes(c.k)),
+    valores: vals,
     salvar: o => {
+      if (so) o = Object.assign({}, vals, o);
       const novo = String(o.Nome).trim(), sem = num(o.Semestre) || facCfg().atual, info = discInfo(), antes = info[nome] || {};
       if (nome && novo !== nome) { delete info[nome]; const muda = T('Atividades').filter(a => a.Disciplina === nome).map(a => Object.assign({}, a, { Disciplina: novo })); if (muda.length) salvarLista('Atividades', muda, ''); }
       info[novo] = Object.assign({ trilha: trilhaAtual() }, antes, { semestre: sem, prof: o.Prof, hor: o.Hor, cor: o.Cor, anot: o.Anot, emoji: o.Emoji || '' });
@@ -3694,7 +3697,7 @@ function abrirDisc(nome, s) {
       const capas = {}; if ((o.Capa || '') !== (nome ? capaDisc(nome) : '')) capas['CapaDisc:' + novo] = o.Capa || ''; if (nome && novo !== nome && capaDisc(nome)) { capas['CapaDisc:' + novo] = o.Capa || capaDisc(nome); capas['CapaDisc:' + nome] = ''; }
       fecharVeu(); E.est = nome ? { v: 'disc', disc: novo, sem } : { v: 'geral', sem }; lembrarEst(); salvarConfig(Object.assign({ Disciplinas: JSON.stringify(info) }, capas), 'Disciplina salva ✓');
     },
-    excluir: nome && (() => { const info = discInfo(); delete info[nome]; fecharVeu(); E.est = { v: 'sem', sem: s }; salvarConfig({ Disciplinas: JSON.stringify(info) }, 'Disciplina removida (as avaliações continuam salvas)'); }),
+    excluir: !so && nome && (() => { const info = discInfo(); delete info[nome]; fecharVeu(); E.est = { v: 'sem', sem: s }; salvarConfig({ Disciplinas: JSON.stringify(info) }, 'Disciplina removida (as avaliações continuam salvas)'); }),
   });
 }
 /** "prova 26/11 peso 5" → avaliação. */
@@ -6745,10 +6748,14 @@ const ACOES = {
   gyAddEx: () => { const v = String(($('gyNovoEx') || {}).value || '').trim(); if (!v) return; const u = ultimaVez(v), ul = u && u[u.length - 1]; mudarSessao(s => { s.ex.push({ e: maiuscula(v), sets: [...Array(ul ? num(ul.Series) || 3 : 3)].map(() => ({ kg: ul ? ul.Carga || '' : '', r: ul ? ul.Reps || '' : '', ok: false })) }); }); setTimeout(() => { const p = $('veu').querySelector('.painel'); if (p) p.scrollTop = p.scrollHeight; }, 50); },
   gyFinalizar: () => finalizarSessao(),
   gyCancelar: () => { if (!E.gyConf) { E.gyConf = 1; setTimeout(() => { E.gyConf = 0; }, 2500); return toast('Toque de novo na lixeira para descartar o treino.'); } ls.set(SESSAO_LS, null); clearInterval(abrirSessao.t); fecharVeu(); toast('Treino descartado'); },
-  gyRotinas: () => abrirRotinas(), gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
+  gyRotinas: () => abrirRotinas(),
+  gyModo: () => { E.gyEd = !E.gyEd; vibrar(8); render(); },
+  gyRotUma: ({ v }) => abrirRotinas(v),
+  gyRotNova: () => { abrirRotinas('x'); const id = uid(); E.rotEd.push({ id, n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); E.rotSo = id; desenharRotinas(); },
+  gyRotApaga: ({ v }) => { const r = rotinasTreino().find(x => x.id === v); if (!r || !confirm(`Apagar a rotina ${r.n}${r.nome ? ' · ' + r.nome : ''}?`)) return; salvarConfig({ RotinasTreino: JSON.stringify(rotinasTreino().filter(x => x.id !== v)) }, 'Rotina apagada'); }, gyRotMais: () => { lerRotinasEd(); E.rotEd.push({ id: uid(), n: String.fromCharCode(65 + E.rotEd.length), nome: '', ex: [{}] }); desenharRotinas(); },
   gyExMais: ({ i }) => { lerRotinasEd(); E.rotEd[i].ex.push({}); desenharRotinas(); const l = document.querySelectorAll(`[data-rx^="${i}."][data-rx$=".e"]`); const u = l[l.length - 1]; if (u) { u.focus(); u.scrollIntoView({ block: 'center', behavior: 'smooth' }); } },
   gyExTirar: ({ i, j }) => { lerRotinasEd(); E.rotEd[i].ex.splice(j, 1); desenharRotinas(); },
-  gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
+  gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); if (E.rotSo) { salvarRotinas(); return; } desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
   chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
   chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
   jogoCobra: () => jogoCobra(), x3Casa: ({ i }) => x3Casa(i), x3Nova: () => x3Comecar(), x3Sair: () => { const S = E.x3; if (S && !S.fim && S.ult && !confirm('Sair da partida? Ela será encerrada.')) return; E.x3 = null; E.x3Sess = (E.x3Sess || 0) + 1; novoXadrezEscolha(); }, x3Comecar: () => x3Comecar(),
@@ -7025,6 +7032,11 @@ const ACOES = {
   estNovaAv: ({ d, s }) => abrirAtividade(null, Object.assign({ Semestre: +s || facCfg().atual }, d ? { Disciplina: d } : {})),
   estNovaDisc: ({ s }) => abrirDisc('', +s || facCfg().atual),
   estEditarDisc: ({ d, s }) => abrirDisc(d, +s),
+  estModo: ({ d }) => { E.estEd = E.estEd || {}; E.estEd[d] = !E.estEd[d]; vibrar(8); render(); },
+  estCampo: ({ d, s, v }) => { const G = { nome: ['Nome e professor', ['Nome', 'Prof', 'Hor']], capa: ['Capa', ['Capa']], visual: ['Ícone e cor', ['Emoji', 'Cor']], sem: ['Semestre', ['Semestre']], anot: ['Anotações rápidas', ['Anot']] }[v]; if (!G) return;
+    abrirDisc(d, +s, { t: G[0], k: G[1] }); },
+  estAvTira: ({ id }) => { const a = T('Atividades').find(x => x.ID === id); if (!a || !confirm(`Apagar "${a.Titulo}"?`)) return; excluirItem('Atividades', id); },
+  estExcluir: ({ d, s }) => { if (!confirm(`Excluir a matéria "${d}"? As avaliações continuam salvas.`)) return; const info = discInfo(); delete info[d]; E.est = { v: 'sem', sem: +s || facCfg().atual }; lembrarEst(); salvarConfig({ Disciplinas: JSON.stringify(info) }, 'Matéria removida'); },
   estFalta: ({ d, n }) => { vibrar(); const i = discInfo()[d] || {}; salvarDisc(d, { faltas: Math.max(0, (num(i.faltas) || 0) + +n) }); },
   estFixar: ({ d }) => { const i = discInfo()[d] || {}; salvarDisc(d, { fix: !i.fix, semestre: i.semestre || E.est.sem }, i.fix ? 'Tirada dos atalhos' : 'Fixada nos atalhos ✓'); },
   estRapido: ({ d, s }) => estRapido(d, +s),
@@ -10900,8 +10912,9 @@ function semanaTreino() {
 }
 function rotinasCard() {
   const rs = rotinasTreino(), prox = proximaRotina();
-  return `<div class="tsec"><b>Minhas rotinas</b><button data-a="gyRotinas">${rs.length ? 'Editar' : '+ criar'}</button></div>
-    ${rs.length ? `<div class="gy-rot">${rs.map(r => `<button class="${prox && prox.id === r.id ? 'on' : ''}" data-a="gyIniciar" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button>`).join('')}<button class="nv" data-a="gyIniciar" data-v="">${ic('plus')}<small>Treino livre</small></button></div>`
+  const ed = !!E.gyEd && rs.length;
+  return `<div class="tsec"><b>Minhas rotinas</b><button data-a="${rs.length ? 'gyModo' : 'gyRotinas'}">${!rs.length ? '+ criar' : ed ? 'Pronto' : 'Editar'}</button></div>
+    ${rs.length ? `<div class="gy-rot ${ed ? 'ed' : ''}">${rs.map(r => ed ? `<div class="gy-rc"><button class="gy-rcb" data-a="gyRotUma" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button><span class="gy-rce"><button class="lf-ckb" data-a="gyRotUma" data-v="${esc(r.id)}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="gyRotApaga" data-v="${esc(r.id)}" aria-label="Apagar">${ic('x')}</button></span></div>` : `<button class="${prox && prox.id === r.id ? 'on' : ''}" data-a="gyIniciar" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button>`).join('')}${ed ? `<button class="nv" data-a="gyRotNova">${ic('plus')}<small>Nova rotina</small></button>` : `<button class="nv" data-a="gyIniciar" data-v="">${ic('plus')}<small>Treino livre</small></button>`}</div>`
       : `<button class="card vazio" data-a="gyRotinas" style="width:100%">${ic('plus')} Criar rotinas: Treino A, B, C…</button>`}`;
 }
 function mesTreino() {
@@ -10978,7 +10991,8 @@ function finalizarSessao() {
 }
 /** "Supino reto 4x10 40kg" → { e, s, r, c } */
 function lerLinhaEx(l) { const o = {}; l = String(l).replace(/(\d+)\s*[x×]\s*(\d+)/i, (_, a, b) => { o.s = +a; o.r = +b; return ''; }).replace(/(\d+(?:[.,]\d+)?)\s*kg/i, (_, c) => { o.c = c.replace(',', '.'); return ''; }); o.e = maiuscula(l.replace(/\s+/g, ' ').trim()); return o; }
-function abrirRotinas() {
+function abrirRotinas(so) {
+  E.rotSo = so || '';
   const rs = rotinasTreino(), base = (n, nome, ls) => ({ id: uid(), n, nome, ex: ls.map(lerLinhaEx) });
   E.rotEd = rs.length ? rs.map(r => ({ id: r.id, n: r.n, nome: r.nome || '', ex: (r.ex || []).map(x => Object.assign({}, x)) }))
     : [base('A', 'Peito e tríceps', ['Supino reto 4x10', 'Supino inclinado 3x12', 'Tríceps corda 3x12']), base('B', 'Costas e bíceps', ['Puxada frontal 4x10', 'Remada curvada 3x10', 'Rosca direta 3x12']), base('C', 'Pernas', ['Agachamento 4x10', 'Leg press 4x12', 'Cadeira extensora 3x12'])];
@@ -11144,16 +11158,17 @@ const CORES_ROT = ['#c2410c', '#7c5cd6', '#2e8b57', '#2f6fb5', '#d14d8a', '#b886
 function desenharRotinas() {
   const sug = [...new Set(T('Treinos').map(x => x.Exercicio).concat(typeof EXERCICIOS !== 'undefined' ? EXERCICIOS : []))].filter(Boolean);
   const campo = (i, j, k, v, ph, modo) => `<input data-rx="${i}.${j}.${k}" value="${esc(v == null ? '' : String(v).replace('.', ','))}" placeholder="${ph}" inputmode="${modo}" autocomplete="off" aria-label="${ph}">`;
-  abrirVeu(`<h2>Minhas rotinas</h2><p class="nota">Os treinos que você reveza. No check-in o app já sugere o próximo.</p>
+  const so = E.rotSo, rr = so ? E.rotEd.find(r => r.id === so) : null;
+  abrirVeu(`${rr ? `<h2>Rotina ${esc(rr.n || '')}</h2>` : `<h2>Minhas rotinas</h2><p class="nota">Os treinos que você reveza. No check-in o app já sugere o próximo.</p>`}
     <datalist id="rotExs">${sug.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
-    ${E.rotEd.map((r, i) => `<div class="gy-red" style="--cr:${CORES_ROT[i % CORES_ROT.length]}"><div class="gy-redh"><input class="gy-letra" data-rot="${i}.n" value="${esc(r.n)}" maxlength="2" aria-label="Letra">
+    ${E.rotEd.map((r, i) => so && r.id !== so ? '' : `<div class="gy-red" style="--cr:${CORES_ROT[i % CORES_ROT.length]}"><div class="gy-redh"><input class="gy-letra" data-rot="${i}.n" value="${esc(r.n)}" maxlength="2" aria-label="Letra">
         <input class="gy-nome" data-rot="${i}.nome" value="${esc(r.nome || '')}" placeholder="Nome (ex.: Pernas)" autocomplete="off"><button class="ibtn" data-a="gyRotTirar" data-i="${i}" aria-label="Apagar rotina">${ic('trash')}</button></div>
       ${r.ex.length ? `<div class="gy-exl gy-exh"><span>Exercício</span><span>Séries</span><i></i><span>Reps</span><span>Kg</span><b></b></div>` : ''}
       ${r.ex.map((x, j) => `<div class="gy-exl"><input data-rx="${i}.${j}.e" value="${esc(x.e || '')}" list="rotExs" placeholder="Exercício" autocomplete="off">${campo(i, j, 's', x.s, '3', 'numeric')}<i>×</i>${campo(i, j, 'r', x.r, '10', 'numeric')}${campo(i, j, 'c', x.c, '–', 'decimal')}
         <button class="gy-exx" data-a="gyExTirar" data-i="${i}" data-j="${j}" aria-label="Tirar exercício">${ic('x')}</button></div>`).join('')}
       <button class="gy-exmais" data-a="gyExMais" data-i="${i}">${ic('plus')} Exercício</button></div>`).join('')}
-    <button class="gy-rotmais" data-a="gyRotMais">${ic('plus')} Nova rotina ${esc(String.fromCharCode(65 + E.rotEd.length))}</button>
-    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyRotSalvar">Salvar rotinas</button></div>`, 'medio rot-ed');
+    ${so ? '' : `<button class="gy-rotmais" data-a="gyRotMais">${ic('plus')} Nova rotina ${esc(String.fromCharCode(65 + E.rotEd.length))}</button>`}
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="gyRotSalvar">${so ? 'Salvar' : 'Salvar rotinas'}</button></div>`, 'medio rot-ed');
 }
 function lerRotinasEd() {
   document.querySelectorAll('[data-rot]').forEach(el => { const [i, k] = el.dataset.rot.split('.'); if (E.rotEd[i]) E.rotEd[i][k] = el.value; });

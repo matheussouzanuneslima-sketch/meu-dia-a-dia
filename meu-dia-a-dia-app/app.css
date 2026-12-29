@@ -7281,3 +7281,20 @@
   .fx-hero.sem-capa .fx-edc { background: none; color: var(--tx); border-color: var(--line); } .fx-hero.sem-capa .fx-edn { border-color: var(--line); }
   .fx-exc { width: auto; margin: 6px 16px 24px; }
   .fx-exc { width: calc(100% - 32px) !important; box-sizing: border-box; }
+  /* Estudos e Treinos: modo de edição */
+  .ibtn.on { background: var(--pri) !important; color: #fff !important; }
+  .est-capa { bottom: 70px; z-index: 2; }
+  .est-edn { display: grid; gap: 2px; min-width: 0; flex: 1; text-align: left; border: 1.5px dashed rgba(255,255,255,.55); border-radius: 14px; background: rgba(0,0,0,.12); padding: 4px 10px; font: inherit; color: #fff; }
+  .est-edn h1 { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; } .est-edn small { display: inline-flex; align-items: center; gap: 5px; color: rgba(255,255,255,.9); } .est-edn svg { width: 13px; height: 13px; }
+  .est-edbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 70px 0 10px; } .est-edbar .fx-eddet { margin: 0; background: var(--card); }
+  .est-edbar + .est-nums { margin-top: 0; }
+  .est-av .lf-ckb { flex: none; }
+  .gy-rot.ed .gy-rc { position: relative; display: grid; } .gy-rot.ed .gy-rcb { border-style: dashed; padding-bottom: 40px; }
+  .gy-rce { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; justify-content: space-between; } .gy-rce .lf-ckb { width: 32px; height: 32px; }
+  .rot-ed .gy-red { min-width: 0; overflow: hidden; } .rot-ed .gy-exl { grid-template-columns: minmax(0, 1fr) 34px 8px 34px 40px 26px; gap: 4px; } .rot-ed .gy-exl input { min-width: 0; width: 100%; box-sizing: border-box; }
+  .rot-ed .gy-red { grid-template-columns: minmax(0, 1fr); } .rot-ed .gy-red > * { min-width: 0; } .rot-ed .gy-exl { display: grid; }
+  .est-topo .ibtn.on { background: var(--pri) !important; color: #fff !important; } .est-topo .ibtn.on svg { stroke: #fff; }
+  .est-edbar { margin-top: 12px; }
+  .gy-rot .gy-rce .lf-ckb { padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--tx) 6%, transparent); color: var(--tx); } .gy-rce .lf-ckb svg { width: 16px; height: 16px; }
+  #main .est-topo .ibtn.on { background: var(--pri) !important; color: #fff !important; }
+  .rot-ed .gy-exh span { white-space: nowrap; overflow: visible; }
