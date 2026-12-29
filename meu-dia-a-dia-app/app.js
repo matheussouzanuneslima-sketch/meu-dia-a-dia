@@ -16779,7 +16779,7 @@ document.addEventListener('keydown', e => {
 const roteiros = () => { try { const v = JSON.parse(cfg('Roteiros', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const viagens = () => { try { const v = JSON.parse(cfg('Viagens', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const salvarViagens = (v, msg) => salvarConfig({ Viagens: JSON.stringify(v) }, msg || '');
-const MALA_VG = [['Essenciais', ['Documento', 'Carteira', 'Carregador', 'Remédios']], ['Roupas', ['Roupas dos dias', 'Pijama', 'Casaco', 'Calçado extra']], ['Higiene', ['Escova e pasta', 'Desodorante', 'Protetor solar', 'Shampoo']], ['Eletrônicos', ['Fone', 'Bateria extra', 'Adaptador']]];
+const MALA_VG = [['Essenciais', ['Documento', 'Carteira', 'Carregador', 'Remédios']], ['Roupas', ['Roupas', 'Pijama', 'Casaco', 'Calçado extra']], ['Higiene', ['Escova e pasta', 'Desodorante', 'Protetor solar', 'Shampoo']], ['Eletrônicos', ['Fone', 'Bateria extra', 'Adaptador']]];
 const DOCS_VG = [['plane', 'Passagem'], ['home', 'Hospedagem'], ['card', 'Documento'], ['shield', 'Seguro'], ['bus', 'Transporte'], ['star', 'Passeios']];
 function vgDe(id) { const l = T('Lugares').find(x => x.ID === id) || {}, v = viagens()[id] || {}; return Object.assign({ ini: l.Data || '', fim: '', it: v.it || (roteiros()[id] || []), mala: {}, extra: [], docs: {}, orc: '' }, v, { it: v.it || (roteiros()[id] || []) }); }
 const salvarVg = (id, g, msg) => { const v = viagens(); v[id] = g; salvarViagens(v, msg); };
@@ -16787,30 +16787,33 @@ const vgDias = g => { const ds = new Set(g.it.filter(x => x.d).map(x => x.d)); i
 const vgProgresso = g => { const tot = g.it.length + Object.keys(g.mala).length + DOCS_VG.length, ok = g.it.filter(x => x.ok).length + Object.values(g.mala).filter(Boolean).length + DOCS_VG.filter(([, n]) => g.docs[n]).length; return tot ? Math.round(ok / tot * 100) : 0; };
 function cartaoPlanner(l) { const g = vgDe(l.ID), ds = vgDias(g), pc = vgProgresso(g), tem = g.it.length || g.ini || Object.keys(g.docs).length;
   return `<button class="vgp-entra" data-a="vgpAbrir" data-id="${esc(l.ID)}"><i>${ic('plane')}</i><span><b>Planejar viagem</b><small>${ds.length ? `${esc(fmtCurto(ds[0]))}${ds.length > 1 ? ' a ' + esc(fmtCurto(ds[ds.length - 1])) : ''} · ${plural(ds.length, 'dia', 'dias')}` : 'Itinerário, mala, documentos e orçamento'}</small></span>${tem ? `<em>${pc}%</em>` : ''}${ic('chev')}</button>`; }
+const PER_VG = h => !h ? 'Sem horário' : h < '12:00' ? 'Manhã' : h < '18:00' ? 'Tarde' : 'Noite';
 function abrirPlanner(id) {
-  const l = T('Lugares').find(x => x.ID === id); if (!l) return; const g = vgDe(id), fs = fotosLugar(l), ds = vgDias(g), its = g.it.map((x, i) => Object.assign({ i }, x));
-  const linha = x => `<div class="vgp-tr ${x.ok ? 'ok' : ''}"><span class="vgp-h">${x.h ? esc(x.h) : '—'}</span><button class="vgp-at" data-a="vgpEdit" data-id="${esc(id)}" data-i="${x.i}">${esc(x.t)}</button><button class="vgp-ok" data-a="vgpOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button></div>`;
+  const l = T('Lugares').find(x => x.ID === id); if (!l) return; const g = vgDe(id), fs = fotosLugar(l), ds = vgDias(g), its = g.it.map((x, i) => Object.assign({ i }, x)), pc = vgProgresso(g);
+  const linha = x => `<div class="vgp-tr ${x.ok ? 'ok' : ''}"><span class="vgp-h">${x.h ? esc(x.h) : ''}</span><button class="vgp-at" data-a="vgpEdit" data-id="${esc(id)}" data-i="${x.i}">${esc(x.t)}</button><button class="vgp-ok" data-a="vgpOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button></div>`;
   const ord = l2 => l2.slice().sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h)));
-  const dia = (d, k) => { const l2 = ord(its.filter(x => (x.d || '') === d)); return `<div class="vgp-dia"><div class="vgp-band"><span>${d ? 'Dia ' + (k + 1) : 'Sem dia'}</span></div><div class="vgp-tab"><div class="vgp-th"><b>${d ? `${esc(semCurta(d))}, ${esc(fmtCurto(d))}` : 'A qualquer hora'}</b><button class="lk" data-a="vgpNova" data-id="${esc(id)}" data-d="${d}">+ atividade</button></div>
-    <div class="vgp-cab"><span>Hora</span><span>Atividade</span></div>${l2.length ? l2.map(linha).join('') : '<p class="vgp-vz">Nada planejado ainda.</p>'}</div></div>`; };
-  const semDia = its.some(x => !x.d), malaFeita = Object.values(g.mala).filter(Boolean).length, malaTot = MALA_VG.reduce((a, [, l2]) => a + l2.length, 0) + g.extra.length, gasto = num(l.Gasto), orc = num(g.orc);
-  const ck = (n, on) => `<button class="vgp-ck ${on ? 'on' : ''}" data-a="vgpMala" data-id="${esc(id)}" data-v="${esc(n)}"><i>${on ? ic('check') : ''}</i>${esc(n)}</button>`;
-  abrirVeu(`<div class="vgp-capa" style="${fundoLugar(l, fs[0])}"><div><small>Planner de viagem</small><h2>${esc(l.Nome)}</h2></div></div>
-    <div class="vgp-sec"><h3>Visão geral</h3><div class="vgp-ov">
-      <div><span>${ic('pin')}Destino</span><b>${esc(l.Cidade || l.Nome)}</b></div>
-      <div><span>${ic('calendar')}Ida</span><input type="date" data-vg="ini" data-id="${esc(id)}" value="${esc(g.ini)}"></div>
-      <div><span>${ic('calendar')}Volta</span><input type="date" data-vg="fim" data-id="${esc(id)}" value="${esc(g.fim)}"></div>
-      <div><span>${ic('clock')}Duração</span><b>${ds.length ? plural(ds.length, 'dia', 'dias') : '—'}</b></div></div></div>
-    <div class="vgp-sec"><h3>Itinerário</h3>${ds.length || semDia ? ds.map(dia).join('') + (semDia ? dia('', 0) : '') : `<button class="bn-vazio" data-a="vgpNova" data-id="${esc(id)}" data-d="">Escolha as datas de ida e volta acima, ou toque para pôr a primeira atividade.</button>`}</div>
-    <div class="vgp-sec"><h3>Checklist da mala<small>${malaFeita} de ${malaTot}</small></h3>
-      ${MALA_VG.map(([gr, l2]) => `<div class="vgp-gr">${gr}</div><div class="vgp-cks">${l2.map(n => ck(n, g.mala[n])).join('')}</div>`).join('')}
-      ${g.extra.length ? `<div class="vgp-gr">Seus itens</div><div class="vgp-cks">${g.extra.map(n => ck(n, g.mala[n])).join('')}</div>` : ''}
-      <form class="vg-add vgp-add" data-f="vgpMalaAdd" data-id="${esc(id)}"><input id="vgpMalaIn" placeholder="Outro item" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr na mala">${ic('plus')}</button></form></div>
-    <div class="vgp-sec"><h3>Documentos e reservas</h3><div class="vgp-docs">${DOCS_VG.map(([ico, n]) => `<button class="${g.docs[n] ? 'on' : ''}" data-a="vgpDoc" data-id="${esc(id)}" data-v="${n}"><i>${ic(g.docs[n] ? 'check' : ico)}</i><b>${n}</b><small>${g.docs[n] ? 'Resolvido' : 'Pendente'}</small></button>`).join('')}</div></div>
-    <div class="vgp-sec"><h3>Orçamento</h3><div class="vgp-orc"><label><span>Quero gastar até</span><input type="number" inputmode="decimal" data-vg="orc" data-id="${esc(id)}" value="${esc(g.orc)}" placeholder="R$ 0"></label><div><span>Já gastei</span><b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b></div></div>
-      ${orc ? `<div class="vgp-bar ${gasto > orc ? 'passou' : ''}"><i style="width:${Math.min(100, Math.round(gasto / orc * 100))}%"></i></div><p class="nota">${gasto > orc ? `Passou ${brl(gasto - orc)} do planejado` : `Sobram ${brl(orc - gasto)}`}</p>` : ''}</div>
+  const dia = (d, k) => { const l2 = ord(its.filter(x => (x.d || '') === d)), pers = [...new Set(l2.map(x => PER_VG(x.h)))], feitos = l2.filter(x => x.ok).length;
+    return `<div class="vgp-dia"><div class="vgp-dh"><div class="vgp-dn">${d ? `<small>Dia</small><b>${k + 1}</b>` : `<b>${ic('pin')}</b>`}</div><div class="vgp-dt"><b>${d ? `${esc(maiuscula(SEMANA[paraDate(d).getDay()]))}` : 'Sem dia'}</b><small>${d ? esc(fmt(d)) : 'Quando der'}${l2.length ? ` · ${feitos}/${l2.length}` : ''}</small></div><button class="vgp-mais" data-a="vgpNova" data-id="${esc(id)}" data-d="${d}" aria-label="Nova atividade">${ic('plus')}</button></div>
+      ${l2.length ? `<div class="vgp-tl">${pers.map(pp => `<div class="vgp-per">${pp}</div>${l2.filter(x => PER_VG(x.h) === pp).map(linha).join('')}`).join('')}</div>` : '<button class="vgp-vz" data-a="vgpNova" data-id="' + esc(id) + '" data-d="' + d + '">Toque para planejar este dia</button>'}</div>`; };
+  const semDia = its.some(x => !x.d), malaFeita = Object.values(g.mala).filter(Boolean).length, malaTot = MALA_VG.reduce((a, [, l2]) => a + l2.length, 0) + g.extra.length, gasto = num(l.Gasto), orc = num(g.orc), docsOk = DOCS_VG.filter(([, n]) => g.docs[n]).length;
+  const ck = (n, on) => `<button class="vgp-ck ${on ? 'on' : ''}" data-a="vgpMala" data-id="${esc(id)}" data-v="${esc(n)}"><i>${on ? ic('check') : ''}</i><span>${esc(n)}</span></button>`;
+  const sec = (k, ico, t, extra, corpo) => `<section class="vgp-sec" id="vgp-${k}"><h3><i>${ic(ico)}</i>${t}${extra ? `<small>${extra}</small>` : ''}</h3>${corpo}</section>`;
+  const anel = `<svg viewBox="0 0 36 36" class="vgp-anel"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" style="stroke-dasharray:${(pc / 100 * 97.4).toFixed(1)} 97.4"/></svg><b>${pc}%</b>`;
+  abrirVeu(`<div class="vgp-capa ${fs[0] ? '' : 'sem'}" style="${fs[0] ? fundoLugar(l, fs[0]) : ''}"><div class="vgp-ct"><small>${ic('plane')} Viagem</small><h2>${esc(l.Nome)}</h2>${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}</div><div class="vgp-pc">${anel}</div></div>
+    <div class="vgp-ov"><label><small>Ida</small><input type="date" data-vg="ini" data-id="${esc(id)}" value="${esc(g.ini)}"></label><label><small>Volta</small><input type="date" data-vg="fim" data-id="${esc(id)}" value="${esc(g.fim)}"></label><div><small>Dias</small><b>${ds.length || '—'}</b></div></div>
+    <div class="vgp-nav" role="navigation" aria-label="Ir para">${[['it', 'Roteiro'], ['mala', 'Mala'], ['docs', 'Reservas'], ['orc', 'Gastos']].map(([k, t]) => `<button data-a="vgpIr" data-v="vgp-${k}">${t}</button>`).join('')}</div>
+    ${sec('it', 'list', 'Itinerário', its.length ? `${its.filter(x => x.ok).length} de ${its.length}` : '', ds.length || semDia ? ds.map(dia).join('') + (semDia ? dia('', 0) : '') : `<button class="vgp-vz" data-a="vgpNova" data-id="${esc(id)}" data-d="">Escolha a ida e a volta acima, ou toque para pôr a primeira atividade.</button>`)}
+    ${sec('mala', 'box', 'Mala', `${malaFeita} de ${malaTot}`, `<div class="vgp-bar"><i style="width:${malaTot ? Math.round(malaFeita / malaTot * 100) : 0}%"></i></div>
+      ${MALA_VG.concat(g.extra.length ? [['Seus itens', g.extra]] : []).map(([gr, l2]) => `<div class="vgp-gr"><b>${gr}</b><div class="vgp-cks">${l2.map(n => ck(n, g.mala[n])).join('')}</div></div>`).join('')}
+      <form class="vg-add vgp-add" data-f="vgpMalaAdd" data-id="${esc(id)}"><input id="vgpMalaIn" placeholder="Outro item" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr na mala">${ic('plus')}</button></form>`)}
+    ${sec('docs', 'card', 'Documentos e reservas', `${docsOk} de ${DOCS_VG.length}`, `<div class="vgp-docs">${DOCS_VG.map(([ico, n]) => `<button class="${g.docs[n] ? 'on' : ''}" data-a="vgpDoc" data-id="${esc(id)}" data-v="${n}"><i>${ic(g.docs[n] ? 'check' : ico)}</i><b>${n}</b></button>`).join('')}</div>`)}
+    ${sec('orc', 'wallet', 'Orçamento', '', `<div class="vgp-orc"><label><small>Limite</small><input type="number" inputmode="decimal" data-vg="orc" data-id="${esc(id)}" value="${esc(g.orc)}" placeholder="R$ 0"></label><div><small>Já gastei</small><b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b></div></div>
+      ${orc ? `<div class="vgp-bar ${gasto > orc ? 'passou' : ''}"><i style="width:${Math.min(100, Math.round(gasto / orc * 100))}%"></i></div><p class="vgp-sobra">${gasto > orc ? `Passou ${brl(gasto - orc)} do planejado` : `Sobram ${brl(orc - gasto)}`}</p>` : ''}`)}
     <div class="acoes"><button class="btn sec2" data-a="vgpVoltar" data-id="${esc(id)}">Voltar ao lugar</button></div>`, 'ficha vgp');
 }
+/* atalho do planejador acompanha a rolagem */
+document.addEventListener('scroll', e => { const pn = e.target; if (!pn.classList || !pn.classList.contains('vgp')) return; const nav = pn.querySelector('.vgp-nav'); if (!nav) return; let on = nav.querySelector('button');
+  nav.querySelectorAll('button').forEach(b => { const el = $(b.dataset.v); if (el && el.getBoundingClientRect().top - pn.getBoundingClientRect().top <= 90) on = b; }); if (pn.scrollTop + pn.clientHeight >= pn.scrollHeight - 6) on = nav.querySelector('button:last-child'); nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === on)); }, true);
 function plannerRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel.vgp'); if (!pn) return; const st = pn.scrollTop; abrirPlanner(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
 function vgpForm(id, i, d0) { const g = vgDe(id), x = i != null ? g.it[+i] : null;
   abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'Atividade', obr: 1, ph: 'Ex.: museu, praia, jantar' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
@@ -16857,7 +16860,7 @@ function ideiaTriagem() { const l = ideias(), n = l[0];
     <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
 }
 Object.assign(ACOES, {
-  vgpAbrir: ({ id }) => abrirPlanner(id), vgpVoltar: ({ id }) => abrirFichaLugar(id),
+  vgpAbrir: ({ id }) => abrirPlanner(id), vgpIr: ({ v }) => { const el = $(v), pn = $('veu').querySelector('.painel'); if (el && pn) pn.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' }); }, vgpVoltar: ({ id }) => abrirFichaLugar(id),
   vgpNova: ({ id, d }) => vgpForm(id, null, d || ''), vgpEdit: ({ id, i }) => vgpForm(id, i),
   vgpOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
   vgpMala: ({ id, v }) => { const g = vgDe(id); g.mala[v] = !g.mala[v]; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
