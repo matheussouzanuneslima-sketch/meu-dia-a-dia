@@ -6007,13 +6007,11 @@
   body.t-inicio[data-sd="chuva"] { --sd-cor: #3e5590; --sd-gr: linear-gradient(135deg,#2e3d6b,#4a5f96); }
   body.t-inicio[data-sd="nublado"] { --sd-cor: #6f839e; --sd-gr: linear-gradient(135deg,#6c7f99,#9aabc2); }
   body.t-inicio[data-sd="neve"] { --sd-cor: #4f8fd8; --sd-gr: linear-gradient(135deg,#5c9be0,#b5d4f5); }
-  body.t-inicio[data-sd] .semana button.hj span { background: var(--sd-gr) !important; color: #fff !important; box-shadow: 0 8px 18px -8px var(--sd-cor) !important; border-color: transparent !important; }
-  body.t-inicio[data-sd] .semana button span { border-radius: 18px; } body.t-inicio[data-sd] .semana button.hj { color: var(--sd-cor) !important; }
-  body.t-inicio[data-sd] .atalhos-ini button { --c: var(--sd-cor) !important; background: color-mix(in srgb, var(--sd-cor) 10%, var(--card, #fff)) !important; border-color: color-mix(in srgb, var(--sd-cor) 22%, transparent) !important; color: var(--sd-cor) !important; }
-  body.t-inicio[data-sd] .cabeca .avatar:not([style*="url("]) { background: var(--sd-gr) !important; color: #fff !important; }
-  body.t-inicio[data-sd] .fab { background: var(--sd-gr) !important; color: #fff !important; box-shadow: 0 12px 26px -10px var(--sd-cor) !important; }
-  body.t-inicio[data-sd] .bnav button.on { background: var(--sd-gr) !important; color: #fff !important; }
-  body.t-inicio[data-sd] #main .abas button.on { background: var(--sd-cor) !important; color: #fff !important; border-color: transparent !important; } body.t-inicio[data-sd] #main .abas button.on em { background: rgba(255,255,255,.25) !important; color: #fff !important; }
+  body.t-inicio[data-sd] .semana button.hj span { background: var(--pri) !important; color: #fff !important; box-shadow: 0 8px 18px -8px var(--pri) !important; border-color: transparent !important; }
+  body.t-inicio[data-sd] .semana button span { border-radius: 18px; } body.t-inicio[data-sd] .semana button.hj { color: var(--pri) !important; }
+  body.t-inicio[data-sd] .atalhos-ini button { --c: var(--pri) !important; background: color-mix(in srgb, var(--pri) 10%, var(--card, #fff)) !important; border-color: color-mix(in srgb, var(--pri) 22%, transparent) !important; color: var(--pri) !important; }
+  body.t-inicio[data-sd] .cabeca .avatar:not([style*="url("]) { background: var(--pri) !important; color: #fff !important; }
+  body.t-inicio[data-sd] #main .abas button.on { background: var(--pri) !important; color: #fff !important; border-color: transparent !important; } body.t-inicio[data-sd] #main .abas button.on em { background: rgba(255,255,255,.25) !important; color: #fff !important; }
   body.t-inicio[data-sd] .cabeca h1 b, body.t-inicio[data-sd] .cabeca h1 strong { color: inherit; }
   .suaagenda.com-cena .sd-mor { opacity: .55; } .suaagenda.com-cena .sd-cena { height: 120px; } .sd-cena.chuva .sd-astro, .sd-cena.nublado .sd-astro, .sd-cena.neve .sd-astro { opacity: .18; }
   .com-cena .ops-ag > button:not(.cl) { background: #fff !important; color: var(--sd-cor, #1f2937) !important; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35) !important; }
