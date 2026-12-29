@@ -3274,7 +3274,7 @@
   .ent, #main.chegou *, #main.chegou { animation: none !important; }
   .ent { animation: aparece .25s ease both !important; }
   /* transição entre telas: os blocos sobem de leve, ganham foco e aparecem em cascata (sem pulo) */
-  @media (prefers-reduced-motion: no-preference) { #main.chegou .tel-b { animation: telaEntra .55s cubic-bezier(.22,.8,.25,1) both !important; animation-delay: calc(var(--ti, 0) * 40ms) !important; } }
+
   @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
   :where(button, [data-a]):active, .lugar[data-a]:active, .card[data-a]:active, .row[data-a]:active, .mfin:active, .fab:active { transform: none !important; }
   .card[data-a]:hover, .mfin:hover, .faces button:hover, .lg-c:hover, .fm-c:hover { transform: none !important; }
@@ -7346,3 +7346,7 @@
   /* Apps: mais usados no topo e bolinha de novidade */
   .appi { position: relative; }
   .ap-pt { position: absolute; top: 6px; right: calc(50% - 26px); width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px var(--card); }
+  /* Seu dia: anel dos hábitos colorido (não branco); verde quando fecha o dia */
+  #main .seudia .dc-anel { background: conic-gradient(#fbbf24 0 var(--p), rgba(255,255,255,.18) 0) !important; }
+  #main .seudia .dc-anel.cheio { background: #4ade80 !important; }
+  #main .seudia .dc-anel span { background: rgba(12, 18, 48, .62) !important; color: #fff !important; }

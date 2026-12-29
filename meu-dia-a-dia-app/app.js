@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '457', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '458', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4870,7 +4870,7 @@ const juntarDiaAgenda = () => { const o = ocultosInicio(); return !o.includes('d
 /** Seu dia em uma linha (círculo + carinhas) e a frase, para ir junto da agenda. */
 function diaCompacto() {
   const hoje = hojeIso(), d = T('Diario').find(x => x.Data === hoje) || {}, h = num(d.Humor), pl = placarDoDia(), p = Math.round(pl.p * 100);
-  return `<div class="dc-l"><button class="anel dc-anel" style="--p:${p}%" data-a="ir" data-v="habitos" aria-label="${pl.ok} de ${pl.tot} feitos hoje"><span>${p}%</span></button>
+  return `<div class="dc-l"><button class="anel dc-anel ${p >= 100 ? 'cheio' : ''}" style="--p:${p}%" data-a="ir" data-v="habitos" aria-label="${pl.ok} de ${pl.tot} feitos hoje"><span>${p}%</span></button>
     <div class="faces dc-faces">${[1, 2, 3, 4, 5].map(n => `<button class="${h === n ? 'on' : ''}" data-a="humor" data-v="${n}" aria-label="${HUMOR[n].n}">${ic('f' + n)}</button>`).join('')}</div></div>
     <button class="dc-frase" data-a="escreverDiario" data-d="${hoje}">“${esc(fraseDoDia())}”</button>`;
 }
@@ -4896,7 +4896,7 @@ const CARTAO = {
         return `<div class="ag" data-a="agendaDia" data-d="${k}"><div class="d">${+k.slice(8)}<small>${SEM3[paraDate(k).getDay()]}</small></div>${tile(i.ic, i.cor)}
         <div class="t"><span>${esc(i.t)}</span><small>${i.h ? ic('clock') + i.h + (i.s ? ' · ' : '') : ''}${esc(i.s || '')}</small></div><span class="tg ${tc}">${tt}</span></div>`; }).join('') ||
         '<div class="ag"><div class="t"><span>Nada marcado nas próximas 3 semanas</span><small>Que tal planejar algo?</small></div></div>'}
-      <div class="ops-ag"><button data-a="novoComp">${ic('plus')}Compromisso</button><button class="cl" data-a="novaNota">Anotação</button><button class="cl" data-a="novaFolga">Folga</button><button class="cl" data-a="novaAtividade">Entrega</button></div></div>`;
+      </div>`;
   },
   resolver() {
     const aba = E.abaResolver || 'pend', hoje = hojeIso(), esc_ = escondidos();
@@ -6385,9 +6385,7 @@ function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(
 function trocaDeTela() {
   if (semMovimento()) return;
   const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth;
-  const blocos = []; [...m.children].forEach(c => { if (c.classList.contains('ceu')) return; if (c.children.length > 3 && !c.matches('.card, [class*="card"], .faixa, .chips')) blocos.push(...c.children); else blocos.push(c); });
-  m.querySelectorAll('.tel-b').forEach(el => el.classList.remove('tel-b'));
-  blocos.filter(el => el.getBoundingClientRect().top < innerHeight + 40).slice(0, 14).forEach((el, i) => { el.classList.add('tel-b'); el.style.setProperty('--ti', i); });
+  // (a entrada em cascata dos blocos, um a um e desfocados, foi tirada: só alcançava os primeiros e o resto aparecia de uma vez)
   m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
   clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => { m.classList.remove('chegou'); semReprise(m, true); }, 1800);
   
