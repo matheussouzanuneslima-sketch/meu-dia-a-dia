@@ -1357,11 +1357,12 @@ function telaPresenca() {
   const sel = diaSel(), ym = E.mesPres, ano = +ym.slice(0, 4), r = resumoMes(ym), ra = resumoAno(ano);
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   return `${cabeca('Agenda', '', `<button class="ibtn" data-a="buscarDia" aria-label="Ir para uma data">${ic('search')}</button><button class="ibtn" data-a="editarCfg" data-g="presenca" aria-label="Ajustes da agenda">${ic('gear')}</button>`)}
+  ${menuVistasAg()}
   ${usaPresenca() ? '' : '<!--'}<div class="card ag-um"><div class="ag-res"><div><small>Presença</small><b>${r.presenca}/${r.previstos}</b></div><div><small>Folgas</small><b>${r.folga}</b></div><div><small>Com extra</small><b>${r.extra}</b></div><div><small>Faltas</small><b>${r.falta}</b></div></div>
   <div class="ag-prog"><b>${maiuscula(MESES[+ym.slice(5) - 1])}</b><div class="bar3"><i style="width:${r.previstos ? Math.min(100, Math.round(r.presenca / r.previstos * 100)) : 0}%"></i></div><b>${pct(r.presenca, r.previstos)}</b></div>
   <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>${usaPresenca() ? '' : '-->'}
   <div class="calwrap">
-      ${(E.agV2 || 'mes') === 'mes' ? `      <div class="card ag-junto" id="cardCal">${menuVistasAg()}
+      ${(E.agV2 || 'mes') === 'mes' ? `      <div class="card" id="cardCal">
         <div class="mhead"><b><select class="anosel messel" id="mesPresSel" aria-label="Mês">${MESES.map((m, i) => `<option value="${pad(i + 1)}" ${i === +ym.slice(5) - 1 ? 'selected' : ''}>${maiuscula(m)}</option>`).join('')}</select><select class="anosel" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
           <div class="navcal">${sel !== hojeIso() || !hojeIso().startsWith(ym) ? '<button class="hojeb" data-a="hojePres">Hoje</button>' : ''}<div class="arrows so-pc"><button data-a="mesPres" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="mesPres" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div></div>
         <div id="calArrasto" class="${E.animCal || ''}">${calendarioMes(ym, sel)}</div>
@@ -1467,7 +1468,7 @@ function corpoVistaAg(sel) {
     : v === 'lista' ? listaPorDia(proximosAgenda(60, 40), 'Nenhum compromisso nos próximos dias.', 'Próximos compromissos')
     : v === 'dia' ? detalheDia(sel) + '<div class="ag-sep"></div>' + proximosLista(sel)
     : detalheDia(sel);
-  return `<div class="card ag-uni ${v === 'mes' ? '' : 'ag-junto'}" id="diaSel">${v === 'mes' ? '' : menuVistasAg()}${corpo}</div>`;
+  return `<div class="card ag-uni" id="diaSel">${corpo}</div>`;
 }
 /** Lista agrupada por dia. */
 function listaPorDia(pares, vazio, titulo) { const hoje = hojeIso(), dias = [...new Set(pares.map(p => p.k))];
