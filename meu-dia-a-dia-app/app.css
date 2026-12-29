@@ -7162,3 +7162,8 @@
   .lg-st-pick button { min-width: 0 !important; width: auto !important; padding: 9px 4px !important; border-radius: 11px !important; border: 0 !important; background: none !important; }
   .lg-st-pick .pv { display: none !important; } .lg-st-pick b { font-size: 13.5px; } .lg-st-pick button.on { background: var(--pri) !important; color: #fff !important; }
   .lg-cat-pick .pv { min-height: 0 !important; display: inline-block !important; position: static !important; } .lg-cat-pick button { height: auto !important; min-height: 0 !important; }
+  /* Categorias de lugares */
+  .lgc-nova { display: flex; gap: 6px; margin-top: 10px; } .lgc-nova input { min-width: 0; background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--tx); font: inherit; font-size: 14px; padding: 10px 12px; }
+  .lgc-nova #lgcEmo { flex: none; width: 54px; text-align: center; font-size: 18px; padding: 8px 4px; } .lgc-nova #lgcNome { flex: 1; } .lgc-nova .btn { flex: none; }
+  .lgc-lista { display: grid; margin-top: 10px; } .lgc-i { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .lgc-i span { font-size: 20px; width: 28px; text-align: center; } .lgc-i b { flex: 1; font-size: 15px; } .lgc-i small { color: var(--mut); font-size: 12px; }

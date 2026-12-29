@@ -4061,8 +4061,13 @@ function escolherResultado(tipo) {
 // =====================================================================
 // Lugares
 // =====================================================================
-const EMOJI_LUGAR = { Passeio: '🚶', Viagem: '✈️', Restaurante: '🍽️', 'Café': '☕', Lazer: '🎡', Outro: '📍' };
-const CORES_LUGAR = { 'Passeio': '#bbf7d0', 'Viagem': '#bfdbfe', 'Restaurante': '#fed7aa', 'Café': '#fde68a', 'Lazer': '#e9d5ff', 'Outro': '#e2e8f0' };
+const EMOJI_LUGAR = { Passeio: '🚶', Viagem: '✈️', Cidade: '🏙️', Restaurante: '🍽️', 'Café': '☕', Lazer: '🎡', Outro: '📍' };
+/* Categorias criadas por você: aparecem no editar, nos filtros, nos cartões e na ficha */
+const catsLugarMinhas = () => { try { const v = JSON.parse(cfg('CatLugares', '') || '[]'); return Array.isArray(v) ? v.filter(x => x && x.n) : []; } catch { return []; } };
+const catsLugar = () => Object.keys(CORES_LUGAR).filter(c => c !== 'Outro').concat(catsLugarMinhas().map(x => x.n).filter(n => !CORES_LUGAR[n]), 'Outro');
+const emojiLugar = c => EMOJI_LUGAR[c] || (catsLugarMinhas().find(x => x.n === c) || {}).e || '📍';
+const corLugar = c => CORES_LUGAR[c] || (c ? ['#fbcfe8', '#c7d2fe', '#bbf7d0', '#fde68a', '#fed7aa', '#ddd6fe', '#a5f3fc'][[...String(c)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 7] : '#e2e8f0');
+const CORES_LUGAR = { 'Passeio': '#bbf7d0', 'Viagem': '#bfdbfe', 'Cidade': '#c7d2fe', 'Restaurante': '#fed7aa', 'Café': '#fde68a', 'Lazer': '#e9d5ff', 'Outro': '#e2e8f0' };
 // =====================================================================
 // Metas: as financeiras moram em Finanças; as outras aqui, podendo contar sozinhas por um hábito
 // =====================================================================
@@ -4118,10 +4123,10 @@ function abrirMetaP(id, area) {
 const quandoLugar = d => { const n = difDias(hojeIso(), d); return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : 'em ' + n + ' dias'; };
 const mapaLugar = l => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([l.Nome, l.Cidade].filter(Boolean).join(', '))}`;
 const fotosLugar = l => { carregarFotos(l.Fotos || []); return [l.Foto].concat((l.Fotos || []).map(f => E.fotos[f] || '')).filter(Boolean); };
-const fundoLugar = (l, u) => u ? `background:${CORES_LUGAR[l.Categoria] || '#e2e8f0'} url('${urlCss(u)}') ${u === l.Foto && /^\d+% \d+%$/.test(l.Foco || '') ? l.Foco : 'center'}/cover` : `background:${CORES_LUGAR[l.Categoria] || '#e2e8f0'}`;
+const fundoLugar = (l, u) => u ? `background:${corLugar(l.Categoria)} url('${urlCss(u)}') ${u === l.Foto && /^\d+% \d+%$/.test(l.Foco || '') ? l.Foco : 'center'}/cover` : `background:${corLugar(l.Categoria)}`;
 function cardLugar(l, i) {
   const fs = fotosLugar(l), f = fs[0], nota = num(l.Avaliacao);
-  return `<div class="lg-c lg-m ${f ? '' : 'sem-foto'}" data-a="verLugar" data-id="${esc(l.ID)}" style="--i:${i};--cor:${CORES_LUGAR[l.Categoria] || '#cbd5e1'}"><div class="ft" style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}
+  return `<div class="lg-c lg-m ${f ? '' : 'sem-foto'}" data-a="verLugar" data-id="${esc(l.ID)}" style="--i:${i};--cor:${corLugar(l.Categoria)}"><div class="ft" style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}
     ${l.Status !== 'Quero ir' ? `<span class="st">${esc(l.Status)}</span>` : ''}<button class="hb ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button>
     <div class="ov">${fs.length > 1 ? `<div class="pts">${fs.slice(0, 5).map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}<b>${esc(l.Nome)}</b>
       <div class="chs">${l.Cidade || l.Categoria ? `<span>${ic('pin')}${esc(l.Cidade || l.Categoria)}</span>` : ''}${nota ? `<span>${ic('star')}${nota}</span>` : ''}${l.Data && l.Status !== 'Visitado' ? `<span>${fmtCurto(l.Data)}</span>` : ''}</div></div></div></div>`;
@@ -4168,10 +4173,10 @@ function resultadosLugares() {
       return `<button data-a="verLugar" data-id="${esc(l.ID)}"><i style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}</i><b>${esc(l.Nome)}</b><small>${esc(l.Cidade || l.Categoria || '')}</small></button>`; }).join('')}</div>` : ''}`;
 }
 function telaLugares() {
-  const ls = T('Lugares'), cats = Object.keys(CORES_LUGAR).filter(c => ls.some(l => l.Categoria === c));
-  return `${cabeca('Lugares', ls.length ? `${ls.filter(l => l.Status !== 'Visitado').length} quero ir · ${ls.filter(l => l.Status === 'Visitado').length} visitados` : '', ls.length ? `<button class="ibtn" data-a="mapaLugares" aria-label="Ver no mapa" title="Ver no mapa">${ic('map')}</button>` : '')}
+  const ls = T('Lugares'), cats = catsLugar().concat(ls.map(l => l.Categoria).filter(c => c && !catsLugar().includes(c))).filter((c, k, a) => a.indexOf(c) === k && ls.some(l => l.Categoria === c));
+  return `${cabeca('Lugares', ls.length ? `${ls.filter(l => l.Status !== 'Visitado').length} quero ir · ${ls.filter(l => l.Status === 'Visitado').length} visitados` : '', `<button class="ibtn" data-a="lgCats" aria-label="Categorias" title="Categorias">${ic('list')}</button>` + (ls.length ? `<button class="ibtn" data-a="mapaLugares" aria-label="Ver no mapa" title="Ver no mapa">${ic('map')}</button>` : ''))}
   ${ls.length ? `<label class="lg-busca">${ic('search')}<input id="lgBusca" type="search" placeholder="Procurar lugar ou cidade" value="${esc(E.qLug || '')}" autocomplete="off"></label>
-  ${cats.length > 1 ? `<div class="chips lg-cats">${['Todos'].concat(cats).map(c => `<button class="chip ${(E.catLug || 'Todos') === c ? 'on' : ''}" data-a="lgCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}` : ''}
+  ${cats.length > 1 ? `<div class="chips lg-cats">${['Todos'].concat(cats).map(c => `<button class="chip ${(E.catLug || 'Todos') === c ? 'on' : ''}" data-a="lgCat" data-v="${esc(c)}">${c === 'Todos' ? '' : emojiLugar(c) + ' '}${esc(c)}</button>`).join('')}</div>` : ''}` : ''}
   <div id="lgRes">${resultadosLugares()}</div>`;
 }
 function abrirFichaLugar(id) {
@@ -4186,7 +4191,7 @@ function abrirFichaLugar(id) {
   abrirVeu(`<div class="lf-hero ${fs[0] ? '' : 'sem'}" style="${fs[0] ? fundoLugar(l, fs[0]) : ''}">${fs.length > 1 ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : fs[0] ? '' : ic('pin')}
       <button class="lf-cam vidro" data-a="fotosDoLugar" data-id="${esc(id)}" aria-label="Adicionar foto">${ic('camera')}</button></div>
     <div class="lf-card"><div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(id)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>
-      <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
+      <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${emojiLugar(l.Categoria)} ${esc(l.Categoria)}</span>` : ''}</div>
       <button class="lf-trip" data-a="lfViagem" data-id="${esc(id)}"><span><b>${esc(tit)}</b><small>${resumo}</small></span>${ic('pen')}</button>
       ${its.length || ckFeitos || gasto ? `<div class="lf-pr"><small>Progresso: ${pc}% concluído</small><div class="lf-bar"><i style="width:${pc}%"></i></div></div>` : ''}</div>
     <div class="lf-seg"><button class="${vis ? '' : 'on'}" data-a="lgQuero" data-id="${esc(id)}">${ic('pin')}Quero ir</button><button class="${vis ? 'on' : ''}" data-a="lgFui" data-id="${esc(id)}">${ic('check')}Já fui</button></div>
@@ -4379,13 +4384,19 @@ function abrirNota(id, ref) {
   E.nota = n0 ? Object.assign({}, n0, { Itens: itensNota(n0).map(x => Object.assign({}, x)) }) : { ID: uid(), Titulo: '', Texto: '', Html: '', Itens: [], Cor: 'Padrão', Pasta: ref ? '' : (E.nPasta || ''), Ref: ref || '', Pai: E.notaPai || '', Fixa: '', Data: hojeIso() }; E.notaPai = '';
   desenharNota(!n0);
 }
+/* "+ Nova" no editar: o campo aparece ali mesmo, sem sair do formulário */
+function lgCatInline(el) { const vis = el.closest('.visuais'); if (!vis || $('lgcBox')) return; vis.insertAdjacentHTML('afterend', `<div class="lgc-nova" id="lgcBox"><input id="lgcEmo" placeholder="🏖️" maxlength="4" aria-label="Emoji"><input id="lgcNome" placeholder="Nome da categoria" maxlength="24"><button type="button" class="btn pri" data-a="lgCatSalvar">Criar</button></div>`); setTimeout(() => $('lgcNome') && $('lgcNome').focus(), 40); }
+function abrirCatsLugar() { const minhas = catsLugarMinhas();
+  abrirVeu(`<h2>Categorias</h2><div class="lgc-lista">${Object.keys(CORES_LUGAR).map(c => `<div class="lgc-i"><span>${emojiLugar(c)}</span><b>${esc(c)}</b><small>pronta</small></div>`).join('')}${minhas.map(x => `<div class="lgc-i"><span>${esc(x.e)}</span><b>${esc(x.n)}</b><button class="ibtn" data-a="lgCatApagar" data-v="${esc(x.n)}" aria-label="Apagar">${ic('trash')}</button></div>`).join('')}</div>
+    <div class="lgc-nova" id="lgcBox"><input id="lgcEmo" placeholder="🏖️" maxlength="4" aria-label="Emoji"><input id="lgcNome" placeholder="Nova categoria" maxlength="24"><button type="button" class="btn pri" data-a="lgCatSalvar">Criar</button></div>
+    <div class="acoes"><button class="btn sec2" data-a="fechar">Pronto</button></div>`); }
 function abrirLugar(id, valoresTemp) {
   const l = T('Lugares').find(x => x.ID === id);
   abrirForm({
     titulo: l ? 'Editar lugar' : 'Novo lugar',
     largo: true,
     campos: [{ k: 'Nome', l: 'Lugar', obr: 1, meia: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado', meia: 1 },
-      { k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: Object.keys(CORES_LUGAR).concat(l && l.Categoria && !CORES_LUGAR[l.Categoria] ? [l.Categoria] : []), prev: o => EMOJI_LUGAR[o] || '📍' },
+      { k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: catsLugar().concat(l && l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) },
       { k: 'Status', l: 'Status', t: 'visual', cls: 'lg-st-pick', recolhe: 0, op: ['Quero ir', 'Planejado', 'Visitado'], prev: () => '' },
       { k: 'Data', l: 'Data (planejada ou visita)', t: 'date', meia: 1 }, { k: 'Gasto', l: 'Quanto gastou (R$)', t: 'num', meia: 1, ajuda: 'O valor fica escondido. Toque no olho para ver.' },
       { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas' },
@@ -6370,6 +6381,13 @@ function render() { if (E.tela !== 'inicio') delete document.body.dataset.sd; tr
 }
 
 const ACOES = {
+  lgCatSalvar: () => { const n = maiuscula(String(($('lgcNome') || {}).value || '').trim().slice(0, 24)), e = String(($('lgcEmo') || {}).value || '').trim().slice(0, 4) || '📍'; if (!n) return toast('Escreva o nome', true);
+    if (!catsLugar().includes(n)) salvarConfig({ CatLugares: JSON.stringify(catsLugarMinhas().concat({ n, e })) }, 'Categoria criada ✓');
+    const box = $('lgcBox'), vis = box && box.previousElementSibling; if (box) box.remove();
+    if (vis && vis.classList.contains('lg-cat-pick')) { const nova = vis.querySelector('[data-v="__nova"]'), b = document.createElement('button'); b.type = 'button'; b.dataset.a = 'pickOp'; b.dataset.campo = 'f_Categoria'; b.dataset.v = n; b.innerHTML = `<span class="pv">${esc(e)}</span><b>${esc(n)}</b>`; vis.insertBefore(b, nova); b.click(); }
+    else if ($('veu').querySelector('.lgc-lista')) abrirCatsLugar(); },
+  lgCats: () => abrirCatsLugar(),
+  lgCatApagar: ({ v }) => { if (!confirm(`Apagar a categoria "${v}"? Os lugares dela continuam com o nome.`)) return; salvarConfig({ CatLugares: JSON.stringify(catsLugarMinhas().filter(x => x.n !== v)) }, 'Categoria apagada'); setTimeout(abrirCatsLugar, 40); },
   impTodos: () => { const todos = E.importar.every(x => x.sel); E.importar.forEach(x => { x.sel = !todos; }); desenharImportar(); },
   apagarLote: ({ v }) => { const x = lotesImportados().find(l => l.k === v); if (!x || !confirm(`Apagar ${plural(x.ids.length, 'lançamento', 'lançamentos')} deste extrato?`)) return; excluirLista('Lancamentos', x.ids, 'Extrato apagado'); setTimeout(() => { const b = $('impLotes'); if (b) b.innerHTML = htmlLotes(); }, 80); },
   ntModelos: () => { const card = ([k, [e, c, h], meu]) => `<div class="nt-mc"><button data-a="notaNovaModelo" data-v="${esc(k)}"><div class="nt-mpv" aria-hidden="true"><i style="background:${CAPAS_NOTA[c] || 'var(--line)'}"></i><div class="nt-mpv-d"><h2>${e} ${esc(k)}</h2>${limpaHtml(h)}</div></div><div class="nt-mn"><span>${e}</span><b>${esc(k)}</b></div></button>${meu ? `<button class="nt-mx" data-a="ntModeloApagar" data-v="${esc(k)}" aria-label="Apagar modelo">${ic('x')}</button>` : ''}</div>`, ms = todosModelos(), meus = ms.filter(m => m[2]);
@@ -6933,7 +6951,7 @@ const ACOES = {
     if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; }
     if (sel.includes(v)) sel = sel.filter(x => x !== v); else if (sel.length >= max) return toast(`Escolha no máximo ${max}. Tire uma antes.`); else sel.push(v);
     inp.value = sel.join(','); E.sujo = true; box.querySelectorAll('button').forEach(b => { const p = sel.indexOf(b.dataset.v); b.classList.toggle('on', p >= 0); const pv = b.querySelector('.pv'), em = pv.querySelector('em'); if (em) em.remove(); if (p >= 0) pv.insertAdjacentHTML('beforeend', `<em>${p + 1}</em>`); }); },
-  pickOp: ({ campo, v }, el) => { if (campo === 'f_TemaPronto') { E.corPrevia = true; setTimeout(() => aplicarTemaPronto(v), 0); } if (campo === 'f_Fundo' && FUNDOS[v]) { E.corPrevia = true; fundoFx(v === 'Nenhum' ? '' : FUNDOS[v].k || PARTICULAS_TEMA[cfg('TemaPronto', 'Nenhum')] || ''); } const box = el && el.closest('.recolhe');
+  pickOp: ({ campo, v }, el) => { if (v === '__nova') return lgCatInline(el); if (campo === 'f_TemaPronto') { E.corPrevia = true; setTimeout(() => aplicarTemaPronto(v), 0); } if (campo === 'f_Fundo' && FUNDOS[v]) { E.corPrevia = true; fundoFx(v === 'Nenhum' ? '' : FUNDOS[v].k || PARTICULAS_TEMA[cfg('TemaPronto', 'Nenhum')] || ''); } const box = el && el.closest('.recolhe');
     if (box) { if (box.classList.contains('fechado')) { box.classList.remove('fechado'); return; } box.classList.add('fechado'); } if (campo === 'f_Fonte' && FONTES[v]) { E.corPrevia = true; aplicarFonte(v); } if (campo === 'f_Cor' && CORES_APP[v]) { E.corPrevia = true; aplicarCor(v); } if (campo === 'f_Vidro') { ['fosco', 'transparente', 'desfocado'].forEach(x => document.body.classList.toggle('vidro-' + x, semAcento(v) === x)); E.corPrevia = true; } if (campo === 'f_Tipo') { setTimeout(statusPorTipo, 0); setTimeout(camposPorTipoCartao, 0); } E.sujo = true; $(campo).value = v; document.querySelectorAll(`[data-a="pickOp"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
     if (campo === 'f_Cartao' && v && $('f_Pagamento') && !['Crédito', 'Débito'].includes($('f_Pagamento').value)) $('f_Pagamento').value = 'Crédito'; // escolheu o cartão: é no cartão
   },
