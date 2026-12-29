@@ -7349,4 +7349,4 @@
   /* Seu dia: anel dos hábitos colorido (não branco); verde quando fecha o dia */
   #main .seudia .dc-anel { background: conic-gradient(#fbbf24 0 var(--p), rgba(255,255,255,.18) 0) !important; }
   #main .seudia .dc-anel.cheio { background: #4ade80 !important; }
-  #main .seudia .dc-anel span { background: rgba(12, 18, 48, .62) !important; color: #fff !important; }
+  #main .seudia .dc-anel span { background: #18214a !important; color: #fff !important; }
