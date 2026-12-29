@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '459', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '460', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1394,7 +1394,7 @@ function telaPresenca() {
   <div class="faixa2 ag-ano"><p>Em ${ano}${String(ano) === hojeIso().slice(0, 4) ? ' até agora' : ''}: <b>${pct(ra.presenca, ra.previstos)}</b> de presença (${ra.presenca}/${ra.previstos}) · <b>${ra.folga}</b> folgas · <b>${ra.extra}</b> com extra · <b>${ra.falta}</b> faltas</p></div></div>${usaPresenca() ? '' : '-->'}
   <div class="calwrap">
       ${(E.agV2 || 'mes') === 'mes' ? `      <div class="card" id="cardCal">
-        <div class="mhead"><b><select class="anosel messel" id="mesPresSel" aria-label="Mês">${MESES.map((m, i) => `<option value="${pad(i + 1)}" ${i === +ym.slice(5) - 1 ? 'selected' : ''}>${maiuscula(m)}</option>`).join('')}</select><select class="anosel" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
+        <div class="mhead"><b><select class="anosel messel" id="mesPresSel" aria-label="Mês">${MESES.map((m, i) => `<option value="${pad(i + 1)}" ${i === +ym.slice(5) - 1 ? 'selected' : ''}>${maiuscula(m)}</option>`).join('')}</select><select class="anosel messel anoselp" id="anoPres" aria-label="Ano">${anosCalendario().map(a => `<option ${a === ano ? 'selected' : ''}>${a}</option>`).join('')}</select></b>
           <div class="navcal">${sel !== hojeIso() || !hojeIso().startsWith(ym) ? '<button class="hojeb" data-a="hojePres">Hoje</button>' : ''}<div class="arrows so-pc"><button data-a="mesPres" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button data-a="mesPres" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div></div>
         <div id="calArrasto" class="${E.animCal || ''}">${calendarioMes(ym, sel)}</div>
         <p class="dica"><span class="so-cel"> · arraste para os lados para trocar de mês</span></p>
