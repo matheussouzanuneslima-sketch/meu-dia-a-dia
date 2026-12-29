@@ -5976,7 +5976,7 @@
   .seudia.com-cena:has(.sd-cena.nublado) { --sd-bg: linear-gradient(120deg, #6c7f99, #8396b0 60%, #9aabc2); --sd-sombra: rgba(108,127,153,.55); }
   .seudia.com-cena:has(.sd-cena.neve) { --sd-bg: linear-gradient(120deg, #5c9be0, #86b8ec 60%, #b5d4f5); --sd-sombra: rgba(92,155,224,.55); }
   .sd-cena { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .sd-astro { position: absolute; right: -46px; top: -62px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, var(--sd-sol) 0 24%, color-mix(in srgb, var(--sd-sol) 45%, transparent) 25% 40%, color-mix(in srgb, #fff 14%, transparent) 41% 58%, color-mix(in srgb, #fff 8%, transparent) 59% 76%, transparent 77%); animation: sdPulsa 6s ease-in-out infinite; }
+  .sd-astro { position: absolute; right: -46px; top: -62px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, var(--sd-sol) 0 24%, color-mix(in srgb, var(--sd-sol) 45%, rgba(255,255,255,0)) 25% 40%, rgba(255,255,255,.14) 41% 58%, rgba(255,255,255,.08) 59% 76%, rgba(255,255,255,0) 77%); animation: sdPulsa 6s ease-in-out infinite; }
   .sd-cena.noite .sd-astro, .sd-cena.madrugada .sd-astro { background: radial-gradient(circle at 36% 34%, #fff, var(--sd-sol) 70%); box-shadow: 0 0 24px 6px rgba(246,231,166,.25); }
   .sd-cena.por .sd-astro { top: auto; bottom: 8px; right: 14%; width: 110px; height: 110px; }
   .sd-cena.chuva .sd-astro, .sd-cena.nublado .sd-astro { opacity: .35; }
@@ -7203,3 +7203,6 @@
   .ag-li { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); } .ag-li svg { width: 16px; height: 16px; }
   .ag-lr:active { transform: scale(.98); }
   .ag-lh:not(:has(+ .t)) { } .ag-lr .ag-lh { white-space: nowrap; }
+  /* Humor escolhido no "Seu dia": fundo branco com a carinha escura (antes ficava tudo branco) */
+  .dest-esc .dc-faces button.on.dest-vidro, .seudia .dc-faces button.on { background: #fff !important; color: #1d2433 !important; }
+  .dest-esc .dc-faces button.on.dest-vidro svg.i, .seudia .dc-faces button.on svg.i { color: #1d2433 !important; }
