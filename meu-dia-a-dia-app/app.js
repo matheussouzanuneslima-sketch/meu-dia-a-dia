@@ -341,7 +341,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '426', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '427', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4397,13 +4397,12 @@ function abrirLugar(id, valoresTemp) {
     campos: [{ k: 'Nome', l: 'Lugar', obr: 1, meia: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado', meia: 1 },
       { k: 'Categoria', l: 'Categoria', t: 'visual', cw: 'lgcat-campo', cls: 'lg-cat-pick', recolhe: 1, op: catsLugar().concat(l && l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) },
       { k: 'Status', l: 'Status', t: 'visual', cls: 'lg-st-pick', recolhe: 0, op: ['Quero ir', 'Planejado', 'Visitado'], prev: () => '' },
-      { k: 'Data', l: 'Data (planejada ou visita)', t: 'date', meia: 1 }, { k: 'Gasto', l: 'Quanto gastou (R$)', t: 'num', meia: 1, ajuda: 'O valor fica escondido. Toque no olho para ver.' },
-      { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas' },
+      { k: 'Data', l: 'Data (planejada ou visita)', t: 'date' },
       { k: 'Foto', l: 'Capa do lugar', t: 'capa', busca: 'lugar', ic: 'pin', col: 2 }, { k: 'Foco', t: 'foco' },
-      { k: 'Fotos', l: 'Fotos da viagem', t: 'galeria', col: 2 }, { k: 'Obs', l: 'Anotações / observações', t: 'area', col: 2 }],
+      { k: 'Fotos', l: 'Fotos da viagem', t: 'galeria', col: 2 }],
     extras: l ? [{ txt: 'Galeria', fn: () => mostrarFotos(l.ID) }] : [],
     valores: valoresTemp || l || { Status: 'Quero ir', Categoria: 'Passeio' },
-    salvar: o => { salvarGaleria(); fecharVeu(); salvarItem('Lugares', o); },
+    salvar: o => { salvarGaleria(); fecharVeu(); salvarItem('Lugares', Object.assign({}, l || {}, o)); }, // avaliação, gasto e anotações ficam como estavam (mudam na ficha)
     excluir: l && (() => { fecharVeu(); excluirItem('Lugares', l.ID); setTimeout(() => { if (!T('Lugares').some(x => x.ID === l.ID)) (l.Fotos || []).forEach(fid => gravarFotoNuvem(fid, null)); }, 8000); }), // fotos só somem depois do "Desfazer"
   });
   esconderGasto();
