@@ -7343,3 +7343,11 @@
   #main .dest-esc { text-shadow: 0 1px 2px rgba(90, 30, 10, .28); }
   #main .dest-esc .vazio, #main .dest-esc .nota, #main .dest-esc small { color: #fff !important; opacity: 1 !important; }
   #main .dest-esc :is(input, button, .chip) { text-shadow: none; }
+  /* Apps: mais usados no topo e bolinha de novidade */
+  .mu4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .mu-c { position: relative; display: grid; justify-items: center; gap: 7px; padding: 12px 4px 10px; border: 0; border-radius: 20px; background: var(--card); box-shadow: var(--sh), inset 0 0 0 1px var(--line); font: inherit; color: var(--tx); }
+  .mu-c .tile { width: 44px; height: 44px; border-radius: 15px; } .mu-c .tile svg.i { width: 22px; height: 22px; }
+  .mu-c b { font-size: 12px; font-weight: 800; white-space: nowrap; width: 100%; overflow: hidden; text-align: center; }
+  .appi { position: relative; }
+  .ap-pt { position: absolute; top: 6px; right: calc(50% - 26px); width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px var(--card); }
+  .mu-c .ap-pt { top: 8px; right: calc(50% - 28px); }
