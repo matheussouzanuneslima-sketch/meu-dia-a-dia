@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '448', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '449', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4592,7 +4592,7 @@ function alertas() {
   const hoje = hojeIso(), ym = hoje.slice(0, 7), out = [];
   T('Notas').filter(n => n.Lembrete && String(n.Lembrete).slice(0, 10) <= hoje && String(n.Lembrete).slice(0, 10) >= somaDias(hoje, -3)).forEach(n => out.push({ ic: '📝', bg: 'var(--o2)', t: tituloNota(n), s: 'Lembrete ' + (String(n.Lembrete).slice(0, 10) === hoje ? 'às ' + String(n.Lembrete).slice(11, 16) : fmtCurto(String(n.Lembrete).slice(0, 10))), p: 'po', pt: 'Nota', a: 'verNota', id: n.ID, ord: 8 }));
   remediosEmUso().forEach(r => { const e = estoqueRem(r); if (e && e.dias <= 5) out.push({ ic: '💊', bg: 'var(--r2)', t: 'Comprar ' + r.Nome, s: e.dias <= 0 ? 'O estoque acabou' : `Acaba em ${plural(e.dias, 'dia', 'dias')}`, p: e.dias <= 2 ? 'pr' : 'po', pt: e.dias <= 0 ? 'Acabou' : emDias(e.dias), a: 'editarRemedio', id: r.ID, ord: 5 + e.dias }); });
-  T('Filmes').filter(f => f.Estreia && f.Status !== 'Assistido' && String(f.Estreia).slice(0, 10) >= hoje && difDias(hoje, String(f.Estreia).slice(0, 10)) <= 7).forEach(f => { const n = difDias(hoje, String(f.Estreia).slice(0, 10)); out.push({ ic: '🎬', bg: 'var(--b2)', t: 'Estreia: ' + f.Titulo, s: fmt(String(f.Estreia).slice(0, 10)) + (f.Onde ? ' · ' + f.Onde : ''), p: n ? 'pb' : 'po', pt: n ? emDias(n) : 'Hoje', a: 'editarFilme', id: f.ID, ord: 30 + n }); });
+  T('Filmes').filter(f => f.Estreia && f.Status !== 'Assistido' && String(f.Estreia).slice(0, 10) >= hoje && difDias(hoje, String(f.Estreia).slice(0, 10)) <= 7).forEach(f => { const n = difDias(hoje, String(f.Estreia).slice(0, 10)); out.push({ ic: '🎬', bg: 'var(--b2)', t: 'Estreia: ' + f.Titulo, s: fmt(String(f.Estreia).slice(0, 10)) + (f.Onde ? ' · ' + f.Onde : ''), p: n ? 'pb' : 'po', pt: n ? emDias(n) : 'Hoje', a: 'verFilme', id: f.ID, ord: 30 + n }); });
   if (!E.dias[hoje] && usaPresenca()) out.push({ ic: '📅', bg: 'var(--b2)', t: 'Lançar presença de hoje', s: '', p: 'pb', pt: 'Hoje', a: 'abrirDia', d: hoje, ord: 0.5 });
   E.folgas.forEach(f => {
     const s = statusFolga(f);
@@ -4673,7 +4673,7 @@ function itensDoDia(k) {
     
     out.push({ t: x.Nome, s: x.Tipo === 'Aniversário' || x.Tipo === 'Casamento' ? (textoIdade(x, k) || x.Tipo) : x.Tipo || 'Data importante', ic: 'gift', cor: '#db2777', f: 'comp', a: 'editarData', id: x.ID });
   });
-  T('Lugares').forEach(l => { if (l.Data === k && l.Status === 'Planejado') out.push({ t: l.Nome, s: 'Passeio planejado', ic: 'pin', cor: '#0d9488', f: 'comp', a: 'editarLugar', id: l.ID }); });
+  T('Lugares').forEach(l => { if (l.Data === k && l.Status === 'Planejado') out.push({ t: l.Nome, s: 'Passeio planejado', ic: 'pin', cor: '#0d9488', f: 'comp', a: 'verLugar', id: l.ID }); });
   return out.sort((a, b) => (a.h || '').localeCompare(b.h || ''));
 }
 // Cor da bolinha do dia (remédios, que são todo dia, não contam)
@@ -6488,7 +6488,7 @@ const ACOES = {
     abrirVeu(`<h2>Fotos de qual lugar?</h2><div class="busca">${ls.map(l => `<div class="row" data-a="fotosDoLugar" data-id="${esc(l.ID)}"><div class="ic">${ic('pin')}</div><div class="t"><b>${esc(l.Nome)}</b><small>${esc([l.Cidade, l.Status].filter(Boolean).join(' · '))}</small></div></div>`).join('')}</div>
       <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`);
   },
-  fotosDoLugar: ({ id }) => { abrirLugar(id); const a = $('galArq'); if (a) { a.click(); const g = $('galEd'); if (g) g.scrollIntoView({ block: 'center' }); } else toast('A galeria funciona entrando com a conta Google.'); },
+  fotosDoLugar: ({ id }) => { abrirFichaLugar(id); setTimeout(() => { const g = $('lf-fotos'), i = document.querySelector('#veu [data-lfarq]'); if (g) g.scrollIntoView({ block: 'center' }); if (i) i.click(); else ACOES.lfTodasFotos({ id }); }, 350); },
   navGrupo: ({ g }) => { const a = ls.get(NAV_ABERTOS) || {}, its = NAV_GRUPOS.find(x => x[0] === g)[3], agora = a[g] !== undefined ? a[g] : its.some(x => x[0] === E.tela); a[g] = !agora; ls.set(NAV_ABERTOS, a); $('side').innerHTML = menuLateral(); },
   navMini: () => { ls.set(NAV_MINI, !ls.get(NAV_MINI)); $('side').innerHTML = menuLateral(); },
   modoEditarHab: () => { E.editHab = !E.editHab; render(); },
@@ -6860,7 +6860,7 @@ const ACOES = {
     } catch (e) { toast(e.message || 'Não deu certo agora', true); } finally { el.classList.remove('carregando'); } },
   envOnde: ({ v }) => { E.recebido.onde = +v; $('veu').querySelectorAll('.env-onde button').forEach((b, k) => b.classList.toggle('on', k === +v)); },
   envSalvar: () => salvarRecebido(),
-  verFilme: ({ id }) => abrirFichaFilme(id), novoFilme: () => abrirFilme(null), editarFilme: ({ id }) => abrirFilme(id),
+  verFilme: ({ id }) => abrirFichaFilme(id), novoFilme: () => abrirFilme(null),
   abaFilmes: ({ v }) => { E.abaFilmes = v; render(); }, tipoFilmes: ({ v }) => { E.tipoFilmes = v; render(); },
   estrelaFilme: ({ id, v }) => { const f = T('Filmes').find(x => x.ID === id), n = num(f.Avaliacao) === +v ? '' : +v; salvarItem('Filmes', Object.assign({}, f, { Avaliacao: n }), ''); abrirFichaFilme(id); },
   filmeVisto: ({ id }) => { vibrar(); const f = T('Filmes').find(x => x.ID === id); salvarItem('Filmes', Object.assign({}, f, { Status: 'Visto', Data: hojeIso() }), 'Marcado como visto ✓'); abrirFichaFilme(id); },
@@ -6871,7 +6871,7 @@ const ACOES = {
   filmeMais: () => buscarFilmeUI(E.filmeId, true),
   posterMais: () => buscarPosteres(true),
   estrelaLivro: ({ id, v }) => { const l = T('Livros').find(x => x.ID === id), n = num(l.Avaliacao) === +v ? '' : +v; salvarItem('Livros', Object.assign({}, l, { Avaliacao: n }), ''); abrirFichaLivro(id); },
-  novoLivro: () => abrirLivro(null), editarLivro: ({ id }) => abrirLivro(id),
+  novoLivro: () => abrirLivro(null),
   escolherRes: ({ tipo, i }) => tipo === 'livro' ? preencherLivro(+i) : preencherLugar(+i).catch(() => toast('A busca não respondeu agora.', true)),
   voltarBusca: ({ tipo }) => tipo === 'livro' ? abrirLivro(E.buscaLivro.id, E.buscaLivro.atual) : abrirLugar(E.buscaLugar.id, E.buscaLugar.atual),
   // vida
@@ -6911,7 +6911,7 @@ const ACOES = {
   ncTirar: async ({ id, u }) => { try { await FB.sairNotaComp(id, u); const d = E.notasComp[id]; if (d) d.membros = (d.membros || []).filter(x => x !== u); toast('Tirado da nota'); ncPessoas(id); } catch (e) { ncErro(e); } },
   ncSair: async ({ id }) => { if (await ncDeixar(id, false)) { fecharVeu(); toast('Você saiu da nota. A sua cópia ficou.'); } },
   ncParar: async ({ id }) => { if (await ncDeixar(id, true)) { fecharVeu(); toast('A nota não é mais compartilhada.'); } },
-  notaApagar: () => { const id = E.nota.ID, nc = E.nota.Comp && E.notasComp[E.nota.Comp]; clearTimeout(tNota); if (nc) { (nc.dono === meuUid() ? FB.apagarNotaComp(id) : FB.sairNotaComp(id, meuUid())).catch(() => {}); delete E.notasComp[id]; } E.nota = null; E.notaVolta = null; fecharVeu(); excluirItem('Notas', id, 'Anotação apagada'); }, novoLugar: () => abrirLugar(null), editarLugar: ({ id }) => abrirLugar(id),
+  notaApagar: () => { const id = E.nota.ID, nc = E.nota.Comp && E.notasComp[E.nota.Comp]; clearTimeout(tNota); if (nc) { (nc.dono === meuUid() ? FB.apagarNotaComp(id) : FB.sairNotaComp(id, meuUid())).catch(() => {}); delete E.notasComp[id]; } E.nota = null; E.notaVolta = null; fecharVeu(); excluirItem('Notas', id, 'Anotação apagada'); }, novoLugar: () => abrirLugar(null),
   fFarm: ({ v }) => { E.fFarm = v; render(); }, novoRemedio: () => abrirRemedio(null), editarRemedio: ({ id }) => abrirRemedio(id),
   // novidades
   lancarHoje: ({ c }) => {
@@ -16938,7 +16938,6 @@ Object.assign(ACOES, {
   lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
   lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
   lfTodasFotos: ({ id }) => abrirTodasFotos(id),
-  lfRotModo: ({ id }) => { E.lfRotEd = E.lfRotEd || {}; E.lfRotEd[id] = !E.lfRotEd[id]; fichaLugarRedesenha(id); },
   lfRotTira: ({ id, i }) => { if (!confirm('Tirar esta atividade do roteiro?')) return; const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, 'Tirado do roteiro'); setTimeout(() => fichaLugarRedesenha(id), 40); },
   lfModo: ({ id }) => { E.lfEd = E.lfEd || {}; E.lfEd[id] = !E.lfEd[id]; fichaLugarRedesenha(id); vibrar(8); },
   lfCampo: ({ id, v }) => { const l = T('Lugares').find(x => x.ID === id); if (!l) return;
@@ -16947,9 +16946,7 @@ Object.assign(ACOES, {
       : [{ k: 'Foto', l: 'Capa do lugar', t: 'capa', busca: 'lugar', ic: 'pin' }, { k: 'Foco', t: 'foco' }];
     abrirForm({ titulo: v === 'nome' ? 'Nome e cidade' : v === 'cat' ? 'Categoria' : 'Capa', campos, valores: l, salvar: o => { const l2 = T('Lugares').find(x => x.ID === id) || l; fecharVeu(); salvarItem('Lugares', Object.assign({}, l2, o)); } }); },
   lfExcluir: ({ id }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm(`Excluir "${l.Nome}"?`)) return; fecharVeu(true); excluirItem('Lugares', id); setTimeout(() => { if (!T('Lugares').some(x => x.ID === id)) (l.Fotos || []).forEach(fid => gravarFotoNuvem(fid, null)); }, 8000); },
-  lfGsModo: ({ id }) => { E.lfGsEd = E.lfGsEd || {}; E.lfGsEd[id] = !E.lfGsEd[id]; fichaLugarRedesenha(id); },
   lfGastoTira: ({ id, i }) => { if (!confirm('Apagar este gasto?')) return; const g = vgDe(id), l = T('Lugares').find(y => y.ID === id); (g.gs || []).splice(+i, 1); salvarVg(id, g, 'Gasto apagado'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); setTimeout(() => fichaLugarRedesenha(id), 40); },
-  lfCkModo: ({ id }) => { E.lfCkEd = E.lfCkEd || {}; E.lfCkEd[id] = !E.lfCkEd[id]; fichaLugarRedesenha(id); },
   lfGastoEd: ({ id, i }) => { const g0 = vgDe(id), x = (g0.gs || [])[+i]; if (!x) return; const grava = g => { const l = T('Lugares').find(y => y.ID === id); salvarVg(id, g, 'Salvo ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); };
     abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1 }, { k: 'v', l: 'Valor (R$)', t: 'num', obr: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(t => t[0]) }], valores: { t: x.t, v: x.v, c: x.c || 'Outros' },
       salvar: o => { const g = vgDe(id); g.gs[+i] = { t: String(o.t || '').trim().slice(0, 60), v: num(o.v), c: o.c || 'Outros' }; grava(g); fecharVeu(); },
