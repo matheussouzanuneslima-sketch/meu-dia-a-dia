@@ -38,7 +38,7 @@ const TAMANHOS = { 'Pequeno': 0.88, 'Normal': 1, 'Grande': 1.12, 'Muito grande':
 /* No celular o texto vai até "Grande" (a fonte do próprio celular já aumenta). "Muito grande" só no computador, que tem tela maior. */
 const telaPequena = () => Math.min(innerWidth, (screen && screen.width) || innerWidth) < 700;
 const tamanhosAqui = () => Object.keys(TAMANHOS).filter(t => !(t === 'Muito grande' && telaPequena()));
-const tamanhoAtual = () => { const t = ls.get('mdd_tamanho'); return !TAMANHOS[t] ? 'Normal' : t === 'Muito grande' && telaPequena() ? 'Grande' : t; };
+const tamanhoAtual = () => { const t = ls.get('mdd_tamanho'); return !TAMANHOS[t] ? (telaPequena() ? 'Pequeno' : 'Normal') : t === 'Muito grande' && telaPequena() ? 'Grande' : t; };
 function aplicarTamanho() { document.documentElement.style.zoom = TAMANHOS[tamanhoAtual()]; }
 addEventListener('resize', () => { clearTimeout(aplicarTamanho.t); aplicarTamanho.t = setTimeout(aplicarTamanho, 150); });
 function abrirTamanho() {
@@ -169,7 +169,7 @@ const urlFonte = fs => 'https://fonts.googleapis.com/css2?' + fs.map(f => 'famil
 const LOGOS = { 'Check': 'check', 'Sol': 'sun', 'Lua': 'moon', 'Estrela': 'star', 'Coração': 'heart', 'Alvo': 'target', 'Livro': 'book', 'Sorriso': 'smile', 'Troféu': 'trophy', 'Calendário': 'calendar', 'Folha': 'leaf', 'Faísca': 'sparkle', 'Fogo': 'fire', 'Planeta': 'globe', 'Presente': 'gift', 'Gota': 'drop', 'Paleta': 'palette', 'Varinha': 'wand', 'Porquinho': 'piggy', 'Avião': 'plane', 'Casa': 'home', 'Sino': 'bell', 'Pôr do sol': 'sunset', 'Chuva': 'umbrella' };
 const logoIc = () => LOGOS[cfg('Logo', 'Check')] || 'check';
 function aplicarFonte(previa) {
-  const nome = FONTES[previa || cfg('Fonte', 'Urbanist (padrão)')] || 'Urbanist';
+  const nome = FONTES[previa || cfg('Fonte', 'Comfortaa')] || 'Urbanist';
   if (nome !== 'Urbanist' && !document.getElementById('fonte-extra')) { const l = document.createElement('link'); l.id = 'fonte-extra'; l.rel = 'stylesheet'; document.head.appendChild(l); }
   const l = document.getElementById('fonte-extra'); if (l && nome !== 'Urbanist') l.href = urlFonte([nome]);
   const tit = FONTE_TITULO.includes(nome);
@@ -336,7 +336,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '439', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '440', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -4963,7 +4963,7 @@ function telaAjustesBase() {
         ${linha('Nome', esc(cfg('Nome', '—')), 'editarCfg', 'data-g="perfil"')}
         ${linha('E-mail para avisos', esc(cfg('Email', '') || 'O da conta Google'), 'editarCfg', 'data-g="perfil"')}</div>`}
       <div class="card"><div class="sec">Aparência</div>
-        ${linha('Tema, cor, fonte e logo', [cfg('Tema', 'Claro'), cfg('Cor', 'Caramelo'), String(cfg('Fonte', 'Urbanist')).replace(' (padrão)', '').replace(' (serifada)', ''), cfg('Logo', 'Check')].map(esc).join(' · '), 'editarCfg', 'data-g="aparencia"')}
+        ${linha('Tema, cor, fonte e logo', [cfg('Tema', 'Claro'), cfg('Cor', 'Caramelo'), String(cfg('Fonte', 'Comfortaa')).replace(' (padrão)', '').replace(' (serifada)', ''), cfg('Logo', 'Check')].map(esc).join(' · '), 'editarCfg', 'data-g="aparencia"')}
         <div class="cfg" data-a="presencaTog"><div class="t"><b>Presença no trabalho</b><small>Presença e folgas</small></div><span class="pill ${usaPresenca() ? 'pg' : 'pn'}">${usaPresenca() ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Sons"><div class="t"><b>Sons</b><small>Avisos e hábitos</small></div><span class="pill ${liga('Sons') ? 'pg' : 'pn'}">${liga('Sons') ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="avisosCel"><div class="t"><b>Notificações</b><small>Avisos no celular</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
@@ -5019,7 +5019,7 @@ function abrirConfig(grupo) {
       { k: 'Cor', l: 'Cor', t: 'paleta', ajuda: '' }, { k: 'Vidro', l: 'Vidro', t: 'visual', cw: 'ap-c', cls: 'vidro-op', op: ['Fosco', 'Transparente', 'Desfocado'], prev: o => `<i class="vd vd-${semAcento(o)}"><u></u><span>Mapa</span></i>` }, { k: 'Fonte', l: 'Fonte', t: 'visual', cw: 'ap-c', cls: 'fonte-op', op: Object.keys(FONTES), nomes: Object.fromEntries(Object.keys(FONTES).map(f => [f, FONTES[f]])), recolhe: 1, prev: o => `<i style="font-family:'${FONTES[o]}',sans-serif">Aa</i>` },
       { k: 'Tamanho', l: 'Tamanho do texto', t: 'visual', cw: 'ap-c', cls: 'tam-op', op: tamanhosAqui(), prev: o => `<i style="font-size:${Math.round(15 * TAMANHOS[o])}px">Aa</i>` }, { k: 'Logo', l: 'Logo', t: 'visual', cw: 'ap-c', cls: 'logo-op', op: Object.keys(LOGOS), prev: o => `<i>${ic(LOGOS[o])}</i>` }, { k: 'BarraAbas', l: 'Barra de baixo', t: 'multi', max: 4, op: ABAS_BARRA(), ajuda: '' },
       { k: 'Festas', l: 'Enfeites em datas especiais', t: 'bool' }],
-    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro') === 'Escuro' && cfg('EscuroProfundo', 'não') === 'sim' ? 'Escuro profundo' : cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Urbanist (padrão)'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
+    valores: { EscuroHoras: cfg('EscuroHoras', '19h às 6h'), Estilo: cfg('Estilo', 'Fosco'), TemaPronto: cfg('TemaPronto', 'Nenhum'), Fundo: cfg('Fundo', 'Do tema'), BarraAbas: cfg('BarraAbas', 'inicio,presenca,financeiro,habitos'), Tema: cfg('Tema', 'Claro') === 'Escuro' && cfg('EscuroProfundo', 'não') === 'sim' ? 'Escuro profundo' : cfg('Tema', 'Claro'), Cor: cfg('Cor', 'Caramelo'), Vidro: cfg('Vidro', 'Fosco'), Fonte: cfg('Fonte', 'Comfortaa'), Logo: cfg('Logo', 'Check'), Tamanho: tamanhoAtual(), Festas: liga('Festas'), EscuroProfundo: cfg('EscuroProfundo', 'não') === 'sim' },
     salvar: o => { fecharVeu(); if (o.Cor !== cfg('Cor', 'Caramelo')) o.CorLivre = 'sim'; else if (o.TemaPronto !== cfg('TemaPronto', 'Nenhum')) o.CorLivre = 'não'; ls.set('mdd_tamanho', o.Tamanho); aplicarTamanho(); delete o.Tamanho;  delete o.CeuTema; o.Festas = o.Festas ? 'sim' : 'não'; o.EscuroProfundo = o.Tema === 'Escuro profundo' ? 'sim' : 'não'; if (o.Tema === 'Escuro profundo') o.Tema = 'Escuro'; salvarConfig(o, 'Aparência salva ✓'); enfeitarFesta.feito = ''; aplicarTema(o.Tema); render(); },
   });
   else if (grupo === 'faculdade') abrirForm({
