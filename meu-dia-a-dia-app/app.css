@@ -7232,3 +7232,4 @@
   :root[data-theme="light"] .sec-atal, :root[data-theme="light"] .ag-topo { background: #dedbd6 !important; }
   /* Claro: o brilho do canto dos cards coloridos é sempre claro (com paletas escuras ele virava uma mancha preta) */
   html:root[data-theme="light"] body .dest-esc::after { background: radial-gradient(circle, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 70%) !important; }
+  html:root[data-theme="light"] body .seudia::before { background: radial-gradient(circle, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 70%) !important; }
