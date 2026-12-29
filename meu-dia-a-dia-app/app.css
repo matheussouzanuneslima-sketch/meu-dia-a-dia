@@ -7298,3 +7298,13 @@
   .gy-rot .gy-rce .lf-ckb { padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--tx) 6%, transparent); color: var(--tx); } .gy-rce .lf-ckb svg { width: 16px; height: 16px; }
   #main .est-topo .ibtn.on { background: var(--pri) !important; color: #fff !important; }
   .rot-ed .gy-exh span { white-space: nowrap; overflow: visible; }
+  /* Fichas com lápis (hábito, meta, cartão) */
+  .fe-bloco { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; } .fe-bloco .fx-eddet { margin: 0; padding: 11px 8px; font-size: 13px; white-space: nowrap; } .fe-bloco .fx-eddet svg { flex: none; }
+  .fe-bloco .fx-eddet:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #veu .ibtn.on { background: var(--pri) !important; color: #fff !important; }
+  .meta-top .ibtn { flex: none; align-self: flex-start; }
+  .mtd { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
+  .mtd-h { display: flex; gap: 12px; align-items: center; } .mtd-h small { font-size: 12px; font-weight: 800; color: var(--c); text-transform: uppercase; letter-spacing: .3px; } .mtd-h h2 { margin: 2px 0 0; font-size: 20px; }
+  .mtd-n { display: flex; align-items: baseline; gap: 6px; } .mtd-n b { font-size: 34px; font-weight: 900; line-height: 1; } .mtd-n b svg { width: 30px; height: 30px; color: var(--c); } .mtd-n span { color: var(--sub); font-weight: 700; } .mtd-n em { margin-left: auto; font-style: normal; font-weight: 900; color: var(--c); }
+  .mtd-i { display: flex; flex-wrap: wrap; gap: 6px; } .mtd-i:empty { display: none; } .mtd-i span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 99px; background: color-mix(in srgb, var(--c) 10%, transparent); font-size: 12.5px; font-weight: 700; } .mtd-i svg { width: 14px; height: 14px; }
+  .mtd-o { margin: 0; color: var(--tx2, var(--sub)); font-size: 14px; }

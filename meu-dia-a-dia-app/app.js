@@ -1129,6 +1129,8 @@ function irPara(tela) {
 
 /** campos: [{k, l, t: text|num|date|month|sel|bool|area, op: [...], sug: [...], obr, ph, ajuda}] · extras: [{txt, fn}] */
 function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, extras = [], largo = false }) {
+  const so = E.formSo; E.formSo = null;
+  if (so) { const v0 = valores, s0 = salvar; titulo = so.t; sub = ''; campos = campos.filter(c => so.k.includes(c.k)).map(c => Object.assign({}, c, { col: 0, meia: so.k.length > 2 ? c.meia : 0 })); extras = []; excluir = null; largo = false; salvar = o => s0(Object.assign({}, v0, o)); } // editar só um pedaço, de dentro da ficha
   E.form = { campos, valores, salvar, excluir, extras }; E.focoCampo = false;
   const campo = c => {
     const v = valores[c.k] == null ? '' : valores[c.k];
@@ -1193,7 +1195,7 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
   abrirVeu(`<h2>${titulo}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}${corpo}
     ${extras.length ? `<div class="extras">${extras.map((x, i) => `<button class="btns" data-a="formExtra" data-i="${i}">${x.txt}</button>`).join('')}</div>` : ''}
     <div class="acoes">${excluir ? '<button class="btn perigo" data-a="formExcluir">Excluir</button>' : ''}
-    <button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="formSalvar">Salvar</button></div>`, largo ? 'largo' : '');
+    <button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn pri" data-a="formSalvar">Salvar</button></div>`, largo ? 'largo fm-veu' : 'fm-veu');
   if (E.focoCampo) focoNaCapa();
   if (!CSS.supports('field-sizing', 'content')) $('veu').querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(84, t.scrollHeight + 2) + 'px'; });
 }
@@ -3295,11 +3297,11 @@ function abrirDetalheCartao(id) {
   const s = situacaoCartao(c), ls = T('Lancamentos').filter(l => l.Cartao === c.Nome && l.Tipo !== 'Entrada' && l.Data <= hojeIso()).sort((a, b) => String(b.Data).localeCompare(String(a.Data))).slice(0, 8);
   const info = [temCredito(c) && num(c.Limite) ? ['Limite', brlCurto(num(c.Limite))] : null, num(c.Fechamento) ? ['Fecha dia', num(c.Fechamento)] : null, num(c.Vencimento) ? ['Vence dia', num(c.Vencimento)] : null,
     c.Tipo === 'VA/VR' && num(c.Recarga) ? ['Recarga', brl(num(c.Recarga)) + ' · dia ' + (num(c.DiaRecarga) || 1)] : null].filter(Boolean);
-  abrirVeu(`<div class="cc-det">${visualCartao(c, s)}</div>${barraCartao(c, s)}
+  abrirVeu(`<div class="cc-det">${visualCartao(c, s)}</div>${blocoEdFicha('Cartoes', c.ID)}${barraCartao(c, s)}
     ${info.length ? `<div class="cc-info">${info.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>` : ''}
     <div class="sec" style="margin-top:14px">Últimas compras</div>${ls.map(l => `<div class="row" data-a="editarLanc" data-id="${esc(l.ID)}"><div class="ic" style="background:color-mix(in srgb, ${CORES_CAT[l.Categoria] || '#94a3b8'} 16%, var(--card));color:${CORES_CAT[l.Categoria] || '#94a3b8'}">${ICONE_CAT[l.Categoria] || ic('box')}</div><div class="t"><b>${esc(l.Descricao || l.Categoria)}</b><small>${fmtCurto(l.Data)} · ${esc(l.Pagamento || '')}</small></div><span class="val">− ${brl(l.Valor)}</span></div>`).join('') || '<p class="nota">Nenhuma compra neste cartão ainda. Ao lançar um gasto, escolha o cartão.</p>'}
     <button class="add" data-a="verNoExtrato" data-c="${esc(c.Nome)}">${ic('list')} Ver todas no extrato</button>
-    <div class="acoes"><button class="btn sec2" data-a="editarCartao" data-id="${esc(c.ID)}">${ic('pen')} Editar</button><button class="btn pri" data-a="novoLancCartao" data-c="${esc(c.Nome)}">+ Gasto</button></div>`);
+    <div class="acoes"><button class="btn sec2" data-a="fichaModo" data-tb="Cartoes" data-id="${esc(c.ID)}">${fichaEd(c.ID) ? `${ic('check')} Pronto` : `${ic('pen')} Editar`}</button><button class="btn pri" data-a="novoLancCartao" data-c="${esc(c.Nome)}">+ Gasto</button></div>${excluirFicha('Cartoes', c.ID)}`, 'cc-ficha');
 }
 
 function abrirLanc(id, pre, aviso = '') {
@@ -3477,6 +3479,32 @@ function camposPorTipoCartao() {
 }
 
 // ---------- Metas (desejos) com histórico ----------
+/** Fichas com o lápis que liga o modo de edição: cada grupo abre só os seus campos. */
+const FICHA_ED = {
+  Habitos: { ver: id => abrirCalHab(id), abrir: id => abrirHabito(id), nome: 'hábito', g: [['Nome e símbolo', ['Nome', 'Icone']], ['Frequência', ['Freq', 'MetaDia']]] },
+  Desejos: { ver: id => abrirDesejoDetalhe(id), abrir: id => abrirDesejo(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Tipo']], ['Valor', ['Preco', 'Guardado']], ['Prioridade e status', ['Prioridade', 'Status']], ['Link da loja', ['Link']]],
+    tira: id => { const movs = T('Movimentos').filter(m => m.DesejoID === id).map(m => m.ID); excluirItem('Desejos', id); if (movs.length) excluirLista('Movimentos', movs, ''); } },
+  Cartoes: { ver: id => abrirDetalheCartao(id), abrir: id => abrirCartao(id), nome: 'cartão', g: [['Nome e tipo', ['Nome', 'Tipo', 'Final']], ['Limite e datas', ['Limite', 'Fechamento', 'Vencimento', 'Recarga', 'DiaRecarga']], ['Cor', ['Cor']]] },
+  Metas: { ver: id => abrirMetaDetalhe(id), abrir: id => abrirMetaP(id), nome: 'meta', g: [['Nome e tipo', ['Nome', 'Area']], ['Alvo', ['Alvo', 'Unidade', 'Atual']], ['Contar por hábito', ['HabitoID']], ['Datas', ['Inicio', 'Prazo']], ['Observação', ['Obs']]] },
+};
+const fichaEd = id => !!(E.fichaEd || {})[id];
+const lapisFicha = (tb, id) => `<button class="ibtn ${fichaEd(id) ? 'on' : ''}" data-a="fichaModo" data-tb="${tb}" data-id="${esc(id)}" aria-label="${fichaEd(id) ? 'Pronto' : 'Editar'}">${ic(fichaEd(id) ? 'check' : 'pen')}</button>`;
+const blocoEdFicha = (tb, id) => fichaEd(id) ? `<div class="fe-bloco">${FICHA_ED[tb].g.map(([t], k) => `<button class="fx-eddet" data-a="fichaCampo" data-tb="${tb}" data-id="${esc(id)}" data-g="${k}">${ic('pen')}${t}</button>`).join('')}</div>` : '';
+const excluirFicha = (tb, id) => fichaEd(id) ? `<button class="lf-exc" data-a="fichaExcluir" data-tb="${tb}" data-id="${esc(id)}">${ic('trash')}Excluir ${FICHA_ED[tb].nome}</button>` : '';
+const metaFichaDeNovo = id => setTimeout(() => { const pn = $('veu').querySelector(':scope > .painel'); if ($('veu').classList.contains('aberto') && pn && pn.dataset.cls === 'mt-ficha') abrirMetaDetalhe(id); }, 60);
+function abrirMetaDetalhe(id) {
+  const m = T('Metas').find(x => x.ID === id); if (!m) return fecharVeu();
+  const a = atualMeta(m), alvo = num(m.Alvo), feita = metaFeita(m), p = alvo ? Math.min(100, Math.round(a / alvo * 100)) : feita ? 100 : 0, [i, c] = AREAS_META[m.Area] || AREAS_META.Pessoal;
+  const hab = m.HabitoID && habPorId(m.HabitoID), falta = m.Prazo && !feita ? difDias(hojeIso(), String(m.Prazo).slice(0, 10)) : null;
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b>${lapisFicha('Metas', id)}</div>
+    <div class="mtd" style="--c:${c}"><div class="mtd-h">${tile(i, c)}<div><small>${esc(m.Area || 'Pessoal')}</small><h2>${esc(m.Nome)}</h2></div></div>
+      <div class="mtd-n"><b>${alvo ? fmtQtd(a) : feita ? ic('check') : '—'}</b>${alvo ? `<span>de ${fmtQtd(alvo)} ${esc(m.Unidade || '')}</span>` : `<span>${feita ? 'feita' : 'para marcar como feita'}</span>`}<em>${p}%</em></div>${bar(p, c)}
+      <div class="mtd-i">${hab ? `<span>${ic('repeat')}Conta pelo hábito ${esc(hab.Nome)}</span>` : ''}${m.Prazo ? `<span>${ic('calendar')}${feita ? 'Prazo ' + fmt(m.Prazo) : falta < 0 ? 'Prazo passou' : falta === 0 ? 'Prazo é hoje' : 'Faltam ' + plural(falta, 'dia', 'dias')}</span>` : ''}</div>
+      ${m.Obs ? `<p class="mtd-o">${esc(m.Obs).replace(/\n/g, '<br>')}</p>` : ''}</div>
+    ${blocoEdFicha('Metas', id)}
+    ${feita ? '' : `<div class="acoes">${!m.HabitoID && alvo ? `<button class="btn sec2" data-a="metaMenos" data-id="${esc(id)}">− 1</button><button class="btn pri" data-a="metaMais" data-id="${esc(id)}">+ 1</button>` : !m.HabitoID ? `<button class="btn pri" data-a="metaMais" data-id="${esc(id)}">${ic('check')} Marcar como feita</button>` : ''}</div>`}
+    ${excluirFicha('Metas', id)}`, 'mt-ficha');
+}
 function abrirDesejoDetalhe(id) {
   const d = T('Desejos').find(x => x.ID === id);
   if (!d) return fecharVeu();
@@ -3493,7 +3521,7 @@ function abrirDesejoDetalhe(id) {
   else if (ritmo > 0) { const meses = Math.ceil(falta / ritmo); previsao = `No ritmo dos últimos 3 meses (${brlCurto(ritmo)}/mês), você chega lá em ${nomeMes(somaMes(hojeIso().slice(0, 7), meses)).toLowerCase()}.`; }
   else previsao = 'Guarde um valor para ver a previsão de quando você chega lá.';
   const meses = guardadoPorMes(id), media = meses.reduce((a, x) => a + x.v, 0) / meses.length;
-  abrirVeu(`<div class="meta-top"><div class="ic mi">${ic(iconeMeta(d))}</div><div style="flex:1;min-width:0"><h2>${esc(d.Nome)}</h2><div class="nota">${esc(d.Tipo || 'Desejo')} · prioridade ${esc((d.Prioridade || 'Média').toLowerCase())}${d.Link ? ` · <a href="${esc(urlSegura(d.Link))}" target="_blank" rel="noopener" style="color:var(--acct)">ver loja ↗</a>` : ''}</div></div>${ring(p, '#16a34a')}</div>
+  abrirVeu(`<div class="meta-top"><div class="ic mi">${ic(iconeMeta(d))}</div><div style="flex:1;min-width:0"><h2>${esc(d.Nome)}</h2><div class="nota">${esc(d.Tipo || 'Desejo')} · prioridade ${esc((d.Prioridade || 'Média').toLowerCase())}${d.Link ? ` · <a href="${esc(urlSegura(d.Link))}" target="_blank" rel="noopener" style="color:var(--acct)">ver loja ↗</a>` : ''}</div></div>${ring(p, '#16a34a')}${lapisFicha('Desejos', id)}</div>${blocoEdFicha('Desejos', id)}
     <div class="kpis k2" style="margin-top:14px"><div class="kpi"><div class="v">${brl(g)}</div><div class="l">Guardado de ${brl(preco)}</div></div><div class="kpi"><div class="v">${brl(falta)}</div><div class="l">Falta</div></div></div>
     <p class="nota" style="margin-top:10px;font-weight:600">${previsao}</p>
     <div class="graf-m"><div class="sec" style="margin:0">Quanto guardou</div><div class="nota">Média por mês <b style="color:var(--tx)">${brl(media)}</b></div>${barrasMes(meses)}</div>
@@ -3503,9 +3531,8 @@ function abrirDesejoDetalhe(id) {
     ${movs.map(m => `<div class="mov" data-a="editarMov" data-id="${esc(m.ID)}"><div class="ic" style="width:34px;height:34px;background:${m.Tipo === 'Retirada' ? 'var(--r2)' : 'var(--g2)'};color:${m.Tipo === 'Retirada' ? 'var(--r)' : 'var(--g)'}">${ic(m.Tipo === 'Retirada' ? 'up' : 'down')}</div>
       <div class="t"><b>${m.Tipo === 'Retirada' ? 'Retirada' : 'Guardado'} · ${esc(m.Onde || 'sem local')}</b><small>${fmt(m.Data)}${m.Obs ? ' · ' + esc(m.Obs) : ''}</small></div>
       <span class="val ${m.Tipo === 'Retirada' ? 'neg' : 'pos'}">${m.Tipo === 'Retirada' ? '−' : '+'} ${brl(m.Valor)}</span></div>`).join('') || '<div class="vazio">Nenhum movimento ainda.</div>'}
-    <div class="acoes"><button class="btn sec2" data-a="editarDesejo" data-id="${esc(id)}">Editar meta</button>
-      ${d.Status === 'Comprado' ? '' : `<button class="btn sec2" data-a="comprado" data-id="${esc(id)}">✓ Comprei</button>`}<button class="btn pri" data-a="fechar">Fechar</button></div>
-    <button class="cp-excluir" data-a="excluirDesejo" data-id="${esc(id)}">Excluir meta</button>`);
+    <div class="acoes">${d.Status === 'Comprado' ? '' : `<button class="btn sec2" data-a="comprado" data-id="${esc(id)}">✓ Comprei</button>`}<button class="btn pri" data-a="fechar">Fechar</button></div>
+    ${excluirFicha('Desejos', id)}`, 'dj-ficha');
 }
 function abrirMov(idMov, desejoId, tipo) {
   const m = T('Movimentos').find(x => x.ID === idMov);
@@ -4134,7 +4161,7 @@ function telaMetas() {
   const lista = fin.map(d => { const g = guardadoDesejo(d), p = num(d.Preco) ? Math.min(100, Math.round(g / num(d.Preco) * 100)) : 0, dt = T('Datas').find(x => x.MetaID === d.ID);
       return { id: d.ID, a: 'verDesejo', area: 'Financeira', nome: d.Nome, p, feita: d.Status === 'Comprado', val: `${brlCurto(g)} de ${brlCurto(d.Preco)}`, ic: dt ? 'gift' : '' }; })
     .concat(pes.map(m => { const a = atualMeta(m), alvo = num(m.Alvo), feita = metaFeita(m), p = alvo ? Math.min(100, Math.round(a / alvo * 100)) : feita ? 100 : 0;
-      return { id: m.ID, a: 'editarMetaP', area: m.Area || 'Pessoal', nome: m.Nome, p, feita, val: alvo ? `${fmtQtd(a)} de ${fmtQtd(alvo)} ${esc(m.Unidade || '')}` : feita ? 'feita' : '', mais: !m.HabitoID && !feita }; }));
+      return { id: m.ID, a: 'verMetaP', area: m.Area || 'Pessoal', nome: m.Nome, p, feita, val: alvo ? `${fmtQtd(a)} de ${fmtQtd(alvo)} ${esc(m.Unidade || '')}` : feita ? 'feita' : '', mais: !m.HabitoID && !feita }; }));
   const ativas = lista.filter(x => !x.feita), conc = lista.filter(x => x.feita), quase = ativas.filter(x => x.p >= 60).length;
   const vis = f === 'Concluídas' ? conc : ativas.filter(x => f === 'Todas' || x.area === f), foco = f === 'Concluídas' ? null : vis.slice().sort((a, b) => b.p - a.p)[0], resto = vis.filter(x => x !== foco);
   const ar = x => { const [i, c] = AREAS_META[x.area] || AREAS_META.Pessoal; return [x.ic || i, c]; };
@@ -4400,7 +4427,7 @@ function origemNota(n) {
   if (t === 'lugar') return ['pin', ach('Lugares', 'Nome') || 'Lugar', 'verLugar', v];
   if (t === 'filme') return ['film', ach('Filmes', 'Titulo') || 'Filme', 'verFilme', v];
   if (t === 'livro') return ['book', ach('Livros', 'Titulo') || 'Livro', 'verLivro', v];
-  if (t === 'meta') return ['target', ach('Metas', 'Nome') || 'Meta', 'editarMetaP', v];
+  if (t === 'meta') return ['target', ach('Metas', 'Nome') || 'Meta', 'verMetaP', v];
   if (t === 'disc') return ['cap', v, '', v];
   if (t === 'dia') return ['calendar', 'Dia ' + fmt(v), 'abrirDia', v];
   if (t === 'fin') return ['wallet', 'Finanças · ' + nomeMes(v).toLowerCase(), '', v];
@@ -5759,7 +5786,7 @@ function buscar(q) {
   g('Lançamentos', T('Lancamentos').filter(l => tem(l.Descricao, l.Categoria, l.Pagamento, l.Cartao, l.Obs, fmt(l.Data)) || (num0.length >= 2 && String(num(l.Valor).toFixed(2)).replace('.', ',').includes(num0.replace('.', ',')))).sort(porData('Data')).map(l => item(ICONE_CAT[l.Categoria] || ic('wallet'), l.Descricao || l.Categoria, `${fmt(l.Data)} · ${brl(l.Valor)}${l.Cartao ? ' · ' + l.Cartao : ''}`, `data-a="editarLanc" data-id="${esc(l.ID)}"`)));
   g('Contas fixas', T('Recorrentes').filter(r => tem(r.Descricao, r.Categoria)).map(r => item(ic('repeat'), r.Descricao, brl(r.Valor) + ' · todo dia ' + (r.Dia || ''), `data-a="irFin" data-v="fixos"`)));
   g('Cartões', T('Cartoes').filter(c => tem(c.Nome, c.Tipo, c.Final)).map(c => item(ic('card'), c.Nome, tipoCartao(c) + (c.Final ? ' · ' + c.Final : ''), `data-a="verCartao" data-id="${esc(c.ID)}"`)));
-  g('Metas', T('Desejos').filter(d => tem(d.Nome, d.Tipo)).map(d => item(d.Icone || ic('target'), d.Nome, brl(d.Preco), `data-a="verDesejo" data-id="${esc(d.ID)}"`)).concat(T('Metas').filter(m => tem(m.Nome, m.Area, m.Obs)).map(m => item(ic('target'), m.Nome, m.Area || 'Meta', `data-a="editarMetaP" data-id="${esc(m.ID)}"`))));
+  g('Metas', T('Desejos').filter(d => tem(d.Nome, d.Tipo)).map(d => item(d.Icone || ic('target'), d.Nome, brl(d.Preco), `data-a="verDesejo" data-id="${esc(d.ID)}"`)).concat(T('Metas').filter(m => tem(m.Nome, m.Area, m.Obs)).map(m => item(ic('target'), m.Nome, m.Area || 'Meta', `data-a="verMetaP" data-id="${esc(m.ID)}"`))));
   g('Hábitos', habitosAtivos().filter(h => tem(h.Nome)).map(h => item(ic('habits'), h.Nome, `Sequência ${sequencia(h)}`, `data-a="editarHabito" data-id="${esc(h.ID)}"`)));
   g('Folgas', E.folgas.filter(f => tem(f.anotacoes, f.chamado, f.tipo)).map(f => item(ic('sun'), f.anotacoes || f.tipo, `${f.folga ? fmt(f.folga) : 'sem data'} · ${f.chamado || f.tipo}`, `data-a="editarFolga" data-id="${esc(f.id)}"`)));
   g('Faculdade', T('Atividades').filter(a => tem(a.Titulo, a.Disciplina, a.Tipo, a.Obs)).sort(porData('Data')).map(a => item(ic('cap'), a.Titulo, `${a.Disciplina || ''} · ${fmt(a.Data)}${a.Nota !== '' && a.Nota != null ? ' · nota ' + a.Nota : ''}`, `data-a="editarAtividade" data-id="${esc(a.ID)}"`)).concat(Object.keys(discInfo()).filter(d => tem(d, discInfo()[d].prof)).map(d => item(ic('cap'), d, 'Matéria' + (discInfo()[d].prof ? ' · ' + discInfo()[d].prof : ''), `data-a="estDisc" data-d="${esc(d)}" data-s="${discInfo()[d].semestre || ''}"`))));
@@ -6620,6 +6647,11 @@ const ACOES = {
     const novos = pk[2].filter(([nm]) => !tem.has(semAcento(nm).toLowerCase())).map(([Nome, Icone, MetaSemana, MetaDia], i) => ({ Nome, Icone, MetaSemana: MetaSemana || '', MetaDia: MetaDia || '', Ativo: true, Ordem: base + i + 1, Inicio: hojeIso() }));
     fecharVeu(); if (!novos.length) return toast('Você já tem esses hábitos'); salvarLista('Habitos', novos, plural(novos.length, 'hábito criado', 'hábitos criados') + ' ✓'); },
   editarHabito: ({ id }) => abrirHabito(id),
+  fichaModo: ({ tb, id }) => { E.fichaEd = E.fichaEd || {}; E.fichaEd[id] = !E.fichaEd[id]; vibrar(8); FICHA_ED[tb].ver(id); },
+  fichaCampo: ({ tb, id, g }) => { const f = FICHA_ED[tb], x = f && f.g[+g]; if (!x) return; E.formSo = { t: x[0], k: x[1] }; f.abrir(id); E.formSo = null; },
+  fichaExcluir: ({ tb, id }) => { const f = FICHA_ED[tb], x = T(tb).find(y => y.ID === id); if (!f || !x || !confirm(`Excluir "${x.Nome}"?`)) return; fecharVeu(true); if (f.tira) f.tira(id); else excluirItem(tb, id); },
+  verMetaP: ({ id }) => abrirMetaDetalhe(id),
+  metaMenos: ({ id }) => { const m = T('Metas').find(x => x.ID === id); if (!m || num(m.Atual) <= 0) return; vibrar(); salvarItem('Metas', Object.assign({}, m, { Atual: num(m.Atual) - 1 }), ''); metaFichaDeNovo(id); },
   tarefa: ({ id }) => { const t = T('Tarefas').find(x => x.ID === id); salvarItem('Tarefas', Object.assign({}, t, { Feito: !t.Feito }), ''); },
   novaTarefa: ({ escopo }) => abrirTarefa(null, escopo || 'semana'),
   editarTarefa: ({ id }) => abrirTarefa(id),
@@ -6634,7 +6666,7 @@ const ACOES = {
   mesFin: ({ n }) => { E.mesFin = somaMes(E.mesFin, +n); render(); },
   novoLanc: () => abrirLanc(null), editarLanc: ({ id }) => abrirLanc(id),
   novaReserva: () => abrirReserva(null), editarReserva: ({ id }) => abrirReserva(id),
-  novoCartao: () => abrirCartao(null), editarCartao: ({ id }) => abrirCartao(id), verCartao: ({ id }) => abrirDetalheCartao(id),
+  novoCartao: () => abrirCartao(null), verCartao: ({ id }) => abrirDetalheCartao(id),
   verNoExtrato: ({ c }) => { fecharVeu(); E.fLanc = { cartao: c }; E.filtrosExt = true; E.tipoExt = ''; ACOES.irFin({ v: 'fin-lanc' }); },
   novoLancCartao: ({ c }) => { const k = T('Cartoes').find(x => x.Nome === c) || {}; abrirLanc(null, { Tipo: 'Saída', Cartao: c, Pagamento: tipoCartao(k) === 'VA/VR' ? 'Voucher' : tipoCartao(k) === 'Débito' ? 'Débito' : 'Crédito', Categoria: tipoCartao(k) === 'VA/VR' ? 'Alimentação' : 'Alimentação' }); },
   novoFixo: () => abrirFixo(null), editarFixo: ({ id }) => abrirFixo(id),
@@ -6645,7 +6677,7 @@ const ACOES = {
     const movs = T('Movimentos').filter(m => m.DesejoID === id).map(m => m.ID);
     fecharVeu(); excluirItem('Desejos', id, 'Meta excluída'); if (movs.length) excluirLista('Movimentos', movs, '');
   },
-  novoDesejo: () => abrirDesejo(null), editarDesejo: ({ id }) => abrirDesejo(id), verDesejo: ({ id }) => abrirDesejoDetalhe(id),
+  novoDesejo: () => abrirDesejo(null), verDesejo: ({ id }) => abrirDesejoDetalhe(id),
   novoMov: ({ id, tipo }) => abrirMov(null, id, tipo), editarMov: ({ id }) => abrirMov(id),
   comprado: ({ id }) => { const d = T('Desejos').find(x => x.ID === id); salvarItem('Desejos', Object.assign({}, d, { Status: 'Comprado' }), 'Parabéns pela compra! 🎉'); abrirDesejoDetalhe(id); },
   // estudos
@@ -7022,8 +7054,8 @@ const ACOES = {
   pickEstrela: ({ campo, v }) => { E.sujo = true; const n = +$(campo).value === +v ? 0 : +v; $(campo).value = n || ''; document.querySelectorAll(`[data-a="pickEstrela"][data-campo="${campo}"]`).forEach(b => b.classList.toggle('on', +b.dataset.v <= n)); },
   // início e agenda (v10)
   fMetas: ({ v }) => { E.fMetas = v; render(); },
-  novaMetaGeral: () => abrirNovaMeta(), novaMetaP: ({ v }) => abrirMetaP(null, v), editarMetaP: ({ id }) => abrirMetaP(id),
-  metaMais: ({ id }) => { vibrar(); const m = T('Metas').find(x => x.ID === id), alvo = num(m.Alvo); const o = Object.assign({}, m, alvo ? { Atual: num(m.Atual) + 1 } : { Feita: true }); salvarItem('Metas', o, alvo && num(o.Atual) >= alvo || !alvo ? 'Meta concluída! Parabéns ✓' : ''); },
+  novaMetaGeral: () => abrirNovaMeta(), novaMetaP: ({ v }) => abrirMetaP(null, v),
+  metaMais: ({ id }) => { vibrar(); const m = T('Metas').find(x => x.ID === id), alvo = num(m.Alvo); const o = Object.assign({}, m, alvo ? { Atual: num(m.Atual) + 1 } : { Feita: true }); salvarItem('Metas', o, alvo && num(o.Atual) >= alvo || !alvo ? 'Meta concluída! Parabéns ✓' : ''); metaFichaDeNovo(id); },
   abaEstudos: ({ v }) => { E.abaEstudos = v; render(); },
   estDisc: ({ d, s }) => { E.est = { v: 'disc', disc: d, sem: +s || facCfg().atual }; E.anima = true; lembrarEst(); render(); window.scrollTo(0, 0); },
   estVoltar: () => { E.est = { v: 'geral', sem: E.est.sem || facCfg().atual }; E.anima = true; lembrarEst(); render(); window.scrollTo(0, 0); },
@@ -13683,10 +13715,10 @@ function abrirCalHab(id, ym) {
   for (let d = 1; d <= diasNoMes(a, mm); d++) { const k = iso(a, mm, d), f = feito(k, h.ID), pode = k >= i0 && k <= hoje, w = new Date(a, mm - 1, d).getDay(); if (pode) possiveis++; if (f) feitos++;
     const ant = f && w !== 0 && feito(somaDias(k, -1), h.ID), dep = f && w !== 6 && feito(somaDias(k, 1), h.ID);
     g += `<button type="button" class="${f ? 'y' : ''} ${ant ? 'ea' : ''} ${dep ? 'ed' : ''} ${k === hoje ? 'hj' : ''}" ${pode ? `data-a="habCalDia" data-d="${k}"` : 'disabled'}>${d}</button>`; }
-  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b><button class="ibtn" data-a="editarHabito" data-id="${esc(h.ID)}" aria-label="Editar">${ic('pen')}</button></div>
+  abrirVeu(`<div class="cp-top"><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button><b></b>${lapisFicha('Habitos', h.ID)}</div>
     <div class="hcal" style="--cor:${cor}"><div class="hcal-t"><span class="hl-ic">${ic(n)}</span><b>${esc(h.Nome)}</b></div>
     <div class="mhead"><b>${nomeMes(E.calHab.ym)}</b><div class="arrows arrows-sw"><button type="button" data-a="habCalMes" data-n="-1" aria-label="Mês anterior">${ic('chevl')}</button><button type="button" data-a="habCalMes" data-n="1" aria-label="Próximo mês">${ic('chev')}</button></div></div>
-    <div class="hcal-g">${g}</div><div class="hcal-bar"><i style="--w:${possiveis ? Math.round(feitos / possiveis * 100) : 0}%"></i><span><b>${feitos}</b>/${possiveis}</span></div></div>`);
+    <div class="hcal-g">${g}</div><div class="hcal-bar"><i style="--w:${possiveis ? Math.round(feitos / possiveis * 100) : 0}%"></i><span><b>${feitos}</b>/${possiveis}</span></div></div>${blocoEdFicha('Habitos', h.ID)}${excluirFicha('Habitos', h.ID)}`, 'hab-ficha');
 }
 /* ===== Assinaturas (Finanças) ===== */
 const ehAssin = r => r && r.Tipo !== 'Entrada' && (r.Assin === true || r.Categoria === 'Assinaturas');
