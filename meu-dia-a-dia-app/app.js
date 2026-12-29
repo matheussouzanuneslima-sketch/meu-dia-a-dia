@@ -5013,19 +5013,11 @@ const AREAS = [
 ];
 /** Bolinha discreta: compromisso hoje na Agenda, mensagem nova em Conversas. */
 const pontoApp = k => (k === 'presenca' && T('Compromissos').some(c => String(c.Data).slice(0, 10) === hojeIso())) || (k === 'conversas' && (E.chats || []).some(naoLida));
-function maisUsados() {
-  const u = ls.get('mdd_usadas') || {}, ok = AREAS.filter(([k]) => !['busca', 'ajustes', 'mais', 'inicio', 'texto'].includes(k)), tem = new Set(ok.map(a => a[0]));
-  const top = Object.entries(u).filter(([k]) => tem.has(k)).sort((a, b) => b[1] - a[1]).map(([k]) => k);
-  ['presenca', 'financeiro', 'habitos', 'notas'].forEach(k => { if (tem.has(k) && !top.includes(k)) top.push(k); }); // quem acabou de chegar vê os principais
-  return top.slice(0, 4).map(k => ok.find(a => a[0] === k));
-}
+/** Ordem dos apps: os que você mais abre vêm primeiro; empate fica na ordem de sempre. */
+function appsEmUso(lista) { const u = ls.get('mdd_usadas') || {}; return lista.map((a, n) => [a, n]).sort((x, y) => (u[y[0][0]] || 0) - (u[x[0][0]] || 0) || x[1] - y[1]).map(x => x[0]); }
 function telaMais() {
-  const mu = maisUsados();
   return `${cabeca('Apps', '', `<button class="ibtn" data-a="busca" aria-label="Buscar">${ic('search')}</button><button class="ibtn" data-a="ir" data-v="ajustes" aria-label="Ajustes">${ic('gear')}</button>`)}
-  <div class="tsec"><b>Mais usados</b></div>
-  <div class="mu4">${mu.map(([k, i, n, c]) => `<button class="mu-c" data-a="ir" data-v="${k}" style="--c:${c}">${tile(i, c)}<b>${n}</b>${pontoApp(k) ? '<i class="ap-pt"></i>' : ''}</button>`).join('')}</div>
-  <div class="tsec"><b>Todos</b></div>
-  <div class="apps so-icone apps4">${AREAS.filter(([k]) => k !== 'busca' && k !== 'ajustes').map(([k, i, n, c]) => `<button class="appi" data-a="${k === 'texto' ? k : 'ir'}" data-v="${k}">${tile(i, c)}${n}${pontoApp(k) ? '<i class="ap-pt"></i>' : ''}</button>`).join('')}</div>`;
+  <div class="apps so-icone apps4">${appsEmUso(AREAS.filter(([k]) => k !== 'busca' && k !== 'ajustes')).map(([k, i, n, c]) => `<button class="appi" data-a="${k === 'texto' ? k : 'ir'}" data-v="${k}">${tile(i, c)}${n}${pontoApp(k) ? '<i class="ap-pt"></i>' : ''}</button>`).join('')}</div>`;
 }
 
 const AUTOMACOES = [
@@ -16419,7 +16411,6 @@ function caberLinha() {
   document.querySelectorAll('#main .ext .t > small, #main .cat-r .t b, #main .cat-r .t small').forEach(e => fit(e, 0, 0, 10));
   document.querySelectorAll('.bnav button.on .lb').forEach(e => { e.style.display = ''; if (getComputedStyle(e).display === 'none') return; fit(e, 0, 0, 9); if (e.scrollWidth > e.clientWidth + 1) e.style.display = 'none'; }); // nome da aba: diminui, e se ainda não couber fica só o ícone
   document.querySelectorAll('#main .lg-vis b, #main .lg-vis small').forEach(e => fit(e, 0, 0, 9));
-  { const r = [...document.querySelectorAll('#main .mu-c b')].map(e => fit(e, 0, 0, 8)); if (r.some(x => x[0].style.fontSize)) { const m = Math.min(...r.map(x => x[1])); r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } } // os quatro nomes no mesmo tamanho
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);
   document.querySelectorAll('#main .stk-n, #main .stk-s').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
