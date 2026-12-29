@@ -7241,3 +7241,9 @@
   /* Card da planta (Início e Jardim): fundo escuro de verdade no claro (estava branco com texto branco) */
   :root[data-theme="light"] #main .card.jd-pl:not(.sede) { background: radial-gradient(circle at calc(100% + 30px) -40px, transparent 109px, rgba(255,255,255,.08) 110px, transparent 111px), linear-gradient(140deg, #34302d, #25221f 55%, #1d1b19) !important; color: #fff !important; }
   :root[data-theme="light"] #main .card.jd-pl.sede { background: linear-gradient(135deg, #8a6a3c, #5e4524) !important; color: #fff !important; }
+  /* Claro: cards sólidos (sem efeito fosco/borrado) */
+  html[data-theme="light"] body *, html[data-theme="light"] body *::before, html[data-theme="light"] body *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html[data-theme="light"] body.fosco #main .card:not([class*="dest-"]):not(.escuro):not(.seudia):not(.jd-pl):not(.saldo2):not(.metas-topo), html[data-theme="light"] body.fosco #main .kpi { background: #fff !important; box-shadow: 0 1px 2px rgba(27,24,22,.06), 0 4px 14px -8px rgba(27,24,22,.18) !important; border: 1px solid rgba(27,24,22,.07) !important; }
+  html[data-theme="light"] body .dest-vidro, html[data-theme="light"] body .dc-faces button, html[data-theme="light"] body :is(.seudia, .saldo2, .ag-hero, .gy-hero, .dest-esc) :is(button, .tg, .ag > *, .acoes-fin > *, .ic, .tile) { filter: none !important; }
+  html[data-theme="light"] body .bnav { background: #fff !important; box-shadow: 0 8px 24px -10px rgba(27,24,22,.3) !important; }
+  html[data-theme="light"] body::before { display: none !important; }
