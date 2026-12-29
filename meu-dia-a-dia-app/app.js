@@ -4061,6 +4061,7 @@ function escolherResultado(tipo) {
 // =====================================================================
 // Lugares
 // =====================================================================
+const EMOJI_LUGAR = { Passeio: '🚶', Viagem: '✈️', Restaurante: '🍽️', 'Café': '☕', Lazer: '🎡', Outro: '📍' };
 const CORES_LUGAR = { 'Passeio': '#bbf7d0', 'Viagem': '#bfdbfe', 'Restaurante': '#fed7aa', 'Café': '#fde68a', 'Lazer': '#e9d5ff', 'Outro': '#e2e8f0' };
 // =====================================================================
 // Metas: as financeiras moram em Finanças; as outras aqui, podendo contar sozinhas por um hábito
@@ -4162,9 +4163,9 @@ function resultadosLugares() {
   const pf = prox && fotosLugar(prox)[0];
   return `${prox ? `<div class="sh2"><b>Próximo passeio</b></div><div class="lg-foto" data-a="verLugar" data-id="${esc(prox.ID)}" style="${fundoLugar(prox, pf)}">${pf ? '' : ic('pin')}<span class="vidro tg">${quandoLugar(prox.Data)}</span>
       <div class="tx"><div><small>${esc(semCurta(prox.Data))}, ${fmtCurto(prox.Data)}</small><b>${esc(prox.Nome)}</b><span>${esc([prox.Categoria, prox.Cidade].filter(Boolean).join(' · '))}</span></div><a class="vidro" href="${mapaLugar(prox)}" target="_blank" rel="noopener">${ic('map')}Mapa</a></div></div>` : ''}
-    ${quero.filter(l => l !== prox).length ? `<div class="sh2"><b>Quero ir</b><button class="lk" data-a="lgTodos" data-v="1">ver todos · ${quero.length}</button></div><div class="lg-grade">${quero.filter(l => l !== prox).map(cardLugar).join('')}</div>` : ''}
+    ${quero.filter(l => l !== prox).length ? `<div class="sh2"><b>Quero ir</b><button class="lk" data-a="lgTodos" data-v="1">Ver todos · ${quero.length} →</button></div><div class="lg-grade">${quero.filter(l => l !== prox).map(cardLugar).join('')}</div>` : ''}
     ${vis.length ? `<div class="sh2"><b>Já fui</b><button class="lk" data-a="lgTodos" data-v="1">${plural(vis.length, 'lugar', 'lugares')}</button></div><div class="lg-vis">${vis.map(l => { const f = fotosLugar(l)[0];
-      return `<button data-a="verLugar" data-id="${esc(l.ID)}"><i style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}</i><b>${esc(l.Nome)}</b></button>`; }).join('')}</div>` : ''}`;
+      return `<button data-a="verLugar" data-id="${esc(l.ID)}"><i style="${fundoLugar(l, f)}">${f ? '' : ic('pin')}</i><b>${esc(l.Nome)}</b><small>${esc(l.Cidade || l.Categoria || '')}</small></button>`; }).join('')}</div>` : ''}`;
 }
 function telaLugares() {
   const ls = T('Lugares'), cats = Object.keys(CORES_LUGAR).filter(c => ls.some(l => l.Categoria === c));
@@ -4175,26 +4176,39 @@ function telaLugares() {
 }
 function abrirFichaLugar(id) {
   const l = T('Lugares').find(x => x.ID === id); if (!l) return;
-  const fs = fotosLugar(l), d = l.Data, fut = d && d >= hojeIso();
-  const linha = (i, t, dir = '') => `<div><i>${ic(i)}</i><span>${t}</span>${dir ? `<em>${dir}</em>` : ''}</div>`;
-  abrirVeu(`<div class="lg-hero ${fs[0] ? '' : 'sem-ft'}" style="${fundoLugar(l, fs[0])}">${fs[0] ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : ic('pin')}
-      <button class="lg-mais vidro" data-a="fotosDoLugar" data-id="${esc(l.ID)}" aria-label="Adicionar foto">${ic('camera')}</button>
-      ${fs.length > 1 ? `<div class="lg-gal">${fs.slice(0, 4).map((u, k) => k === 3 && fs.length > 4
-        ? `<button data-a="lgFotos" data-id="${esc(l.ID)}" data-v="3" style="background-image:url('${urlCss(u)}')" aria-label="Ver todas as fotos"><b>+${fs.length - 3}</b></button>`
-        : `<button class="${k ? '' : 'on'}" data-a="lgIr" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}</div>` : ''}</div>
-    <div class="lg-cab"><h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
-      <div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(l.ID)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div></div>
-    <div class="lg-fb">
-    ${linhaRecomendado(l)}<div class="lg-inf">${d ? `<div class="lg-data"><i class="mini-cal"><small>${esc(MESES[+d.slice(5, 7) - 1].slice(0, 3).toUpperCase())}</small><b>${+d.slice(8)}</b></i><span><b>${esc(semCurta(d))}, ${fmt(d)}</b><small>${fut ? 'faltam ' + plural(difDias(hojeIso(), d), 'dia', 'dias') : l.Status === 'Visitado' ? 'visitado' : 'já passou'}${num(l.Avaliacao) ? ' · nota ' + num(l.Avaliacao) : ''}${fs.length ? ' · ' + plural(fs.length, 'foto', 'fotos') : ''}</small></span></div>` : ''}
-      ${linha(l.Status === 'Visitado' ? 'check' : 'pin', esc(l.Status || 'Quero ir'), l.Status !== 'Visitado' ? `<button class="lk" data-a="lgFui" data-id="${esc(l.ID)}">Já fui</button>` : '')}
-      ${num(l.Gasto) ? `<div><i>${ic('eye')}</i><span>Quanto gastei</span><em><button class="lk lg-olho" data-a="lgGasto" data-v="${esc(brl(num(l.Gasto)))}">• • • •</button></em></div>` : ''}</div>
-    ${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}
-    ${cartaoPlanner(l)}
-    ${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}
-    ${fs.length > 1 ? '' : `<div class="bn"><div class="bn-h"><b>${ic('camera')}Galeria</b><button class="lk" data-a="fotosDoLugar" data-id="${esc(l.ID)}">+ foto</button></div>
-      <button class="bn-vazio" data-a="fotosDoLugar" data-id="${esc(l.ID)}">${fs.length ? 'Só a foto de capa por enquanto. Toque para pôr mais.' : 'Nenhuma foto.'}</button></div>`}</div>
-    <div class="acoes lg-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
-      <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(l.ID)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(l.ID)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(l.ID)}" aria-label="Editar">${ic('pen')}</button></div>`, 'medio ficha-lugar');
+  const fs = fotosLugar(l), g = vgDe(id), ds = vgDias(g), its = g.it.map((x, i) => Object.assign({ i }, x)), gasto = vgGasto(l, g), orc = num(g.orc), pc = vgProgresso(g), vis = l.Status === 'Visitado';
+  const temDias = ds.length || its.some(x => !x.d), pedido = (E.lfDia || {})[id], diaSel = pedido !== undefined && (ds.includes(pedido) || pedido === '') ? pedido : (ds.includes(hojeIso()) ? hojeIso() : ds[0] !== undefined ? ds[0] : '');
+  const doDia = its.filter(x => (x.d || '') === diaSel).sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h)));
+  const ckLista = g.ck || CK_VG, ckFeitos = ckLista.filter(n => g.mala[n]).length;
+  const porTipo = TIPOS_GASTO_VG.map(([t, c]) => [t, c, (g.gs || []).filter(x => x.c === t).reduce((a, x) => a + num(x.v), 0)]).filter(x => x[2] > 0);
+  const tit = g.n || (ds.length ? 'Viagem de ' + plural(ds.length, 'dia', 'dias') : 'Planeje a viagem');
+  const resumo = [ds.length ? `${fmtCurto(ds[0])}${ds.length > 1 ? ' a ' + fmtCurto(ds[ds.length - 1]) : ''}` : 'Toque para pôr as datas', its.length ? plural(its.length, 'atividade', 'atividades') : '', gasto ? (E.ocultar ? 'R$ ••••' : brl(gasto)) : ''].filter(Boolean).map(esc).join(' · ');
+  abrirVeu(`<div class="lf-hero ${fs[0] ? '' : 'sem'}" style="${fs[0] ? fundoLugar(l, fs[0]) : ''}">${fs.length > 1 ? `<div class="lg-fsl">${fs.map((u, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Ampliar foto ${k + 1}"></button>`).join('')}</div>` : fs[0] ? '' : ic('pin')}
+      <button class="lf-cam vidro" data-a="fotosDoLugar" data-id="${esc(id)}" aria-label="Adicionar foto">${ic('camera')}</button></div>
+    <div class="lf-card"><div class="fl-est">${[1, 2, 3, 4, 5].map(n => `<button data-a="lgEstrela" data-id="${esc(id)}" data-v="${n}" class="${n <= num(l.Avaliacao) ? 'on' : ''}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>
+      <h2>${esc(l.Nome)}</h2><div class="lg-ch">${l.Cidade ? `<span>${ic('pin')}${esc(l.Cidade)}</span>` : ''}${l.Categoria ? `<span>${esc(l.Categoria)}</span>` : ''}</div>
+      <button class="lf-trip" data-a="lfViagem" data-id="${esc(id)}"><span><b>${esc(tit)}</b><small>${resumo}</small></span>${ic('pen')}</button>
+      ${its.length || ckFeitos || gasto ? `<div class="lf-pr"><small>Progresso: ${pc}% concluído</small><div class="lf-bar"><i style="width:${pc}%"></i></div></div>` : ''}</div>
+    <div class="lf-seg"><button class="${vis ? '' : 'on'}" data-a="lgQuero" data-id="${esc(id)}">${ic('pin')}Quero ir</button><button class="${vis ? 'on' : ''}" data-a="lgFui" data-id="${esc(id)}">${ic('check')}Já fui</button></div>
+    ${linhaRecomendado(l)}
+    <div class="lf-tabs">${[['rot', 'Roteiro'], ['fotos', 'Fotos'], ['ck', 'Checklist'], ['orc', 'Gastos'], ['notas', 'Anotações']].map(([k, t]) => `<button data-a="lfIr" data-v="lf-${k}">${t}</button>`).join('')}</div>
+    <section class="lf-box" id="lf-rot"><div class="lf-h"><b>${ic('calendar')}Roteiro</b></div>
+      ${temDias ? `<div class="lf-dias">${ds.map((d, k) => `<button class="${d === diaSel ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="${d}">${d === diaSel ? ic('check') : ''}Dia ${k + 1} <small>${esc(semCurta(d))}, ${esc(fmtCurto(d))}</small></button>`).join('')}${its.some(x => !x.d) ? `<button class="${diaSel === '' ? 'on' : ''}" data-a="lfDia" data-id="${esc(id)}" data-v="">Sem dia</button>` : ''}</div>` : ''}
+      <div class="lf-tl">${doDia.map(x => `<div class="lf-it ${x.ok ? 'ok' : ''}"><span class="lf-hr">${x.h ? esc(x.h) : ''}</span><button class="lf-ck" data-a="lfOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><button class="lf-tx" data-a="lfEdit" data-id="${esc(id)}" data-i="${x.i}"><b>${esc(x.t)}</b>${x.o ? `<small>${esc(x.o)}</small>` : ''}</button></div>`).join('')}</div>
+      <button class="lf-add" data-a="lfNova" data-id="${esc(id)}" data-d="${diaSel}">${ic('plus')}Adicionar atividade</button></section>
+    <section class="lf-box" id="lf-fotos"><div class="lf-h"><b>${ic('img')}Galeria da viagem${fs.length ? ` (${plural(fs.length, 'foto', 'fotos')})` : ''}</b>${fs.length > 5 ? `<button class="lk" data-a="lgFotos" data-id="${esc(id)}" data-v="0">Ver todas</button>` : ''}</div>
+      <div class="lf-gal">${fs.slice(0, 5).map((u, k) => `<button data-a="lgFotos" data-id="${esc(id)}" data-v="${k}" style="background-image:url('${urlCss(u)}')" aria-label="Foto ${k + 1}"></button>`).join('')}<button class="lf-gmais" data-a="fotosDoLugar" data-id="${esc(id)}">${ic('camera')}<small>Adicionar foto</small></button></div></section>
+    <section class="lf-box" id="lf-ck"><div class="lf-h"><b>${ic('box')}Mala e documentos</b><small>${ckFeitos} / ${plural(ckLista.length, 'item', 'itens')}</small></div><div class="lf-bar"><i style="width:${ckLista.length ? Math.round(ckFeitos / ckLista.length * 100) : 0}%"></i></div>
+      <div class="lf-cks">${ckLista.map(n => `<button class="${g.mala[n] ? 'on' : ''}" data-a="lfCk" data-id="${esc(id)}" data-v="${esc(n)}"><i>${g.mala[n] ? ic('check') : ''}</i>${esc(n)}</button>`).join('')}</div>
+      <button class="lf-add lf-add-p" data-a="lfCkNovo" data-id="${esc(id)}">${ic('plus')}Item</button></section>
+    <section class="lf-box" id="lf-orc"><div class="lf-h"><b>${ic('wallet')}Orçamento da viagem</b><button class="lk" data-a="lfGasto" data-id="${esc(id)}">+ gasto</button></div>
+      <p class="lf-g">Gasto: <b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b>${orc ? ` / ${brl(orc)}` : ''}</p>
+      <div class="lf-sbar">${porTipo.length ? porTipo.map(([t, c, v]) => `<i style="flex:${v};background:${c}" title="${t}"></i>`).join('') + (orc > gasto ? `<i class="resto" style="flex:${orc - gasto}"></i>` : '') : `<i style="flex:${gasto};background:var(--pri)"></i><i class="resto" style="flex:${Math.max(orc - gasto, gasto ? 0 : 1)}"></i>`}</div>
+      ${porTipo.length ? `<div class="lf-leg">${porTipo.map(([t, c, v]) => `<span><i style="background:${c}"></i>${t}${E.ocultar ? '' : ' ' + brlCurto(v)}</span>`).join('')}</div>` : ''}
+      ${orc ? `<p class="lf-sobra">${gasto > orc ? 'Passou ' + brl(gasto - orc) + ' do limite' : 'Sobram ' + brl(orc - gasto)}</p>` : `<button class="lk lf-lim" data-a="lfViagem" data-id="${esc(id)}">Definir um limite</button>`}</section>
+    <section id="lf-notas">${l.Obs ? `<b class="lg-h">Anotações</b><p class="lg-obs">${esc(l.Obs).replace(/\n/g, '<br>')}</p>` : ''}${blocoNotas('lugar:' + l.ID, 'Anotações deste lugar')}</section>
+    <div class="acoes lg-ac lf-ac"><a class="btn btnp" href="${mapaLugar(l)}" target="_blank" rel="noopener">${ic('map')} Abrir no mapa</a>
+      <button class="btn sec2 ic-b ${l.Fav ? 'on' : ''}" data-a="lgFav" data-id="${esc(id)}" aria-label="Favorito">${ic('heart')}</button><button class="btn sec2 ic-b" data-a="compartilhar" data-t="lugar" data-id="${esc(id)}" aria-label="Compartilhar">${ic('share')}</button><button class="btn sec2 ic-b" data-a="editarLugar" data-id="${esc(id)}" aria-label="Editar">${ic('pen')}</button></div>`, 'ficha ficha-lugar');
 }
 
 // ---------- Anotações (v59): pastas coloridas, notas em mural, listas de tarefas e cor por nota ----------
@@ -4371,11 +4385,12 @@ function abrirLugar(id, valoresTemp) {
     titulo: l ? 'Editar lugar' : 'Novo lugar',
     largo: true,
     campos: [{ k: 'Nome', l: 'Lugar', obr: 1, meia: 1 }, { k: 'Cidade', l: 'Cidade', ph: 'Ex.: Gramado', meia: 1 },
-      { k: 'Foto', l: 'Capa', t: 'capa', busca: 'lugar', ic: 'pin', col: 2 }, { k: 'Foco', t: 'foco' },
-      { k: 'Categoria', l: 'Categoria', t: 'sel', op: Object.keys(CORES_LUGAR) },
-      { k: 'Status', l: 'Status', t: 'sel', op: ['Quero ir', 'Planejado', 'Visitado'] },
-      { k: 'Data', l: 'Data (planejada ou da visita)', t: 'date' },
-      { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas' }, { k: 'Gasto', l: 'Quanto gastou (R$) · fica escondido', t: 'num', ajuda: 'Só aparece aqui, e só quando você toca no olho.' }, { k: 'Fotos', l: 'Fotos da viagem', t: 'galeria', col: 2 }, { k: 'Obs', l: 'Observações', t: 'area', col: 2 }],
+      { k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: Object.keys(CORES_LUGAR).concat(l && l.Categoria && !CORES_LUGAR[l.Categoria] ? [l.Categoria] : []), prev: o => EMOJI_LUGAR[o] || '📍' },
+      { k: 'Status', l: 'Status', t: 'visual', cls: 'lg-st-pick', recolhe: 0, op: ['Quero ir', 'Planejado', 'Visitado'], prev: () => '' },
+      { k: 'Data', l: 'Data (planejada ou visita)', t: 'date', meia: 1 }, { k: 'Gasto', l: 'Quanto gastou (R$)', t: 'num', meia: 1, ajuda: 'O valor fica escondido. Toque no olho para ver.' },
+      { k: 'Avaliacao', l: 'Avaliação', t: 'estrelas' },
+      { k: 'Foto', l: 'Capa do lugar', t: 'capa', busca: 'lugar', ic: 'pin', col: 2 }, { k: 'Foco', t: 'foco' },
+      { k: 'Fotos', l: 'Fotos da viagem', t: 'galeria', col: 2 }, { k: 'Obs', l: 'Anotações / observações', t: 'area', col: 2 }],
     extras: l ? [{ txt: 'Galeria', fn: () => mostrarFotos(l.ID) }] : [],
     valores: valoresTemp || l || { Status: 'Quero ir', Categoria: 'Passeio' },
     salvar: o => { salvarGaleria(); fecharVeu(); salvarItem('Lugares', o); },
@@ -16216,6 +16231,7 @@ function caberLinha() {
   /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
   document.querySelectorAll('#main .cabeca h1:not(:has(.ola)), #main .suaagenda .ag .t > span, #main .hl-n b, #main .tsec > b, #main .jd-ambs b, #main .fm2-l .t > b, #main .mt2-vazio > span, #main .h-mes').forEach(e => fit(e, 0, 0, 11));
   document.querySelectorAll('#main .ext .t > small').forEach(e => fit(e, 0, 0, 10));
+  document.querySelectorAll('#main .lg-vis b, #main .lg-vis small').forEach(e => fit(e, 0, 0, 9));
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
   document.querySelectorAll('#main .dt2-st small, #main .dt2-hero b, #main .conq > b, #main .conq > small, #main .cfg .t > small, #main .cfg .t > b, #main .aj2-l > b').forEach(fit);
   document.querySelectorAll('#main .stk-n, #main .stk-s').forEach(e => { e.style.zoom = ''; for (let n = 0; n < 3 && e.scrollWidth > e.clientWidth + 1; n++) e.style.zoom = ((parseFloat(e.style.zoom) || 1) * e.clientWidth / e.scrollWidth).toFixed(3); }); }
@@ -16779,49 +16795,24 @@ document.addEventListener('keydown', e => {
 const roteiros = () => { try { const v = JSON.parse(cfg('Roteiros', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const viagens = () => { try { const v = JSON.parse(cfg('Viagens', '') || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } };
 const salvarViagens = (v, msg) => salvarConfig({ Viagens: JSON.stringify(v) }, msg || '');
-const MALA_VG = [['Essenciais', ['Documento', 'Carteira', 'Carregador', 'Remédios']], ['Roupas', ['Roupas', 'Pijama', 'Casaco', 'Calçado extra']], ['Higiene', ['Escova e pasta', 'Desodorante', 'Protetor solar', 'Shampoo']], ['Eletrônicos', ['Fone', 'Bateria extra', 'Adaptador']]];
-const DOCS_VG = [['plane', 'Passagem'], ['home', 'Hospedagem'], ['card', 'Documento'], ['shield', 'Seguro'], ['bus', 'Transporte'], ['star', 'Passeios']];
-function vgDe(id) { const l = T('Lugares').find(x => x.ID === id) || {}, v = viagens()[id] || {}; return Object.assign({ ini: l.Data || '', fim: '', it: v.it || (roteiros()[id] || []), mala: {}, extra: [], docs: {}, orc: '' }, v, { it: v.it || (roteiros()[id] || []) }); }
+const CK_VG = ['Documento e reservas', 'Carregador', 'Roupas', 'Protetor solar', 'Kit de higiene'];
+const TIPOS_GASTO_VG = [['Transporte', '#3b82f6'], ['Hospedagem', '#16a34a'], ['Comida', '#f59e0b'], ['Passeios', '#ef4444'], ['Outros', '#a855f7']];
+function vgDe(id) { const l = T('Lugares').find(x => x.ID === id) || {}, v = viagens()[id] || {}; return Object.assign({ ini: l.Data || '', fim: '', mala: {}, gs: [], orc: '', n: '' }, v, { it: v.it || (roteiros()[id] || []) }); }
 const salvarVg = (id, g, msg) => { const v = viagens(); v[id] = g; salvarViagens(v, msg); };
 const vgDias = g => { const ds = new Set(g.it.filter(x => x.d).map(x => x.d)); if (g.ini) { const fim = g.fim && g.fim >= g.ini ? g.fim : g.ini; for (let d = g.ini, n = 0; d <= fim && n < 60; d = somaDias(d, 1), n++) ds.add(d); } return [...ds].sort(); };
-const vgProgresso = g => { const tot = g.it.length + Object.keys(g.mala).length + DOCS_VG.length, ok = g.it.filter(x => x.ok).length + Object.values(g.mala).filter(Boolean).length + DOCS_VG.filter(([, n]) => g.docs[n]).length; return tot ? Math.round(ok / tot * 100) : 0; };
-function cartaoPlanner(l) { const g = vgDe(l.ID), ds = vgDias(g), pc = vgProgresso(g), tem = g.it.length || g.ini || Object.keys(g.docs).length;
-  return `<button class="vgp-entra" data-a="vgpAbrir" data-id="${esc(l.ID)}"><i>${ic('plane')}</i><span><b>Planejar viagem</b><small>${ds.length ? `${esc(fmtCurto(ds[0]))}${ds.length > 1 ? ' a ' + esc(fmtCurto(ds[ds.length - 1])) : ''} · ${plural(ds.length, 'dia', 'dias')}` : 'Itinerário, mala, documentos e orçamento'}</small></span>${tem ? `<em>${pc}%</em>` : ''}${ic('chev')}</button>`; }
-const PER_VG = h => !h ? 'Sem horário' : h < '12:00' ? 'Manhã' : h < '18:00' ? 'Tarde' : 'Noite';
-function abrirPlanner(id) {
-  const l = T('Lugares').find(x => x.ID === id); if (!l) return; const g = vgDe(id), fs = fotosLugar(l), ds = vgDias(g), its = g.it.map((x, i) => Object.assign({ i }, x));
-  const linha = x => `<div class="vgp-tr ${x.ok ? 'ok' : ''}"><span class="vgp-h">${x.h ? esc(x.h) : ''}</span><button class="vgp-at" data-a="vgpEdit" data-id="${esc(id)}" data-i="${x.i}">${esc(x.t)}</button><button class="vgp-ok" data-a="vgpOk" data-id="${esc(id)}" data-i="${x.i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button></div>`;
-  const ord = l2 => l2.slice().sort((a, b) => (!a.h) - (!b.h) || String(a.h).localeCompare(String(b.h)));
-  const dia = (d, k) => { const l2 = ord(its.filter(x => (x.d || '') === d)), pers = [...new Set(l2.map(x => PER_VG(x.h)))];
-    return `<div class="vgp-dia"><div class="vgp-dl"><b>${d ? 'Dia ' + (k + 1) : 'Livre'}</b><small>${d ? esc(semCurta(d)) + ', ' + esc(fmtCurto(d)) : 'sem data'}</small><button class="vgp-mais" data-a="vgpNova" data-id="${esc(id)}" data-d="${d}">${ic('plus')}</button></div>
-      <div class="vgp-tl">${l2.length ? pers.map(pp => `<div class="vgp-per">${pp}</div>${l2.filter(x => PER_VG(x.h) === pp).map(linha).join('')}`).join('') : `<button class="vgp-vz" data-a="vgpNova" data-id="${esc(id)}" data-d="${d}">Planejar este dia</button>`}</div></div>`; };
-  const semDia = its.some(x => !x.d), malaFeita = Object.values(g.mala).filter(Boolean).length, malaTot = MALA_VG.reduce((a, [, l2]) => a + l2.length, 0) + g.extra.length, gasto = num(l.Gasto), orc = num(g.orc), docsOk = DOCS_VG.filter(([, n]) => g.docs[n]).length;
-  const ck = (n, on) => `<button class="vgp-ck ${on ? 'on' : ''}" data-a="vgpMala" data-id="${esc(id)}" data-v="${esc(n)}"><i>${on ? ic('check') : ''}</i><span>${esc(n)}</span></button>`;
-  const sec = (k, t, extra, corpo) => `<section class="vgp-sec" id="vgp-${k}"><h3>${t}${extra ? `<small>${extra}</small>` : ''}</h3>${corpo}</section>`;
-  abrirVeu(`<div class="vgp-capa ${fs[0] ? '' : 'sem'}" style="${fs[0] ? fundoLugar(l, fs[0]) : ''}"></div>
-    <h2 class="vgp-tit">${esc(l.Nome)}</h2>
-    <div class="vgp-props"><div><span>${ic('pin')}Destino</span><b>${esc(l.Cidade || l.Nome)}</b></div>
-      <div><span>${ic('calendar')}Ida</span><input type="date" data-vg="ini" data-id="${esc(id)}" value="${esc(g.ini)}"></div>
-      <div><span>${ic('calendar')}Volta</span><input type="date" data-vg="fim" data-id="${esc(id)}" value="${esc(g.fim)}"></div>
-      <div><span>${ic('clock')}Duração</span><b>${ds.length ? plural(ds.length, 'dia', 'dias') : '—'}</b></div></div>
-    <div class="vgp-nav" role="navigation" aria-label="Ir para">${[['it', 'Roteiro'], ['mala', 'Mala'], ['docs', 'Reservas'], ['orc', 'Gastos']].map(([k, t]) => `<button data-a="vgpIr" data-v="vgp-${k}">${t}</button>`).join('')}</div>
-    ${sec('it', 'Roteiro', its.length ? `${its.filter(x => x.ok).length} de ${its.length}` : '', ds.length || semDia ? ds.map(dia).join('') + (semDia ? dia('', 0) : '') : `<button class="vgp-vz" data-a="vgpNova" data-id="${esc(id)}" data-d="">Escolha a ida e a volta acima, ou toque para pôr a primeira atividade.</button>`)}
-    ${sec('mala', 'Mala', `${malaFeita} de ${malaTot}`, MALA_VG.concat(g.extra.length ? [['Seus itens', g.extra]] : []).map(([gr, l2]) => `<div class="vgp-gr">${gr}</div><div class="vgp-cks">${l2.map(n => ck(n, g.mala[n])).join('')}</div>`).join('')
-      + `<form class="vg-add vgp-add" data-f="vgpMalaAdd" data-id="${esc(id)}"><input id="vgpMalaIn" placeholder="Outro item" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="ibtn" type="submit" aria-label="Pôr na mala">${ic('plus')}</button></form>`)}
-    ${sec('docs', 'Reservas', `${docsOk} de ${DOCS_VG.length}`, `<div class="vgp-docs">${DOCS_VG.map(([ico, n]) => `<button class="${g.docs[n] ? 'on' : ''}" data-a="vgpDoc" data-id="${esc(id)}" data-v="${n}">${ic(g.docs[n] ? 'check' : ico)}${n}</button>`).join('')}</div>`)}
-    ${sec('orc', 'Gastos', '', `<div class="vgp-orc"><b>${E.ocultar ? 'R$ ••••' : brl(gasto)}</b><span>de</span><label><input type="number" inputmode="decimal" data-vg="orc" data-id="${esc(id)}" value="${esc(g.orc)}" placeholder="limite"></label></div>
-      ${orc ? `<div class="vgp-bar ${gasto > orc ? 'passou' : ''}"><i style="width:${Math.min(100, Math.round(gasto / orc * 100))}%"></i></div><p class="vgp-sobra">${gasto > orc ? `Passou ${brl(gasto - orc)} do limite` : `Sobram ${brl(orc - gasto)}`}</p>` : '<p class="vgp-sobra">Escreva quanto quer gastar para acompanhar.</p>'}`)}
-    <div class="acoes"><button class="btn sec2" data-a="vgpVoltar" data-id="${esc(id)}">Voltar ao lugar</button></div>`, 'ficha vgp');
-}
-/* atalho do planejador acompanha a rolagem */
-document.addEventListener('scroll', e => { const pn = e.target; if (!pn.classList || !pn.classList.contains('vgp')) return; const nav = pn.querySelector('.vgp-nav'); if (!nav) return; let on = nav.querySelector('button');
-  nav.querySelectorAll('button').forEach(b => { const el = $(b.dataset.v); if (el && el.getBoundingClientRect().top - pn.getBoundingClientRect().top <= 90) on = b; }); if (pn.scrollTop + pn.clientHeight >= pn.scrollHeight - 6) on = nav.querySelector('button:last-child'); nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === on)); }, true);
-function plannerRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel.vgp'); if (!pn) return; const st = pn.scrollTop; abrirPlanner(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
-function vgpForm(id, i, d0) { const g = vgDe(id), x = i != null ? g.it[+i] : null;
-  abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'Atividade', obr: 1, ph: 'Ex.: museu, praia, jantar' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
+const vgGasto = (l, g) => (g.gs || []).length ? g.gs.reduce((a, x) => a + num(x.v), 0) : num(l.Gasto);
+const vgProgresso = g => { const ck = g.ck || CK_VG, tot = g.it.length + ck.length, ok = g.it.filter(x => x.ok).length + ck.filter(n => g.mala[n]).length; return tot ? Math.round(ok / tot * 100) : 0; };
+/* abas da ficha do lugar acompanham a rolagem */
+document.addEventListener('scroll', e => { const pn = e.target; if (!pn.classList || !pn.classList.contains('ficha-lugar')) return; const nav = pn.querySelector('.lf-tabs'); if (!nav) return; let on = null;
+  nav.querySelectorAll('button').forEach(b => { const el = $(b.dataset.v); if (el && el.getBoundingClientRect().top - pn.getBoundingClientRect().top <= 130) on = b; }); if (pn.scrollTop + pn.clientHeight >= pn.scrollHeight - 6) on = nav.querySelector('button:last-child');
+  nav.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === on)); }, true);
+/* redesenha a ficha do lugar sem perder onde você estava rolando */
+function fichaLugarRedesenha(id) { const pn = $('veu') && $('veu').querySelector('.painel'); const st = pn ? pn.scrollTop : 0; abrirFichaLugar(id); const p2 = $('veu').querySelector('.painel'); if (p2) p2.scrollTop = st; }
+function lfAtividade(id, i, d0) { const g = vgDe(id), x = i != null ? g.it[+i] : null;
+  abrirForm({ titulo: x ? 'Editar atividade' : 'Nova atividade', campos: [{ k: 't', l: 'Atividade', obr: 1, ph: 'Ex.: almoço, trilha, museu' }, { k: 'o', l: 'Onde (opcional)', ph: 'Ex.: Bar da Praia' }, { k: 'd', l: 'Dia', t: 'date', meia: 1 }, { k: 'h', l: 'Horário', t: 'hora', meia: 1 }],
     valores: x ? Object.assign({}, x) : { d: d0 != null ? d0 : g.ini || '' },
-    salvar: o => { const g2 = vgDe(id), item = { t: String(o.t || '').trim().slice(0, 80), d: o.d || '', h: o.h || '', ok: x ? x.ok : 0 }; if (!item.t) return; if (x) g2.it[+i] = item; else g2.it.push(item); salvarVg(id, g2, x ? 'Atividade salva ✓' : 'No itinerário ✓'); setTimeout(() => abrirPlanner(id), 40); },
-    excluir: x && (() => { const g2 = vgDe(id); g2.it.splice(+i, 1); salvarVg(id, g2, 'Tirado do itinerário'); setTimeout(() => abrirPlanner(id), 40); }) }); }
+    salvar: o => { const g2 = vgDe(id), item = { t: String(o.t || '').trim().slice(0, 80), o: String(o.o || '').trim().slice(0, 60), d: o.d || '', h: o.h || '', ok: x ? x.ok : 0 }; if (!item.t) return; if (x) g2.it[+i] = item; else g2.it.push(item); (E.lfDia = E.lfDia || {})[id] = item.d; salvarVg(id, g2, x ? 'Atividade salva ✓' : 'No roteiro ✓'); setTimeout(() => abrirFichaLugar(id), 40); },
+    excluir: x && (() => { const g2 = vgDe(id); g2.it.splice(+i, 1); salvarVg(id, g2, 'Tirado do roteiro'); setTimeout(() => abrirFichaLugar(id), 40); }) }); }
 /* ===================== Lista de compras ===================== */
 const SECOES_COMPRA = [['Hortifrúti', '🥬', /banana|maç|maca|laranja|limão|limao|tomate|alface|cebola|alho|batata|cenoura|fruta|verdura|legume|abacate|mamão|mamao|uva|morango|pimentão|pimentao|cheiro|couve|brócolis|brocolis|abobrinha|pepino|melancia|abacaxi/i],
   ['Padaria', '🥖', /pão|pao|pães|bisnaga|bolo|torrada|croissant|rosca/i], ['Carnes', '🥩', /carne|frango|peixe|linguiça|linguica|bife|patinho|alcatra|picanha|salsicha|hambúrguer|hamburguer|carne moída|peito|coxa|filé|file|ovo|ovos/i],
@@ -16862,11 +16853,17 @@ function ideiaTriagem() { const l = ideias(), n = l[0];
     <div class="acoes"><button class="btn sec2" data-a="ideiasDepois">Depois</button></div>`);
 }
 Object.assign(ACOES, {
-  vgpAbrir: ({ id }) => abrirPlanner(id), vgpIr: ({ v }) => { const el = $(v), pn = $('veu').querySelector('.painel'); if (el && pn) pn.scrollTo({ top: el.offsetTop - 70, behavior: 'smooth' }); }, vgpVoltar: ({ id }) => abrirFichaLugar(id),
-  vgpNova: ({ id, d }) => vgpForm(id, null, d || ''), vgpEdit: ({ id, i }) => vgpForm(id, i),
-  vgpOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
-  vgpMala: ({ id, v }) => { const g = vgDe(id); g.mala[v] = !g.mala[v]; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
-  vgpDoc: ({ id, v }) => { const g = vgDe(id); g.docs[v] = !g.docs[v]; salvarVg(id, g); vibrar(8); setTimeout(() => plannerRedesenha(id), 30); },
+  lfIr: ({ v }) => { const el = $(v), pn = $('veu').querySelector('.painel'); if (el && pn) pn.scrollTo({ top: el.offsetTop - 64, behavior: 'smooth' }); },
+  lfDia: ({ id, v }) => { (E.lfDia = E.lfDia || {})[id] = v || ''; fichaLugarRedesenha(id); },
+  lfNova: ({ id, d }) => lfAtividade(id, null, d || ''), lfEdit: ({ id, i }) => lfAtividade(id, i),
+  lfOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
+  lfCk: ({ id, v }) => { const g = vgDe(id); g.mala[v] = !g.mala[v]; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
+  lfCkNovo: ({ id }) => abrirForm({ titulo: 'Novo item', campos: [{ k: 'n', l: 'Item', obr: 1, ph: 'Ex.: óculos de sol' }], valores: {}, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = g.ck || CK_VG.slice(); if (!g.ck.includes(n)) g.ck.push(n); salvarVg(id, g, 'Na lista ✓'); setTimeout(() => abrirFichaLugar(id), 40); } }),
+  lfViagem: ({ id }) => { const g = vgDe(id); abrirForm({ titulo: 'Viagem', campos: [{ k: 'n', l: 'Nome da viagem', ph: 'Ex.: Fim de semana na praia' }, { k: 'ini', l: 'Ida', t: 'date', meia: 1 }, { k: 'fim', l: 'Volta', t: 'date', meia: 1 }, { k: 'orc', l: 'Limite de gastos (opcional)', t: 'num', ph: 'Ex.: 500' }], valores: { n: g.n, ini: g.ini, fim: g.fim, orc: g.orc },
+    salvar: o => { const g2 = vgDe(id); Object.assign(g2, { n: String(o.n || '').trim().slice(0, 60), ini: o.ini || '', fim: o.fim || '', orc: o.orc || '' }); salvarVg(id, g2, 'Viagem salva ✓'); setTimeout(() => abrirFichaLugar(id), 40); } }); },
+  lfGasto: ({ id }) => abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1, ph: 'Ex.: passagem, pousada, jantar' }, { k: 'v', l: 'Valor', t: 'num', obr: 1, meia: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(x => x[0]), meia: 1 }], valores: { c: 'Transporte' },
+    salvar: o => { const g = vgDe(id), l = T('Lugares').find(x => x.ID === id); (g.gs = g.gs || []).push({ t: String(o.t || '').trim().slice(0, 60), v: num(o.v), c: o.c || 'Outros' }); salvarVg(id, g, 'Gasto anotado ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); setTimeout(() => abrirFichaLugar(id), 60); } }),
+  lgQuero: ({ id }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || l.Status !== 'Visitado') return; salvarItem('Lugares', Object.assign({}, l, { Status: 'Quero ir' }), ''); setTimeout(() => fichaLugarRedesenha(id), 30); },
   abrirCompras: () => abrirCompras(),
   cpOk: ({ v }) => { const l = compras(), x = l.find(o => o.a && o.t === v); if (!x) return; x.ok = !x.ok; if (x.ok) { const h = hojeIso(); if (x.u && x.u !== h) x.m = num(x.n) >= 2 ? Math.round((num(x.m) * (num(x.n) - 1) + difDias(x.u, h)) / num(x.n)) : difDias(x.u, h); x.n = num(x.n) + 1; x.u = h; } vibrar(8); salvarCompras(l); abrirCompras(); },
   cpPoe: ({ v }) => { const l = compras(), x = l.find(o => o.t === v); if (x) { x.a = 1; x.ok = 0; x.v = 0; } salvarCompras(l); abrirCompras(); },
@@ -16878,9 +16875,7 @@ Object.assign(ACOES, {
   ideiaNota: ({ id }) => { const n = T('Notas').find(x => x.ID === id); if (!n) return; salvarItem('Notas', Object.assign({}, n, { Pasta: '' }), ''); toast('Ficou nas Anotações ✓'); setTimeout(ideiaTriagem, 60); },
   ideiaApagar: ({ id }) => { excluirItem('Notas', id, ''); setTimeout(ideiaTriagem, 60); },
 });
-document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.vg) return; const id = el.dataset.id, g = vgDe(id); g[el.dataset.vg] = el.value; salvarVg(id, g); setTimeout(() => plannerRedesenha(id), 30); }, true);
 document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-f]'); if (!f) return;
-  if (f.dataset.f === 'vgpMalaAdd') { e.preventDefault(); const i = $('vgpMalaIn'), t = i && i.value.trim(), id = f.dataset.id; if (!t) return; const g = vgDe(id); if (!g.extra.includes(t)) g.extra.push(maiuscula(t.slice(0, 40))); salvarVg(id, g); setTimeout(() => { plannerRedesenha(id); $('vgpMalaIn')?.focus({ preventScroll: true }); }, 40); }
   if (f.dataset.f === 'cpAdd') { e.preventDefault(); const i = $('cpIn'), v = i && i.value.trim(); if (!v) return; const l = compras();
     v.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(t => { t = maiuscula(t.slice(0, 50)); const x = l.find(o => semAcento(o.t).toLowerCase() === semAcento(t).toLowerCase()); if (x) { x.a = 1; x.ok = 0; x.v = 0; } else l.unshift({ t, a: 1, ok: 0, n: 0 }); });
     salvarCompras(l); abrirCompras(); setTimeout(() => $('cpIn')?.focus({ preventScroll: true }), 60); } }, true);
