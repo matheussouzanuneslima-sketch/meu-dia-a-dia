@@ -16338,16 +16338,19 @@ Object.assign(ACOES, {
 /* 93 · digital só nas telas sensíveis */
 IC.chevd = '<path d="m6 9 6 6 6-6"/>';
 document.addEventListener('click', e => { if (e.target.id === 'diaFiltro') { try { e.target.showPicker(); } catch {} } }); // abre o calendário do aparelho ao tocar no título do dia
-/** Onde pedir a digital: null = app inteiro; ou a lista de abas que a pessoa marcou. */
-const travaAbas = () => { const v = ls.get('mdd_trava_abas'); if (Array.isArray(v)) return v; const o = ls.get('mdd_trava_onde'); return o === 'fin' ? ['financeiro', 'diario'] : o === 'mais' ? ['financeiro', 'diario', 'farmacia'] : null; };
-const travaOnde = () => travaAbas() ? 'abas' : 'app';
-const telaTravada = t => !!ls.get(TRAVA) && !!travaAbas() && travaAbas().includes(t) && !(E.destr || {})[t];
+/** Onde pedir a digital: ao abrir o app (liga/desliga) e, além disso, nas abas que a pessoa marcar. Dá para usar os dois. */
+const travaAbas = () => { const v = ls.get('mdd_trava_abas'); if (Array.isArray(v)) return v; const o = ls.get('mdd_trava_onde'); return o === 'fin' ? ['financeiro', 'diario'] : o === 'mais' ? ['financeiro', 'diario', 'farmacia'] : []; };
+const travaApp = () => { const v = ls.get('mdd_trava_app'); if (typeof v === 'boolean') return v; const o = ls.get('mdd_trava_onde'); return !(o === 'fin' || o === 'mais'); };
+const travaOnde = () => travaApp() ? 'app' : 'abas';
+const telaTravada = t => !!ls.get(TRAVA) && travaAbas().includes(t) && !(E.destr || {})[t];
 const abasTravaveis = () => AREAS.filter(([k]) => !['busca', 'ajustes', 'mais', 'texto'].includes(k));
-const travaResumo = () => { const a = travaAbas(); if (!a) return 'App inteiro'; if (!a.length) return 'Nenhuma aba'; const n = a.map(k => (abasTravaveis().find(x => x[0] === k) || [])[2]).filter(Boolean); return n.length <= 2 ? n.join(' e ') : plural(n.length, 'aba', 'abas'); };
-function abrirTravaOnde() { const a = travaAbas();
+const travaResumo = () => { const a = travaAbas(), n = a.map(k => (abasTravaveis().find(x => x[0] === k) || [])[2]).filter(Boolean), ab = n.length <= 2 ? n.join(' e ') : plural(n.length, 'aba', 'abas');
+  return travaApp() ? (n.length ? 'App + ' + (n.length === 1 ? n[0] : plural(n.length, 'aba', 'abas')) : 'App inteiro') : (n.length ? ab : 'Nenhum lugar'); };
+function abrirTravaOnde() { const a = travaAbas(), ap = travaApp();
   abrirVeu(`<h2>Onde pedir a digital</h2>
-    <div class="trv-op"><button class="${a ? '' : 'on'}" data-a="travaModo" data-v="app"><i>${a ? '' : ic('check')}</i><span><b>App inteiro</b><small>Ao abrir o app</small></span></button><button class="${a ? 'on' : ''}" data-a="travaModo" data-v="abas"><i>${a ? ic('check') : ''}</i><span><b>Só nas abas que eu escolher</b><small>O resto abre direto</small></span></button></div>
-    ${a ? `<div class="sec" style="margin-top:14px">Pedir a digital em</div><div class="trv-abas">${abasTravaveis().map(([k, ico, n, c]) => `<button class="${a.includes(k) ? 'on' : ''}" data-a="travaAba" data-v="${k}">${tile(ico, c)}<b>${n}</b><span class="tgl ${a.includes(k) ? 'on' : ''}"></span></button>`).join('')}</div>` : ''}
+    <div class="trv-abas"><button class="${ap ? 'on' : ''}" data-a="travaAppLiga">${tile('lock', '#0f766e')}<b>Ao abrir o app<small>E depois de 1 minuto fora dele</small></b><span class="tgl ${ap ? 'on' : ''}"></span></button></div>
+    <div class="sec" style="margin-top:14px">Também nestas abas</div>
+    <div class="trv-abas">${abasTravaveis().map(([k, ico, n, c]) => `<button class="${a.includes(k) ? 'on' : ''}" data-a="travaAba" data-v="${k}">${tile(ico, c)}<b>${n}</b><span class="tgl ${a.includes(k) ? 'on' : ''}"></span></button>`).join('')}</div>
     <div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`, 'trava-onde'); }
 function travaTelaHtml() { const n = (abasTravaveis().find(x => x[0] === E.tela) || [])[2] || 'Esta tela';
   return `<div class="trv"><div class="trv-i">${ic('lock')}</div><h2>${n} protegida</h2><p>Use a digital ou o rosto para abrir.</p><button class="btnp" data-a="travaTela">Desbloquear</button></div>`; }
@@ -16363,8 +16366,8 @@ setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const 
 Object.assign(ACOES, {
   travaTela: () => travaTela(),
   travaOnde: () => abrirTravaOnde(),
-  travaModo: ({ v }) => { if (v === 'app') { ls.set('mdd_trava_abas', null); ls.set('mdd_trava_onde', 'app'); } else if (!travaAbas()) ls.set('mdd_trava_abas', ['financeiro', 'diario']); E.destr = {}; document.body.classList.remove('travado'); vibrar(6); abrirTravaOnde(); render(); },
-  travaAba: ({ v }) => { const a = (travaAbas() || []).slice(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); ls.set('mdd_trava_abas', a); E.destr = {}; vibrar(6); abrirTravaOnde(); render(); },
+  travaAppLiga: () => { const a = travaAbas(); ls.set('mdd_trava_abas', a); ls.set('mdd_trava_app', !travaApp()); if (!travaApp() && !a.length) toast('Marque ao menos uma aba, ou a digital não vai ser pedida.'); vibrar(6); abrirTravaOnde(); render(); },
+  travaAba: ({ v }) => { const a = travaAbas().slice(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); ls.set('mdd_trava_abas', a); ls.set('mdd_trava_app', travaApp()); E.destr = {}; vibrar(6); abrirTravaOnde(); render(); },
   tutOk: ({ v }) => { const l = ls.get('mdd_tut') || []; if (!l.includes(v)) l.push(v); ls.set('mdd_tut', l); const e = document.querySelector('.tut'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } },
 });
 
