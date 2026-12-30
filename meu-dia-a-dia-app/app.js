@@ -16031,6 +16031,8 @@ addEventListener('appinstalled', () => { ls.set('mdd_instalar', 'feito'); toast(
 const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const APK_URL = 'https://github.com/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/download/app-android/MeuDia.apk';
+const E3_CEU = '<div class="e3-ceu"><i class="e3-b1"></i><i class="e3-b2"></i><i class="e3-b3"></i></div>';
+const DIGITAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.8A8 8 0 0 1 20 12.5v1"/><path d="M4 11a8 8 0 0 1 1-3.3"/><path d="M4.3 15.5c.3-1 .5-2.1.5-3.3a7 7 0 0 1 .2-1.7"/><path d="M8 12a4 4 0 0 1 8 0c0 2.6-.4 5-1.2 7.2"/><path d="M12 12c0 3.3-.8 6.3-2.3 8.8"/><path d="M8.3 16.5c-.4 1.3-1 2.5-1.7 3.6"/><path d="M19.6 16.8c-.2 1-.5 2-.9 3"/></svg>';
 function perguntarInstalar(forcar) {
   const andrWeb = /Android/i.test(navigator.userAgent) && !noApp();
   if (instalado() && !(forcar && andrWeb)) return forcar && toast('O app já está instalado ✓');
@@ -16038,10 +16040,19 @@ function perguntarInstalar(forcar) {
   if (!forcar && $('veu').classList.contains('aberto')) return setTimeout(() => perguntarInstalar(), 20000);
   const ios = ehIphone(), pode = !!pedidoInstalar, andr = /Android/i.test(navigator.userAgent) && !noApp();
   if (!forcar && !ios && !pode) return;
-  if (andr) return abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>${instalado() ? 'App Android' : 'Instalar o Meu Dia?'}</h2>
-    <p>${instalado() ? 'Com widgets na tela inicial e avisos mesmo com o app fechado.' : 'Abre da tela inicial, em tela cheia, com widgets e avisos mesmo com o app fechado.'}</p>
-    <ol class="inst-passos"><li>Toque em <b>Baixar app Android</b></li><li>Abra o arquivo baixado e toque em <b>Instalar</b></li><li>Se pedir, permita instalar desta fonte</li></ol>
-    <div class="acoes" style="flex-direction:column"><button class="btn pri" data-a="instApk">${ic('down')} Baixar app Android</button>${pode && !instalado() ? `<button class="btn sec2" data-a="instSim">Instalar pelo navegador</button>` : ''}<button class="btn sec2" data-a="instAgoraNao">Agora não</button></div></div>`, 'medio');
+  if (andr) return abrirVeu(`<div class="ent3 e3-inst">${E3_CEU}
+    <div class="e3-top"><img class="e3-logo" src="icone-192.png" alt=""><h1>${instalado() ? 'App Android' : 'Meu Dia no Android'}</h1><p>Widgets e avisos com o app fechado.</p></div>
+    <div class="e3-palco" aria-hidden="true">
+      <div class="e3-c e3-c1"><span class="e3-anel" style="--p:60%"><b>60%</b></span><div><small>Widget</small><b>Seu dia</b></div></div>
+      <div class="e3-c e3-c2"><span class="e3-ic" style="--c:#16a34a">${ic('bell')}</span><div><small>Aviso · 08:00</small><b>Hora do remédio</b></div></div>
+      <div class="e3-c e3-c3"><span class="e3-ic" style="--c:#2563eb">${ic('calendar')}</span><div><small>Widget</small><b>Calendário</b></div></div>
+    </div>
+    <div class="e3-folha">
+      <button class="e3-g" data-a="instApk">${ic('down')}<span>Baixar app Android</span></button>
+      ${pode && !instalado() ? `<button class="e3-conv" data-a="instSim">Instalar pelo navegador</button>` : ''}
+      <button class="e3-conv" data-a="instAgoraNao">Agora não</button>
+      <p class="e3-nota">Depois, abra o arquivo baixado e toque em Instalar.</p>
+    </div></div>`, 'e3v');
   abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
     <p>Ele vira um aplicativo no seu ${ios ? 'iPhone' : innerWidth < 900 ? 'celular' : 'computador'}: abre direto da tela inicial, em tela cheia, mais rápido e funciona sem internet.</p>
     ${ios ? `<ol class="inst-passos"><li>Toque em <b>Compartilhar</b> <span class="inst-sh">⬆︎</span> na barra do Safari</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>`
@@ -16396,7 +16407,9 @@ function abrirTravaOnde() { const a = travaAbas(), ap = travaApp();
     <div class="trv-abas">${abasTravaveis().map(([k, ico, n, c]) => `<button class="${a.includes(k) ? 'on' : ''}" data-a="travaAba" data-v="${k}">${tile(ico, c)}<b>${n}</b><span class="tgl ${a.includes(k) ? 'on' : ''}"></span></button>`).join('')}</div>
     <div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`, 'trava-onde'); }
 function travaTelaHtml() { const n = (abasTravaveis().find(x => x[0] === E.tela) || [])[2] || 'Esta tela';
-  return `<div class="trv"><div class="trv-i">${ic('lock')}</div><h2>${n} protegida</h2><p>Use a digital ou o rosto para abrir.</p><button class="btnp" data-a="travaTela">Desbloquear</button></div>`; }
+  return `<div class="ent3 e3-dentro">${E3_CEU}<div class="e3-top"><img class="e3-logo" src="icone-192.png" alt=""><h1>${n}</h1><p>Protegida</p></div>
+    <div class="e3-palco e3-dig-palco"><button class="e3-dig" data-a="travaTela" aria-label="Desbloquear com digital">${DIGITAL_SVG}</button></div>
+    <div class="e3-folha"><button class="e3-g" data-a="travaTela">${DIGITAL_SVG}<span>Desbloquear</span></button></div></div>`; }
 async function travaTela() { const t = ls.get(TRAVA); if (!t) return render();
   try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: deB64(t.id) }], userVerification: 'required', timeout: 60000 } });
     E.destr = Object.assign({}, E.destr, { [E.tela]: 1 }); vibrar(); render(); } catch { toast('Não reconheceu. Tente de novo.', true); } }

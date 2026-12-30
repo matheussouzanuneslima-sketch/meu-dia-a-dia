@@ -7386,3 +7386,29 @@
   /* Teclado: anel de foco visível só quando se navega pelo teclado */
   :is(button, a, [role="button"], input, select, textarea, [tabindex]):focus-visible { outline: 2.5px solid var(--pri, #c2410c) !important; outline-offset: 2px !important; }
   [role="button"][data-a] { cursor: pointer; }
+  /* ===== Telas no modelo da entrada: instalar o app Android e desbloquear com a digital ===== */
+  .trava.ent3 { display: none; position: fixed; inset: 0; z-index: 200; padding: 0; gap: 0; align-items: stretch; justify-content: flex-start; text-align: initial; background: var(--e3c); }
+  body.travado .trava.ent3 { display: flex; }
+  .trava.ent3 img.e3-logo { width: 76px; height: 76px; border-radius: 24px; box-shadow: 0 14px 34px rgba(0,0,0,.22); }
+  .e3-nota:empty { display: none; }
+  .e3-g svg { width: 22px; height: 22px; flex: none; }
+  .e3-dig-palco { display: grid; place-items: center; }
+  .e3-dig { position: relative; width: 128px; height: 128px; border-radius: 50%; border: 1px solid rgba(255,255,255,.6); display: grid; place-items: center; color: var(--acc, #c2410c); background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0,0,0,.14); animation: e3In .7s .18s both; }
+  .e3-dig svg { width: 60px; height: 60px; }
+  .e3-dig::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--acc, #c2410c) 45%, transparent); animation: e3Pulso 2.4s ease-out infinite; }
+  @keyframes e3Pulso { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.22); opacity: 0; } }
+  .e3-dig:active { transform: scale(.96); }
+  html[data-theme="dark"] .e3-dig { background: rgba(40,32,52,.62); border-color: rgba(255,255,255,.1); color: #fb923c; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .e3-dig { background: rgba(40,32,52,.62); border-color: rgba(255,255,255,.1); color: #fb923c; } }
+  @media (prefers-reduced-motion: reduce) { .e3-dig::after { animation: none; opacity: 0; } }
+  /* trava de uma aba: o mesmo visual, ocupando a área da tela */
+  .ent3.e3-dentro { min-height: calc(100dvh - 150px - env(safe-area-inset-bottom, 0px)); border-radius: 28px; margin-top: 4px; }
+  .ent3.e3-dentro .e3-top { padding-top: 7vh; }
+  .ent3.e3-dentro .e3-folha { padding-bottom: 22px; }
+  /* instalar o app Android: painel de tela cheia */
+  .veu > .painel.e3v { padding: 0 !important; overflow: hidden auto; background: var(--e3c, #f6f1ea); }
+  .painel.e3v .faixa-topo { display: none; }
+  .painel.e3v .ent3 { min-height: 100%; }
+  .painel.e3v > .x-veu { z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 12px); background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #2b1d12; }
+  @media (max-width: 899px) { .veu:has(.painel.e3v) { align-items: stretch; } .veu > .painel.e3v { height: 100% !important; max-height: 100% !important; width: 100% !important; max-width: none !important; border-radius: 0 !important; margin: 0 !important; } }
+  @media (min-width: 900px) { .veu > .painel.e3v { width: 440px !important; height: min(760px, 92vh); border-radius: 28px !important; } }
