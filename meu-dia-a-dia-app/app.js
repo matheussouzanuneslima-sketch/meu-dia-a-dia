@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '470', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '471', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7170,7 +7170,8 @@ const ACOES = {
   instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch {} },
   instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
-  instalarApp: () => pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
+  instalarApp: () => /Android/i.test(navigator.userAgent) && !noApp() ? perguntarInstalar(true) : pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
+  instApk: () => { ls.set('mdd_instalar', 'feito'); location.href = APK_URL; setTimeout(() => { fecharVeu(); toast('Baixando… depois abra o arquivo para instalar'); }, 300); },
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Abrindo o Google…';
@@ -15999,12 +16000,17 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstala
 addEventListener('appinstalled', () => { ls.set('mdd_instalar', 'feito'); toast('Meu Dia instalado ✓'); });
 const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const APK_URL = 'https://github.com/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/download/app-android/MeuDia.apk';
 function perguntarInstalar(forcar) {
   if (instalado()) return forcar && toast('O app já está instalado ✓');
   const st = ls.get('mdd_instalar'); if (!forcar && (st === 'feito' || (st && st.ate && Date.now() < st.ate))) return;
   if (!forcar && $('veu').classList.contains('aberto')) return setTimeout(() => perguntarInstalar(), 20000);
-  const ios = ehIphone(), pode = !!pedidoInstalar;
+  const ios = ehIphone(), pode = !!pedidoInstalar, andr = /Android/i.test(navigator.userAgent) && !noApp();
   if (!forcar && !ios && !pode) return;
+  if (andr) return abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
+    <p>Baixe o app para Android: abre da tela inicial, em tela cheia, e tem o widget de humor.</p>
+    <ol class="inst-passos"><li>Toque em <b>Baixar app Android</b></li><li>Abra o arquivo baixado e toque em <b>Instalar</b></li><li>Se pedir, permita instalar desta fonte</li></ol>
+    <div class="acoes" style="flex-direction:column"><button class="btn pri" data-a="instApk">${ic('down')} Baixar app Android</button>${pode ? `<button class="btn sec2" data-a="instSim">Instalar pelo navegador</button>` : ''}<button class="btn sec2" data-a="instAgoraNao">Agora não</button></div></div>`, 'medio');
   abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
     <p>Ele vira um aplicativo no seu ${ios ? 'iPhone' : innerWidth < 900 ? 'celular' : 'computador'}: abre direto da tela inicial, em tela cheia, mais rápido e funciona sem internet.</p>
     ${ios ? `<ol class="inst-passos"><li>Toque em <b>Compartilhar</b> <span class="inst-sh">⬆︎</span> na barra do Safari</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>`
