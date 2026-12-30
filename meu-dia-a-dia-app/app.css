@@ -7383,3 +7383,6 @@
   .trv-abas button b { flex: 1; text-align: left; font-weight: 700; } .trv-abas .tile { width: 34px; height: 34px; }
   .sg-top .messel { text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; }
   .trv-abas b small { display: block; font-size: 12px; font-weight: 600; color: var(--sub); margin-top: 1px; }
+  /* Teclado: anel de foco visível só quando se navega pelo teclado */
+  :is(button, a, [role="button"], input, select, textarea, [tabindex]):focus-visible { outline: 2.5px solid var(--pri, #c2410c) !important; outline-offset: 2px !important; }
+  [role="button"][data-a] { cursor: pointer; }

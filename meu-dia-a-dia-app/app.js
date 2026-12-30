@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '468', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '469', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -10199,7 +10199,12 @@ const BLOCOS_NB = [['texto', 'Texto', 'Parágrafo simples', 'Aa'], ['h1', 'Títu
   ['hr', 'Divisor', 'Uma linha separando', '—'], ['img', 'Imagem', 'Foto do aparelho', 'i:camera'], ['arq', 'Arquivo', 'PDF, documento, planilha…', 'i:clip'], ['cod', 'Código', 'Texto de máquina', '</>'], ['sub', 'Subpágina', 'Uma página dentro desta', 'i:page'], ['men', 'Mencionar', 'Livro, filme, lugar, compromisso…', '@'],
   ['cols', 'Duas colunas', 'Texto lado a lado', 'i:cols'], ['toc', 'Sumário', 'Lista dos títulos da página', 'i:toc'], ['data', 'Data de hoje', 'Escreve a data', 'i:calendar'], ['hora', 'Hora agora', 'Escreve a hora', 'i:clock'], ['dh', 'Data e hora', 'Escreve as duas', 'i:clock2']];
 /** Só deixa o que o editor sabe mostrar (nada de scripts). */
+/** Limpeza de HTML colado ou recebido: primeiro a biblioteca DOMPurify (testada contra truques de ataque), depois as regras do app. */
+function carregaPurify() { if (window.DOMPurify || carregaPurify.ja) return; carregaPurify.ja = 1; const s = document.createElement('script'); s.src = 'purify.min.js'; s.async = true; document.head.appendChild(s); }
+setTimeout(carregaPurify, 4000);
 function limpaHtml(h) {
+  carregaPurify();
+  if (window.DOMPurify && window.DOMPurify.isSupported) h = window.DOMPurify.sanitize(String(h || ''), { FORBID_TAGS: ['style', 'svg', 'math', 'form', 'input', 'button', 'textarea', 'select', 'iframe', 'object', 'embed'], ADD_ATTR: ['contenteditable'], ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|data:image\/(?:png|jpe?g|gif|webp);|blob:|#|\/|\.\/|[a-z0-9-]+(?:\.[a-z]+)*\/)/i });
   const t = document.createElement('template'); t.innerHTML = String(h || '');
   const OK = /^(P|BR|B|STRONG|I|EM|U|S|STRIKE|H2|H3|H4|UL|OL|LI|DIV|SPAN|BLOCKQUOTE|HR|TABLE|TBODY|TR|TD|PRE|CODE|FIGURE|FIGCAPTION|IMG|A|MARK|SUP|SUB)$/, ACT = /^(verNota|verLivro|verFilme|verLugar|editarComp|editarAtividade|nbAbrirArq)$/;
   [...t.content.querySelectorAll('*')].forEach(el => {
@@ -17139,3 +17144,11 @@ const ORDENAR = {
 document.addEventListener('webglcontextrestored', () => setTimeout(() => { if (!$('veu').classList.contains('aberto')) render(); }, 300), true);
 // Fundo "Confete" foi aposentado: quem tinha escolhido volta para o fundo do tema
 setTimeout(() => { try { if (cfg('Fundo', '') === 'Confete') salvarConfig({ Fundo: 'Do tema' }, ''); } catch {} }, 4000);
+
+// ---------- Teclado no computador: cartões e linhas com ação funcionam com Tab e Enter/Espaço ----------
+(() => { const SEL = '[data-a]:not(button):not(a):not(input):not(select):not(textarea):not(label):not(option):not([tabindex])';
+  const prepara = () => { document.querySelectorAll(SEL).forEach(e => { e.tabIndex = 0; if (!e.hasAttribute('role')) e.setAttribute('role', 'button'); }); };
+  let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; prepara(); }); }).observe(document.body, { childList: true, subtree: true });
+  prepara();
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-a][role="button"]:not(button)')) { e.preventDefault(); e.target.click(); } });
+})();

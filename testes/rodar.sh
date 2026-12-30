@@ -20,6 +20,7 @@ echo "2. Telas"
 r=$(timeout 180 node telas.js 2>&1 | filtra); echo "$r" | grep -q "^erros \[\]" && ok "todas as telas abrem sem erro" || { ruim "erro ao abrir telas"; echo "$r" | tail -3; }
 
 echo "3. Abertura"
+r=$(timeout 90 node contas.js 2>&1 | filtra); n=$(echo "$r" | grep -o "^contas [0-9]*/[0-9]*"); echo "$r" | grep -q "^FALHA\|PAGEERR" && { ruim "contas e regras ($n)"; echo "$r" | grep "^FALHA\|PAGEERR" | head -5; } || ok "contas e regras: ${n#contas }"
 ms=$(timeout 60 node abertura.js 2>&1 | filtra | awk '/cabeca/{print $1; exit}'); [ -n "$ms" ] && [ "$ms" -lt 1500 ] && ok "tela aparece em ${ms} ms" || ruim "tela demorou (${ms:-nunca} ms)"
 
 echo "4. Toques"
