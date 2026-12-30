@@ -11,10 +11,13 @@ import org.json.JSONObject;
 /** Widget Planta: a planta que cresce com os hábitos, com o mesmo desenho do Jardim. */
 public class PlantaWidget extends AppWidgetProvider {
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
 
-    static RemoteViews montar(Context ctx) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_planta);
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+
+    static RemoteViews montar(Context ctx, int[] t) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), t[1] < 110 ? R.layout.widget_planta_linha : R.layout.widget_planta);
         JSONObject p = WidgetDados.dados(ctx).optJSONObject("planta");
         boolean vazio = p == null || p.optInt("vazio", 0) == 1;
         v.setTextViewText(R.id.nome, vazio ? "Jardim" : p.optString("n", "Jardim"));

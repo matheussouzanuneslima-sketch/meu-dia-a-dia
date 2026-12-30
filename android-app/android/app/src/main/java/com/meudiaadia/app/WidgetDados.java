@@ -14,6 +14,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.Bundle;
 import java.io.File;
 import java.util.Calendar;
 import java.util.Locale;
@@ -102,6 +103,13 @@ final class WidgetDados {
         i.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
         i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
         c.sendBroadcast(i);
+    }
+
+    /** Largura e altura atuais do widget em dp (no celular em pé: largura mínima e altura máxima). */
+    static int[] tam(AppWidgetManager m, int id) {
+        Bundle o = m.getAppWidgetOptions(id);
+        int w = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+        return new int[]{w > 0 ? w : 250, h > 0 ? h : 110};
     }
 
     static int cor(String hex, int padrao) { try { return Color.parseColor(hex); } catch (Exception e) { return padrao; } }

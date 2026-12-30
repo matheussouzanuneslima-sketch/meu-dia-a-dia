@@ -14,16 +14,23 @@ public class HojeWidget extends AppWidgetProvider {
     static final int[] LIN = {R.id.r1, R.id.r2, R.id.r3, R.id.r4}, HR = {R.id.rh1, R.id.rh2, R.id.rh3, R.id.rh4}, TT = {R.id.rt1, R.id.rt2, R.id.rt3, R.id.rt4}, PT = {R.id.rp1, R.id.rp2, R.id.rp3, R.id.rp4};
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
 
-    static RemoteViews montar(Context ctx) {
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+
+    static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_hoje);
         Calendar k = Calendar.getInstance();
         v.setTextViewText(R.id.data, WidgetDados.DIAS_C[k.get(Calendar.DAY_OF_WEEK) - 1] + ", " + k.get(Calendar.DAY_OF_MONTH));
         JSONArray l = WidgetDados.deHoje(ctx) ? WidgetDados.dados(ctx).optJSONArray("hoje") : null;
         String agora = WidgetDados.agoraHm();
+        boolean baixo = t[1] < 80;
+        int max = baixo ? 1 : Math.max(1, Math.min(4, (t[1] - 58) / 31));
+        v.setViewVisibility(R.id.cab, baixo ? View.GONE : View.VISIBLE);
+        v.setViewVisibility(R.id.data, t[0] < 200 ? View.GONE : View.VISIBLE);
         int n = 0;
-        if (l != null) for (int i = 0; i < l.length() && n < 4; i++) {
+        if (l != null) for (int i = 0; i < l.length() && n < max; i++) {
             JSONObject x = l.optJSONObject(i);
             if (x == null) continue;
             String h = x.optString("h", "");

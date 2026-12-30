@@ -15,7 +15,10 @@ import org.json.JSONObject;
 /** Widget Viagem: a próxima viagem de Lugares, com a foto do lugar e a contagem de dias. */
 public class ViagemWidget extends AppWidgetProvider {
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
 
     static long dias(String de, String ate) {
         try {
@@ -25,25 +28,24 @@ public class ViagemWidget extends AppWidgetProvider {
         } catch (Exception e) { return 0; }
     }
 
-    static RemoteViews montar(Context ctx) {
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_viagem);
+    static RemoteViews montar(Context ctx, int[] t) {
+        boolean linha = t[1] < 100 || t[0] < 200;
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), linha ? R.layout.widget_viagem_linha : R.layout.widget_viagem);
         Bitmap b = WidgetDados.imagem(ctx, "viagem");
         if (b != null) v.setImageViewBitmap(R.id.fundo, b);
         JSONObject g = WidgetDados.dados(ctx).optJSONObject("viagem");
         String hoje = WidgetDados.hoje();
         if (g != null && g.optString("fim", "").compareTo(hoje) < 0) g = null; // já passou
         if (g == null) {
-            v.setTextViewText(R.id.tag, "Viagens");
-            v.setTextViewText(R.id.nome, "Planeje a próxima viagem");
-            v.setTextViewText(R.id.quando, "Toque para abrir Lugares");
+            if (!linha) { v.setTextViewText(R.id.tag, "Viagens"); v.setTextViewText(R.id.quando, "Toque para abrir Lugares"); }
+            v.setTextViewText(R.id.nome, linha ? "Próxima viagem" : "Planeje a próxima viagem");
             v.setViewVisibility(R.id.falta, View.GONE);
             v.setOnClickPendingIntent(R.id.raiz, WidgetDados.abrir(ctx, "viagem"));
             return v;
         }
         long d = dias(hoje, g.optString("ini", hoje));
-        v.setTextViewText(R.id.tag, d <= 0 ? "Viajando agora" : "Próxima viagem");
+        if (!linha) { v.setTextViewText(R.id.tag, d <= 0 ? "Viajando agora" : "Próxima viagem"); v.setTextViewText(R.id.quando, g.optString("q", "")); }
         v.setTextViewText(R.id.nome, g.optString("n", ""));
-        v.setTextViewText(R.id.quando, g.optString("q", ""));
         v.setViewVisibility(R.id.falta, d > 0 ? View.VISIBLE : View.GONE);
         v.setTextViewText(R.id.num, String.valueOf(d));
         v.setTextViewText(R.id.numl, d == 1 ? "dia" : "dias");

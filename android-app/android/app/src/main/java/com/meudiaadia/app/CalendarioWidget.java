@@ -27,7 +27,10 @@ public class CalendarioWidget extends AppWidgetProvider {
     static final int[] EV = {R.id.e1, R.id.e2}, EQ = {R.id.eq1, R.id.eq2}, ET = {R.id.et1, R.id.et2};
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
 
     /** Mês mostrado: o escolhido na janelinha (só vale no dia em que foi escolhido) ou o atual. */
     static String mesVisto(Context ctx) {
@@ -40,7 +43,7 @@ public class CalendarioWidget extends AppWidgetProvider {
 
     static int id(Context ctx, String nome) { return ctx.getResources().getIdentifier(nome, "id", ctx.getPackageName()); }
 
-    static RemoteViews montar(Context ctx) {
+    static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_calendario);
         Calendar hk = Calendar.getInstance();
         String hoje = WidgetDados.hoje();

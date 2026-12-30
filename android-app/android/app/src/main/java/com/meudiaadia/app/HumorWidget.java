@@ -21,24 +21,31 @@ public class HumorWidget extends AppWidgetProvider {
     static String hoje() { return WidgetDados.hoje(); }
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
 
     static void atualizarTodos(Context ctx) { WidgetDados.atualizarTodos(ctx); }
 
-    static RemoteViews montar(Context ctx) {
+    static RemoteViews montar(Context ctx, int[] t) {
         SharedPreferences p = WidgetDados.prefs(ctx);
         boolean deHoje = WidgetDados.deHoje(ctx);
         int humor = deHoje ? p.getInt("humor", 0) : 0;
         int seq = p.getInt("seq", 0);
         JSONObject sd = WidgetDados.dados(ctx).optJSONObject("sd");
         int pct = deHoje && sd != null ? sd.optInt("p", 0) : 0, ok = deHoje && sd != null ? sd.optInt("ok", 0) : 0, tot = sd != null ? sd.optInt("tot", 0) : 0;
+        boolean linha = t[1] < 100;
         Calendar k = Calendar.getInstance();
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_humor);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), linha ? R.layout.widget_humor_linha : R.layout.widget_humor);
+        if (!linha) {
         v.setImageViewBitmap(R.id.anel, WidgetDados.anel(ctx, pct));
         v.setTextViewText(R.id.titulo, WidgetDados.DIAS[k.get(Calendar.DAY_OF_WEEK) - 1] + ", " + k.get(Calendar.DAY_OF_MONTH) + " de " + WidgetDados.MESES[k.get(Calendar.MONTH)]);
         String sub = tot > 0 ? ok + " de " + tot + " feitos" : "Como está seu dia?";
         if (seq > 1) sub += " · " + seq + " dias seguidos";
         v.setTextViewText(R.id.sub, sub);
+        v.setOnClickPendingIntent(R.id.anel, WidgetDados.abrir(ctx, "habitos"));
+        }
         for (int n = 1; n <= 5; n++) {
             boolean sel = humor == n;
             v.setImageViewResource(IDS[n], sel ? CARA_SEL[n] : CARA[n]);
@@ -49,7 +56,6 @@ public class HumorWidget extends AppWidgetProvider {
             it.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             v.setOnClickPendingIntent(IDS[n], PendingIntent.getActivity(ctx, n, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        v.setOnClickPendingIntent(R.id.anel, WidgetDados.abrir(ctx, "habitos"));
         v.setOnClickPendingIntent(R.id.raiz, WidgetDados.abrir(ctx, "hoje"));
         return v;
     }
