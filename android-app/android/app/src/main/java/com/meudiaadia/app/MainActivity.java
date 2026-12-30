@@ -7,9 +7,13 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.view.Window;
 import android.webkit.WebView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
@@ -20,6 +24,15 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         // a letra grande do sistema quebrava o layout: o tamanho do texto fica com o ajuste do próprio app
         if (getBridge() != null) getBridge().getWebView().getSettings().setTextZoom(100);
+        // Android 15 desenha até as bordas: o app reserva o espaço das barras do sistema e do teclado (fica igual nas versões antigas)
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        View raiz = findViewById(android.R.id.content);
+        ViewCompat.setOnApplyWindowInsetsListener(raiz, (v, ins) -> {
+            Insets b = ins.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets t = ins.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, t.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
         // abre já com a cor do último tema usado (evita o clarão claro para quem usa o tema escuro)
         int salva = getSharedPreferences(PREFS_COR, Context.MODE_PRIVATE).getInt("fundo", 0);
         if (salva != 0) aplicarCor(salva);
