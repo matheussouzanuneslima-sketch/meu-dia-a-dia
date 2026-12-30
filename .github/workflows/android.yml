@@ -66,6 +66,8 @@ jobs:
             android-app/MeuDia.apk
             android-app/MeuDia.aab
           if-no-files-found: ignore
+      - name: Número da versão
+        run: echo "APP_VER=$((GITHUB_RUN_NUMBER + 74))" >> "$GITHUB_ENV"
       - name: Publicar para baixar no celular
         uses: softprops/action-gh-release@v2
         with:
@@ -76,4 +78,4 @@ jobs:
           files: |
             android-app/MeuDia.apk
             android-app/MeuDia.aab
-          body: Baixe o MeuDia.apk no celular e abra para instalar. O MeuDia.aab é o arquivo para enviar à Play Store (só aparece quando a chave de assinatura está configurada).
+          body: "Versão ${{ env.APP_VER }}. Baixe o MeuDia.apk no celular e abra para instalar (atualiza por cima). O MeuDia.aab é o arquivo para enviar à Play Store."

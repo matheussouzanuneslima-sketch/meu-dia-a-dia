@@ -9,7 +9,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // cada APK novo ganha um número maior: o Android mostra "Atualizar" em vez de achar que é o mesmo
         versionCode(((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer) + 100)
-        versionName("1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0"))
+        // nome da versão: a 90 é a primeira com esse número e cada APK novo sobe 1 (91, 92…)
+        versionName(String.valueOf(((System.getenv("GITHUB_RUN_NUMBER") ?: "16") as Integer) + 74))
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

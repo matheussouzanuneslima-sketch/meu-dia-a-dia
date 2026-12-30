@@ -22,6 +22,17 @@ public class WidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Versão instalada do app Android (para o site avisar quando houver uma nova). */
+    @PluginMethod
+    public void versao(PluginCall call) {
+        try {
+            android.content.pm.PackageInfo pi = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0);
+            com.getcapacitor.JSObject r = new com.getcapacitor.JSObject();
+            r.put("nome", pi.versionName);
+            call.resolve(r);
+        } catch (Exception e) { call.reject("sem versão"); }
+    }
+
     /** Imagens dos widgets (a planta do Jardim e o fundo da viagem), desenhadas pelo site. */
     @PluginMethod
     public void imagem(PluginCall call) {
