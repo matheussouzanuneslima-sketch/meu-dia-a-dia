@@ -14,10 +14,12 @@ public class HojeWidget extends AppWidgetProvider {
     static final int[] LIN = {R.id.r1, R.id.r2, R.id.r3, R.id.r4}, HR = {R.id.rh1, R.id.rh2, R.id.rh3, R.id.rh4}, TT = {R.id.rt1, R.id.rt2, R.id.rt3, R.id.rt4}, PT = {R.id.rp1, R.id.rp2, R.id.rp3, R.id.rp4};
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
+
+    static final int[][] TAMANHOS = {{110, 40}, {110, 95}, {110, 130}, {110, 170}, {110, 210}, {200, 40}, {200, 95}, {200, 130}, {200, 170}, {200, 210}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_hoje);

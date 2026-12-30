@@ -112,5 +112,18 @@ final class WidgetDados {
         return new int[]{w > 0 ? w : 250, h > 0 ? h : 110};
     }
 
+    interface Montador { android.widget.RemoteViews montar(int[] t); }
+
+    /** Android 12+: entrega uma arrumação para cada tamanho e o próprio celular escolhe a que cabe (sem depender do tamanho informado).
+     *  Antes do 12: usa o tamanho informado pelo celular. */
+    static android.widget.RemoteViews porTamanho(AppWidgetManager m, int id, Montador f, int[][] tams) {
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            java.util.Map<android.util.SizeF, android.widget.RemoteViews> mp = new java.util.HashMap<>();
+            for (int[] t : tams) mp.put(new android.util.SizeF(t[0], t[1]), f.montar(t));
+            return new android.widget.RemoteViews(mp);
+        }
+        return f.montar(tam(m, id));
+    }
+
     static int cor(String hex, int padrao) { try { return Color.parseColor(hex); } catch (Exception e) { return padrao; } }
 }

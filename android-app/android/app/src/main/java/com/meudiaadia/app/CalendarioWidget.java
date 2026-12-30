@@ -27,10 +27,10 @@ public class CalendarioWidget extends AppWidgetProvider {
     static final int[] EV = {R.id.e1, R.id.e2}, EQ = {R.id.eq1, R.id.eq2}, ET = {R.id.et1, R.id.et2};
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     /** Mês mostrado: o escolhido na janelinha (só vale no dia em que foi escolhido) ou o atual. */
     static String mesVisto(Context ctx) {
@@ -42,6 +42,8 @@ public class CalendarioWidget extends AppWidgetProvider {
     static Set<String> conjunto(JSONArray a) { Set<String> s = new HashSet<>(); if (a != null) for (int i = 0; i < a.length(); i++) s.add(a.optString(i)); return s; }
 
     static int id(Context ctx, String nome) { return ctx.getResources().getIdentifier(nome, "id", ctx.getPackageName()); }
+
+    static final int[][] TAMANHOS = {{250, 180}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_calendario);

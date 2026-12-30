@@ -11,10 +11,12 @@ import org.json.JSONObject;
 /** Widget Planta: a planta que cresce com os hábitos, com o mesmo desenho do Jardim. */
 public class PlantaWidget extends AppWidgetProvider {
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
+
+    static final int[][] TAMANHOS = {{110, 40}, {110, 110}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), t[1] < 110 ? R.layout.widget_planta_linha : R.layout.widget_planta);

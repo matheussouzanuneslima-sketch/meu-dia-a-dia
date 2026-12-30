@@ -15,10 +15,10 @@ import org.json.JSONObject;
 /** Widget Viagem: a próxima viagem de Lugares, com a foto do lugar e a contagem de dias. */
 public class ViagemWidget extends AppWidgetProvider {
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     static long dias(String de, String ate) {
         try {
@@ -27,6 +27,8 @@ public class ViagemWidget extends AppWidgetProvider {
             return Math.round((b.getTime() - a.getTime()) / 86400000.0);
         } catch (Exception e) { return 0; }
     }
+
+    static final int[][] TAMANHOS = {{110, 40}, {200, 100}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         boolean linha = t[1] < 100 || t[0] < 200;

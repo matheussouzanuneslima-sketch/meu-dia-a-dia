@@ -8,12 +8,14 @@ import android.widget.RemoteViews;
 /** Widget Atalhos: lançar gasto, compromisso, anotação ou abrir o Diário. */
 public class AtalhosWidget extends AppWidgetProvider {
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     /** Largo: ícones com nome numa linha. Quadrado: 2x2 com nome. Estreito e baixo: só os ícones. */
+    static final int[][] TAMANHOS = {{110, 40}, {110, 100}, {250, 40}};
+
     static RemoteViews montar(Context ctx, int[] t) {
         int lay = t[0] >= 250 ? R.layout.widget_atalhos : t[1] >= 100 ? R.layout.widget_atalhos_grade : R.layout.widget_atalhos_icones;
         RemoteViews v = new RemoteViews(ctx.getPackageName(), lay);

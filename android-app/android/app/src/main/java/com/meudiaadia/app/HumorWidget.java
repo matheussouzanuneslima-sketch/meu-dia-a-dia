@@ -21,12 +21,14 @@ public class HumorWidget extends AppWidgetProvider {
     static String hoje() { return WidgetDados.hoje(); }
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     @Override
-    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, montar(ctx, WidgetDados.tam(mgr, id))); }
+    public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, android.os.Bundle novas) { mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
 
     static void atualizarTodos(Context ctx) { WidgetDados.atualizarTodos(ctx); }
+
+    static final int[][] TAMANHOS = {{250, 40}, {250, 100}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         SharedPreferences p = WidgetDados.prefs(ctx);
