@@ -5,10 +5,23 @@
   "server": {
     "url": "https://matheussouzanuneslima-sketch.github.io/meu-dia-a-dia/meu-dia-a-dia-app/",
     "androidScheme": "https",
-    "allowNavigation": ["matheussouzanuneslima-sketch.github.io"]
+    "allowNavigation": [
+      "matheussouzanuneslima-sketch.github.io"
+    ]
   },
-  "android": { "backgroundColor": "#f6f1ea" },
+  "android": {
+    "backgroundColor": "#f6f1ea"
+  },
   "plugins": {
-    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_meudia",
+      "iconColor": "#C2410C"
+    }
   }
 }
