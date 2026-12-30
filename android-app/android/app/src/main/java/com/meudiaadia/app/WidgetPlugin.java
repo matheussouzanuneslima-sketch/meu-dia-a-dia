@@ -6,7 +6,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
-/** Ponte do site para o widget: o app manda o humor de hoje e a sequência. */
+/** Ponte do site para os widgets: o app manda o humor, a sequência e os dados de cada widget. */
 @CapacitorPlugin(name = "MeuDiaWidget")
 public class WidgetPlugin extends Plugin {
     @PluginMethod
@@ -16,9 +16,25 @@ public class WidgetPlugin extends Plugin {
             .putInt("humor", call.getInt("humor", 0))
             .putString("dia", call.getString("dia", HumorWidget.hoje()))
             .putInt("seq", call.getInt("seq", 0))
+            .putString("dados", call.getString("dados", "{}"))
             .apply();
-        HumorWidget.atualizarTodos(ctx);
+        WidgetDados.atualizarTodos(ctx);
         call.resolve();
+    }
+
+    /** Imagens dos widgets (a planta do Jardim e o fundo da viagem), desenhadas pelo site. */
+    @PluginMethod
+    public void imagem(PluginCall call) {
+        String nome = call.getString("nome", ""), png = call.getString("png", "");
+        if (!nome.matches("[a-z]{2,20}") || png.isEmpty()) { call.reject("imagem inválida"); return; }
+        try {
+            byte[] b = android.util.Base64.decode(png, android.util.Base64.DEFAULT);
+            java.io.File f = WidgetDados.arquivo(getContext(), nome), tmp = new java.io.File(f.getPath() + ".tmp");
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) { o.write(b); }
+            if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f); }
+            WidgetDados.atualizarTodos(getContext());
+            call.resolve();
+        } catch (Exception e) { call.reject("não salvou a imagem"); }
     }
 
     /** O site avisa a cor do tema quando ela muda: as barras do celular acompanham na hora, sem ficar perguntando. */

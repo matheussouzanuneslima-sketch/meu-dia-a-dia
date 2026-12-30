@@ -3,50 +3,54 @@ package com.meudiaadia.app;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.widget.RemoteViews;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import java.util.Calendar;
+import org.json.JSONObject;
 
-/** Widget de humor: 5 carinhas. Tocar numa abre o app e marca o humor de hoje. */
+/** Widget Seu dia: o anel do dia (hábitos e presença), a data, a sequência e as 5 carinhas do humor. */
 public class HumorWidget extends AppWidgetProvider {
     static final String PREFS = "mdd_widget";
-    static final String[] NOMES = {"", "Péssimo", "Ruim", "Normal", "Bom", "Ótimo"};
     static final int[] IDS = {0, R.id.h1, R.id.h2, R.id.h3, R.id.h4, R.id.h5};
+    static final int[] CARA = {0, R.drawable.face_1, R.drawable.face_2, R.drawable.face_3, R.drawable.face_4, R.drawable.face_5};
+    static final int[] CARA_SEL = {0, R.drawable.face_1s, R.drawable.face_2s, R.drawable.face_3s, R.drawable.face_4s, R.drawable.face_5s};
 
-    static String hoje() { return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()); }
+    static String hoje() { return WidgetDados.hoje(); }
 
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) desenhar(ctx, mgr, id); }
+    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, montar(ctx)); }
 
-    static void atualizarTodos(Context ctx) {
-        AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-        for (int id : mgr.getAppWidgetIds(new ComponentName(ctx, HumorWidget.class))) desenhar(ctx, mgr, id);
-    }
+    static void atualizarTodos(Context ctx) { WidgetDados.atualizarTodos(ctx); }
 
-    static void desenhar(Context ctx, AppWidgetManager mgr, int id) {
-        SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        int humor = hoje().equals(p.getString("dia", "")) ? p.getInt("humor", 0) : 0;
+    static RemoteViews montar(Context ctx) {
+        SharedPreferences p = WidgetDados.prefs(ctx);
+        boolean deHoje = WidgetDados.deHoje(ctx);
+        int humor = deHoje ? p.getInt("humor", 0) : 0;
         int seq = p.getInt("seq", 0);
+        JSONObject sd = WidgetDados.dados(ctx).optJSONObject("sd");
+        int pct = deHoje && sd != null ? sd.optInt("p", 0) : 0, ok = deHoje && sd != null ? sd.optInt("ok", 0) : 0, tot = sd != null ? sd.optInt("tot", 0) : 0;
+        Calendar k = Calendar.getInstance();
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_humor);
-        v.setTextViewText(R.id.titulo, humor > 0 ? "Hoje: " + NOMES[humor] : "Como está seu dia?");
-        v.setTextViewText(R.id.sub, seq > 1 ? seq + " dias seguidos" : humor > 0 ? "Toque para trocar" : "Toque numa carinha");
+        v.setImageViewBitmap(R.id.anel, WidgetDados.anel(ctx, pct));
+        v.setTextViewText(R.id.titulo, WidgetDados.DIAS[k.get(Calendar.DAY_OF_WEEK) - 1] + ", " + k.get(Calendar.DAY_OF_MONTH) + " de " + WidgetDados.MESES[k.get(Calendar.MONTH)]);
+        String sub = tot > 0 ? ok + " de " + tot + " feitos" : "Como está seu dia?";
+        if (seq > 1) sub += " · " + seq + " dias seguidos";
+        v.setTextViewText(R.id.sub, sub);
         for (int n = 1; n <= 5; n++) {
-            v.setInt(IDS[n], "setImageAlpha", humor == 0 || humor == n ? 255 : 90);
+            boolean sel = humor == n;
+            v.setImageViewResource(IDS[n], sel ? CARA_SEL[n] : CARA[n]);
+            v.setInt(IDS[n], "setBackgroundResource", sel ? R.drawable.wg_cara_sel : R.drawable.wg_cara);
             Intent it = new Intent(ctx, MainActivity.class);
             it.setAction(Intent.ACTION_VIEW);
             it.setData(Uri.parse("meudia://humor/" + n));
             it.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             v.setOnClickPendingIntent(IDS[n], PendingIntent.getActivity(ctx, n, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        Intent abrir = new Intent(ctx, MainActivity.class);
-        abrir.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        v.setOnClickPendingIntent(R.id.raiz, PendingIntent.getActivity(ctx, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        mgr.updateAppWidget(id, v);
+        v.setOnClickPendingIntent(R.id.anel, WidgetDados.abrir(ctx, "habitos"));
+        v.setOnClickPendingIntent(R.id.raiz, WidgetDados.abrir(ctx, "hoje"));
+        return v;
     }
 }

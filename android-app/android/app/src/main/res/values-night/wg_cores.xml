@@ -1,0 +1,16 @@
+<resources>
+    <color name="wg_fundo">#1E1D24</color>
+    <color name="wg_txt">#F3ECE6</color>
+    <color name="wg_mut">#A59C95</color>
+    <color name="wg_acento">#FB923C</color>
+    <color name="wg_linha">#14FFFFFF</color>
+    <color name="wg_ck">#4A4550</color>
+    <color name="wg_pl_top">#1E293B</color>
+    <color name="wg_pl_base">#2A2320</color>
+    <color name="wg_lar1">#B45309</color>
+    <color name="wg_lar2">#C2410C</color>
+    <color name="wg_lar3">#9A3412</color>
+    <color name="wg_fe">#330EA5E9</color>
+    <color name="wg_dim">#80000000</color>
+    <color name="wg_seta">#24FB923C</color>
+</resources>

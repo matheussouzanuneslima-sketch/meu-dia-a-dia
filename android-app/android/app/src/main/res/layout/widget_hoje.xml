@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="12dp" android:paddingBottom="8dp" android:background="@drawable/widget_fundo">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp">
+<TextView android:id="@+id/tit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hoje" android:textSize="15sp" android:textColor="@color/wg_txt" android:textStyle="bold"/>
+<TextView android:id="@+id/data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="@color/wg_mut" android:layout_marginStart="6dp"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+<ImageView android:id="@+id/mais" android:layout_width="28dp" android:layout_height="28dp" android:padding="6dp" android:background="@drawable/wg_mais" android:src="@drawable/ic_wg_mais" android:contentDescription="Novo compromisso"/>
+</LinearLayout><LinearLayout android:id="@+id/r1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<ImageView android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/wg_linha" android:contentDescription="@null"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+<TextView android:id="@+id/rh1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="46dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/wg_acento"/>
+<TextView android:id="@+id/rt1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/wg_txt" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="13.5sp" android:autoSizeStepGranularity="0.5sp"/>
+<ImageView android:id="@+id/rp1" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:src="@drawable/wg_ponto" android:contentDescription="@null"/>
+</LinearLayout></LinearLayout><LinearLayout android:id="@+id/r2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<ImageView android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/wg_linha" android:contentDescription="@null"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+<TextView android:id="@+id/rh2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="46dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/wg_acento"/>
+<TextView android:id="@+id/rt2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/wg_txt" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="13.5sp" android:autoSizeStepGranularity="0.5sp"/>
+<ImageView android:id="@+id/rp2" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:src="@drawable/wg_ponto" android:contentDescription="@null"/>
+</LinearLayout></LinearLayout><LinearLayout android:id="@+id/r3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<ImageView android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/wg_linha" android:contentDescription="@null"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+<TextView android:id="@+id/rh3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="46dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/wg_acento"/>
+<TextView android:id="@+id/rt3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/wg_txt" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="13.5sp" android:autoSizeStepGranularity="0.5sp"/>
+<ImageView android:id="@+id/rp3" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:src="@drawable/wg_ponto" android:contentDescription="@null"/>
+</LinearLayout></LinearLayout><LinearLayout android:id="@+id/r4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<ImageView android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/wg_linha" android:contentDescription="@null"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp" android:paddingBottom="6dp">
+<TextView android:id="@+id/rh4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="46dp" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/wg_acento"/>
+<TextView android:id="@+id/rt4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/wg_txt" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp" android:autoSizeMaxTextSize="13.5sp" android:autoSizeStepGranularity="0.5sp"/>
+<ImageView android:id="@+id/rp4" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="8dp" android:src="@drawable/wg_ponto" android:contentDescription="@null"/>
+</LinearLayout></LinearLayout>
+<TextView android:id="@+id/vazio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nada marcado para hoje" android:textSize="13sp" android:textColor="@color/wg_mut" android:paddingTop="10dp" android:visibility="gone"/>
+</LinearLayout>

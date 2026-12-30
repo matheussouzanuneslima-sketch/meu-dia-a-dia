@@ -106,7 +106,14 @@ public class MainActivity extends BridgeActivity {
     /** Toque numa carinha do widget: grava no widget na hora e avisa o site quando ele estiver pronto. */
     private void tratar(Intent intent) {
         Uri u = intent == null ? null : intent.getData();
-        if (u == null || !"meudia".equals(u.getScheme()) || !"humor".equals(u.getHost())) return;
+        if (u == null || !"meudia".equals(u.getScheme())) return;
+        if ("abrir".equals(u.getHost())) { // toque num widget: abre a tela certa quando o site estiver pronto
+            String acao = u.getPath() == null ? "" : u.getPath().replaceFirst("^/", "");
+            intent.setData(null);
+            if (!acao.isEmpty()) abrirNoSite(org.json.JSONObject.quote(acao), 0);
+            return;
+        }
+        if (!"humor".equals(u.getHost())) return;
         int n;
         try { n = Integer.parseInt(u.getLastPathSegment()); } catch (Exception e) { return; }
         if (n < 1 || n > 5) return;
@@ -114,6 +121,13 @@ public class MainActivity extends BridgeActivity {
         HumorWidget.atualizarTodos(this);
         intent.setData(null);
         avisarSite(n, 0);
+    }
+
+    private void abrirNoSite(final String acaoJs, final int tentativa) {
+        if (tentativa > 40 || getBridge() == null) return;
+        final WebView w = getBridge().getWebView();
+        w.postDelayed(() -> w.evaluateJavascript("(window.mddWidgetAcao && window.mddWidgetAcao(" + acaoJs + ")) ? 'ok' : 'no'",
+            r -> { if (r == null || !r.contains("ok")) abrirNoSite(acaoJs, tentativa + 1); }), tentativa == 0 ? 300 : 750);
     }
 
     private void avisarSite(final int n, final int tentativa) {
