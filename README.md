@@ -26,10 +26,16 @@ npx @biomejs/biome lint      # revisão do código
 
 ## Publicar
 
-O GitHub Pages publica a branch `main`. Antes de enviar, sobe a versão nos três lugares (o teste confere se estão iguais):
+O GitHub Pages publica a branch `main`. O código é editado em `app.js` e `app.css`; o app carrega as versões compactadas, geradas por:
+
+```bash
+./compactar.sh   # gera app.min.js e app.min.css (o teste avisa se ficarem desatualizadas)
+```
+
+Antes de enviar, sobe a versão nos três lugares (o teste confere se estão iguais):
 
 - `meu-dia-a-dia-app/app.js`: `APP_VERSAO`
-- `meu-dia-a-dia-app/index.html`: `APP_VERSAO` e o `?v=` do `app.js` e do `app.css`
+- `meu-dia-a-dia-app/index.html`: `APP_VERSAO` e o `?v=` do `app.min.js` e do `app.min.css`
 - `meu-dia-a-dia-app/sw.js`: `VERSAO` e `APP`
 
 Quem já tem o app aberto recebe o aviso de versão nova, ou pode usar Ajustes → Atualizar.
