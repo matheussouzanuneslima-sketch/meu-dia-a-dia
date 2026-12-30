@@ -7354,3 +7354,7 @@
   body.t-presenca #cardCal .mhead .messel.anoselp, .anosel.messel.anoselp { color: inherit !important; margin-right: 0; background-image: none !important; }
   /* Agenda: mês e ano juntinhos (o seletor do mês ocupa só o tamanho do nome escolhido) */
   .mhead .anosel.messel { field-sizing: content; margin-right: 6px !important; padding-right: 0 !important; }
+  /* Agenda, Semana: três dias por vez no celular (como no Google Agenda); arrasta para os outros */
+  .sg-g { container-type: inline-size; }
+  @media (max-width: 699px) { .sg-col { width: calc((100cqw - 35px) / 3) !important; min-width: 64px !important; } }
+  @media (max-width: 699px) { .sg-g { scroll-snap-type: x mandatory; scroll-padding-left: 34px; } .sg-col { scroll-snap-align: start; } }

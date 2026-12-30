@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '462', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '463', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1375,7 +1375,7 @@ function semanaGrade(sel) {
     xs.forEach(x => { if (gr.length && x.ini >= fim) fecha(); const usa = gr.filter(y => y.ini + y.dur > x.ini).map(y => y.lane); let l = 0; while (usa.includes(l)) l++; x.lane = l; gr.push(x); fim = Math.max(fim, x.ini + x.dur); }); if (gr.length) fecha(); });
   const todos = its.flat(), h0 = Math.min(7, ...todos.map(i => Math.floor(i.ini / 60))), h1 = Math.max(19, ...todos.map(i => Math.ceil((i.ini + i.dur) / 60))), agora = new Date(), nowM = agora.getHours() * 60 + agora.getMinutes();
   
-  setTimeout(() => { const g = $('agSemG'), hj = g && g.querySelector('.sg-col.hj'); if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - 70); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
+  setTimeout(() => { const g = $('agSemG'), hj = g && g.querySelector('.sg-col.hj'); if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - ((g.querySelector('.sg-hs') || {}).offsetWidth || 34)); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
   return `<div class="card sg"><div class="mhead sg-top"><b>${fmtCurto(ini)} a ${fmtCurto(somaDias(ini, 6))}</b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
     <div class="sg-g" id="agSemG"><div class="sg-in" style="--h:${(h1 - h0) * PX}px">
       <div class="sg-hs"><div class="sg-dh"></div>${[...Array(h1 - h0)].map((_, i) => `<div class="sg-h">${pad(h0 + i)}h</div>`).join('')}</div>
