@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '471', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '472', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -5068,7 +5068,7 @@ function telaAjustesBase() {
         ${linha('Tema, cor, fonte e logo', [cfg('Tema', 'Claro'), cfg('Cor', 'Caramelo'), String(cfg('Fonte', 'Comfortaa')).replace(' (padrão)', '').replace(' (serifada)', ''), cfg('Logo', 'Check')].map(esc).join(' · '), 'editarCfg', 'data-g="aparencia"')}
         <div class="cfg" data-a="presencaTog"><div class="t"><b>Presença no trabalho</b><small>Presença e folgas</small></div><span class="pill ${usaPresenca() ? 'pg' : 'pn'}">${usaPresenca() ? 'Ligado' : 'Desligado'}</span></div>
         <div class="cfg" data-a="toggleCfg" data-k="Sons"><div class="t"><b>Sons</b><small>Avisos e hábitos</small></div><span class="pill ${liga('Sons') ? 'pg' : 'pn'}">${liga('Sons') ? 'Ligado' : 'Desligado'}</span></div>
-        <div class="cfg" data-a="avisosCel"><div class="t"><b>Notificações</b><small>Avisos no celular</small></div><span class="pill ${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'pg' : 'pn'}">${liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted' ? 'Ligado' : 'Desligado'}</span></div>
+        <div class="cfg" data-a="avisosCel"><div class="t"><b>Notificações</b><small>Avisos no celular</small></div><span class="pill ${podeAvisar() ? 'pg' : 'pn'}">${podeAvisar() ? 'Ligado' : 'Desligado'}</span></div>
         ${linha('Cartões do Início', ocultos ? plural(ocultos, 'escondido', 'escondidos') : 'Escolher e ordenar', 'personalizar')}
         ${linha('Frase do dia', cfg('FraseModo', 'Automática') === 'Fixa' ? 'Fixa' : 'Automática (muda todo dia)', 'editarFrase')}</div>
     </div>
@@ -6746,7 +6746,7 @@ const ACOES = {
   abaLeitura: ({ v }) => { E.abaLeitura = v; render(); },
   compartilhar: ({ t, id }) => abrirCompartilhar(t, id),
   presencaTog: () => salvarConfig({ Presenca: usaPresenca() ? 'não' : 'sim' }, usaPresenca() ? 'Presença desligada' : 'Presença ligada ✓'),
-  avisosCel: async () => { if (!('Notification' in window)) return toast('Este navegador não mostra avisos.', true); if (liga('AvisosCel') && Notification.permission === 'granted') { salvarConfig({ AvisosCel: 'não' }, 'Avisos desligados'); return; } const p = await Notification.requestPermission(); if (p !== 'granted') return toast('Permita os avisos nas configurações do celular.', true); salvarConfig({ AvisosCel: 'sim' }, 'Avisos ligados ✓'); avisar('Avisos ligados', 'Vou te lembrar dos compromissos, remédios e faturas.'); render(); },
+  avisosCel: async () => { if (!lnApp() && !('Notification' in window)) return toast('Este navegador não mostra avisos.', true); if (podeAvisar()) { salvarConfig({ AvisosCel: 'não' }, 'Avisos desligados'); lnAgendar(); return; } const p = lnApp() ? await lnPermissao(true) : await Notification.requestPermission(); if (p !== 'granted') return toast('Permita os avisos nas configurações do celular.', true); salvarConfig({ AvisosCel: 'sim' }, 'Avisos ligados ✓'); avisar('Avisos ligados', 'Vou te lembrar dos compromissos, remédios e faturas.'); lnAgendar(); render(); },
   estTrilha: ({ v }) => { if (v === trilhaAtual() && E.est && E.est.v !== 'cursos') return abrirTrilha(v); ls.set('mdd_trilha', v); E.est = { v: 'geral', sem: facCfg().atual }; E.estTodas = false; render(); },
   estNovaTrilha: () => abrirTrilha(null), estEditarTrilha: () => abrirTrilha(trilhaAtual()),
   estSemSel: ({ s }) => { E.est = { v: 'geral', sem: +s }; E.estTodas = false; lembrarEst(); render(); },
@@ -6924,7 +6924,7 @@ const ACOES = {
     setTimeout(() => { const i = $('focoMin'); if (i) { i.focus(); i.select(); } }, 250); },
   focoMais: ({ v }) => { const i = $('focoMin'); if (i) i.value = Math.min(240, Math.max(1, (parseInt(i.value, 10) || 0) + +v)); },
   focoMinOk: ({ v }) => { const m = Math.round(+v || parseInt(($('focoMin') || {}).value, 10)); if (!(m >= 1 && m <= 240)) return toast('Escolha entre 1 e 240 minutos.', true); E.focoDur = m; fecharVeu(); render(); },
-  focoIni: () => { const alvo = ($('focoAlvo') || {}).value || 'Livre', dur = E.focoDur || 25; ls.set(FOCO_LS, { ini: Date.now(), dur, disc: alvo }); vibrar(20); if ('Notification' in window && Notification.permission === 'default' && liga('AvisosCel')) Notification.requestPermission(); render(); tickFoco(); },
+  focoIni: () => { const alvo = ($('focoAlvo') || {}).value || 'Livre', dur = E.focoDur || 25; ls.set(FOCO_LS, { ini: Date.now(), dur, disc: alvo }); vibrar(20); if (lnApp()) { if (liga('AvisosCel') && lnPerm !== 'granted') lnPermissao(true); } else if ('Notification' in window && Notification.permission === 'default' && liga('AvisosCel')) Notification.requestPermission(); render(); tickFoco(); },
   focoPausa: () => { const f = ls.get(FOCO_LS); if (!f) return; if (f.pausa) { f.ini += Date.now() - f.pausa; delete f.pausa; } else f.pausa = Date.now(); ls.set(FOCO_LS, f); render(); if (!f.pausa) tickFoco(); },
   focoFim: () => terminarFoco(false),
   retro: ({ v }) => abrirRetrospectiva(v), retroStory: ({ v }) => storyRetro(v),
@@ -11441,7 +11441,7 @@ async function ligarConversas() {
   return true;
 }
 const textoDe = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return d.textContent; };
-async function avisarMsg(id, nome, txt) { try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
+async function avisarMsg(id, nome, txt) { try { if (!podeAvisar()) return; if (lnApp()) return lnMostrar(nome, txt, { chat: id }); const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
   if (r) r.showNotification(nome, op); else { const n = new Notification(nome, op); n.onclick = () => { focus(); abrirChatDe(id); }; } } catch {} }
 function abrirChatDe(id) { if (!id) return; if ($('veu').classList.contains('aberto')) fecharVeu(); E.tela = 'conversas'; render(); setTimeout(() => abrirChat(id), 120); }
 function atualizarBadgeChat() { const n = E.chats.filter(naoLida).length; document.querySelectorAll('[data-v="conversas"]').forEach(b => { let i = b.querySelector('.ch-bd'); if (!n) { if (i) i.remove(); return; } if (!i) { i = document.createElement('em'); i.className = 'ch-bd'; b.appendChild(i); } i.textContent = n; }); }
@@ -11545,7 +11545,7 @@ function telaConversas() {
     ${E.chats.length ? `<label class="lg-busca ch-busca">${ic('search')}<input id="chBusca" type="search" placeholder="Procurar conversa" value="${esc(E.chQ || '')}" autocomplete="off"></label>
     <div class="chips ch-chips">${['Todas', 'Não lidas', 'Grupos'].map(x => `<button class="chip ${(E.chFiltro || 'Todas') === x ? 'on' : ''}" data-a="chFiltro" data-v="${x}">${x}${x === 'Não lidas' && nl ? ` <em>${nl}</em>` : ''}</button>`).join('')}<button class="chip" data-a="chGrupo">${ic('users')} Novo grupo</button></div>` : ''}
     <div class="so-offline">${ic('wifi')} Sem internet: as conversas atualizam quando a conexão voltar.</div>
-    ${'Notification' in window && (Notification.permission !== 'granted' || !liga('AvisosCel')) && Notification.permission !== 'denied' ? `<button class="ch-av" data-a="avisosCel">${ic('bell')}<span><b>Receber aviso de mensagem nova</b><small>Toque para ligar os avisos neste aparelho</small></span>${ic('chev')}</button>` : ''}
+    ${(lnApp() ? !podeAvisar() && lnPerm !== 'denied' : 'Notification' in window && (Notification.permission !== 'granted' || !liga('AvisosCel')) && Notification.permission !== 'denied') ? `<button class="ch-av" data-a="avisosCel">${ic('bell')}<span><b>Receber aviso de mensagem nova</b><small>Toque para ligar os avisos neste aparelho</small></span>${ic('chev')}</button>` : ''}
     <div class="ch-l2" id="chLista">${listaChats()}</div>
     ${E.chats.length ? '<p class="nota ch-dica">Segure uma conversa para fixar no topo.</p>' : ''}`;
 }
@@ -15914,23 +15914,53 @@ function som(tipo) { if (!liga('Sons')) return; try { AUDIO = AUDIO || new (wind
   const nota = (f, ini, dur, vol = .12, onda = 'sine') => { const o = a.createOscillator(), g = a.createGain(); o.type = onda; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + ini); g.gain.linearRampToValueAtTime(vol, t0 + ini + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + ini + dur); o.connect(g); g.connect(a.destination); o.start(t0 + ini); o.stop(t0 + ini + dur + .05); };
   ({ ok: () => { nota(880, 0, .18); nota(1320, .08, .22); }, gota: () => { nota(1100, 0, .12, .1); nota(720, .05, .16, .08); }, aviso: () => { nota(660, 0, .25); nota(990, .18, .35); }, festa: () => { [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .3, .1)); } }[tipo] || (() => {}))(); } catch {} }
 ['touchend', 'click'].forEach(ev => document.addEventListener(ev, function libera() { try { if (liga('Sons')) { AUDIO = AUDIO || new (window.AudioContext || window.webkitAudioContext)(); if (AUDIO.state === 'suspended') AUDIO.resume(); } } catch {} document.removeEventListener(ev, libera, true); }, true));
-async function avisar(t, b) { som('aviso'); try { if (!('Notification' in window) || Notification.permission !== 'granted' || !liga('AvisosCel')) return; const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(t, { body: b, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [80, 40, 80] }); else new Notification(t, { body: b, icon: 'icone-192.png' }); } catch {} }
+async function avisar(t, b) { som('aviso'); try { if (!podeAvisar()) return; if (lnApp()) return lnMostrar(t, b); const r = await navigator.serviceWorker.getRegistration(); if (r) r.showNotification(t, { body: b, icon: 'icone-192.png', badge: 'icone-192.png', vibrate: [80, 40, 80] }); else new Notification(t, { body: b, icon: 'icone-192.png' }); } catch {} }
 const AVISADOS = new Set();
 function agendarAvisos() {
-  if (!liga('AvisosCel') || !('Notification' in window) || Notification.permission !== 'granted') return;
-  const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+  if (!podeAvisar()) return;
+  const hoje = hojeIso(), agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes(), nat = lnApp();
   /* 63 · lembrete das notas */
-  try { const agoraIso = hoje + 'T' + pad(agora.getHours()) + ':' + pad(agora.getMinutes()), mem = ls.get('mdd_notalem') || []; T('Notas').filter(n => n.Lembrete && String(n.Lembrete) <= agoraIso && String(n.Lembrete) >= somaDias(hoje, -1) && !mem.includes(n.ID + n.Lembrete)).forEach(n => { mem.push(n.ID + n.Lembrete); ls.set('mdd_notalem', mem.slice(-60)); avisar('Lembrete: ' + tituloNota(n), String(n.Texto || '').slice(0, 80)); }); } catch {}
+  if (!nat) try { const agoraIso = hoje + 'T' + pad(agora.getHours()) + ':' + pad(agora.getMinutes()), mem = ls.get('mdd_notalem') || []; T('Notas').filter(n => n.Lembrete && String(n.Lembrete) <= agoraIso && String(n.Lembrete) >= somaDias(hoje, -1) && !mem.includes(n.ID + n.Lembrete)).forEach(n => { mem.push(n.ID + n.Lembrete); ls.set('mdd_notalem', mem.slice(-60)); avisar('Lembrete: ' + tituloNota(n), String(n.Texto || '').slice(0, 80)); }); } catch {}
   /* 50 · estreia esperada: aviso no dia */
-  try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch {}
+  if (!nat) try { const mem = ls.get('mdd_estreia') || []; if (agora.getHours() >= 9) T('Filmes').filter(f => f.Estreia && String(f.Estreia).slice(0, 10) === hoje && !mem.includes(f.ID + hoje)).forEach(f => { mem.push(f.ID + hoje); ls.set('mdd_estreia', mem.slice(-40)); avisar(`Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); }); } catch {}
   /* 20 · férias perto do prazo: aviso com 60, 30 e 7 dias (uma vez cada) */
   try { const fi = feriasInfo(), mem = ls.get('mdd_fer_av') || []; if (fi && agora.getHours() >= 9) fi.ps.filter(p => p.st === 'disponivel' && p.saldo > 0).forEach(p => { const n = difDias(hoje, p.limite), marco = [60, 30, 7].find(m => n <= m && n > (m === 60 ? 30 : m === 30 ? 7 : 0)), k = p.limite + ':' + marco;
     if (marco && !mem.includes(k)) { mem.push(k); ls.set('mdd_fer_av', mem.slice(-30)); avisar(`Férias: faltam ${n} dias para o prazo`, `${p.saldo} dias para tirar até ${fmt(p.limite)}`); } }); } catch {}
-  itensDoDia(hoje).forEach(i => { if (!i.h) return; const [h, m] = i.h.split(':').map(Number), t = h * 60 + m, antes = i.rem ? 0 : 30 + (i.ida || 0), chave = hoje + i.t + i.h;
+  if (!nat) itensDoDia(hoje).forEach(i => { if (!i.h) return; const [h, m] = i.h.split(':').map(Number), t = h * 60 + m, antes = i.rem ? 0 : 30 + (i.ida || 0), chave = hoje + i.t + i.h;
     if (t - antes <= min && t >= min && !AVISADOS.has(chave)) { AVISADOS.add(chave); avisar(i.rem ? 'Hora do remédio' : i.ida && t - min > 2 ? `Hora de sair para ${i.t}` : `${i.t} ${t - min <= 1 ? 'agora' : 'em ' + (t - min) + ' min'}`, i.rem ? `${i.t} · ${i.s || ''}` : [i.h, i.s].filter(Boolean).join(' · ')); } });
-  T('Cartoes').filter(temCredito).forEach(c => { const s = situacaoCartao(c), chave = 'fat' + c.ID + s.vence; if (s.vence && difDias(hoje, s.vence) === 1 && agora.getHours() >= 9 && !AVISADOS.has(chave) && s.fatura > 0) { AVISADOS.add(chave); avisar(`Fatura do ${c.Nome} vence amanhã`, brl(s.fatura)); } });
+  if (!nat) T('Cartoes').filter(temCredito).forEach(c => { const s = situacaoCartao(c), chave = 'fat' + c.ID + s.vence; if (s.vence && difDias(hoje, s.vence) === 1 && agora.getHours() >= 9 && !AVISADOS.has(chave) && s.fatura > 0) { AVISADOS.add(chave); avisar(`Fatura do ${c.Nome} vence amanhã`, brl(s.fatura)); } });
 }
 setInterval(agendarAvisos, 60000);
+
+/* ===== Avisos no app Android: o próprio celular agenda e mostra, mesmo com o app fechado ===== */
+const lnApp = () => noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+let lnPerm = '';
+async function lnPermissao(pedir) { const L = lnApp(); if (!L) return ''; try { lnPerm = (pedir ? await L.requestPermissions() : await L.checkPermissions()).display || ''; } catch {} return lnPerm; }
+function podeAvisar() { return liga('AvisosCel') && (lnApp() ? lnPerm === 'granted' : 'Notification' in window && Notification.permission === 'granted'); }
+const lnId = k => { let h = 7; for (const c of String(k)) h = (h * 31 + c.charCodeAt(0)) | 0; return (Math.abs(h) % 2000000000) + 1000; };
+async function lnMostrar(t, b, extra) { const L = lnApp(); if (!L || lnPerm !== 'granted') return; try { await L.schedule({ notifications: [{ id: lnId(t + b + Date.now()), title: String(t), body: String(b || ''), extra: Object.assign({ mdd: 'ja' }, extra || {}) }] }); } catch {} }
+/** Monta os avisos das próximas 48 h (remédios, compromissos, lembretes das notas, estreias e faturas) e entrega ao celular. */
+function lnLista() {
+  const agora = Date.now(), fim = agora + 48 * 3600e3, out = [], hoje = hojeIso(), quando = (k, hm) => new Date(k + 'T' + hm + ':00').getTime(), add = (k, at, t, b) => { if (at > agora + 30e3 && at <= fim) out.push({ id: lnId(k), title: t, body: b || '', schedule: { at: new Date(at), allowWhileIdle: true }, extra: { mdd: 'ag' } }); };
+  [hoje, somaDias(hoje, 1), somaDias(hoje, 2)].forEach(k => {
+    itensDoDia(k).forEach(i => { if (!i.h || !/^\d{1,2}:\d{2}/.test(i.h)) return; const antes = i.rem ? 0 : 30 + (i.ida || 0), at = quando(k, i.h.slice(0, 5).padStart(5, '0')) - antes * 60e3;
+      add(k + i.t + i.h, at, i.rem ? 'Hora do remédio' : i.ida ? `Hora de sair para ${i.t}` : `${i.t} em 30 min`, i.rem ? `${i.t} · ${i.s || ''}` : [i.h, i.s].filter(Boolean).join(' · ')); });
+    T('Filmes').forEach(f => { if (f.Estreia && String(f.Estreia).slice(0, 10) === k) add('estreia' + f.ID + k, quando(k, '09:00'), `Estreia hoje: ${f.Titulo}`, f.Onde ? 'Em ' + f.Onde : 'Bom filme!'); });
+    T('Cartoes').filter(temCredito).forEach(c => { const st = situacaoCartao(c); if (st.vence && st.fatura > 0 && somaDias(k, 1) === st.vence) add('fat' + c.ID + st.vence, quando(k, '09:00'), `Fatura do ${c.Nome} vence amanhã`, brl(st.fatura)); });
+  });
+  T('Notas').forEach(n => { if (!n.Lembrete || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(n.Lembrete))) return; add('nota' + n.ID + n.Lembrete, new Date(String(n.Lembrete).slice(0, 16) + ':00').getTime(), 'Lembrete: ' + tituloNota(n), String(n.Texto || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120)); });
+  return out.sort((a, b) => a.schedule.at - b.schedule.at).slice(0, 60);
+}
+async function lnAgendar() { const L = lnApp(); if (!L) return; try {
+  if (!lnPerm) await lnPermissao(false);
+  const lista = podeAvisar() && E.t ? lnLista() : [], chave = JSON.stringify(lista.map(x => [x.id, +x.schedule.at, x.title, x.body]));
+  if (chave === lnAgendar.u) return; lnAgendar.u = chave;
+  const pend = ((await L.getPending()) || {}).notifications || [], velhos = pend.filter(x => !x.extra || x.extra.mdd !== 'ja');
+  if (velhos.length) await L.cancel({ notifications: velhos.map(x => ({ id: x.id })) });
+  if (lista.length) await L.schedule({ notifications: lista });
+} catch {} }
+if (noApp()) { lnPermissao(false).then(() => lnAgendar()); setInterval(lnAgendar, 60e3); document.addEventListener('visibilitychange', () => { if (document.hidden) lnAgendar(); else lnPermissao(false).then(() => lnAgendar()); });
+  setTimeout(() => { try { const L = lnApp(); L && L.addListener('localNotificationActionPerformed', a => { const x = (a && a.notification && a.notification.extra) || {}; if (x.chat) abrirChatDe(x.chat); }); } catch {} }, 3000); }
 
 // ---------- 17 · Temas por estação ----------
 function estacaoDe(hoje) {
@@ -16038,7 +16068,7 @@ setTimeout(() => { if (E.codigos && E.codigos.length !== undefined) perguntarIns
 
 /* Online mais firme: aviso no celular quando é a sua vez (com o app fechado) e aviso de internet caída durante a partida online. */
 const JG_NOMES_ON = { ld: 'Ludo', ul: 'Última!', tc: 'Truco', pf: 'Pife', ch: 'Cacheta', dc: 'Dominó', bu: 'Buraco', xz: 'Xadrez', dm: 'Damas' };
-async function avisoVez(id, nj, o) { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${o} jogou. Toque para jogar.`, tag: 'vez-' + id, renotify: true, icon: 'icone-192.png', badge: 'icone-192.png', data: { partida: id } };
+async function avisoVez(id, nj, o) { try { if (!document.hidden) return; if (lnApp()) return lnPerm === 'granted' && lnMostrar(`Sua vez em ${nj}`, `${o} jogou. Toque para jogar.`, { partida: id }); if (!('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${o} jogou. Toque para jogar.`, tag: 'vez-' + id, renotify: true, icon: 'icone-192.png', badge: 'icone-192.png', data: { partida: id } };
   if (r) r.showNotification(`Sua vez em ${nj}`, op); else new Notification(`Sua vez em ${nj}`, op); } catch {} }
 const jogoOnAberto = () => { const v = $('veu'); if (!v || !v.classList.contains('aberto')) return false; return !!((E.tb && E.tb.modo === 'on' && E.tb.pid && v.querySelector('.tbx')) || (E.ldOn && v.querySelector('#ldTab')) || (E.ulOn && E.ul && E.ul.modo === 'on' && v.querySelector('#ulMesa')) || (E.bcOn && v.querySelector('.bcx'))); };
 function redeAviso() { const sem = !navigator.onLine && jogoOnAberto(); let el = document.querySelector('.rede-pill'); if (sem && !el) { el = document.createElement('div'); el.className = 'rede-pill'; el.innerHTML = `${ic('wifi')}<span>Sem internet: as jogadas vão quando a conexão voltar</span>`; document.body.appendChild(el); } else if (!sem && el) { el.classList.add('sai'); setTimeout(() => el.remove(), 300); } }
@@ -16061,7 +16091,7 @@ function cutucadasRecebidas(l, eu) { const vis = ls.get('mdd_cut_visto') || {}; 
   l.forEach(p => { const c = p.cut; if (!c || c.de === eu || p.vez !== eu || p.fim || num(c.t) <= num(vis[p.id]) || Date.now() - num(c.t) > 30 * 60e3) return; vis[p.id] = num(c.t); mudou = true;
     const nome = String((p.nomes || {})[c.de] || 'Seu amigo').split(' ')[0], nj = (typeof TBJ !== 'undefined' && TBJ[p.jogo]) ? TBJ[p.jogo].nome : JG_NOMES_ON[p.jogo] || 'um jogo';
     try { som('gota'); } catch {} vibrar([30, 40, 30]); toast(`${nome} está esperando você em ${nj}`, false, { txt: 'Jogar', fn: () => tbAbrirPartida(p.id) });
-    (async () => { try { if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch {} })(); });
+    (async () => { try { if (!document.hidden) return; if (lnApp()) return lnPerm === 'granted' && lnMostrar(`Cutucada em ${nj}`, `${nome} está esperando a sua jogada.`, { partida: p.id }); if (!('Notification' in window) || Notification.permission !== 'granted') return; const r = await navigator.serviceWorker.getRegistration(); const op = { body: `${nome} está esperando a sua jogada.`, tag: 'vez-' + p.id, renotify: true, icon: 'icone-192.png', data: { partida: p.id } }; if (r) r.showNotification(`Cutucada em ${nj}`, op); } catch {} })(); });
   if (mudou) ls.set('mdd_cut_visto', vis); }
 setInterval(() => { if (document.hidden) return; try { cutucarBotao(); } catch {} }, 15000);
 
@@ -16413,7 +16443,7 @@ Object.assign(ACOES, { avContaFecha: () => { ls.set('mdd_av_conta', Date.now());
 function telaAjustesFb() {
   const u = FB && FB.usuario && FB.usuario(), conv = convidado(), av = avatarHTML(), nome = String(cfg('Nome', '')).trim(), cor = (k, c, i) => `<i style="--c:${c}">${ic(i)}</i>`;
   const sw = on => `<span class="aj2-sw ${on ? 'on' : ''}"></span>`, ln = (a, x, ico, t, dir = '') => `<button class="aj2-l" data-a="${a}" ${x}>${ico}<b>${t}</b>${dir}${dir && /aj2-sw/.test(dir) ? '' : ic('chev')}</button>`;
-  const sub = t => `<small>${esc(t)}</small>`, notif = liga('AvisosCel') && 'Notification' in window && Notification.permission === 'granted';
+  const sub = t => `<small>${esc(t)}</small>`, notif = podeAvisar();
   const g = (tit, l) => `<div class="aj2-t">${tit}</div><div class="aj2-g">${l.filter(Boolean).join('')}</div>`;
   let uid = ''; try { uid = PonteFB.uid(); } catch {}
   return `${cab('', 'Ajustes')}
