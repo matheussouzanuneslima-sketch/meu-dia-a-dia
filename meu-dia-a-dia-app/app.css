@@ -7358,3 +7358,12 @@
   .sg-g { container-type: inline-size; }
   @media (max-width: 699px) { .sg-col { width: calc((100cqw - 35px) / 3) !important; min-width: 64px !important; } }
   @media (max-width: 699px) { .sg-g { scroll-snap-type: x mandatory; scroll-padding-left: 34px; } .sg-col { scroll-snap-align: start; } }
+  /* Agenda, Semana: topo com mês e a faixa dos 7 dias */
+  .sg-top .sg-mes { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+  .sg-faixa { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: 2px 0 12px; }
+  .sg-faixa button { display: grid; justify-items: center; gap: 6px; padding: 4px 0 2px; border: 0; background: none; font: inherit; color: var(--tx); }
+  .sg-faixa small { font-size: 11px; font-weight: 800; color: var(--mut); }
+  .sg-faixa b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 15px; font-weight: 700; }
+  .sg-faixa .sel b { background: color-mix(in srgb, var(--pri) 14%, transparent); color: var(--pri); font-weight: 800; }
+  .sg-faixa .hj b { background: var(--pri); color: #fff; font-weight: 800; }
+  .sg-faixa i { width: 5px; height: 5px; border-radius: 50%; background: var(--pri); } .sg-faixa i.vz { background: transparent; }

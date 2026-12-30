@@ -1375,8 +1375,10 @@ function semanaGrade(sel) {
     xs.forEach(x => { if (gr.length && x.ini >= fim) fecha(); const usa = gr.filter(y => y.ini + y.dur > x.ini).map(y => y.lane); let l = 0; while (usa.includes(l)) l++; x.lane = l; gr.push(x); fim = Math.max(fim, x.ini + x.dur); }); if (gr.length) fecha(); });
   const todos = its.flat(), h0 = Math.min(7, ...todos.map(i => Math.floor(i.ini / 60))), h1 = Math.max(19, ...todos.map(i => Math.ceil((i.ini + i.dur) / 60))), agora = new Date(), nowM = agora.getHours() * 60 + agora.getMinutes();
   
-  setTimeout(() => { const g = $('agSemG'), hj = g && g.querySelector('.sg-col.hj'); if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - ((g.querySelector('.sg-hs') || {}).offsetWidth || 34)); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
-  return `<div class="card sg"><div class="mhead sg-top"><b>${fmtCurto(ini)} a ${fmtCurto(somaDias(ini, 6))}</b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
+  setTimeout(() => { const g = $('agSemG'), hj = g && (E.sgFoco && g.querySelector('.sg-col.sel') || g.querySelector('.sg-col.hj') || g.querySelector('.sg-col.sel')); E.sgFoco = false; if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - ((g.querySelector('.sg-hs') || {}).offsetWidth || 34)); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
+  const mRef = dias.includes(sel) ? sel : ini;
+  return `<div class="card sg"><div class="mhead sg-top"><b class="sg-mes">${maiuscula(MESES[+mRef.slice(5, 7) - 1])} ${mRef.slice(0, 4)}</b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
+    <div class="sg-faixa">${dias.map((k, di) => `<button class="${k === hoje ? 'hj' : ''} ${k === sel ? 'sel' : ''}" data-a="sgDia" data-d="${k}"><small>${'STQQSSD'[di]}</small><b>${+k.slice(8)}</b>${itensDoDia(k).length ? '<i></i>' : '<i class="vz"></i>'}</button>`).join('')}</div>
     <div class="sg-g" id="agSemG"><div class="sg-in" style="--h:${(h1 - h0) * PX}px">
       <div class="sg-hs"><div class="sg-dh"></div>${[...Array(h1 - h0)].map((_, i) => `<div class="sg-h">${pad(h0 + i)}h</div>`).join('')}</div>
       ${dias.map((k, di) => { const d = paraDate(k); return `<div class="sg-col ${k === hoje ? 'hj' : ''} ${k === sel ? 'sel' : ''}"><button class="sg-dh" data-a="tocarDia" data-d="${k}"><small>${['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'][di]}</small><b>${d.getDate()}</b></button><div class="sg-corpo" data-d="${k}" data-h0="${h0}">
@@ -6614,6 +6616,7 @@ const ACOES = {
   salvarDia: ({ prox }) => salvarDiaAtual(!!prox),
   vistaAg: ({ v }) => { E.vistaAg = v; render(); },
   mesPres: ({ n }) => { E.animCal = +n > 0 ? 'vem-dir' : 'vem-esq'; mudarPeriodo(+n); render(); E.animCal = ''; },
+  sgDia: ({ d }) => { E.diaAgenda = d; if (!d.startsWith(E.mesPres)) E.mesPres = d.slice(0, 7); E.sgFoco = true; vibrar(6); render(); },
   tocarDia: ({ d }) => {
     if (d === diaSel() && d.startsWith(E.mesPres)) return abrirDia(d);
     E.diaAgenda = d; if (!d.startsWith(E.mesPres)) E.mesPres = d.slice(0, 7); render(); vibrar(8);
