@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '479', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '480', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -11441,7 +11441,7 @@ async function ligarConversas() {
   return true;
 }
 const textoDe = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return d.textContent; };
-async function avisarMsg(id, nome, txt) { try { if (!podeAvisar()) return; if (lnApp()) return lnMostrar(nome, txt, { chat: id }); const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
+async function avisarMsg(id, nome, txt) { try { if (!podeAvisar()) return; if (lnApp()) { const W = window.Capacitor.Plugins.MeuDiaWidget; if (W && W.mensagem) return W.mensagem({ chat: id, nome, txt }).catch(() => lnMostrar(nome, txt, { chat: id })); return lnMostrar(nome, txt, { chat: id }); } const r = await navigator.serviceWorker.getRegistration(), op = { body: txt, icon: 'icone-192.png', badge: 'icone-192.png', tag: 'chat-' + id, renotify: true, vibrate: [80, 40, 80], data: { chat: id } };
   if (r) r.showNotification(nome, op); else { const n = new Notification(nome, op); n.onclick = () => { focus(); abrirChatDe(id); }; } } catch {} }
 function abrirChatDe(id) { if (!id) return; if ($('veu').classList.contains('aberto')) fecharVeu(); E.tela = 'conversas'; render(); setTimeout(() => abrirChat(id), 120); }
 function atualizarBadgeChat() { const n = E.chats.filter(naoLida).length; document.querySelectorAll('[data-v="conversas"]').forEach(b => { let i = b.querySelector('.ch-bd'); if (!n) { if (i) i.remove(); return; } if (!i) { i = document.createElement('em'); i.className = 'ch-bd'; b.appendChild(i); } i.textContent = n; }); }
@@ -16504,6 +16504,15 @@ function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins
   let seq = 0, k = ds.has(h) ? h : somaDias(h, -1); while (ds.has(k)) { seq++; k = somaDias(k, -1); }
   let dados = ''; try { dados = JSON.stringify(wgDados(h, seq)); } catch {}
   const o = { humor: num(d && d.Humor), dia: h, seq, dados }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
+/* ----- App Android: responder e marcar como lida direto na notificação da mensagem ----- */
+window.mddResponder = (chat, txt) => { try { if (!E || !E.t || !E.chats || !E.chats.some(c => c.id === chat)) return false; const v = String(txt || '').trim().slice(0, 4000); if (!v) return true;
+  const W = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget;
+  enviarMsg({ tipo: 'txt', x: v }, chat).then(() => { try { W && W.respostaOk && W.respostaOk({ chat, txt: v }); } catch {} }); return true; } catch { return false; } };
+window.mddLida = chat => { try { const c = (E.chats || []).find(x => x.id === chat); if (!c) return false; if (c.ultima) FB.marcarLido(chat, meuUid(), num(c.ultima.em)).catch(() => {}); return true; } catch { return false; } };
+/* respostas escritas na notificação quando o app já tinha sido fechado: vão assim que ele abre */
+async function respostasPendentes() { const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.pendentes) return;
+  try { const r = await W.pendentes(); (r && r.lista || []).forEach(x => { if (x.txt) window.mddResponder(x.chat, x.txt); else window.mddLida(x.chat); }); } catch {} }
+setTimeout(function tentaPend() { if (E && E.chats && E.chats.length) respostasPendentes(); else if ((tentaPend.n = (tentaPend.n || 0) + 1) < 20) setTimeout(tentaPend, 3000); }, 4000);
 /* ----- App Android: avisa (uma vez por dia) quando sai uma versão nova do APK ----- */
 async function checarApk(forcar) { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.versao) return;
   const h = hojeIso(); if (!forcar && ls.get('mdd_apk_chk') === h) return; ls.set('mdd_apk_chk', h);
@@ -16569,6 +16578,7 @@ async function wgFundoViagem(foto) { const W = 660, H = 300, c = document.create
 /* toques nos widgets: o app Android chama com o que abrir */
 window.mddWidgetAcao = q => { try { if (!E || !E.t || !T('Config').length) return false; const [o, v] = String(q).split(/\/(.*)/s), h = hojeIso(); fecharVeu && $('veu').classList.contains('aberto') && fecharVeu();
   if (o === 'gasto') ACOES.novoLanc({}); else if (o === 'comp') ACOES.novoComp({ d: v || '' }); else if (o === 'nota') ACOES.novaNota({}); else if (o === 'diario') abrirDiario(h);
+  else if (o === 'chat' && v) abrirChatDe(v);
   else if (o === 'jardim') ACOES.ir({ v: 'jardim' }); else if (o === 'hoje') ACOES.ir({ v: 'inicio' }); else if (o === 'habitos') ACOES.ir({ v: 'habitos' });
   else if (o === 'habito' && v) { if (T('Habitos').some(x => x.ID === v)) ACOES.hab({ d: h, h: v }); }
   else if (o === 'dia' && /^\d{4}-\d{2}-\d{2}$/.test(v || '')) { ACOES.ir({ v: 'presenca' }); setTimeout(() => abrirDia(v), 250); }
