@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '467', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '468', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -344,7 +344,8 @@ async function procurarAtualizacao() {
     if (nova && +nova <= +APP_VERSAO) return toast(`Você já está na versão mais nova (${VERSAO_NOME}) ✓`);
     if ('caches' in window) { // troca a cópia guardada no aparelho pela nova, para abrir já atualizado
       const ks = await caches.keys();
-      await Promise.all(ks.filter(k => k.startsWith('mdd-')).map(k => caches.open(k).then(c => c.put('index.html', new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })))));
+      const resp = () => new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }); // só nas cópias das telas (mdd-v…), não nas de imagens e bibliotecas
+      await Promise.all(ks.filter(k => /^mdd-v/.test(k)).map(k => caches.open(k).then(c => Promise.all([c.put('index.html', resp()), c.put('./', resp())]))));
     }
     const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
     if (reg) await reg.update().catch(() => {});
