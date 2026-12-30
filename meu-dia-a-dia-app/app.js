@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '465', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '466', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16380,6 +16380,11 @@ function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins
 window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
   if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch { return false; } };
 if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch {} }, 4000); }
+/** No app Android: avisa a cor do tema só quando ela muda, para as barras do celular acompanharem (o app antigo ignora). */
+if (noApp()) { let ult = ''; const avisaCor = () => { try { const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget, m = $('corTema'); if (!W || !W.cor || !m || !document.body) return;
+    const d = document.createElement('i'); d.style.color = m.content; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); if (!c || c === ult) return; ult = c; const p = W.cor({ cor: c }); if (p && p.catch) p.catch(() => {}); } catch {} };
+  const m = $('corTema'); if (m) new MutationObserver(avisaCor).observe(m, { attributes: true, attributeFilter: ['content'] });
+  setTimeout(avisaCor, 600); document.addEventListener('visibilitychange', () => { if (!document.hidden) { ult = ''; avisaCor(); } }); }
 
 /* Painel: contas de teste excluídas deixam de contar (o registro fica, só não entra na conta) */
 Object.assign(ACOES, { dnNaoContar: () => { const ex = E.dnExclTodas || []; let o = []; try { o = JSON.parse(cfg('DnOcultas', '[]')) || []; } catch {} const novas = ex.map(u => u.uid).filter(u => u && !o.includes(u)); if (!novas.length) return;
