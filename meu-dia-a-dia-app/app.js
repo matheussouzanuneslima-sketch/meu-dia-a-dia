@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '478', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '479', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16504,6 +16504,15 @@ function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins
   let seq = 0, k = ds.has(h) ? h : somaDias(h, -1); while (ds.has(k)) { seq++; k = somaDias(k, -1); }
   let dados = ''; try { dados = JSON.stringify(wgDados(h, seq)); } catch {}
   const o = { humor: num(d && d.Humor), dia: h, seq, dados }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
+/* ----- App Android: avisa (uma vez por dia) quando sai uma versão nova do APK ----- */
+async function checarApk(forcar) { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.versao) return;
+  const h = hojeIso(); if (!forcar && ls.get('mdd_apk_chk') === h) return; ls.set('mdd_apk_chk', h);
+  try { const atual = +((await W.versao()) || {}).nome || 0, r = await fetch('https://api.github.com/repos/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/tags/app-android', { cache: 'no-store' }); if (!r.ok) return;
+    const m = String((await r.json()).body || '').match(/Versão (\d+)/), nova = m ? +m[1] : 0;
+    if (nova > atual && atual >= 90 && !$('veu').classList.contains('aberto')) abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Versão ${nova} do app</h2><p>Atualiza por cima, sem perder nada.</p>
+      <div class="acoes"><button class="btn sec2" data-a="fechar">Agora não</button><button class="btn pri" data-a="instApk">${ic('down')} Atualizar</button></div></div>`, 'medio');
+  } catch {} }
+setTimeout(() => checarApk(), 9000);
 /* ----- Dados dos widgets da tela inicial (Seu dia, Hoje, Hábitos, Planta, Viagem, Calendário) ----- */
 const WG_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], WG_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const wgDia = k => +k.slice(8) + ' de ' + WG_MES[+k.slice(5, 7) - 1];
