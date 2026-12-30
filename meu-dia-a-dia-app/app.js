@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '483', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '484', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16517,8 +16517,9 @@ setTimeout(function tentaPend() { if (E && E.chats && E.chats.length) respostasP
 /* ----- App Android: avisa (uma vez por dia) quando sai uma versão nova do APK ----- */
 async function checarApk(forcar, avisar) { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.versao) { ls.set('mdd_apk_ver', ''); if (avisar) ACOES.instApk(); return; }
   const h = hojeIso(); if (!forcar && ls.get('mdd_apk_chk') === h) return; ls.set('mdd_apk_chk', h);
-  try { const atual = +((await W.versao()) || {}).nome || 0; ls.set('mdd_apk_ver', atual ? String(atual) : ''); const r = await fetch('https://api.github.com/repos/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/tags/app-android?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) { if (avisar) toast('Não deu para ver agora. Tente de novo em alguns minutos.', true); return; }
-    const m = String((await r.json()).body || '').match(/Versão (\d+)/), nova = m ? +m[1] : 0;
+  try { const atual = +((await W.versao()) || {}).nome || 0; ls.set('mdd_apk_ver', atual ? String(atual) : ''); let nova = 0;
+    try { const r1 = await fetch('https://raw.githubusercontent.com/matheussouzanuneslima-sketch/meu-dia-a-dia/claude/app-android/android-app/versao.txt?t=' + Date.now(), { cache: 'no-store' }); if (r1.ok) nova = parseInt(await r1.text(), 10) || 0; } catch {}
+    if (!nova) { const r = await fetch('https://api.github.com/repos/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/tags/app-android?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) { if (avisar) toast('Não deu para ver agora. Tente de novo em alguns minutos.', true); return; } const m = String((await r.json()).body || '').match(/Versão (\d+)/); nova = m ? +m[1] : 0; }
     if (E.tela === 'ajustes') render();
     if (avisar && !(nova > atual)) return toast(`Você está na versão ${atual}${nova ? ' · a mais nova é a ' + nova : ''} ✓`);
     if (nova > atual && atual >= 90 && (avisar || !$('veu').classList.contains('aberto'))) abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Versão ${nova} do app</h2><p>Atualiza por cima, sem perder nada.</p>
