@@ -68,6 +68,12 @@ jobs:
           if-no-files-found: ignore
       - name: Número da versão
         run: echo "APP_VER=$((GITHUB_RUN_NUMBER + 74))" >> "$GITHUB_ENV"
+      - name: Guardar o número da versão (o app lê para avisar que há uma nova)
+        run: |
+          echo "$APP_VER" > versao.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add versao.txt
+          if ! git diff --cached --quiet; then git commit -q -m "Versão $APP_VER do app Android" && (git pull -q --rebase origin "${GITHUB_REF_NAME}" || true) && git push -q origin "HEAD:${GITHUB_REF_NAME}" || true; fi
       - name: Publicar para baixar no celular
         uses: softprops/action-gh-release@v2
         with:
