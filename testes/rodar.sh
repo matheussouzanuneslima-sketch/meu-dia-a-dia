@@ -11,6 +11,7 @@ v=$(grep -o "const APP_VERSAO = '[0-9]*'" $APP/app.js | grep -o "[0-9]\+")
 [ "$(grep -c "$v" $APP/index.html)" -ge 4 ] && grep -q "const APP = '$v'" $APP/sw.js && ok "versão $v igual em app.js, index.html e sw.js" || ruim "versão diferente entre app.js, index.html e sw.js"
 for f in app.js sw.js jardim3d.js ilhas3d.js xadrez3d.js; do node --check $APP/$f && ok "$f sem erro de escrita" || ruim "$f com erro de escrita"; done
 c=$(python3 -c "s=open('$APP/app.css').read(); print(s.count('{')-s.count('}'))"); [ "$c" = 0 ] && ok "app.css com chaves fechadas" || ruim "app.css com $c chaves abertas"
+grep -nE "^(<<<<<<<|>>>>>>>)( |$)" $APP/app.js $APP/app.css $APP/index.html $APP/sw.js >/dev/null && ruim "marcas de conflito (<<<<<<< ou >>>>>>>) em arquivo do app" || ok "nenhuma marca de conflito nos arquivos"
 grep -qE "[A-Za-z0-9._%+-]+@gmail\.com" $APP/index.html $APP/app.js $APP/app.css $APP/sw.js $APP/privacidade.html && ruim "e-mail pessoal em arquivo público" || ok "nenhum e-mail pessoal nos arquivos públicos"
 
 python3 -m http.server $PORTA --directory $APP >/dev/null 2>&1 & SRV=$!; trap "kill $SRV 2>/dev/null" EXIT; sleep 1

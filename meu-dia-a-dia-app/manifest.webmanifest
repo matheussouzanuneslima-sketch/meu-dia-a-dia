@@ -73,5 +73,11 @@
       "text": "texto",
       "url": "link"
     }
-  }
+  },
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "finance",
+    "education"
+  ]
 }
