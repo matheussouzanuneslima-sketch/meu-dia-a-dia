@@ -2,9 +2,15 @@ package com.meudiaadia.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Window;
 import android.webkit.WebView;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -14,7 +20,58 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         // a letra grande do sistema quebrava o layout: o tamanho do texto fica com o ajuste do próprio app
         if (getBridge() != null) getBridge().getWebView().getSettings().setTextZoom(100);
+        // abre já com a cor do último tema usado (evita o clarão claro para quem usa o tema escuro)
+        int salva = getSharedPreferences(PREFS_COR, Context.MODE_PRIVATE).getInt("fundo", 0);
+        if (salva != 0) aplicarCor(salva);
         tratar(getIntent());
+    }
+
+    /* ===== Barras do celular na cor do tema do app ===== */
+    private static final String PREFS_COR = "meudia_cor";
+    private final Handler relogio = new Handler(Looper.getMainLooper());
+    private int corAtual = 0;
+    // pega a cor da tag theme-color já convertida pelo navegador (rgb ou color(srgb ...))
+    private static final String JS_COR = "(function(){var m=document.getElementById('corTema');if(!m||!document.body)return '';var d=document.createElement('i');d.style.color=m.content;document.body.appendChild(d);var c=getComputedStyle(d).color;d.remove();return c;})()";
+    private final Runnable checaCor = new Runnable() {
+        @Override public void run() {
+            if (getBridge() != null) getBridge().getWebView().evaluateJavascript(JS_COR, r -> { int c = lerCor(r); if (c != 0) aplicarCor(c); });
+            relogio.postDelayed(this, 1500);
+        }
+    };
+
+    @Override
+    public void onResume() { super.onResume(); relogio.removeCallbacks(checaCor); relogio.postDelayed(checaCor, 600); }
+
+    @Override
+    public void onPause() { relogio.removeCallbacks(checaCor); super.onPause(); }
+
+    /** "rgb(250, 246, 242)" ou "color(srgb 0.98 0.96 0.95)" vira uma cor do Android; 0 se não der. */
+    private static int lerCor(String r) {
+        if (r == null) return 0;
+        String t = r.replace("\"", "").trim();
+        boolean srgb = t.startsWith("color(srgb");
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[0-9]*\\.?[0-9]+").matcher(srgb ? t.substring(10) : t);
+        float[] v = new float[3];
+        int i = 0;
+        while (i < 3 && m.find()) { v[i] = Float.parseFloat(m.group()); i++; }
+        if (i < 3) return 0;
+        if (srgb) { v[0] *= 255f; v[1] *= 255f; v[2] *= 255f; }
+        return Color.rgb(Math.round(Math.min(255f, v[0])), Math.round(Math.min(255f, v[1])), Math.round(Math.min(255f, v[2])));
+    }
+
+    private void aplicarCor(int c) {
+        if (c == corAtual) return;
+        corAtual = c;
+        Window w = getWindow();
+        w.setStatusBarColor(c);
+        w.setNavigationBarColor(c);
+        boolean claro = (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) > 150;
+        WindowInsetsControllerCompat ic = WindowCompat.getInsetsController(w, w.getDecorView());
+        ic.setAppearanceLightStatusBars(claro);
+        ic.setAppearanceLightNavigationBars(claro);
+        w.getDecorView().setBackgroundColor(c);
+        if (getBridge() != null) getBridge().getWebView().setBackgroundColor(c);
+        getSharedPreferences(PREFS_COR, Context.MODE_PRIVATE).edit().putInt("fundo", c).apply();
     }
 
     @Override
