@@ -372,7 +372,7 @@ function cardContaFb() {
     <div class="botoes"><button class="btns" data-a="sincronizarAgora">${ic('refresh')} Sincronizar agora</button><button class="btns" data-a="baixarCopia">${ic('save')} Baixar cópia</button><button class="btns" data-a="restaurarCopia">${ic('up')} Restaurar cópia</button>
       ${velha ? `<button class="btns" data-a="importarPlanilha">${ic('down')} Trazer da planilha</button>` : ''}<button class="btns" data-a="sairConta">Sair</button></div>
     <div class="aj-lins"><button class="aj-lin " data-a="suporte"><i class="cfg-ic" style="--c:#0284c7">${ic('mail')}</i><span class="t"><b>Falar com o Adm</b><small>Dúvida, problema ou ideia? Mande uma mensagem</small></span>${ic('chev')}</button><button class="aj-lin exc-lin" data-a="abrirExcluir"><i class="cfg-ic" style="--c:#dc2626">${ic('trash')}</i><span class="t"><b>Excluir minha conta</b><small>Apaga seus dados e o login para sempre</small></span>${ic('chev')}</button></div>
-    ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Toque para trocar</small></div><span class="pill pg">${TRAVA_OP[travaOnde()][0]}</span></div>` : ''}` : ''}</div>`;
+    ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Escolha as abas</small></div><span class="pill pg">${esc(travaResumo())}</span></div>` : ''}` : ''}</div>`;
 }
 // =====================================================================
 // Firebase: banco de dados grátis, com login Google. Cada conta só vê os próprios dados (users/<uid>/...).
@@ -1377,7 +1377,8 @@ function semanaGrade(sel) {
   
   setTimeout(() => { const g = $('agSemG'), hj = g && (E.sgFoco && g.querySelector('.sg-col.sel') || g.querySelector('.sg-col.hj') || g.querySelector('.sg-col.sel')); E.sgFoco = false; if (g && hj) g.scrollLeft = Math.max(0, hj.offsetLeft - ((g.querySelector('.sg-hs') || {}).offsetWidth || 34)); if (g) g.scrollTop = Math.max(0, ((Math.min(nowM, h1 * 60) / 60) - h0 - 1.5) * PX); }, 60);
   const mRef = dias.includes(sel) ? sel : ini;
-  return `<div class="sg"><div class="mhead sg-top"><b class="sg-mes">${maiuscula(MESES[+mRef.slice(5, 7) - 1])} ${mRef.slice(0, 4)}</b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
+  return `<div class="sg"><div class="mhead sg-top"><b class="sg-mes"><select class="anosel messel" id="sgMes" aria-label="Mês">${MESES.map((m, i) => `<option value="${pad(i + 1)}" ${i === +mRef.slice(5, 7) - 1 ? 'selected' : ''}>${maiuscula(m)}</option>`).join('')}</select><select class="anosel messel anoselp" id="sgAno" aria-label="Ano">${anosCalendario().map(a => `<option ${a === +mRef.slice(0, 4) ? 'selected' : ''}>${a}</option>`).join('')}</select></b><div class="navcal">${dias.includes(hoje) ? '' : '<button class="hojeb" data-a="agSemana" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="agSemana" data-n="-1" aria-label="Semana anterior">${ic('chevl')}</button><button data-a="agSemana" data-n="1" aria-label="Próxima semana">${ic('chev')}</button></div></div></div>
+    <label class="sg-semf">${ic('calendar')}<select id="sgSem" aria-label="Semana">${(() => { const ym = mRef.slice(0, 7), out = []; let w = inicioSemana(ym + '-01'); while (w.slice(0, 7) <= ym || somaDias(w, 6).slice(0, 7) === ym) { if (somaDias(w, 6).slice(0, 7) >= ym) out.push(w); w = somaDias(w, 7); if (out.length > 6) break; } if (!out.includes(ini)) out.push(ini); return out.sort().map(w => `<option value="${w}" ${w === ini ? 'selected' : ''}>Semana de ${fmtCurto(w)} a ${fmtCurto(somaDias(w, 6))}</option>`).join(''); })()}</select>${ic('chevd')}</label>
     <div class="sg-g" id="agSemG"><div class="sg-in" style="--h:${(h1 - h0) * PX}px">
       <div class="sg-hs"><div class="sg-dh"></div>${[...Array(h1 - h0)].map((_, i) => `<div class="sg-h">${pad(h0 + i)}h</div>`).join('')}</div>
       ${dias.map((k, di) => { const d = paraDate(k); return `<div class="sg-col ${k === hoje ? 'hj' : ''} ${k === sel ? 'sel' : ''}"><button class="sg-dh" data-a="tocarDia" data-d="${k}"><small>${['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'][di]}</small><b>${d.getDate()}</b></button><div class="sg-corpo" data-d="${k}" data-h0="${h0}">
@@ -1416,10 +1417,11 @@ const eventoAg = (i, k) => { const c = i.a === 'editarComp' ? T('Compromissos').
   return `<div class="evg evt ${passou ? 'pass' : ''} ${ja ? 'ja' : ''}" style="--cor:${i.cor}"><div class="h"><b>${i.h}</b>${fim ? `<small>${fim}</small>` : ''}</div><div class="evp"><span>${ic(i.ic)}</span></div>
   <div class="c" ${attrsItem(i, k)}><div class="evt-top">${i.k ? `<span class="k">${esc(i.k)}</span>` : ''}${ja ? '<span class="evt-ag">Agora</span>' : dur ? `<span class="evt-dur">${durTxt(dur)}</span>` : ''}</div><b>${esc(i.t)}</b>
   ${i.s || i.lembrar ? `<p>${i.s ? `<span>${esc(i.s)}</span>` : ''}${i.lembrar ? `<span class="lem">${ic('bell')}${esc(i.lembrar)}</span>` : ''}</p>` : ''}</div></div>`; };
-function detalheDia(k) {
+function detalheDia(k, filtro) {
   const hoje = hojeIso(), itens = itensDoDia(k), todoDia = itens.filter(i => !i.h), comHora = itens.filter(i => i.h);
   const reg = E.dias[k] || {}, d = paraDate(k), [b, t] = reg.codigo ? corCodigo(reg.codigo) : ['', ''];
   const periodos = [['Manhã', 'sun', x => x.h < '12'], ['Tarde', 'sunset', x => x.h >= '12' && x.h < '18'], ['Noite', 'moon', x => x.h >= '18']];
+  if (filtro) return `<div class="dia-fh"><label class="dia-filtro"><b>${maiuscula(SEMANA[d.getDay()].split('-')[0])}, ${d.getDate()} de ${MESES[d.getMonth()]}${k.slice(0, 4) !== hoje.slice(0, 4) ? ' de ' + k.slice(0, 4) : ''}</b>${ic('chevd')}<input type="date" id="diaFiltro" value="${k}" aria-label="Escolher o dia"></label><div class="navcal">${k === hoje ? '' : '<button class="hojeb" data-a="diaPasso" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="diaPasso" data-n="-1" aria-label="Dia anterior">${ic('chevl')}</button><button data-a="diaPasso" data-n="1" aria-label="Próximo dia">${ic('chev')}</button></div></div></div>` + detalheDia(k).replace(/^<div class="sec">Compromissos do dia<\/div><div class="dia-tit"[\s\S]*?<\/div>/, '');
   return `<div class="sec">Compromissos do dia</div><div class="dia-tit" data-a="abrirDia" data-d="${k}"><b>${maiuscula(SEMANA[d.getDay()].split('-')[0])}, ${d.getDate()} de ${MESES[d.getMonth()]}${k === hoje ? ' · hoje' : ''}</b>
     ${reg.codigo ? `<span class="codp" style="background:${b};color:${t}">${esc(reg.codigo)}</span>` : ''}</div>
   ${reg.titulo ? `<p class="dia-sub">${esc(reg.titulo)}</p>` : ''}
@@ -1498,7 +1500,7 @@ function corpoVistaAg(sel) {
   const v = E.agV2 || 'mes';
   const corpo = v === 'semana' ? semanaGrade(sel) + '<div class="ag-sep"></div>' + proximosLista(null)
     : v === 'lista' ? listaPorDia(proximosAgenda(60, 40), 'Nenhum compromisso nos próximos dias.', 'Próximos compromissos')
-    : v === 'dia' ? detalheDia(sel) + '<div class="ag-sep"></div>' + proximosLista(sel)
+    : v === 'dia' ? detalheDia(sel, true) + '<div class="ag-sep"></div>' + proximosLista(sel)
     : detalheDia(sel);
   return `<div class="card ag-uni" id="diaSel">${corpo}</div>`;
 }
@@ -5084,7 +5086,7 @@ function telaAjustesBase() {
       ${NO_GOOGLE || modoFirebase() ? '' : `<div class="card"><div class="sec">Este aparelho</div>
         <p class="nota mb">Conectado à planilha${ultimaSync ? ' · sincronizado ' + new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''}. O app abre mesmo sem internet e envia o que você salvar quando a conexão voltar.</p>
         <div class="botoes" style="margin-top:0"><button class="btns" data-a="sincronizarAgora">${ic('refresh')} Sincronizar agora</button><button class="btns" data-a="desconectar">Desconectar</button></div>
-        ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Toque para trocar</small></div><span class="pill pg">${TRAVA_OP[travaOnde()][0]}</span></div>` : ''}` : ''}</div>`}
+        ${E.travaOk ? `<div class="cfg" data-a="travaLiga" style="margin-top:10px"><div class="t"><b>Bloquear com digital</b><small>Pede a digital ou o rosto ao abrir o app (e depois de 1 minuto fora dele).</small></div><span class="pill ${ls.get(TRAVA) ? 'pg' : 'pn'}">${ls.get(TRAVA) ? 'Sim' : 'Não'}</span></div>${ls.get(TRAVA) ? `<div class="cfg" data-a="travaOnde" style="margin-top:10px"><div class="t"><b>Onde pedir a digital</b><small>Escolha as abas</small></div><span class="pill pg">${esc(travaResumo())}</span></div>` : ''}` : ''}</div>`}
       ${modoFirebase() ? '' : `<div class="card"><div class="sec">Dados</div>
         <p class="nota mb">Tudo fica na sua planilha do Google. Use quando quiser forçar agora:</p>
         <div class="botoes" style="margin-top:0"><button class="btns" data-a="auto" data-v="agenda">${ic('calendar')} Atualizar a agenda</button>
@@ -6615,6 +6617,7 @@ const ACOES = {
   salvarDia: ({ prox }) => salvarDiaAtual(!!prox),
   vistaAg: ({ v }) => { E.vistaAg = v; render(); },
   mesPres: ({ n }) => { E.animCal = +n > 0 ? 'vem-dir' : 'vem-esq'; mudarPeriodo(+n); render(); E.animCal = ''; },
+  diaPasso: ({ n }) => { n = +n; const d = n ? somaDias(diaSel(), n) : hojeIso(); E.diaAgenda = d; E.mesPres = d.slice(0, 7); vibrar(6); render(); },
   tocarDia: ({ d }) => {
     if (d === diaSel() && d.startsWith(E.mesPres)) return abrirDia(d);
     E.diaAgenda = d; if (!d.startsWith(E.mesPres)) E.mesPres = d.slice(0, 7); render(); vibrar(8);
@@ -7240,6 +7243,9 @@ document.addEventListener('change', e => {
   if (e.target.id === 'ntPasta' && E.nota) { if (e.target.value === '__nova') {  gravarNota(true); E.nota = null; abrirPasta(null); return; } E.nota.Pasta = e.target.value; gravarNota(true); const m = $('ntMeta'); if (m) m.textContent = metaNota(E.nota); }
   if (e.target.id === 'anoPres') { E.mesPres = e.target.value + E.mesPres.slice(4); render(); }
   if (e.target.id === 'mesPresSel') { E.mesPres = E.mesPres.slice(0, 5) + e.target.value; render(); }
+  if (e.target.id === 'sgMes' || e.target.id === 'sgAno') { const m = $('sgMes').value, a = $('sgAno').value, d = `${a}-${m}-01`, hj = hojeIso(); E.diaAgenda = hj.slice(0, 7) === d.slice(0, 7) ? hj : d; E.mesPres = d.slice(0, 7); E.sgFoco = true; render(); }
+  if (e.target.id === 'sgSem') { E.diaAgenda = e.target.value; E.mesPres = e.target.value.slice(0, 7); E.sgFoco = true; render(); }
+  if (e.target.id === 'diaFiltro' && e.target.value) { E.diaAgenda = e.target.value; E.mesPres = e.target.value.slice(0, 7); render(); }
 });
 document.addEventListener('toggle', e => { if (e.target.closest && e.target.closest('.manual') && e.target.open) E.manualAberto = +e.target.id.slice(4); }, true);
 document.addEventListener('input', e => {
@@ -16330,10 +16336,20 @@ Object.assign(ACOES, {
 
 /* ===== Geral v330 ===== */
 /* 93 · digital só nas telas sensíveis */
-const TRAVA_OP = { app: ['App inteiro', []], fin: ['Finanças e Diário', ['financeiro', 'diario']], mais: ['Finanças, Diário e Farmácia', ['financeiro', 'diario', 'farmacia']] };
-const travaOnde = () => TRAVA_OP[ls.get('mdd_trava_onde')] ? ls.get('mdd_trava_onde') : 'app';
-const telaTravada = t => !!ls.get(TRAVA) && travaOnde() !== 'app' && TRAVA_OP[travaOnde()][1].includes(t) && !(E.destr || {})[t];
-function travaTelaHtml() { const n = { financeiro: 'Finanças', diario: 'Diário', farmacia: 'Farmácia' }[E.tela] || 'Esta tela';
+IC.chevd = '<path d="m6 9 6 6 6-6"/>';
+document.addEventListener('click', e => { if (e.target.id === 'diaFiltro') { try { e.target.showPicker(); } catch {} } }); // abre o calendário do aparelho ao tocar no título do dia
+/** Onde pedir a digital: null = app inteiro; ou a lista de abas que a pessoa marcou. */
+const travaAbas = () => { const v = ls.get('mdd_trava_abas'); if (Array.isArray(v)) return v; const o = ls.get('mdd_trava_onde'); return o === 'fin' ? ['financeiro', 'diario'] : o === 'mais' ? ['financeiro', 'diario', 'farmacia'] : null; };
+const travaOnde = () => travaAbas() ? 'abas' : 'app';
+const telaTravada = t => !!ls.get(TRAVA) && !!travaAbas() && travaAbas().includes(t) && !(E.destr || {})[t];
+const abasTravaveis = () => AREAS.filter(([k]) => !['busca', 'ajustes', 'mais', 'texto'].includes(k));
+const travaResumo = () => { const a = travaAbas(); if (!a) return 'App inteiro'; if (!a.length) return 'Nenhuma aba'; const n = a.map(k => (abasTravaveis().find(x => x[0] === k) || [])[2]).filter(Boolean); return n.length <= 2 ? n.join(' e ') : plural(n.length, 'aba', 'abas'); };
+function abrirTravaOnde() { const a = travaAbas();
+  abrirVeu(`<h2>Onde pedir a digital</h2>
+    <div class="trv-op"><button class="${a ? '' : 'on'}" data-a="travaModo" data-v="app"><i>${a ? '' : ic('check')}</i><span><b>App inteiro</b><small>Ao abrir o app</small></span></button><button class="${a ? 'on' : ''}" data-a="travaModo" data-v="abas"><i>${a ? ic('check') : ''}</i><span><b>Só nas abas que eu escolher</b><small>O resto abre direto</small></span></button></div>
+    ${a ? `<div class="sec" style="margin-top:14px">Pedir a digital em</div><div class="trv-abas">${abasTravaveis().map(([k, ico, n, c]) => `<button class="${a.includes(k) ? 'on' : ''}" data-a="travaAba" data-v="${k}">${tile(ico, c)}<b>${n}</b><span class="tgl ${a.includes(k) ? 'on' : ''}"></span></button>`).join('')}</div>` : ''}
+    <div class="acoes"><button class="btn pri" data-a="fechar">Pronto</button></div>`, 'trava-onde'); }
+function travaTelaHtml() { const n = (abasTravaveis().find(x => x[0] === E.tela) || [])[2] || 'Esta tela';
   return `<div class="trv"><div class="trv-i">${ic('lock')}</div><h2>${n} protegida</h2><p>Use a digital ou o rosto para abrir.</p><button class="btnp" data-a="travaTela">Desbloquear</button></div>`; }
 async function travaTela() { const t = ls.get(TRAVA); if (!t) return render();
   try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: deB64(t.id) }], userVerification: 'required', timeout: 60000 } });
@@ -16346,7 +16362,9 @@ function tutTela() { const t = E.tela, tx = TUT[t]; if (!tx || cfg('Tutorial', '
 setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch {} }, 60000);
 Object.assign(ACOES, {
   travaTela: () => travaTela(),
-  travaOnde: () => { const ks = Object.keys(TRAVA_OP), n = ks[(ks.indexOf(travaOnde()) + 1) % ks.length]; ls.set('mdd_trava_onde', n); E.destr = {}; document.body.classList.remove('travado'); toast('Digital: ' + TRAVA_OP[n][0]); render(); },
+  travaOnde: () => abrirTravaOnde(),
+  travaModo: ({ v }) => { if (v === 'app') { ls.set('mdd_trava_abas', null); ls.set('mdd_trava_onde', 'app'); } else if (!travaAbas()) ls.set('mdd_trava_abas', ['financeiro', 'diario']); E.destr = {}; document.body.classList.remove('travado'); vibrar(6); abrirTravaOnde(); render(); },
+  travaAba: ({ v }) => { const a = (travaAbas() || []).slice(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); ls.set('mdd_trava_abas', a); E.destr = {}; vibrar(6); abrirTravaOnde(); render(); },
   tutOk: ({ v }) => { const l = ls.get('mdd_tut') || []; if (!l.includes(v)) l.push(v); ls.set('mdd_tut', l); const e = document.querySelector('.tut'); if (e) { e.classList.add('sai'); setTimeout(() => e.remove(), 250); } },
 });
 
@@ -16383,7 +16401,7 @@ function telaAjustesFb() {
   ${conv ? `<button class="aj2-conv" data-a="virarConta">${G_SVG}<span>Conecte-se com sua conta</span>${ic('chev')}</button>` : ''}
   ${g('Aparência', [ln('editarCfg', 'data-g="aparencia"', cor(0, '#7c3aed', 'wand'), 'Tema e cores'), ln('personalizar', '', cor(0, '#16a34a', 'grid'), 'Cartões do Início'), ln('editarFrase', '', cor(0, '#ca8a04', 'quote'), 'Frase do dia')])}
   ${g('Preferências', [ln('presencaTog', '', cor(0, '#16a34a', 'calendar'), 'Presença no trabalho', sw(usaPresenca())), ln('toggleCfg', 'data-k="Sons"', cor(0, '#64748b', 'bell'), 'Sons', sw(liga('Sons'))), ln('avisosCel', '', cor(0, '#e11d48', 'bell'), 'Notificações', sw(notif)),
-    E.travaOk ? ln('travaLiga', '', cor(0, '#0f766e', 'lock'), 'Bloquear com digital', sw(!!ls.get(TRAVA))) : '', E.travaOk && ls.get(TRAVA) ? ln('travaOnde', '', cor(0, '#0f766e', 'shield'), 'Onde pedir a digital', sub(TRAVA_OP[travaOnde()][0])) : ''])}
+    E.travaOk ? ln('travaLiga', '', cor(0, '#0f766e', 'lock'), 'Bloquear com digital', sw(!!ls.get(TRAVA))) : '', E.travaOk && ls.get(TRAVA) ? ln('travaOnde', '', cor(0, '#0f766e', 'shield'), 'Onde pedir a digital', sub(travaResumo())) : ''])}
   ${g('Dados', [conv ? '' : ln('sincronizarAgora', '', cor(0, '#2563eb', 'refresh'), 'Sincronizar', sub(ultimaSync ? new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '')), ln('ajCopia', '', cor(0, '#0891b2', 'save'), 'Cópia de segurança'),
     conv ? '' : ln('baixarIcs', '', cor(0, '#2563eb', 'calendar'), 'Levar para o Google Agenda'), usaPresenca() ? ln('ajPdf', '', cor(0, '#dc2626', 'printer'), 'Mês em PDF') : ''])}
   ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), ln('instalarApp', '', cor(0, '#475569', 'down'), 'Instalar app'), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}

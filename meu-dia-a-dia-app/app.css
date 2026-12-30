@@ -7362,3 +7362,23 @@
   .sg-top .sg-mes { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
   /* Agenda, Semana: a grade fica direto no card da Agenda (sem card dentro de card) */
   #main .ag-uni .sg-top { padding: 0 2px 10px; }
+  /* Agenda, Dia: o título da data é um filtro (abre o calendário) */
+  .dia-fh { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .dia-filtro { position: relative; flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .dia-filtro b { font-size: 21px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; overflow: hidden; }
+  .dia-filtro svg { width: 18px; height: 18px; flex: none; color: var(--sub); }
+  .dia-filtro input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; cursor: pointer; }
+  .dia-fh .navcal { flex: none; }
+  /* Agenda, Semana: filtro da semana */
+  .sg-semf { position: relative; display: inline-flex; align-items: center; gap: 7px; margin: -2px 0 12px 2px; padding: 7px 12px; border-radius: 99px; background: var(--soft); font-weight: 700; font-size: 13px; color: var(--tx); }
+  .sg-semf svg { width: 15px; height: 15px; flex: none; color: var(--sub); }
+  .sg-semf select { appearance: none; -webkit-appearance: none; border: 0; background: none; font: inherit; color: inherit; padding: 0; field-sizing: content; cursor: pointer; }
+  .sg-top .sg-mes { display: inline-flex; align-items: baseline; }
+  /* Digital: escolher as abas */
+  .trv-op { display: grid; gap: 8px; } .trv-op button { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); font: inherit; color: var(--tx); text-align: left; }
+  .trv-op button.on { border-color: var(--pri); background: color-mix(in srgb, var(--pri) 8%, var(--card)); }
+  .trv-op i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); flex: none; color: #fff; } .trv-op .on i { background: var(--pri); border-color: var(--pri); } .trv-op i svg { width: 14px; height: 14px; }
+  .trv-op span { display: grid; gap: 2px; } .trv-op b { font-weight: 800; } .trv-op small { color: var(--sub); font-size: 12.5px; }
+  .trv-abas { display: grid; gap: 6px; } .trv-abas button { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; border: 0; background: var(--soft); font: inherit; color: var(--tx); }
+  .trv-abas button b { flex: 1; text-align: left; font-weight: 700; } .trv-abas .tile { width: 34px; height: 34px; }
+  .sg-top .messel { text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; }
