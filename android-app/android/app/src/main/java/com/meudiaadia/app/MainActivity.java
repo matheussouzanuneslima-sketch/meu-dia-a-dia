@@ -30,17 +30,27 @@ public class MainActivity extends BridgeActivity {
     private static final String PREFS_COR = "meudia_cor";
     private final Handler relogio = new Handler(Looper.getMainLooper());
     private int corAtual = 0;
+    private boolean siteAvisa = false; // o site novo avisa a cor sozinho; aí a checagem de tempos em tempos para
     // pega a cor da tag theme-color já convertida pelo navegador (rgb ou color(srgb ...))
     private static final String JS_COR = "(function(){var m=document.getElementById('corTema');if(!m||!document.body)return '';var d=document.createElement('i');d.style.color=m.content;document.body.appendChild(d);var c=getComputedStyle(d).color;d.remove();return c;})()";
     private final Runnable checaCor = new Runnable() {
         @Override public void run() {
+            if (siteAvisa) return;
             if (getBridge() != null) getBridge().getWebView().evaluateJavascript(JS_COR, r -> { int c = lerCor(r); if (c != 0) aplicarCor(c); });
             relogio.postDelayed(this, 1500);
         }
     };
 
     @Override
-    public void onResume() { super.onResume(); relogio.removeCallbacks(checaCor); relogio.postDelayed(checaCor, 600); }
+    public void onResume() { super.onResume(); relogio.removeCallbacks(checaCor); if (!siteAvisa) relogio.postDelayed(checaCor, 600); }
+
+    /** Chamado pelo site (plugin MeuDiaWidget.cor) quando o tema muda. */
+    public void corDoSite(String r) {
+        siteAvisa = true;
+        relogio.removeCallbacks(checaCor);
+        int c = lerCor(r);
+        if (c != 0) aplicarCor(c);
+    }
 
     @Override
     public void onPause() { relogio.removeCallbacks(checaCor); super.onPause(); }

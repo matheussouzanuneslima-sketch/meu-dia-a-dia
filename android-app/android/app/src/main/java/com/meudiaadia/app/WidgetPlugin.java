@@ -20,4 +20,15 @@ public class WidgetPlugin extends Plugin {
         HumorWidget.atualizarTodos(ctx);
         call.resolve();
     }
+
+    /** O site avisa a cor do tema quando ela muda: as barras do celular acompanham na hora, sem ficar perguntando. */
+    @PluginMethod
+    public void cor(PluginCall call) {
+        final String c = call.getString("cor", "");
+        if (getActivity() instanceof MainActivity) {
+            final MainActivity a = (MainActivity) getActivity();
+            a.runOnUiThread(() -> a.corDoSite(c));
+        }
+        call.resolve();
+    }
 }
