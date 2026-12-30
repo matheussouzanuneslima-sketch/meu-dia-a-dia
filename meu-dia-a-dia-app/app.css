@@ -7360,3 +7360,5 @@
   @media (max-width: 699px) { .sg-g { scroll-snap-type: x mandatory; scroll-padding-left: 34px; } .sg-col { scroll-snap-align: start; } }
   /* Agenda, Semana: topo com o mês em destaque */
   .sg-top .sg-mes { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+  /* Agenda, Semana: a grade fica direto no card da Agenda (sem card dentro de card) */
+  #main .ag-uni .sg-top { padding: 0 2px 10px; }
