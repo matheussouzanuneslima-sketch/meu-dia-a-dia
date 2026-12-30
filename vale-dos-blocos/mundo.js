@@ -21,6 +21,7 @@ const BLOCOS = {
   mesa: { tx: 'tabuas', h: 0.8, f: 'mac', cx: [[0, 12, 0, 16, 15, 16], [1, 0, 1, 3, 12, 3], [13, 0, 1, 15, 12, 3], [1, 0, 13, 3, 12, 15], [13, 0, 13, 15, 12, 15]] }, cadeira: { tx: 'tabuas', h: 0.6, f: 'mac', cx: [[3, 6, 3, 13, 8, 13], [3, 8, 11, 13, 16, 13], [3, 0, 3, 5, 6, 5], [11, 0, 3, 13, 6, 5], [3, 0, 11, 5, 6, 13], [11, 0, 11, 13, 6, 13]] },
   estante: { t: ['tabuas', 'estante', 'tabuas'], h: 1, f: 'mac' }, tapete: { tx: 'laverm', h: 0.2, cx: [[0, 0, 0, 16, 1, 16]] }, la: { h: 0.5 }, laverm: { h: 0.5 }, laazul: { h: 0.5 }, vaso: { tx: 'tijolo', h: 0.2, cx: [[5, 0, 5, 11, 6, 11]] },
   bau: { h: 0.6, f: 'mac', luz: 5, cx: [[1, 0, 1, 15, 13, 15]] }, musgo: { h: 1.6, f: 'pic', d: 'pedregulho' }, irrigador: { h: 0.4, cx: [[6, 0, 6, 10, 9, 10], [3, 9, 3, 13, 12, 13]] },
+  tijolop: { h: 1.8, f: 'pic' }, xadrez: { h: 1.6, f: 'pic' }, laam: { h: 0.5 }, laverde: { h: 0.5 }, lapreta: { h: 0.5 }, larosa: { h: 0.5 }, lanterna: { tx: 'lampada', h: 0.4, luz: 14, cx: [[4, 0, 4, 12, 10, 12], [6, 10, 6, 10, 12, 10]] }, blocoouro: { h: 2.4, f: 'pic', n: 2 }, blocodia: { h: 3, f: 'pic', n: 3, luz: 7 }, folhasm: { h: 0.25, vaza: 1 }, folhasf: { h: 0.25, vaza: 1, d: 'manga' }, mudam: { x: 1, h: 0.05 },
 };
 const NOMEB = Object.keys(BLOCOS), ID = Object.fromEntries(NOMEB.map((k, i) => [k, i]));
 const BI = NOMEB.map(k => BLOCOS[k]);
@@ -29,6 +30,7 @@ const SOLIDO = Uint8Array.from(BI, (b, i) => i && !b.liq && !b.x ? 1 : 0);
 const CRUZ = Uint8Array.from(BI, b => b.x ? 1 : 0), LUZB = Uint8Array.from(BI, b => b.luz || 0);
 const FILTRA = Uint8Array.from(BI, (b, i) => OPACO[i] ? 15 : b.liq ? 2 : i === ID.folhas ? 2 : 1);
 
+const ehFolha = id => id === ID.folhas || id === ID.folhasm || id === ID.folhasf;
 const CUBO1 = [[0, 0, 0, 16, 16, 16]], CXB = BI.map(b => b.cx || (b.alt ? [[0, 0, 0, 16, b.alt, 16]] : CUBO1));
 const ehPorta = id => id >= ID.portaX && id <= ID.portaZa;
 function caixas(id, x, y, z) { // a cerca se liga aos vizinhos
@@ -60,12 +62,16 @@ function texturasFixas() {
   regBloco('tijolo', r => { r('#d8c8bc', 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) for (let x = y % 8 ? -4 : 0; x < 16; x += 8) { r('#c4604a', x, y, 7, 3); r('#dc7c60', x, y, 7, 1); } });
   regBloco('vidro', (r, d, g) => { g.clearRect(0, 0, 16, 16); r('#d4f0f8', 0, 0, 16, 1); r('#d4f0f8', 0, 0, 1, 16); r('#a4d0e0', 0, 15, 16, 1); r('#a4d0e0', 15, 0, 1, 16); for (let i = 0; i < 5; i++) { r('#ffffff', 3 + i, 8 - i); r('#ffffff', 9 + i, 13 - i); } });
   regBloco('neve', r => granula(r, ['#f4f8ff', '#e2ebf8', '#ffffff'], 6, 30)); regBloco('neveL', r => { pedraBase(r, 7); r('#f4f8ff', 0, 0, 16, 4); for (let x = 0; x < 16; x += 2) r('#e2ebf8', x, 4, 2, Math.floor(ruido(x, 1) * 3)); });
+  regBloco('tijolop', r => { r('#66627a', 0, 0, 16, 16); for (let y = 0; y < 16; y += 8) for (let x = y ? -4 : 0; x < 16; x += 8) { r('#9490a4', x, y, 7, 7); r('#aeaabc', x, y, 7, 1); r('#7e7a8e', x, y + 6, 7, 1); } });
+  regBloco('xadrez', r => { r('#f0ecf4', 0, 0, 16, 16); r('#3c3848', 0, 0, 8, 8); r('#3c3848', 8, 8, 8, 8); r('#5a5668', 0, 0, 8, 1); r('#5a5668', 8, 8, 8, 1); r('#dcd4e4', 8, 7, 8, 1); r('#dcd4e4', 0, 15, 8, 1); });
+  for (const [n, a, b, c] of [['blocoouro', '#f8c434', '#c8902c', '#fff0a0'], ['blocodia', '#6ce0f0', '#2a9ab8', '#e4ffff']]) regBloco(n, r => { r(b, 0, 0, 16, 16); r(a, 1, 1, 14, 14); r(c, 1, 1, 14, 1); r(c, 1, 1, 1, 14); r(b, 4, 4, 8, 8); r(a, 5, 5, 7, 7); r(c, 5, 5, 3, 1); });
+  for (const n of ['folhasm', 'folhasf']) regBloco(n, r => { const F = ['#2f7a3a', '#246430', '#4c9c4c']; r(F[1], 0, 0, 16, 16); for (let i = 0; i < 80; i++) r(F[i % 3], Math.floor(ruido(i, 23) * 16), Math.floor(ruido(23, i) * 16), 2, 1); if (n === 'folhasf') for (const [x, y] of [[2, 3], [9, 1], [6, 8], [12, 9], [3, 12]]) { r('#e8782c', x, y, 3, 4); r('#ffc040', x, y, 2, 3); } });
   regBloco('bau', r => { tab(r); r('#7a4a28', 0, 0, 16, 2); r('#7a4a28', 0, 14, 16, 2); r('#7a4a28', 0, 0, 2, 16); r('#7a4a28', 14, 0, 2, 16); r('#ffd040', 0, 7, 16, 2); r('#fff0a0', 6, 6, 4, 4); r('#6a3f20', 7, 7, 2, 2); });
   regBloco('musgo', r => { pg(r); for (let i = 0; i < 26; i++) r(i % 2 ? '#5c8a4c' : '#7cac5c', Math.floor(ruido(i, 31) * 15), Math.floor(ruido(31, i) * 15), 2, 1); });
   regBloco('irrigador', r => { r('#b8643c', 0, 0, 16, 16); r('#e08c5c', 0, 0, 16, 5); r('#ffc49c', 2, 1, 8, 1); r('#5cb0ec', 4, 5, 2, 2); r('#5cb0ec', 10, 5, 2, 2); r('#8a4424', 0, 14, 16, 2); });
   regBloco('porta', (r, d, g) => { r('#a8703c', 0, 0, 16, 16); r('#c48c50', 1, 1, 14, 14); for (const y of [2, 9]) { r('#8a5428', 2, y, 5, 5); r('#8a5428', 9, y, 5, 5); r('#b47c44', 3, y + 1, 4, 4); r('#b47c44', 10, y + 1, 4, 4); } r('#ffd040', 13, 7, 2, 2); });
   regBloco('estante', r => { tab(r); for (const y of [2, 9]) { r('#6a4428', 1, y, 14, 5); let x = 1; for (const [c, l] of [['#d04c5c', 2], ['#4a8ae0', 3], ['#ffd040', 1], ['#4c9a34', 2], ['#8a5ac0', 2], ['#e8e4f0', 2], ['#e8902c', 2]]) { r(c, x, y + (x % 3 ? 0 : 1), l, x % 3 ? 5 : 4); x += l; } } });
-  for (const [n, a, b, c] of [['la', '#f0ecf4', '#dcd4e4', '#ffffff'], ['laverm', '#d0405a', '#b02c46', '#ea6478'], ['laazul', '#4468c8', '#3450a4', '#6c90ec']]) regBloco(n, r => granula(r, [a, b, c, a], 9, 50));
+  for (const [n, a, b, c] of [['la', '#f0ecf4', '#dcd4e4', '#ffffff'], ['laverm', '#d0405a', '#b02c46', '#ea6478'], ['laazul', '#4468c8', '#3450a4', '#6c90ec'], ['laam', '#f0c83c', '#d8a82c', '#ffe47c'], ['laverde', '#4c9a44', '#3a7c36', '#74bc64'], ['lapreta', '#34303c', '#26222c', '#4a4654'], ['larosa', '#f090b4', '#dc7098', '#ffb8d0']]) regBloco(n, r => granula(r, [a, b, c, a], 9, 50));
   for (const m of ['carvao', 'cobre', 'ferro', 'ouro', 'ametista', 'esmeralda', 'diamante']) minerio(m);
   for (const [n, a, b, c] of [['arada', '#94603e', '#7a4a30', '#a8744c'], ['aradam', '#5c3a2c', '#46281e', '#704838']]) regBloco(n, r => { r(a, 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) { r(c, 0, y, 16, 1); r(b, 0, y + 2, 16, 2); } });
   regBloco('caminho', r => granula(r, ['#cfa470', '#bc905c', '#e0b988', '#a87e50'], 11, 40));
@@ -81,7 +87,7 @@ function texturasFixas() {
   regBloco('coracao', r => { const [E, M, C] = COR.coracao; r(M, 0, 0, 16, 16); r(E, 0, 0, 16, 1); r(E, 0, 15, 16, 1); r(E, 0, 0, 1, 16); r(E, 15, 0, 1, 16); r(C, 3, 4, 4, 4); r(C, 9, 4, 4, 4); r(C, 3, 6, 10, 3); r(C, 5, 9, 6, 2); r(C, 7, 11, 2, 2); r('#fff', 4, 5, 2, 1); });
   regBloco('preto', r => r('#14101c', 0, 0, 16, 16)); regBloco('branco', r => r('#fff', 0, 0, 16, 16)); regBloco('chuva', (r, d, g) => { g.clearRect(0, 0, 16, 16); r('#a8d4f4', 7, 0, 1, 16); });
   for (let e = 0; e < 4; e++) regBloco('racha' + e, (r, d, g) => { g.clearRect(0, 0, 16, 16); let x = 8, y = 8; for (let i = 0; i < 10 + e * 26; i++) { if (i % 9 === 0) { x = 8; y = 8; } r('#1c1622', x, y); x = clamp(x + Math.floor(ruido(i, e, 1) * 3) - 1, 0, 15); y = clamp(y + Math.floor(ruido(e, i, 2) * 3) - 1, 0, 15); } });
-  regSprite('tocha', mk(16, 16, r => { r('#6a3f20', 7, 7, 2, 9); r('#a86a36', 7, 7, 1, 9); r('#ff8c2c', 6, 3, 4, 4); r('#ffd040', 7, 3, 2, 4); r('#fff8c0', 7, 5, 2, 1); })); regSprite('cogumelo', IC.cogumelo); regSprite('muda', mk(16, 16, r => { r('#6a4428', 7, 8, 2, 8); r('#3f9b3a', 4, 3, 8, 6); r('#6cc84c', 5, 2, 4, 4); }));
+  regSprite('tocha', mk(16, 16, r => { r('#6a3f20', 7, 7, 2, 9); r('#a86a36', 7, 7, 1, 9); r('#ff8c2c', 6, 3, 4, 4); r('#ffd040', 7, 3, 2, 4); r('#fff8c0', 7, 5, 2, 1); })); regSprite('cogumelo', IC.cogumelo); regSprite('mudam', IC.mudam); regSprite('muda', mk(16, 16, r => { r('#6a4428', 7, 8, 2, 8); r('#3f9b3a', 4, 3, 8, 6); r('#6cc84c', 5, 2, 4, 4); }));
 }
 function texturasDaEstacao(est) {
   const p = PAL[est], cap = est === 3 ? ['#a8b8a0', '#dce8e0'] : [p.folha[1], p.g[3]];
@@ -102,7 +108,7 @@ const W = new Uint8Array(NN * ALT), CEU = new Uint8Array(NN * ALT), BRI = new Ui
 const pega = (x, y, z) => x < 0 || z < 0 || y < 0 || x >= N || z >= N ? ID.rocha : y >= ALT ? 0 : W[ix(x, y, z)];
 const poe = (x, y, z, id) => { if (x >= 0 && z >= 0 && y >= 0 && x < N && z < N && y < ALT) W[ix(x, y, z)] = id; };
 const VILA = { x: 74, z: 69, y: 33 }, CORACAO = { x: 72, y: 9, z: 30 };
-const topo = (x, z) => { for (let y = ALT - 1; y > 0; y--) { const b = W[ix(x, y, z)]; if (SOLIDO[b] && b !== ID.folhas) return y; } return 0; };
+const topo = (x, z) => { for (let y = ALT - 1; y > 0; y--) { const b = W[ix(x, y, z)]; if (SOLIDO[b] && !ehFolha(b)) return y; } return 0; };
 
 // Ruínas com baú: 4 na superfície e 8 salas enterradas. `pula(i, x, y, z)` deixa de fora as que cairiam em cima de algo já construído.
 let BAUS = [];
@@ -224,7 +230,7 @@ function malha(cx, cz, plantaEm) {
       let s = 0, l = 0, q = 0; const soma = (X, Y, Z) => { if (X < 0 || Z < 0 || Y < 0 || X >= N || Z >= N) return; if (Y >= ALT) { s += 15; q++; return; } const i = ix(X, Y, Z); if (OPACO[W[i]]) return; s += CEU[i]; l += BRI[i]; q++; };
       if (alt < 16 && dy === 1) soma(x, y + 1, z); soma(bx, by, bz); soma(...A); soma(...B); if (!(a && b)) soma(...D); ls[k] = q ? s / q * 17 : 0; lb[k] = q ? l / q * 17 : 0;
     }
-    cabe(4); const ml = id === ID.folhas ? 60 : 0; const gira = ao[0] + ao[2] < ao[1] + ao[3] ? 1 : 0;
+    cabe(4); const ml = ehFolha(id) ? 60 : 0; const gira = ao[0] + ao[2] < ao[1] + ao[3] ? 1 : 0;
     for (let j = 0; j < 4; j++) { const k = (j + gira) % 4, c = F.c[k]; mexe = liq ? (c[1] && alt < 16 ? 120 : 0) : ml; vert((x - X0 + c[0]) * 16, y * 16 + (c[1] ? alt : 0), (z - Z0 + c[2]) * 16, c[3], c[1] || F.t !== 1 ? (F.t === 1 ? 32 - alt * 2 : c[4]) : c[4], cam, 255 * F.s * (liq ? 1 : [0.5, 0.68, 0.85, 1][ao[k]]), ls[k], lb[k]); }
   };
   for (let y = 0; y < ALT; y++) for (let z = Z0; z < Z0 + CH; z++) for (let x = X0; x < X0 + CH; x++) {

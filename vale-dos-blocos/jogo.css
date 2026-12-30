@@ -94,3 +94,7 @@ kbd{font:400 18px var(--pix);background:var(--esc);padding:2px 7px}
  #toques button{width:70px;height:70px}#tquebra{right:calc(var(--r) + 6px);bottom:calc(var(--b) + 74px)}#tusa{right:calc(var(--r) + 80px);bottom:calc(var(--b) + 36px)}#tpula{right:calc(var(--r) + 4px);bottom:var(--b)}
  #dica{top:calc(50% + 24px);font-size:18px}#painel{padding:10px 14px;width:min(820px,100%)}h2{font-size:28px}#pabas{position:absolute;right:120px;top:0;margin-top:8px}#pabas button{min-height:40px}#painel{position:relative}#pcorpo{margin-top:8px}.grade{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
 }
+#abertura #criar{background:var(--slot,#3a3745)}
+#toques #tbaixa{right:calc(var(--r) + 10px);bottom:calc(var(--b) + 262px);height:60px;border-radius:30px}
+@container (max-height:500px){#toques #tbaixa{right:calc(var(--r) + 6px);bottom:calc(var(--b) + 150px);height:52px}}
+.cri #vitais,.cri #atalhos small{display:none}
