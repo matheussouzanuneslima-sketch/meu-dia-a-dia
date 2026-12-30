@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '475', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '476', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16391,7 +16391,37 @@ Object.assign(ACOES, {
 /* ===== Geral v330 ===== */
 /* 93 · digital só nas telas sensíveis */
 IC.chevd = '<path d="m6 9 6 6 6-6"/>';
-document.addEventListener('click', e => { if (e.target.id === 'diaFiltro') { try { e.target.showPicker(); } catch {} } }); // abre o calendário do aparelho ao tocar no título do dia
+/* ===== Calendário do app: no lugar do calendário do aparelho, em todo campo de data (com o tema, a fonte e o tamanho do texto do app) ===== */
+function abrirCalData(inp) {
+  if (!inp || document.querySelector('.cd-fundo')) return;
+  const hoje = hojeIso(), ok = v => /^\d{4}-\d{2}-\d{2}$/.test(v), min = ok(inp.min) ? inp.min : '', max = ok(inp.max) ? inp.max : '';
+  let sel = ok(inp.value) ? inp.value : '', ym = (sel || hoje).slice(0, 7), modo = 'dias';
+  const f = document.createElement('div'); f.className = 'sel-fundo cd-fundo';
+  const fecha = () => { f.classList.add('saindo'); setTimeout(() => f.remove(), 160); };
+  const escolhe = v => { if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } vibrar(8); fecha(); };
+  const pinta = () => { const a = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
+    let corpo = '';
+    if (modo === 'dias') { const ini = new Date(a, m, 1).getDay(), n = new Date(a, m + 1, 0).getDate(), cs = [];
+      for (let i = 0; i < ini; i++) cs.push('<span></span>');
+      for (let d = 1; d <= n; d++) { const k = ym + '-' + pad(d), fora = (min && k < min) || (max && k > max), fer = feriadoDe(k);
+        cs.push(`<button type="button" data-cd="dia" data-v="${k}" class="${k === sel ? 'on' : ''} ${k === hoje ? 'hj' : ''} ${fer ? 'fer' : ''}" ${fora ? 'disabled' : ''}>${d}</button>`); }
+      corpo = `<div class="cd-sem">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div><div class="cd-dias">${cs.join('')}</div>`; }
+    else corpo = `<div class="cd-meses">${MESES.map((x, i) => `<button type="button" data-cd="mes" data-v="${i}" class="${i === m ? 'on' : ''}">${maiuscula(x.slice(0, 3))}</button>`).join('')}</div>`;
+    f.innerHTML = `<div class="sel-folha cd-folha" role="dialog" aria-label="Escolher data"><div class="cd-top"><button type="button" class="cd-tit" data-cd="modo">${modo === 'dias' ? maiuscula(MESES[m]) + ' ' + a : a}${ic('chevd')}</button><button type="button" class="cd-seta" data-cd="ant" aria-label="Anterior">${ic('chevl')}</button><button type="button" class="cd-seta" data-cd="prox" aria-label="Próximo">${ic('chev')}</button></div>
+      ${corpo}<div class="cd-pe">${inp.required || inp.id === 'diaFiltro' ? '' : `<button type="button" data-cd="limpa">Limpar</button>`}<span></span><button type="button" data-cd="hoje" class="cd-hj">Hoje</button></div></div>`; };
+  f.addEventListener('click', e => { const b = e.target.closest('[data-cd]'); if (!b) { if (e.target === f) fecha(); return; } const o = b.dataset.cd;
+    if (o === 'dia') return escolhe(b.dataset.v);
+    if (o === 'hoje') return escolhe(hoje);
+    if (o === 'limpa') return escolhe('');
+    if (o === 'modo') modo = modo === 'dias' ? 'meses' : 'dias';
+    else if (o === 'mes') { ym = ym.slice(0, 4) + '-' + pad(+b.dataset.v + 1); modo = 'dias'; }
+    else if (o === 'ant' || o === 'prox') ym = modo === 'dias' ? somaMes(ym, o === 'ant' ? -1 : 1) : (+ym.slice(0, 4) + (o === 'ant' ? -1 : 1)) + ym.slice(4);
+    vibrar(5); pinta(); });
+  pinta(); document.body.appendChild(f);
+}
+document.addEventListener('click', e => { const inp = e.target.closest && e.target.closest('input[type="date"]'); if (!inp || inp.disabled || inp.readOnly) return; e.preventDefault(); abrirCalData(inp); }, true);
+document.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('input[type="date"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirCalData(e.target); } if (e.key === 'Escape') { const c = document.querySelector('.cd-fundo'); if (c) c.remove(); } });
+{ const sp0 = HTMLInputElement.prototype.showPicker; HTMLInputElement.prototype.showPicker = function () { if (this.type === 'date') return abrirCalData(this); return sp0 && sp0.call(this); }; }
 /** Onde pedir a digital: ao abrir o app (liga/desliga) e, além disso, nas abas que a pessoa marcar. Dá para usar os dois. */
 const travaAbas = () => { const v = ls.get('mdd_trava_abas'); if (Array.isArray(v)) return v; const o = ls.get('mdd_trava_onde'); return o === 'fin' ? ['financeiro', 'diario'] : o === 'mais' ? ['financeiro', 'diario', 'farmacia'] : []; };
 const travaApp = () => { const v = ls.get('mdd_trava_app'); if (typeof v === 'boolean') return v; const o = ls.get('mdd_trava_onde'); return !(o === 'fin' || o === 'mais'); };
