@@ -39,7 +39,7 @@ const TAMANHOS = { 'Pequeno': 0.88, 'Normal': 1, 'Grande': 1.12, 'Muito grande':
 const telaPequena = () => Math.min(innerWidth, (screen && screen.width) || innerWidth) < 700;
 const tamanhosAqui = () => Object.keys(TAMANHOS).filter(t => !(t === 'Muito grande' && telaPequena()));
 const tamanhoAtual = () => { const t = ls.get('mdd_tamanho'); return !TAMANHOS[t] ? (telaPequena() ? 'Pequeno' : 'Normal') : t === 'Muito grande' && telaPequena() ? 'Grande' : t; };
-function aplicarTamanho() { document.documentElement.style.zoom = TAMANHOS[tamanhoAtual()]; }
+function aplicarTamanho() { const z = TAMANHOS[tamanhoAtual()]; document.documentElement.style.zoom = z; document.documentElement.style.setProperty('--zoom', z); }
 addEventListener('resize', () => { clearTimeout(aplicarTamanho.t); aplicarTamanho.t = setTimeout(aplicarTamanho, 150); });
 function abrirTamanho() {
   abrirVeu(`<h2>Tamanho do texto</h2><div class="sub">Vale só para este aparelho. Use se as letras estiverem grandes ou pequenas demais.</div>
@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '477', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '478', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7354,7 +7354,6 @@ function telaEntrar(erro) {
       <button class="e3-g" data-a="entrarGoogle">${G_SVG}<span>${contas.length ? 'Outra conta Google' : 'Continuar com Google'}</span></button>
       ${erro ? `<p class="e3-nota e3-erro">${esc(erro)}</p>` : ''}
       <button class="e3-conv" data-a="entrarConvidado">Usar sem conta</button>
-      <p class="e3-nota">Sem conta, fica só neste aparelho.</p>
     </div></div>`;
 }
 function textoVirar() { return `<ul class="vc-l"><li><span>💬</span>Conversas com amigos e família</li><li><span>🎲</span>Jogos online com outra pessoa</li><li><span>🏆</span>Desafios em grupo</li><li><span>☁️</span>Seus dados no celular e no computador</li></ul>`; }
@@ -16420,9 +16419,49 @@ function abrirCalData(inp) {
     vibrar(5); pinta(); });
   pinta(); document.body.appendChild(f);
 }
-document.addEventListener('click', e => { const inp = e.target.closest && e.target.closest('input[type="date"]'); if (!inp || inp.disabled || inp.readOnly) return; e.preventDefault(); abrirCalData(inp); }, true);
-document.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('input[type="date"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirCalData(e.target); } if (e.key === 'Escape') { const c = document.querySelector('.cd-fundo'); if (c) c.remove(); } });
-{ const sp0 = HTMLInputElement.prototype.showPicker; HTMLInputElement.prototype.showPicker = function () { if (this.type === 'date') return abrirCalData(this); return sp0 && sp0.call(this); }; }
+/* Relógio do app (mostrador redondo): horas por fora (1–12) e por dentro (13–00); depois os minutos. Toque ou arraste. */
+function abrirRelogio(inp) {
+  if (!inp || document.querySelector('.cd-fundo')) return;
+  const agora = new Date(), m0 = String(inp.value || '').match(/^(\d{1,2}):(\d{2})/);
+  let h = m0 ? +m0[1] : agora.getHours(), mi = m0 ? +m0[2] : agora.getMinutes(), modo = 'h', arrasta = false;
+  const C = 130, R1 = 104, R2 = 68, pos = (ang, r) => [C + r * Math.sin(ang * Math.PI / 180), C - r * Math.cos(ang * Math.PI / 180)];
+  const f = document.createElement('div'); f.className = 'sel-fundo cd-fundo';
+  const fecha = () => { f.classList.add('saindo'); setTimeout(() => f.remove(), 160); };
+  const escolhe = v => { if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } vibrar(8); fecha(); };
+  const mostrador = () => { let sel, nums = '';
+    if (modo === 'h') {
+      for (let k = 0; k < 12; k++) { const vo = k === 0 ? 12 : k, vi = k === 0 ? 0 : k + 12, [xo, yo] = pos(k * 30, R1), [xi, yi] = pos(k * 30, R2);
+        nums += `<text x="${xo.toFixed(1)}" y="${yo.toFixed(1)}" class="rl-t ${h === vo ? 'on' : ''}">${vo}</text><text x="${xi.toFixed(1)}" y="${yi.toFixed(1)}" class="rl-t rl-in ${h === vi ? 'on' : ''}">${pad(vi)}</text>`; }
+      sel = pos((h % 12) * 30, h === 0 || h > 12 ? R2 : R1);
+    } else {
+      for (let k = 0; k < 12; k++) { const v = k * 5, [x, y] = pos(k * 30, R1); nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="rl-t ${mi === v ? 'on' : ''}">${pad(v)}</text>`; }
+      sel = pos(mi * 6, R1);
+    }
+    const r = modo === 'h' && (h === 0 || h > 12) ? 17 : 21;
+    return `<circle cx="${C}" cy="${C}" r="${C - 4}" class="rl-fd"/><line x1="${C}" y1="${C}" x2="${sel[0].toFixed(1)}" y2="${sel[1].toFixed(1)}" class="rl-pt"/><circle cx="${C}" cy="${C}" r="4" class="rl-cen"/><circle cx="${sel[0].toFixed(1)}" cy="${sel[1].toFixed(1)}" r="${r}" class="rl-bo"/>${modo === 'm' && mi % 5 ? `<circle cx="${sel[0].toFixed(1)}" cy="${sel[1].toFixed(1)}" r="3" class="rl-cen"/>` : ''}${nums}`; };
+  const topo = () => `<button type="button" class="rl-n ${modo === 'h' ? 'on' : ''}" data-rl="vh">${pad(h)}</button><b>:</b><button type="button" class="rl-n ${modo === 'm' ? 'on' : ''}" data-rl="vm">${pad(mi)}</button>`;
+  const atualiza = () => { f.querySelector('.rl-vis').innerHTML = topo(); f.querySelector('.rl-svg').innerHTML = mostrador(); };
+  f.innerHTML = `<div class="sel-folha cd-folha rl-folha" role="dialog" aria-label="Escolher horário"><div class="rl-vis"></div>
+    <svg class="rl-svg" viewBox="0 0 260 260" role="slider" aria-label="Mostrador do relógio"></svg>
+    <div class="cd-pe">${inp.required ? '' : '<button type="button" data-rl="limpa">Limpar</button>'}<span></span><button type="button" data-rl="sai">Cancelar</button><button type="button" data-rl="ok" class="cd-hj">Definir</button></div></div>`;
+  const svg = f.querySelector('.rl-svg');
+  const le = e => { const b = svg.getBoundingClientRect(), z = b.width / 260, dx = (e.clientX - b.left) / z - C, dy = (e.clientY - b.top) / z - C; let ang = Math.atan2(dx, -dy) * 180 / Math.PI; if (ang < 0) ang += 360; const d = Math.hypot(dx, dy);
+    if (modo === 'h') { const k = Math.round(ang / 30) % 12, dentro = d < (R1 + R2) / 2; const n = dentro ? (k === 0 ? 0 : k + 12) : (k === 0 ? 12 : k); if (n !== h) { h = n; vibrar(4); } }
+    else { const n = Math.round(ang / 6) % 60; if (n !== mi) { mi = n; if (n % 5 === 0) vibrar(4); } }
+    atualiza(); };
+  svg.addEventListener('pointerdown', e => { arrasta = true; try { svg.setPointerCapture(e.pointerId); } catch {} le(e); });
+  svg.addEventListener('pointermove', e => { if (arrasta) le(e); });
+  const solta = () => { if (!arrasta) return; arrasta = false; if (modo === 'h') setTimeout(() => { modo = 'm'; atualiza(); }, 180); };
+  svg.addEventListener('pointerup', solta); svg.addEventListener('pointercancel', solta);
+  f.addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (!b) { if (e.target === f) fecha(); return; } const o = b.dataset.rl;
+    if (o === 'vh') modo = 'h'; else if (o === 'vm') modo = 'm';
+    else if (o === 'limpa') return escolhe(''); else if (o === 'sai') return fecha(); else if (o === 'ok') return escolhe(pad(h) + ':' + pad(mi));
+    atualiza(); });
+  atualiza(); document.body.appendChild(f);
+}
+document.addEventListener('click', e => { const inp = e.target.closest && e.target.closest('input[type="date"], input[type="time"]'); if (!inp || inp.disabled || inp.readOnly) return; e.preventDefault(); if (inp.type === 'time') abrirRelogio(inp); else abrirCalData(inp); }, true);
+document.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('input[type="date"], input[type="time"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (e.target.type === 'time') abrirRelogio(e.target); else abrirCalData(e.target); } if (e.key === 'Escape') { const c = document.querySelector('.cd-fundo'); if (c) c.remove(); } });
+{ const sp0 = HTMLInputElement.prototype.showPicker; HTMLInputElement.prototype.showPicker = function () { if (this.type === 'date') return abrirCalData(this); if (this.type === 'time') return abrirRelogio(this); return sp0 && sp0.call(this); }; }
 /** Onde pedir a digital: ao abrir o app (liga/desliga) e, além disso, nas abas que a pessoa marcar. Dá para usar os dois. */
 const travaAbas = () => { const v = ls.get('mdd_trava_abas'); if (Array.isArray(v)) return v; const o = ls.get('mdd_trava_onde'); return o === 'fin' ? ['financeiro', 'diario'] : o === 'mais' ? ['financeiro', 'diario', 'farmacia'] : []; };
 const travaApp = () => { const v = ls.get('mdd_trava_app'); if (typeof v === 'boolean') return v; const o = ls.get('mdd_trava_onde'); return !(o === 'fin' || o === 'mais'); };
