@@ -30,9 +30,20 @@ jobs:
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           GS: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
           if [ -n "$KS" ]; then echo "$KS" | base64 -d > android/app/meudia.keystore; fi
           if [ -n "$GS" ]; then printf '%s' "$GS" > android/app/google-services.json; fi
+          # Primeira vez com a senha cadastrada: gera a chave do app (protegida pela senha) e guarda no repositório,
+          # para todos os APKs saírem com a mesma assinatura. A senha fica só nos segredos do GitHub.
+          if [ ! -f android/app/meudia.keystore ] && [ -n "$KS_PASS" ]; then
+            keytool -genkeypair -noprompt -storetype PKCS12 -keystore android/app/meudia.keystore -storepass "$KS_PASS" -keypass "$KS_PASS" \
+              -alias meudia -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Meu Dia, O=Meu Dia, C=BR"
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f android/app/meudia.keystore && git commit -m "Chave de assinatura do app (protegida pela senha dos segredos)" && git push origin HEAD:${GITHUB_REF_NAME}
+          fi
+          # códigos públicos da chave, para cadastrar o app no Firebase
+          if [ -f android/app/meudia.keystore ] && [ -n "$KS_PASS" ]; then keytool -list -v -keystore android/app/meudia.keystore -storepass "$KS_PASS" -alias meudia | grep -E "SHA1:|SHA256:" | sed 's/^/IMPRESSAO /'; fi
           ls android/app
       - name: Gerar o APK
         env:
