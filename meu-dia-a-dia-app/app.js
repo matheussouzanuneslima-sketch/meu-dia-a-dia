@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '476', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '477', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1422,7 +1422,8 @@ function detalheDia(k, filtro) {
   const hoje = hojeIso(), itens = itensDoDia(k), todoDia = itens.filter(i => !i.h), comHora = itens.filter(i => i.h);
   const reg = E.dias[k] || {}, d = paraDate(k), [b, t] = reg.codigo ? corCodigo(reg.codigo) : ['', ''];
   const periodos = [['Manhã', 'sun', x => x.h < '12'], ['Tarde', 'sunset', x => x.h >= '12' && x.h < '18'], ['Noite', 'moon', x => x.h >= '18']];
-  if (filtro) return `<div class="dia-fh"><label class="dia-filtro"><b>${maiuscula(SEMANA[d.getDay()].split('-')[0])}, ${d.getDate()} de ${MESES[d.getMonth()]}${k.slice(0, 4) !== hoje.slice(0, 4) ? ' de ' + k.slice(0, 4) : ''}</b>${ic('chevd')}<input type="date" id="diaFiltro" value="${k}" aria-label="Escolher o dia"></label><div class="navcal">${k === hoje ? '' : '<button class="hojeb" data-a="diaPasso" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="diaPasso" data-n="-1" aria-label="Dia anterior">${ic('chevl')}</button><button data-a="diaPasso" data-n="1" aria-label="Próximo dia">${ic('chev')}</button></div></div></div>` + detalheDia(k).replace(/^<div class="sec">Compromissos do dia<\/div><div class="dia-tit"[\s\S]*?<\/div>/, '');
+  const dfResto = `, ${d.getDate()} de ${MESES[d.getMonth()].slice(0, 3)}.${k.slice(0, 4) !== hoje.slice(0, 4) ? ' de ' + k.slice(0, 4) : ''}`, dfLongo = maiuscula(SEMANA[d.getDay()].split('-')[0]) + dfResto, dfCurto = maiuscula(SEMANA[d.getDay()].slice(0, 3)) + '.' + dfResto;
+  if (filtro) return `<div class="dia-fh ${k === hoje ? '' : 'com-hoje'}"><label class="dia-filtro"><b data-longo="${dfLongo}" data-curto="${dfCurto}">${dfLongo}</b>${ic('chevd')}<input type="date" id="diaFiltro" value="${k}" aria-label="Escolher o dia"></label><div class="navcal">${k === hoje ? '' : '<button class="hojeb" data-a="diaPasso" data-n="0">Hoje</button>'}<div class="arrows"><button data-a="diaPasso" data-n="-1" aria-label="Dia anterior">${ic('chevl')}</button><button data-a="diaPasso" data-n="1" aria-label="Próximo dia">${ic('chev')}</button></div></div></div>` + detalheDia(k).replace(/^<div class="sec">Compromissos do dia<\/div><div class="dia-tit"[\s\S]*?<\/div>/, '');
   return `<div class="sec">Compromissos do dia</div><div class="dia-tit" data-a="abrirDia" data-d="${k}"><b>${maiuscula(SEMANA[d.getDay()].split('-')[0])}, ${d.getDate()} de ${MESES[d.getMonth()]}${k === hoje ? ' · hoje' : ''}</b>
     ${reg.codigo ? `<span class="codp" style="background:${b};color:${t}">${esc(reg.codigo)}</span>` : ''}</div>
   ${reg.titulo ? `<p class="dia-sub">${esc(reg.titulo)}</p>` : ''}
@@ -7170,8 +7171,8 @@ const ACOES = {
   instSim: async () => { const p = pedidoInstalar; fecharVeu(); if (!p) return; pedidoInstalar = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') ls.set('mdd_instalar', 'feito'); else ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); } catch {} },
   instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
-  instalarApp: () => /Android/i.test(navigator.userAgent) && !noApp() ? perguntarInstalar(true) : pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
-  instApk: () => { ls.set('mdd_instalar', 'feito'); location.href = APK_URL; setTimeout(() => { fecharVeu(); toast('Baixando… depois abra o arquivo para instalar'); }, 300); },
+  instalarApp: () => /Android/i.test(navigator.userAgent) && !noApp() ? ACOES.instApk() : pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
+  instApk: () => { ls.set('mdd_instalar', 'feito'); location.href = APK_URL; setTimeout(() => { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando o app… quando terminar, toque em Abrir'); }, 300); },
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Abrindo o Google…';
@@ -16574,6 +16575,7 @@ Object.assign(ACOES, {
 
 /* Textos que precisam caber numa linha: encolhem a letra até caber */
 function caberLinha() {
+  document.querySelectorAll('#main [data-curto]').forEach(e => { e.style.fontSize = ''; e.textContent = e.dataset.longo; if (e.scrollWidth > e.clientWidth + 1 && parseFloat(getComputedStyle(e).fontSize) * e.clientWidth / e.scrollWidth < 16) e.textContent = e.dataset.curto; }); // nome comprido enquanto couber sem ficar miúdo
   const fit = (e, i, l, min = 5) => { const alvo = e.matches('.sec') && e.querySelector('span') || e; alvo.style.fontSize = ''; let f = parseFloat(getComputedStyle(alvo).fontSize), n = 0;
     if (e.scrollWidth > e.clientWidth && e.clientWidth > 0) { f = Math.max(min, Math.floor(f * e.clientWidth / e.scrollWidth * 2) / 2); alvo.style.setProperty('font-size', f + 'px', 'important'); } // um palpite pela proporção, depois poucos ajustes
     while (e.scrollWidth > e.clientWidth && f > min && n++ < 8) { f -= .5; alvo.style.setProperty('font-size', f + 'px', 'important'); } return [alvo, f]; };
@@ -16582,6 +16584,7 @@ function caberLinha() {
   /* Blocos com várias partes (número + texto): diminuem por inteiro até caber */
   document.querySelectorAll('#main .cabeca h1:not(:has(.ola)), #main .suaagenda .ag .t > span, #main .jd-nav b, #main .hl-n b, #main .tsec > b, #main .jd-ambs b, #main .fm2-l .t > b, #main .mt2-vazio > span, #main .h-mes').forEach(e => fit(e, 0, 0, 11));
   document.querySelectorAll('#main .ext .t > small, #main .cat-r .t b, #main .cat-r .t small').forEach(e => fit(e, 0, 0, 10));
+  document.querySelectorAll('#main .dia-filtro b').forEach(e => fit(e, 0, 0, 9));
   document.querySelectorAll('.bnav button.on .lb').forEach(e => { e.style.display = ''; if (getComputedStyle(e).display === 'none') return; fit(e, 0, 0, 9); if (e.scrollWidth > e.clientWidth + 1) e.style.display = 'none'; }); // nome da aba: diminui, e se ainda não couber fica só o ícone
   document.querySelectorAll('#main .lg-vis b, #main .lg-vis small').forEach(e => fit(e, 0, 0, 9));
   [['#main .cabeca h1 :is(.ola, .ola-n)', 12], ['#main .acoes-fin button', 9]].forEach(([q, mn]) => { const r = [...document.querySelectorAll(q)].map(e => fit(e, 0, 0, mn)); if (r.length) { const m = Math.min(...r.map(x => x[1])); if (r.some(x => x[0].style.fontSize)) r.forEach(([a]) => a.style.setProperty('font-size', m + 'px', 'important')); } });
