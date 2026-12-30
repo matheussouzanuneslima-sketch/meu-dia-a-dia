@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '472', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '473', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16418,7 +16418,69 @@ function noApp() { try { return !!(window.Capacitor && window.Capacitor.isNative
 function widgetSync() { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W) return;
   const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h), ds = new Set(T('Diario').filter(x => num(x.Humor) || x.Texto).map(x => String(x.Data).slice(0, 10)));
   let seq = 0, k = ds.has(h) ? h : somaDias(h, -1); while (ds.has(k)) { seq++; k = somaDias(k, -1); }
-  const o = { humor: num(d && d.Humor), dia: h, seq }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
+  let dados = ''; try { dados = JSON.stringify(wgDados(h, seq)); } catch {}
+  const o = { humor: num(d && d.Humor), dia: h, seq, dados }, j = JSON.stringify(o); if (j === widgetSync.u) return; widgetSync.u = j; W.atualizar(o).catch(() => {}); }
+/* ----- Dados dos widgets da tela inicial (Seu dia, Hoje, Hábitos, Planta, Viagem, Calendário) ----- */
+const WG_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], WG_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const wgDia = k => +k.slice(8) + ' de ' + WG_MES[+k.slice(5, 7) - 1];
+const wgHm = () => { const a = new Date(); return pad(a.getHours()) + ':' + pad(a.getMinutes()); };
+function wgDados(h, seq) {
+  const pl = placarDoDia(), hm = wgHm(), its = itensDoDia(h);
+  const hoje = its.filter(i => i.h && i.h.slice(0, 5) >= hm).concat(its.filter(i => !i.h && i.a !== 'abrirDia')).slice(0, 4).map(i => ({ h: i.h ? i.h.slice(0, 5) : '', t: i.t, c: i.cor || '#c2410c' }));
+  const habitos = habitosAtivos().slice(0, 5).map(x => ({ id: x.ID, n: x.Nome, ok: feito(h, x.ID) ? 1 : 0 }));
+  return { sd: { p: Math.round(pl.p * 100), ok: pl.ok, tot: pl.tot, seq }, hoje, habitos, planta: wgPlanta(), viagem: wgViagem(h), cal: wgCal(h) };
+}
+function wgPlanta() { const j = jardimEstado(); if (!j) return { vazio: 1, msg: 'Crie um hábito para plantar' }; if (j.vazio) return { vazio: 1, msg: 'Plante uma semente' };
+  const falta = j.st < 5 ? j.prox - j.n : 0, nome = j.p.s && j.st < 5 ? 'Surpresa' : j.p.e;
+  wgImg('planta', [j.p.e, j.st, j.sede ? 1 : 0, j.p.s ? 1 : 0].join('|'), () => svgPng(svgPlanta(j.st, j.sede, false, j.p.e, j.p.s), 216, 238));
+  return { n: nome, d: j.n, msg: j.st >= 5 ? 'Floresceu!' : j.sede ? 'Com sede: faça um hábito hoje' : (falta === 1 ? 'Falta 1 dia para florir' : `Faltam ${falta} dias para florir`) }; }
+function wgViagem(h) {
+  const vs = T('Lugares').filter(l => l.Status !== 'Visitado').map(l => { const g = vgDe(l.ID), ini = g.ini || l.Data || '', fim = g.fim && g.fim >= ini ? g.fim : ini; return { l, g, ini, fim }; }).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.ini) && x.fim >= h).sort((a, b) => a.ini.localeCompare(b.ini));
+  const v = vs[0], foto = v ? fotosLugar(v.l)[0] || '' : '';
+  wgImg('viagem', v ? v.l.ID + '|' + foto.slice(0, 200) + foto.length : '-', () => wgFundoViagem(foto));
+  if (!v) return null;
+  const ck = v.g.ck || CK_VG, prontos = ck.filter(n => v.g.mala[n]).length, dias = difDias(h, v.ini);
+  const quando = v.fim > v.ini ? (v.ini.slice(5, 7) === v.fim.slice(5, 7) ? +v.ini.slice(8) + ' a ' + wgDia(v.fim) : wgDia(v.ini) + ' a ' + wgDia(v.fim)) : wgDia(v.ini);
+  return { id: v.l.ID, ini: v.ini, fim: v.fim, n: v.g.n || v.l.Nome, q: quando + (ck.length ? ` · mala ${prontos}/${ck.length}` : ''), d: Math.max(0, dias), agora: dias <= 0 ? 1 : 0 }; }
+function wgCal(h) {
+  const sig = [h, T('Compromissos').length, T('Datas').length, T('Atividades').length, T('Lugares').length, Object.keys(E.dias).length].join();
+  if (wgCal.c && wgCal.sig === sig && Date.now() - wgCal.em < 600e3) return Object.assign({}, wgCal.c, { prox: wgProx(h) });
+  const ini = somaMes(h.slice(0, 7), -2) + '-01', fim = somaDias(somaMes(h.slice(0, 7), 13) + '-01', -1), ev = {}, fer = [], fe = [];
+  for (let k = ini; k <= fim; k = somaDias(k, 1)) {
+    if (feriadoDe(k)) fer.push(k);
+    const cs = []; itensDoDia(k).forEach(i => { if (i.rem || i.a === 'abrirDia' || !i.cor || cs.includes(i.cor)) return; cs.push(i.cor); });
+    if (cs.length) ev[k] = cs.slice(0, 3);
+  }
+  Object.keys(E.dias).forEach(k => { if (k >= ini && k <= fim && (E.porCodigo[E.dias[k].codigo] || {}).categoria === 'Férias') fe.push(k); });
+  wgCal.c = { ev, fer, fe: fe.sort() }; wgCal.sig = sig; wgCal.em = Date.now();
+  return Object.assign({}, wgCal.c, { prox: wgProx(h) }); }
+function wgProx(h) { const out = [], hm = wgHm();
+  for (let k = 0; k < 7 && out.length < 2; k++) { const dia = somaDias(h, k);
+    itensDoDia(dia).forEach(i => { if (out.length >= 2 || i.rem || i.a === 'abrirDia' || (k === 0 && i.h && i.h.slice(0, 5) < hm)) return;
+      out.push(k === 0 ? { q: i.h ? i.h.slice(0, 5) : 'Hoje', t: i.t } : { q: k === 1 ? 'Amanhã' : WG_SEM[new Date(dia + 'T12:00').getDay()], t: i.t + (i.h ? ' ' + i.h.slice(0, 5) : '') }); }); }
+  return out; }
+/* imagens dos widgets: desenhadas aqui e guardadas no celular (só quando mudam) */
+async function wgImg(nome, chave, desenhar) { const W = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.imagem) return;
+  wgImg.c = wgImg.c || {}; if (wgImg.c[nome] === chave) return; wgImg.c[nome] = chave;
+  try { const png = await desenhar(); if (png) await W.imagem({ nome, png }); } catch { wgImg.c[nome] = ''; } }
+const svgPng = (svg, w, h) => new Promise((ok, nao) => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); ok(c.toDataURL('image/png').split(',')[1]); } catch (e) { nao(e); } }; im.onerror = nao;
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/^<svg /, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `)); });
+const WG_PAISAGEM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="660" height="300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#bae6fd"/><stop offset=".72" stop-color="#fde68a"/></linearGradient><linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#075985"/></linearGradient></defs><rect width="330" height="150" fill="url(#c)"/><circle cx="250" cy="78" r="22" fill="#fff7d6" opacity=".95"/><path d="M0 92 Q60 84 120 90 T240 88 T330 90 V150 H0Z" fill="#15803d" opacity=".55"/><path d="M0 98 H330 V150 H0Z" fill="url(#m)"/><path d="M0 112 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></svg>`;
+async function wgFundoViagem(foto) { const W = 660, H = 300, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const carrega = src => new Promise((ok, nao) => { const im = new Image(); if (/^https?:/.test(src)) im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = nao; im.src = src; });
+  const cobre = im => { const r = Math.max(W / im.width, H / im.height), w = im.width * r, hh = im.height * r; x.drawImage(im, (W - w) / 2, (H - hh) / 2, w, hh); };
+  let ok = false; if (foto) try { cobre(await carrega(foto)); c.toDataURL(); ok = true; } catch { ok = false; }
+  if (!ok) { x.clearRect(0, 0, W, H); cobre(await carrega('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(WG_PAISAGEM))); }
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.12)'); g.addColorStop(.45, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  return c.toDataURL('image/jpeg', .85).split(',')[1]; }
+/* toques nos widgets: o app Android chama com o que abrir */
+window.mddWidgetAcao = q => { try { if (!E || !E.t || !T('Config').length) return false; const [o, v] = String(q).split(/\/(.*)/s), h = hojeIso(); fecharVeu && $('veu').classList.contains('aberto') && fecharVeu();
+  if (o === 'gasto') ACOES.novoLanc({}); else if (o === 'comp') ACOES.novoComp({ d: v || '' }); else if (o === 'nota') ACOES.novaNota({}); else if (o === 'diario') abrirDiario(h);
+  else if (o === 'jardim') ACOES.ir({ v: 'jardim' }); else if (o === 'hoje') ACOES.ir({ v: 'inicio' }); else if (o === 'habitos') ACOES.ir({ v: 'habitos' });
+  else if (o === 'habito' && v) { if (T('Habitos').some(x => x.ID === v)) ACOES.hab({ d: h, h: v }); }
+  else if (o === 'dia' && /^\d{4}-\d{2}-\d{2}$/.test(v || '')) { ACOES.ir({ v: 'presenca' }); setTimeout(() => abrirDia(v), 250); }
+  else if (o === 'viagem') { if (v && T('Lugares').some(x => x.ID === v)) abrirFichaLugar(v); else ACOES.ir({ v: 'lugares' }); }
+  setTimeout(() => { try { widgetSync(); } catch {} }, 600); return true; } catch { return false; } };
 window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
   if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch { return false; } };
 if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch {} }, 4000); }
