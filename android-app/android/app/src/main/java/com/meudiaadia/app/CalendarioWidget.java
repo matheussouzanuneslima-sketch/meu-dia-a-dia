@@ -70,6 +70,8 @@ public class CalendarioWidget extends AppWidgetProvider {
             n++;
         }
         for (int i = n; i < 2; i++) v.setViewVisibility(EV[i], View.GONE);
+        v.setViewVisibility(R.id.evazio, n == 0 ? View.VISIBLE : View.GONE);
+        v.setTextViewText(R.id.evazio, WidgetDados.deHoje(ctx) ? "Nada marcado" : "Abra o app");
 
         // o mês
         String ym = mesVisto(ctx);

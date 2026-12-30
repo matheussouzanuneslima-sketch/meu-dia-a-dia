@@ -47,6 +47,15 @@ public class HumorWidget extends AppWidgetProvider {
         if (seq > 1) sub += " · " + seq + " dias seguidos";
         v.setTextViewText(R.id.sub, sub);
         v.setOnClickPendingIntent(R.id.anel, WidgetDados.abrir(ctx, "habitos"));
+        // o próximo compromisso de hoje, no meio
+        String ph = "", pt = WidgetDados.deHoje(ctx) ? "Nada mais marcado hoje" : "Abra o app para ver o dia";
+        org.json.JSONArray hl = WidgetDados.deHoje(ctx) ? WidgetDados.dados(ctx).optJSONArray("hoje") : null;
+        String agora = WidgetDados.agoraHm();
+        if (hl != null) for (int i = 0; i < hl.length(); i++) { JSONObject x = hl.optJSONObject(i); if (x == null) continue; String hh = x.optString("h", ""); if (!hh.isEmpty() && hh.compareTo(agora) < 0) continue; ph = hh.isEmpty() ? "Hoje" : hh; pt = x.optString("t", ""); break; }
+        v.setTextViewText(R.id.proxh, ph);
+        v.setViewVisibility(R.id.proxh, ph.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
+        v.setTextViewText(R.id.proxt, pt);
+        v.setOnClickPendingIntent(R.id.prox, WidgetDados.abrir(ctx, "dia/" + WidgetDados.hoje()));
         }
         for (int n = 1; n <= 5; n++) {
             boolean sel = humor == n;
