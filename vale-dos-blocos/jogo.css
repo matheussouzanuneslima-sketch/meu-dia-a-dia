@@ -35,8 +35,7 @@ small{position:absolute;right:4px;bottom:2px;font:400 19px/1 var(--pix);text-sha
 #manche i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;border:3px solid var(--esc)}
 .toque #toques{display:block}
 #toques button{position:absolute;border-radius:50%;touch-action:none;width:76px;height:76px;padding:0}
-#tquebra{right:calc(var(--r) + 4px);bottom:calc(var(--b) + 96px)}#tusa{right:calc(var(--r) + 88px);bottom:calc(var(--b) + 112px)}#tpula{right:calc(var(--r) + 10px);bottom:calc(var(--b) + 180px)}
-#toques #tquebra{background:#c8503c;box-shadow:inset 0 3px #f08470,inset 0 -5px #8c3022}#toques #tusa{background:#4c9a34;box-shadow:inset 0 3px #8cd46c,inset 0 -5px #2f6a1e}
+#tpula{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 116px)}
 .toque #mao{display:none}
 #dano{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px 30px #d8203c;opacity:0;transition:opacity .35s}
 #dano.on{opacity:.85;transition:none}
@@ -45,12 +44,17 @@ small{position:absolute;right:4px;bottom:2px;font:400 19px/1 var(--pix);text-sha
 #avisos p.bom{background:#3c6e24}#avisos img{width:24px;height:24px;object-fit:contain}
 .pausa #avisos{top:auto;bottom:max(14px,var(--sb));left:50%;transform:translateX(-50%);max-width:92cqw;width:max-content}
 .pausa #avisos p:not(:last-child){display:none}.pausa #avisos p{border:2px solid #fff}
-#abertura{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(12cqh,40px) 20px 24px;text-align:center}
-#abertura h1{font:700 clamp(46px,11cqw,108px)/.92 "Pixelify Sans",ui-monospace,monospace;margin:0;color:#fff;text-shadow:0 4px var(--verde),0 8px #3f8a2c,0 13px #7a4c32,0 18px #54321f}
-#abertura p{font-size:18px;max-width:36ch;margin:38px 0 18px;background:#1c1a24cc;padding:8px 16px;text-wrap:balance}
-#abertura div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#abertura button{font-size:30px;min-height:58px;padding:0 28px;background:#4c9a34;box-shadow:inset 3px 3px #8cd46c,inset -3px -5px #2f6a1e}
-#abertura #continuar:not([hidden])+#novo{background:var(--claro);box-shadow:inset 3px 3px #9a96aa,inset -3px -5px #4a4757}
+#abertura{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(11cqh,40px) max(20px,var(--sr)) 48px max(20px,var(--sl));text-align:center;background:radial-gradient(ellipse at center,#0000 35%,#0a0a1470 100%)}
+#abertura h1{position:relative;font:700 clamp(44px,11cqw,104px)/.9 "Pixelify Sans",ui-monospace,monospace;margin:0;color:#c9c6d4;letter-spacing:.01em;text-shadow:0 -2px #fff,-3px 0 var(--esc),3px 0 var(--esc),0 -4px var(--esc),0 4px #7d7990,0 8px #5a566c,0 12px var(--esc),0 15px #0006}
+#frase{position:absolute;right:-6%;bottom:-24px;max-width:70%;font:400 clamp(19px,3cqw,30px)/1 var(--pix);color:#ffff55;text-shadow:2px 2px #3f3f15;transform:rotate(-14deg);animation:pulsa .9s ease-in-out infinite alternate;transform-origin:center;white-space:nowrap;letter-spacing:0}
+@keyframes pulsa{to{transform:rotate(-14deg) scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#frase{animation:none}}
+#abertura p{font-size:18px;max-width:40ch;margin:44px 0 0;background:#1c1a24cc;padding:8px 16px}#chamada:empty{display:none}
+#opcoes{display:grid;gap:8px;width:min(420px,100%);margin:clamp(34px,8cqh,72px) auto 0}
+#abertura button{font-size:24px;min-height:46px;width:100%;padding:0 10px;text-shadow:2px 2px #2a2833;border:2px solid #000;background:#75717f;box-shadow:inset 2px 2px #aeaaba,inset -2px -4px #4e4b59}
+#abertura button:hover{background:#7884b8;box-shadow:inset 2px 2px #b4c0f0,inset -2px -4px #4a5488;color:#ffffa0}
+#fileira{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#fileira[hidden]{display:none}
+#abertura footer{position:absolute;left:max(10px,var(--sl));right:max(10px,var(--sr));bottom:max(8px,var(--sb));display:flex;justify-content:space-between;gap:12px;font:400 18px/1 var(--pix);text-shadow:2px 2px #2a2833}
 #fundo{position:absolute;inset:0;background:#0f0e1599;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:12px;z-index:4}
 #painel{width:min(740px,100%);max-height:min(680px,100%);display:flex;flex-direction:column;background:var(--fundo);border:3px solid var(--esc);box-shadow:inset 3px 3px var(--claro),inset -3px -3px #25232e;padding:18px}
 #painel header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -75,7 +79,6 @@ kbd{font:400 18px var(--pix);background:var(--esc);padding:2px 7px}
 @container (max-width:560px){#botoes{gap:4px}#botoes button{padding:0 9px;font-size:20px}#relogio{padding:7px 10px}#atalhos button{width:38px;height:44px}#atalhos img{width:28px;height:28px}#atalhos{gap:2px}#vitais img{width:15px;height:15px}.fila{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.fila img{width:32px}.fila div:last-child:not(:nth-child(2)){grid-column:2;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){#mao.bate{animation:none}}
 .deitado body{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
-#abertura #deitar{margin-top:12px;font-size:21px;min-height:44px;background:#1c1a24cc;box-shadow:none}
 #mapa{position:absolute;right:var(--r);top:calc(var(--t) + 54px);width:124px;height:124px;image-rendering:pixelated;border:3px solid var(--esc);box-shadow:0 0 0 2px var(--claro)}
 #chefe{position:absolute;left:50%;top:calc(var(--t) + 6px);transform:translateX(-50%);width:min(320px,40cqw);height:28px;background:var(--esc);border:3px solid var(--esc);font:400 19px/22px var(--pix);text-align:center;isolation:isolate}
 #chefe i{position:absolute;left:0;top:0;height:100%;background:#d8405c;z-index:-1}
@@ -85,16 +88,16 @@ kbd{font:400 18px var(--pix);background:var(--esc);padding:2px 7px}
 @container (max-width:560px){#mapa{width:92px;height:92px}}
 /* celular deitado: tudo baixo, polegares nos cantos, barra no meio */
 @container (max-height:500px){
- #abertura{padding-top:max(8cqh,14px)}#abertura h1{font-size:min(58px,17cqh)}#abertura p{margin:32px 0 10px;font-size:16px}#abertura button{min-height:50px;font-size:26px}
+ #abertura{padding-top:max(6cqh,12px)}#abertura h1{font-size:min(60px,17cqh)}#frase{font-size:21px;bottom:-16px}#abertura p{margin-top:26px}#opcoes{margin-top:30px;gap:6px;width:min(460px,64cqw)}#fileira{gap:6px;margin-top:6px}#abertura button{min-height:40px;font-size:22px}
  #relogio{display:flex;align-items:center;gap:12px;padding:5px 12px}#hora{font-size:25px}#data{font-size:18px}#grana{font-size:21px}
  #guia{top:calc(var(--t) + 42px);font-size:17px;padding:4px 10px;max-width:36cqw}#avisos{top:calc(max(10px,var(--st)) + 98px);max-width:36cqw}#avisos p{font-size:14px;padding:3px 10px 3px 6px}
  #botoes button{min-height:40px;font-size:19px;padding:0 10px}#mapa{width:86px;height:86px;top:calc(var(--t) + 48px)}
  #atalhos button{width:clamp(31px,5.3cqw,44px);height:clamp(36px,5.3cqw,44px)}#atalhos img{width:clamp(24px,4cqw,32px);height:clamp(24px,4cqw,32px)}#vitais{height:15px;margin-bottom:3px}#vitais img{width:14px;height:14px}
  .toque #manche{left:calc(var(--l) + 14px);bottom:calc(var(--b) + 14px);width:118px;height:118px}#toques #descer{left:calc(var(--l) + 14px);bottom:calc(var(--b) + 140px)}
- #toques button{width:70px;height:70px}#tquebra{right:calc(var(--r) + 6px);bottom:calc(var(--b) + 74px)}#tusa{right:calc(var(--r) + 80px);bottom:calc(var(--b) + 36px)}#tpula{right:calc(var(--r) + 4px);bottom:var(--b)}
+ #toques button{width:70px;height:70px}#tpula{right:calc(var(--r) + 18px);bottom:calc(var(--b) + 34px)}
  #dica{top:calc(50% + 24px);font-size:18px}#painel{padding:10px 14px;width:min(820px,100%)}h2{font-size:28px}#pabas{position:absolute;right:120px;top:0;margin-top:8px}#pabas button{min-height:40px}#painel{position:relative}#pcorpo{margin-top:8px}.grade{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
 }
-#abertura #criar{background:var(--slot,#3a3745)}
-#toques #tbaixa{right:calc(var(--r) + 10px);bottom:calc(var(--b) + 262px);height:60px;border-radius:30px}
-@container (max-height:500px){#toques #tbaixa{right:calc(var(--r) + 6px);bottom:calc(var(--b) + 150px);height:52px}}
+#toques #tbaixa{right:calc(var(--r) + 10px);bottom:calc(var(--b) + 204px);height:60px;border-radius:30px}
+@container (max-height:500px){#toques #tbaixa{right:calc(var(--r) + 18px);bottom:calc(var(--b) + 116px);height:52px}}
 .cri #vitais,.cri #atalhos small{display:none}
+#deitar[hidden]+#cheiai,#deitar:has(+[hidden]){grid-column:1/-1}

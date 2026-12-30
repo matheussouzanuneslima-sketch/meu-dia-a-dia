@@ -26,15 +26,16 @@
     <div id="atalhos" role="toolbar" aria-label="Itens na mão"></div>
   </div>
   <div id="manche" aria-hidden="true"><i></i></div>
-  <div id="toques"><button id="descer" data-a="desce" hidden>Descer</button><button id="tbaixa" hidden>Baixar</button><button id="tpula">Pular</button><button id="tusa">Usar</button><button id="tquebra">Quebrar</button></div>
+  <div id="toques"><button id="descer" data-a="desce" hidden>Descer</button><button id="tbaixa" hidden>Baixar</button><button id="tpula">Pular</button></div>
 </div>
 <div id="dano"></div>
 <div id="avisos" aria-live="polite"></div>
 <main id="abertura">
-  <h1>Vale dos Blocos</h1>
+  <h1><span>Vale dos Blocos</span><em id="frase" aria-hidden="true"></em></h1>
   <p id="chamada">Montando a ilha...</p>
-  <div><button id="continuar" data-a="continuar" hidden>Continuar</button><button id="novo" data-a="novo" hidden>Novo mundo</button><button id="criar" data-a="criativo" hidden>Modo criativo</button></div>
-  <button id="deitar" data-a="deita" hidden>Jogar em pé</button>
+  <div id="opcoes"><button id="continuar" data-a="continuar" hidden>Continuar</button><button id="novo" data-a="novo" hidden>Novo mundo</button><button id="criar" data-a="criativo" hidden>Modo criativo</button>
+    <div id="fileira" hidden><button data-a="abre:ajuda">Como jogar</button><button id="sominicio" data-a="sominicio">Som: ligado</button><button id="deitar" data-a="deita" hidden>Tela: deitada</button><button id="cheiai" data-a="cheia">Tela cheia</button></div></div>
+  <footer><span>Vale dos Blocos 1.6</span><span id="salvo"></span></footer>
 </main>
 <div id="fundo" hidden><section id="painel" role="dialog" aria-modal="true" aria-labelledby="ptitulo">
   <header><h2 id="ptitulo"></h2><button data-a="fecha">Fechar</button></header>

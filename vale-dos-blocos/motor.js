@@ -43,6 +43,10 @@ const Motor = (() => {
   // figura em pé, olhando para a câmera. [u0,v0,u1,v1] em pixels da camada
   function figura(x, y, z, w, h, c, uv, s, a, b) { if (nf > MAXF * 4 - 8) return; const [rx, , rz] = cam.r, m = w / 2, [u0, v0, u1, v1] = uv; vt(x - rx * m, y, z - rz * m, u0, v1, c, s, a, b); vt(x + rx * m, y, z + rz * m, u1, v1, c, s, a, b); vt(x + rx * m, y + h, z + rz * m, u1, v0, c, s, a, b); vt(x - rx * m, y + h, z - rz * m, u0, v0, c, s, a, b); }
   function deitado(x, y, z, m, c, s, a, b) { vt(x - m, y, z + m, 0, 32, c, s, a, b); vt(x + m, y, z + m, 32, 32, c, s, a, b); vt(x + m, y, z - m, 32, 0, c, s, a, b); vt(x - m, y, z - m, 0, 0, c, s, a, b); }
+  function cubinho(x, y, z, s, ang, cxs, tex, a, b) { // bloco em miniatura, girando
+    if (nf > MAXF * 4 - 24 * cxs.length - 8) return; const C = Math.cos(ang), D = Math.sin(ang);
+    for (const B of cxs) for (const F of FACES) for (const k of F.c) { const p = (B[k[0] ? 3 : 0] / 16 - 0.5) * s, q = B[k[1] ? 4 : 1] / 16 * s, r = (B[k[2] ? 5 : 2] / 16 - 0.5) * s; vt(x + p * C - r * D, y + q, z + p * D + r * C, k[3], k[4], tex[F.t], F.s * 255, a, b); }
+  }
   function cubo(x, y, z, c, e, alt = 1) { for (const F of FACES) for (const k of F.c) vt(x + (k[0] - 0.5) * (1 + e) + 0.5, y + (k[1] ? alt + e / 2 : -e / 2), z + (k[2] - 0.5) * (1 + e) + 0.5, k[3], k[4], c, 255, 255, 0); }
   function aresta(x, y, z, B, c) { const S = [0, 1, 2].map(i => (B[i + 3] - B[i]) / 16), O = [0, 1, 2].map(i => B[i] / 16); const g = 0.012, L = 0.004; for (let i = 0; i < 12; i++) { const e = i >> 2, a = i & 1, b = (i >> 1) & 1, p = [0, 0, 0], q = [0, 0, 0], o1 = (e + 1) % 3, o2 = (e + 2) % 3; p[e] = -g; q[e] = 1 + g; p[o1] = q[o1] = a ? 1 + L : -L; p[o2] = q[o2] = b ? 1 + L : -L; for (const o of [o1, o2]) { const d = [0, 0, 0]; d[o] = g; const V = (P, s) => vt(x + O[0] + P[0] * S[0] + d[0] * s, y + O[1] + P[1] * S[1] + d[1] * s, z + O[2] + P[2] * S[2] + d[2] * s, 16, 16, c, 255, 255, 255); V(p, -1); V(q, -1); V(q, 1); V(p, 1); } } }
   const tex = gl.createTexture(); let nTex = 0;
@@ -68,5 +72,5 @@ const Motor = (() => {
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.alfa, 0.74); for (const q of vis.reverse()) if (q.ag) { gl.uniform3f(u.O, q.cx * CH, 0, q.cz * CH); gl.bindVertexArray(q.v); gl.drawElements(gl.TRIANGLES, q.ag * 6, gl.UNSIGNED_INT, q.op * 24); }
     gl.bindVertexArray(null);
   }
-  return { cv, mede, get nivel() { return nivel; }, set nivel(v) { nivel = v; mede(); }, poePedaco, texturas, camera, desenha, figura, deitado, cubo, aresta, get cam() { return cam; } };
+  return { cv, mede, get nivel() { return nivel; }, set nivel(v) { nivel = v; mede(); }, poePedaco, texturas, camera, desenha, figura, deitado, cubo, cubinho, aresta, get cam() { return cam; } };
 })();
