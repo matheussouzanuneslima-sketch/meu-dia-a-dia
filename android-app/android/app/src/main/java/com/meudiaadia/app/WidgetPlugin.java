@@ -22,6 +22,33 @@ public class WidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Notificação de mensagem com Responder e Marcar como lida. */
+    @PluginMethod
+    public void mensagem(PluginCall call) {
+        String chat = call.getString("chat", "");
+        if (chat.isEmpty()) { call.reject("sem conversa"); return; }
+        Mensagens.mostrar(getContext(), chat, call.getString("nome", "Mensagem"), call.getString("txt", ""), null);
+        call.resolve();
+    }
+
+    /** A resposta escrita na notificação foi enviada: a notificação sai. */
+    @PluginMethod
+    public void respostaOk(PluginCall call) {
+        String chat = call.getString("chat", "");
+        if (!chat.isEmpty()) Mensagens.tirar(getContext(), chat);
+        call.resolve();
+    }
+
+    /** Respostas guardadas enquanto o app estava fechado. */
+    @PluginMethod
+    public void pendentes(PluginCall call) {
+        try {
+            com.getcapacitor.JSObject r = new com.getcapacitor.JSObject();
+            r.put("lista", new com.getcapacitor.JSArray(Mensagens.retirar(getContext()).toString()));
+            call.resolve(r);
+        } catch (Exception e) { call.reject("sem pendentes"); }
+    }
+
     /** Versão instalada do app Android (para o site avisar quando houver uma nova). */
     @PluginMethod
     public void versao(PluginCall call) {

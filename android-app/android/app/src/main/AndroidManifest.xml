@@ -53,6 +53,8 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_atalhos_info" />
         </receiver>
+        <!-- Responder / Marcar como lida direto na notificação da mensagem -->
+        <receiver android:name=".RespostaReceiver" android:exported="false" />
         <!-- janelinha de escolher o mês do widget Calendário, por cima da tela inicial -->
         <activity android:name=".MesActivity" android:exported="false" android:theme="@style/MesTema" android:excludeFromRecents="true" android:taskAffinity="" android:noHistory="true" />
 

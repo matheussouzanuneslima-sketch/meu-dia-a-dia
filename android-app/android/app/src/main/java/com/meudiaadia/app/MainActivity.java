@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.view.Window;
+import android.webkit.ValueCallback;
 import android.webkit.WebView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,10 +19,27 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private static java.lang.ref.WeakReference<MainActivity> viva;
+
+    /** A tela do app, se ainda existe (em primeiro ou segundo plano). */
+    static MainActivity atual() { MainActivity a = viva == null ? null : viva.get(); return a == null || a.isFinishing() || a.isDestroyed() ? null : a; }
+
+    /** Roda um trecho no site (resposta pela notificação, por exemplo). false se o site ainda não está pronto. */
+    boolean rodarJs(final String js, final ValueCallback<String> cb) {
+        if (getBridge() == null) return false;
+        final WebView w = getBridge().getWebView();
+        runOnUiThread(() -> w.evaluateJavascript(js, cb));
+        return true;
+    }
+
+    @Override
+    public void onDestroy() { if (viva != null && viva.get() == this) viva = null; super.onDestroy(); }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
+        viva = new java.lang.ref.WeakReference<>(this);
         // a letra grande do sistema quebrava o layout: o tamanho do texto fica com o ajuste do próprio app
         if (getBridge() != null) getBridge().getWebView().getSettings().setTextZoom(100);
         // Android 15 desenha até as bordas: o app reserva o espaço das barras do sistema e do teclado (fica igual nas versões antigas)
