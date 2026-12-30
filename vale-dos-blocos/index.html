@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vale dos Blocos</title>
-<meta name="claude:search" content="Jogo 3D em blocos com fazenda, em português e pixel art. A pessoa explora uma ilha, quebra e coloca blocos, constrói, cria ferramentas, mina cavernas, planta e rega em quatro estações, pesca, monta a cavalo, plana de asa-delta, navega de barco, cria animais, tem modo criativo com voo, caça tesouros, faz amizades e encomendas, vende na vila e enfrenta monstros à noite. Teclado e mouse ou toque, em pé ou com a tela deitada. Mistura de Minecraft com Stardew Valley; voxel sandbox, survival, farming sim.">
+<meta name="claude:search" content="Jogo 3D em blocos com fazenda, em português e pixel art. A pessoa explora uma ilha, quebra e coloca blocos, constrói, cria ferramentas, mina cavernas, planta e rega em quatro estações, pesca, monta a cavalo, plana de asa-delta, navega de barco, cria animais, tem modo criativo com voo, caça tesouros, conversa com seis moradores que têm rotina, faz amizades e encomendas, casa, vende na vila e enfrenta monstros à noite. Teclado e mouse ou toque, em pé ou com a tela deitada. Mistura de Minecraft com Stardew Valley; voxel sandbox, survival, farming sim.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2e2c38">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Nunito:wght@600;800&family=Pixelify+Sans:wght@700&display=swap">
@@ -13,6 +13,7 @@
 <canvas id="tela" aria-label="Vale dos Blocos, área do jogo"></canvas>
 <div id="hud" hidden>
   <div id="mira"></div>
+  <div id="baloes" aria-hidden="true"></div>
   <img id="mao" alt="">
   <div id="relogio"><span id="hora"></span><span id="data"></span><span id="grana"></span></div>
   <div id="guia"></div>
@@ -35,7 +36,7 @@
   <p id="chamada">Montando a ilha...</p>
   <div id="opcoes"><button id="continuar" data-a="continuar" hidden>Continuar</button><button id="novo" data-a="novo" hidden>Novo mundo</button><button id="criar" data-a="criativo" hidden>Modo criativo</button>
     <div id="fileira" hidden><button data-a="abre:ajuda">Como jogar</button><button id="sominicio" data-a="sominicio">Som: ligado</button><button id="deitar" data-a="deita" hidden>Tela: deitada</button><button id="cheiai" data-a="cheia">Tela cheia</button></div></div>
-  <footer><span>Vale dos Blocos 1.6</span><span id="salvo"></span></footer>
+  <footer><span>Vale dos Blocos 1.7</span><span id="salvo"></span></footer>
 </main>
 <div id="fundo" hidden><section id="painel" role="dialog" aria-modal="true" aria-labelledby="ptitulo">
   <header><h2 id="ptitulo"></h2><button data-a="fecha">Fechar</button></header>
@@ -45,6 +46,7 @@
 <script src="arte.js"></script>
 <script src="mundo.js"></script>
 <script src="motor.js"></script>
+<script src="modelos.js"></script>
 <script src="jogo.js"></script>
 </body>
 </html>

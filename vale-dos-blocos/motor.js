@@ -37,12 +37,23 @@ const Motor = (() => {
   const vao = (b, est, tipo, off) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, tipo, false, est, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, false, est, off); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.UNSIGNED_BYTE, false, est, off + 4); gl.bindVertexArray(null); return v; };
   function poePedaco(cx, cz, m) { const i = cx + cz * NC; let q = pedacos[i]; if (!q) { const b = gl.createBuffer(); q = pedacos[i] = { b, v: vao(b, 16, gl.SHORT, 8), cx, cz }; } gl.bindBuffer(gl.ARRAY_BUFFER, q.b); gl.bufferData(gl.ARRAY_BUFFER, m.dados, gl.STATIC_DRAW); q.op = m.op; q.ag = m.ag; }
   // figuras do quadro atual
-  const MAXF = 4000, fbuf = new ArrayBuffer(MAXF * 80), ff = new Float32Array(fbuf), fu = new Uint8Array(fbuf), fb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fb); gl.bufferData(gl.ARRAY_BUFFER, fbuf.byteLength, gl.DYNAMIC_DRAW); const fv = vao(fb, 20, gl.FLOAT, 12); let nf = 0;
+  const MAXF = 12000, fbuf = new ArrayBuffer(MAXF * 80), ff = new Float32Array(fbuf), fu = new Uint8Array(fbuf), fb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fb); gl.bufferData(gl.ARRAY_BUFFER, fbuf.byteLength, gl.DYNAMIC_DRAW); const fv = vao(fb, 20, gl.FLOAT, 12); let nf = 0;
   const vt = (x, y, z, u, v, c, s, a, b) => { const k = nf * 5, j = nf * 20 + 12; ff[k] = x; ff[k + 1] = y; ff[k + 2] = z; fu[j] = u; fu[j + 1] = v; fu[j + 2] = c; fu[j + 3] = s; fu[j + 4] = a; fu[j + 5] = b; nf++; };
   let cam = { x: 0, y: 0, z: 0, r: [1, 0, 0] };
   // figura em pé, olhando para a câmera. [u0,v0,u1,v1] em pixels da camada
   function figura(x, y, z, w, h, c, uv, s, a, b) { if (nf > MAXF * 4 - 8) return; const [rx, , rz] = cam.r, m = w / 2, [u0, v0, u1, v1] = uv; vt(x - rx * m, y, z - rz * m, u0, v1, c, s, a, b); vt(x + rx * m, y, z + rz * m, u1, v1, c, s, a, b); vt(x + rx * m, y + h, z + rz * m, u1, v0, c, s, a, b); vt(x - rx * m, y + h, z - rz * m, u0, v0, c, s, a, b); }
   function deitado(x, y, z, m, c, s, a, b) { vt(x - m, y, z + m, 0, 32, c, s, a, b); vt(x + m, y, z + m, 32, 32, c, s, a, b); vt(x + m, y, z - m, 32, 0, c, s, a, b); vt(x - m, y, z - m, 0, 0, c, s, a, b); }
+  // boneco de caixas: pose = ângulo de cada junta; cy vira a cabeça; tomba deita o corpo; sq achata
+  function modelo(x, y, z, yaw, s, partes, pose, a, b, br = 255) {
+    if (nf > MAXF * 4 - partes.length * 24 - 8) return; const C = Math.cos(yaw), D = Math.sin(yaw), e = s / 16, sq = pose.sq || 1, tb = pose.tomba ? [Math.cos(pose.tomba), Math.sin(pose.tomba)] : null;
+    for (const P of partes) { const g = P.j ? pose[P.j] || 0 : 0, c = Math.cos(g), d = Math.sin(g), cy = P.j === 'cab' && pose.cy ? pose.cy : 0, c2 = Math.cos(cy), d2 = Math.sin(cy), B = P.b, p = P.p;
+      for (let i = 0; i < 6; i++) { const F = FACES[i], U = P.uv[i]; for (const k of F.c) { let X = B[k[0] ? 3 : 0], Y = B[k[1] ? 4 : 1], Z = B[k[2] ? 5 : 2];
+        if (g) { if (P.e === 'z') { const u = X - p[0], v = Y - p[1]; X = p[0] + u * c - v * d; Y = p[1] + u * d + v * c; } else { const u = Y - p[1], v = Z - p[2]; Y = p[1] + u * c - v * d; Z = p[2] + u * d + v * c; } }
+        if (cy) { const u = X - p[0], v = Z - p[2]; X = p[0] + u * c2 + v * d2; Z = p[2] - u * d2 + v * c2; }
+        Y *= sq; if (sq !== 1) { const w = 1 / Math.sqrt(sq); X *= w; Z *= w; } if (tb) { const u = Y; Y = u * tb[0] + 2; Z = Z * tb[0] - u * tb[1] + 16; }
+        vt(x + (X * C + Z * D) * e, y + Y * e, z + (Z * C - X * D) * e, U[0] + k[3] / 32 * U[2], U[1] + k[4] / 32 * U[3], P.l, F.s * br, a, b); } } }
+  }
+  const proj = (x, y, z) => { const m = cam.vp, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return w < 0.2 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w + 1) / 2, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w) / 2]; };
   function cubinho(x, y, z, s, ang, cxs, tex, a, b) { // bloco em miniatura, girando
     if (nf > MAXF * 4 - 24 * cxs.length - 8) return; const C = Math.cos(ang), D = Math.sin(ang);
     for (const B of cxs) for (const F of FACES) for (const k of F.c) { const p = (B[k[0] ? 3 : 0] / 16 - 0.5) * s, q = B[k[1] ? 4 : 1] / 16 * s, r = (B[k[2] ? 5 : 2] / 16 - 0.5) * s; vt(x + p * C - r * D, y + q, z + p * D + r * C, k[3], k[4], tex[F.t], F.s * 255, a, b); }
@@ -72,5 +83,5 @@ const Motor = (() => {
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.alfa, 0.74); for (const q of vis.reverse()) if (q.ag) { gl.uniform3f(u.O, q.cx * CH, 0, q.cz * CH); gl.bindVertexArray(q.v); gl.drawElements(gl.TRIANGLES, q.ag * 6, gl.UNSIGNED_INT, q.op * 24); }
     gl.bindVertexArray(null);
   }
-  return { cv, mede, get nivel() { return nivel; }, set nivel(v) { nivel = v; mede(); }, poePedaco, texturas, camera, desenha, figura, deitado, cubo, cubinho, aresta, get cam() { return cam; } };
+  return { cv, mede, get nivel() { return nivel; }, set nivel(v) { nivel = v; mede(); }, poePedaco, texturas, camera, desenha, figura, deitado, cubo, cubinho, modelo, proj, aresta, get cam() { return cam; } };
 })();
