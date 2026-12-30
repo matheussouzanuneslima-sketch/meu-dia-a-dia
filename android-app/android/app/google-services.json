@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "953208132286",
+    "project_id": "meu-dia-f9835",
+    "storage_bucket": "meu-dia-f9835.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:953208132286:android:3ce8575a5be332c4f684ef",
+        "android_client_info": {
+          "package_name": "com.meudiaadia.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "953208132286-bn8mo9sv6ang588p4754hujm9hpdka9o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.meudiaadia.app",
+            "certificate_hash": "c0f227cd3d76937ae2c524c7470881e7a95df56b"
+          }
+        },
+        {
+          "client_id": "953208132286-pv4f6tsiale43toe3k9a5ovo1pq4lb60.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6Eu6cJ9aSAQkOMbylOaHH12YqKAj8Ljs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "953208132286-pv4f6tsiale43toe3k9a5ovo1pq4lb60.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
