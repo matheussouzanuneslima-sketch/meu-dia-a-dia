@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '473', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '474', VERSAO_NOME = '82', PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -360,7 +360,7 @@ function cardAtualizacoes() {
     ${modoFirebase() ? '' : `<div class="lin" style="margin-top:6px"><span>Ponte da planilha</span><b>${E.ponte ? 'versão ' + esc(E.ponte) : E.ponte === undefined ? '…' : 'antiga'}</b></div>`}
     ${ponteVelha() ? `<div class="aviso o" style="margin-top:10px">A ponte da planilha está desatualizada: buscar imagens na internet e outras novidades não funcionam até você colar o código novo e fazer “Nova versão”.</div>` : ''}
     <div class="botoes">${modoFirebase() ? '' : `<a class="btns" href="${PAGINA_CODIGO}" target="_blank" rel="noopener">${ic('text')} ${ponteVelha() ? 'Atualizar a ponte' : 'Código da ponte'}</a>`}
-      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button><button class="btns" data-a="instalarApp">${ic('down')} Instalar app</button></div>
+      <button class="btns" data-a="convidar">${ic('users')} Convidar alguém</button><button class="btns" data-a="instalarApp">${ic('down')} ${/Android/i.test(navigator.userAgent) && !noApp() && instalado() ? 'App Android' : 'Instalar app'}</button></div>
     <p class="nota" style="margin-top:8px">${modoFirebase() ? 'Quem você convidar entra com a própria conta Google: cada um vê só os seus dados.' : 'Cada um vê só os seus dados.'}</p></div>`;
 }
 function cardContaFb() {
@@ -16032,15 +16032,16 @@ const instalado = () => matchMedia('(display-mode: standalone)').matches || navi
 const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const APK_URL = 'https://github.com/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/download/app-android/MeuDia.apk';
 function perguntarInstalar(forcar) {
-  if (instalado()) return forcar && toast('O app já está instalado ✓');
+  const andrWeb = /Android/i.test(navigator.userAgent) && !noApp();
+  if (instalado() && !(forcar && andrWeb)) return forcar && toast('O app já está instalado ✓');
   const st = ls.get('mdd_instalar'); if (!forcar && (st === 'feito' || (st && st.ate && Date.now() < st.ate))) return;
   if (!forcar && $('veu').classList.contains('aberto')) return setTimeout(() => perguntarInstalar(), 20000);
   const ios = ehIphone(), pode = !!pedidoInstalar, andr = /Android/i.test(navigator.userAgent) && !noApp();
   if (!forcar && !ios && !pode) return;
-  if (andr) return abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
-    <p>Baixe o app para Android: abre da tela inicial, em tela cheia, e tem o widget de humor.</p>
+  if (andr) return abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>${instalado() ? 'App Android' : 'Instalar o Meu Dia?'}</h2>
+    <p>${instalado() ? 'Com widgets na tela inicial e avisos mesmo com o app fechado.' : 'Abre da tela inicial, em tela cheia, com widgets e avisos mesmo com o app fechado.'}</p>
     <ol class="inst-passos"><li>Toque em <b>Baixar app Android</b></li><li>Abra o arquivo baixado e toque em <b>Instalar</b></li><li>Se pedir, permita instalar desta fonte</li></ol>
-    <div class="acoes" style="flex-direction:column"><button class="btn pri" data-a="instApk">${ic('down')} Baixar app Android</button>${pode ? `<button class="btn sec2" data-a="instSim">Instalar pelo navegador</button>` : ''}<button class="btn sec2" data-a="instAgoraNao">Agora não</button></div></div>`, 'medio');
+    <div class="acoes" style="flex-direction:column"><button class="btn pri" data-a="instApk">${ic('down')} Baixar app Android</button>${pode && !instalado() ? `<button class="btn sec2" data-a="instSim">Instalar pelo navegador</button>` : ''}<button class="btn sec2" data-a="instAgoraNao">Agora não</button></div></div>`, 'medio');
   abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Instalar o Meu Dia?</h2>
     <p>Ele vira um aplicativo no seu ${ios ? 'iPhone' : innerWidth < 900 ? 'celular' : 'computador'}: abre direto da tela inicial, em tela cheia, mais rápido e funciona sem internet.</p>
     ${ios ? `<ol class="inst-passos"><li>Toque em <b>Compartilhar</b> <span class="inst-sh">⬆︎</span> na barra do Safari</li><li>Escolha <b>Adicionar à Tela de Início</b></li><li>Toque em <b>Adicionar</b></li></ol>`
@@ -16516,7 +16517,7 @@ function telaAjustesFb() {
     E.travaOk ? ln('travaLiga', '', cor(0, '#0f766e', 'lock'), 'Bloquear com digital', sw(!!ls.get(TRAVA))) : '', E.travaOk && ls.get(TRAVA) ? ln('travaOnde', '', cor(0, '#0f766e', 'shield'), 'Onde pedir a digital', sub(travaResumo())) : ''])}
   ${g('Dados', [conv ? '' : ln('sincronizarAgora', '', cor(0, '#2563eb', 'refresh'), 'Sincronizar', sub(ultimaSync ? new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '')), ln('ajCopia', '', cor(0, '#0891b2', 'save'), 'Cópia de segurança'),
     conv ? '' : ln('baixarIcs', '', cor(0, '#2563eb', 'calendar'), 'Levar para o Google Agenda'), usaPresenca() ? ln('ajPdf', '', cor(0, '#dc2626', 'printer'), 'Mês em PDF') : ''])}
-  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), ln('instalarApp', '', cor(0, '#475569', 'down'), 'Instalar app'), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}
+  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), ln('instalarApp', '', cor(0, '#475569', 'down'), /Android/i.test(navigator.userAgent) && !noApp() && instalado() ? 'App Android' : 'Instalar app'), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}
   ${E.dono ? g('Dono', [ln('menuDono', '', cor(0, '#b45309', 'shield'), 'Painel'), uid ? ln('chCopiar', `data-v="${esc(uid)}"`, cor(0, '#64748b', 'copy'), 'Copiar seu ID') : '']) : ''}
   <div class="aj2-g">${ln('sairConta', '', cor(0, '#64748b', 'x'), 'Sair')}${conv ? '' : ln('abrirExcluir', 'style="color:#dc2626"', cor(0, '#dc2626', 'trash'), 'Excluir minha conta')}</div>`;
 }
