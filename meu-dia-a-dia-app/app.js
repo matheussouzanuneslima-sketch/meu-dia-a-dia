@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '481', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '482', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7172,6 +7172,7 @@ const ACOES = {
   instAgoraNao: () => { ls.set('mdd_instalar', { ate: Date.now() + 14 * 864e5 }); fecharVeu(); toast('Tudo bem. Dá para instalar depois em Ajustes → Atualizações.'); },
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
   instalarApp: () => /Android/i.test(navigator.userAgent) && !noApp() ? ACOES.instApk() : pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
+  apkVer: () => checarApk(true, true),
   instApk: () => { ls.set('mdd_instalar', 'feito'); location.href = APK_URL; setTimeout(() => { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando o app… quando terminar, toque em Abrir'); }, 300); },
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
@@ -16514,14 +16515,16 @@ async function respostasPendentes() { const W = noApp() && window.Capacitor.Plug
   try { const r = await W.pendentes(); (r && r.lista || []).forEach(x => { if (x.txt) window.mddResponder(x.chat, x.txt); else window.mddLida(x.chat); }); } catch {} }
 setTimeout(function tentaPend() { if (E && E.chats && E.chats.length) respostasPendentes(); else if ((tentaPend.n = (tentaPend.n || 0) + 1) < 20) setTimeout(tentaPend, 3000); }, 4000);
 /* ----- App Android: avisa (uma vez por dia) quando sai uma versão nova do APK ----- */
-async function checarApk(forcar) { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.versao) return;
+async function checarApk(forcar, avisar) { if (!noApp()) return; const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.versao) { ls.set('mdd_apk_ver', ''); if (avisar) ACOES.instApk(); return; }
   const h = hojeIso(); if (!forcar && ls.get('mdd_apk_chk') === h) return; ls.set('mdd_apk_chk', h);
-  try { const atual = +((await W.versao()) || {}).nome || 0, r = await fetch('https://api.github.com/repos/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/tags/app-android', { cache: 'no-store' }); if (!r.ok) return;
+  try { const atual = +((await W.versao()) || {}).nome || 0; ls.set('mdd_apk_ver', atual ? String(atual) : ''); const r = await fetch('https://api.github.com/repos/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/tags/app-android', { cache: 'no-store' }); if (!r.ok) return;
     const m = String((await r.json()).body || '').match(/Versão (\d+)/), nova = m ? +m[1] : 0;
-    if (nova > atual && atual >= 90 && !$('veu').classList.contains('aberto')) abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Versão ${nova} do app</h2><p>Atualiza por cima, sem perder nada.</p>
+    if (avisar && !(nova > atual)) return toast(`Você já está na versão mais nova (${atual}) ✓`);
+    if (nova > atual && atual >= 90 && (avisar || !$('veu').classList.contains('aberto'))) abrirVeu(`<div class="inst"><img class="inst-ic" src="icone-192.png" alt=""><h2>Versão ${nova} do app</h2><p>Atualiza por cima, sem perder nada.</p>
       <div class="acoes"><button class="btn sec2" data-a="fechar">Agora não</button><button class="btn pri" data-a="instApk">${ic('down')} Atualizar</button></div></div>`, 'medio');
-  } catch {} }
+  } catch { if (avisar) toast('Sem conexão para ver se há versão nova.', true); } }
 setTimeout(() => checarApk(), 9000);
+if (noApp()) setTimeout(async () => { try { const W = window.Capacitor.Plugins.MeuDiaWidget; ls.set('mdd_apk_ver', W && W.versao ? String(((await W.versao()) || {}).nome || '') : ''); } catch {} }, 2500);
 /* ----- Dados dos widgets da tela inicial (Seu dia, Hoje, Hábitos, Planta, Viagem, Calendário) ----- */
 const WG_MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], WG_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const wgDia = k => +k.slice(8) + ' de ' + WG_MES[+k.slice(5, 7) - 1];
@@ -16619,7 +16622,7 @@ function telaAjustesFb() {
     E.travaOk ? ln('travaLiga', '', cor(0, '#0f766e', 'lock'), 'Bloquear com digital', sw(!!ls.get(TRAVA))) : '', E.travaOk && ls.get(TRAVA) ? ln('travaOnde', '', cor(0, '#0f766e', 'shield'), 'Onde pedir a digital', sub(travaResumo())) : ''])}
   ${g('Dados', [conv ? '' : ln('sincronizarAgora', '', cor(0, '#2563eb', 'refresh'), 'Sincronizar', sub(ultimaSync ? new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '')), ln('ajCopia', '', cor(0, '#0891b2', 'save'), 'Cópia de segurança'),
     conv ? '' : ln('baixarIcs', '', cor(0, '#2563eb', 'calendar'), 'Levar para o Google Agenda'), usaPresenca() ? ln('ajPdf', '', cor(0, '#dc2626', 'printer'), 'Mês em PDF') : ''])}
-  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), ln('instalarApp', '', cor(0, '#475569', 'down'), /Android/i.test(navigator.userAgent) && !noApp() && instalado() ? 'App Android' : 'Instalar app'), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}
+  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), (noApp() ? ln('apkVer', '', cor(0, '#475569', 'down'), 'App Android', sub(ls.get('mdd_apk_ver') ? 'versão ' + ls.get('mdd_apk_ver') : 'versão antiga')) : ln('instalarApp', '', cor(0, '#475569', 'down'), /Android/i.test(navigator.userAgent) && instalado() ? 'App Android' : 'Instalar app')), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}
   ${E.dono ? g('Dono', [ln('menuDono', '', cor(0, '#b45309', 'shield'), 'Painel'), uid ? ln('chCopiar', `data-v="${esc(uid)}"`, cor(0, '#64748b', 'copy'), 'Copiar seu ID') : '']) : ''}
   <div class="aj2-g">${ln('sairConta', '', cor(0, '#64748b', 'x'), 'Sair')}${conv ? '' : ln('abrirExcluir', 'style="color:#dc2626"', cor(0, '#dc2626', 'trash'), 'Excluir minha conta')}</div>`;
 }
