@@ -59,43 +59,13 @@ public class WidgetPlugin extends Plugin {
         } catch (Exception e) { call.reject("sem pendentes"); }
     }
 
-    /** Atualização do app: baixa o APK aqui dentro e abre a tela de instalar do Android (sem navegador, sem arquivo velho). */
+    /** Atualização do app (botão do site): o mesmo caminho da janela nativa. */
     @PluginMethod
     public void instalarApk(final PluginCall call) {
-        final String url = call.getString("url", "");
-        if (!url.startsWith("https://")) { call.reject("endereço inválido"); return; }
-        final android.content.Context ctx = getContext();
-        if (android.os.Build.VERSION.SDK_INT >= 26 && !ctx.getPackageManager().canRequestPackageInstalls()) {
-            // primeira vez: o Android pede para permitir que o Meu Dia instale atualizações
-            android.content.Intent it = new android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + ctx.getPackageName()));
-            it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-            ctx.startActivity(it);
-            com.getcapacitor.JSObject r = new com.getcapacitor.JSObject(); r.put("permissao", true); call.resolve(r);
-            return;
-        }
-        new Thread(() -> {
-            java.io.File dir = new java.io.File(ctx.getCacheDir(), "apk"), f = new java.io.File(dir, "MeuDia.apk");
-            try {
-                dir.mkdirs(); if (f.exists()) f.delete();
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                c.setInstanceFollowRedirects(true); c.setConnectTimeout(20000); c.setReadTimeout(30000);
-                int code = c.getResponseCode();
-                for (int i = 0; i < 5 && code >= 300 && code < 400; i++) { String loc = c.getHeaderField("Location"); c.disconnect(); c = (java.net.HttpURLConnection) new java.net.URL(loc).openConnection(); c.setConnectTimeout(20000); c.setReadTimeout(30000); code = c.getResponseCode(); }
-                if (code != 200) throw new java.io.IOException("HTTP " + code);
-                long tot = c.getContentLengthLong(), lido = 0; int ult = -1;
-                try (java.io.InputStream in = c.getInputStream(); java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
-                    byte[] b = new byte[65536]; int n;
-                    while ((n = in.read(b)) > 0) { out.write(b, 0, n); lido += n; int p = tot > 0 ? (int) (lido * 100 / tot) : -1; if (p != ult && p % 5 == 0) { ult = p; com.getcapacitor.JSObject e = new com.getcapacitor.JSObject(); e.put("p", p); notifyListeners("apk", e); } }
-                }
-                c.disconnect();
-                android.net.Uri u = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", f);
-                android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_VIEW);
-                it.setDataAndType(u, "application/vnd.android.package-archive");
-                it.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
-                ctx.startActivity(it);
-                call.resolve();
-            } catch (Exception e) { call.reject("Não deu para baixar: " + e.getMessage()); }
-        }).start();
+        final android.app.Activity a = getActivity();
+        if (a == null) { call.reject("sem tela"); return; }
+        a.runOnUiThread(() -> Atualizador.iniciar(a));
+        com.getcapacitor.JSObject r = new com.getcapacitor.JSObject(); r.put("nativo", true); call.resolve(r);
     }
 
     /** Versão instalada do app Android (para o site avisar quando houver uma nova). */

@@ -73,7 +73,7 @@ public class MainActivity extends BridgeActivity {
     };
 
     @Override
-    public void onResume() { super.onResume(); relogio.removeCallbacks(checaCor); if (!siteAvisa) relogio.postDelayed(checaCor, 600); }
+    public void onResume() { super.onResume(); relogio.removeCallbacks(checaCor); if (!siteAvisa) relogio.postDelayed(checaCor, 600); Atualizador.conferir(this); }
 
     /** Chamado pelo site (plugin MeuDiaWidget.cor) quando o tema muda. */
     public void corDoSite(String r) {
