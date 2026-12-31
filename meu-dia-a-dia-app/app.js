@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '488', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '489', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7177,7 +7177,7 @@ const ACOES = {
     const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget;
     if (W && W.instalarApk) { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando a atualização…');
       try { if (!instApk.ouvindo && W.addListener) { instApk.ouvindo = 1; W.addListener('apk', e => { if (e && e.p >= 0 && e.p < 100 && e.p % 20 === 0) toast(`Baixando a atualização… ${e.p}%`); }); } } catch {}
-      W.instalarApk({ url: APK_URL + '?v=' + Date.now() }).then(r => { if (r && r.permissao) toast('Permita que o Meu Dia instale atualizações e toque em Atualizar de novo'); else toast('Toque em Atualizar na tela do Android'); })
+      W.instalarApk({ url: APK_URL + '?v=' + Date.now() }).then(r => { if (r && r.nativo) return; if (r && r.permissao) toast('Permita que o Meu Dia instale atualizações e toque em Atualizar de novo'); else toast('Toque em Atualizar na tela do Android'); })
         .catch(e => { toast((e && e.message) || 'Não deu para baixar agora', true); });
       return; }
     location.href = APK_URL; setTimeout(() => { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando o app… quando terminar, toque em Abrir'); }, 300); },
