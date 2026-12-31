@@ -7465,3 +7465,23 @@
   .sec-atal { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
   .sec-atal button { padding: 7px 12px; }
   .sec-atal button:last-child { margin-right: 22px; }
+  /* Resumo numa faixa só, igual em todas as telas (Leitura, Filmes, Metas, Lugares, Diário, Treinos) */
+  #main .faixa { display: flex; align-items: stretch; padding: 11px 4px; margin: 2px 0 14px; border-radius: 18px; background: color-mix(in srgb, var(--card) 78%, transparent) !important; border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--tx); }
+  #main .faixa > div { flex: 1; text-align: center; min-width: 0; padding: 0 4px; position: relative; }
+  #main .faixa > div + div::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: var(--line); }
+  #main .faixa b { font-size: 19px; font-weight: 800; line-height: 1.15; display: block; }
+  #main .faixa b.pos { color: var(--acct, var(--acc)); }
+  #main .faixa small { display: block; font-size: 10.5px; font-weight: 700; color: var(--sub); letter-spacing: .2px; margin-top: 2px; }
+  #main .faixa.gy-st > div small { text-transform: none; }
+  /* Capa desenhada (livro sem imagem) */
+  .cover.gerada { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 10% 9%; overflow: hidden; background: linear-gradient(155deg, color-mix(in srgb, var(--c1) 88%, #fff), var(--c1) 45%, color-mix(in srgb, var(--c1) 60%, #000)); color: #fff; container-type: inline-size; }
+  .cover.gerada .cg-f { position: absolute; inset: 6%; border: 1.5px solid rgba(255,255,255,.35); border-radius: 4px; pointer-events: none; }
+  .cover.gerada::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7%; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0)); }
+  .cover.gerada .cg-t { position: relative; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: clamp(9px, 14cqw, 22px); line-height: 1.12; overflow-wrap: break-word; hyphens: none; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .cover.gerada .cg-a { position: relative; font-size: clamp(6px, 7.5cqw, 11px); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .cover.gerada svg { display: none; }
+  /* Pôster desenhado (filme/série sem imagem) */
+  .fm-cont .bg.pg { background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--c1) 70%, #fff) 0, transparent 55%), linear-gradient(160deg, var(--c1), color-mix(in srgb, var(--c1) 45%, #000)) !important; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .fm-cont .bg.pg .pg-t { font-family: Georgia, serif; font-size: 38px; font-weight: 700; color: rgba(255,255,255,.16); transform: rotate(-8deg); white-space: nowrap; letter-spacing: -.02em; }
+  body #main .faixa > div { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 4px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body #main .faixa { gap: 0 !important; }
