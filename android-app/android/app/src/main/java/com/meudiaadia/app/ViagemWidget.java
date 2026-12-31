@@ -28,6 +28,8 @@ public class ViagemWidget extends AppWidgetProvider {
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_viagem);
+        android.graphics.Bitmap foto = WidgetDados.imagem(ctx, "viagem");
+        if (foto != null) v.setImageViewBitmap(R.id.fundo, foto);
         JSONObject g = WidgetDados.dados(ctx).optJSONObject("viagem");
         String hoje = WidgetDados.hoje();
         if (g != null && g.optString("fim", "").compareTo(hoje) < 0) g = null;
