@@ -11,7 +11,7 @@ import org.json.JSONObject;
 /** Widget Hábitos: tocar num hábito marca (ou desmarca) sem abrir o app. */
 public class HabitosWidget extends AppWidgetProvider {
     static final int[] LIN = {R.id.k1, R.id.k2, R.id.k3, R.id.k4, R.id.k5}, CK = {R.id.kc1, R.id.kc2, R.id.kc3, R.id.kc4, R.id.kc5}, NM = {R.id.kn1, R.id.kn2, R.id.kn3, R.id.kn4, R.id.kn5};
-    static final int[][] TAMANHOS = {{110, 40}, {110, 95}, {110, 125}, {110, 155}, {110, 185}, {110, 215}};
+    static final int[][] TAMANHOS = {{110, 40}, {110, 85}, {110, 110}, {110, 135}, {110, 160}};
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) { for (int id : ids) mgr.updateAppWidget(id, WidgetDados.porTamanho(mgr, id, t -> montar(ctx, t), TAMANHOS)); }
@@ -41,7 +41,7 @@ public class HabitosWidget extends AppWidgetProvider {
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_habitos);
-        linhas(ctx, v, Math.max(1, Math.min(5, (t[1] - 50) / 30)), 5);
+        linhas(ctx, v, Math.max(1, Math.min(5, (t[1] - 35) / 25)), 5);
         v.setOnClickPendingIntent(R.id.raiz, WidgetDados.abrir(ctx, "habitos"));
         return v;
     }

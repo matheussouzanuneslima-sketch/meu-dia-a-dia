@@ -43,7 +43,7 @@ public class CalendarioWidget extends AppWidgetProvider {
 
     static int id(Context ctx, String nome) { return ctx.getResources().getIdentifier(nome, "id", ctx.getPackageName()); }
 
-    static final int[][] TAMANHOS = {{180, 250}};
+    static final int[][] TAMANHOS = {{180, 170}, {180, 250}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_calendario);
@@ -70,7 +70,10 @@ public class CalendarioWidget extends AppWidgetProvider {
             n++;
         }
         for (int i = n; i < 2; i++) v.setViewVisibility(EV[i], View.GONE);
-        v.setViewVisibility(R.id.evazio, n == 0 ? View.VISIBLE : View.GONE);
+        boolean compacto = t[1] < 230; // 3x3: só o dia em cima, o mês ganha o espaço
+        if (compacto) { for (int i = 0; i < 2; i++) v.setViewVisibility(EV[i], View.GONE); }
+        v.setTextViewTextSize(R.id.dnum, android.util.TypedValue.COMPLEX_UNIT_SP, compacto ? 22 : 30);
+        v.setViewVisibility(R.id.evazio, n == 0 && !compacto ? View.VISIBLE : View.GONE);
         v.setTextViewText(R.id.evazio, WidgetDados.deHoje(ctx) ? "Nada marcado" : "Abra o app");
 
         // o mês
