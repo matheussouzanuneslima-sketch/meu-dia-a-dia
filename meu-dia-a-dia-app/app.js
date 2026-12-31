@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '492', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '493', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17120,13 +17120,19 @@ function ntImgBarra(fig) {
   ntImgFecha(); const bar = document.createElement('div'); bar.id = 'nbImgBar'; bar.className = 'nb-imgbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Imagem');
   const w = fig.style.width || '', al = (fig.className.match(/\bal-(e|c|d)\b/) || [])[1] || 'c';
   bar.innerHTML = [['w:25%', '25%'], ['w:50%', '50%'], ['w:100%', '100%'], ['w:full', 'Inteira']].map(([k, t]) => `<button data-ntimg="${k}" class="${(k === 'w:full' ? fig.classList.contains('larga') : !fig.classList.contains('larga') && (w || '100%') === k.slice(2)) ? 'on' : ''}">${t}</button>`).join('')
-    + '<i class="nb-fs"></i>' + [['al:e', '⟸', 'À esquerda'], ['al:c', '⟺', 'No centro'], ['al:d', '⟹', 'À direita']].map(([k, t, n]) => `<button data-ntimg="${k}" class="${al === k.slice(3) ? 'on' : ''}" aria-label="${n}" title="${n}">${t}</button>`).join('')
-    + `<i class="nb-fs"></i><button data-ntimg="cap" title="Legenda">Aa</button><button data-ntimg="ver" aria-label="Ver em tela cheia" title="Ver em tela cheia">⤢</button><button data-ntimg="del" aria-label="Apagar imagem" title="Apagar imagem">✕</button>`;
+    + '<i class="nb-fs"></i>' + [['al:e', '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>', 'À esquerda'], ['al:c', '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>', 'No centro'], ['al:d', '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>', 'À direita']].map(([k, t, n]) => `<button data-ntimg="${k}" class="ic ${al === k.slice(3) ? 'on' : ''}" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${t}</svg></button>`).join('')
+    + `<i class="nb-fs"></i><button data-ntimg="cap" title="Legenda">Aa</button><button data-ntimg="ver" class="ic" aria-label="Ver em tela cheia" title="Ver em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><button data-ntimg="del" class="ic" aria-label="Apagar imagem" title="Apagar imagem">${ic('trash')}</button>`;
   bar.addEventListener('mousedown', e => e.preventDefault()); document.body.appendChild(bar);
   const sel = document.createElement('div'); sel.id = 'nbImgSel'; sel.className = 'nb-imgsel'; sel.innerHTML = '<i class="nb-imgh" title="Arraste para mudar o tamanho"></i>'; document.body.appendChild(sel);
-  const pos = () => { if (!fig.isConnected) return ntImgFecha(); const r = (fig.querySelector('img') || fig).getBoundingClientRect(); Object.assign(sel.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-    const bw = bar.offsetWidth; bar.style.left = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)) + 'px'; bar.style.top = Math.max(8, r.top - bar.offsetHeight - 8) + 'px'; };
-  pos(); const pn = fig.closest('.painel'); const onSc = () => pos(); pn && pn.addEventListener('scroll', onSc, { passive: true });
+  let ult = '';
+  const pos = () => { const doc = $('ntDoc'); if (!fig.isConnected || !doc || !doc.contains(fig) || !doc.offsetParent) return ntImgFecha();
+    const z = parseFloat(document.documentElement.style.zoom) || 1, r0 = (fig.querySelector('img') || fig).getBoundingClientRect(), r = { left: r0.left / z, top: r0.top / z, width: r0.width / z, height: r0.height / z }, W = innerWidth / z, H = innerHeight / z;
+    const k = [r.left, r.top, r.width, r.height, W, H].map(Math.round).join(); if (k === ult) return; ult = k;
+    Object.assign(sel.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    const longe = r.top + r.height < 40 || r.top > H - 40; bar.style.visibility = sel.style.visibility = longe ? 'hidden' : '';
+    const bw = bar.offsetWidth, bh = bar.offsetHeight; bar.style.left = Math.max(8, Math.min(W - bw - 8, r.left + r.width / 2 - bw / 2)) + 'px';
+    bar.style.top = (r.top - bh - 8 >= 60 ? r.top - bh - 8 : Math.max(60, Math.min(H - bh - 90, r.top + 8))) + 'px'; };
+  pos(); let raf = 0; const loop = () => { pos(); if (raf) raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop);
   const fim = () => { salvarDoc(); pos(); };
   bar.addEventListener('click', e => { const b = e.target.closest('[data-ntimg]'); if (!b) return; const [k, v] = b.dataset.ntimg.split(':');
     if (k === 'w') { fig.classList.toggle('larga', v === 'full'); fig.style.width = v === 'full' || v === '100%' ? '' : v; } if (k === 'al') { fig.classList.remove('al-e', 'al-c', 'al-d'); if (v !== 'c') fig.classList.add('al-' + v); }
@@ -17134,11 +17140,11 @@ function ntImgBarra(fig) {
     if (k === 'ver') { ntImgFecha(); return ntGaleria(fig.querySelector('img')); } if (k === 'del') { const p = fig.nextElementSibling; fig.remove(); ntImgFecha(); if (p) caretEm(p, false); salvarDoc(); return; }
     ntImgBarra(fig); fim(); });
   sel.querySelector('.nb-imgh').addEventListener('pointerdown', e => { e.preventDefault(); const h = e.currentTarget, dw = $('ntDoc').getBoundingClientRect().width, x0 = e.clientX, w0 = (fig.querySelector('img') || fig).getBoundingClientRect().width; h.setPointerCapture(e.pointerId);
-    const mv = ev => { const pct = Math.max(15, Math.min(100, Math.round((w0 + ev.clientX - x0) / dw * 100))); fig.classList.remove('larga'); fig.style.width = pct >= 99 ? '' : pct + '%'; pos(); };
+    const mv = ev => { const pct = Math.max(15, Math.min(100, Math.round((w0 + ev.clientX - x0) / dw * 100))); ult = ''; fig.classList.remove('larga'); fig.style.width = pct >= 99 ? '' : pct + '%'; pos(); };
     const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); fim(); ntImgBarra(fig); }; h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); });
   const fora = e => { if (!e.target.closest('#nbImgBar, #nbImgSel') && !(e.target.closest('figure.nb-img') === fig)) ntImgFecha(); };
   const tm = setTimeout(() => document.addEventListener('pointerdown', fora, true), 0);
-  ntImgSolta = () => { clearTimeout(tm); pn && pn.removeEventListener('scroll', onSc); document.removeEventListener('pointerdown', fora, true); };
+  ntImgSolta = () => { clearTimeout(tm); cancelAnimationFrame(raf); raf = 0; document.removeEventListener('pointerdown', fora, true); };
 }
 function ntGaleria(img0) {
   const d = $('ntDoc'), imgs = d ? [...d.querySelectorAll('figure.nb-img img')].filter(i => i.src) : [img0]; let i = Math.max(0, imgs.indexOf(img0)); if (!imgs.length) return;
