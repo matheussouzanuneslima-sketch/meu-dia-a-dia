@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '486', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '487', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16644,7 +16644,7 @@ function telaAjustesFb() {
     E.travaOk ? ln('travaLiga', '', cor(0, '#0f766e', 'lock'), 'Bloquear com digital', sw(!!ls.get(TRAVA))) : '', E.travaOk && ls.get(TRAVA) ? ln('travaOnde', '', cor(0, '#0f766e', 'shield'), 'Onde pedir a digital', sub(travaResumo())) : ''])}
   ${g('Dados', [conv ? '' : ln('sincronizarAgora', '', cor(0, '#2563eb', 'refresh'), 'Sincronizar', sub(ultimaSync ? new Date(ultimaSync).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '')), ln('ajCopia', '', cor(0, '#0891b2', 'save'), 'Cópia de segurança'),
     conv ? '' : ln('baixarIcs', '', cor(0, '#2563eb', 'calendar'), 'Levar para o Google Agenda'), usaPresenca() ? ln('ajPdf', '', cor(0, '#dc2626', 'printer'), 'Mês em PDF') : ''])}
-  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), (noApp() ? ln('apkVer', '', cor(0, '#475569', 'down'), 'App Android', sub(ls.get('mdd_apk_ver') ? 'versão ' + ls.get('mdd_apk_ver') : 'versão antiga')) : ln('instalarApp', '', cor(0, '#475569', 'down'), /Android/i.test(navigator.userAgent) && instalado() ? 'App Android' : 'Instalar app')), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('versão ' + VERSAO_NOME))])}
+  ${g('Ajuda', [ln('ir', 'data-v="manual"', cor(0, '#c2410c', 'book'), 'Manual'), conv ? '' : ln('suporte', '', cor(0, '#0284c7', 'mail'), 'Falar com o Adm'), ln('convidar', '', cor(0, '#9333ea', 'users'), 'Convidar alguém'), (noApp() ? ln('apkVer', '', cor(0, '#475569', 'down'), 'App Android', sub(ls.get('mdd_apk_ver') ? 'versão ' + ls.get('mdd_apk_ver') : 'versão antiga')) : ln('instalarApp', '', cor(0, '#475569', 'down'), /Android/i.test(navigator.userAgent) && instalado() ? 'App Android' : 'Instalar app')), ln('procurarAtualizacao', '', cor(0, '#16a34a', 'refresh'), 'Atualizar', sub('publicação ' + VERSAO_NOME))])}
   ${E.dono ? g('Dono', [ln('menuDono', '', cor(0, '#b45309', 'shield'), 'Painel'), uid ? ln('chCopiar', `data-v="${esc(uid)}"`, cor(0, '#64748b', 'copy'), 'Copiar seu ID') : '']) : ''}
   <div class="aj2-g">${ln('sairConta', '', cor(0, '#64748b', 'x'), 'Sair')}${conv ? '' : ln('abrirExcluir', 'style="color:#dc2626"', cor(0, '#dc2626', 'trash'), 'Excluir minha conta')}</div>`;
 }
