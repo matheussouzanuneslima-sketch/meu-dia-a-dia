@@ -95,4 +95,6 @@
     <!-- Avisos agendados (remédios, compromissos, lembretes) chegam mesmo com o app fechado -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- o app baixa e instala as próprias atualizações (com a permissão do usuário) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 </manifest>
