@@ -7456,3 +7456,12 @@
   @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .e3-anel::before { background: #2a2234; } }
   .e3-anel b { color: inherit; }
   .ent3 { min-height: calc(100dvh / var(--zoom, 1)); } /* com o texto menor (zoom), a entrada continua ocupando a tela toda */
+  /* Topos sem frase de descrição */
+  .top .hello small:empty, .cabeca .mesano:empty { display: none; }
+  /* Títulos de seção: o mesmo padrão em todas as telas (barrinha na cor do tema) */
+  #main :is(.tsec, .sh2) > b:first-child { display: inline-flex; align-items: center; gap: 9px; }
+  #main :is(.tsec, .sh2) > b:first-child::before { content: ''; width: 5px; height: 18px; border-radius: 3px; background: linear-gradient(var(--acc, #e0703c), color-mix(in srgb, var(--acc, #e0703c) 55%, #f6c26b)); flex: none; }
+  /* Abas das Finanças: um pouco mais de respiro e um esmaecido no fim, mostrando que dá para deslizar */
+  .sec-atal { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .sec-atal button { padding: 7px 12px; }
+  .sec-atal button:last-child { margin-right: 22px; }

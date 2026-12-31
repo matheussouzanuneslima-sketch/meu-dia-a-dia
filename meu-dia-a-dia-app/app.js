@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '490', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '491', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -2308,7 +2308,7 @@ async function mosaicoImagem(ano) {
 function telaHabitos() {
   const hoje = hojeIso(), hab = habitosAtivos(), feitos = hab.filter(h => feito(hoje, h.ID)).length, p = pctSemana(inicioSemana(hoje));
   const melhor = hab.map(h => ({ h, n: parseInt(sequencia(h), 10) || 0, sem: !!metaSemana(h) })).sort((a, b) => b.n - a.n)[0];
-  return `${cabeca('Hábitos', 'Rotina, semana e to-dos', `<button class="jd-topo" data-a="jardimAbre" aria-label="Abrir o jardim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg><span>Jardim</span></button>`)}
+  return `${cabeca('Hábitos', '', `<button class="jd-topo" data-a="jardimAbre" aria-label="Abrir o jardim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg><span>Jardim</span></button>`)}
   ${widgetSequencia(hab, feitos, p, melhor, hoje)}
   ${cartaoJardim()}
   <div class="hab-grid"><div class="hab-esq">${rotinaGrade()}${secaoDupla()}${mapaHabitos()}</div><div class="hab-dir">${secaoHabitos('todo')}</div></div>`;
@@ -3811,7 +3811,7 @@ function telaCursos(semCab) {
   const cont = s => cs.filter(c => c.Status === s).length;
   const vis = cs.filter(c => f === 'Todos' || c.Status === f);
   const plats = [...new Set(vis.map(c => c.Plataforma || 'Outros'))];
-  return `${semCab ? '' : cab('Cursos livres', 'Cursos', botao('+ Curso', 'novoCurso'))}
+  return `${semCab ? '' : cab('', 'Cursos', botao('+ Curso', 'novoCurso'))}
   <div class="chips">${['Todos', 'Cursando', 'A fazer', 'Concluído'].map(s => `<button class="chip ${f === s ? 'on' : ''}" data-a="fCursos" data-v="${s}">${s} ${s === 'Todos' ? cs.length : cont(s)}</button>`).join('')}</div>
   <div class="grid g2">${plats.map(p => { const lista = vis.filter(c => (c.Plataforma || 'Outros') === p); const link = (cs.find(c => c.Plataforma === p && c.Link) || {}).Link;
     return `<div class="card"><div class="sec">${esc(p)}${link ? `<a class="lk" href="${esc(urlSegura(link))}" target="_blank" rel="noopener">Abrir portal ↗</a>` : ''}</div>
@@ -5061,7 +5061,7 @@ function telaAjustesBase() {
   const est = !a ? '<span class="pill pn">Verificando…</span>' : a.erro ? '<span class="pill pr">Sem permissão</span>' : a.ativo ? '<span class="pill pg">Ligados</span>' : '<span class="pill pn">Desligados</span>';
   const linha = (titulo, valor, acao, extra = '') => `<div class="cfg" data-a="${acao}" ${extra}><div class="t"><b>${titulo}</b><small>${valor}</small></div><span class="nota">›</span></div>`;
   const ocultos = ocultosInicio().length;
-  return `${cab('Seu app, do seu jeito', 'Ajustes')}
+  return `${cab('', 'Ajustes')}
   <div class="grid g2">
     <div class="grid">
       ${modoFirebase() ? '' : `<div class="card"><div class="sec">Você</div>
@@ -5432,7 +5432,7 @@ function telaDiario() {
   const cont = [1, 2, 3, 4, 5].map(n => comHumor.filter(d => num(d.Humor) === n).length);
   const lembra = [[somaMes(hoje.slice(0, 7), -12) + hoje.slice(7), 'Há 1 ano'], [somaMes(hoje.slice(0, 7), -1) + hoje.slice(7), 'Há 1 mês'], [somaDias(hoje, -7), 'Há 1 semana']]
     .map(([k, l]) => ({ l, d: T('Diario').find(y => y.Data === k && (y.Texto || num(y.Humor))) })).filter(x => x.d);
-  return `${cab('Humor e anotações do dia', 'Diário', botao('Escrever hoje', 'escreverDiario', `data-d="${hoje}"`))}
+  return `${cab('', 'Diário', botao('Escrever hoje', 'escreverDiario', `data-d="${hoje}"`))}
   <div class="grid g2">
     <div class="grid">
       <div class="card" data-swipe="mesDiario"><div class="mhead"><b>${nomeMes(ym)}</b><div class="arrows so-pc"><button data-a="mesDiario" data-n="-1" aria-label="Mês anterior">‹</button><button data-a="mesDiario" data-n="1" aria-label="Próximo mês">›</button></div><span class="so-cel s-dica">${ic('chevl')} arraste ${ic('chev')}</span></div>${cal}
@@ -12067,7 +12067,7 @@ function telaJogos() {
   const card = (a, cls, titulo, sub, info, arte) => { const b = `<button class="jgc ${cls}" data-a="${a}"><span class="jgc-arte">${arte}</span><span class="jgc-tx"><b>${titulo}</b></span><span class="jgc-ir">${ic('chev')}</span></button>`;
     return b; };
   const eu = meuUid(), vez = (E.partidas || []).filter(p => p.vez === eu && !p.fim).length; if (modoFirebase() && !convidado()) ligarPartidas();
-  return `${cabeca('Jogos', 'Para passar o tempo, até sem internet', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
+  return `${cabeca('Jogos', '', modoFirebase() && !convidado() ? `<button class="ibtn" data-a="verPlacar" aria-label="Placar com amigos" title="Placar com amigos">${ic('trophy')}</button>` : '')}
   <button class="jg-on" data-a="jgOnline"><span>${ic('globe')}</span><span class="t"><b>Jogar com alguém</b><small>${vez ? 'Tem partida esperando você' : (E.partidas || []).length ? plural((E.partidas || []).length, 'partida online', 'partidas online') : 'Online ou a dois no mesmo celular'}</small></span>${vez ? `<em>${vez} sua vez</em>` : ic('chev')}</button>
   <div class="jg-at">${jgDesafioCard()}<button data-a="jgNumeros">${ic('target')}<b>Números</b></button><button data-a="jgConquistas">${ic('trophy')}<b>Conquistas</b><em>${jgConqs().filter(c => c.ok).length}/${JG_CONQ.length}</em></button><button data-a="jgManuais">${ic('book')}<b>Como jogar</b></button></div>
   <div class="jg-lista">
@@ -14112,7 +14112,7 @@ function telaJardim() {
   const guardados = ed ? `<div class="card jd-guard"><div class="tsec"><b>Guardados</b><small>Toque para colocar nesta ilha</small></div>${off.length || decoG.length ? `<div class="jd-col3">${(() => { const gr = {}; decoG.forEach(([k, v]) => { const g = v.t ? 't:' + v.t : 'k:' + k; (gr[g] = gr[g] || []).push([k, v]); });
       return Object.values(gr).map(l => { const [k, v] = l[0]; return `<button data-a="jdPorDeco" data-v="${esc(k)}">${v.f ? `<span class="m3d pronto"><img class="ok" src="${v.f}" alt=""></span>` : `<span class="m3d jd-dc">${ic('box')}</span>`}<small>${esc(TIPO_NOME[v.t] || 'Enfeite')}</small>${l.length > 1 ? `<i class="lj-n">${l.length}</i>` : ''}</button>`; }).join(''); })()}${jdAgrupa(off).map(([k, n]) => `<button class="${plPode(plEsp(k), amb) && (!k.startsWith('ani:') || aniPode(aniId(k), amb)) ? '' : 'bloq'}" data-a="jdPor" data-v="${esc(k)}">${img3d(k.startsWith('pl:') ? 'sem:' + k.split(':')[1] : k === 'atual' ? 'sem:' + (jardimPlanta() || {}).e : k.startsWith('ani:') ? 'ani:' + aniId(k) + (jdCores()[k] ? ':' + jdCores()[k] : '') : k)}<small>${esc(jdNomeK(k))}</small>${n > 1 ? `<i class="lj-n">${n}</i>` : ''}</button>`).join('')}</div>` : '<p class="nota">Nada guardado. Escolha algo no jardim e toque em Guardar para tirar dele.</p>'}${(() => { const bichos = LOJA.animais.map(x => x[0]).filter(id => E.dono || lojaDados().t.includes('ani:' + id)), bio = jdBio(il[cur]);
     bichos.sort((a, b) => aniPode(b, bio) - aniPode(a, bio)); return bichos.length ? `<div class="tsec"><b>Bichos</b><small>${JD_MAX_ANI} por habitat</small></div><div class="jd-col3">${bichos.flatMap(id => { const pode = aniPode(id, bio); return [...Array(nCoresAni(id))].map((_, c) => `<button class="${pode ? '' : 'bloq'}" data-a="jdBicho" data-v="${id}" data-c="${c}">${img3d('ani:' + id + (c ? ':' + c : ''))}<small>${esc(JD_NOMES()[id] || id)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`); }).join('')}</div>` : ''; })()}${(() => { const esp = (E.dono ? Object.keys(JARDIM_ESP) : Object.keys(cont)).sort((a, b) => plPode(b, jdBio(il[cur])) - plPode(a, jdBio(il[cur]))); return esp.length ? `<div class="tsec"><b>Plantas</b><small>Toque para plantar mais uma</small></div><div class="jd-col3">${esp.map(e => { const pode = plPode(e, jdBio(il[cur])); return `<button class="${pode ? '' : 'bloq'}" data-a="jdCopia" data-v="${esc(e)}">${img3d('sem:' + e)}<small>${esc(e)}</small>${pode ? '' : `<em>${ic('lock')} Bloqueado neste bioma</em>`}</button>`; }).join('')}</div>` : ''; })()}${il.length > 1 ? `<button class="jd-vende" data-a="jdVender">Vender esta ilha · ${MOEDA} ${jdValorIlha(ambId).total}</button>` : ''}</div>` : '';
-  return `<div class="cabeca jd-cab"><button class="jd-vt" data-a="jdVoltar" aria-label="Voltar">${ic('chevl')}</button><div style="min-width:0;flex:1"><h1>Jardim</h1><div class="mesano">Cresce com os seus hábitos</div></div><div class="topo-acoes"><button class="jd-loja" data-a="loja">${ic('cart')}<span>Loja</span></button>${chipMoedas()}</div></div>
+  return `<div class="cabeca jd-cab"><button class="jd-vt" data-a="jdVoltar" aria-label="Voltar">${ic('chevl')}</button><div style="min-width:0;flex:1"><h1>Jardim</h1></div><div class="topo-acoes"><button class="jd-loja" data-a="loja">${ic('cart')}<span>Loja</span></button>${chipMoedas()}</div></div>
   <div class="jd-ws ${ed ? 'ed' : ''}"><div class="jd-palco b-${amb} ${noite ? 'noite' : ''} ${ed ? 'editando' : ''}" id="jdPalcoW"><div id="jdPalco" class="jd-host"></div>
     <div class="jd-clima" aria-hidden="true"></div><div class="jd-ctl"><button data-a="jdNoite" aria-label="${noite ? 'Dia' : 'Noite'}">${ic(noite ? 'sun' : 'moon')}</button><button data-a="jdFoto" aria-label="Salvar foto">${ic('camera')}</button><button data-a="jdEditar" class="${ed ? 'on' : ''}" aria-label="Arrumar o jardim">${ic(ed ? 'check' : 'pen')}</button></div>
     <div class="jd-nav"><button data-a="jdIr" data-v="-1" aria-label="Ilha anterior" ${cur <= 0 ? 'disabled' : ''}>${ic('chevl')}</button><span><b id="jdNome">${esc(jdIlhaNome(ambId))}</b><small id="jdNum">${il.length > 1 ? `${cur + 1} de ${il.length}` : ''}</small></span><button data-a="jdIr" data-v="1" aria-label="Próxima ilha" ${cur >= il.length - 1 ? 'disabled' : ''}>${ic('chev')}</button></div>
