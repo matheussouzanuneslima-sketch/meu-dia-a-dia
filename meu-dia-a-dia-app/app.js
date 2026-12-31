@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '491', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '492', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -3838,7 +3838,9 @@ const CORES_LIVRO = ['#0b4f6c', '#7c3aed', '#0d9488', '#ea580c', '#be123c', '#43
 const corLivro = l => l.Cor || CORES_LIVRO[[...String(l.Titulo)].reduce((a, c) => a + c.charCodeAt(0), 0) % CORES_LIVRO.length];
 const capa = l => l.Capa
   ? `<div class="cover img" style="background-image:url('${urlCss(l.Capa)}');background-color:${corLivro(l)}" role="img" aria-label="${esc(l.Titulo)}"></div>`
-  : `<div class="cover vazia" style="background:linear-gradient(160deg,${corLivro(l)},${corLivro(l)}cc)" role="img" aria-label="${esc(l.Titulo)}">${ic('book')}</div>`;
+  : capaGerada(l.Titulo, l.Autor, corLivro(l));
+/** Capa desenhada quando não há imagem: título em destaque, autor embaixo, cores do próprio livro. */
+function capaGerada(tit, aut, cor) { return `<div class="cover gerada" style="--c1:${cor}" role="img" aria-label="${esc(tit)}"><i class="cg-f"></i><b class="cg-t">${esc(tit || 'Sem título')}</b>${aut ? `<small class="cg-a">${esc(aut)}</small>` : ''}</div>`; }
 function telaLeitura() {
   setTimeout(() => conferirCapas('Livros'), 1500);
   const ls = T('Livros'), ano = hojeIso().slice(0, 4);
@@ -3881,7 +3883,7 @@ function telaFilmes() {
   const aba = E.abaFilmes || 'Todos', tipo = E.tipoFilmes || 'Todos';
   const lista = fs.filter(f => (aba === 'Todos' || f.Status === aba) && (tipo === 'Todos' || tipoFilme(f) === tipo))
     .sort((a, b) => (b.Status === 'Assistindo') - (a.Status === 'Assistindo') || String(b.Data || '').localeCompare(String(a.Data || '')) || String(a.Titulo).localeCompare(String(b.Titulo)));
-  const cont = f => `<div class="fm-cont" data-a="verFilme" data-id="${esc(f.ID)}">${f.Capa ? `<div class="bg" style="background-image:url('${urlCss(f.Capa)}')"></div>` : `<div class="bg" style="background:linear-gradient(135deg,${corLivro(f)},#111)"></div>`}
+  const cont = f => `<div class="fm-cont" data-a="verFilme" data-id="${esc(f.ID)}">${f.Capa ? `<div class="bg" style="background-image:url('${urlCss(f.Capa)}')"></div>` : `<div class="bg pg" style="--c1:${corLivro(f)}"><b class="pg-t">${esc(f.Titulo)}</b></div>`}
       <div class="tx"><small>SÉRIE${f.Onde ? ' · ' + esc(f.Onde).toUpperCase() : ''}</small><b>${esc(f.Titulo)}</b></div></div>`;
   return `${cabeca('Filmes e séries', '', `<button class="ibtn rl-ico" data-a="roleta" aria-label="Sortear o que assistir" title="O que assistir hoje?">${ic('dice')}</button>`)}
   <div class="faixa"><div><b>${vistosAno}</b><small>Em ${ano}</small></div><div><b>${vendo.length}</b><small>Assistindo</small></div><div><b>${fila}</b><small>Na lista</small></div><div><b class="pos">${media == null ? '—' : media.toFixed(1).replace('.', ',')}</b><small>Nota</small></div></div>
@@ -4225,8 +4227,8 @@ function telaMetas() {
   <div class="mt4-g" data-ordem="metas">${resto.map(x => { const [i, c] = ar(x); return `<div class="card mt4-c" data-oid="${x.a}:${esc(x.id)}" data-a="${x.a}" data-id="${esc(x.id)}">
     <div class="mt4-top">${x.a === 'verDesejo' ? cofrinho(x.p, c) : tile(i, c)}${x.mais ? `<button class="maisq" data-a="metaMais" data-id="${esc(x.id)}" aria-label="Somar 1">+1</button>` : x.feita ? `<span class="pct">${ic('check')}</span>` : ''}</div>
     <b>${esc(x.nome)}</b><small>${x.val}</small>${bar(x.p, c)}<span class="mt4-p">${x.p}%</span></div>`; }).join('')}
-    ${f === 'Concluídas' ? '' : `<button class="mt4-nova" data-a="novaMetaGeral">${ic('plus')}<b>Nova meta</b></button>`}</div>
-  ${!vis.length ? '<div class="card vazio">Nenhuma meta aqui.</div>' : ''}`;
+    ${f === 'Concluídas' || !vis.length ? '' : `<button class="mt4-nova" data-a="novaMetaGeral">${ic('plus')}<b>Nova meta</b></button>`}</div>
+  ${!vis.length ? (f === 'Concluídas' ? `<div class="card vazio vz2">${ic('target')}<b>Nenhuma meta concluída ainda</b></div>` : vazioAcao('target', 'Nenhuma meta aqui', 'novaMetaGeral', 'Nova meta', 1)) : ''}`;
 }
 function abrirNovaMeta() {
   abrirVeu(`<h2>Nova meta</h2><div class="sub">Que tipo de meta?</div>
@@ -4304,7 +4306,8 @@ function resultadosLugares() {
 }
 function telaLugares() {
   const ls = T('Lugares'), cats = catsLugar().concat(ls.map(l => l.Categoria).filter(c => c && !catsLugar().includes(c))).filter((c, k, a) => a.indexOf(c) === k && ls.some(l => l.Categoria === c));
-  return `${cabeca('Lugares', ls.length ? `${ls.filter(l => l.Status !== 'Visitado').length} quero ir · ${ls.filter(l => l.Status === 'Visitado').length} visitados` : '', `<button class="ibtn" data-a="lgCats" aria-label="Categorias" title="Categorias">${ic('list')}</button>` + (ls.length ? `<button class="ibtn" data-a="mapaLugares" aria-label="Ver no mapa" title="Ver no mapa">${ic('map')}</button>` : ''))}
+  return `${cabeca('Lugares', '', `<button class="ibtn" data-a="lgCats" aria-label="Categorias" title="Categorias">${ic('list')}</button>` + (ls.length ? `<button class="ibtn" data-a="mapaLugares" aria-label="Ver no mapa" title="Ver no mapa">${ic('map')}</button>` : ''))}
+  ${ls.length ? `<div class="faixa"><div><b>${ls.filter(l => l.Status !== 'Visitado').length}</b><small>Quero ir</small></div><div><b class="pos">${ls.filter(l => l.Status === 'Visitado').length}</b><small>Visitados</small></div><div><b>${new Set(ls.map(l => String(l.Cidade || '').trim().toLowerCase()).filter(Boolean)).size}</b><small>Cidades</small></div></div>` : ''}
   ${ls.length ? `<label class="lg-busca">${ic('search')}<input id="lgBusca" type="search" placeholder="Procurar lugar ou cidade" value="${esc(E.qLug || '')}" autocomplete="off"></label>
   ${cats.length > 1 ? `<div class="chips lg-cats">${['Todos'].concat(cats).map(c => `<button class="chip ${(E.catLug || 'Todos') === c ? 'on' : ''}" data-a="lgCat" data-v="${esc(c)}">${c === 'Todos' ? '' : emojiLugar(c) + ' '}${esc(c)}</button>`).join('')}</div>` : ''}` : ''}
   <div id="lgRes">${resultadosLugares()}</div>`;
@@ -4437,7 +4440,7 @@ document.addEventListener('scroll', e => { const kb = e.target; if (!kb.classLis
 function telaNotas() { const corpo = telaNotasCorpo(); return ntDesk() ? `<div class="nt-desk ${ntLadoAberto() ? 'lado' : ''}"><aside class="nt-side" id="ntSide" aria-label="Páginas">${ntLado()}</aside><section class="nt-area">${corpo}</section></div>` : corpo; }
 function telaNotasCorpo() {
   const ps = pastasNotas(), ns = T('Notas'), cont = p => ns.filter(n => n.Pasta === p).length;
-  return `${cabeca('Anotações', ns.length ? plural(ns.length, 'nota', 'notas') : '', `<button class="ibtn" data-a="ntRapida" aria-label="Nota rápida" title="Nota rápida para a caixa de entrada">${ic('ntRaio')}</button><button class="ibtn" data-a="ntPaleta" aria-label="Comandos e busca" title="Comandos e busca (${ntK()}+K)">${ic('ntCmd')}</button>${ntDesk() && !ntLadoAberto() ? `<button class="ibtn" data-a="ntLado" aria-label="Mostrar a barra lateral" title="Barra lateral (${ntK()}+\\)">${ic('ntLado')}</button>` : ''}<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
+  return `${cabeca('Anotações', '', `<button class="ibtn" data-a="ntRapida" aria-label="Nota rápida" title="Nota rápida para a caixa de entrada">${ic('ntRaio')}</button><button class="ibtn" data-a="ntPaleta" aria-label="Comandos e busca" title="Comandos e busca (${ntK()}+K)">${ic('ntCmd')}</button>${ntDesk() && !ntLadoAberto() ? `<button class="ibtn" data-a="ntLado" aria-label="Mostrar a barra lateral" title="Barra lateral (${ntK()}+\\)">${ic('ntLado')}</button>` : ''}<button class="ibtn" data-a="notaBuscar" aria-label="${E.nBusca ? 'Fechar a busca' : 'Procurar'}">${ic(E.nBusca ? 'x' : 'search')}</button>`)}
   ${E.nBusca ? `<label class="lg-busca">${ic('search')}<input id="ntBusca" type="search" placeholder="Procurar nas anotações" value="${esc(E.qNota || '')}" autocomplete="off"></label>` : ''}
   <div class="nt-vis">${[['pag', 'Páginas'], ['mural', 'Mural'], ['quadro', 'Quadro']].map(([k, n]) => `<button class="${(E.nVista || 'pag') === k ? 'on' : ''}" data-a="notaVista" data-v="${k}">${n}</button>`).join('')}</div>
   ${E.nVista === 'quadro' && !E.qNota ? quadroTarefas() : (E.nVista || 'pag') === 'pag' && !E.qNota ? `<div id="ntRes">${paginasNotas()}</div>` : `<div class="sh2"><b>Pastas recentes</b></div>
@@ -5433,13 +5436,12 @@ function telaDiario() {
   const lembra = [[somaMes(hoje.slice(0, 7), -12) + hoje.slice(7), 'Há 1 ano'], [somaMes(hoje.slice(0, 7), -1) + hoje.slice(7), 'Há 1 mês'], [somaDias(hoje, -7), 'Há 1 semana']]
     .map(([k, l]) => ({ l, d: T('Diario').find(y => y.Data === k && (y.Texto || num(y.Humor))) })).filter(x => x.d);
   return `${cab('', 'Diário', botao('Escrever hoje', 'escreverDiario', `data-d="${hoje}"`))}
+  <div class="faixa"><div><b>${media == null ? '—' : media.toFixed(1).replace('.', ',')}</b><small>Humor médio</small></div><div><b>${doMes.length}</b><small>Dias escritos</small></div><div><b class="pos">${seq}</b><small>Seguidos</small></div></div>
   <div class="grid g2">
     <div class="grid">
       <div class="card" data-swipe="mesDiario"><div class="mhead"><b>${nomeMes(ym)}</b><div class="arrows so-pc"><button data-a="mesDiario" data-n="-1" aria-label="Mês anterior">‹</button><button data-a="mesDiario" data-n="1" aria-label="Próximo mês">›</button></div><span class="so-cel s-dica">${ic('chevl')} arraste ${ic('chev')}</span></div>${cal}
         ${comHumor.length ? `<div class="di-dist">${cont.map((c, i) => c ? `<i style="flex:${c};background:${HUMOR[i + 1].c}" title="${HUMOR[i + 1].n}: ${c}"></i>` : '').join('')}</div>` : ''}
         <div class="leg">${[1, 2, 3, 4, 5].map(n => `<span><i style="background:${fundoHumor(n)}"></i>${HUMOR[n].n}${cont[n - 1] ? ' · ' + cont[n - 1] : ''}</span>`).join('')}</div></div>
-      <div class="kpis k3"><div class="kpi"><div class="v">${media == null ? '—' : media.toFixed(1).replace('.', ',')}</div><div class="l">Humor médio</div></div>
-        <div class="kpi"><div class="v">${doMes.length}</div><div class="l">Dias escritos</div></div><div class="kpi"><div class="v">${seq}</div><div class="l">Dias seguidos</div></div></div>
       ${cartaoMosaico()}
     </div>
     <div class="grid">
@@ -10149,9 +10151,9 @@ function telaEstudos() {
       <div class="est-mini"><span><b>${fmtNota(r.media)}</b>média ${s === f.atual ? 'parcial' : s < f.atual ? 'final' : ''}</span><span><b>${r.ds.length}</b>${r.ds.length === 1 ? 'matéria' : 'matérias'}</span><span><b>${pend.length}</b>pendentes${doMes ? ` · ${doMes} no mês` : ''}</span></div></div></div>`; })()}
   ${s !== f.atual ? `<button class="est-at" data-a="estTornarAtual" data-s="${s}">${s < f.atual ? 'Já passou' : 'Ainda vai começar'} · tornar ${esc(rotPer(s, tr))} o atual</button>` : ''}
   <div class="tsec"><b>Chegando</b><button data-a="estNovaAv" data-s="${s}">+ avaliação</button></div>
-  ${pend.length ? `<div class="card ch2-l">${mostra.map(linhaChegando).join('')}${pend.length > 5 ? `<button class="ch2-mais" data-a="estTodas">${E.estTodas ? 'Mostrar menos' : `Ver todas · ${pend.length}`}</button>` : ''}</div>` : `<div class="card vazio">Nada pendente aqui</div>`}
+  ${pend.length ? `<div class="card ch2-l">${mostra.map(linhaChegando).join('')}${pend.length > 5 ? `<button class="ch2-mais" data-a="estTodas">${E.estTodas ? 'Mostrar menos' : `Ver todas · ${pend.length}`}</button>` : ''}</div>` : `<div class="card vazio vz2">${ic('check')}<b>Nada pendente</b></div>`}
   <div class="tsec"><b>Matérias</b><button data-a="estNovaDisc" data-s="${s}">+ matéria</button></div>
-  ${r.ds.length ? `<div class="mt3-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>${aulasDaSemana(r.ds.map(d => d.nome))}` : `<button class="card vazio mt2-vazio" data-a="estNovaDisc" data-s="${s}">${ic('plus')}<span>Adicionar a primeira matéria (${rotPerH(s, tr)})</span></button>`}`;
+  ${r.ds.length ? `<div class="mt3-g">${r.ds.map(d => cardMateria(d.nome, s)).join('')}</div>${aulasDaSemana(r.ds.map(d => d.nome))}` : `<div class="card vazio vz2">${ic('cap')}<b>Nenhuma matéria no ${rotPerH(s, tr)}</b><button class="btn sec2" data-a="estNovaDisc" data-s="${s}">${ic('plus')}Adicionar matéria</button></div>`}`;
 }
 function abrirTrilha(id) {
   const t = id ? trilhas().find(x => x.id === id) : null, ehFac = t && t.id === 'fac';
@@ -11026,12 +11028,12 @@ function rotinasCard() {
   const ed = !!E.gyEd && rs.length;
   return `<div class="tsec"><b>Minhas rotinas</b><button data-a="${rs.length ? 'gyModo' : 'gyRotinas'}">${!rs.length ? '+ criar' : ed ? 'Pronto' : 'Editar'}</button></div>
     ${rs.length ? `<div class="gy-rot ${ed ? 'ed' : ''}" data-ordem="rot">${rs.map(r => ed ? `<div class="gy-rc" data-oid="${esc(r.id)}"><button class="gy-rcb" data-a="gyRotUma" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button><span class="gy-rce" data-arr-no><button class="lf-ckb" data-a="gyRotUma" data-v="${esc(r.id)}" aria-label="Editar">${ic('pen')}</button><button class="lf-ckb" data-a="gyRotApaga" data-v="${esc(r.id)}" aria-label="Apagar">${ic('x')}</button></span></div>` : `<button class="${prox && prox.id === r.id ? 'on' : ''}" data-oid="${esc(r.id)}" data-a="gyIniciar" data-v="${esc(r.id)}"><b>${esc(r.n)}</b><small>${esc(r.nome || '')}</small><em>${plural((r.ex || []).length, 'exercício', 'exercícios')}</em></button>`).join('')}${ed ? `<button class="nv" data-a="gyRotNova">${ic('plus')}<small>Nova rotina</small></button>` : `<button class="nv" data-a="gyIniciar" data-v="">${ic('plus')}<small>Treino livre</small></button>`}</div>`
-      : `<button class="card vazio" data-a="gyRotinas" style="width:100%">${ic('plus')} Criar rotinas: Treino A, B, C…</button>`}`;
+      : vazioAcao('dumb', 'Nenhuma rotina ainda', 'gyRotinas', 'Criar rotina', 1)}`;
 }
 function mesTreino() {
   const ym = hojeIso().slice(0, 7), cks = T('Checkins').filter(c => String(c.Data).startsWith(ym)), min = cks.reduce((a, c) => a + num(c.Min), 0);
   const ts = T('Treinos').filter(t => String(t.Data).startsWith(ym)), vol = ts.reduce((a, t) => a + (num(t.Series) || 1) * num(t.Reps) * (num(t.Carga) || 0), 0);
-  return `<div class="tsec"><b>Este mês</b></div><div class="gy-st"><div><b>${new Set(cks.map(c => c.Data).concat(ts.map(t => t.Data))).size}</b><small>DIAS</small></div><div><b>${min >= 60 ? Math.floor(min / 60) + 'h' + (min % 60 ? pad2(min % 60) : '') : min + 'min'}</b><small>TREINANDO</small></div><div><b>${vol >= 1000 ? (vol / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 't' : vol + 'kg'}</b><small>LEVANTADOS</small></div></div>
+  return `<div class="tsec"><b>Este mês</b></div><div class="faixa gy-st"><div><b>${new Set(cks.map(c => c.Data).concat(ts.map(t => t.Data))).size}</b><small>DIAS</small></div><div><b>${min >= 60 ? Math.floor(min / 60) + 'h' + (min % 60 ? pad2(min % 60) : '') : min + 'min'}</b><small>TREINANDO</small></div><div><b>${vol >= 1000 ? (vol / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 't' : vol + 'kg'}</b><small>LEVANTADOS</small></div></div>
     ${cks.filter(c => c.Foto).length ? `<div class="gy-fotos">${cks.filter(c => c.Foto).slice(-8).reverse().map(c => { carregarFotos([c.Foto]); return `<i style="background-image:url('${urlCss(E.fotos[c.Foto] || '')}')"><small>${fmtCurto(c.Data)}</small></i>`; }).join('')}</div>` : ''}`;
 }
 function abrirCheckin() {
@@ -13058,6 +13060,7 @@ Object.assign(ACOES, {
   pcBater: ({ v }) => { const C = pcCfg(v), P = C.G(), j = P && P.js[bcEu()], b = j && bcBate(j.mao, P.cg, C.max3); if (!b) return; P.lixo.push(j.mao.splice(b.i, 1)[0]); pcFim(v, bcEu(), b.j); },
   pcNova: ({ v }) => { const P = pcCfg(v).G(); if (v === 'ch' && P && P.fim && !P.fimPartida) { const prev = { fichas: P.fichas, rodada: (P.rodada || 1) + 1 }; if (bcOnline()) return bcRevanche(v, prev); return pcComecar(v, P.js.length, prev); } if (bcOnline()) return bcRevanche(v); pcComecar(v, P.js.length); },
   chSair: () => { if (bcSaiu('ch', 'chSess')) jogoCacheta(); },
+  pfSair: () => { if (bcSaiu('pf', 'pfSess')) jogoPife(); },
   jogoTruco: () => jogoTruco(), tcNova: () => { if (bcOnline()) return bcRevanche('tc'); tcComecar(E.tc.js.length); },
   tcCarta: ({ i }) => { if (bcArrastou()) return; const T = E.tc; if (T && T.vez === bcEu()) { const enc = E.tcEnc; E.tcEnc = false; tcJoga(bcEu(), +i, enc); } }, tcTruco: () => { const T = E.tc; if (T && T.vez === bcEu() && T.fase === 'jogar' && !T.pede) tcPedir(bcEu()); }, tcResp: ({ v }) => tcResponde(v),
   tcSair: () => { if (bcSaiu('tc', 'tcSess')) jogoTruco(); },
