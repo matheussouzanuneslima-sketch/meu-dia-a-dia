@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '497', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '498', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -983,6 +983,7 @@ function abrirDoCartao(pn, r) { if (!pn || !pn.animate) return; requestAnimation
   const t = Math.max(0, r.top - p.top), l = Math.max(0, r.left - p.left), d = Math.max(0, p.right - r.right), b = Math.max(0, p.bottom - r.bottom);
   pn.animate([{ clipPath: `inset(${t}px ${d}px ${b}px ${l}px round 20px)`, opacity: .5 }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' }); }); }
 function abrirVeu(html, cls = '') {
+  if (!$('veu').classList.contains('aberto')) emTransicao(520);
   { const ae = document.activeElement, v0 = $('veu'); if (ae && ae.blur && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !ae.closest('#veu')) ae.blur(); if (v0) v0.style.top = v0.style.height = v0.style.bottom = ''; }
   if (/data-m3d=/.test(html)) setTimeout(() => { try { pintar3D($('veu')); } catch {} }, 60); // miniaturas 3D dentro do painel também aparecem
   E.sujo = false; // vira true quando você digita algo no painel
@@ -1047,6 +1048,7 @@ function fecharVeuSilencioso() {
 /** Cópia do painel que desce e some (o painel de verdade já fechou: outro pode abrir na hora). */
 function painelSaindo() {
   const v = $('veu'); if (!v.classList.contains('aberto') || semMovimento()) return;
+  emTransicao(360);
   const pn = v.querySelector('.painel'); if (!pn) return;
   const g = document.createElement('div'); g.className = 'veu-sai'; g.setAttribute('aria-hidden', 'true');
   const c = pn.cloneNode(true); c.classList.remove('sobe'); c.style.maxHeight = pn.offsetHeight + 'px'; c.scrollTop = pn.scrollTop; g.appendChild(c);
@@ -1119,7 +1121,7 @@ window.addEventListener('popstate', ev => {
   if (E.nota) { gravarNota(true); E.nota = null; }
   if (veuNoHistorico || $('veu').classList.contains('aberto')) { veuNoHistorico = false; jgParar(); $('veu').classList.remove('aberto'); document.body.classList.remove('modal'); E.form = null; E.diaAberto = null; return; }
   const tela = (ev.state && ev.state.tela) || telaInicial(); // sem registro: volta para a tela inicial (de lá, o próximo voltar sai do app)
-  if (tela && TELAS[tela] && tela !== E.tela) { E.tela = tela; render(); window.scrollTo(0, 0); }
+  if (tela && TELAS[tela] && tela !== E.tela) { E.telaAnt = E.tela; E.tela = tela; E.anima = true; E.dirTela = 'esq'; render(); window.scrollTo(0, 0); }
 });
 /* O voltar do celular refaz o caminho até a tela inicial: ela fica sempre na base, mesmo quando o app abre direto em outra tela. */
 addEventListener('load', () => setTimeout(() => { try { if (!history.state) { history.replaceState({ tela: telaInicial(), raiz: 1 }, ''); if (E.tela && E.tela !== telaInicial()) history.pushState({ tela: E.tela }, ''); } } catch {} }, 1500));
@@ -6183,8 +6185,8 @@ const PECAS_ENTRADA = '.cabeca, .cab, .faixa, .card, .seudia, .suaagenda, .tsec,
 function animarEntrada() {
   if (semMovimento()) return;
   const m = $('main'), todas = [...m.querySelectorAll(PECAS_ENTRADA)];
-  const topo = todas.filter(el => !todas.some(o => o !== el && o.contains(el))).filter(el => el.getBoundingClientRect().top < innerHeight + 200).slice(0, 18);
-  topo.forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 12) * 38 + 'ms'); el.classList.add('ent'); el.addEventListener('animationend', () => { el.classList.remove('ent'); semReprise(el, false); }, { once: true }); });
+  const topo = todas.filter(el => !el.parentElement.closest(PECAS_ENTRADA)).slice(0, 14).filter(el => el.getBoundingClientRect().top < innerHeight + 120).slice(0, 10);
+  topo.forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 8) * 32 + 'ms'); el.classList.add('ent'); el.addEventListener('animationend', () => { el.classList.remove('ent'); semReprise(el, false); }, { once: true }); });
   m.querySelectorAll('.faixa b, .kpi .v, .nums b, .anel span, .saldo .big, .lin b, .saldo2 .v, .metas-topo .v').forEach(contar);
 }
 /** Número que sobe contando até o valor (mantém R$, vírgula, % e "x/y"). */
@@ -6393,9 +6395,12 @@ function grandesDoHoje() {
 }
 /** Ao religar as animações de uma tela que já apareceu, elas não podem tocar de novo: pulam direto para o fim (as que repetem para sempre seguem normais). */
 function semReprise(el, sub) { try { el.getAnimations({ subtree: sub }).forEach(a => { const t = a.effect && a.effect.getTiming(); if (t && t.iterations !== Infinity && a.playState !== 'finished') a.finish(); }); } catch {} }
+/** Durante uma transição o vidro (desfoque) fica parado: recalcular o desfoque a cada quadro é o que mais pesa no celular. */
+function emTransicao(ms = 560) { const h = document.documentElement; h.classList.add('trocando'); clearTimeout(emTransicao.t); emTransicao.t = setTimeout(() => h.classList.remove('trocando'), ms); }
 function trocaDeTela() {
   if (semMovimento()) return;
-  const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth;
+  const m = $('main'); m.classList.remove('tr-dir', 'tr-esq', 'tr-sobe'); void m.offsetWidth; emTransicao();
+  const vistas = trocaDeTela.vistas || (trocaDeTela.vistas = new Set()); m.classList.toggle('revisita', vistas.has(E.tela)); vistas.add(E.tela);
   // (a entrada em cascata dos blocos, um a um e desfocados, foi tirada: só alcançava os primeiros e o resto aparecia de uma vez)
   m.classList.add('tr-' + (E.dirTela || 'sobe'), 'chegou');
   clearTimeout(trocaDeTela.t); trocaDeTela.t = setTimeout(() => { m.classList.remove('chegou'); semReprise(m, true); }, 1800);
@@ -7247,7 +7252,12 @@ document.addEventListener('click', e => {
   if (!el) return;
   const fn = ACOES[el.dataset.a];
   if (/^ver(Livro|Filme)$/.test(el.dataset.a)) E.origemFicha = { r: (el.querySelector('.cover, .fm-po') || el).getBoundingClientRect(), t: Date.now() };
-  if (fn) { e.preventDefault(); E.ultAcao = { a: el.dataset.a, ds: Object.assign({}, el.dataset), t: Date.now() }; fn(el.dataset, el); }
+  if (fn) { e.preventDefault(); E.ultAcao = { a: el.dataset.a, ds: Object.assign({}, el.dataset), t: Date.now() };
+    // Barra de baixo e menu lateral: o botão responde no mesmo quadro do toque e a tela nova é montada no quadro seguinte
+    if (el.dataset.a === 'ir' && el.closest('#bnav, #side') && !semMovimento() && !el.classList.contains('on')) {
+      const ds = Object.assign({}, el.dataset); el.parentElement.querySelectorAll('.on').forEach(b => b.classList.remove('on')); el.classList.add('on'); document.documentElement.classList.add('tocou-aba');
+      requestAnimationFrame(() => setTimeout(() => { document.documentElement.classList.remove('tocou-aba'); fn(ds, el); }, 0)); return; }
+    fn(el.dataset, el); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'cxUrl' || e.target.id === 'cxChave')) { e.preventDefault(); conectar(); }

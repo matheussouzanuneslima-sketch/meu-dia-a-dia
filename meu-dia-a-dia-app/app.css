@@ -7525,3 +7525,16 @@
     #main :is(.ext-b, .rot-modo, .lg-c .hb, .lf-fav) { min-width: 34px !important; min-height: 34px !important; }
     #main :is(.tsec, .sec, .sh2) > :is(button, a, .lk) { padding-top: 9px; padding-bottom: 9px; margin-top: -9px; margin-bottom: -9px; }
   }
+  /* Transições fluidas: durante a troca de tela ou a abertura de uma janela, o desfoque do vidro fica desligado
+     (o fundo dos cartões já é quase opaco, então não se nota) e só transform/opacity animam */
+  html.trocando :is(#main, #veu, .veu-sai, nav, .barra, .tabbar) :is(*, *::before, *::after) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.trocando #veu.aberto, html.trocando .veu-sai { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.trocando #main { will-change: transform, opacity; }
+  html.trocando #veu > .painel, html.trocando .veu-sai .painel { will-change: transform, opacity; }
+  #main.tr-dir { animation-duration: .38s !important; } #main.tr-esq { animation-duration: .38s !important; } #main.tr-sobe { animation-duration: .36s !important; }
+  /* Tela já vista nesta sessão: só a tela desliza; a cascata de dias, bolinhas e cartões não se repete */
+  #main.revisita.chegou :is(.day, .day .cdot, .day .evs i, .semana button, .semana i, .hab .dot, .livro-e, .lk-c, .kpi, .faixa > div, .nums4 > div, .suaagenda .ag, .rot::before, .seudia::after, .cabeca h1, .ent) { animation: none !important; }
+  /* Resposta imediata ao tocar numa aba: a tela atual já começa a sair enquanto a próxima é montada */
+  html.tocou-aba #main { opacity: .55; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }
+  #bnav button .ico, #bnav button { transition: background-color .25s cubic-bezier(.2,.8,.2,1), color .25s, transform .2s; }
+  #bnav button:active { transform: scale(.94); }
