@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '484', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '485', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16511,7 +16511,9 @@ window.mddResponder = (chat, txt) => { try { if (!E || !E.t || !E.chats || !E.ch
   enviarMsg({ tipo: 'txt', x: v }, chat).then(() => { try { W && W.respostaOk && W.respostaOk({ chat, txt: v }); } catch {} }); return true; } catch { return false; } };
 window.mddLida = chat => { try { const c = (E.chats || []).find(x => x.id === chat); if (!c) return false; if (c.ultima) FB.marcarLido(chat, meuUid(), num(c.ultima.em)).catch(() => {}); return true; } catch { return false; } };
 /* respostas escritas na notificação quando o app já tinha sido fechado: vão assim que ele abre */
-async function respostasPendentes() { const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.pendentes) return;
+async function acoesPendentes() { const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.acoesPendentes) return;
+  try { const r = await W.acoesPendentes(); (r && r.lista || []).forEach(a => { const fecha = $('veu').classList.contains('aberto'); window.mddWidgetAcao(a); if (!fecha && $('veu').classList.contains('aberto') && !/^(comp|gasto|nota\/|chat)/.test(a)) fecharVeu(); }); } catch {} }
+async function respostasPendentes() { acoesPendentes(); const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget; if (!W || !W.pendentes) return;
   try { const r = await W.pendentes(); (r && r.lista || []).forEach(x => { if (x.txt) window.mddResponder(x.chat, x.txt); else window.mddLida(x.chat); }); } catch {} }
 setTimeout(function tentaPend() { if (E && E.chats && E.chats.length) respostasPendentes(); else if ((tentaPend.n = (tentaPend.n || 0) + 1) < 20) setTimeout(tentaPend, 3000); }, 4000);
 /* ----- App Android: avisa (uma vez por dia) quando sai uma versão nova do APK ----- */
@@ -16535,12 +16537,13 @@ function wgDados(h, seq) {
   const pl = placarDoDia(), hm = wgHm(), its = itensDoDia(h);
   const hoje = its.filter(i => i.h && i.h.slice(0, 5) >= hm).concat(its.filter(i => !i.h && i.a !== 'abrirDia')).slice(0, 4).map(i => ({ h: i.h ? i.h.slice(0, 5) : '', t: i.t, c: i.cor || '#c2410c' }));
   const habitos = habitosAtivos().slice(0, 5).map(x => ({ id: x.ID, n: x.Nome, ok: feito(h, x.ID) ? 1 : 0 }));
-  return { sd: { p: Math.round(pl.p * 100), ok: pl.ok, tot: pl.tot, seq }, hoje, habitos, planta: wgPlanta(), viagem: wgViagem(h), cal: wgCal(h) };
+  return { sd: { p: Math.round(pl.p * 100), ok: pl.ok, tot: pl.tot, seq }, hoje, habitos, planta: wgPlanta(), viagem: wgViagem(h), cal: wgCal(h), todos: wgTodos(h), treino: wgTreino(h), notas: wgNotas() };
 }
 function wgPlanta() { const j = jardimEstado(); if (!j) return { vazio: 1, msg: 'Crie um hábito para plantar' }; if (j.vazio) return { vazio: 1, msg: 'Plante uma semente' };
   const falta = j.st < 5 ? j.prox - j.n : 0, nome = j.p.s && j.st < 5 ? 'Surpresa' : j.p.e;
   wgImg('planta', [j.p.e, j.st, j.sede ? 1 : 0, j.p.s ? 1 : 0].join('|'), () => svgPng(svgPlanta(j.st, j.sede, false, j.p.e, j.p.s), 216, 238));
-  return { n: nome, d: j.n, msg: j.st >= 5 ? 'Floresceu!' : j.sede ? 'Com sede: faça um hábito hoje' : (falta === 1 ? 'Falta 1 dia para florir' : `Faltam ${falta} dias para florir`) }; }
+  const pct = j.st >= 5 ? 100 : Math.min(99, Math.round(j.n / JARDIM_DIAS[JARDIM_DIAS.length - 1] * 100));
+  return { pct, n: nome, d: j.n, msg: j.st >= 5 ? 'Floresceu!' : j.sede ? 'Com sede: faça um hábito hoje' : (falta === 1 ? 'Falta 1 dia para florir' : `Faltam ${falta} dias para florir`) }; }
 function wgViagem(h) {
   const vs = T('Lugares').filter(l => l.Status !== 'Visitado').map(l => { const g = vgDe(l.ID), ini = g.ini || l.Data || '', fim = g.fim && g.fim >= ini ? g.fim : ini; return { l, g, ini, fim }; }).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.ini) && x.fim >= h).sort((a, b) => a.ini.localeCompare(b.ini));
   const v = vs[0], foto = v ? fotosLugar(v.l)[0] || '' : '';
@@ -16548,7 +16551,12 @@ function wgViagem(h) {
   if (!v) return null;
   const ck = v.g.ck || CK_VG, prontos = ck.filter(n => v.g.mala[n]).length, dias = difDias(h, v.ini);
   const quando = v.fim > v.ini ? (v.ini.slice(5, 7) === v.fim.slice(5, 7) ? +v.ini.slice(8) + ' a ' + wgDia(v.fim) : wgDia(v.ini) + ' a ' + wgDia(v.fim)) : wgDia(v.ini);
-  return { id: v.l.ID, ini: v.ini, fim: v.fim, n: v.g.n || v.l.Nome, q: quando + (ck.length ? ` · mala ${prontos}/${ck.length}` : ''), d: Math.max(0, dias), agora: dias <= 0 ? 1 : 0 }; }
+  const desc = [v.g.n ? v.l.Nome : v.l.Cidade, String(v.l.Descricao || v.l.Notas || v.l.Obs || '').replace(/\s+/g, ' ').trim()].filter(Boolean).join(' · ').slice(0, 90);
+  return { id: v.l.ID, ini: v.ini, fim: v.fim, desc, dt: wgDia(v.ini).replace(' de ', ' de '), pg: Math.max(4, Math.min(100, Math.round((1 - Math.max(0, dias) / 60) * 100))), n: v.g.n || v.l.Nome, q: quando + (ck.length ? ` · mala ${prontos}/${ck.length}` : ''), d: Math.max(0, dias), agora: dias <= 0 ? 1 : 0 }; }
+function wgTodos(h) { try { const esc_ = escondidos(); return alertas().filter(x => !esc_.includes(chaveAlerta(x))).sort((a, b) => ((b.d === h || b.pt === 'Hoje') - (a.d === h || a.pt === 'Hoje'))).slice(0, 5).map(x => ({ k: chaveAlerta(x), t: String(x.t || ''), s: [catAlerta(x)[0], String(x.pt || '').toLowerCase()].filter(Boolean).join(' · ') })); } catch { return []; } }
+function wgTreino(h) { try { const r = proximaRotina(), ds = new Set(diasDeTreino()), d = paraDate(h), seg = somaDias(h, -((d.getDay() + 6) % 7)), sem = [...Array(7)].map((_, i) => ds.has(somaDias(seg, i)) ? 1 : 0), hi = (d.getDay() + 6) % 7;
+  return { r: r ? String(r.n || r.nome || 'Treino') : '', rid: r ? r.id : '', sem, hi, n: sem.reduce((a, x) => a + x, 0) }; } catch { return null; } }
+function wgNotas() { try { return T('Notas').filter(n => !n.Lixo && !n.Arquivada).slice().sort((a, b) => String(b.Atualizado || b.Data || '').localeCompare(String(a.Atualizado || a.Data || ''))).slice(0, 40).map(n => ({ id: n.ID, t: tituloNota(n), p: String(n.Texto || String(n.Html || '').replace(/<[^>]+>/g, ' ') || '').replace(/\s+/g, ' ').trim().slice(0, 140) })); } catch { return []; } }
 function wgCal(h) {
   const sig = [h, T('Compromissos').length, T('Datas').length, T('Atividades').length, T('Lugares').length, Object.keys(E.dias).length].join();
   if (wgCal.c && wgCal.sig === sig && Date.now() - wgCal.em < 600e3) return Object.assign({}, wgCal.c, { prox: wgProx(h) });
@@ -16584,6 +16592,10 @@ async function wgFundoViagem(foto) { const W = 660, H = 300, c = document.create
 window.mddWidgetAcao = q => { try { if (!E || !E.t || !T('Config').length) return false; const [o, v] = String(q).split(/\/(.*)/s), h = hojeIso(); fecharVeu && $('veu').classList.contains('aberto') && fecharVeu();
   if (o === 'gasto') ACOES.novoLanc({}); else if (o === 'comp') ACOES.novoComp({ d: v || '' }); else if (o === 'nota') ACOES.novaNota({}); else if (o === 'diario') abrirDiario(h);
   else if (o === 'chat' && v) abrirChatDe(v);
+  else if (o === 'tarefa' && v) { concluirAlerta(decodeURIComponent(v)); }
+  else if (o === 'nota' && v) { if (T('Notas').some(x => x.ID === v)) ACOES.verNota({ id: v }); else ACOES.ir({ v: 'notas' }); }
+  else if (o === 'treino') { ACOES.ir({ v: 'treinos' }); if (v !== undefined) setTimeout(() => ACOES.gyIniciar({ v: v || '' }), 300); }
+  else if (o === 'todos') ACOES.ir({ v: 'inicio' });
   else if (o === 'jardim') ACOES.ir({ v: 'jardim' }); else if (o === 'hoje') ACOES.ir({ v: 'inicio' }); else if (o === 'habitos') ACOES.ir({ v: 'habitos' });
   else if (o === 'habito' && v) { if (T('Habitos').some(x => x.ID === v)) ACOES.hab({ d: h, h: v }); }
   else if (o === 'dia' && /^\d{4}-\d{2}-\d{2}$/.test(v || '')) { ACOES.ir({ v: 'presenca' }); setTimeout(() => abrirDia(v), 250); }
