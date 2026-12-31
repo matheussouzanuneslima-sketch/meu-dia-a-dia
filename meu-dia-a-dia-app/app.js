@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '485', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '486', VERSAO_NOME = String(+APP_VERSAO - 391), PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -7173,7 +7173,14 @@ const ACOES = {
   instEntendi: () => { ls.set('mdd_instalar', { ate: Date.now() + 30 * 864e5 }); fecharVeu(); },
   instalarApp: () => /Android/i.test(navigator.userAgent) && !noApp() ? ACOES.instApk() : pedidoInstalar ? ACOES.instSim() : perguntarInstalar(true),
   apkVer: () => checarApk(true, true),
-  instApk: () => { ls.set('mdd_instalar', 'feito'); location.href = APK_URL; setTimeout(() => { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando o app… quando terminar, toque em Abrir'); }, 300); },
+  instApk: () => { ls.set('mdd_instalar', 'feito');
+    const W = noApp() && window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget;
+    if (W && W.instalarApk) { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando a atualização…');
+      try { if (!instApk.ouvindo && W.addListener) { instApk.ouvindo = 1; W.addListener('apk', e => { if (e && e.p >= 0 && e.p < 100 && e.p % 20 === 0) toast(`Baixando a atualização… ${e.p}%`); }); } } catch {}
+      W.instalarApk({ url: APK_URL + '?v=' + Date.now() }).then(r => { if (r && r.permissao) toast('Permita que o Meu Dia instale atualizações e toque em Atualizar de novo'); else toast('Toque em Atualizar na tela do Android'); })
+        .catch(e => { toast((e && e.message) || 'Não deu para baixar agora', true); });
+      return; }
+    location.href = APK_URL; setTimeout(() => { if ($('veu').classList.contains('aberto')) fecharVeu(); toast('Baixando o app… quando terminar, toque em Abrir'); }, 300); },
   procurarAtualizacao: () => procurarAtualizacao(),
   entrarGoogle: async (_, b) => {
     b.disabled = true; const t = b.innerHTML; b.textContent = 'Abrindo o Google…';
@@ -16034,6 +16041,7 @@ const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macinto
 const APK_URL = 'https://github.com/matheussouzanuneslima-sketch/meu-dia-a-dia/releases/download/app-android/MeuDia.apk';
 const E3_CEU = '<div class="e3-ceu"><i class="e3-b1"></i><i class="e3-b2"></i><i class="e3-b3"></i></div>';
 const DIGITAL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.8A8 8 0 0 1 20 12.5v1"/><path d="M4 11a8 8 0 0 1 1-3.3"/><path d="M4.3 15.5c.3-1 .5-2.1.5-3.3a7 7 0 0 1 .2-1.7"/><path d="M8 12a4 4 0 0 1 8 0c0 2.6-.4 5-1.2 7.2"/><path d="M12 12c0 3.3-.8 6.3-2.3 8.8"/><path d="M8.3 16.5c-.4 1.3-1 2.5-1.7 3.6"/><path d="M19.6 16.8c-.2 1-.5 2-.9 3"/></svg>';
+function instApk() {}
 function perguntarInstalar(forcar) {
   const andrWeb = /Android/i.test(navigator.userAgent) && !noApp();
   if (instalado() && !(forcar && andrWeb)) return forcar && toast('O app já está instalado ✓');
