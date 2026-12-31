@@ -7494,3 +7494,9 @@
     .nb-imgbar button[data-ntimg^="w:"] { flex: 1 1 22% !important; min-width: 0 !important; }
     .nb-imgbar button:not([data-ntimg^="w:"]) { flex: 1 1 14% !important; min-width: 0 !important; padding: 0 !important; display: inline-grid; place-items: center; }
   }
+  /* Nota: modo leitura (lápis) e edição (check) */
+  .nb-ler .nb-bar, .nb-ler #nbMenu { display: none !important; }
+  .nb-ler .nb-doc { caret-color: transparent; -webkit-user-modify: read-only; }
+  .nb-ler .nb-doc:empty::before { content: none; }
+  #veu .nb-acs .ibtn.nb-edb.ok { background: var(--acc, #e0703c) !important; color: #fff !important; border-color: transparent !important; }
+  .nb-acs .nt-st { display: none; } @media (min-width: 900px) { .nb-acs .nt-st { display: inline-block; } }

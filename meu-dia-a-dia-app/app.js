@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '493', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '494', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1124,6 +1124,7 @@ window.addEventListener('popstate', ev => {
 /* O voltar do celular refaz o caminho até a tela inicial: ela fica sempre na base, mesmo quando o app abre direto em outra tela. */
 addEventListener('load', () => setTimeout(() => { try { if (!history.state) { history.replaceState({ tela: telaInicial(), raiz: 1 }, ''); if (E.tela && E.tela !== telaInicial()) history.pushState({ tela: E.tela }, ''); } } catch {} }, 1500));
 function irPara(tela) {
+  try { ntPaletaFecha(); ntImgFecha(); } catch {}
   const comVeu = veuNoHistorico;
   veuNoHistorico = false;
   fecharVeu(true);
@@ -4515,6 +4516,7 @@ function abrirNota(id, ref) {
   const n0 = id && T('Notas').find(x => x.ID === id), aberto = $('veu').classList.contains('aberto') && !$('veu').querySelector('.nota-painel');
   const o = aberto && origemNota({ Ref: ref || (n0 && n0.Ref) });
   E.notaVolta = o ? ({ verLugar: () => abrirFichaLugar(o[3]), verFilme: () => abrirFichaFilme(o[3]), verLivro: () => abrirFichaLivro(o[3]), abrirDia: () => abrirDia(o[3]) })[o[2]] || null : null;
+  E.ntEdit = null;
   E.nota = n0 ? Object.assign({}, n0, { Itens: itensNota(n0).map(x => Object.assign({}, x)) }) : { ID: uid(), Titulo: '', Texto: '', Html: '', Itens: [], Cor: 'Padrão', Pasta: ref ? '' : (E.nPasta || ''), Ref: ref || '', Pai: E.notaPai || '', Fixa: '', Data: hojeIso() }; E.notaPai = '';
   desenharNota(!n0);
 }
@@ -6813,6 +6815,10 @@ const ACOES = {
  kbIrCol: ({ v }) => { E.kbCol = +v; kbMostraCol(+v); }, kbFiltro: ({ v }) => { E.kbProj = v; render(); }, kbNova: ({ v }) => abrirKb(null, v), kbEditar: ({ id }) => abrirKb(id),
   pgAbre: ({ id }) => { E.nAb = E.nAb || {}; E.nAb[id] = !E.nAb[id]; const r = $('ntRes'), sd = $('ntSide'); if (E.tela === 'notas' && (r || sd)) { if (r && (E.nVista || 'pag') === 'pag' && !E.qNota) r.innerHTML = paginasNotas(); if (sd) { sd.innerHTML = ntLado(); ntDock(); } } else render(); },
   pgSub: ({ id }) => { if (E.nota) gravarNota(true); E.notaPai = id; E.nAb = Object.assign(E.nAb || {}, { [id]: 1 }); E.nota = null; abrirNota(null); },
+  ntEditar: () => { const n = E.nota; if (!n) return;
+    if (E.ntEdit !== n.ID) { E.ntEdit = n.ID; desenharNota(); setTimeout(() => { const d = $('ntDoc'); if (d) { d.focus({ preventScroll: true }); caretEm(d.lastElementChild || d); } }, 60); return; }
+    const t = $('ntTit'); if (t) n.Titulo = t.value.trim(); salvarDoc(); gravarNota(true); E.ntEdit = null; desenharNota(); toast('Salvo ✓'); },
+  ntComandosDaNota: () => { desenharNota(); setTimeout(ntPaleta, 80); },
   notaFav: () => { E.nota.Fav = E.nota.Fav ? '' : 'sim'; gravarNota(true); desenharNota(); },
   notaMais: () => notaMaisOpcoes(),
   notaVoltar: () => desenharNota(),
@@ -10274,19 +10280,19 @@ function desenharNota(focar) {
   const velho = $('veu').querySelector('.nota-painel'), rolou = velho ? velho.scrollTop : 0;
   const n = E.nota, [bg, tx] = corNota(n.Cor), ps = pastasNotas(), salva = T('Notas').some(x => x.ID === n.ID), cam = caminhoNota(n);
   const fotos = (String(n.Html || '').match(/data-f="([^"]+)"/g) || []).map(x => x.slice(8, -1)); if (fotos.length) carregarFotos(fotos);
-  const vazio = !String(n.Texto || '').trim() && !n.Html && !itensNota(n).length;
-  abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed" style="--nb:${bg};--nt:${tx}">
+  const vazio = !String(n.Texto || '').trim() && !n.Html && !itensNota(n).length, ler = salva && !vazio && !ntDesk() && E.ntEdit !== n.ID;
+  abrirVeu(`<span class="cp-top" style="display:none"></span><div class="nt-ed nb-ed ${ler ? 'nb-ler' : ''}" style="--nb:${bg};--nt:${tx}">
     <div class="nb-top"><div class="nb-cam">${cam.map(p => `<button data-a="verNota" data-id="${esc(p.ID)}">${p.Icone || '📄'} ${esc(tituloNota(p).slice(0, 18))}</button><span>›</span>`).join('')}<b>${esc((n.Titulo || 'Sem título').slice(0, 24))}</b></div>
-      <div class="nb-acs"><button class="ibtn ${n.Fav ? 'on' : ''}" data-a="notaFav" aria-label="Favorito">${ic('star')}</button>${salva ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button>` : ''}<button class="ibtn" data-a="notaMais" aria-label="Mais opções">${ic('dots')}</button><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div></div>
+      <div class="nb-acs">${ntDesk() ? `<button class="ibtn ${n.Fav ? 'on' : ''}" data-a="notaFav" aria-label="Favorito">${ic('star')}</button>` : `<button class="ibtn nb-edb ${ler ? '' : 'ok'}" data-a="ntEditar" aria-label="${ler ? 'Editar' : 'Salvar'}">${ic(ler ? 'pen' : 'check')}</button>`}${salva ? `<button class="ibtn" data-a="notaCompartilhar" aria-label="Compartilhar">${ic('share')}</button>` : ''}<button class="ibtn" data-a="notaMais" aria-label="Mais opções">${ic('dots')}</button><button class="ibtn" data-a="fechar" aria-label="Fechar">${ic('x')}</button></div></div>
     ${capaNotaBg(n) ? `<div class="nb-capa" ${capaFotoAttr(n)} style="background:${capaNotaBg(n)}"></div>` : ''}
     <div class="nb-cab ${n.Capa ? 'com-capa' : ''}">${n.Icone ? `<button class="nb-ico" data-a="notaIcone">${n.Icone}</button>` : ''}
 </div>
-    <input id="ntTit" class="nt-tit" placeholder="Sem título" value="${esc(n.Titulo || '')}" autocomplete="off">${ncBarraHtml(n)}
+    <input id="ntTit" class="nt-tit" placeholder="Sem título" value="${esc(n.Titulo || '')}" autocomplete="off" ${ler ? 'readonly' : ''}>${ncBarraHtml(n)}
     <div class="nt-meta" id="ntMeta" hidden></div>
     ${itensNota(n).length ? `<ul class="nt-its">${itensNota(n).map((x, i) => `<li class="${x.ok ? 'ok' : ''}"><button class="ck" data-a="notaCk" data-i="${i}" aria-label="Feito">${x.ok ? ic('check') : ''}</button><input data-ni="${i}" value="${esc(x.t)}" placeholder="Item" autocomplete="off"><button class="rm" data-a="notaRmItem" data-i="${i}" aria-label="Tirar">${ic('x')}</button></li>`).join('')}
       <li class="add"><button data-a="notaItem">${ic('plus')} Adicionar item</button></li></ul>` : ''}
-    <div id="ntDoc" class="nb-doc" contenteditable="true" data-ph="Escreva aqui… As ferramentas ficam na barra embaixo.">${docNota(n)}</div>
-    ${vazio ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
+    <div id="ntDoc" class="nb-doc" contenteditable="${ler ? 'false' : 'true'}" data-ph="Escreva aqui… As ferramentas ficam na barra embaixo.">${docNota(n)}</div>
+    ${vazio && !ler ? `<div class="nb-mod"><small>Começar com um modelo</small><div>${Object.entries(MODELOS_NOTA).map(([k, [e]]) => `<button data-a="notaModelo" data-v="${esc(k)}">${e} ${esc(k)}</button>`).join('')}</div></div>` : ''}
     <div class="nb-bar" id="nbBar"><button class="nb-ins" data-a="nbBarra" aria-label="Inserir">${ic('plus')}<span>Inserir</span></button><i class="nb-sep"></i>
       <button data-a="nbPainel" data-v="texto" title="Texto"><span class="nb-gl">Aa</span><small>Texto</small></button><button data-a="nbPainel" data-v="cor" title="Cores"><span class="nb-gl nb-glc">A</span><small>Cores</small></button>
       <button data-a="nbPainel" data-v="par" title="Parágrafo">${ic('alL')}<small>Parágrafo</small></button><button class="nb-btab" data-a="nbPainel" data-v="tab" title="Tabela">${ic('tbl')}<small>Tabela<em id="nbCel"></em></small></button>
@@ -10956,6 +10962,7 @@ function notaMaisOpcoes() {
     <div class="nb-ops">
       <button data-a="ntSalvarModelo">${ic('grid')} Salvar como modelo</button>
       <button data-a="notaCapa">${ic('camera')} ${n.Capa ? 'Trocar a capa' : 'Colocar capa'}</button>
+      ${ntDesk() ? '' : `<button data-a="notaFav">${ic('star')} ${n.Fav ? 'Tirar dos favoritos' : 'Favoritar'}</button><button data-a="ntComandosDaNota">${ic('ntCmd')} Comandos e busca</button>`}
       <button data-a="notaIcone">${ic('smile')} ${n.Icone ? 'Trocar o ícone' : 'Colocar ícone'}</button>
       <button data-a="notaFixar">${ic('pinf')} ${n.Fixa ? 'Desafixar do mural' : 'Fixar no mural'}</button>
       <button data-a="notaInicio">${ic('home')} ${n.Inicio ? 'Tirar da tela inicial' : 'Fixar na tela inicial'}</button>
@@ -16900,6 +16907,7 @@ function ntPaletaRes() {
     + (!lista.length && !q ? '<p class="nota">Nenhuma página ainda.</p>' : '');
 }
 function ntPaletaFecha() { const p = $('ntPal'); if (p) p.remove(); }
+addEventListener('popstate', () => { ntPaletaFecha(); ntImgFecha(); });
 function ntPaletaAbre(id) {
   ntPaletaFecha(); if (id === '__nova') { const t = (($('ntPalQ') || {}).value || '').trim(); E.notaPai = ''; abrirNota(null); if (E.nota && t) { E.nota.Titulo = t; const i = $('ntTit'); if (i) i.value = t; gravarNota(true); } return; }
   if (ntDesk() && E.tela !== 'notas') { irPara('notas'); render(); } abrirNota(id);
@@ -17083,7 +17091,7 @@ function ntCaretPor(d, off) { if (off == null) return; const w = document.create
     const x = d0.apply(this, arguments); try { ntEditorExtras(); if (foco && $('ntDoc')) { $('ntDoc').focus({ preventScroll: true }); ntCaretPor($('ntDoc'), off); } } catch {} return x; }; }
 function ntEditorExtras() {
   const d = $('ntDoc'), pn = d && d.closest('.painel'); if (!d || !pn) return;
-  const acs = pn.querySelector('.nb-acs'); if (acs && !acs.querySelector('.nt-st')) acs.insertAdjacentHTML('afterbegin', `<span class="nt-st ${E.ntSt || ''}" aria-live="polite"></span><button class="ibtn nt-cmd-b" data-a="ntPaleta" aria-label="Comandos" title="Comandos (${ntK()}+K)">${ic('ntCmd')}</button>`);
+  const acs = pn.querySelector('.nb-acs'); if (acs && ntDesk() && !acs.querySelector('.nt-st')) acs.insertAdjacentHTML('afterbegin', `<span class="nt-st ${E.ntSt || ''}" aria-live="polite"></span><button class="ibtn nt-cmd-b" data-a="ntPaleta" aria-label="Comandos" title="Comandos (${ntK()}+K)">${ic('ntCmd')}</button>`);
   ntStatus(E.ntSt === 'salvando' ? 'salvando' : (E.ntSt || 'salvo'));
   const bl = ntBacklinks(E.nota), velho = pn.querySelector('.nt-bl'); if (velho) velho.remove(); if (bl) d.insertAdjacentHTML('afterend', bl);
   ntTabelasVista(d); ntCodigos(d);
@@ -17113,7 +17121,7 @@ async function ntInserirImagens(arqs, onde) {
 }
 function ntSoltar(e) { const fs = e.dataTransfer && e.dataTransfer.files; if (!fs || ![...fs].some(f => /^image\//.test(f.type))) return; e.preventDefault();
   const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null; ntInserirImagens(fs, r && r.startContainer.nodeType === 1 ? r.startContainer : r && r.startContainer.parentElement); }
-function ntCliqueDoc(e) { const fig = e.target.closest('figure.nb-img'); if (fig && $('ntDoc').contains(fig) && !e.target.closest('figcaption')) { e.preventDefault(); ntImgBarra(fig); } }
+function ntCliqueDoc(e) { const fig = e.target.closest('figure.nb-img'); if (fig && $('ntDoc').contains(fig) && !e.target.closest('figcaption')) { e.preventDefault(); if ($('ntDoc').getAttribute('contenteditable') === 'false') return ntGaleria(fig.querySelector('img')); ntImgBarra(fig); } }
 let ntImgSolta = null; // tira os ouvintes da barra de imagem anterior
 function ntImgFecha() { if (ntImgSolta) { const f = ntImgSolta; ntImgSolta = null; f(); } const b = $('nbImgBar'); if (b) b.remove(); const o = $('nbImgSel'); if (o) o.remove(); }
 function ntImgBarra(fig) {
