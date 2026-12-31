@@ -7500,3 +7500,6 @@
   .nb-ler .nb-doc:empty::before { content: none; }
   #veu .nb-acs .ibtn.nb-edb.ok { background: var(--acc, #e0703c) !important; color: #fff !important; border-color: transparent !important; }
   .nb-acs .nt-st { display: none; } @media (min-width: 900px) { .nb-acs .nt-st { display: inline-block; } }
+  /* Foco: nome longo de livro/meta não empurra o relógio para fora */
+  .fc-wrap { grid-template-columns: minmax(0, 1fr); } .fc-wrap > * { max-width: 100%; min-width: 0; }
+  .fc-sel { min-width: 0; } .fc-sel select { min-width: 0; width: 100%; }

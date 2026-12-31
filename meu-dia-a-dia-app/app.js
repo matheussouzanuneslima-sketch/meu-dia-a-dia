@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '494', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '495', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -15692,7 +15692,7 @@ function telaFoco() {
   const top = Object.entries(porDisc).sort((a, b) => b[1] - a[1])[0];
   const alvo = E.focoAlvo || (f && f.disc) || opcoesFoco()[0], dur = E.focoDur || (f && f.dur) || 25;
   const tot = (f ? f.dur : dur) * 60000, resta = f ? f.resta : tot, C = 2 * Math.PI * 86;
-  return `<div class="fc-volta"><button class="ibtn" data-a="focoVoltar" aria-label="Voltar">${ic('chevl')}</button></div>${cabeca('Foco', f ? (f.pausa ? 'Pausado' : 'Concentrado') : 'Escolha no que focar e por quanto tempo', '')}
+  return `<div class="fc-volta"><button class="ibtn" data-a="focoVoltar" aria-label="Voltar">${ic('chevl')}</button></div>${cabeca('Foco', f ? (f.pausa ? 'Pausado' : 'Concentrado') : '', '')}
   <div class="fc-wrap"><div class="fc-anel ${f && !f.pausa ? 'rodando' : ''}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" class="tr"/><circle id="fcArc" cx="100" cy="100" r="86" class="ar" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - resta / tot)}"/></svg>
     ${f ? `<div class="fc-t"><b id="fcTempo">${pad2(Math.floor(resta / 60000))}:${pad2(Math.floor(resta / 1000) % 60)}</b></div>` : `<div class="fc-t"><b id="fcTempo">${pad2(Math.floor(resta / 60000))}:${pad2(Math.floor(resta / 1000) % 60)}</b></div>`}</div>
   ${f ? `<div class="fc-bts"><button class="fc-b2" data-a="focoPausa" aria-label="${f.pausa ? 'Continuar' : 'Pausar'}">${ic(f.pausa ? 'walk' : 'clock')}<span>${f.pausa ? 'Continuar' : 'Pausar'}</span></button><button class="fc-b1" data-a="focoFim">Terminar</button></div>`
@@ -15843,7 +15843,8 @@ async function geoLugar(l) { if (l.Lat && l.Lng) return [num(l.Lat), num(l.Lng)]
     if (l.Cidade) { const r2 = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(l.Cidade)); const j2 = await r2.json(); if (j2[0]) { salvarItem('Lugares', Object.assign({}, l, { Lat: +j2[0].lat, Lng: +j2[0].lon }), ''); return [+j2[0].lat, +j2[0].lon]; } } } catch {} return null; }
 async function abrirMapa() {
   abrirVeu(`<h2>Seus lugares</h2><div class="mp-leg"><span><i class="v"></i>Já fui</span><span><i class="q"></i>Quero ir</span><em id="mpSt"></em></div><div id="mapa" class="mp"></div>`, 'medio mapa-painel');
-  let L; try { L = await carregarLeaflet(); } catch (e) { $('mapa').innerHTML = `<p class="nota">${esc(e.message)}</p>`; return; }
+  let L; try { L = await carregarLeaflet(); } catch (e) { if ($('mapa')) $('mapa').innerHTML = `<p class="nota">${esc(e.message)}</p>`; return; }
+  if (!$('mapa')) return; // a janela foi fechada enquanto o mapa carregava
   const m = L.map('mapa', { zoomControl: false, attributionControl: true }).setView([-15.8, -47.9], 4);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', maxZoom: 19 }).addTo(m);
   const ls2 = T('Lugares'), pts = []; let n = 0; const st = $('mpSt');
