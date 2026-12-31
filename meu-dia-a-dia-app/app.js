@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '487', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '488', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16598,7 +16598,7 @@ async function wgFundoViagem(foto) { const W = 660, H = 300, c = document.create
   return c.toDataURL('image/jpeg', .85).split(',')[1]; }
 /* toques nos widgets: o app Android chama com o que abrir */
 window.mddWidgetAcao = q => { try { if (!E || !E.t || !T('Config').length) return false; const [o, v] = String(q).split(/\/(.*)/s), h = hojeIso(); fecharVeu && $('veu').classList.contains('aberto') && fecharVeu();
-  if (o === 'gasto') ACOES.novoLanc({}); else if (o === 'comp') ACOES.novoComp({ d: v || '' }); else if (o === 'nota') ACOES.novaNota({}); else if (o === 'diario') abrirDiario(h);
+  if (o === 'gasto') ACOES.novoLanc({}); else if (o === 'comp') ACOES.novoComp({ d: v || '' }); else if (o === 'nota' && !v) ACOES.novaNota({}); else if (o === 'diario') abrirDiario(h);
   else if (o === 'chat' && v) abrirChatDe(v);
   else if (o === 'tarefa' && v) { concluirAlerta(decodeURIComponent(v)); }
   else if (o === 'nota' && v) { if (T('Notas').some(x => x.ID === v)) ACOES.verNota({ id: v }); else ACOES.ir({ v: 'notas' }); }
