@@ -1,7 +1,7 @@
 <resources>
-    <color name="wg_fundo">#1E1D24</color>
-    <color name="wg_txt">#F3ECE6</color>
-    <color name="wg_mut">#A59C95</color>
+    <color name="wg_fundo">#1A1A1F</color>
+    <color name="wg_txt">#F3EFEA</color>
+    <color name="wg_mut">#9A949C</color>
     <color name="wg_acento">#FB923C</color>
     <color name="wg_linha">#14FFFFFF</color>
     <color name="wg_ck">#4A4550</color>
@@ -10,7 +10,13 @@
     <color name="wg_lar1">#B45309</color>
     <color name="wg_lar2">#C2410C</color>
     <color name="wg_lar3">#9A3412</color>
-    <color name="wg_fe">#330EA5E9</color>
+    <color name="wg_fe">#3338BDF8</color>
     <color name="wg_dim">#80000000</color>
     <color name="wg_seta">#24FB923C</color>
+    <color name="wg_borda">#1AFFFFFF</color>
+    <color name="wg_soft">#0FFFFFFF</color>
+    <color name="wg_lar">#FB923C</color>
+    <color name="wg_lar_soft">#26FB923C</color>
+    <color name="wg_fe_txt">#93C5FD</color>
+    <color name="wg_anel">#4A4652</color>
 </resources>

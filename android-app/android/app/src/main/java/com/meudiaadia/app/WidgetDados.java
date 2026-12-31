@@ -27,7 +27,7 @@ final class WidgetDados {
     static final String[] DIAS = {"Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"};
     static final String[] DIAS_C = {"dom.", "seg.", "ter.", "qua.", "qui.", "sex.", "sáb."};
     static final String[] MESES = {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"};
-    static final Class<?>[] TODOS = {HumorWidget.class, HojeWidget.class, HabitosWidget.class, PlantaWidget.class, ViagemWidget.class, CalendarioWidget.class, AtalhosWidget.class};
+    static final Class<?>[] TODOS = {HumorWidget.class, HojeWidget.class, HabitosWidget.class, PlantaWidget.class, ViagemWidget.class, CalendarioWidget.class, AtalhosWidget.class, JardimHabitosWidget.class, AcademiaWidget.class, TodosWidget.class, NotaWidget.class};
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(HumorWidget.PREFS, Context.MODE_PRIVATE); }
 

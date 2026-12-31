@@ -43,7 +43,7 @@ public class CalendarioWidget extends AppWidgetProvider {
 
     static int id(Context ctx, String nome) { return ctx.getResources().getIdentifier(nome, "id", ctx.getPackageName()); }
 
-    static final int[][] TAMANHOS = {{250, 180}};
+    static final int[][] TAMANHOS = {{180, 250}};
 
     static RemoteViews montar(Context ctx, int[] t) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_calendario);
@@ -76,7 +76,7 @@ public class CalendarioWidget extends AppWidgetProvider {
         // o mês
         String ym = mesVisto(ctx);
         int ano = Integer.parseInt(ym.substring(0, 4)), mes = Integer.parseInt(ym.substring(5, 7)) - 1;
-        int acento = androidx.core.content.ContextCompat.getColor(ctx, R.color.wg_acento);
+        int acento = androidx.core.content.ContextCompat.getColor(ctx, R.color.wg_lar), corFe = androidx.core.content.ContextCompat.getColor(ctx, R.color.wg_fe_txt);
         String nomeMes = WidgetDados.maiuscula(WidgetDados.MESES[mes]) + (ano != hk.get(Calendar.YEAR) ? " " + ano : "");
         SpannableStringBuilder tm = new SpannableStringBuilder(nomeMes + " ▾");
         tm.setSpan(new ForegroundColorSpan(acento), nomeMes.length() + 1, tm.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -99,6 +99,7 @@ public class CalendarioWidget extends AppWidgetProvider {
             String num = String.valueOf(k.get(Calendar.DAY_OF_MONTH));
             SpannableStringBuilder s = new SpannableStringBuilder(num);
             if (eHoje) { s.setSpan(new ForegroundColorSpan(Color.WHITE), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); s.setSpan(new StyleSpan(Typeface.BOLD), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); }
+            else if (doMes && fe.contains(iso)) { s.setSpan(new ForegroundColorSpan(corFe), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); s.setSpan(new StyleSpan(Typeface.BOLD), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); }
             else if (feriado) { s.setSpan(new ForegroundColorSpan(Color.rgb(220, 38, 38)), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); s.setSpan(new StyleSpan(Typeface.BOLD), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); }
             // bolinhas (até 3), numa linha pequena embaixo do número
             s.append('\n');

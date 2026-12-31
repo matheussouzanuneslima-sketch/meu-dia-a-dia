@@ -39,6 +39,16 @@ public class WidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Toques nos widgets (hábito, tarefa) feitos enquanto o app estava fechado. */
+    @PluginMethod
+    public void acoesPendentes(PluginCall call) {
+        try {
+            com.getcapacitor.JSObject r = new com.getcapacitor.JSObject();
+            r.put("lista", new com.getcapacitor.JSArray(AcaoWidgetReceiver.retirar(getContext()).toString()));
+            call.resolve(r);
+        } catch (Exception e) { call.reject("sem pendentes"); }
+    }
+
     /** Respostas guardadas enquanto o app estava fechado. */
     @PluginMethod
     public void pendentes(PluginCall call) {

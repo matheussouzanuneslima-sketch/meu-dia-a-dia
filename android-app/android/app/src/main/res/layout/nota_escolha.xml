@@ -1,0 +1,5 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/fora" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/wg_dim">
+<LinearLayout android:layout_width="310dp" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:padding="16dp" android:background="@drawable/mes_cartao" android:clickable="true" android:elevation="12dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Qual anotação?" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/wg_txt" android:layout_marginBottom="8dp"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="360dp"><LinearLayout android:id="@+id/lista" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/></ScrollView>
+</LinearLayout></FrameLayout>

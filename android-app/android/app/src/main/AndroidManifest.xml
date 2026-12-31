@@ -53,6 +53,26 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_atalhos_info" />
         </receiver>
+        <receiver android:name=".JardimHabitosWidget" android:exported="false" android:label="Jardim e hábitos">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_jardim_habitos_info" />
+        </receiver>
+        <receiver android:name=".AcademiaWidget" android:exported="false" android:label="Academia">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_academia_info" />
+        </receiver>
+        <receiver android:name=".TodosWidget" android:exported="false" android:label="Para fazer">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_todos_info" />
+        </receiver>
+        <receiver android:name=".NotaWidget" android:exported="false" android:label="Anotação">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_nota_info" />
+        </receiver>
+        <receiver android:name=".AcaoWidgetReceiver" android:exported="false" />
+        <activity android:name=".NotaEscolhaActivity" android:exported="true" android:theme="@style/MesTema" android:excludeFromRecents="true" android:taskAffinity="">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
         <!-- Responder / Marcar como lida direto na notificação da mensagem -->
         <receiver android:name=".RespostaReceiver" android:exported="false" />
         <!-- janelinha de escolher o mês do widget Calendário, por cima da tela inicial -->

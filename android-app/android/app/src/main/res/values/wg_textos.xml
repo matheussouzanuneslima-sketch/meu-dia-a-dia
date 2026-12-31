@@ -6,4 +6,8 @@
     <string name="wg_viagem">A contagem para a próxima viagem</string>
     <string name="wg_calendario">O mês com o dia de hoje</string>
     <string name="wg_atalhos">Atalhos para lançar e anotar</string>
+    <string name="wg_jardim_habitos">A planta do Jardim e os hábitos de hoje</string>
+    <string name="wg_academia">O treino de hoje e a semana na academia</string>
+    <string name="wg_todos">O que falta fazer hoje</string>
+    <string name="wg_nota">Atalho para uma anotação</string>
 </resources>
