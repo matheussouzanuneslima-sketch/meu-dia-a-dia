@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '499', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '500', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16727,7 +16727,7 @@ function cenaFx(tipo) { let sd = 13, s = ''; const r = () => ((sd = (sd * 16807)
   }
   if (tipo === 'aquario') {
     s = ab + `<filter id="${id}k" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".09" numOctaves="2" seed="6"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.4 1.3"/></filter><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".55" stop-color="#0369a1"/><stop offset="1" stop-color="#082f49"/></linearGradient><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#d6a86b"/></linearGradient><linearGradient id="${id}y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".35"/><stop offset="1" stop-color="#e0f2fe" stop-opacity="0"/></linearGradient></defs>
-      <rect width="100" height="100" fill="url(#${id}w)"/><rect class="cfx-caus" x="-6" y="-6" width="112" height="70" filter="url(#${id}k)" opacity=".28"/>`;
+      <rect width="100" height="100" fill="url(#${id}w)"/><linearGradient id="${id}cm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}cmk"><rect x="-6" y="-6" width="112" height="112" fill="url(#${id}cm)"/></mask><rect class="cfx-caus" x="-6" y="-6" width="112" height="100" filter="url(#${id}k)" mask="url(#${id}cmk)" opacity=".28"/>`;
     for (let i = 0; i < 5; i++) s += `<polygon class="cfx-raio" style="animation-delay:-${i * 1.3}s;transform-origin:${12 + i * 20}px 0" points="${8 + i * 20},0 ${16 + i * 20},0 ${26 + i * 20},100 ${6 + i * 20},100" fill="url(#${id}y)"/>`;
     s += `<path d="M0 90Q20 84 40 89T80 87T100 88V100H0Z" fill="url(#${id}a)"/>`; for (let i = 0; i < 14; i++) s += `<ellipse cx="${f(r() * 100)}" cy="${f(92 + r() * 7)}" rx="${(.5 + r()).toFixed(2)}" ry=".45" fill="#a8896a" opacity=".6"/>`;
     const coral = (x, cor, k) => `<g transform="translate(${x} 92) scale(${k})"><path d="M0 0V-6M0-4L-3-8M0-3L3-7M-3-8L-4.5-10M-3-8L-1.5-10.5M3-7L4.5-9.5M3-7L1.8-9.8" stroke="${cor}" stroke-width="1.1" stroke-linecap="round" fill="none"/></g>`;

@@ -1,8 +1,8 @@
 // Meu Dia: guarda o app no aparelho para abrir sem internet.
 // Os dados não passam por aqui (ficam no aparelho e na nuvem); só as telas, o ícone, as fontes e o motor 3D.
-const VERSAO = 'mdd-v494';
+const VERSAO = 'mdd-v495';
 const IMAGENS = 'mdd-imagens'; // capas e fotos da internet: ficam guardadas entre versões para aparecer sem rede
-const APP = '499'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
+const APP = '500'; // mesma APP_VERSAO do index.html: o Jardim e as Ilhas já ficam guardados para abrir sem internet
 const LIBS = 'mdd-libs'; // fontes, Firebase e o motor 3D: não mudam a cada versão, então ficam guardados entre versões
 const EXTRAS = ['jardim3d.js?v=' + APP, 'ilhas3d.js?v=' + APP, 'xadrez3d.js?v=' + APP];
 const ARQUIVOS = ['./', 'index.html', 'app.min.js?v=' + APP, 'app.min.css?v=' + APP, 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable.png', 'icone-180.png', 'purify.min.js'];

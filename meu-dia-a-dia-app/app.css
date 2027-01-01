@@ -7540,3 +7540,12 @@
   #bnav button:active { transform: scale(.94); }
   /* Mesa Cassino: as luzes da borda continuam de onde estavam quando a mesa é redesenhada a cada jogada */
   :is(.bcx.tc.cassino .tc-mesa, html[data-bxm="cassino"] .bc-mesa)::before, :is(.bcx.tc.cassino .tc-mesa, html[data-bxm="cassino"] .bc-mesa)::after { animation-delay: calc(var(--cfxT, 0s) * -1) !important; }
+  /* Paciência Aquário: botões legíveis sobre a areia e fundo de oceano no lugar do verde */
+  .pcx.aq .jg-op button:not(.jg-nova) { background: rgba(3, 36, 64, .78) !important; color: #e0f2fe !important; border: 1px solid rgba(186, 230, 253, .35) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 18px -10px rgba(2, 20, 40, .9) !important; text-shadow: none !important; }
+  .pcx.aq .jg-op button:disabled { opacity: .6 !important; }
+  .pcx.aq .jg-op button svg { color: #7dd3fc !important; }
+  .pcx.aq .jg-msg, .pcx.aq .pc-info { text-shadow: 0 1px 6px rgba(2, 20, 40, .7); }
+  #veu > .painel:has(> .pcx.aq), #veu > .painel:has(.pcx.aq) { background: radial-gradient(120% 50% at 50% 0%, #0e7490 0%, transparent 60%), linear-gradient(180deg, #075985 0%, #0c4a6e 35%, #082f49 70%, #041a2e 100%) !important; }
+  #veu > .painel:has(.pcx.aq) { display: flex; flex-direction: column; }
+  #veu > .painel:has(.pcx.aq) .pcx.aq { flex: 1; display: flex; flex-direction: column; min-height: calc(100dvh - 118px); }
+  #veu > .painel:has(.pcx.aq) .pcx.aq > .jg-op { margin-top: auto; padding-bottom: 14px; }
