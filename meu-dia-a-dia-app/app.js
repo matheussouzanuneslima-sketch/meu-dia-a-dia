@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '500', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '501', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1368,6 +1368,7 @@ function mudarPeriodo(n) {
   E.mesPres = somaMes(E.mesPres, n);
   const h = hojeIso(), [a, m] = E.mesPres.split('-').map(Number);
   E.diaAgenda = h.startsWith(E.mesPres) ? h : iso(a, m, Math.min(+diaSel().slice(8), diasNoMes(a, m)));
+  E.diaAuto = h.startsWith(E.mesPres) ? null : E.diaAgenda; // dia escolhido sozinho ao trocar de mês: não fica marcado até você tocar
 }
 
 /** Semana em grade: um compromisso vira um bloco do tamanho da duração, com a linha de agora. */
@@ -1477,7 +1478,7 @@ function calendarioMes(ym, sel = '') {
     if (g && (g.titulo || g.obs)) cls.push('obs');
     if (!(g && g.codigo) && plan[k]) cls.push('fplan');
     if (k === hoje) cls.push('today');
-    if (k === sel) cls.push('sel');
+    if (k === sel && k !== E.diaAuto) cls.push('sel');
     if (k === E.pulsar) cls.push('pulse');
     const cor = corDoDia(k, true), its = itensDoDia(k).filter(i => i.t);
     const ev = its.length ? `<span class="evs">${its.slice(0, 3).map(i => `<i style="background:${i.cor || '#c2410c'}"></i>`).join('')}${its.length > 3 ? `<b class="evn">+${its.length - 3}</b>` : ''}</span><span class="ev1" style="--cor:${its[0].cor || '#c2410c'}">${its[0].h ? its[0].h + ' ' : ''}${esc(its[0].t)}</span>` : '';
@@ -6632,8 +6633,8 @@ const ACOES = {
   mesPres: ({ n }) => { E.animCal = +n > 0 ? 'vem-dir' : 'vem-esq'; mudarPeriodo(+n); render(); E.animCal = ''; },
   diaPasso: ({ n }) => { n = +n; const d = n ? somaDias(diaSel(), n) : hojeIso(); E.diaAgenda = d; E.mesPres = d.slice(0, 7); vibrar(6); render(); },
   tocarDia: ({ d }) => {
-    if (d === diaSel() && d.startsWith(E.mesPres)) return abrirDia(d);
-    E.diaAgenda = d; if (!d.startsWith(E.mesPres)) E.mesPres = d.slice(0, 7); render(); vibrar(8);
+    if (d === diaSel() && d.startsWith(E.mesPres) && d !== E.diaAuto) return abrirDia(d);
+    E.diaAuto = null; E.diaAgenda = d; if (!d.startsWith(E.mesPres)) E.mesPres = d.slice(0, 7); render(); vibrar(8);
   },
   irMes: ({ v }) => { E.mesPres = v; mudarPeriodo(0); render(); const el = $('cardCal'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   novaFerias: () => abrirFerias(null), editarFerias: ({ id }) => abrirFerias(id),
