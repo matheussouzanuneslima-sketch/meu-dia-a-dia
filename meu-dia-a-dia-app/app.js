@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '498', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '499', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -16744,7 +16744,9 @@ function cenaFx(tipo) { let sd = 13, s = ''; const r = () => ((sd = (sd * 16807)
 /* as animações seguem o relógio: se a mesa redesenha, o efeito continua de onde estava em vez de recomeçar */
 function cfxSincroniza(svg) { if (!svg) return; const agora = performance.now(); svg.querySelectorAll('[class^="cfx-"]').forEach(el => { const cs = getComputedStyle(el), d = parseFloat(cs.animationDuration) * 1000; if (!d) return; const a = parseFloat(el.style.animationDelay || cs.animationDelay) * 1000 || 0; el.style.animationDelay = (-((agora - a) % d) / 1000).toFixed(3) + 's'; }); }
 const CFX_ALVOS = [['.bcx.tc.cassino .tc-mesa', 'cassino'], ['html[data-bxm="cassino"] #veu .bc-mesa', 'cassino'], ['.bcx.dc.lua .dc-mesa', 'lua'], ['.pcx.aq', 'aquario'], ['.xz-tab.temp', 'tempestade']];
-function poeCenasFx() { if (!document.getElementById('veu')) return; CFX_ALVOS.forEach(([sel, t]) => document.querySelectorAll(sel.startsWith('html') ? sel : '#veu ' + sel).forEach(el => { if (!el.querySelector(':scope > .cfx')) { el.insertAdjacentHTML('afterbegin', cenaFx(t)); cfxSincroniza(el.querySelector(':scope > .cfx')); } }));
+function poeCenasFx() { if (!document.getElementById('veu')) return; // luzes da borda da mesa Cassino (animação do próprio contorno) seguem o relógio: a mesa redesenha a cada jogada e elas continuam de onde estavam
+  document.querySelectorAll('#veu .bcx.tc.cassino .tc-mesa, html[data-bxm="cassino"] #veu .bc-mesa').forEach(el => { if (!el.dataset.relogio) { el.dataset.relogio = 1; el.style.setProperty('--cfxT', (performance.now() / 1000).toFixed(3) + 's'); } });
+  CFX_ALVOS.forEach(([sel, t]) => document.querySelectorAll(sel.startsWith('html') ? sel : '#veu ' + sel).forEach(el => { if (!el.querySelector(':scope > .cfx')) { el.insertAdjacentHTML('afterbegin', cenaFx(t)); cfxSincroniza(el.querySelector(':scope > .cfx')); } }));
   document.querySelectorAll('#veu .xz-tab:not(.temp) > .cfx, #veu .pcx:not(.aq) > .cfx').forEach(x => x.remove());
   if (document.documentElement.dataset.bxm !== 'cassino') document.querySelectorAll('#veu .bc-mesa > .cfx').forEach(x => { if (!x.parentElement.closest('.bcx.tc.cassino')) x.remove(); }); }
 (() => { let ag = 0; const obs = new MutationObserver(ms => { if (ag || !ms.some(m => m.addedNodes.length && !(m.target.closest && m.target.closest('[contenteditable], .chat, .ch-msgs')))) return; ag = requestAnimationFrame(() => { ag = 0; try { poeCenasFx(); } catch {} }); }); const ini = () => { const v = document.getElementById('veu'); if (v) obs.observe(v, { childList: true, subtree: true }); else setTimeout(ini, 500); }; ini(); })();

@@ -7538,3 +7538,5 @@
   html.tocou-aba #main { opacity: .55; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }
   #bnav button .ico, #bnav button { transition: background-color .25s cubic-bezier(.2,.8,.2,1), color .25s, transform .2s; }
   #bnav button:active { transform: scale(.94); }
+  /* Mesa Cassino: as luzes da borda continuam de onde estavam quando a mesa é redesenhada a cada jogada */
+  :is(.bcx.tc.cassino .tc-mesa, html[data-bxm="cassino"] .bc-mesa)::before, :is(.bcx.tc.cassino .tc-mesa, html[data-bxm="cassino"] .bc-mesa)::after { animation-delay: calc(var(--cfxT, 0s) * -1) !important; }
