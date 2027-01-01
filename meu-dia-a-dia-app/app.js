@@ -160,7 +160,7 @@ const FONTES = { 'Urbanist (padrão)': 'Urbanist', 'Inter': 'Inter', 'Nunito': '
   'Amatic SC': 'Amatic SC', 'Indie Flower': 'Indie Flower', 'Shadows Into Light': 'Shadows Into Light', 'Bungee': 'Bungee', 'Shrikhand': 'Shrikhand' };
 // pesos que cada fonte tem no Google Fonts (pedir um peso que não existe quebra o carregamento)
 const PESOS_FONTE = { 'DM Serif Display': '400', 'Abril Fatface': '400', 'Bebas Neue': '400', 'Archivo Black': '400', 'Righteous': '400', 'Lobster': '400', 'Pacifico': '400', 'Satisfy': '400', 'Patrick Hand': '400', 'Permanent Marker': '400',
-  'Kalam': '400;700', 'Merriweather': '400;700;900', 'Dancing Script': '400;500;600;700', 'Caveat': '400;500;600;700', 'Lora': '400;500;600;700', 'Comfortaa': '400;500;600;700', 'Josefin Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700',
+  'Kalam': '400;700', 'Merriweather': '400;700;900', 'Dancing Script': '400;500;600;700', 'Caveat': '400;500;600;700', 'Lora': '400;500;600;700', 'Comfortaa': '300;400;500;600;700', 'Josefin Sans': '400;500;600;700', 'Space Grotesk': '400;500;600;700',
   'Fredoka': '400;500;600;700', 'Courier Prime': '400;700', 'Space Mono': '400;700', 'IBM Plex Mono': '400;500;600;700', 'Special Elite': '400', 'VT323': '400', 'Cormorant Garamond': '400;500;600;700',
   'Instrument Serif': '400', 'Amatic SC': '400;700', 'Indie Flower': '400', 'Shadows Into Light': '400', 'Bungee': '400', 'Shrikhand': '400' };
 // fontes de enfeite: vão só nos títulos, o texto continua fácil de ler

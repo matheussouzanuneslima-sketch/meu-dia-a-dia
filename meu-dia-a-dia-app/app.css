@@ -7538,3 +7538,18 @@
   html.tocou-aba #main { opacity: .55; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }
   #bnav button .ico, #bnav button { transition: background-color .25s cubic-bezier(.2,.8,.2,1), color .25s, transform .2s; }
   #bnav button:active { transform: scale(.94); }
+
+  /* Traço fino e delicado: letras mais leves, ícones finos, bordas de 1px e sombras difusas (mantém as cores do tema) */
+  /* letras mais leves */
+  html body :is(#main, #bnav) *, html body #veu :is(.nb-ed, .form, .ficha) * { font-weight: 400 !important; letter-spacing: .15px; }
+  html body #main :is(b, strong, h1, h2, h3) { font-weight: 500 !important; }
+  #main .cabeca h1, #main .top .hello b { font-weight: 500 !important; letter-spacing: -.2px !important; }
+  #main :is(.faixa b, .kpi .v, .saldo2 .v, .big) { font-weight: 300 !important; }
+  /* ícones de traço fino */
+  html body :is(#main, #bnav, #fab, #veu) svg.i { stroke-width: 1.5 !important; }
+  /* bordas de 1px bem suaves e sombras difusas */
+  #main :is(.card, .kpi, .faixa, .seudia, .suaagenda, .ext, .lugar, .lc, .appi, .stk, .lg-busca) { border: 1px solid color-mix(in srgb, var(--tx) 8%, transparent) !important; box-shadow: 0 10px 30px -20px rgba(0,0,0,.35) !important; }
+  /* barras mais finas */
+  #main :is(.bar, .bar3, .prog, .barra) { height: 5px !important; }
+  /* botões com cor: mesmo preenchimento, só a letra mais leve */
+  #main .chip.on, #bnav button.on .lb, #main .btnp { font-weight: 500 !important; }
