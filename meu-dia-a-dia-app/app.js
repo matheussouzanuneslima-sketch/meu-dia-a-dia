@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '501', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '502', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -1123,6 +1123,14 @@ window.addEventListener('popstate', ev => {
   const tela = (ev.state && ev.state.tela) || telaInicial(); // sem registro: volta para a tela inicial (de lá, o próximo voltar sai do app)
   if (tela && TELAS[tela] && tela !== E.tela) { E.telaAnt = E.tela; E.tela = tela; E.anima = true; E.dirTela = 'esq'; render(); window.scrollTo(0, 0); }
 });
+/* Botão voltar do app Android: volta um passo (janela → tela anterior → Início) e só diz "sair" quando já está no Início */
+window.mddVoltar = () => { try {
+  const veu = $('veu').classList.contains('aberto'), st = history.state;
+  if (!veu && E.tela === telaInicial()) return 'sair';
+  if (st && (st.veu || st.tela) && !st.raiz && history.length > 1) { history.back(); return 'ok'; }
+  if (veu) { fecharVeu(); return 'ok'; }
+  irPara(telaInicial()); render(); window.scrollTo(0, 0); return 'ok';
+} catch { return 'erro'; } };
 /* O voltar do celular refaz o caminho até a tela inicial: ela fica sempre na base, mesmo quando o app abre direto em outra tela. */
 addEventListener('load', () => setTimeout(() => { try { if (!history.state) { history.replaceState({ tela: telaInicial(), raiz: 1 }, ''); if (E.tela && E.tela !== telaInicial()) history.pushState({ tela: E.tela }, ''); } } catch {} }, 1500));
 function irPara(tela) {
