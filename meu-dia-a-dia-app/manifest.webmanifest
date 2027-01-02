@@ -79,5 +79,28 @@
     "lifestyle",
     "finance",
     "education"
+  ],
+  "screenshots": [
+    {
+      "src": "tela-inicio.webp",
+      "sizes": "1080x2280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Seu dia: humor, agenda e o que resolver hoje"
+    },
+    {
+      "src": "tela-financeiro.webp",
+      "sizes": "1080x2280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Finanças do mês num olhar"
+    },
+    {
+      "src": "tela-habitos.webp",
+      "sizes": "1080x2280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Hábitos da semana"
+    }
   ]
 }
