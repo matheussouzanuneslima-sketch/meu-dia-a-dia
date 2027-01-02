@@ -16,6 +16,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -55,6 +56,18 @@ public class MainActivity extends BridgeActivity {
         int salva = getSharedPreferences(PREFS_COR, Context.MODE_PRIVATE).getInt("fundo", 0);
         if (salva != 0) aplicarCor(salva);
         tratar(getIntent());
+        // Botão voltar do celular: pergunta ao site. Ele volta um passo (janela, tela anterior, Início) e só responde "sair" no Início
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                final WebView w = getBridge() == null ? null : getBridge().getWebView();
+                if (w == null) { moveTaskToBack(true); return; }
+                w.evaluateJavascript("(function(){try{return window.mddVoltar?mddVoltar():'x'}catch(e){return 'x'}})()", r -> {
+                    String s = r == null ? "" : r.replace("\"", "");
+                    if ("sair".equals(s)) moveTaskToBack(true);
+                    else if (!"ok".equals(s)) { if (w.canGoBack()) w.goBack(); else moveTaskToBack(true); }
+                });
+            }
+        });
     }
 
     /* ===== Barras do celular na cor do tema do app ===== */
