@@ -7549,3 +7549,11 @@
   #veu > .painel:has(.pcx.aq) { display: flex; flex-direction: column; }
   #veu > .painel:has(.pcx.aq) .pcx.aq { flex: 1; display: flex; flex-direction: column; min-height: calc(100dvh - 118px); }
   #veu > .painel:has(.pcx.aq) .pcx.aq > .jg-op { margin-top: auto; padding-bottom: 14px; }
+  /* Listas longas: o navegador pula desenhar o que está fora da tela (rolagem mais leve) */
+  #main .ext-dia, #main .di-ent, #main .lf-item, #main .fol-h > *, #main .hist-i { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+  /* Alto contraste do sistema: bordas e textos secundários mais fortes */
+  @media (prefers-contrast: more) {
+    :root { --sub: color-mix(in srgb, var(--tx) 78%, transparent) !important; --line: color-mix(in srgb, var(--tx) 35%, transparent) !important; }
+    #main :is(.card, .kpi, .faixa, .chip, .ibtn, .appi), #bnav, #veu .painel { border: 1px solid color-mix(in srgb, var(--tx) 45%, transparent) !important; }
+    #main small, #main .sub, #main .l { color: color-mix(in srgb, var(--tx) 82%, transparent) !important; opacity: 1 !important; }
+  }
