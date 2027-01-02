@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '505', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '506', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -17432,4 +17432,24 @@ setTimeout(() => { try { if (cfg('Fundo', '') === 'Confete') salvarConfig({ Fund
   let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; prepara(); }); }).observe(document.body, { childList: true, subtree: true });
   prepara();
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-a][role="button"]:not(button)')) { e.preventDefault(); e.target.click(); } });
+})();
+
+/* ===== Acessibilidade das janelas: diálogo anunciado, Tab preso dentro dela e foco devolvido ao fechar ===== */
+(() => {
+  const veu = document.getElementById('veu'); if (!veu) return; let quem = null, aberto = false;
+  const focaveis = raiz => [...raiz.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]')].filter(e => e.offsetParent !== null || e === document.activeElement);
+  new MutationObserver(() => {
+    const agora = veu.classList.contains('aberto');
+    const pn = veu.querySelector(':scope > .painel'); if (pn && !pn.hasAttribute('role')) { pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-modal', 'true'); const h = pn.querySelector('h2, .jgx-h b, .nb-top b'); if (h) pn.setAttribute('aria-label', h.textContent.trim().slice(0, 60)); }
+    if (agora && !aberto) { const a = document.activeElement; quem = a && a !== document.body && !veu.contains(a) ? { el: a, sel: a.dataset && a.dataset.a ? '[data-a="' + a.dataset.a + '"]' + (a.dataset.v ? '[data-v="' + CSS.escape(a.dataset.v) + '"]' : '') + (a.dataset.id ? '[data-id="' + CSS.escape(a.dataset.id) + '"]' : '') : (a.id ? '#' + CSS.escape(a.id) : '') } : null; }
+    if (!agora && aberto && quem) { const q = quem; quem = null; setTimeout(() => { if (veu.classList.contains('aberto') || (document.activeElement && document.activeElement !== document.body)) return; const el = q.el.isConnected ? q.el : q.sel && document.querySelector(q.sel); if (el) try { el.focus({ preventScroll: true }); } catch {} }, 60); }
+    aberto = agora;
+  }).observe(veu, { attributes: true, attributeFilter: ['class'], childList: true });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !veu.classList.contains('aberto')) return; const pn = veu.querySelector(':scope > .painel') || veu, f = focaveis(pn); if (!f.length) return;
+    const i = f.indexOf(document.activeElement), fim = f.length - 1;
+    if (!pn.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && i === 0) { e.preventDefault(); f[fim].focus(); }
+    else if (!e.shiftKey && i === fim) { e.preventDefault(); f[0].focus(); }
+  });
 })();

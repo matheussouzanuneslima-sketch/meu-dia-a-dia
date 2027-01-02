@@ -7557,3 +7557,5 @@
     #main :is(.card, .kpi, .faixa, .chip, .ibtn, .appi), #bnav, #veu .painel { border: 1px solid color-mix(in srgb, var(--tx) 45%, transparent) !important; }
     #main small, #main .sub, #main .l { color: color-mix(in srgb, var(--tx) 82%, transparent) !important; opacity: 1 !important; }
   }
+  /* Teclado: contorno visível de onde está o foco (não aparece no toque) */
+  :is(button, a, [role="button"], [data-a], input, select, textarea, [tabindex], summary):focus-visible { outline: 2px solid var(--acct, var(--acc, #c2410c)) !important; outline-offset: 2px !important; }
