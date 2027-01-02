@@ -1,0 +1,59 @@
+// Regras do Firestore do Meu Dia: modelo montado a partir das coleções que o app usa.
+// Antes de publicar no console (Firestore Database → Regras), compare com as regras que já estão lá
+// e troque SEU_ID_AQUI pelo ID da conta do dono (aparece no painel do dono, dentro do app).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() { return request.auth != null; }
+    function eu(uid) { return logado() && request.auth.uid == uid; }
+    function dono() { return logado() && request.auth.uid == 'SEU_ID_AQUI'; }
+    function membroDe(dados) { return logado() && request.auth.uid in dados.membros; }
+    function entraComo() { return logado() && request.auth.uid in request.resource.data.membros; }
+
+    // Dados pessoais (registros, imagens e galeria): só o próprio dono da conta
+    match /users/{uid}/{resto=**} { allow read, write: if eu(uid); }
+
+    // Perfil público (nome, foto, jardim): qualquer pessoa logada lê; só o dono escreve
+    match /perfis/{uid} { allow read: if logado(); allow write: if eu(uid); }
+
+    // Funções liberadas no app: todos leem; só o dono do app muda
+    match /app/funcoes { allow read: if true; allow write: if dono(); }
+
+    // Uso e erros: cada um escreve o seu; o dono do app lê todos
+    match /uso/{uid} { allow write: if eu(uid); allow read: if eu(uid) || dono(); }
+
+    // Itens compartilhados por link: quem tem o link lê; só quem está logado cria
+    match /envios/{id} { allow read: if true; allow create: if logado(); allow update, delete: if false; }
+
+    // Conversas: só quem está na conversa
+    match /chats/{id} {
+      allow read, update, delete: if membroDe(resource.data);
+      allow create: if entraComo();
+      match /msgs/{mid} { allow read, write: if logado() && request.auth.uid in get(/databases/$(db)/documents/chats/$(id)).data.membros; }
+    }
+
+    // Notas compartilhadas: só quem participa
+    match /notas/{id} {
+      allow read, update, delete: if membroDe(resource.data);
+      allow create: if entraComo();
+      match /fotos/{f} { allow read, write: if logado() && request.auth.uid in get(/databases/$(db)/documents/notas/$(id)).data.membros; }
+    }
+
+    // Partidas online: quem joga; entrar numa partida adiciona o próprio ID em membros
+    match /partidas/{id} {
+      allow read: if logado();
+      allow create: if entraComo();
+      allow update: if membroDe(resource.data) || entraComo();
+      allow delete: if membroDe(resource.data);
+    }
+
+    // Desafios entre amigos: quem está logado encontra pelo código; participantes postam check-ins
+    match /desafios/{id} {
+      allow read: if logado();
+      allow create: if entraComo();
+      allow update: if membroDe(resource.data) || entraComo();
+      allow delete: if membroDe(resource.data);
+      match /checkins/{cid} { allow read: if logado(); allow write: if logado() && request.auth.uid in get(/databases/$(db)/documents/desafios/$(id)).data.membros; }
+    }
+  }
+}

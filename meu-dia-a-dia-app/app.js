@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '504', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '505', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -742,9 +742,9 @@ function restaurarCopia() { const i = document.createElement('input'); i.type = 
       <p class="nota">Junta com o que já está no app. Nada é apagado.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Cancelar</button><button class="btn" data-a="copiaRestOk">Restaurar</button></div>`); }; i.click(); }
 async function copiaRestOk() { const d = E.copiaRest; if (!d) return; E.copiaRest = null; fecharVeu(); toast('Restaurando…');
   try { for (const [tab, l] of Object.entries(d.tabelas || {})) if (Array.isArray(l) && l.length) await salvarLista(tab, l.map(o => Object.assign({}, o)), '');
-    if (Array.isArray(d.registros) && d.registros.length) { try { await gravar('marcarDias', d.registros); } catch {} d.registros.forEach(x => { E.dias[x.data] = { codigo: x.codigo, obs: x.obs || '', titulo: x.titulo || '' }; }); }
-    const cods = (Array.isArray(d.codigos) ? d.codigos : []).filter(c => c && c.codigo && !E.porCodigo[c.codigo]); if (cods.length) { cods.forEach(c => aplicarCodigo(Object.assign({}, c))); try { await gravar('salvarVarios', 'Codigos', cods); } catch {} }
-    const ids = new Set((E.folgas || []).map(f => f.id)), fols = (Array.isArray(d.folgas) ? d.folgas : []).filter(f => f && f.id && !ids.has(f.id)); if (fols.length) { E.folgas = (E.folgas || []).concat(fols.map(f => Object.assign({}, f))); try { await gravar('salvarVarios', 'Folgas', fols); } catch {} }
+    if (Array.isArray(d.registros) && d.registros.length) { try { await gravar('marcarDias', d.registros); } catch (e) { falhaSilenciosa('importar registros', e); } d.registros.forEach(x => { E.dias[x.data] = { codigo: x.codigo, obs: x.obs || '', titulo: x.titulo || '' }; }); }
+    const cods = (Array.isArray(d.codigos) ? d.codigos : []).filter(c => c && c.codigo && !E.porCodigo[c.codigo]); if (cods.length) { cods.forEach(c => aplicarCodigo(Object.assign({}, c))); try { await gravar('salvarVarios', 'Codigos', cods); } catch (e) { falhaSilenciosa('importar códigos', e); } }
+    const ids = new Set((E.folgas || []).map(f => f.id)), fols = (Array.isArray(d.folgas) ? d.folgas : []).filter(f => f && f.id && !ids.has(f.id)); if (fols.length) { E.folgas = (E.folgas || []).concat(fols.map(f => Object.assign({}, f))); try { await gravar('salvarVarios', 'Folgas', fols); } catch (e) { falhaSilenciosa('importar folgas', e); } }
     Object.entries(d.local || {}).forEach(([k, v]) => { if (COPIA_LOCAL.includes(k)) ls.set(k, v); }); salvarCache(); render(); toast('Cópia restaurada ✓'); } catch (e) { toast('Não deu para restaurar: ' + (e.message || e), true); } }
 function baixarCopia() {
   const local = {}; COPIA_LOCAL.forEach(k => { const v = ls.get(k); if (v != null) local[k] = v; });
@@ -1170,12 +1170,12 @@ function abrirForm({ titulo, sub = '', campos, valores = {}, salvar, excluir, ex
     if (c.t === 'estrelas') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="estrelas">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= num(v) ? 'on' : ''}" data-a="pickEstrela" data-campo="${id}" data-v="${n}" aria-label="${n} de 5">${ic('star')}</button>`).join('')}</div>${ajuda}</div>`;
     if (c.t === 'foco') { E.focoCampo = true; return `<input type="hidden" id="${id}" value="${esc(/^\d+% \d+%$/.test(v) ? v : '50% 50%')}">`; }
     if (c.t === 'capa') { E.capaCampo = id; E.capaTipo = c.busca || 'livro'; E.capaIc = c.ic || 'book'; }
-    if (c.t === 'capa' && c.ic === 'user') return `<div class="campo"><input type="hidden" id="${id}" value="${esc(v)}"><div class="pf-top"><input type="hidden" id="f_CapaPerfil" value="${esc(cfg('CapaPerfil', ''))}"><div class="pf-capa ${cfg('CapaPerfil', '') ? 'tem' : ''}" id="pfCapa" style="${cfg('CapaPerfil', '') ? `background-image:url('${urlCss(cfg('CapaPerfil', ''))}')` : ''}"></div><div class="pf-av"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem ini">${esc(inicialPerfil())}</span>`}</span><button type="button" class="pf-cam" data-a="capaFoto" aria-label="Mudar foto">${ic('camera')}</button></div>
+    if (c.t === 'capa' && c.ic === 'user') return `<div class="campo"><input type="hidden" id="${id}" value="${esc(v)}"><div class="pf-top"><input type="hidden" id="f_CapaPerfil" value="${esc(cfg('CapaPerfil', ''))}"><div class="pf-capa ${cfg('CapaPerfil', '') ? 'tem' : ''}" id="pfCapa" style="${cfg('CapaPerfil', '') ? `background-image:url('${urlCss(cfg('CapaPerfil', ''))}')` : ''}"></div><div class="pf-av"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="" loading="lazy" decoding="async">` : `<span class="sem ini">${esc(inicialPerfil())}</span>`}</span><button type="button" class="pf-cam" data-a="capaFoto" aria-label="Mudar foto">${ic('camera')}</button></div>
       <b class="pf-nome" id="pfNome">${esc(String(cfg('Nome', '')).trim() || 'Seu nome')}</b>${emailConta() ? `<span class="pf-mail">${ic('mail')}<span>${esc(emailConta())}</span></span>` : ''}
       <div class="pf-bts"><button type="button" class="lk" data-a="capaFoto">${ic('camera')} Mudar foto</button>${v ? `<button type="button" class="lk sub" data-a="capaTirar">${ic('trash')} Remover</button>` : ''}</div>
       <div class="pf-bts pf-bts2"><button type="button" class="lk" data-a="pfCapa">🖼️ Mudar capa</button><button type="button" class="lk sub" data-a="pfCapaTirar" id="pfCapaTirar" ${cfg('CapaPerfil', '') ? '' : 'hidden'}>${ic('trash')} Tirar capa</button></div>
       <div class="pf-jd"><button type="button" class="pf-jd-v" data-a="meuJardimVer">${img3d('amb:' + jdBio(jdIlhas()[0]))}<span><b>Meu jardim</b><small>${plural(jdIlhas().length, 'ilha', 'ilhas')} · ver como os outros veem</small></span></button><button type="button" id="pfJdTg" class="pf-jd-tg ${cfg('JardimPublico', 'sim') !== 'não' ? 'on' : ''}" data-a="meuJardimMostra" aria-label="Mostrar meu jardim para quem conversa comigo"><i></i></button></div></div><input type="file" id="capaArq" accept="image/*" style="display:none"><input type="file" id="pfCapaArq" accept="image/*" style="display:none"></div>`;
-    if (c.t === 'capa') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="capa-ed ${c.busca === 'lugar' ? 'foto-ed' : ''} ${c.ic === 'user' ? 'perfil-ed' : ''}"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="">` : `<span class="sem">${ic(c.ic || 'book')}</span>`}</span>
+    if (c.t === 'capa') return `<div class="campo">${c.l}<input type="hidden" id="${id}" value="${esc(v)}"><div class="capa-ed ${c.busca === 'lugar' ? 'foto-ed' : ''} ${c.ic === 'user' ? 'perfil-ed' : ''}"><span id="capaPrev">${v ? `<img src="${esc(v)}" alt="" loading="lazy" decoding="async">` : `<span class="sem">${ic(c.ic || 'book')}</span>`}</span>
       <div class="bts"><button type="button" class="btns" data-a="capaFoto">${ic('camera')} Foto ou galeria</button><button type="button" class="btns" data-a="capaBuscar">${ic('search')} Procurar na internet</button>
         <button type="button" class="btns" data-a="capaLink">${ic('text')} Colar link</button>${v ? `<button type="button" class="btns" data-a="capaTirar">Remover</button>` : ''}</div></div>
       <div id="capaBusca"></div><input type="file" id="capaArq" accept="image/*" style="display:none">${ajuda}</div>`;
@@ -2389,7 +2389,7 @@ async function usarCapaDaInternet(url) {
     let baixada = /^data:image\//.test(url) ? url : await PonteFB.baixarImagem(url); // direto do aparelho, quando o site deixa
     if (baixada === url && !/^data:/.test(url) && !modoFirebase()) baixada = await chamar('baixarImagem', url).catch(() => url); // senão, pela ponte da planilha
     let d; try { d = await reduzirSrc(baixada); } catch (e) { if (/^https?:/.test(baixada)) d = baixada; else throw e; } // site que não deixa baixar: fica o link da imagem
-    $(E.capaCampo || 'f_Capa').value = d; $('capaPrev').innerHTML = `<img src="${d}" alt="">`; focoNovaFoto(d); E.sujo = true;
+    $(E.capaCampo || 'f_Capa').value = d; $('capaPrev').innerHTML = `<img src="${d}" alt="" loading="lazy" decoding="async">`; focoNovaFoto(d); E.sujo = true;
     if (caixa) caixa.innerHTML = `<p class="nota" style="margin-top:8px;color:var(--g);font-weight:700">${E.capaIc === 'cap' ? 'Capa escolhida ✓ (salve a disciplina para guardar)' : E.capaTipo === 'lugar' ? 'Foto escolhida ✓ (salve o lugar para guardar)' : 'Capa escolhida ✓ (salve o livro para guardar)'}</p>`;
   } catch (err) { if (caixa) caixa.innerHTML = ''; toast(semRede(err) ? 'Sem internet agora.' : err.message, true); }
 }
@@ -2407,7 +2407,7 @@ document.addEventListener('change', async e => {
   if (e.target.id !== 'capaArq' || !e.target.files[0]) return;
   try {
     const d = await reduzirFoto(e.target.files[0]);
-    $(E.capaCampo || 'f_Capa').value = d; $('capaPrev').innerHTML = `<img src="${d}" alt="">`; focoNovaFoto(d);
+    $(E.capaCampo || 'f_Capa').value = d; $('capaPrev').innerHTML = `<img src="${d}" alt="" loading="lazy" decoding="async">`; focoNovaFoto(d);
   } catch (err) { toast(err.message, true); }
 });
 
@@ -3994,7 +3994,7 @@ async function buscarFilmeUI(id, mais) {
     rs.forEach(r => E.fbVistos.add(chaveFilme(r))); E.filmeRes = rs;
     if (!rs.length && !mais) { toast('Não achei. Tente outro nome ou preencha à mão.', true); return abrirFilme(E.filmeId, atual); }
     abrirVeu(`<h2>Qual destes?</h2><div class="sub">Toque no certo: preenche só os campos vazios.</div>
-      <div class="busca">${rs.map((r, i) => `<div class="row" data-a="filmeEscolher" data-i="${i}">${r.Capa ? `<img src="${esc(r.Capa)}" alt="" style="width:46px;height:68px;object-fit:cover;border-radius:6px;flex:none" onerror="this.style.visibility='hidden'">` : `<div class="ic">${ic('film')}</div>`}
+      <div class="busca">${rs.map((r, i) => `<div class="row" data-a="filmeEscolher" data-i="${i}">${r.Capa ? `<img src="${esc(r.Capa)}" alt="" loading="lazy" decoding="async" style="width:46px;height:68px;object-fit:cover;border-radius:6px;flex:none" onerror="this.style.visibility='hidden'">` : `<div class="ic">${ic('film')}</div>`}
         <div class="t"><b>${esc(r.Titulo)}</b><small>${esc([r.Tipo, r.Ano, r.Genero].filter(Boolean).join(' · '))}</small></div></div>`).join('') || '<p class="nota">Não achei mais nada com esse nome.</p>'}</div>
       <div class="acoes"><button class="btn sec2" data-a="filmeVoltar">Voltar</button><button class="btn sec2" data-a="filmeMais">${ic('refresh')} Procurar mais</button></div>
       <p class="nota" style="margin-top:4px">Não está aqui? <a class="lk" href="https://www.google.com/search?q=${encodeURIComponent(q + ' filme')}" target="_blank" rel="noopener">Veja no Google</a> e escreva o nome do jeito que aparece lá.</p>`);
@@ -4190,7 +4190,7 @@ async function preencherLugar(i) {
 function escolherResultado(tipo) {
   const b = tipo === 'livro' ? E.buscaLivro : E.buscaLugar;
   abrirVeu(`<h2>Qual destes?</h2><div class="sub">Preenche só os campos que estiverem vazios; você ainda pode ajustar antes de salvar.</div>
-    <div class="busca">${b.res.map((r, i) => `<div class="row" data-a="escolherRes" data-tipo="${tipo}" data-i="${i}">${r.Capa ? `<img src="${esc(r.Capa)}" alt="">` : `<div class="ic">${ic(tipo === 'livro' ? 'book' : 'pin')}</div>`}
+    <div class="busca">${b.res.map((r, i) => `<div class="row" data-a="escolherRes" data-tipo="${tipo}" data-i="${i}">${r.Capa ? `<img src="${esc(r.Capa)}" alt="" loading="lazy" decoding="async">` : `<div class="ic">${ic(tipo === 'livro' ? 'book' : 'pin')}</div>`}
       <div class="t"><b>${esc(r.Titulo)}</b><small>${esc(tipo === 'livro' ? [r.Autor, r.Ano, r.Paginas ? r.Paginas + ' pág.' : ''].filter(Boolean).join(' · ') : r.trecho)}</small></div></div>`).join('')}</div>
     <div class="acoes"><button class="btn sec2" data-a="voltarBusca" data-tipo="${tipo}">Voltar</button></div>`);
 }
@@ -4590,7 +4590,7 @@ function mostrarFotos(id, ini) {
     el.querySelector('.gv-fundo').style.backgroundImage = `url('${urlCss(fs[i] || '')}')`;
     [...ths.children].forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) { ths.scrollTo({ left: b.offsetLeft - (ths.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); const c = b.querySelector('i'); if (c) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; } } }); };
   const pintar = () => { const fs = lista(), chave = fs.map(f => f.length + f.slice(-12)).join('|'); if (chave === pintadas) return; pintadas = chave; n = fs.length; if (i >= n) i = 0;
-    tr.innerHTML = fs.map((f, j) => `<div class="gv-s"><img src="${esc(f)}" alt="Foto ${j + 1} de ${esc(l.Nome)}" draggable="false"></div>`).join('');
+    tr.innerHTML = fs.map((f, j) => `<div class="gv-s"><img loading="lazy" decoding="async" src="${esc(f)}" alt="Foto ${j + 1} de ${esc(l.Nome)}" draggable="false"></div>`).join('');
     ths.innerHTML = fs.length > 1 ? fs.map((f, j) => `<button style="background-image:url('${urlCss(f)}')" data-j="${j}" aria-label="Foto ${j + 1}"><i></i></button>`).join('') : '';
     tr.scrollLeft = i * tr.clientWidth; marcar(); };
   const ir = (j, suave = true) => { if (!n) return; i = (j + n) % n; semZoom(); tr.scrollTo({ left: i * tr.clientWidth, behavior: suave ? 'smooth' : 'auto' }); marcar(); };
@@ -5117,9 +5117,16 @@ function telaAjustesBase() {
     </div>
   </div>`;
 }
+/** Os ajustes ficam num documento só na nuvem (limite de 1 MB): avisa antes de chegar perto e anota no registro do dono. */
+function checaTamanhoConfig() { try {
+  const linhas = T('Config'), kb = Math.round(new Blob([JSON.stringify(linhas)]).size / 1024); if (kb < 700 || checaTamanhoConfig.avisou) return;
+  checaTamanhoConfig.avisou = 1; const maiores = linhas.map(c => [c.Chave, String(c.Valor || '').length]).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]).join(', ');
+  anotarErro('Config grande: ' + kb + ' KB (' + maiores + ')'); toast('Seus ajustes estão ficando grandes (' + kb + ' KB de 1024). O que mais ocupa: ' + maiores + '.', true);
+} catch {} }
 function salvarConfig(pares, msg) { E.dadosVer = (E.dadosVer || 0) + 1;
   if (('FotoPerfil' in pares || 'Nome' in pares) && typeof sincronizarPerfil === 'function') setTimeout(sincronizarPerfil, 1500);
   salvarLista('Config', Object.entries(pares).map(([Chave, Valor]) => ({ Chave, Valor: String(Valor) })), msg);
+  if (modoFirebase()) setTimeout(checaTamanhoConfig, 800);
   if ('TemaPronto' in pares || 'Fundo' in pares || 'Cor' in pares || 'Fonte' in pares || 'Logo' in pares || 'Vidro' in pares || 'VidroCartoes' in pares) aplicarCor();
 }
 function abrirConfig(grupo) {
@@ -6327,7 +6334,7 @@ const GRANDES = {
     acoes: { ok: () => ACOES.ir({ v: 'jardim' }) } }),
   conquista: c => ({ cls: 'gx-escuro', brilho: 1500, html: `${'<i class="gx-luz"></i>'.repeat(14)}<div class="gx-c"><div class="gx-medalha"><i>${ic('trophy')}</i></div><div class="gx-rot">NOVA CONQUISTA</div>${gTexto(esc(c.nome), esc(c.desc || ''), [], 'Ver conquistas', 'Fechar')}</div>`,
     acoes: { ok: () => ACOES.ir({ v: 'conquistas' }) } }),
-  livro: l => ({ html: `<div class="gx-c"><div class="gx-livro"><div class="gx-capa" style="--cor:${esc(l.Cor || '#8d5fcf')}">${l.Capa ? `<img src="${esc(l.Capa)}" alt="">` : `<span>${esc(l.Titulo)}</span>`}</div><div class="gx-pags"></div></div>
+  livro: l => ({ html: `<div class="gx-c"><div class="gx-livro"><div class="gx-capa" style="--cor:${esc(l.Cor || '#8d5fcf')}">${l.Capa ? `<img src="${esc(l.Capa)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(l.Titulo)}</span>`}</div><div class="gx-pags"></div></div>
     ${gTexto('Livro lido!', esc(l.Titulo), [`${T('Livros').filter(x => x.Status === 'Lido' && String(x.Fim || '').slice(0, 4) === hojeIso().slice(0, 4)).length}º livro de ${hojeIso().slice(0, 4)}`].concat(l.Paginas ? [num(l.Paginas) + ' páginas'] : []), 'Dar nota', 'Fechar')}</div>`,
     acoes: { ok: () => abrirFichaLivro(l.ID) } }),
   salario: l => ({ cls: 'gx-verde', brilho: 1800, html: `<div class="gx-ondas"><i></i><i></i><i></i></div><div class="gx-c"><div class="gx-ico verde">${ic('brief')}</div><div class="gx-rot">CAIU NA CONTA</div><div class="gx-val">R$ 0</div>${gTexto('', esc(l.Descricao || 'Salário'), [], 'Ver Finanças', 'Fechar')}</div>`,
@@ -11291,7 +11298,7 @@ async function postarNosDesafios(extra, so) {
   const base = Object.assign({ de: eu, dia: h, tit: r ? `Treino ${r.n}${r.nome ? ' · ' + r.nome : ''}` : 'Treino', local: ck.Local || '', min: num(ck.Min) || 0 }, extra || {});
   for (const d of E.dsf.lista.filter(x => dsfAtivo(x, h) && (!so || so.includes(x.id)))) {
     const ja = (E.dsf.cks[d.id] || []).find(c => c.de === eu && c.dia === h);
-    try { if (ja) await FB.mudarCheckin(d.id, ja.id, Object.assign({}, base, { em: ja.em, foto: base.foto || ja.foto || '' })); else await FB.postarCheckin(d.id, Object.assign({ em: Date.now(), reac: {}, coms: [] }, base)); } catch {}
+    try { if (ja) await FB.mudarCheckin(d.id, ja.id, Object.assign({}, base, { em: ja.em, foto: base.foto || ja.foto || '' })); else await FB.postarCheckin(d.id, Object.assign({ em: Date.now(), reac: {}, coms: [] }, base)); } catch (e) { falhaSilenciosa('check-in do desafio', e); }
   }
 }
 // ----------
@@ -11384,12 +11391,12 @@ function fotoMini() { const f = String(cfg('FotoPerfil', '')); if (!f) return Pr
   return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'), k = Math.min(im.width, im.height);
     g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, 0, 0, 96, 96); ok(c.toDataURL('image/jpeg', .8)); } catch { ok(f.length < 60000 ? f : ''); } }; im.onerror = () => ok(/^https:/.test(f) && f.length < 2000 ? f : ''); im.src = f; }); }
 async function carregarPerfisChat() { const eu = meuUid(), falta = [...new Set(E.chats.flatMap(c => c.membros || []))].filter(u => u !== eu && (!E.perfisChat[u] || Date.now() - (E.perfisChat[u]._lido || 0) > 5 * 60e3));
-  for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch {} }
+  for (const u of falta) { E.perfisChat[u] = Object.assign({}, E.perfisChat[u], { _lido: Date.now() }); try { const p = await FB.lerPerfil(u); if (p) E.perfisChat[u] = Object.assign(p, { _lido: Date.now() }); } catch (e) { falhaSilenciosa('ler perfis', e); } }
   if (falta.length && E.tela === 'conversas' && !$('veu').classList.contains('aberto')) { const l = $('chLista'); if (l) l.innerHTML = listaChats(); } }
 /** Manda o perfil (nome e foto pequena) quando a foto ou o nome mudam, e de vez em quando para garantir. */
 async function sincronizarPerfil() { const eu = meuUid(); if (!eu || !FB || !FB.salvarPerfil || convidado()) return; const f = String(cfg('FotoPerfil', '')), marca = f.length + ':' + f.slice(-40) + ':' + cfg('Nome', '') + ':' + cfg('ChatVisivel', 'sim') + ':' + cfg('Moldura', '') + ':' + cfg('JardimPublico', 'sim') + ':' + jdPublico().length + ':' + jdPublico().slice(-60) + ':' + String(cfg('CapaPerfil', '')).length + ':' + hab7();
   if (sincronizarPerfil.ocupado || (sincronizarPerfil.marca === marca && Date.now() - (sincronizarPerfil.em || 0) < 6 * 3600e3)) return; sincronizarPerfil.ocupado = true;
-  try { E.fotoMini = await fotoMini(); E.capaMini = await capaMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch {} sincronizarPerfil.ocupado = false; }
+  try { E.fotoMini = await fotoMini(); E.capaMini = await capaMini(); await FB.salvarPerfil(eu, perfilPublico()); sincronizarPerfil.marca = marca; sincronizarPerfil.em = Date.now(); } catch (e) { falhaSilenciosa('salvar perfil', e); } sincronizarPerfil.ocupado = false; }
 // ---------- Nota compartilhada: a mesma nota para duas ou mais pessoas, editada juntas ----------
 // Cada pessoa guarda a sua cópia em Anotações (com Comp = id) e a nuvem (notas/{id}) mantém todas iguais.
 // Pasta, favorito e fixar continuam de cada um; o conteúdo é de todos.
@@ -11440,7 +11447,7 @@ function ncTextoEd(d) { const ed = d.ed || {}; return ed.em ? `Editado por ${ed.
 const ncBarraHtml = n => { const d = n && n.Comp && E.notasComp[n.Comp]; return d ? `<button class="nc-bar" data-a="ncPessoas" data-id="${esc(n.ID)}">${ncAvatares(d)}<small>${ncTextoEd(d)}</small>${ic('chev')}</button>` : ''; };
 function ncBarra() { const v = $('veu').querySelector('.nota-painel'); if (!v || !E.nota) return; const velho = v.querySelector('.nc-bar'), h = ncBarraHtml(E.nota);
   if (velho) { if (h) velho.outerHTML = h; else velho.remove(); } else if (h) { const t = $('ntTit'); if (t) t.insertAdjacentHTML('afterend', h); } }
-setInterval(() => { const s = $('veu') && $('veu').querySelector('.nc-bar small'); if (s && E.nota && E.notasComp[E.nota.Comp]) s.innerHTML = ncTextoEd(E.notasComp[E.nota.Comp]); }, 30000);
+setInterval(() => { if (document.hidden) return; const s = $('veu') && $('veu').querySelector('.nc-bar small'); if (s && E.nota && E.notasComp[E.nota.Comp]) s.innerHTML = ncTextoEd(E.notasComp[E.nota.Comp]); }, 30000);
 function ncPessoas(id) { const d = E.notasComp[id]; if (!d) return; const eu = meuUid(), dono = d.dono === eu;
   if (E.nota) { gravarNota(true); E.nota = null; E.notaVolta = null; }
   abrirVeu(`<h2>Editando juntos</h2><div class="nc-ps">${(d.membros || []).map(u => `<div class="nc-p">${avatarChat((d.nomes || {})[u] || '?', (d.avs || {})[u] || '', u)}<span><b>${u === eu ? 'Você' : esc((d.nomes || {})[u] || 'Alguém')}</b><small>${u === d.dono ? 'Criou a nota' : 'Pode editar'}</small></span>${dono && u !== eu ? `<button class="lk" data-a="ncTirar" data-id="${esc(id)}" data-u="${esc(u)}">Tirar</button>` : ''}</div>`).join('')}</div>
@@ -11658,7 +11665,7 @@ function desenharMsgs(busca) {
     const quem = c.grupo && !meu && !junto ? `<em class="ch-q" style="color:${corAv(m.de)}">${esc(((c.nomes || {})[m.de] || 'Alguém').split(' ')[0])}</em>` : '';
     const r = m.resp ? `<div class="ch-rq" data-a="chIrMsg" data-id="${esc(m.resp.id)}" style="--c:${corAv(m.resp.de)}"><b>${m.resp.de === eu ? 'Você' : esc(((c.nomes || {})[m.resp.de] || infoChat(c).nome || 'Alguém').split(' ')[0])}</b><span>${esc(m.resp.x || '')}</span></div>` : '';
     const corpo = m.apagada ? `<p class="ch-apg">🚫 ${meu ? 'Você apagou esta mensagem' : 'Mensagem apagada'}</p>`
-      : m.tipo === 'foto' ? `<img class="ch-foto" src="${esc(m.d)}" alt="Foto" data-a="chVerFoto" data-id="${esc(m.id)}">${m.x ? `<p>${marca(m.x)}</p>` : ''}`
+      : m.tipo === 'foto' ? `<img class="ch-foto" loading="lazy" decoding="async" src="${esc(m.d)}" alt="Foto" data-a="chVerFoto" data-id="${esc(m.id)}">${m.x ? `<p>${marca(m.x)}</p>` : ''}`
       : m.tipo === 'audio' ? `<div class="ch-aud" data-id="${esc(m.id)}"><button data-a="chTocar" data-id="${esc(m.id)}" aria-label="Tocar">${ic('play')}</button><div class="ch-wv">${[...Array(26)].map((_, i) => `<i style="height:${25 + Math.abs(Math.sin(i * 1.7 + num(m.em) % 7)) * 75}%"></i>`).join('')}</div><small>${fmtDur(m.dur)}</small></div>`
       : m.tipo === 'jogo' ? cartaoJogoChat(m) : m.tipo === 'conta' || m.tipo === 'contaPaga' ? cartaoContaChat(m) : m.tipo === 'item' ? itemChat(m) : m.tipo === 'jd' ? cartaoJdChat(m, meu) : m.tipo === 'enq' ? cartaoEnq(m) : `<p>${marca(m.x)}</p>`;
     const rs = Object.entries(m.reac || {}).filter(([, v]) => v && !/^o\d$/.test(v)), cont = {}; rs.forEach(([, v]) => { cont[v] = (cont[v] || 0) + 1; });
@@ -11789,6 +11796,8 @@ function abrirItemChat(id) {
 // =====================================================================
 const USO = { telas: {}, erros: [], envio: 0 };
 /* Erros que não estouram (escutas da nuvem, por exemplo) também vão para o painel do dono */
+/** Falha que não deve aparecer na tela, mas vai para o registro do dono (menos as esperadas: sem rede, sem permissão, cancelada). */
+function falhaSilenciosa(onde, e) { try { const m = String((e && (e.code || e.message)) || e || ''); if (!/network|offline|fetch|unavailable|permission|quota|abort|cancel|deadline/i.test(m)) anotarErro(onde + ': ' + m); } catch {} }
 function anotarErro(m) { m = String(m || '').slice(0, 160); if (m && USO.erros.length < 5 && !USO.erros.some(x => x.m === m)) USO.erros.push({ m, v: APP_VERSAO, em: Date.now(), l: 0, f: '', t: E.tela || '' }); }
 function plataformaApp() {
   const u = navigator.userAgent, so = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Outro';
@@ -11829,7 +11838,7 @@ async function abrirPainelDono() {
       <p class="nota">No Firebase: Firestore Database → Regras. Troque <b>SEU_ID_AQUI</b> pelo ID acima no bloco <code>match /uso/{uid}</code> e publique.</p>
       <div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`, 'medio');
   }
-  try { const ps = await FB.listarPerfis(), nm = {}; ps.forEach(p => { nm[p.uid] = p.nomeCompleto || p.nome; }); us.forEach(u => { if ((!u.nome || ['Alguém', 'Sem nome', 'Eu'].includes(u.nome)) && nm[u.uid]) u.nome = nm[u.uid]; }); } catch {}
+  try { const ps = await FB.listarPerfis(), nm = {}; ps.forEach(p => { nm[p.uid] = p.nomeCompleto || p.nome; }); us.forEach(u => { if ((!u.nome || ['Alguém', 'Sem nome', 'Eu'].includes(u.nome)) && nm[u.uid]) u.nome = nm[u.uid]; }); } catch (e) { falhaSilenciosa('listar perfis', e); }
   const excl = us.filter(u => u.excluida).sort((a, b) => num(b.excluida) - num(a.excluida)); us = us.filter(u => !u.excluida);
   us.forEach(u => { if (!u.nome || u.nome === 'Alguém') u.nome = 'Sem nome · ' + String(u.uid || '').slice(0, 5); });
   
@@ -11936,7 +11945,7 @@ const funcao = k => E.funcoes[k] !== false;
 function aplicarFuncoes() { FUNCOES_APP.forEach(([k]) => document.body.classList.toggle('sem-' + k, !funcao(k))); }
 async function verificarDono() {
   if (!modoFirebase() || !FB || !FB.souDono) return; try { PonteFB.uid(); } catch { return; }
-  try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); aplicarFuncoes(); } } catch {}
+  try { const f = await FB.lerFuncoes(); if (f) { E.funcoes = f; ls.set('mdd_funcoes', f); aplicarFuncoes(); } } catch (e) { falhaSilenciosa('ler funções', e); }
   let d = false; try { d = await FB.souDono(); } catch (e) { if (!navigator.onLine || !/permission/i.test(String(e.code || e.message))) return; }
   if (d !== E.dono) { E.dono = d; ls.set('mdd_dono', d); if (E.tela === 'ajustes') render(); }
   if (d) { const eu = PonteFB.uid(); if (E.funcoes.suporte !== eu) { const novo = Object.assign({}, E.funcoes, { suporte: eu }); FB.salvarFuncoes(novo).then(() => { E.funcoes = novo; ls.set('mdd_funcoes', novo); }).catch(() => {}); } }
@@ -14095,7 +14104,7 @@ document.addEventListener('scroll', e => { const g = e.target; if (g && g.classL
 (() => { const SEL = '.jd-guard [data-a="jdPor"], .jd-guard [data-a="jdPorDeco"], .jd-guard [data-a="jdBicho"], .jd-guard [data-a="jdCopia"]';
   let d = null, fant = null, tempo = null, ultimo = 0;
   const fim = () => { clearTimeout(tempo); if (fant) fant.remove(); fant = null; d = null; document.body.classList.remove('jd-arrastando'); };
-  const comeca = () => { if (!d || fant) return; const img = d.el.querySelector('img'); fant = document.createElement('div'); fant.className = 'jd-fant'; fant.innerHTML = img && img.src ? `<img src="${img.src}" alt="">` : ''; document.body.appendChild(fant); document.body.classList.add('jd-arrastando'); vibrar(8); poe(d.x, d.y); };
+  const comeca = () => { if (!d || fant) return; const img = d.el.querySelector('img'); fant = document.createElement('div'); fant.className = 'jd-fant'; fant.innerHTML = img && img.src ? `<img src="${img.src}" alt="" loading="lazy" decoding="async">` : ''; document.body.appendChild(fant); document.body.classList.add('jd-arrastando'); vibrar(8); poe(d.x, d.y); };
   const poe = (x, y) => { if (fant) { fant.style.left = x + 'px'; fant.style.top = y + 'px'; const sobre = document.elementFromPoint(x, y), ok = !!(sobre && sobre.closest('#jdPalco')); fant.classList.toggle('ok', ok); } };
   addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest(SEL); if (!el || !E.jdEdit || el.classList.contains('bloq')) return; d = { el, x: e.clientX, y: e.clientY, toque: e.pointerType !== 'mouse' };
     if (d.toque) tempo = setTimeout(comeca, 260); });
@@ -15143,14 +15152,14 @@ function ilFim(res) { E.ilFase = 'fim'; ilFaseX(); const r = ilRec(), antes = r.
     <div class="il-bts"><button class="il-sec" data-a="ilEscolher">Trocar bicho</button><button class="il-jogar" data-a="ilDeNovo">De novo</button></div></div>`; }
 const ilFaseX = () => { const x = $('ilX'); if (x) x.dataset.f = E.ilFase; };
 const ilFotos = () => ilFotos.c || (ilFotos.c = (() => { try { return Ilhas3D.retratos(); } catch { return {}; } })());
-function ilFotoTopo() { const bt = $('ilPers'); if (!bt || !window.Ilhas3D) return; const id = E.ilBicho || ilRec().bicho, f = ilFotos()[id]; bt.innerHTML = f ? `<img src="${f}" alt="">` : ic('user'); }
+function ilFotoTopo() { const bt = $('ilPers'); if (!bt || !window.Ilhas3D) return; const id = E.ilBicho || ilRec().bicho, f = ilFotos()[id]; bt.innerHTML = f ? `<img src="${f}" alt="" loading="lazy" decoding="async">` : ic('user'); }
 function ilFecharEsc() { const e = $('ilEsc'); if (e) e.remove(); }
 /** Cards com todos os bichos: toque num liberado para jogar com ele. */
 function ilEscolher() { if (!IL || E.ilFase === 'jogo') return; ilFecharEsc(); const r = ilRec(), sel = E.ilBicho || r.bicho, F = ilFotos();
   if (E.ilFase === 'fim') { IL.novo(); ilTelaIni(); }
   $('ilX').insertAdjacentHTML('beforeend', `<div class="il-esc" id="ilEsc"><div class="il-escc"><div class="il-esch"><b>Personagens</b><button data-a="ilEscX" aria-label="Fechar">${ic('x')}</button></div>
     <div class="il-escg">${Ilhas3D.BICHOS.map(b => { const ok = ilLivre(b); return `<button class="il-pc ${b.id === sel ? 'on' : ''} ${ok ? '' : 'bloq'}" data-a="ilEscolhe" data-v="${b.id}" style="--c:${b.c}">
-      <span class="il-pf">${F[b.id] ? `<img src="${F[b.id]}" alt="">` : ''}</span><b>${b.n}</b><small>${ok ? b.id === sel ? 'Escolhido' : '&nbsp;' : `${ic('lock')} ${b.r} pts`}</small></button>`; }).join('')}</div></div></div>`); }
+      <span class="il-pf">${F[b.id] ? `<img src="${F[b.id]}" alt="" loading="lazy" decoding="async">` : ''}</span><b>${b.n}</b><small>${ok ? b.id === sel ? 'Escolhido' : '&nbsp;' : `${ic('lock')} ${b.r} pts`}</small></button>`; }).join('')}</div></div></div>`); }
 function ilComeca() { const cx = $('ilCx'); if (cx) cx.className = 'il-cx'; E.ilFase = 'jogo'; ilFaseX(); ilFecharEsc(); $('ilPts').textContent = '0'; $('ilMoe').textContent = '0'; const l = $('ilLados'); if (l) l.classList.add('on'); }
 Object.assign(ACOES, {
   jogoIlhas: () => jogoIlhas(),
@@ -16532,7 +16541,7 @@ const TUT = { presenca: 'Toque num dia para ver e marcar compromissos. O + cria 
 function tutTela() { const t = E.tela, tx = TUT[t]; if (!tx || cfg('Tutorial', 'sim') === 'não' || telaTravada(t)) return; const v = ls.get('mdd_tut') || []; if (v.includes(t)) return;
   const m = $('main'), h = m && m.querySelector('.cabeca'); if (!h || m.querySelector('.tut')) return;
   h.insertAdjacentHTML('afterend', `<div class="tut">${ic('info')}<p>${tx}</p><button data-a="tutOk" data-v="${t}">Entendi</button></div>`); }
-setInterval(() => { try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch {} }, 60000);
+setInterval(() => { if (document.hidden) return; try { if (cfg('Tema', 'Claro') === 'Pelo horário') { const q = noiteHor() ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== q) { aplicarTema('Pelo horário'); render(); } } } catch {} }, 60000);
 Object.assign(ACOES, {
   travaTela: () => travaTela(),
   travaOnde: () => abrirTravaOnde(),
@@ -16646,7 +16655,7 @@ window.mddWidgetAcao = q => { try { if (!E || !E.t || !T('Config').length) retur
   setTimeout(() => { try { widgetSync(); } catch {} }, 600); return true; } catch { return false; } };
 window.mddHumorWidget = n => { try { if (!E || !E.t || !T('Config').length) return false; const h = hojeIso(), d = T('Diario').find(x => String(x.Data).slice(0, 10) === h) || { Data: h, Texto: '' };
   if (num(d.Humor) !== n) salvarItem('Diario', Object.assign({}, d, { Humor: n }), 'Humor de hoje: ' + HUMOR[n].n); return true; } catch { return false; } };
-if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { try { widgetSync(); } catch {} }, 4000); }
+if (noApp()) { document.documentElement.classList.add('no-app'); setInterval(() => { if (document.hidden) return; try { widgetSync(); } catch {} }, 4000); document.addEventListener('visibilitychange', () => { if (document.hidden) { try { widgetSync(); } catch {} } }); /* em segundo plano não gasta bateria; sincroniza ao sair */ }
 /** No app Android: avisa a cor do tema só quando ela muda, para as barras do celular acompanharem (o app antigo ignora). */
 if (noApp()) { let ult = ''; const avisaCor = () => { try { const W = window.Capacitor.Plugins && window.Capacitor.Plugins.MeuDiaWidget, m = $('corTema'); if (!W || !W.cor || !m || !document.body) return;
     const d = document.createElement('i'); d.style.color = m.content; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); if (!c || c === ult) return; ult = c; const p = W.cor({ cor: c }); if (p && p.catch) p.catch(() => {}); } catch {} };
