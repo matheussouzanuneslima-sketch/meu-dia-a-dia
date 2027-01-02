@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '502', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '503', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -838,8 +838,11 @@ async function gravar(fn, ...args) {
     const r = await chamar(fn, ...args);
     enviarFila();
     return r;
-  } catch (e) {
-    if (!semRede(e)) throw e;
+  } catch (e0) {
+    let e = e0;
+    // o login do Google ainda carregando (app recém-aberto, ação do widget ou da notificação): espera e tenta de novo
+    if (e.codigo === 'login' && FB && FB.pronto) { try { await FB.pronto(); if (FB.usuario()) { const r = await chamar(fn, ...args); enviarFila(); return r; } } catch (e2) { e = e2; } }
+    if (!semRede(e) && e.codigo !== 'login') throw e;
     const fila = ls.get(FILA) || [];
     fila.push({ fn, args });
     ls.set(FILA, fila);
@@ -859,7 +862,7 @@ async function enviarFila() {
       try {
         await chamar(fila[0].fn, ...fila[0].args);
       } catch (e) {
-        if (semRede(e) || e.codigo === 'chave') throw e; // sem conexão (ou desconectado): tenta de novo depois
+        if (semRede(e) || e.codigo === 'chave' || e.codigo === 'login') throw e; // sem conexão, desconectado ou login carregando: tenta de novo depois
         toast('Uma alteração feita sem internet não pôde ser salva: ' + e.message, true); // erro dela: não trava as outras
       }
       fila.shift();
