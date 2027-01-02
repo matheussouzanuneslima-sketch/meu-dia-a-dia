@@ -7559,3 +7559,15 @@
   }
   /* Teclado: contorno visível de onde está o foco (não aparece no toque) */
   :is(button, a, [role="button"], [data-a], input, select, textarea, [tabindex], summary):focus-visible { outline: 2px solid var(--acct, var(--acc, #c2410c)) !important; outline-offset: 2px !important; }
+  /* Confirmação no visual do app */
+  .pg-app { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: end center; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); background: rgba(8, 8, 14, .45); animation: pgFundo .2s ease both; }
+  .pg-app .pg-c { width: min(420px, 100%); background: var(--card); color: var(--tx); border-radius: 24px; padding: 20px 18px 16px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); border: 1px solid color-mix(in srgb, var(--tx) 8%, transparent); animation: pgSobe .28s cubic-bezier(.2,.9,.25,1) both; }
+  .pg-app p { margin: 0 0 16px; font-size: 15.5px; line-height: 1.45; font-weight: 600; text-align: center; }
+  .pg-app .pg-b { display: flex; gap: 10px; }
+  .pg-app button { flex: 1; min-height: 46px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .pg-app .pg-nao { background: color-mix(in srgb, var(--tx) 8%, transparent); color: var(--tx); }
+  .pg-app .pg-sim { background: var(--acct, var(--acc, #c2410c)); color: #fff; } .pg-app .pg-sim.perigo { background: #dc2626; }
+  .pg-app.sai { animation: pgSai .18s ease both; } .pg-app.sai .pg-c { animation: pgDesce .18s ease both; }
+  @keyframes pgFundo { from { opacity: 0; } } @keyframes pgSai { to { opacity: 0; } } @keyframes pgSobe { from { transform: translateY(30px); opacity: 0; } } @keyframes pgDesce { to { transform: translateY(20px); opacity: 0; } }
+  @media (min-width: 700px) { .pg-app { place-items: center; } }
+  html[data-theme="dark"] .pg-app .pg-sim:not(.perigo) { color: #1f1209; }

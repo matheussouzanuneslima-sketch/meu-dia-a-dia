@@ -334,7 +334,7 @@ const bar = (p, cor) => `<div class="bar"><i style="width:${Math.max(0, Math.min
 const NO_GOOGLE = typeof google !== 'undefined' && google.script && google.script.run;
 const CONEXAO = 'mdd_conexao';
 // Versão do app e da ponte que ele espera (o botão "Procurar atualização" compara com a do site)
-const APP_VERSAO = '506', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
+const APP_VERSAO = '507', VERSAO_NOME = APP_VERSAO, PONTE_ESPERADA = '19', PAGINA_CODIGO = 'instalar.html#atualizar';
 async function procurarAtualizacao() {
   toast('Procurando atualização…');
   try {
@@ -6552,9 +6552,9 @@ const ACOES = {
     if (vis && vis.classList.contains('lg-cat-pick')) { const nova = vis.querySelector('[data-v="__nova"]'), b = document.createElement('button'); b.type = 'button'; b.dataset.a = 'pickOp'; b.dataset.campo = 'f_Categoria'; b.dataset.v = n; b.innerHTML = `<span class="pv">${esc(e)}</span><b>${esc(n)}</b>`; vis.insertBefore(b, nova); b.click(); }
     else if ($('veu').querySelector('.lgc-lista')) abrirCatsLugar(); },
   lgCats: () => abrirCatsLugar(),
-  lgCatApagar: ({ v }) => { if (!confirm(`Apagar a categoria "${v}"? Os lugares dela continuam com o nome.`)) return; salvarConfig({ CatLugares: JSON.stringify(catsLugarMinhas().filter(x => x.n !== v)) }, 'Categoria apagada'); setTimeout(abrirCatsLugar, 40); },
+  lgCatApagar: ({ v }) => { if (!confirmar(`Apagar a categoria "${v}"? Os lugares dela continuam com o nome.`)) return; salvarConfig({ CatLugares: JSON.stringify(catsLugarMinhas().filter(x => x.n !== v)) }, 'Categoria apagada'); setTimeout(abrirCatsLugar, 40); },
   impTodos: () => { const todos = E.importar.every(x => x.sel); E.importar.forEach(x => { x.sel = !todos; }); desenharImportar(); },
-  apagarLote: ({ v }) => { const x = lotesImportados().find(l => l.k === v); if (!x || !confirm(`Apagar ${plural(x.ids.length, 'lançamento', 'lançamentos')} deste extrato?`)) return; excluirLista('Lancamentos', x.ids, 'Extrato apagado'); setTimeout(() => { const b = $('impLotes'); if (b) b.innerHTML = htmlLotes(); }, 80); },
+  apagarLote: ({ v }) => { const x = lotesImportados().find(l => l.k === v); if (!x || !confirmar(`Apagar ${plural(x.ids.length, 'lançamento', 'lançamentos')} deste extrato?`)) return; excluirLista('Lancamentos', x.ids, 'Extrato apagado'); setTimeout(() => { const b = $('impLotes'); if (b) b.innerHTML = htmlLotes(); }, 80); },
   ntModelos: () => { const card = ([k, [e, c, h], meu]) => `<div class="nt-mc"><button data-a="notaNovaModelo" data-v="${esc(k)}"><div class="nt-mpv" aria-hidden="true"><i style="background:${CAPAS_NOTA[c] || 'var(--line)'}"></i><div class="nt-mpv-d"><h2>${e} ${esc(k)}</h2>${limpaHtml(h)}</div></div><div class="nt-mn"><span>${e}</span><b>${esc(k)}</b></div></button>${meu ? `<button class="nt-mx" data-a="ntModeloApagar" data-v="${esc(k)}" aria-label="Apagar modelo">${ic('x')}</button>` : ''}</div>`, ms = todosModelos(), meus = ms.filter(m => m[2]);
     abrirVeu(`<h2>Modelos</h2>${meus.length ? `<div class="lj-gt">Seus modelos</div><div class="nt-mods">${meus.map(card).join('')}</div><div class="lj-gt">Prontos</div>` : ''}<div class="nt-mods">${ms.filter(m => !m[2]).map(card).join('')}</div><p class="nota nt-mdica">${ic('info')} Para criar o seu: abra uma página e toque em ${ic('dots')} → Salvar como modelo.</p><div class="acoes"><button class="btn sec2" data-a="fechar">Fechar</button></div>`); },
   ntSalvarModelo: () => { const n = E.nota; if (!n) return; salvarDoc && salvarDoc(); const t = document.createElement('template'); t.innerHTML = limpaHtml(n.Html || textoParaHtml(n.Texto || ''));
@@ -6562,7 +6562,7 @@ const ACOES = {
     abrirForm({ titulo: 'Salvar como modelo', campos: [{ k: 'Nome', l: 'Nome do modelo', obr: 1 }], valores: { Nome: tituloNota(n) },
       salvar: o => { const nome = String(o.Nome || '').trim().slice(0, 40); if (!nome) return; const l = modelosMeus().filter(m => m.n !== nome); l.unshift({ n: nome, e: n.Icone || '📄', c: n.Capa || '', h });
         salvarConfig({ ModelosMeus: JSON.stringify(l.slice(0, 24)) }, 'Modelo salvo ✓'); abrirNota(n.ID); } }); },
-  ntModeloApagar: ({ v }) => { if (!confirm('Apagar o modelo "' + v + '"?')) return; salvarConfig({ ModelosMeus: JSON.stringify(modelosMeus().filter(m => m.n !== v)) }, 'Modelo apagado'); setTimeout(() => ACOES.ntModelos(), 50); },
+  ntModeloApagar: ({ v }) => { if (!confirmar('Apagar o modelo "' + v + '"?')) return; salvarConfig({ ModelosMeus: JSON.stringify(modelosMeus().filter(m => m.n !== v)) }, 'Modelo apagado'); setTimeout(() => ACOES.ntModelos(), 50); },
   ir: ({ v }) => { contaTela(v);
     if (v === 'desejos') v = 'metas';
     if (v === 'evolucao') v = 'inicio'; // tela antiga: evolução virou cartão opcional do Início
@@ -6735,7 +6735,7 @@ const ACOES = {
   verRemedio: ({ id }) => abrirRemedioDetalhe(id), verData: ({ id }) => abrirDataDetalhe(id),
   fichaModo: ({ tb, id }) => { E.fichaEd = E.fichaEd || {}; E.fichaEd[id] = !E.fichaEd[id]; vibrar(8); FICHA_ED[tb].ver(id); edEntra(); },
   fichaCampo: ({ tb, id, g }) => { const f = FICHA_ED[tb], x = f && f.g[+g]; if (!x) return; if (f.foco) return f.foco(id, x[2]); E.formSo = { t: x[0], k: x[1] }; f.abrir(id); E.formSo = null; },
-  fichaExcluir: ({ tb, id }) => { const f = FICHA_ED[tb], x = T(tb).find(y => y.ID === id); if (!f || !x || !confirm(`Excluir "${x.Nome}"?`)) return; fecharVeu(true); if (f.tira) f.tira(id); else excluirItem(tb, id); },
+  fichaExcluir: ({ tb, id }) => { const f = FICHA_ED[tb], x = T(tb).find(y => y.ID === id); if (!f || !x || !confirmar(`Excluir "${x.Nome}"?`)) return; fecharVeu(true); if (f.tira) f.tira(id); else excluirItem(tb, id); },
   verMetaP: ({ id }) => abrirMetaDetalhe(id),
   fichaDuplicar: ({ tb, id }) => { const x = T(tb).find(y => y.ID === id); if (!x) return; const o = JSON.parse(JSON.stringify(x)); o.ID = uid(); o.Nome = x.Nome + ' (cópia)';
     if (tb === 'Lugares') { delete o.Fotos; salvarVg(o.ID, JSON.parse(JSON.stringify(vgDe(id))), ''); }
@@ -6765,7 +6765,7 @@ const ACOES = {
   novoOrcamento: () => abrirOrcamento(null), editarOrcamento: ({ id }) => abrirOrcamento(id),
   fDesejos: ({ v }) => { E.fDesejos = v; render(); },
   excluirDesejo: ({ id }) => {
-    const d = T('Desejos').find(x => x.ID === id); if (!d || !confirm(`Excluir a meta “${d.Nome}”${guardadoDesejo(d) ? ' e o histórico do que foi guardado' : ''}?`)) return;
+    const d = T('Desejos').find(x => x.ID === id); if (!d || !confirmar(`Excluir a meta “${d.Nome}”${guardadoDesejo(d) ? ' e o histórico do que foi guardado' : ''}?`)) return;
     fecharVeu(); excluirDesejoTudo(id);
   },
   novoDesejo: () => abrirDesejo(null), verDesejo: ({ id }) => abrirDesejoDetalhe(id),
@@ -6786,7 +6786,7 @@ const ACOES = {
   estTornarAtual: ({ s }) => { const t = trilhaObj(); if (t.id === 'fac') salvarConfig({ SemestreAtual: +s }, `Agora ${rotPer(+s)} é o atual ✓`); else salvarConfig({ Trilhas: JSON.stringify(trilhas().filter(x => x.id !== 'fac').map(x => x.id === t.id ? Object.assign({}, x, { atual: +s }) : x)) }, `Agora ${rotPer(+s)} é o atual ✓`); },
   estTodas: () => { E.estTodas = !E.estTodas; render(); },
   discPagina: ({ d }) => { const [e, c, h] = MODELOS_NOTA.Aula; abrirNota(null, 'disc:' + d); Object.assign(E.nota, { Titulo: 'Aula ' + fmtCurto(hojeIso()), Icone: emojiDisc(d) || e, Capa: c, Html: h, Texto: htmlParaTexto(h) }); desenharNota(true); },
-  jogoTri: () => jogoTri(), trEscolhaN: () => { if (E.tr && !E.tr.fim && !confirm('Começar outra partida?')) return; trEscolha(); }, trModo: ({ v }) => { E.trEsc.modo = v; trEscolha(); }, trN: ({ v }) => { E.trEsc.n = +v; trEscolha(); }, trComecar: () => trComecar(), trNova: () => trEscolha(),
+  jogoTri: () => jogoTri(), trEscolhaN: () => { if (E.tr && !E.tr.fim && !confirmar('Começar outra partida?')) return; trEscolha(); }, trModo: ({ v }) => { E.trEsc.modo = v; trEscolha(); }, trN: ({ v }) => { E.trEsc.n = +v; trEscolha(); }, trComecar: () => trComecar(), trNova: () => trEscolha(),
   trDica: () => { const L = E.tr; if (!L || !trPodeJogar(L)) return; if ((L.dicas || 0) >= 3) return toast('Acabaram as 3 dicas desta partida.', true); const eu = trMinha(L), mv = trJogadas(L, eu.mao); if (!mv.length) return;
     mv.forEach(m => { m.s = trSoma(m.v) + trHex(L, m.i, m.j) * 50; }); mv.sort((a, b) => b.s - a.s); L.dicas = (L.dicas || 0) + 1; E.trDica = { pi: mv[0].pi, k: trK(mv[0].i, mv[0].j) }; jgSom('caixa', .6); vibrar(8); trAtualiza(); },
   trPeca: ({ i }) => { const L = E.tr; if (!L || !trPodeJogar(L) || Date.now() - num(E.trArrT) < 400) return; i = +i; E.trPrev = null; E.trSel = E.trSel === i ? null : i; vibrar(6); trAtualiza(); },
@@ -6801,20 +6801,20 @@ const ACOES = {
   trVer: () => { E.trVisto = E.tr.vez; trAtualiza(); },
   jgConquistas: () => jgConquistas(), rkJogo: ({ v }) => { E.rkJogo = v; verPlacar(); },
   jogoUltima: () => jogoUltima(), ulModo: ({ v }) => { E.ulEsc.modo = v; ulEscolha(); }, ulN: ({ v }) => { E.ulEsc.n = +v; ulEscolha(); }, ulComecar: () => ulComecar(), ulNova: () => ulDeNovo(),
-  ulNovaQ: () => { if (E.ul && !E.ul.fim && !confirm('Começar outra partida?')) return; ulDeNovo(); },
+  ulNovaQ: () => { if (E.ul && !E.ul.fim && !confirmar('Começar outra partida?')) return; ulDeNovo(); },
   ulVer: () => { E.ulVisto = E.ul.vez; ulAtualiza(); },
   ulPartidas: () => { E.ulOn = null; tbAbrir('ul', 'on'); },
   ulRevanche: () => { const L = E.ul, p = ulPartida(); if (!p) return; const np = p.membros.length, c = ((L.comeca || 0) + 1) % np, n = Object.assign(ulEstadoOn(np, !!L.guerra), { vez: c, comeca: c, n: L.n || 0 }); n.js.forEach((j, i) => { j.n = L.js[i].n; }); E.ul = n; ulSalva(); ulDesenhar(); },
-  ulDesiste: () => { const L = E.ul, p = ulPartida(); if (!p || L.fim || !confirm('Desistir desta partida?')) return; const eu = E.ulOn.eu, np = L.js.length;
+  ulDesiste: () => { const L = E.ul, p = ulPartida(); if (!p || L.fim || !confirmar('Desistir desta partida?')) return; const eu = E.ulOn.eu, np = L.js.length;
     L.fim = np > 2 ? { g: '=', desistiu: eu, enc: 1 } : { g: 1 - eu, desistiu: eu }; L.ven = np > 2 ? -1 : 1 - eu; ulSalva(); ulAtualiza(); },
   ulCarta: ({ i }) => { const L = E.ul; i = +i; if (E.ulDiv) { const D = E.ulDiv, k = D.sel.indexOf(i); if (k >= 0) D.sel.splice(k, 1); else if (D.sel.length < D.k) D.sel.push(i); vibrar(6); return ulAtualiza(); }
     if (!ulPodeJ(L) || E.ulAlvoP != null) return; const c = L.js[L.vez].mao[i], el = document.querySelector(`#ulMao [data-i="${i}"]`); if (!c) return;
     if (!ulOk(L, c)) { ctTreme(el); return; } if (ctPedeCor(c) && !L.combo) { E.ulEscCor = i; vibrar(6); return ulAtualiza(); } ulJogar(i, L.combo ? L.cor : undefined); },
   ulCor: ({ v }) => { const i = E.ulEscCor; if (i == null || !ulPodeJ(E.ul)) return; ulJogar(i, v); },
   ulTipo: ({ v }) => { E.ulEsc.g = +v; ulEscolha(); },
-  ulSair: () => { const L = E.ul; if (L && L.modo !== 'on' && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; clearTimeout(ulSegue.t); clearInterval(E.ulRelT); E.ulSess = (E.ulSess || 0) + 1; if (!L || L.modo !== 'on') ls.set(UL_LS, null); E.ul = null; E.ulOn = null; E.ulOcup = 0; E.ulDist = null; E.capaVista = null; ulEscolha(); },
-  trSair: () => { const L = E.tr; if (L && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; clearTimeout(trSegue.t); ls.set(TR_LS, null); E.tr = null; E.capaVista = null; trEscolha(); },
-  ldSair: () => { const L = E.ld; if (E.ldOn) { E.ldOn = null; E.capaVista = null; return ldEscolha(); } if (L && !L.fim && !confirm('Sair da partida? Ela será encerrada.')) return; ls.set(LD_LS, null); E.ld = null; E.capaVista = null; ldEscolha(); },
+  ulSair: () => { const L = E.ul; if (L && L.modo !== 'on' && !L.fim && !confirmar('Sair da partida? Ela será encerrada.')) return; clearTimeout(ulSegue.t); clearInterval(E.ulRelT); E.ulSess = (E.ulSess || 0) + 1; if (!L || L.modo !== 'on') ls.set(UL_LS, null); E.ul = null; E.ulOn = null; E.ulOcup = 0; E.ulDist = null; E.capaVista = null; ulEscolha(); },
+  trSair: () => { const L = E.tr; if (L && !L.fim && !confirmar('Sair da partida? Ela será encerrada.')) return; clearTimeout(trSegue.t); ls.set(TR_LS, null); E.tr = null; E.capaVista = null; trEscolha(); },
+  ldSair: () => { const L = E.ld; if (E.ldOn) { E.ldOn = null; E.capaVista = null; return ldEscolha(); } if (L && !L.fim && !confirmar('Sair da partida? Ela será encerrada.')) return; ls.set(LD_LS, null); E.ld = null; E.capaVista = null; ldEscolha(); },
   jgManual: ({ v }) => jgManual(v), mnSobreX: () => mnSobreX(), jgManuais: () => jgManuais(),
   ulPronto: () => { const L = E.ul; if (!ulPodeJ(L) || !L.combo) return; const k = L.combo, q = k.q; L.combo = null; if (k.v === 'seq') return ulResolve(k.carta, q, L.vez, 1); ulResolve(ulTopo(L), q, L.vez); },
   ulDivOk: () => { const D = E.ulDiv; if (!D || D.sel.length !== D.k) return; E.ulDiv = null; E.ulOcup = 1; D.ok(D.sel); },
@@ -6885,16 +6885,16 @@ const ACOES = {
   gyRotTirar: ({ i }) => { lerRotinasEd(); E.rotEd.splice(i, 1); if (E.rotSo) { salvarRotinas(); return; } desenharRotinas(); }, gyRotSalvar: () => salvarRotinas(),
   chCom: ({ id }) => { const p = (E.pessoas || []).find(x => x.uid === id); if (p) iniciarChatCom(p); },
   chVisivel: () => { const v = cfg('ChatVisivel', 'sim') !== 'não' ? 'não' : 'sim'; salvarConfig({ ChatVisivel: v }, v === 'sim' ? 'Agora te acham pelo nome ✓' : 'Só pelo código agora'); setTimeout(() => { FB.salvarPerfil(meuUid(), perfilPublico()).catch(() => {}); abrirMeuCodigo(); }, 50); },
-  jogoCobra: () => jogoCobra(), x3Casa: ({ i }) => x3Casa(i), x3Nova: () => x3Comecar(), x3Sair: () => { const S = E.x3; if (S && !S.fim && S.ult && !confirm('Sair da partida? Ela será encerrada.')) return; E.x3 = null; E.x3Sess = (E.x3Sess || 0) + 1; novoXadrezEscolha(); }, x3Comecar: () => x3Comecar(),
+  jogoCobra: () => jogoCobra(), x3Casa: ({ i }) => x3Casa(i), x3Nova: () => x3Comecar(), x3Sair: () => { const S = E.x3; if (S && !S.fim && S.ult && !confirmar('Sair da partida? Ela será encerrada.')) return; E.x3 = null; E.x3Sess = (E.x3Sess || 0) + 1; novoXadrezEscolha(); }, x3Comecar: () => x3Comecar(),
   xzTres: ({ v }) => { E.xzEsc = Object.assign(E.xzEsc || {}, { tres: !!+v }); vibrar(6); novoXadrezEscolha(); }, xzX3m: ({ v }) => { E.xzEsc.x3m = v; $('veu').querySelectorAll('[data-a="xzX3m"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }, jogoTaro: () => jogoTaro(), taroTres: () => taroTres(), taroPega: ({ v }) => taroPega(v), taroVer: ({ v }) => taroVer(v),
   taroVira: () => { const s = taroDia(); if (s.v) return taroVer(s.c); taroVira(document.querySelector('.tt-dia'), () => { s.v = true; ls.set(TARO_LS, s); const t = document.querySelector('.tt-tx'); if (t) t.classList.add('on'); const d = document.querySelector('.tt-dia'); if (d) d.classList.add('aberta'); }); },
-  taroVira3: ({ v }) => { const t = E.taro3; if (!t || t.c[+v] == null) return; if (t.v[+v]) return taroVer(t.c[+v]); const el = document.querySelectorAll('.tt-slot')[+v]; taroVira(el, () => { t.v[+v] = true; if (el && !el.querySelector('em')) el.insertAdjacentHTML('beforeend', `<em>${TARO[t.c[+v]][1].split(' · ')[0]}</em>`); if (t.v.every(Boolean)) { const tr = document.querySelector('.tt-tres'); if (tr && !document.querySelector('.tt-leit')) tr.insertAdjacentHTML('afterend', `<p class="tt-leit">${taroLeitura(t)}</p>`); } }); }, jogoDamas: () => tbMenu('dm'), dmNova: () => jogoDamas(), dmSair: () => { const D = E.damas; if (D && !D.fim && D.hist.length && !confirm('Sair da partida? Ela será encerrada.')) return; E.damas = null; tbMenu('dm'); }, tbSair: () => tbSair(), tbmComecar: () => tbmComecar(),
+  taroVira3: ({ v }) => { const t = E.taro3; if (!t || t.c[+v] == null) return; if (t.v[+v]) return taroVer(t.c[+v]); const el = document.querySelectorAll('.tt-slot')[+v]; taroVira(el, () => { t.v[+v] = true; if (el && !el.querySelector('em')) el.insertAdjacentHTML('beforeend', `<em>${TARO[t.c[+v]][1].split(' · ')[0]}</em>`); if (t.v.every(Boolean)) { const tr = document.querySelector('.tt-tres'); if (tr && !document.querySelector('.tt-leit')) tr.insertAdjacentHTML('afterend', `<p class="tt-leit">${taroLeitura(t)}</p>`); } }); }, jogoDamas: () => tbMenu('dm'), dmNova: () => jogoDamas(), dmSair: () => { const D = E.damas; if (D && !D.fim && D.hist.length && !confirmar('Sair da partida? Ela será encerrada.')) return; E.damas = null; tbMenu('dm'); }, tbSair: () => tbSair(), tbmComecar: () => tbmComecar(),
   tbmCat: ({ v }) => { const o = E.tbEsc.op, l = (o.cats || AD_CAT).slice(), i = l.indexOf(v); if (i >= 0) { if (l.length <= 3) return toast('Escolha pelo menos 3.', true); l.splice(i, 1); } else { if (l.length >= 8) return toast('No máximo 8.', true); l.push(v); } o.cats = AD_TODAS.filter(c => l.includes(c)); jgSom('pop', .4); tbMenu('ad'); },
   adContesta: ({ r, j, i }) => adContesta(+r, +j, +i),
   tbmOp: ({ k, v }) => { E.tbEsc.op[k] = +v; tbMenu(E.tbEsc.j); },
   tbmModo: ({ v }) => { E.tbEsc.modo = v; tbMenu(E.tbEsc.j); }, tbmNivel: ({ v }) => { E.tbEsc.nivel = v; tbMenu(E.tbEsc.j); }, tbmN: ({ v }) => { E.tbEsc.np = +v; tbMenu(E.tbEsc.j); },
   xzModo: ({ v }) => { E.xzEsc.modo = v; $('veu').querySelectorAll('[data-a="xzModo"]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('veu').querySelectorAll('.xz-soia').forEach(b => b.hidden = v !== 'cel'); const bt = $('veu').querySelector('.xz-jogar'); if (bt) bt.textContent = v === 'on' ? 'Escolher quem joga' : 'Começar partida'; },
-  xzSair: () => { const X = E.xz; if (X && !X.fim && X.lances.length && !confirm('Sair da partida? Ela será encerrada.')) return; ls.set(XZ_LS, null); E.xz = null; E.capaVista = null; novoXadrezEscolha(); }, jogoXadrez: () => jogoXadrez(), dmCasa: ({ r, c }) => damasCasa(+r, +c),
+  xzSair: () => { const X = E.xz; if (X && !X.fim && X.lances.length && !confirmar('Sair da partida? Ela será encerrada.')) return; ls.set(XZ_LS, null); E.xz = null; E.capaVista = null; novoXadrezEscolha(); }, jogoXadrez: () => jogoXadrez(), dmCasa: ({ r, c }) => damasCasa(+r, +c),
   dmDica: () => { const D = E.damas; if (!D || D.vez !== 'v' || D.fim || (D.dicas || 0) >= 3) return; const m = damasDica(D.b); if (!m) return; D.dicas = (D.dicas || 0) + 1; D.dica = { de: m.de, para: m.cam[m.cam.length - 1] }; D.sel = null; jgSom('caixa', .6); vibrar(8); desenharDamas(); },
   dmDesfazer: () => { const D = E.damas; if (!D || !D.hist.length) return; D.b = D.hist.pop(); D.vez = 'v'; D.fim = ''; D.sel = null; D.ult = null; desenharDamas(); },
   cbIniciar: () => E.cobra && E.cobra.comecar(), cbContinuar: () => E.cobra && E.cobra.pausar(),
@@ -6931,12 +6931,12 @@ const ACOES = {
     c.reac = Object.assign({}, c.reac); if (novo) c.reac[eu] = novo; else delete c.reac[eu]; vibrar(10); redesenharDsf(); FB.reagirCheckin(d.id, c.id, eu, novo).catch(() => toast('Não salvou.', true)); },
   dsfComentar: () => { const t = $('dsfComTxt'), x = t && t.value.trim(), d = dsfSel(), c = d && (E.dsf.cks[d.id] || []).find(y => y.id === E.dsfCk); if (!x || !c) return;
     const m = { de: meuUid(), x: x.slice(0, 300), em: Date.now() }; c.coms = (c.coms || []).concat(m); redesenharDsf(); FB.comentarCheckin(d.id, c.id, m).catch(() => toast('Não foi o comentário.', true)); },
-  dsfApagaCk: () => { const d = dsfSel(); if (!d || !confirm('Apagar este check-in do desafio?')) return; FB.apagarCheckin(d.id, E.dsfCk).then(() => abrirFeedDsf()).catch(() => toast('Não deu para apagar.', true)); },
+  dsfApagaCk: () => { const d = dsfSel(); if (!d || !confirmar('Apagar este check-in do desafio?')) return; FB.apagarCheckin(d.id, E.dsfCk).then(() => abrirFeedDsf()).catch(() => toast('Não deu para apagar.', true)); },
   dsfPostarHoje: () => postarNosDesafios({}, [E.dsf.sel]).then(() => { toast('Check-in feito no desafio 💪'); celebrar(); }),
-  dsfRodada: () => { const d = dsfSel(); if (!d || !confirm('Começar a próxima rodada hoje, com as mesmas pessoas?')) return; const l = rankDsf(d);
+  dsfRodada: () => { const d = dsfSel(); if (!d || !confirmar('Começar a próxima rodada hoje, com as mesmas pessoas?')) return; const l = rankDsf(d);
     FB.mudarDesafio(d.id, { ini: hojeIso(), rodada: num(d.rodada || 1) + 1, hist: (d.hist || []).concat({ rodada: num(d.rodada || 1), ini: d.ini, fim: fimDsf(d), top: l.slice(0, 3).map(x => ({ u: x.u, pts: x.pts })) }) }).then(() => { celebrar(); toast('Nova rodada começou! 🔥'); }).catch(() => toast('Não deu para começar.', true)); },
-  dsfSair: () => { const d = dsfSel(); if (!d || !confirm(`Sair do desafio “${d.nome}”?`)) return; FB.sairDesafio(d.id, meuUid()).then(() => { E.dsf.sel = ''; toast('Você saiu do desafio.'); }).catch(() => toast('Não deu para sair.', true)); },
-  dsfApagar: () => { const d = dsfSel(); if (!d || !confirm(`Apagar o desafio “${d.nome}” para todo mundo?`)) return; FB.apagarDesafio(d.id).then(() => { E.dsf.sel = ''; toast('Desafio apagado.'); }).catch(() => toast('Não deu para apagar.', true)); },
+  dsfSair: () => { const d = dsfSel(); if (!d || !confirmar(`Sair do desafio “${d.nome}”?`)) return; FB.sairDesafio(d.id, meuUid()).then(() => { E.dsf.sel = ''; toast('Você saiu do desafio.'); }).catch(() => toast('Não deu para sair.', true)); },
+  dsfApagar: () => { const d = dsfSel(); if (!d || !confirmar(`Apagar o desafio “${d.nome}” para todo mundo?`)) return; FB.apagarDesafio(d.id).then(() => { E.dsf.sel = ''; toast('Desafio apagado.'); }).catch(() => toast('Não deu para apagar.', true)); },
   chMsgAcao: ({ id }) => chMsgAcao(id), chAcaoFecha: () => chAcaoFecha(), chReage: ({ id, v }) => chReage(id, v), chResponde: ({ id }) => chResponder(id), chEdita: ({ id }) => chEditar(id), chApaga: ({ id }) => chApagar(id),
   chCopia: ({ id }) => { const m = E.chatMsgs.find(x => x.id === id); chAcaoFecha(); if (m) navigator.clipboard.writeText(m.x || '').then(() => toast('Copiado ✓')).catch(() => {}); },
   chIrMsg: ({ id }) => chIrMsg(id), chFixar: ({ id }) => chFixar(id), chLer: ({ id }) => { const c = E.chats.find(x => x.id === id); fecharVeu(); if (c && c.ultima) FB.marcarLido(id, meuUid(), num(c.ultima.em)).catch(() => {}); },
@@ -7026,7 +7026,7 @@ const ACOES = {
   fxCampo: ({ t, id, v }) => { const L = t === 'livro', G = L ? { nome: ['Nome e autor', ['Titulo', 'Autor']], capa: ['Capa', ['Capa']], det: ['Detalhes', ['Genero', 'Ano', 'Editora', 'Paginas', 'Formato', 'Status', 'Inicio', 'Fim']], Sintese: ['Sobre', ['Sintese']], Resenha: ['Minha resenha', ['Resenha']], Favoritos: ['Trechos favoritos', ['Favoritos']] }
       : { nome: ['Nome e direção', ['Titulo', 'Diretor']], capa: ['Pôster', ['Capa']], det: ['Detalhes', ['Tipo', 'Ano', 'Genero', 'Duracao', 'Status', 'Estreia', 'Onde', 'Data']], Sinopse: ['Sinopse', ['Sinopse']], Resenha: ['Minha opinião', ['Resenha']], Favoritos: ['Favoritas', ['Favoritos']] };
     const g = G[v]; if (!g) return; (L ? abrirLivro : abrirFilme)(id, null, { t: g[0], k: g[1] }); },
-  fxExcluir: ({ t, id }) => { const tb = t === 'livro' ? 'Livros' : 'Filmes', x = T(tb).find(y => y.ID === id); if (!x || !confirm(`Excluir "${x.Titulo}"?`)) return; fecharVeu(true); excluirItem(tb, id); },
+  fxExcluir: ({ t, id }) => { const tb = t === 'livro' ? 'Livros' : 'Filmes', x = T(tb).find(y => y.ID === id); if (!x || !confirmar(`Excluir "${x.Titulo}"?`)) return; fecharVeu(true); excluirItem(tb, id); },
   notaAba: ({ v }) => { E.nAba = v; render(); }, notaPasta: ({ v }) => { E.nPasta = E.nPasta === v ? '' : v; render(); },
   notaBuscar: () => { E.nBusca = !E.nBusca; if (!E.nBusca) E.qNota = ''; render(); if (E.nBusca && $('ntBusca')) $('ntBusca').focus(); },
   novaPasta: () => abrirPasta(null), editarPasta: ({ v }) => abrirPasta(v),
@@ -7162,8 +7162,8 @@ const ACOES = {
   estModo: ({ d }) => { E.estEd = E.estEd || {}; E.estEd[d] = !E.estEd[d]; vibrar(8); render(); edEntra(); },
   estCampo: ({ d, s, v }) => { const G = { nome: ['Nome e professor', ['Nome', 'Prof', 'Hor']], capa: ['Capa', ['Capa']], visual: ['Ícone e cor', ['Emoji', 'Cor']], sem: ['Semestre', ['Semestre']], anot: ['Anotações rápidas', ['Anot']] }[v]; if (!G) return;
     abrirDisc(d, +s, { t: G[0], k: G[1] }); },
-  estAvTira: ({ id }) => { const a = T('Atividades').find(x => x.ID === id); if (!a || !confirm(`Apagar "${a.Titulo}"?`)) return; excluirItem('Atividades', id); },
-  estExcluir: ({ d, s }) => { if (!confirm(`Excluir a matéria "${d}"? As avaliações continuam salvas.`)) return; tirarComDesfazer('Disciplinas', 'Matéria removida', () => { const info = discInfo(); delete info[d]; E.est = { v: 'sem', sem: +s || facCfg().atual }; lembrarEst(); salvarConfig({ Disciplinas: JSON.stringify(info) }, ''); }); },
+  estAvTira: ({ id }) => { const a = T('Atividades').find(x => x.ID === id); if (!a || !confirmar(`Apagar "${a.Titulo}"?`)) return; excluirItem('Atividades', id); },
+  estExcluir: ({ d, s }) => { if (!confirmar(`Excluir a matéria "${d}"? As avaliações continuam salvas.`)) return; tirarComDesfazer('Disciplinas', 'Matéria removida', () => { const info = discInfo(); delete info[d]; E.est = { v: 'sem', sem: +s || facCfg().atual }; lembrarEst(); salvarConfig({ Disciplinas: JSON.stringify(info) }, ''); }); },
   estFalta: ({ d, n }) => { vibrar(); const i = discInfo()[d] || {}; salvarDisc(d, { faltas: Math.max(0, (num(i.faltas) || 0) + +n) }); },
   estFixar: ({ d }) => { const i = discInfo()[d] || {}; salvarDisc(d, { fix: !i.fix, semestre: i.semestre || E.est.sem }, i.fix ? 'Tirada dos atalhos' : 'Fixada nos atalhos ✓'); },
   estRapido: ({ d, s }) => estRapido(d, +s),
@@ -7198,7 +7198,7 @@ const ACOES = {
   },
   baixarIcs: () => baixarAgendaIcs(),
   pdfMes: () => pdfDoMes((($('pdfMes') || {}).value) || hojeIso().slice(0, 7)),
-  cpExcluir: () => { const id = E.comp.ID; if (E.comp.Junto && !confirm('Apagar da agenda de todos?')) return; pjCompMudou(E.comp, true); fecharVeu(); excluirItem('Compromissos', id, 'Compromisso excluído'); },
+  cpExcluir: () => { const id = E.comp.ID; if (E.comp.Junto && !confirmar('Apagar da agenda de todos?')) return; pjCompMudou(E.comp, true); fecharVeu(); excluirItem('Compromissos', id, 'Compromisso excluído'); },
   tamanho: ({ v }) => { ls.set('mdd_tamanho', v); aplicarTamanho(); abrirTamanho(); },
   texto: () => abrirTamanho(),
   olho: () => { E.ocultar = !E.ocultar; ls.set('mdd_ocultar', E.ocultar); vibrar(); render(); },
@@ -7241,7 +7241,7 @@ const ACOES = {
   supOk: ({ id }) => { E.supPerg = null; if (id) (E.supVisto = E.supVisto || {})[id] = 1; desenharMsgs(); toast('Que bom! 😊'); },
   supNao: ({ id }) => { (E.supVisto = E.supVisto || {})[id] = 1; desenharMsgs(); toast('Certo! O Adm vai ler e responder aqui.'); }, excluirConta: () => excluirConta(),
   sairConta: async () => {
-    if (!confirm(convidado() ? 'Sair sem criar conta? O que está salvo neste aparelho vai ser perdido.' : 'Sair da sua conta neste aparelho? Seus dados continuam guardados na nuvem.')) return;
+    if (!confirmar(convidado() ? 'Sair sem criar conta? O que está salvo neste aparelho vai ser perdido.' : 'Sair da sua conta neste aparelho? Seus dados continuam guardados na nuvem.')) return;
     try { await FB.sair(); } catch { /* sem internet: sai mesmo assim */ }
     [CACHE, FILA, UID].forEach(k => { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } });
     location.reload();
@@ -7276,7 +7276,7 @@ document.addEventListener('click', e => {
     if (el.dataset.a === 'ir' && el.closest('#bnav, #side') && !semMovimento() && !el.classList.contains('on')) {
       const ds = Object.assign({}, el.dataset); el.parentElement.querySelectorAll('.on').forEach(b => b.classList.remove('on')); el.classList.add('on'); document.documentElement.classList.add('tocou-aba');
       requestAnimationFrame(() => setTimeout(() => { document.documentElement.classList.remove('tocou-aba'); fn(ds, el); }, 0)); return; }
-    fn(el.dataset, el); }
+    E.acaoAtual = { a: el.dataset.a, ds: Object.assign({}, el.dataset), el }; try { fn(el.dataset, el); } finally { E.acaoAtual = null; } }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.target.id === 'cxUrl' || e.target.id === 'cxChave')) { e.preventDefault(); conectar(); }
@@ -7457,8 +7457,8 @@ async function conectar() {
 }
 function desconectar() {
   const n = (ls.get(FILA) || []).length;
-  if (n && !confirm(`Há ${plural(n, 'alteração', 'alterações')} ainda não enviadas. Desconectar mesmo assim? Elas serão perdidas.`)) return;
-  if (!n && !confirm('Desconectar este aparelho da planilha? Os dados continuam na planilha.')) return;
+  if (n && !confirmar(`Há ${plural(n, 'alteração', 'alterações')} ainda não enviadas. Desconectar mesmo assim? Elas serão perdidas.`)) return;
+  if (!n && !confirmar('Desconectar este aparelho da planilha? Os dados continuam na planilha.')) return;
   [CONEXAO, CACHE, FILA].forEach(k => { try { localStorage.removeItem(k); } catch { /* sem armazenamento */ } });
   location.reload();
 }
@@ -10207,7 +10207,7 @@ function abrirTrilha(id) {
       ls.set('mdd_trilha', nid); E.est = { v: 'geral', sem: item.atual }; salvarConfig({ Trilhas: JSON.stringify(lista) }, t ? 'Trilha salva ✓' : 'Trilha criada ✓'); },
     excluir: t && (() => { const dele = x => (x.Trilha || x.trilha || 'fac') === t.id, ids = T('Atividades').filter(dele).map(a => a.ID), info = discInfo();
       const nm = Object.keys(info).filter(n => dele(info[n])).length;
-      if (!confirm(`Apagar a trilha “${t.nome || t.tipo}”${ids.length || nm ? ` com ${[nm && plural(nm, 'matéria', 'matérias'), ids.length && plural(ids.length, 'avaliação', 'avaliações')].filter(Boolean).join(' e ')}` : ''}? Não dá para desfazer.`)) return;
+      if (!confirmar(`Apagar a trilha “${t.nome || t.tipo}”${ids.length || nm ? ` com ${[nm && plural(nm, 'matéria', 'matérias'), ids.length && plural(ids.length, 'avaliação', 'avaliações')].filter(Boolean).join(' e ')}` : ''}? Não dá para desfazer.`)) return;
       fecharVeu(); ls.set('mdd_trilha', ''); E.est = null; Object.keys(info).forEach(n => { if (dele(info[n])) delete info[n]; });
       if (ids.length) { E.t.Atividades = T('Atividades').filter(a => !dele(a)); gravar('excluirVarios', 'Atividades', ids).catch(e => toast('Erro ao excluir: ' + e.message, true)); }
       const lista = ehFac ? {} : { Trilhas: JSON.stringify(trilhas().filter(x => x.id !== 'fac' && x.id !== t.id)) };
@@ -10765,7 +10765,7 @@ function nbF(k) {
   if (k === 'dupLin') { const n = tr.cloneNode(true); n.className = ''; tr.after(n); return fim(true); }
   if (k === 'colE') { [...tb.rows[0].cells].forEach(c => { c.style.width = ''; if (!c.getAttribute('style')) c.removeAttribute('style'); }); tb.querySelectorAll('tr').forEach(r => { const c = document.createElement('td'); c.innerHTML = '<br>'; (r.cells[i] ? r.cells[i].before(c) : r.append(c)); }); caretEm(tr.cells[i], false); return fim(true); }
   if (k === 'limpaCel') { td.innerHTML = '<br>'; td.removeAttribute('data-fx'); td.removeAttribute('data-val'); td.classList.remove('fx', 'fx-erro'); caretEm(td); return fim(); }
-  if (k === 'tabDel') { if (!confirm('Apagar esta tabela inteira?')) return; const p = document.createElement('p'); p.innerHTML = '<br>'; tb.replaceWith(p); E.nbTd = null; caretEm(p); fecharMenuNb(); return fim(); }
+  if (k === 'tabDel') { if (!confirmar('Apagar esta tabela inteira?')) return; const p = document.createElement('p'); p.innerHTML = '<br>'; tb.replaceWith(p); E.nbTd = null; caretEm(p); fecharMenuNb(); return fim(); }
   if (k === 'az' || k === 'za') { const cab = !tb.classList.contains('sem-cab'), rows = [...tb.rows].filter((r, j) => !(cab && j === 0) && !r.classList.contains('tot')), tots = [...tb.rows].filter(r => r.classList.contains('tot'));
     const chave = r => { const c = r.cells[i]; if (!c) return ''; if (c.dataset.tipo === 'ck') return c.classList.contains('ck-ok') ? 1 : 0; const v = c.dataset.fx ? c.dataset.val || '' : c.textContent.trim(); const n = numTxt(v); return n === null ? v : n; };
     rows.sort((a, b) => { const x = chave(a), y = chave(b); if (x === '' && y !== '') return 1; if (y === '' && x !== '') return -1; const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'pt-BR', { numeric: true }); return k === 'az' ? r : -r; });
@@ -11707,7 +11707,7 @@ function chEditar(id) { const el = $('chResp'), tx = $('chTxt'); chAcaoFecha(); 
   const m = E.chatMsgs.find(x => x.id === id); if (!m) return; E.chEdit = id; chResponder(null); E.chEdit = id;
   el.innerHTML = `<div class="ch-rq" style="--c:var(--pri)"><b>${ic('pen')} Editando</b><span>${esc(m.x || '')}</span></div><button class="ibtn" data-a="chEdita" aria-label="Cancelar">${ic('x')}</button>`; el.hidden = false;
   tx.value = m.x || ''; tx.dispatchEvent(new Event('input')); tx.focus(); }
-function chApagar(id) { chAcaoFecha(); const m = E.chatMsgs.find(x => x.id === id); if (!m || !confirm('Apagar esta mensagem para todos?')) return;
+function chApagar(id) { chAcaoFecha(); const m = E.chatMsgs.find(x => x.id === id); if (!m || !confirmar('Apagar esta mensagem para todos?')) return;
   Object.assign(m, { apagada: true, x: '', d: '' }); desenharMsgs();
   FB.mudarMsg(E.chatAberto, id, { apagada: true, x: '', d: '', env: null, reac: {} }).catch(e => toast('Não deu para apagar: ' + (e.message || e), true));
   const c = E.chats.find(x => x.id === E.chatAberto); if (c && c.ultima && num(c.ultima.em) === num(m.em)) FB.criarChat(c.id, { ultima: Object.assign({}, c.ultima, { apagada: true, x: '' }) }).catch(() => {}); }
@@ -12341,7 +12341,7 @@ function tbMenu(j) { setTimeout(() => jgArtes($('veu')), 0); const J = TBJ[j]; i
 function tbmComecar() { const o = E.tbEsc; if (!o) return; if (o.modo === 'on' && !podeOnline('jogar online')) return;
   ls.set(TB_LS + '_' + o.j, { modo: o.modo === 'on' ? 'cel' : o.modo, nivel: o.nivel, np: o.np, op: o.op }); E.tb = null; tbAbrir(o.j, o.modo); if (E.tb && (o.op.serie || 1) > 1 && o.modo !== 'on') { E.tb.serie = { n: o.op.serie, v: Array(o.modo === '2p' ? o.np : 2).fill(0) }; tbDesenhar(); } if (E.tb && o.modo === 'cel') tbCelTalvez(); }
 const tbMenuDe = j => ({ tc: jogoTruco, bu: jogoBuraco, pf: jogoPife, ch: jogoCacheta, dc: jogoDomino })[j] ? ({ tc: jogoTruco, bu: jogoBuraco, pf: jogoPife, ch: jogoCacheta, dc: jogoDomino })[j]() : j === 'xz' ? novoXadrezEscolha() : j === 'ul' ? (E.ulOn = null, ulEscolha()) : j === 'ld' ? (E.ldOn = null, ldEscolha()) : tbMenu(j);
-function tbSair() { const T0 = E.tb; if (!T0) return fecharVeu(); if (T0.modo !== 'on' && !T0.s.fim && T0.mexeu && !confirm('Sair da partida? Ela será encerrada.')) return; tbSelLimpa(); E.tb = null; E.capaVista = null; tbMenuDe(T0.jogo); }
+function tbSair() { const T0 = E.tb; if (!T0) return fecharVeu(); if (T0.modo !== 'on' && !T0.s.fim && T0.mexeu && !confirmar('Sair da partida? Ela será encerrada.')) return; tbSelLimpa(); E.tb = null; E.capaVista = null; tbMenuDe(T0.jogo); }
 function tbAbrir(jogo, modo) {
   if (!modo && !TBJ[jogo].proprio) return tbMenu(jogo);
   if (TBJ[jogo].proprio && (!modo || modo === 'cel')) return tbProprio(jogo);
@@ -12490,7 +12490,7 @@ function tbAbrirPartida(id) {
 }
 function tbRevanche() { const T0 = E.tb; if (!T0) return; const p = (E.partidas || []).find(x => x.id === T0.pid); if (!p) return; const np = p.membros.length, c = ((T0.s.comeca || 0) + 1) % np, J = TBJ[T0.jogo], n = J.revanche ? J.revanche(c, np) : Object.assign(J.ini(np), { vez: c, comeca: c }); tbSelLimpa();
   T0.s = n; T0.contou = false; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, { est: p.est, em: Date.now(), vez: p.membros[c], fim: false }).catch(() => {}); tbDesenhar(); }
-function tbDesiste() { const T0 = E.tb; if (!T0) return; const p = (E.partidas || []).find(x => x.id === T0.pid); if (!p || T0.s.fim) return; if (!confirm('Desistir desta partida?')) return;
+function tbDesiste() { const T0 = E.tb; if (!T0) return; const p = (E.partidas || []).find(x => x.id === T0.pid); if (!p || T0.s.fim) return; if (!confirmar('Desistir desta partida?')) return;
   const n = Object.assign({}, T0.s, { fim: p.membros.length > 2 ? { g: '=', desistiu: T0.eu, enc: 1 } : { g: 1 - T0.eu, desistiu: T0.eu } }); T0.s = n; p.est = JSON.stringify(n); FB.mudarPartida(T0.pid, Object.assign({ est: p.est, em: Date.now(), vez: '', fim: true }, tbPlacarFim(p, n))).catch(() => {}); tbFim(); tbDesenhar(); }
 function cartaoJogoChat(m) { const J = TBJ[m.jogo] || TBJ.velha, meu = m.de === meuUid();
   return `<div class="ch-jg"><span class="ch-jg-a">${({ velha: '✕◯', q4: '🔴🟡', rv: '⚫⚪', pt: '⠿', dm: '⛀⛂', xz: '♞', ul: '🃏', ad: '🔤', ds: '🎨' })[m.jogo] || '🎲'}</span><div><b>${meu ? 'Você chamou para jogar' : 'Bora jogar?'}</b><small>${J.nome}</small></div><button data-a="tbPartida" data-id="${esc(m.pid)}">Jogar</button></div>`; }
@@ -13076,7 +13076,7 @@ function buSegue() { const B = E.bu; if (!B || B.fim || B.js[B.vez].t !== 'ia') 
     const nota = c => (c.r === 2 ? 50 : 0) + j.mao.filter(d => d !== c && d.s === c.s && Math.abs(d.r - c.r) <= 2).length * 3 + (j.jogos.some(g => buSeq(g.concat([c]))) ? 20 : 0) - BU_PT(c) * .1;
     const ord = j.mao.map((c, i) => [nota(c), i]).sort((a, b) => a[0] - b[0]); for (const [, i] of ord) { if (await buDescarta(1, i)) return; } buFim(null); }, 700); }
 
-const bcSaiu = (j, sessK) => { const G = bcG(j); if (G && !G.fim && !bcOnline() && !confirm('Sair da partida? Ela será encerrada.')) return false; E[sessK] = (E[sessK] || 0) + 1; ({ tc: () => { E.tc = null; }, bu: () => { E.bu = null; }, pf: () => { E.pf = null; }, ch: () => { E.ch = null; }, dc: () => { E.dc = null; } })[j](); E.bcOn = null; return true; };
+const bcSaiu = (j, sessK) => { const G = bcG(j); if (G && !G.fim && !bcOnline() && !confirmar('Sair da partida? Ela será encerrada.')) return false; E[sessK] = (E[sessK] || 0) + 1; ({ tc: () => { E.tc = null; }, bu: () => { E.bu = null; }, pf: () => { E.pf = null; }, ch: () => { E.ch = null; }, dc: () => { E.dc = null; } })[j](); E.bcOn = null; return true; };
 Object.assign(ACOES, {
   bcModo: ({ v }) => { E.bcEsc.modo = v; bcReabre(E.bcEsc.j); }, bcN: ({ v }) => { E.bcEsc.n = +v; bcReabre(E.bcEsc.j); }, bcEsp: ({ v }) => { E.bcEsc.esp = !!+v; vibrar(6); bcReabre(E.bcEsc.j); }, bcComecar: () => bcComecar(),
   bcOrdem: ({ v }) => { const [at, m] = v.split(':'), G = bcG(at); if (!G) return; bcOrdena(G.js[bcEu()].mao, m, at === 'bu' ? 2 : G.cg); if (G.sel != null) G.sel = Array.isArray(G.sel) ? [] : -1; bcSom('embaralha'); ({ pf: pfAtualiza, ch: chAtualiza, bu: buAtualiza, tc: tcAtualiza })[at](); },
@@ -13498,7 +13498,7 @@ Object.assign(ACOES, {
   rnMovX: () => { const S = E.rn; if (!S || !S.mover || S.mover.conq) return; S.mover = null; S.sel = -1; desenharReinos(); },
   rnMovOk: () => { const S = E.rn, M = S && S.mover; if (!M) return; S.tr[M.de] -= M.n; S.tr[M.para] += M.n; if (!M.conq) S.chegou[M.para] += M.n; S.mover = null; S.sel = -1; jgSom('marcha'); rnFlutua(M.para, '+' + M.n, '#bfdbfe');
     if (rnChecaObj()) return; rnSalva(); desenharReinos(); rnPulsa(M.para); },
-  rnNovo: () => { const S = E.rn; if (S && !S.fim && S.turno > 1 && !confirm('Começar outro jogo?')) return; E.rn = null; E.rnFolha = false; ls.set(RN_LS, null); desenharReinos(); },
+  rnNovo: () => { const S = E.rn; if (S && !S.fim && S.turno > 1 && !confirmar('Começar outro jogo?')) return; E.rn = null; E.rnFolha = false; ls.set(RN_LS, null); desenharReinos(); },
 });
 const PC_LS = 'mdd_paciencia', PC_NAI = ['♠', '♥', '♦', '♣'], PC_N = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const pcVerm = c => c.s === 1 || c.s === 2;
@@ -13606,8 +13606,8 @@ Object.assign(ACOES, {
   
   jogoCaca: () => jogoCaca(), ccToca: ({ i }) => ccToca(+i), ccNovo: () => jogoCaca(true),
   jogoPaciencia: () => jogoPaciencia(), pcMenuAq: ({ v }) => { ls.set('mdd_pc_aq', !!+v); vibrar(6); pcMenu(); }, pcMenuTres: ({ v }) => { ls.set('mdd_pc_tres', !!+v); vibrar(6); pcMenu(); },
-  pcContinuar: () => { const s = ls.get(PC_LS); if (!s) return pcNovo(); E.pc = s; desenharPac(); }, pcComecar: () => { const s = ls.get(PC_LS); if (s && !s.fim && s.mov > 3 && !confirm('Começar um jogo novo?')) return; pcNovo(); }, pcNovo: () => { if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirm('Começar um jogo novo?')) return; pcNovo(); },
-  pcDica: () => pcDica(), pcAq: () => { ls.set('mdd_pc_aq', !(ls.get('mdd_pc_aq') === true)); vibrar(6); desenharPac(); }, pcModo: () => { const novo = !(ls.get('mdd_pc_tres') === true); if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirm('Mudar começa um jogo novo. Continuar?')) return; ls.set('mdd_pc_tres', novo); pcNovo(); toast(novo ? 'Virando 3 cartas' : 'Virando 1 carta'); },
+  pcContinuar: () => { const s = ls.get(PC_LS); if (!s) return pcNovo(); E.pc = s; desenharPac(); }, pcComecar: () => { const s = ls.get(PC_LS); if (s && !s.fim && s.mov > 3 && !confirmar('Começar um jogo novo?')) return; pcNovo(); }, pcNovo: () => { if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirmar('Começar um jogo novo?')) return; pcNovo(); },
+  pcDica: () => pcDica(), pcAq: () => { ls.set('mdd_pc_aq', !(ls.get('mdd_pc_aq') === true)); vibrar(6); desenharPac(); }, pcModo: () => { const novo = !(ls.get('mdd_pc_tres') === true); if (E.pc && !E.pc.fim && E.pc.mov > 3 && !confirmar('Mudar começa um jogo novo. Continuar?')) return; ls.set('mdd_pc_tres', novo); pcNovo(); toast(novo ? 'Virando 3 cartas' : 'Virando 1 carta'); },
   pcEst: () => { const P = E.pc; if (!num(P.t0)) P.t0 = Date.now(); pcGuarda(); if (P.est.length) { const q = P.tres ? Math.min(3, P.est.length) : 1; for (let z = 0; z < q; z++) { const c = P.est.pop(); c.up = true; P.des.push(c); } } else if (P.des.length) { P.est = P.des.reverse().map(c => Object.assign(c, { up: false })); P.des = []; } else P.hist.pop(); pcSalva(); desenharPac(); },
   pcDes: () => { if (Date.now() - num(E.pcArr) < 400) return; const P = E.pc, c = P.des[P.des.length - 1]; if (!c) return; const d = pcDestino([c], -1); if (!d) return pcTreme('.pc-topo .pc-slot:nth-child(2)'); pcGuarda(); P.des.pop(); pcAplica([c], d); desenharPac(); },
   pcCol: ({ c, i }) => { if (Date.now() - num(E.pcArr) < 400) return; const P = E.pc, col = P.col[+c], cs = col.slice(+i); if (!cs[0] || !cs[0].up) return; const d = pcDestino(cs, +c); if (!d) return pcTreme(`.pc-col:nth-child(${+c + 1})`); pcGuarda(); col.splice(+i); pcAplica(cs, d); desenharPac(); },
@@ -13684,7 +13684,7 @@ Object.assign(ACOES, {
   lsLimpar: () => { const c = pnChat(), its = (c && (c.lista || {}).itens) || {}, d = {}; Object.keys(its).forEach(k => { if (its[k].ok && !its[k].x) d[k] = { x: 1 }; });
     if (Object.keys(d).length) pnGravar({ lista: { itens: d } }); },
   mtAbrir: ({ id }) => { E.mtJunta = id; pnDesenhar(); setTimeout(() => $('mtVal')?.focus(), 50); },
-  mtTirar: ({ id }) => { const c = pnChat(), m = c && (c.metas || {})[id]; if (!m) return; if (!confirm(`Apagar a meta "${m.nome}" para todos?`)) return; pnGravar({ metas: { [id]: { x: 1 } } }); },
+  mtTirar: ({ id }) => { const c = pnChat(), m = c && (c.metas || {})[id]; if (!m) return; if (!confirmar(`Apagar a meta "${m.nome}" para todos?`)) return; pnGravar({ metas: { [id]: { x: 1 } } }); },
 });
 
 /* ===== Mais coisas a dois na conversa: compromissos, hábito, gastos da casa, queremos ver ===== */
@@ -13782,10 +13782,10 @@ document.addEventListener('submit', e => {
 Object.assign(ACOES, {
   pjAbre: ({ q }) => { E.pjEd = null; pnAbrir(q); },
   pjEdita: ({ id }) => { E.pjEd = E.pjEd === id ? null : id; pnDesenhar(); if (E.pjEd) setTimeout(() => $('pjAgT')?.focus({ preventScroll: true }), 30); },
-  pjAgTira: ({ id }) => { const c = pnChat(), o = c && (c.agenda || {})[id]; if (!o || !confirm(`Apagar "${o.t}" da agenda de todos?`)) return; E.pjEd = null; pjGravar(c, { agenda: { [id]: { x: 1 } } }).then(pjSyncAgenda); },
+  pjAgTira: ({ id }) => { const c = pnChat(), o = c && (c.agenda || {})[id]; if (!o || !confirmar(`Apagar "${o.t}" da agenda de todos?`)) return; E.pjEd = null; pjGravar(c, { agenda: { [id]: { x: 1 } } }).then(pjSyncAgenda); },
   pjHab: ({ c: cid, id }) => { const c = E.chats.find(x => x.id === cid), o = c && (c.habs || {})[id]; if (!o) return; const eu = meuUid(), h = hojeIso(), fiz = !pjFez(o, eu, h);
     if (fiz) { vibrar(12); som('gota'); } pjGravar(c, { habs: { [id]: { f: { [eu]: { [h]: fiz ? 1 : 0 } } } } }); },
-  pjHabTira: ({ id }) => { const c = pnChat(), o = c && (c.habs || {})[id]; if (!o || !confirm(`Apagar o hábito "${o.nome}" para todos?`)) return; pjGravar(c, { habs: { [id]: { x: 1 } } }); },
+  pjHabTira: ({ id }) => { const c = pnChat(), o = c && (c.habs || {})[id]; if (!o || !confirmar(`Apagar o hábito "${o.nome}" para todos?`)) return; pjGravar(c, { habs: { [id]: { x: 1 } } }); },
   pjAcerta: ({ p, v }) => { const c = pnChat(); if (!c) return; pjGravar(c, { casa: { [pnId()]: { ac: 1, de: meuUid(), para: p, v: num(v), em: Date.now() } } }); som('festa');
     enviarMsg({ tipo: 'txt', x: `🏠 Te paguei ${brl(num(v))} das contas da casa` }); },
   pjCsTira: ({ id }) => { const c = pnChat(); if (c) pjGravar(c, { casa: { [id]: { x: 1 } } }); },
@@ -15095,10 +15095,10 @@ Object.assign(ACOES, {
     if (L.fase === 'rolar' && ldMeu(L, j) && j.c === c) { const d = $('ldDado'); if (d) { d.classList.remove('treme'); void d.offsetWidth; d.classList.add('treme'); } return; }
     if (L.fase !== 'escolher' || !ldMeu(L, j) || j.c !== c || !(L.esc || []).includes(+k)) return;
     const m = ldMovs(c, L.dado).find(x => x.k === +k); if (m) { L.fase = 'anda'; ldMover(m); } },
-  ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirm('Começar uma partida nova?')) return; if (!L || E.ldOn || L.modo === 'on') return ldEscolha(); const eu = L.js.find(j => j.t === 'eu') || L.js[0]; E.ldEsc = Object.assign({}, E.ldEsc || {}, { modo: L.modo, n: L.js.length, cor: eu.c, tema: L.tema || '', rap: !!L.rap }); ldComecar(); },
+  ldNova: () => { const L = E.ld; if (L && !L.fim && L.js.some(j => L.ps[j.c].some(p => p >= 0)) && !confirmar('Começar uma partida nova?')) return; if (!L || E.ldOn || L.modo === 'on') return ldEscolha(); const eu = L.js.find(j => j.t === 'eu') || L.js[0]; E.ldEsc = Object.assign({}, E.ldEsc || {}, { modo: L.modo, n: L.js.length, cor: eu.c, tema: L.tema || '', rap: !!L.rap }); ldComecar(); },
   ldPartidas: () => { E.ldOn = null; tbAbrir('ld', 'on'); },
   ldRevanche: () => { const L = E.ld, p = ldPartida(); if (!p) return; const np = p.membros.length, c = ((L.comeca || 0) + 1) % np, n = Object.assign(ldEstadoOn(np, ldTema(L)), { vez: c, comeca: c, n: L.n || 0 }); E.ld = n; ldSalva(); desenharLudo(); },
-  ldDesiste: () => { const L = E.ld, p = ldPartida(); if (!p || L.fim || !confirm('Desistir desta partida?')) return; const eu = E.ldOn.eu, np = L.js.length;
+  ldDesiste: () => { const L = E.ld, p = ldPartida(); if (!p || L.fim || !confirmar('Desistir desta partida?')) return; const eu = E.ldOn.eu, np = L.js.length;
     L.fim = np > 2 ? { g: '=', desistiu: eu, enc: 1 } : { g: 1 - eu, desistiu: eu }; L.ven = np > 2 ? '' : L.js[1 - eu].c; L.fase = 'fim'; L.am = null; ldSalva(); ldAtualiza(); },
   ldDeNovo: () => { const L = E.ld; E.ldEsc = { modo: L.modo, n: L.js.length, cor: L.js[0].c }; ldComecar(); }, ldTrocar: () => ldEscolha(),
 });
@@ -17050,7 +17050,7 @@ async function ntVersoes() {
   const n = E.nota; if (!n) return toast('Abra uma página para ver as versões.', true); ntVerLer(); await ntVerCarregar(); if (E.nota !== n) return; const l = ntVerLer()[n.ID] || [];
   ntCamada(`<b class="nt-cm-t">${ic('ntHist')} Versões desta página</b><p class="nota">Guardadas neste aparelho ao abrir a página e a cada 10 minutos de edição.</p>
     ${l.length ? l.map((v, i) => `<button class="nt-ver" data-ntver="${i}"><b>${esc(fmtCurto(String(v.em).slice(0, 10)))} · ${esc(String(v.em).slice(11, 16))}</b><small>${esc((v.t || 'Sem título') + ' · ' + htmlParaTexto(v.h).replace(/\s+/g, ' ').slice(0, 90))}</small></button>`).join('') : '<p class="nota">Nenhuma versão guardada ainda.</p>'}`, el => el.addEventListener('click', e => {
-    const b = e.target.closest('[data-ntver]'); if (!b) return; const v = l[+b.dataset.ntver]; if (!v || !confirm('Voltar a página para esta versão? A versão atual fica guardada no histórico.')) return;
+    const b = e.target.closest('[data-ntver]'); if (!b) return; const v = l[+b.dataset.ntver]; if (!v || !confirmar('Voltar a página para esta versão? A versão atual fica guardada no histórico.')) return;
     salvarDoc(); ntVerGuardar(E.nota, 'antes de restaurar'); E.nota.Html = v.h; E.nota.Titulo = v.t; E.nota.Texto = htmlParaTexto(v.h); ntCamadaFecha(); desenharNota(); gravarNota(true); toast('Versão restaurada ✓'); }));
 }
 
@@ -17352,7 +17352,7 @@ Object.assign(ACOES, {
   lfOk: ({ id, i }) => { const g = vgDe(id); if (g.it[+i]) g.it[+i].ok = !g.it[+i].ok; salvarVg(id, g); vibrar(8); setTimeout(() => fichaLugarRedesenha(id), 30); },
   lfCkTira: ({ id, v }) => tirarComDesfazer('Viagens', 'Item removido', () => { const g = vgDe(id); g.ck = (g.ck || CK_VG.slice()).filter(n => n !== v); delete g.mala[v]; salvarVg(id, g, ''); }, () => fichaLugarRedesenha(id)),
   lfCkEdit: ({ id, v }) => abrirForm({ titulo: 'Renomear item', campos: [{ k: 'n', l: 'Item', obr: 1 }], valores: { n: v }, salvar: o => { const g = vgDe(id), n = maiuscula(String(o.n || '').trim().slice(0, 40)); if (!n) return; g.ck = (g.ck || CK_VG.slice()).map(x => x === v ? n : x); if (g.mala[v]) { g.mala[n] = true; delete g.mala[v]; } salvarVg(id, g, 'Salvo ✓'); fecharVeu(); } }),
-  lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
+  lfFotoTira: ({ id, f, capa }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirmar('Apagar esta foto?')) return; const n = Object.assign({}, l); if (capa) n.Foto = ''; else n.Fotos = (l.Fotos || []).filter(x => x !== f); salvarItem('Lugares', n, 'Foto apagada'); if (f) setTimeout(() => gravarFotoNuvem(f, null), 400); setTimeout(() => { if (document.querySelector('#veu .lf-todas')) abrirTodasFotos(id); else fichaLugarRedesenha(id); }, 60); },
   lfTodasFotos: ({ id }) => abrirTodasFotos(id),
   lfRotTira: ({ id, i }) => tirarComDesfazer('Viagens', 'Tirado do roteiro', () => { const g = vgDe(id); g.it.splice(+i, 1); salvarVg(id, g, ''); }, () => fichaLugarRedesenha(id)),
   lfModo: ({ id }) => { E.lfEd = E.lfEd || {}; E.lfEd[id] = !E.lfEd[id]; fichaLugarRedesenha(id); vibrar(8); edEntra(); },
@@ -17361,7 +17361,7 @@ Object.assign(ACOES, {
       : v === 'cat' ? [{ k: 'Categoria', l: 'Categoria', t: 'visual', cls: 'lg-cat-pick', recolhe: 0, op: catsLugar().concat(l.Categoria && !catsLugar().includes(l.Categoria) ? [l.Categoria] : [], '__nova'), nomes: { __nova: 'Nova' }, prev: o => o === '__nova' ? '＋' : emojiLugar(o) }]
       : [{ k: 'Foto', l: 'Capa do lugar', t: 'capa', busca: 'lugar', ic: 'pin' }, { k: 'Foco', t: 'foco' }];
     abrirForm({ titulo: v === 'nome' ? 'Nome e cidade' : v === 'cat' ? 'Categoria' : 'Capa', campos, valores: l, salvar: o => { const l2 = T('Lugares').find(x => x.ID === id) || l; fecharVeu(); salvarItem('Lugares', Object.assign({}, l2, o)); } }); },
-  lfExcluir: ({ id }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirm(`Excluir "${l.Nome}"?`)) return; fecharVeu(true); excluirItem('Lugares', id); setTimeout(() => { if (!T('Lugares').some(x => x.ID === id)) (l.Fotos || []).forEach(fid => gravarFotoNuvem(fid, null)); }, 8000); },
+  lfExcluir: ({ id }) => { const l = T('Lugares').find(x => x.ID === id); if (!l || !confirmar(`Excluir "${l.Nome}"?`)) return; fecharVeu(true); excluirItem('Lugares', id); setTimeout(() => { if (!T('Lugares').some(x => x.ID === id)) (l.Fotos || []).forEach(fid => gravarFotoNuvem(fid, null)); }, 8000); },
   lfGastoTira: ({ id, i }) => tirarComDesfazer('Viagens', 'Gasto apagado', () => { const g = vgDe(id); (g.gs || []).splice(+i, 1); salvarVg(id, g, ''); }, () => { const l = T('Lugares').find(y => y.ID === id); if (l) { const t = vgGasto(l, vgDe(id)); if (num(l.Gasto) !== num(t)) salvarItem('Lugares', Object.assign({}, l, { Gasto: t }), ''); } fichaLugarRedesenha(id); }),
   lfGastoEd: ({ id, i }) => { const g0 = vgDe(id), x = (g0.gs || [])[+i]; if (!x) return; const grava = g => { const l = T('Lugares').find(y => y.ID === id); salvarVg(id, g, 'Salvo ✓'); if (l) salvarItem('Lugares', Object.assign({}, l, { Gasto: vgGasto(l, g) }), ''); };
     abrirForm({ titulo: 'Gasto da viagem', campos: [{ k: 't', l: 'O que foi', obr: 1 }, { k: 'v', l: 'Valor (R$)', t: 'num', obr: 1 }, { k: 'c', l: 'Tipo', t: 'sel', op: TIPOS_GASTO_VG.map(t => t[0]) }], valores: { t: x.t, v: x.v, c: x.c || 'Outros' },
@@ -17453,3 +17453,23 @@ setTimeout(() => { try { if (cfg('Fundo', '') === 'Confete') salvarConfig({ Fund
     else if (!e.shiftKey && i === fim) { e.preventDefault(); f[0].focus(); }
   });
 })();
+
+/* ===== Confirmação no visual do app (no lugar do "OK/Cancelar" do sistema) =====
+   Numa ação tocada, mostra a janela e devolve "não"; se a pessoa confirmar, a mesma ação roda de novo já confirmada.
+   Fora de uma ação tocada (raro), usa a confirmação do sistema. */
+function confirmar(msg) {
+  if (confirmar.ok === msg) { confirmar.ok = null; return true; }
+  const ac = E.acaoAtual; if (!ac || !ACOES[ac.a]) return window.confirm(msg);
+  perguntaApp(msg, () => { confirmar.ok = msg; E.acaoAtual = ac; try { ACOES[ac.a](ac.ds, ac.el && ac.el.isConnected ? ac.el : null); } finally { E.acaoAtual = null; confirmar.ok = null; } });
+  return false;
+}
+function perguntaApp(msg, sim) {
+  document.getElementById('perguntaApp')?.remove();
+  const v = String(msg).trim(), verbo = (v.match(/^(Apagar|Excluir|Sair|Desistir|Desconectar|Começar|Voltar)/) || [])[1], perigo = /^(Apagar|Excluir|Desistir|Desconectar)/.test(v);
+  const d = document.createElement('div'); d.id = 'perguntaApp'; d.className = 'pg-app'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', v.slice(0, 80));
+  d.innerHTML = `<div class="pg-c"><p>${esc(v)}</p><div class="pg-b"><button type="button" class="pg-nao">Cancelar</button><button type="button" class="pg-sim ${perigo ? 'perigo' : ''}">${esc(verbo || 'Confirmar')}</button></div></div>`;
+  const quem = document.activeElement, fecha = () => { d.classList.add('sai'); setTimeout(() => d.remove(), 180); removeEventListener('keydown', tecla, true); try { quem && quem.isConnected && quem.focus({ preventScroll: true }); } catch {} };
+  const tecla = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecha(); } };
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('.pg-nao')) return fecha(); if (e.target.closest('.pg-sim')) { fecha(); setTimeout(sim, 10); } });
+  addEventListener('keydown', tecla, true); document.body.appendChild(d); vibrar(8); setTimeout(() => d.querySelector('.pg-sim').focus({ preventScroll: true }), 30);
+}
